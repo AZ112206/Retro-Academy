@@ -179,7 +179,7 @@ export default function ElementarySchoolMap({
 }) {
   void unusedProps;
   const canvasRef = useRef(null);
-  const [pos, setPos]  = useState({ x: 38, y: 31 }); // start in main corridor
+  const [pos, setPos]  = useState({ x: 35, y: 31 }); // start in main corridor
   const [vp,  setVp]   = useState({ w: window.innerWidth, h: window.innerHeight });
 
   const palette = useMemo(() => ({
