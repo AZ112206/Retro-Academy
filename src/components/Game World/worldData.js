@@ -6,13 +6,12 @@ export const GRID = { w: 86, h: 88 };
 export const HALLS = [
   { x: 12, y: 10, w: 61, h: 2 },   // north corridor
   { x: 12, y: 12, w: 5, h: 3 },    // main-entrance stub under the corridor's left end
-  { x: 70, y: 12, w: 3, h: 22 },   // right hall, upper segment (ends at vestibule)
+  { x: 70, y: 12, w: 3, h: 74 },   // continuous right entrance hall, aligned from Grade 1 C bottom to the lower wing
   { x: 12, y: 34, w: 51, h: 4 },   // main corridor
   { x: 23, y: 31, w: 13, h: 3 },   // courtyard-entry bump on top of the main corridor
   { x: 10, y: 19, w: 3, h: 67 },   // left wing hall
   { x: 13, y: 30, w: 9, h: 4 },    // left wing inner cutout — hall fills gap above room 2
   { x: 1,  y: 34, w: 9, h: 4 },    // left wing outer gap — hall bridges rooms 1 and 2
-  { x: 70, y: 38, w: 3, h: 48 },   // right hall, lower segment
 ];
 
 export const ROOMS = [
@@ -67,15 +66,13 @@ export const ROOMS = [
   { x: 66, y: 45, w: 4, h: 2, type: 'utility', wing: 'east', restroom: 'staff', label: 'Suite 2 Boys WC' },
 
   // ===== RIGHT WING (3 rooms above the exterior notch, 5 below) =====
-  { x: 73, y: 1, w: 11, h: 9, type: 'room', wing: 'right', label: 'Grade 1 Classroom C' },
-  { x: 73, y: 10, w: 11, h: 9, type: 'room', wing: 'right', label: 'Grade 1 Classroom B' },
-  { x: 73, y: 19, w: 11, h: 9, type: 'room', wing: 'right', label: 'Grade 1 Classroom A' },
-  { x: 73, y: 37, w: 11, h: 9,  type: 'room', wing: 'right', label: 'Grade 2 Classroom A' },
-  { x: 73, y: 46, w: 11, h: 4,  type: 'room', wing: 'right', label: 'Right Wing Vestibule' },
-  { x: 73, y: 50, w: 11, h: 9,  type: 'room', wing: 'right', label: 'Grade 2 Classroom B' },
-  { x: 73, y: 59, w: 11, h: 9,  type: 'room', wing: 'right', label: 'Grade 2 Classroom C' },
-  { x: 73, y: 68, w: 11, h: 7,  type: 'room', wing: 'right', label: 'Computer Lab' },
-  { x: 73, y: 75, w: 11, h: 11, type: 'room', wing: 'right', label: 'Art Classroom' },
+  { x: 73, y: 1, w: 11, h: 11, type: 'room', wing: 'right', label: 'Grade 1 Classroom C' },
+  { x: 73, y: 12, w: 11, h: 11, type: 'room', wing: 'right', label: 'Grade 1 Classroom B' },
+  { x: 73, y: 23, w: 11, h: 11, type: 'room', wing: 'right', label: 'Grade 1 Classroom A' },
+  { x: 73, y: 38, w: 11, h: 11, type: 'room', wing: 'right', label: 'Grade 2 Classroom A' },
+  { x: 73, y: 49, w: 11, h: 11, type: 'room', wing: 'right', label: 'Grade 2 Classroom B' },
+  { x: 73, y: 60, w: 11, h: 11, type: 'room', wing: 'right', label: 'Grade 2 Classroom C' },
+  { x: 73, y: 71, w: 11, h: 15, type: 'room', wing: 'right', label: 'Art Classroom' },
 
   // ===== GYMTORIUM (top edge 8 tiles below the admin strip, per blueprint) =====
   { x: 51, y: 52, w: 19, h: 34, type: 'cafeteria', wing: 'south', label: 'Gymtorium' },
@@ -149,15 +146,13 @@ export const DOORS = [
   { x: 69, y: 45, dir: 'E', len: 2 },  // Suite 2 Boys WC — east access only
 
   // Right wing
-  { x: 77, y: 9, dir: 'S', len: 2 },
-  { x: 72, y: 14, dir: 'E', len: 2 },
-  { x: 72, y: 22, dir: 'E', len: 2 },
-  { x: 72, y: 40, dir: 'E', len: 2 },
-  { x: 72, y: 47, dir: 'E', len: 2 },
-  { x: 72, y: 54, dir: 'E', len: 2 },
-  { x: 72, y: 63, dir: 'E', len: 2 },
-  { x: 72, y: 71, dir: 'E', len: 2 },
-  { x: 72, y: 79, dir: 'E', len: 2 },
+  { x: 72, y: 10, dir: 'E', len: 2 }, // Grade 1 Classroom C — full-size bottom-left door
+  { x: 72, y: 17, dir: 'E', len: 2 },
+  { x: 72, y: 28, dir: 'E', len: 2 },
+  { x: 72, y: 41, dir: 'E', len: 2 }, // Grade 2 Classroom A
+  { x: 72, y: 52, dir: 'E', len: 2 }, // Grade 2 Classroom B
+  { x: 72, y: 63, dir: 'E', len: 2 }, // Grade 2 Classroom C
+  { x: 72, y: 76, dir: 'E', len: 2 }, // Art Classroom
 
   // Gymtorium -> right hall
   { x: 69, y: 60, dir: 'E', len: 3 },

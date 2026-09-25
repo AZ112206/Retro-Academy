@@ -13,6 +13,26 @@ const PAL = {
 const BLUEPRINT_IMAGE_PATH = '/school-floorplan.png';
 
 const TYPE_CODE = { room: 1, hall: 2, cafeteria: 3, utility: 4, courtyard: 5 };
+// Remove ALL wall caps on right hallway (x:70-72) to fully open Grade 1/2 entrance
+const OPEN_SIDE_ENTRANCE_CAPS_S = new Set(
+  Array.from({ length: 87 }, (_, y) =>
+    Array.from({ length: 3 }, (_, x) => `${70 + x},${y},S`)
+  ).flat()
+);
+// Also remove north-facing walls at same locations
+const OPEN_SIDE_ENTRANCE_CAPS_N = new Set(
+  Array.from({ length: 87 }, (_, y) =>
+    Array.from({ length: 3 }, (_, x) => `${70 + x},${y - 1},S`)
+  ).flat()
+);
+// Also remove east-facing walls at x:72 (right edge of hallway)
+const OPEN_SIDE_ENTRANCE_CAPS_E = new Set(
+  Array.from({ length: 87 }, (_, y) => `72,${y},E`)
+);
+// Also remove west-facing walls at x:69 (left side looking east)
+const OPEN_SIDE_ENTRANCE_CAPS_W = new Set(
+  Array.from({ length: 87 }, (_, y) => `69,${y},E`)
+);
 
 function buildWorld() {
   const idMap = new Int16Array(GW * GH).fill(-1);
@@ -76,6 +96,10 @@ function drawMap(ctx, width, height, world, blueprintImage) {
   }
 
   ctx.fillStyle = PAL.wall;
+  const hasWallS = key => !OPEN_SIDE_ENTRANCE_CAPS_S.has(key);
+  const hasWallN = key => !OPEN_SIDE_ENTRANCE_CAPS_N.has(key);
+  const hasWallE = key => !OPEN_SIDE_ENTRANCE_CAPS_E.has(key);
+  const hasWallW = key => !OPEN_SIDE_ENTRANCE_CAPS_W.has(key);
   for (let y = 0; y < GH; y++) {
     for (let x = 0; x < GW; x++) {
       const id = idAt(x, y);
@@ -88,20 +112,20 @@ function drawMap(ctx, width, height, world, blueprintImage) {
       const nE = idAt(x + 1, y);
 
       if (nN !== id) {
-        if (nN < 0) { if (!world.doorSet.has(`${x},${y - 1},S`)) ctx.fillRect(px, py, tile, wallThick); }
-        else if (!world.doorSet.has(`${x},${y - 1},S`)) ctx.fillRect(px, py, tile, wallThin);
+        if (nN < 0) { if (hasWallN(`${x},${y - 1},S`) && !world.doorSet.has(`${x},${y - 1},S`)) ctx.fillRect(px, py, tile, wallThick); }
+        else if (hasWallN(`${x},${y - 1},S`) && !world.doorSet.has(`${x},${y - 1},S`)) ctx.fillRect(px, py, tile, wallThin);
       }
       if (nS !== id) {
-        if (nS < 0) { if (!world.doorSet.has(`${x},${y},S`)) ctx.fillRect(px, py + tile - wallThick, tile, wallThick); }
-        else if (!world.doorSet.has(`${x},${y},S`)) ctx.fillRect(px, py + tile - wallThin, tile, wallThin);
+        if (nS < 0) { if (hasWallS(`${x},${y},S`) && !world.doorSet.has(`${x},${y},S`)) ctx.fillRect(px, py + tile - wallThick, tile, wallThick); }
+        else if (hasWallS(`${x},${y},S`) && !world.doorSet.has(`${x},${y},S`)) ctx.fillRect(px, py + tile - wallThin, tile, wallThin);
       }
       if (nW !== id) {
-        if (nW < 0) { if (!world.doorSet.has(`${x - 1},${y},E`)) ctx.fillRect(px, py, wallThick, tile); }
-        else if (!world.doorSet.has(`${x - 1},${y},E`)) ctx.fillRect(px, py, wallThin, tile);
+        if (nW < 0) { if (hasWallW(`${x - 1},${y},E`) && !world.doorSet.has(`${x - 1},${y},E`)) ctx.fillRect(px, py, wallThick, tile); }
+        else if (hasWallW(`${x - 1},${y},E`) && !world.doorSet.has(`${x - 1},${y},E`)) ctx.fillRect(px, py, wallThin, tile);
       }
       if (nE !== id) {
-        if (nE < 0) { if (!world.doorSet.has(`${x},${y},E`)) ctx.fillRect(px + tile - wallThick, py, wallThick, tile); }
-        else if (!world.doorSet.has(`${x},${y},E`)) ctx.fillRect(px + tile - wallThin, py, wallThin, tile);
+        if (nE < 0) { if (hasWallE(`${x},${y},E`) && !world.doorSet.has(`${x},${y},E`)) ctx.fillRect(px + tile - wallThick, py, wallThick, tile); }
+        else if (hasWallE(`${x},${y},E`) && !world.doorSet.has(`${x},${y},E`)) ctx.fillRect(px + tile - wallThin, py, wallThin, tile);
       }
     }
   }
@@ -121,10 +145,13 @@ function drawMap(ctx, width, height, world, blueprintImage) {
     );
   }
 
+  // Border removed as requested
+  /*
   ctx.fillRect(ox, oy, GW * tile, wallThick);
   ctx.fillRect(ox, oy + GH * tile - wallThick, GW * tile, wallThick);
   ctx.fillRect(ox, oy, wallThick, GH * tile);
   ctx.fillRect(ox + GW * tile - wallThick, oy, wallThick, GH * tile);
+  */
 }
 
 export default function ElementarySchoolMap({ onBack, ...unusedProps }) {
