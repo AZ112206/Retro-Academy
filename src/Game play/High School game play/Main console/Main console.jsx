@@ -9,10 +9,10 @@ import GradebookTab from './gradebook/GradebookTab.jsx';
 import StudioTab from './studio/StudioTab.jsx';
 import PortalTab from './portal/PortalTab.jsx';
 import { DEFAULT_SCHEDULE } from './attendance/schedule.js';
-import { deriveConsoleProfile, buildSeedAssignmentsForPeriod, buildInitialSyllabi } from './consoleProfile.js';
+import { deriveConsoleProfile, buildInitialSyllabi } from './consoleProfile.js';
 import { generateFacultyRoster } from '../../../../services/staffGenerator.js';
 import { generateRoster } from '../../../../services/studentGenerator.js';
-import { buildFallbackEmail, generateColleagueEmail, generateColleagueReply, buildAssignmentEmail } from './email/emailAIService.js';
+import { generateColleagueEmail, generateColleagueReply, buildAssignmentEmail } from './email/emailAIService.js';
 import { totalWeight, normalizeCutoffs, QUARTERS, LETTER_ROWS, weightFor } from './gradebook/gradeCalculations';
 import {
   buildStudentComments, buildPost, assignmentPostBody, reminderPostBody,
@@ -60,13 +60,6 @@ const STAT_EFFECT_KEYS = [
   ['budget', 'Budget']
 ];
 
-function categoryForRole(role) {
-  const lower = String(role || '').toLowerCase();
-  if (lower.includes('principal') || lower.includes('dean')) return 'Admin';
-  if (lower.includes('counselor')) return 'Counselor';
-  return 'Department';
-}
-
 // Flatten the generated roster into a single colleague pool (player's own card excluded).
 function buildColleaguePool({ facultyRoster, playerAvatar, playerDepartment, schoolType, playerGrade }) {
   const roster = facultyRoster
@@ -113,27 +106,6 @@ function createThread(staffMember, email, seedIndex, day = 1) {
   };
 }
 
-// Spread the students' own grades stat across seeded assignments; sprinkle M/E marks.
-function buildSeedGrades(assignments, rosterStudents, rosterResolver = null) {
-  const seed = {};
-  const staticRoster = Array.isArray(rosterStudents) ? rosterStudents : null;
-  assignments.forEach((assignment) => {
-    seed[assignment.id] = {};
-    const roster = staticRoster || (rosterResolver ? (rosterResolver(assignment.period) || []) : []);
-    roster.forEach((student) => {
-      const roll = Math.random();
-      if (roll < 0.12) seed[assignment.id][student.id] = 'M';
-      else if (roll < 0.18) seed[assignment.id][student.id] = 'E';
-      else if (roll < 0.85) {
-        seed[assignment.id][student.id] = Math.round(
-          clamp((student.grades ?? 75) + (Math.random() * 16 - 8), 0, assignment.maxPoints)
-        );
-      }
-    });
-  });
-  return seed;
-}
-
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 const signedDelta = (value) => (value > 0 ? `+${Math.round(value)}` : `${Math.round(value) || '0'}`);
@@ -158,34 +130,6 @@ function paletteOf(cbSafe) {
   return cbSafe ? CB_PALETTE : DEFAULT_PALETTE;
 }
 
-// PORTAL metadata per category — drives submission simulation + status chips.
-const SEED_PORTAL_META = {
-  Participation: { submission: 'paper', panic: 'LOW', expectedAvg: 92, gradingMode: 'completion' },
-  Quizzes: { submission: 'digital', panic: 'MOD', expectedAvg: 76, gradingMode: 'full' },
-  Exams: { submission: 'paper', panic: 'HIGH', expectedAvg: 68, gradingMode: 'full' },
-  Homework: { submission: 'paper', panic: 'LOW', expectedAvg: 86, gradingMode: 'spotcheck' },
-  Attendance: { submission: 'digital', panic: 'LOW', expectedAvg: 90, gradingMode: 'completion' },
-  // subject-exclusive seeded categories inherit sensible defaults
-  'Classwork / Handouts': { submission: 'paper', panic: 'LOW', expectedAvg: 84, gradingMode: 'spotcheck' },
-  'Lab Reports': { submission: 'paper', panic: 'MOD', expectedAvg: 78, gradingMode: 'full' },
-  'Problem Sets': { submission: 'paper', panic: 'LOW', expectedAvg: 82, gradingMode: 'spotcheck' },
-  'Essays / Writing': { submission: 'digital', panic: 'MOD', expectedAvg: 74, gradingMode: 'full' },
-  'Annotations / Drafts': { submission: 'digital', panic: 'LOW', expectedAvg: 80, gradingMode: 'completion' },
-  'Conjugation Drills': { submission: 'digital', panic: 'LOW', expectedAvg: 84, gradingMode: 'completion' },
-  'Translations': { submission: 'digital', panic: 'LOW', expectedAvg: 82, gradingMode: 'spotcheck' },
-  'Projects / Presentations': { submission: 'digital', panic: 'MOD', expectedAvg: 88, gradingMode: 'full' }
-};
-
-function seedPortalMeta(assignment) {
-  const base = SEED_PORTAL_META[assignment.category] || SEED_PORTAL_META.Homework;
-  return {
-    ...base,
-    dueLabel: `Day ${assignment.day + 1}`,
-    sourceTool: base.gradingMode === 'full' ? 'quiz' : 'hw',
-    period: assignment.period
-  };
-}
-
 export default function MainConsole({ facultyRoster = null, playerAvatar = null, playerDepartment = null, schoolType = null, playerGrade = null, onExit }) {
   // Setup alignment: derive the REAL schedule/rosters/classes from the Teacher
   // Set Up snapshot (contract schedule + school type). Standalone boots fall back.
@@ -200,12 +144,6 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     .map((entry) => entry.period);
   const [colleagues] = useState(() => (
     buildColleaguePool({ facultyRoster, playerAvatar, playerDepartment, schoolType, playerGrade })
-  ));
-  const FALLBACK_SEED_ASSIGNMENTS = DEFAULT_SCHEDULE.filter((entry) => entry.teaching).flatMap((entry, periodIndex) => (
-    buildSeedAssignmentsForPeriod(entry, periodIndex)
-  ));
-  const assignmentSeedList = schedule.filter((entry) => entry.teaching).flatMap((entry, periodIndex) => (
-    buildSeedAssignmentsForPeriod(entry, periodIndex)
   ));
   const [fallbackStudents] = useState(() => generateRoster(22));
   const periodStudents = useCallback((period) => {
@@ -243,70 +181,25 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const [syllabi, setSyllabi] = useState(() => buildInitialSyllabi(schedule));
   const [syllabusDrafts, setSyllabusDrafts] = useState(() => buildInitialSyllabi(schedule));
   const [gradePeriod, setGradePeriod] = useState(TEACHING_PERIODS[0]);
-  const [assignments, setAssignments] = useState(profile.derived
-    ? schedule.filter((entry) => entry.teaching).flatMap((entry, periodIndex) => buildSeedAssignmentsForPeriod(entry, periodIndex))
-    : FALLBACK_SEED_ASSIGNMENTS);
-  const [grades, setGrades] = useState(() => (
-    buildSeedGrades(assignmentSeedList, null, periodStudents)
-  ));
+  // DAY 1 CLEAN SLATE: new saves start with zero assignments, zero grades, zero
+  // portal posts/submissions. Real work appears only when the teacher acts —
+  // pushes from STUDIO, the attendance-sync column, or stream posts.
+  const [assignments, setAssignments] = useState([]);
+  const [grades, setGrades] = useState({});
   const [gradeSubTab, setGradeSubTab] = useState('gradebook');
   const [pendingLeave, setPendingLeave] = useState(null);
   // STUDIO: materials persist in the shell so they survive app switching.
   const [studioLibrary, setStudioLibrary] = useState([]);
   // PORTAL: stream posts + per-assignment submission states, lifted for tab-switching.
-  const [portalPosts, setPortalPosts] = useState(() => {
-    const welcome = buildPost({
-      kind: 'teacher',
-      title: 'Welcome to the Portal',
-      meta: { period: 2, body: 'Check CLASSWORK for posted items. The stream is for questions, complaints, and memes (classroom-appropriate ones).' }
-    });
-    welcome.body = 'Check CLASSWORK for posted items. The stream is for questions, complaints, and memes (classroom-appropriate ones).';
-    const quizPost = buildPost({
-      kind: 'assignment',
-      title: 'Unit 1 Quiz',
-      meta: { period: 2, dueLabel: 'Day 2', points: 20, submission: 'paper', panic: 'MOD' }
-    });
-    quizPost.body = assignmentPostBody({ title: 'Unit 1 Quiz', kindLabel: 'QUIZ', dueLabel: 'Day 2', points: 20 });
-    const firstComments = buildStudentComments({ students: null, panic: 'MOD', submission: 'paper' });
-    quizPost.comments = firstComments.map((comment) => ({ ...comment, id: `${comment.id}_a` }));
-    return [quizPost, welcome];
-  });
-  const [portalSubmissions, setPortalSubmissions] = useState(() => {
-    const seeded = {};
-    assignmentSeedList.forEach((assignment) => {
-      const meta = seedPortalMeta(assignment);
-      seeded[assignment.id] = {
-        archived: false,
-        statuses: simulateSubmissions({
-          students: periodStudents(assignment.period) || fallbackStudents,
-          assignmentTitle: assignment.title,
-          panic: meta.panic,
-          digital: meta.submission === 'digital',
-          gradingMode: meta.gradingMode
-        })
-      };
-    });
-    return seeded;
-  });
+  const [portalPosts, setPortalPosts] = useState([]);
+  const [portalSubmissions, setPortalSubmissions] = useState({});
   const ignoredComplaintsRef = useRef(0); // muted complaint streak → office email
   // Colorblind-safe (Okabe-Ito) palette toggle — color is never the only signal.
   const [cbSafe, setCbSafe] = useState(false);
-  const [threads, setThreads] = useState(() => {
-    // Seed 3 threads synchronously from offline fallbacks so the inbox is instant.
-    const pool = colleagues;
-    const picked = [];
-    const usedCategories = new Set();
-    for (const member of pool) {
-      const category = categoryForRole(member.role);
-      if (usedCategories.has(category)) continue;
-      usedCategories.add(category);
-      picked.push({ member, category });
-      if (picked.length === 3) break;
-    }
-    return picked.map(({ member }, index) =>
-      createThread(member, buildFallbackEmail(member, CLOCK), index, CLOCK.day)
-    );
-  });
+  // EMAIL — DAY 1: an empty inbox. Every email is earned by gameplay (an
+  // extreme STUDIO push, wasted blank sheets, attendance/policy triggers, or
+  // the Daily Bell Loop) — never seeded.
+  const [threads, setThreads] = useState([]);
 
   const unreadCount = useMemo(
     () => threads.filter((thread) => thread.unread && !thread.archived).length,
@@ -376,6 +269,23 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     return () => window.clearTimeout(timeoutId);
   }, [toast]);
 
+  // NEW GAME CLEAN SLATE: the console keeps all state in React (nothing persists
+  // today), but any legacy keys saved under the console prefix are stripped on
+  // boot so an old test session can never bleed into a fresh run.
+  useEffect(() => {
+    const prefix = 'retro-console:';
+    try {
+      Object.keys(window.localStorage || {})
+        .filter((key) => key.startsWith(prefix))
+        .forEach((key) => window.localStorage.removeItem(key));
+    } catch { /* blocked storage = already isolated per session */ }
+    try {
+      Object.keys(window.sessionStorage || {})
+        .filter((key) => key.startsWith(prefix))
+        .forEach((key) => window.sessionStorage.removeItem(key));
+    } catch { /* blocked storage = already isolated per session */ }
+  }, []);
+
   const handleMarks = useCallback((period, studentId, patch) => {
     setAttendance((current) => ({
       ...current,
@@ -407,10 +317,15 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     });
   }, [periodStudents]);
 
-  // A subtle dock dot while any teaching period still has unposted attendance.
+  // A subtle dock dot ONLY for teaching periods the day has already moved past
+  // without posted roll call — Day 1 P1 boots with no stale warning.
   const attendancePending = useMemo(
-    () => schedule.some((entry) => entry.teaching && !attendance.posted[entry.period]),
-    [schedule, attendance.posted]
+    () => schedule.some((entry) => (
+      entry.teaching
+      && entry.period < clock.period
+      && !attendance.posted[entry.period]
+    )),
+    [schedule, attendance.posted, clock.period]
   );
 
   // PORTAL dock badge: unread student comments + unreviewed flagged submissions.

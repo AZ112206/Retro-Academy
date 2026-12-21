@@ -136,7 +136,11 @@ export default function InboxTab({
           </button>
         ))}
         {visibleThreads.length === 0 && (
-          <div style={styles.emptyPane}>NOTHING HERE</div>
+          <div style={styles.emptyPane}>
+            {threads.length === 0
+              ? 'INBOX ZERO — EMAILS ARRIVE WHEN GAMEPLAY EARNS THEM.'
+              : 'NOTHING HERE'}
+          </div>
         )}
       </div>
 

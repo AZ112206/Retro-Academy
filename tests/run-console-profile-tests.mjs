@@ -1,12 +1,10 @@
 // run-console-profile-tests.mjs — tests for the Teacher Set Up → console bridge:
-// contract schedule derivation, deterministic per-period rosters, per-subject
-// seed assignments + syllabus defaults.
+// contract schedule derivation, deterministic per-period rosters, syllabus defaults.
 // Run with: node tests/run-console-profile-tests.mjs
 
 import assert from 'node:assert/strict';
 import {
   deriveConsoleProfile,
-  buildSeedAssignmentsForPeriod,
   buildInitialSyllabusFor,
   schoolHeaderFromType
 } from '../src/Game play/High School game play/Main console/consoleProfile.js';
@@ -111,25 +109,8 @@ test('subjects: per-period subject keys drive studio layouts', () => {
 });
 
 // ---------------------------------------------------------------------------
-// seed assignments + syllabi per subject
+// syllabi per subject
 // ---------------------------------------------------------------------------
-
-test('seed assignments: real course names + subject-exclusive categories', () => {
-  const apHistory = buildSeedAssignmentsForPeriod({ period: 1, label: 'P1 - AP History', courseName: 'AP History' }, 0);
-  assert.ok(apHistory.length >= 2 && apHistory.length <= 3);
-  apHistory.forEach((assignment) => {
-    assert.ok(assignment.title.includes('AP History'), `title mentions the real course: ${assignment.title}`);
-    assert.equal(assignment.period, 1);
-  });
-  const algebra = buildSeedAssignmentsForPeriod({ period: 2, label: 'P2 - Algebra I', courseName: 'Algebra I' }, 0);
-  const algebraCategories = algebra.map((assignment) => assignment.category);
-  assert.ok(algebraCategories.some((c) => /problem|quiz|homework/i.test(c)), 'math seeds problem/quiz/HW');
-  const chem = buildSeedAssignmentsForPeriod({ period: 3, label: 'P3 - Chemistry', courseName: 'Chemistry' }, 0);
-  assert.ok(chem.some((assignment) => assignment.category === 'Lab Reports'), 'chem seeds a lab report');
-  assert.ok(chem.every((assignment) => assignment.category !== 'Conjugation Drills'), 'no conjugation drills in chemistry!');
-  const spanish = buildSeedAssignmentsForPeriod({ period: 4, label: 'P4 - Spanish II', courseName: 'Spanish II' }, 0);
-  assert.ok(spanish.some((assignment) => assignment.category === 'Translations' || assignment.category === 'Conjugation Drills'));
-});
 
 test('syllabus defaults: subject-exclusive weights per course', () => {
   const chem = buildInitialSyllabusFor({ courseName: 'Chemistry' });

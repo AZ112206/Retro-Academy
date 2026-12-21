@@ -165,6 +165,24 @@ export function computeClassStats({ students, grades, assignments, syllabus, qua
   };
 }
 
+// DAY 1 CLEAN SLATE: a course with no graded work shows a 100% (A) standing —
+// everyone starts the semester at 100 until the teacher creates and grades work.
+// `hasNoWork` = the course has zero graded assignments; the engine returns
+// percent: null for that case, the UI stands in for it.
+export function standinGradeFor(hasNoWork, grade) {
+  if (hasNoWork) {
+    return { percent: 100, letter: 'A', breakdown: [], noWork: true };
+  }
+  return grade || { percent: null, letter: '—' };
+}
+
+export function standinClassStatsFor(hasNoWork, stats) {
+  if (hasNoWork) {
+    return { average: 100, passingRate: 100, failingCount: 0, gradedCount: 0, noWork: true };
+  }
+  return stats;
+}
+
 // Heuristic readout: what does this syllabus do to the classroom climate?
 // Every meter reacts to the category weights (averaged across the four quarters)
 // AND to the full A+..F cutoff ladder — including custom/renamed categories, which

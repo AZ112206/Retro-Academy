@@ -4,7 +4,7 @@
 
 import { useMemo, useState } from 'react';
 import SyllabusMaker from './SyllabusMaker';
-import { computeClassStats, computeStudentGrade, letterColor, weightFor } from './gradeCalculations';
+import { computeClassStats, computeStudentGrade, letterColor, standinClassStatsFor, standinGradeFor, weightFor } from './gradeCalculations';
 import { subjectKeyFromCourse } from '../studio/courseModel';
 
 const W100 = { 1: 100, 2: 100, 3: 100, 4: 100 };
@@ -40,21 +40,30 @@ export default function GradebookTab({
   );
   const periodAssignments = classAssignments;
 
+  // DAY 1 CLEAN SLATE: a course with no graded assignments shows everyone at
+  // 100% (A) — until the teacher creates and grades real work.
+  const hasNoWork = periodAssignments.length === 0;
+
   // Grades are computed per quarter — the quarter follows the visible assignments.
   const quarter = periodAssignments[0] ? Number(periodAssignments[0].quarter) || 1 : 1;
 
   const classStats = useMemo(
-    () => computeClassStats({ students, grades, assignments: classAssignments, syllabus, quarter }),
-    [students, grades, classAssignments, syllabus, quarter]
+    () => standinClassStatsFor(
+      hasNoWork,
+      computeClassStats({ students, grades, assignments: classAssignments, syllabus, quarter })
+    ),
+    [hasNoWork, students, grades, classAssignments, syllabus, quarter]
   );
 
   const studentGrades = useMemo(() => {
     const map = {};
     students.forEach((student) => {
-      map[student.id] = computeStudentGrade({ studentId: student.id, grades, assignments: classAssignments, syllabus, quarter });
+      map[student.id] = standinGradeFor(hasNoWork, computeStudentGrade({
+        studentId: student.id, grades, assignments: classAssignments, syllabus, quarter
+      }));
     });
     return map;
-  }, [students, grades, classAssignments, syllabus, quarter]);
+  }, [hasNoWork, students, grades, classAssignments, syllabus, quarter]);
 
   // Student-detail view: the class's assignments grouped by category, ordered
   // by the published syllabus's category order (unknown categories appended).
@@ -258,12 +267,14 @@ export default function GradebookTab({
           periodLabel={schedule.find((entry) => entry.period === period)?.label || `P${period}`}
           subjectKey={subjectKeyFromCourse(schedule.find((entry) => entry.period === period)?.label || '')}
         />
-      ) : periodAssignments.length === 0 ? (
-        <div style={styles.emptyPane}>
-          NO ASSIGNMENTS FOR THIS CLASS
-          <div style={styles.emptySub}>NOTHING POSTED YET — PUSH MATERIALS FROM THE STUDIO APP OR POST AN ITEM IN THE PORTAL.</div>
-        </div>
-      ) : view === 'matrix' ? (
+      ) : (
+        <>
+          {hasNoWork && (
+            <div style={styles.dayOneBanner}>
+              DAY 1 CLEAN SLATE — NO GRADED WORK YET &middot; EVERYONE STANDS AT 100% (A)
+            </div>
+          )}
+          {view === 'matrix' ? (
         /* ------------------------------------------------------------ MATRIX */
         <div className="no-scrollbar" style={styles.sheet}>
           <div style={styles.rowHeader}>
@@ -483,7 +494,9 @@ export default function GradebookTab({
                   {lastFirst(student.name)}
                   <span style={styles.studentId}>#{studentNumber(student.id)}</span>
                 </span>
-                <span style={styles.studentListGraded}>{gradedCount}/{periodAssignments.length} GRADED</span>
+                <span style={styles.studentListGraded}>
+                  {hasNoWork ? 'NO WORK YET' : `${gradedCount}/${periodAssignments.length} GRADED`}
+                </span>
                 <span style={{ ...styles.studentListPct, color: letter }}>
                   {grade?.percent === null || grade?.percent === undefined ? '—' : `${grade.percent.toFixed(1)}%`}
                 </span>
@@ -493,6 +506,8 @@ export default function GradebookTab({
             );
           })}
         </div>
+          )}
+        </>
       )}
     </div>
   );
@@ -700,6 +715,15 @@ const styles = {
     color: '#333',
     fontSize: '0.62rem',
     letterSpacing: '1px'
+  },
+  dayOneBanner: {
+    padding: '8px 14px',
+    color: '#39FF14',
+    backgroundColor: 'rgba(57, 255, 20, 0.06)',
+    borderBottom: '1px solid #39FF1444',
+    fontSize: '0.64rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.5px'
   },
   rowHeader: {
     position: 'sticky',

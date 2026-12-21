@@ -12,6 +12,8 @@ import {
   letterColor,
   letterFor,
   normalizeCutoffs,
+  standinClassStatsFor,
+  standinGradeFor,
   totalWeight,
   weightFor
 } from '../src/Game play/High School game play/Main console/gradebook/gradeCalculations.js';
@@ -287,6 +289,42 @@ test('grades: class stats are computed per class scope', () => {
   // Quizzes-only data: 100%, 70%, 0% -> weighted avg (with only the 25% weight active) = 56.7
   assert.ok(Math.abs(stats.average - (100 + 70 + 0) / 3) < 0.01);
   assert.equal(stats.failingCount, 1); // only s3 falls below F cutoff
+});
+
+test('grades: a course with zero graded work stands in as 100% (A) for every student', () => {
+  // The engine contract: nothing graded in the course -> the raw grade is null,
+  // never 0% or NaN — the UI maps that null to the Day 1 stand-in.
+  const emptyGrade = computeStudentGrade({
+    studentId: 's1',
+    grades: {},
+    assignments: [], // no graded assignments in this course yet
+    syllabus: baselineSyllabus,
+    quarter: 1
+  });
+  assert.equal(emptyGrade.percent, null);
+
+  // The stand-in: everyone starts the semester at 100 until the teacher creates
+  // and grades real work.
+  const standin = standinGradeFor(true, emptyGrade);
+  assert.equal(standin.percent, 100);
+  assert.equal(standin.letter, 'A');
+  assert.equal(standin.noWork, true);
+  assert.ok(letterColor(standin.letter) !== letterColor('—'), 'the Day 1 letter is a real colored A');
+  // With work present, the raw grade passes through untouched — scores drive
+  // the grade from then on, not the stand-in.
+  const earned = computeStudentGrade({
+    studentId: 's1',
+    grades: { a: { s1: 9 } },
+    assignments: [{ id: 'a', category: 'Quizzes', maxPoints: 10, period: 2, quarter: 1 }],
+    syllabus: baselineSyllabus,
+    quarter: 1
+  });
+  assert.equal(standinGradeFor(false, earned).percent, earned.percent);
+  // Class stats get the same treatment: 100% avg / 100% passing / 0 failing on Day 1.
+  const standinStats = standinClassStatsFor(true, { average: null, passingRate: null, failingCount: 0, gradedCount: 0 });
+  assert.equal(standinStats.average, 100);
+  assert.equal(standinStats.passingRate, 100);
+  assert.equal(standinClassStatsFor(false, { average: 72, passingRate: 90, failingCount: 2, gradedCount: 10 }).average, 72);
 });
 
 // ---------------------------------------------------------------------------

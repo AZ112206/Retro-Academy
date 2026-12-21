@@ -14,37 +14,19 @@ const CODES = [
 const REASON_OPTIONS = ['—', 'Unexcused', 'Sick', 'Nurse', 'Guidance', 'Field Trip', 'Parent Note'];
 const CODE_COLOR = Object.fromEntries(CODES.map((c) => [c.code, c.color]));
 
-// Deterministic 5-day history per student, seeded from their id so dots never flicker.
-function hashSeed(value) {
+// DAY 1 CLEAN SLATE: no student carries a fabricated attendance history into a
+// new game — the 5-day pattern starts as five unmarked slots and only fills
+// with real, posted roll calls as the days happen.
+const EMPTY_HISTORY = [null, null, null, null, null];
+
+function studentNumber(studentId) {
   let hash = 2166136261;
-  const text = String(value);
+  const text = String(studentId);
   for (let index = 0; index < text.length; index += 1) {
     hash ^= text.charCodeAt(index);
     hash = Math.imul(hash, 16777619);
   }
-  return hash >>> 0;
-}
-
-function buildHistory(studentId) {
-  let state = hashSeed(studentId) || 1;
-  const nextRandom = () => {
-    state = (state + 0x6D2B79F5) | 0;
-    let value = Math.imul(state ^ (state >>> 15), 1 | state);
-    value ^= value + Math.imul(value ^ (value >>> 7), 61 | value);
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
-  return Array.from({ length: 5 }, () => {
-    const roll = nextRandom();
-    if (roll < 0.62) return 'P';
-    if (roll < 0.72) return 'A';
-    if (roll < 0.85) return 'T';
-    if (roll < 0.93) return 'E';
-    return 'D';
-  });
-}
-
-function studentNumber(studentId) {
-  return String(Math.abs(hashSeed(studentId)) % 30000 + 10000);
+  return String((hash >>> 0) % 30000 + 10000);
 }
 
 const lastFirst = (fullName) => {
@@ -204,7 +186,6 @@ export default function AttendanceTab({
           </div>
           {students.map((student) => {
             const mark = periodMarks[student.id] || {};
-            const history = buildHistory(student.id);
             return (
               <div key={student.id}>
                 <div style={{ ...styles.row, ...(mark.code === 'A' ? styles.rowAbsent : {}) }}>
@@ -236,7 +217,7 @@ export default function AttendanceTab({
                     </button>
                   </span>
                   <span style={styles.colHistory}>
-                    <HistoryDots history={history} />
+                    <HistoryDots history={EMPTY_HISTORY} />
                   </span>
                 </div>
                 {noteEditor?.studentId === student.id && (
@@ -269,7 +250,7 @@ export default function AttendanceTab({
                   <CodePills marks={mark} onMark={markStudent} studentId={student.id} />
                 </div>
                 <div style={styles.cardFooter}>
-                  <HistoryDots history={buildHistory(student.id)} />
+                  <HistoryDots history={EMPTY_HISTORY} />
                   <button
                     style={{ ...styles.noteButton, ...(mark.note ? styles.noteSet : {}) }}
                     onClick={() => openNote(student)}
@@ -337,7 +318,10 @@ function HistoryDots({ history }) {
           key={index}
           style={{
             ...styles.historyDot,
-            backgroundColor: CODE_COLOR[code] || '#333',
+            // unmarked slot = hollow grey dot; real posted codes carry their color
+            ...(code === null
+              ? { backgroundColor: 'transparent', border: '1px solid #333' }
+              : { backgroundColor: CODE_COLOR[code] || '#333', border: 'none' }),
             opacity: code === 'D' ? 0.6 : 1
           }}
         />
