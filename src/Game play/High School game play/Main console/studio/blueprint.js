@@ -1,0 +1,222 @@
+// blueprint.js — the Assignment & Exam Spec Builder's pure telemetry engine.
+// From the granular spec (question counters, point weights, time, paper and
+// modifiers) it derives everything the CRT readout and the cross-app
+// consequences need: totals, pages, print cost, grading load, expected class
+// average, student panic level, stat deltas and which reactive email fires.
+// Deterministic and testable — no rendering, no state.
+
+export const SPEC_DEFAULTS = {
+  mc: 6,
+  mcChoices: 4,
+  tf: 4,
+  fill: 5,
+  frq: 2,
+  essay: 0,
+  bonus: 0,
+  timeLimit: 45,
+  doubleSided: false,
+  partialCredit: true,
+  guessingPenalty: false,
+  hiddenFrq: false,
+  points: { mc: 2, tf: 1, fill: 2, frq: 6, essay: 20, bonus: 2 }
+};
+
+// One table to rule the question types: caps, seconds-per-item, page weight,
+// and how much teacher soul each graded item eats.
+export const TYPE_META = {
+  mc:    { label: 'MCQ (MULTIPLE CHOICE)',   min: 0, max: 100, minPts: 1, maxPts: 10, minutes: 0.75, pageWeight: 0.09, sanity: 0.15, roman: 'I' },
+  tf:    { label: 'TRUE / FALSE',             min: 0, max: 50,  minPts: 1, maxPts: 5,  minutes: 0.5,  pageWeight: 0.06, sanity: 0.1,  roman: 'II' },
+  fill:  { label: 'FILL-IN-THE-BLANK / TERMS', min: 0, max: 40, minPts: 1, maxPts: 10, minutes: 1,    pageWeight: 0.09, sanity: 0.5,  roman: 'III' },
+  frq:   { label: 'FRQ (SHORT ANSWER)',       min: 0, max: 20,  minPts: 1, maxPts: 25, minutes: 3,    pageWeight: 0.24, sanity: 2.2,  roman: 'IV' },
+  essay: { label: 'ESSAYS / DBQs',            min: 0, max: 5,   minPts: 5, maxPts: 60, minutes: 15,   pageWeight: 0.75, sanity: 7,    roman: 'V' },
+  bonus: { label: 'BONUS / TRICK QUESTIONS', min: 0, max: 5,   minPts: 1, maxPts: 10, minutes: 1,    pageWeight: 0.08, sanity: 0.2,  roman: 'VI' }
+};
+
+export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
+const clampNumber = (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0));
+
+// A spec is safe for math even when freshly hand-built from presets.
+export function normalizeSpec(raw = {}) {
+  const spec = { ...SPEC_DEFAULTS, ...raw };
+  spec.points = { ...SPEC_DEFAULTS.points, ...(raw.points || {}) };
+  Object.keys(TYPE_META).forEach((type) => {
+    const meta = TYPE_META[type];
+    spec[type] = clampNumber(spec[type], meta.min, meta.max);
+    spec.points[type] = clampNumber(spec.points[type], meta.minPts, meta.maxPts);
+  });
+  spec.mcChoices = [2, 4, 5, 6].includes(Number(spec.mcChoices)) ? Number(spec.mcChoices) : 4;
+  spec.timeLimit = clampNumber(spec.timeLimit, 5, 180);
+  spec.doubleSided = Boolean(spec.doubleSided);
+  spec.partialCredit = Boolean(spec.partialCredit);
+  spec.guessingPenalty = Boolean(spec.guessingPenalty);
+  spec.hiddenFrq = Boolean(spec.hiddenFrq);
+  if (spec.hiddenFrq) spec.frq = clampNumber(spec.frq, 1, TYPE_META.frq.max);
+  else spec.frq = clampNumber(spec.frq, 0, TYPE_META.frq.max);
+  return spec;
+}
+
+/** Total graded items (the hidden back-page FRQ counts too). */
+export function countItems(spec) {
+  const s = normalizeSpec(spec);
+  return s.mc + s.tf + s.fill + s.frq + s.essay + s.bonus + (s.hiddenFrq ? 1 : 0);
+}
+
+/** Live TOTAL PTS — every type's count x point weight, hidden FRQ included. */
+export function totalPoints(spec) {
+  const s = normalizeSpec(spec);
+  const hidden = s.hiddenFrq ? s.points.frq : 0;
+  return s.mc * s.points.mc + s.tf * s.points.tf + s.fill * s.points.fill
+    + s.frq * s.points.frq + s.essay * s.points.essay + s.bonus * s.points.bonus + hidden;
+}
+
+export function minutesNeeded(spec) {
+  const s = normalizeSpec(spec);
+  const hidden = s.hiddenFrq ? TYPE_META.frq.minutes : 0;
+  return Math.ceil(
+    5 + s.mc * TYPE_META.mc.minutes + s.tf * TYPE_META.tf.minutes + s.fill * TYPE_META.fill.minutes
+    + s.frq * TYPE_META.frq.minutes + s.essay * TYPE_META.essay.minutes + s.bonus * TYPE_META.bonus.minutes
+    + hidden
+  );
+}
+
+/** Pages of physical paper the sheet becomes. */
+export function estimatePages(spec) {
+  const s = normalizeSpec(spec);
+  const pages = 0.6 /* header + name strip */
+    + s.mc * TYPE_META.mc.pageWeight * (s.mcChoices >= 5 ? 1.2 : 1)
+    + s.tf * TYPE_META.tf.pageWeight
+    + s.fill * TYPE_META.fill.pageWeight
+    + s.frq * TYPE_META.frq.pageWeight
+    + s.essay * TYPE_META.essay.pageWeight
+    + s.bonus * TYPE_META.bonus.pageWeight
+    + (s.hiddenFrq ? 0.4 : 0);
+  return Math.max(1, Math.ceil(pages));
+}
+
+/** PRINT COST ($) — pages x copies x sheet price from the department budget. */
+export function printCost(spec, { students = 22, doubleSided = null } = {}) {
+  const s = normalizeSpec(spec);
+  const sides = doubleSided === null ? s.doubleSided : doubleSided;
+  const sheet = sides ? 0.045 : 0.07; // double-sided prints two pages per sheet
+  const cost = estimatePages(s) * students * sheet * (sides ? 0.75 : 1);
+  return Math.round(cost * 100) / 100;
+}
+
+/** GRADING LOAD — sanity units the stack of papers will eat. */
+export function gradingLoad(spec) {
+  const s = normalizeSpec(spec);
+  const hidden = s.hiddenFrq ? TYPE_META.frq.sanity : 0;
+  const raw = s.mc * TYPE_META.mc.sanity + s.tf * TYPE_META.tf.sanity + s.fill * TYPE_META.fill.sanity
+    + s.frq * TYPE_META.frq.sanity + s.essay * TYPE_META.essay.sanity + s.bonus * TYPE_META.bonus.sanity + hidden;
+  return Math.round(raw);
+}
+
+/** How much time pressure the spec puts on the class (and the clock). */
+export function timePressure(spec) {
+  const s = normalizeSpec(spec);
+  const needed = minutesNeeded(s);
+  const ratio = s.timeLimit / Math.max(needed, 1);
+  if (ratio < 0.75) return { level: 'red', ratio, needed };   // not nearly enough time
+  if (ratio < 1.1) return { level: 'amber', ratio, needed };  // tight but fair-ish
+  if (ratio > 3) return { level: 'ok', ratio, needed, note: 'very lenient' };
+  return { level: 'ok', ratio, needed };
+}
+
+export function expectedAvg(spec, base = null) {
+  const s = normalizeSpec(spec);
+  const start = base === null ? 78 : base;
+  let avg = start;
+  // composition of the paper moves the class average on its own
+  const items = Math.max(1, countItems(s));
+  const essayShare = (s.essay + (s.hiddenFrq ? 1 : 0)) / items;
+  const frqShare = s.frq / items;
+  const tfShare = s.tf / items;
+  const bonusShare = s.bonus / items;
+  avg -= Math.round(essayShare * 22);       // real writing is where averages die
+  avg -= Math.round(frqShare * 12);
+  avg += Math.round(tfShare * 6);           // true/false is a gift
+  avg += Math.round(bonusShare * 8);
+  if (s.partialCredit) avg += 2;
+  if (s.guessingPenalty) avg -= 3;
+  if (s.points.mc >= 4 && s.mc >= 30) avg -= 2; // mega-MCQ with fat point values
+  if (items <= 3 && totalPoints(s) >= 50) avg += 18; // few questions, huge stakes
+  return Math.max(20, Math.min(108, Math.round(avg)));
+}
+
+export function panicLevel(telemetry) {
+  const { expectedAvg, timeNeeded, timeLimit, totalItems, guessingPenalty, pages } = telemetry;
+  let score = 0;
+  if (expectedAvg < 50) score += 3;
+  else if (expectedAvg < 62) score += 2;
+  else if (expectedAvg < 72) score += 1;
+  if (timeLimit < timeNeeded * 0.75) score += 2;
+  if (guessingPenalty) score += 1;
+  if (totalItems >= 45) score += 1;
+  if (pages >= 7) score += 1;
+  if (score >= 5) return 'CRITICAL';
+  if (score >= 3) return 'HIGH';
+  if (score >= 1) return 'MOD';
+  return 'LOW';
+}
+
+/**
+ * The full CRT telemetry readout, plus every cross-app consequence number.
+ * `controls` are the v2 tone controls (difficulty/vibe/openNote) that still
+ * shape tone; `base` lets a caller inject a pre-computed average.
+ */
+export function blueprintTelemetry(spec, controls = {}, { students = 22 } = {}) {
+  const s = normalizeSpec(spec);
+
+  // Reuse the v2 tone model where it still applies.
+  const tone = (controls.difficulty === 'easy' ? 9 : controls.difficulty === 'brutal' ? -14 : controls.difficulty === 'honors' ? -6 : 0)
+    + (controls.vibe === 'wall' ? -5 : controls.vibe === 'minimal' ? 3 : 0)
+    + (controls.openNote === 'allowed' ? 6 : 0);
+
+  const avg = expectedAvg(s, 78 + tone);
+  const pages = estimatePages(s);
+  const cost = printCost(s, { students });
+  const load = gradingLoad(s);
+  const pressure = timePressure(s);
+  const panic = panicLevel({
+    expectedAvg: avg,
+    timeNeeded: pressure.needed,
+    timeLimit: s.timeLimit,
+    totalItems: countItems(s),
+    guessingPenalty: s.guessingPenalty,
+    pages
+  });
+
+  const balanced = avg >= 62 && avg <= 92 && panic !== 'HIGH' && panic !== 'CRITICAL';
+  const adminDelta = panic === 'CRITICAL' ? -3 : balanced ? 2 : -1;
+  const inflated = avg >= 96 || (countItems(s) <= 3 && totalPoints(s) >= 50);
+  const deptDelta = inflated ? -2 : panic === 'CRITICAL' ? -2 : 1;
+
+  const sanityCost = Math.max(0, Math.round(load + (panic === 'CRITICAL' ? 6 : panic === 'HIGH' ? 3 : 0)));
+  const energyCost = Math.max(0, Math.round(load / 2 + pages / 3));
+
+  return {
+    totalItems: countItems(s),
+    totalPts: totalPoints(s),
+    pages,
+    printCost: cost,
+    gradingLoad: load,
+    expectedAvg: avg,
+    panic,
+    timeNeeded: pressure.needed,
+    timePressure: pressure.level,
+    adminDelta,
+    deptDelta,
+    sanityCost,
+    energyCost
+  };
+}
+
+/** Which reactive staff email should fire when this gets pushed? */
+export function emailTrigger(telemetry, spec) {
+  const s = normalizeSpec(spec);
+  if (telemetry.panic === 'HIGH' || telemetry.panic === 'CRITICAL') return 'panic';
+  if (printCost(s) > 9 || (s.doubleSided && printCost(s) > 6)) return 'copier';
+  if (telemetry.expectedAvg >= 96 || (countItems(s) <= 3 && totalPoints(s) >= 50)) return 'inflation';
+  return null;
+}

@@ -2,7 +2,7 @@
 // Mirrors the Gemini call pattern from src/components/aiService.js, with strict
 // JSON validation and offline fallbacks so the game works without an API key.
 
-const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+const API_KEY = import.meta.env?.VITE_GEMINI_API_KEY;
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
 
 const TONES = ['Supportive', 'Strict / By the Book', 'Defer to Later', 'Push Back'];
@@ -236,6 +236,111 @@ const FALLBACK_EMAILS = {
     {
       category: 'Department', urgency: 'normal', subject: 'Your reserved project materials are ready',
       body: () => `The cart of primary-source sets and the documentary DVD you reserved for the unit project are on the pickup shelf under your name. They're due back the day after presentations — and the laminator is free this week if you need nameplates before then.`
+    }
+  ]
+};
+
+// ---------------------------------------------------------------------------
+// reactive assignment emails — STUDIO pushes fire in-character staff emails on
+// extreme thresholds (panic, grade inflation, copier chaos)
+// ---------------------------------------------------------------------------
+
+export function buildAssignmentEmail(staffMember, trigger, assignment = {}) {
+  const title = String(assignment.title || 'Your new assignment').slice(0, 40);
+  const pages = Number(assignment.pages) || 4;
+  const avg = Number(assignment.expectedAvg) || 60;
+  const role = roleKeyOf(staffMember);
+  const roleLower = String(staffMember?.role || '').toLowerCase();
+  const pool = (ASSIGNMENT_EMAILS[trigger] || []).filter((entry) => (
+    entry.roles.length === 0 || entry.roles.some((r) => r === role || roleLower.includes(r))
+  ));
+  const usable = pool.length ? pool : (ASSIGNMENT_EMAILS[trigger] || []);
+  if (!usable.length) return null;
+  const template = usable[Math.floor(Math.random() * usable.length)];
+  return {
+    subject: template.subject,
+    body: template.body({ first: firstOf(staffMember), title, pages, avg, ...assignment }),
+    urgency: template.urgency,
+    category: template.category
+  };
+}
+
+const ASSIGNMENT_EMAILS = {
+  panic: [
+    {
+      roles: ['counselor', 'nurse'], urgency: 'high', category: 'Counselor',
+      subject: 'Students from your class are in my office. All of them.',
+      body: ({ title, avg, pages }) => `I've had a steady stream of students since ${title} came back. They're describing it the way people describe weather events — "${pages} pages, guessing penalty, ${avg}% average" — and I can't triage fast enough. I'm not asking you to drop the rigor. I'm asking if we can at least put a review day on the calendar before round two. Please.`
+    },
+    {
+      roles: ['admin'], urgency: 'high', category: 'Admin',
+      subject: 'Phone calls are still coming in about your exam',
+      body: ({ title, avg, guessingPenalty }) => `Front office update: we logged ${4 + Math.floor(Math.random() * 5)} parent calls today, and every one of them leads with ${title}. If the class average really is projected around ${avg}%${guessingPenalty ? ', plus that guessing penalty' : ''}, we both know how the dinner conversation goes. Come by tomorrow and bring the unit plan. Not a disciplinary — a strategy meeting. Bring coffee.`
+    },
+    {
+      roles: ['teacher'], urgency: 'high', category: 'Department',
+      subject: 'Department head — we need to talk about that test',
+      body: ({ title, pages }) => `My students have adopted a siege mentality about ${title}. Three of them showed me the paper — ${pages} pages?? — and one asked, in all seriousness, if it counts for their GPA in real life. Your rigor is legendary, and I'm not telling you what to do. I'm telling you that at the next dept meeting, someone louder than me is going to tell you the same thing.`
+    }
+  ],
+  inflation: [
+    {
+      roles: ['admin'], urgency: 'normal', category: 'Admin',
+      subject: 'Rigor question — my door is open',
+      body: ({ title, avg }) => `I skimmed ${title} in the print queue. I have concerns, and they're the kind that gets asked at the board meeting: if the class is averaging ${avg}% with essentially no friction, are we measuring anything? I trust you, so I'm asking you to show me your work on this one before conferences. Two sentences in an email would ease my mind considerably.`
+    },
+    {
+      roles: ['teacher'], urgency: 'normal', category: 'Department',
+      subject: 'So this popped up in the copier log',
+      body: ({ title, avg }) => `Not to start anything: the copier log shows ${title} and the kids are talking about how light it was. If they're walking out at ${avg}% average with full points and no essay, my students are going to notice our two classes don't live in the same reality. Want to compare pacing? I'll trade you my rubric for your free evening.`
+    }
+  ],
+  copier: [
+    {
+      roles: ['custodian'], urgency: 'high', category: 'Department',
+      subject: 'Toner. Toner is gone. YOUR toner.',
+      body: ({ title, pages }) => `I watched the copier try to digest ${title} for the third time this week. It's a ${pages}-page job, and it pulls double-sided every run, which means jams, which means Tuesday now belongs to the copier. Please print in two batches. I'm begging. I've already named the jammed sheet "Kevin" and I'd like Kevin to be the last one.`
+    },
+    {
+      roles: ['admin'], urgency: 'normal', category: 'Admin',
+      subject: 'Print budget flag — your department is trending hot',
+      body: ({ title, pages }) => `Quick flag: the print accounting shows ${title} as a ${pages}-page run across full rosters, and this isn't the first one. I'm not telling you to stop making materials — good ones, anyway. I'm asking you to double-check double-sided and consider posting one of these digitally before the toner requisition lands on my desk.`
+    }
+  ],
+  budget: [
+    {
+      roles: ['admin'], urgency: 'high', category: 'Admin',
+      subject: 'The department budget just made a sound I did not like',
+      body: ({ title, bustedBudget }) => `Accounting flagged the supply account after ${title}. ${bustedBudget ? 'It went NEGATIVE. Negative, as in we owe the paper company.' : 'It is very, very close to dust.'} Your materials are good — nobody is debating that — but next requisition gets a meeting, and those meetings involve the word "recycling." Please see me before the next print run.`
+    },
+    {
+      roles: ['teacher'], urgency: 'normal', category: 'Department',
+      subject: 'Supply closet: we are rationing now',
+      body: ({ title }) => `Department head here. The supply order came back short — apparently one of your print runs, ${title}, is why. I put the colored paper under lock and the good toner behind the custodian's counter. This is not a punishment, it is just where we are now.`
+    }
+  ],
+  cheating: [
+    {
+      roles: ['admin'], urgency: 'high', category: 'Admin',
+      subject: 'Academic integrity referral — let us handle it cleanly',
+      body: ({ studentName, title }) => `Thanks for the referral on ${studentName || 'the student'} (${title || 'the flagged submission'}). I'll pull the file history and call the guardian before it becomes a hallway spectacle. Keep the original in the portal, don't confront during class, and document everything else in one sentence. The paperwork is annoying; the paperwork is also why you're safe.`
+    },
+    {
+      roles: ['counselor'], urgency: 'normal', category: 'Counselor',
+      subject: 'A heads-up before the integrity meeting',
+      body: ({ studentName }) => `${studentName || 'This student'} is on my list this quarter for "performance collapse" — two late nights, one family thing they won't name. Your copy-paste flag might be laziness, or it might be drowning. I'd like to be in the meeting when you decide consequences, not after. They did the work SOMEHOW. That part matters to me.`
+    }
+  ],
+  brokeLink: [
+    {
+      roles: ['admin'], urgency: 'normal', category: 'Admin',
+      subject: 'Your portal item is generating complaints',
+      body: ({ title }) => `The office got ${3 + Math.floor(Math.random() * 4)} more calls about ${title} — broken links, missing files, one very determined parent who printed the error page. We know the portal is held together with hope, but before the emails reach a school board member's cousin: could you re-post the attachment? Ten minutes, and the day gets quieter for everyone.`
+    },
+    {
+      roles: ['counselor'], urgency: 'normal', category: 'Counselor',
+      subject: 'Students are stressed about the portal, not the work',
+      body: ({ title }) => `Half the check-ins at my window today circled back to ${title} and the portal being down. The anxiety is about TURNING IT IN, about the actual content. If it's easier: open a 24-hour grace window and say the portal ate it. That sentence has rescued more GPAs than my entire counseling credential.`
     }
   ]
 };

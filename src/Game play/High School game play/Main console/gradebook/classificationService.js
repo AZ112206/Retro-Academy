@@ -9,7 +9,7 @@ import { fuzzyCategoryClass } from './gradeCalculations';
 
 const labelCache = new Map();
 
-function stripCodeFences(text) {
+export function stripCodeFences(text) {
   return String(text ?? '').replace(/```json/gi, '').replace(/```/g, '').trim();
 }
 
@@ -83,3 +83,4 @@ export async function classifyCategoryLabel(label) {
   labelCache.set(key, result);
   return result;
 }
+

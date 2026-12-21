@@ -55,6 +55,7 @@ const roundAll = (impact) => ({
   rigor: Math.round(impact.rigor),
   morale: Math.round(impact.morale),
   parentRisk: Math.round(impact.parentRisk),
+  failureRisk: Math.round(impact.failureRisk),
   adminScrutiny: Math.round(impact.adminScrutiny)
 });
 
@@ -169,6 +170,25 @@ test('impact: lenient ladder flags grade inflation', () => {
   });
   const impact = evaluateSyllabusImpact(lenient);
   assert.ok(impact.flags.includes('GRADE INFLATION RISK'));
+});
+
+test('failure risk: reacts to high-stakes wording and the ladder', () => {
+  const heavy = JSON.parse(JSON.stringify(baselineSyllabus));
+  heavy.categories[3].label = 'Final Exams'; // quiz weight (25x0.7) becomes final tier (25x1.0)
+  heavy.categories[3].weights = weights(35); // also heavier
+  heavy.categories[2].weights = weights(10); // homework 20 -> 10 keeps total 100
+  heavy.categories[0].weights = weights(5);  // attendance relief reduced
+  const heavyImpact = evaluateSyllabusImpact(heavy);
+  const baselineImpact = evaluateSyllabusImpact(baselineSyllabus);
+  assert.ok(heavyImpact.failureRisk > baselineImpact.failureRisk,
+    `stakes + ladder should raise failure risk, ${baselineImpact.failureRisk.toFixed(0)} -> ${heavyImpact.failureRisk.toFixed(0)}`);
+
+  const softened = JSON.parse(JSON.stringify(baselineSyllabus));
+  softened.categories[1].weights = weights(45); // participation up
+  softened.categories[3].weights = weights(10); // quizzes down
+  softened.categories[4].weights = weights(10); // exams down
+  assert.ok(evaluateSyllabusImpact(softened).failureRisk < baselineImpact.failureRisk,
+    'soft categories should lower failure risk');
 });
 
 test('impact: per-quarter weights are averaged, off-quarter weights are flagged', () => {

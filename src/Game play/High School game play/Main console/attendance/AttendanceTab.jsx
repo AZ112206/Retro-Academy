@@ -162,6 +162,21 @@ export default function AttendanceTab({
         </div>
       </div>
 
+      {/* Attendance code key */}
+      <div style={styles.legend}>
+        <span style={styles.legendLabel}>KEY</span>
+        {CODES.map(({ code, label, color }) => (
+          <span key={code} style={styles.legendEntry}>
+            <span style={{ ...styles.legendCode, color, borderColor: `${color}66` }}>{code}</span>
+            <span style={styles.legendName}>{label}</span>
+          </span>
+        ))}
+        <span style={styles.legendEntry}>
+          <span style={{ ...styles.legendCode, color: '#777', borderColor: '#3a3a3a' }}>&mdash;</span>
+          <span style={styles.legendName}>UNMARKED</span>
+        </span>
+      </div>
+
       {/* Secondary bar */}
       <div style={styles.subBar}>
         <span style={styles.rosterMeta}>
@@ -454,6 +469,43 @@ const styles = {
     padding: '9px 18px',
     cursor: 'pointer',
     boxShadow: '0 3px #24a10e'
+  },
+  legend: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '14px',
+    flexWrap: 'wrap',
+    padding: '6px 14px',
+    borderBottom: '1px solid #1f1f1f',
+    backgroundColor: '#0e0e0e'
+  },
+  legendLabel: {
+    color: '#5e6e5e',
+    fontSize: '0.6rem',
+    fontWeight: 'bold',
+    letterSpacing: '2px'
+  },
+  legendEntry: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '5px'
+  },
+  legendCode: {
+    display: 'inline-block',
+    width: '18px',
+    height: '18px',
+    lineHeight: '16px',
+    textAlign: 'center',
+    fontSize: '0.64rem',
+    fontWeight: 'bold',
+    border: '1px solid',
+    borderRadius: '999px',
+    backgroundColor: '#0d0d0d'
+  },
+  legendName: {
+    color: '#9a9a9a',
+    fontSize: '0.62rem',
+    letterSpacing: '0.5px'
   },
   subBar: {
     display: 'flex',

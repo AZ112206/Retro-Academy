@@ -384,7 +384,8 @@ export default function SyllabusMaker({
             )}
             <ImpactMeter label="RIGOR" value={impact.rigor} color="#ff9f43" />
             <ImpactMeter label="STUDENT MORALE" value={impact.morale} color="#39FF14" />
-            <ImpactMeter label="PARENT RISK" value={impact.parentRisk} color="#ff5a5a" />
+            <ImpactMeter label="FAILURE RISK" value={impact.failureRisk} color="#ff5a5a" />
+            <ImpactMeter label="PARENT RISK" value={impact.parentRisk} color="#f6d365" />
             <ImpactMeter label="ADMIN SCRUTINY" value={impact.adminScrutiny} color="#00FFFF" />
             <div style={styles.flagRow}>
               {impact.flags.map((flag) => (

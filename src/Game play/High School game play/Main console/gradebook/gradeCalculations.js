@@ -242,6 +242,30 @@ export function getLabelClassOverride(label) {
   return labelClassOverrides.get(String(label || '').toLowerCase()) || null;
 }
 
+// High-stakes wording tiers: what a category is called sets how much it raises rigor.
+// Finals/midterms count the most, then exams/tests, then quizzes, then ordinary
+// graded work; bonus/remake-style work barely counts; effort categories relieve.
+const STAKES_TIERS = [
+  { match: /final|midterm|benchmark|regents|state assessment/i, factor: 1 },
+  { match: /exam|exams|\btests?\b|assessment|assessments/i, factor: 0.9 },
+  { match: /quiz|quizzes|quizes|checkpoint/i, factor: 0.7 },
+  { match: /extra credit|extracredit|xtra credit|\bec\b|bonus|retake|redo/i, factor: 0.2 }
+];
+const STANDARD_STAKES = 0.5;
+
+// Returns a 0..1 stakes factor, or the string 'soft' when the category relieves rigor.
+export function stakesFactorForCategory(cat) {
+  const override = getLabelClassOverride(cat.label);
+  if (override === 'hard') return 0.85;
+  if (override === 'soft') return 'soft';
+  const label = String(cat.label || '').toLowerCase();
+  for (const tier of STAKES_TIERS) {
+    if (tier.match.test(label)) return tier.factor;
+  }
+  if (SOFT_CATEGORY_RE.test(label)) return 'soft';
+  return STANDARD_STAKES;
+}
+
 function classifyCategory(label) {
   const override = getLabelClassOverride(label);
   if (override) return override;
@@ -261,9 +285,15 @@ export function evaluateSyllabusImpact(syllabus) {
   const scale = normalizeCutoffs(syllabus?.cutoffs);
   const policies = syllabus?.policies || { lateWork: 'none', dropLowest: 0 };
 
-  const hardWeight = weightOfClass('hard');
-  const midWeight = weightOfClass('mid');
   const softWeight = weightOfClass('soft');
+  // Stakes-scaled load: finals count 1.0, exams 0.9, quizzes 0.7, standard 0.5,
+  // bonus-style 0.2 — so high-stakes wording genuinely drives rigor upward.
+  const stakesLoad = QUARTERS.reduce(
+    (sum, q) => sum + categories.reduce((catSum, cat) => {
+      const factor = stakesFactorForCategory(cat);
+      return catSum + (factor === 'soft' ? 0 : weightFor(cat, q) * factor);
+    }, 0), 0
+  ) / QUARTERS.length;
   // Average drift of the letter ladder from the traditional 97/93/90..60 scale.
   const scoreRows = LETTER_ROWS.filter((row) => row.letter !== 'F');
   const ladderShift = scoreRows.reduce(
@@ -275,13 +305,12 @@ export function evaluateSyllabusImpact(syllabus) {
   const drops = Number(policies.dropLowest) || 0;
 
   const rigor = clamp(
-    20
-    + hardWeight * 0.8
-    + midWeight * 0.35
+    15
+    + stakesLoad * 0.95
     + ladderShift * 8
     + lateSeverity * 5
-    - softWeight * 0.5
-    - drops * 2,
+    - drops * 2
+    - softWeight * 0.4,
     0, 100
   );
   const morale = clamp(
@@ -289,22 +318,33 @@ export function evaluateSyllabusImpact(syllabus) {
     0, 100
   );
   const parentRisk = clamp(
-    Math.max(0, ladderShift) * 10 + lateSeverity * 5 + (hardWeight + midWeight) * 0.3 - drops * 6,
+    Math.max(0, ladderShift) * 10 + lateSeverity * 5 + stakesLoad * 0.3 - drops * 6,
+    0, 100
+  );
+  // Failure risk reacts to the stakes wording too: heavy exams/finals with a strict
+  // ladder and harsh late policy fail students fast; soft categories and drops soften it.
+  const failureRisk = clamp(
+    20
+    + Math.max(0, ladderShift) * 9
+    + stakesLoad * 0.35
+    + lateSeverity * 7
+    - drops * 5
+    - softWeight * 0.3,
     0, 100
   );
   const adminScrutiny = clamp(
-    Math.max(0, -ladderShift) * 10 + (100 - rigor) * 0.45,
+    Math.max(0, -ladderShift) * 10 + (100 - rigor) * 0.45 + Math.max(0, stakesLoad - 70) * 0.3,
     0, 100
   );
 
   const flags = [];
   if (ladderShift <= -4 || morale >= 85) flags.push('GRADE INFLATION RISK');
-  if (ladderShift >= 4 || scale.A >= 95) flags.push('HIGH FAILURE RISK');
+  if (ladderShift >= 4 || scale.A >= 95 || failureRisk >= 75) flags.push('HIGH FAILURE RISK');
   if (parentRisk >= 55) flags.push('PARENT COMPLAINT RISK');
   if (adminScrutiny >= 55) flags.push('ADMIN ATTENTION');
   const offQuarter = QUARTERS.find((q) => totalWeight(categories, q) !== 100);
   if (offQuarter) flags.push(`Q${offQuarter} WEIGHTS NOT 100%`);
   if (flags.length === 0) flags.push('BALANCED PROFILE');
 
-  return { rigor, morale, parentRisk, adminScrutiny, flags };
+  return { rigor, morale, parentRisk, failureRisk, adminScrutiny, flags };
 }

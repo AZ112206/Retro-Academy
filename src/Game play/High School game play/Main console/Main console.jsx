@@ -2,22 +2,28 @@
 // Owns shared state (email threads, vitals, clock, colleague pool) so future apps
 // (Attendance, Gradebook, Classroom Live, Planner) can plug into the dock without rewrites.
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import InboxTab from './email/InboxTab.jsx';
 import AttendanceTab from './attendance/AttendanceTab.jsx';
 import GradebookTab from './gradebook/GradebookTab.jsx';
+import StudioTab from './studio/StudioTab.jsx';
+import PortalTab from './portal/PortalTab.jsx';
 import { DEFAULT_SCHEDULE } from './attendance/schedule.js';
 import { generateFacultyRoster } from '../../../../services/staffGenerator.js';
 import { generateRoster } from '../../../../services/studentGenerator.js';
-import { buildFallbackEmail, generateColleagueEmail, generateColleagueReply } from './email/emailAIService.js';
+import { buildFallbackEmail, generateColleagueEmail, generateColleagueReply, buildAssignmentEmail } from './email/emailAIService.js';
 import { totalWeight, normalizeCutoffs, QUARTERS } from './gradebook/gradeCalculations';
+import {
+  buildStudentComments, buildPost, assignmentPostBody, reminderPostBody,
+  simulateSubmissions, countUnreadComplaints
+} from './portal/portalData.js';
 
 const APPS = [
   { key: 'email', label: 'EMAIL', sub: 'Inbox', available: true },
   { key: 'attendance', label: 'ATTENDANCE', sub: 'Rosters', available: true },
   { key: 'gradebook', label: 'GRADEBOOK', sub: 'Grades', available: true },
-  { key: 'classroom', label: 'CLASSROOM LIVE', sub: 'Students', available: false },
-  { key: 'planner', label: 'PLANNER', sub: 'Schedule', available: false }
+  { key: 'studio', label: 'STUDIO', sub: 'Assignments', available: true },
+  { key: 'portal', label: 'PORTAL', sub: 'LMS', available: true }
 ];
 
 const INITIAL_STATS = {
@@ -53,6 +59,26 @@ const SEED_ASSIGNMENTS = [
 ];
 
 const TEACHING_PERIODS = DEFAULT_SCHEDULE.filter((entry) => entry.teaching).map((entry) => entry.period);
+
+// PORTAL metadata for every assignment (seed + pushed) — drives LMS badges,
+// submission simulation and status chips.
+const SEED_PORTAL_META = {
+  Participation: { submission: 'paper', panic: 'LOW', expectedAvg: 92, gradingMode: 'completion' },
+  Quizzes: { submission: 'digital', panic: 'MOD', expectedAvg: 76, gradingMode: 'full' },
+  Exams: { submission: 'paper', panic: 'HIGH', expectedAvg: 68, gradingMode: 'full' },
+  Homework: { submission: 'paper', panic: 'LOW', expectedAvg: 86, gradingMode: 'spotcheck' },
+  Attendance: { submission: 'digital', panic: 'LOW', expectedAvg: 90, gradingMode: 'completion' }
+};
+
+function seedPortalMeta(assignment) {
+  const base = SEED_PORTAL_META[assignment.category] || SEED_PORTAL_META.Homework;
+  return {
+    ...base,
+    dueLabel: `Day ${assignment.day + 1}`,
+    sourceTool: base.gradingMode === 'full' ? 'quiz' : 'hw',
+    period: assignment.period
+  };
+}
 
 const buildInitialSyllabi = () => Object.fromEntries(
   TEACHING_PERIODS.map((period) => [period, JSON.parse(JSON.stringify(DEFAULT_SYLLABUS))])
@@ -142,6 +168,44 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const [grades, setGrades] = useState(() => buildSeedGrades(SEED_ASSIGNMENTS, students));
   const [gradeSubTab, setGradeSubTab] = useState('gradebook');
   const [pendingLeave, setPendingLeave] = useState(null);
+  // STUDIO: materials persist in the shell so they survive app switching.
+  const [studioLibrary, setStudioLibrary] = useState([]);
+  // PORTAL: stream posts + per-assignment submission states, lifted for tab-switching.
+  const [portalPosts, setPortalPosts] = useState(() => {
+    const welcome = buildPost({
+      kind: 'teacher',
+      title: 'Welcome to the Portal',
+      meta: { period: 2, body: 'Check CLASSWORK for posted items. The stream is for questions, complaints, and memes (classroom-appropriate ones).' }
+    });
+    welcome.body = 'Check CLASSWORK for posted items. The stream is for questions, complaints, and memes (classroom-appropriate ones).';
+    const quizPost = buildPost({
+      kind: 'assignment',
+      title: 'Unit 1 Quiz',
+      meta: { period: 2, dueLabel: 'Day 2', points: 20, submission: 'paper', panic: 'MOD' }
+    });
+    quizPost.body = assignmentPostBody({ title: 'Unit 1 Quiz', kindLabel: 'QUIZ', dueLabel: 'Day 2', points: 20 });
+    const firstComments = buildStudentComments({ students: null, panic: 'MOD', submission: 'paper' });
+    quizPost.comments = firstComments.map((comment) => ({ ...comment, id: `${comment.id}_a` }));
+    return [quizPost, welcome];
+  });
+  const [portalSubmissions, setPortalSubmissions] = useState(() => {
+    const seeded = {};
+    SEED_ASSIGNMENTS.forEach((assignment) => {
+      const meta = seedPortalMeta(assignment);
+      seeded[assignment.id] = {
+        archived: false,
+        statuses: simulateSubmissions({
+          students,
+          assignmentTitle: assignment.title,
+          panic: meta.panic,
+          digital: meta.submission === 'digital',
+          gradingMode: meta.gradingMode
+        })
+      };
+    });
+    return seeded;
+  });
+  const ignoredComplaintsRef = useRef(0); // muted complaint streak → office email
   const [threads, setThreads] = useState(() => {
     // Seed 3 threads synchronously from offline fallbacks so the inbox is instant.
     const pool = colleagues;
@@ -244,6 +308,22 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     () => DEFAULT_SCHEDULE.some((entry) => entry.teaching && !attendance.posted[entry.period]),
     [attendance.posted]
   );
+
+  // PORTAL dock badge: unread student comments + unreviewed flagged submissions.
+  const portalNotice = useMemo(() => {
+    let count = 0;
+    portalPosts.forEach((post) => {
+      (post.comments || []).forEach((comment) => {
+        if (comment.unread && !comment.mine) count += 1;
+      });
+    });
+    Object.values(portalSubmissions).forEach((entry) => {
+      Object.values(entry.statuses || {}).forEach((studentEntry) => {
+        if (studentEntry.status === 'FLAGGED' && studentEntry.flag && !studentEntry.reviewed) count += 1;
+      });
+    });
+    return count;
+  }, [portalPosts, portalSubmissions]);
 
   // --- Gradebook / syllabus wiring (per-class: everything keyed by the selected period) ---
   const activeSyllabus = syllabi[gradePeriod] || DEFAULT_SYLLABUS;
@@ -350,6 +430,324 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     });
     setToast(`ATTENDANCE SYNCED TO P${gradePeriod} — ${postedPeriods.length} POSTED PERIOD${postedPeriods.length === 1 ? '' : 'S'}`);
   }, [attendance.posted, attendance.marks, students, gradePeriod]);
+
+  // --- STUDIO wiring: saved library + pushing generated material into the gradebook ---
+  // Slides charge their print-handout run at SAVE (item.cost); paper tools charge at PUSH.
+  const handleSaveStudioItem = useCallback((item) => {
+    setStudioLibrary((current) => [item, ...current]);
+    const cost = Math.round(Number(item.cost || 0) * 100) / 100;
+    if (cost > 0) {
+      setStats((statCurrent) => ({ ...statCurrent, budget: Math.max(0, statCurrent.budget - cost) }));
+      setToast(`PRINT RUN CHARGED — -${cost.toFixed(2)} DEPT BUDGET`);
+    }
+  }, []);
+
+  const handleDeleteStudioItem = useCallback((itemId) => {
+    setStudioLibrary((current) => current.filter((item) => item.id !== itemId));
+  }, []);
+
+  // STUDIO PUSH — a generated assignment lands in the gradebook and the whole
+  // school reacts: budget, sanity/energy, admin/dept trust, and sometimes an
+  // urgent in-character email from the staff member who "heard about it".
+  const staffForTrigger = useCallback((trigger) => {
+    const wanted = {
+      panic: [/counselor/, /nurse/, /principal|dean/, /.*/],
+      inflation: [/principal|dean/, /department head|department/, /.*/],
+      copier: [/custodian|facilit|maintenance/, /secretary|office|reception/, /cafeteria|meal/, /principal|dean/, /.*/],
+      budget: [/secretary|office|reception/, /principal|dean/, /.*/],
+      cheating: [/assistant|vice|dean|principal/, /counselor/, /.*/],
+      brokeLink: [/counselor/, /librar|media/, /.*/]
+    }[trigger] || [/.*/];
+    for (const matcher of wanted) {
+      const found = colleagues.find((member) => matcher.test(String(member.role || '').toLowerCase()));
+      if (found) return found;
+    }
+    return colleagues[0] || null;
+  }, [colleagues]);
+
+  // A STUDIO push simultaneously creates the CLASSWORK entry, a STREAM
+  // announcement (with reactive student comments) and simulated SUBMISSIONS —
+  // the spec's panic + digital flag rates directly shape who misses it.
+  const ingestPortalPost = useCallback((assignment, { panic, submission, dueLabel, brokenLink }) => {
+    const post = buildPost({
+      kind: 'assignment',
+      title: assignment.title,
+      meta: {
+        period: assignment.period,
+        dueLabel,
+        points: assignment.maxPoints,
+        submission,
+        panic
+      }
+    });
+    post.body = assignmentPostBody({
+      title: assignment.title,
+      kindLabel: assignment.portal?.sourceTool === 'quiz' ? 'ASSIGNMENT' : 'CLASSWORK',
+      dueLabel,
+      points: assignment.maxPoints
+    });
+    post.comments = buildStudentComments({ students, panic, submission, brokenLink: Boolean(brokenLink) }).map((comment) => (
+      comment.complaint === 'brokenLink' ? { ...comment, body: `${comment.body} (the file is "${assignment.id.slice(-6)}.pdf")` } : comment
+    ));
+    setPortalPosts((current) => [post, ...current]);
+    setPortalSubmissions((current) => ({
+      ...current,
+      [assignment.id]: {
+        archived: false,
+        statuses: simulateSubmissions({
+          students,
+          assignmentTitle: assignment.title,
+          panic,
+          digital: submission === 'digital',
+          gradingMode: assignment.portal?.gradingMode || 'full'
+        })
+      }
+    }));
+  }, [students]);
+
+  const handlePushToGradebook = useCallback(({
+    title, category, maxPoints, period,
+    telemetry = null, trigger = null,
+    submission = 'paper', gradingMode = 'full', sourceTool = null
+  }) => {
+    const assignment = {
+      id: makeId('asg'),
+      title: String(title || 'Untitled Material').slice(0, 40),
+      category: String(category || 'Homework'),
+      maxPoints: Math.max(1, Math.round(Number(maxPoints) || 0)),
+      period: Number(period) || TEACHING_PERIODS[0],
+      day: CLOCK.day,
+      quarter: CLOCK.quarter,
+      portal: {
+        submission: submission === 'digital' ? 'digital' : 'paper',
+        panic: telemetry?.panic || 'LOW',
+        expectedAvg: Number.isFinite(Number(telemetry?.expectedAvg)) ? Number(telemetry.expectedAvg) : 78,
+        gradingMode,
+        sourceTool: sourceTool || 'hw',
+        dueLabel: 'next class'
+      }
+    };
+    setAssignments((current) => [...current, assignment]);
+    ingestPortalPost(assignment, {
+      panic: assignment.portal.panic,
+      submission: assignment.portal.submission,
+      dueLabel: assignment.portal.dueLabel,
+      brokenLink: sourceTool === 'handout' && Math.random() < 0.35
+    });
+
+    // --- budget + stat consequences (paper + ink/toner = telemetry.totalCost) ---
+    if (telemetry) {
+      const printCostValue = Math.round(Number(telemetry.totalCost ?? telemetry.printCost ?? 0) * 100) / 100;
+      setStats((statCurrent) => ({
+        sanity: clamp(statCurrent.sanity - (telemetry.sanityCost || 0), 0, 100),
+        energy: clamp(statCurrent.energy - (telemetry.energyCost || 0), 0, 100),
+        adminApproval: clamp(statCurrent.adminApproval + (telemetry.adminDelta || 0), 0, 100),
+        deptTrust: clamp(statCurrent.deptTrust + (telemetry.deptDelta || 0), 0, 100),
+        budget: Math.max(0, statCurrent.budget - printCostValue)
+      }));
+
+      const wasteEmail = trigger || (printCostValue > 18 ? 'copier' : null);
+      if (wasteEmail) {
+        const member = staffForTrigger(wasteEmail);
+        const email = member ? buildAssignmentEmail(member, wasteEmail, {
+          title: assignment.title,
+          pages: telemetry.pages,
+          expectedAvg: telemetry.expectedAvg,
+          guessingPenalty: Boolean(telemetry.guessingPenalty),
+          bustedBudget: Boolean(telemetry.overBudget)
+        }) : null;
+        if (member && email) {
+          const thread = createThread(member, email, CLOCK.period);
+          setThreads((current) => [thread, ...current]);
+          setToast(`PUSHED TO GRADEBOOK — -$${printCostValue.toFixed(2)} BUDGET, -${telemetry.sanityCost || 0} SANITY, +1 UNREAD: ${member.name.split(' ')[0].toUpperCase()} HAS OPINIONS`);
+        } else {
+          setToast(`PUSHED TO GRADEBOOK — -$${printCostValue.toFixed(2)} BUDGET, -${telemetry.sanityCost || 0} SANITY, -${telemetry.energyCost || 0} ENERGY`);
+        }
+      } else {
+        setToast(`PUSHED TO GRADEBOOK — P${assignment.period} / ${assignment.maxPoints} PTS · -$${printCostValue.toFixed(2)} BUDGET`);
+      }
+    } else {
+      setToast(`PUSHED TO GRADEBOOK — P${assignment.period} ${assignment.category.toUpperCase()}`);
+    }
+  }, [staffForTrigger, ingestPortalPost]);
+
+  // --- PORTAL handlers ---
+  const handlePortalPost = useCallback((text) => {
+    const post = buildPost({ kind: 'teacher', title: 'Announcement', meta: { period: gradePeriod } });
+    post.body = String(text || '').slice(0, 280);
+    post.comments = buildStudentComments({ students, panic: 'LOW', submission: 'paper', dueSoon: /quiz|due|test/i.test(post.body) });
+    setPortalPosts((current) => [post, ...current]);
+    setToast('POSTED TO STREAM');
+  }, [students, gradePeriod]);
+
+  const handlePortalCommentAction = useCallback((postId, commentId, action, payload = {}) => {
+    setPortalPosts((current) => current.map((post) => {
+      if (post.id !== postId) return post;
+      const comments = post.comments || [];
+      const target = comments.find((comment) => comment.id === commentId);
+      if (!target) return post;
+
+      if (action === 'reply') {
+        const text = String(payload.text || '').trim();
+        if (!text) return post;
+        return {
+          ...post,
+          comments: comments.map((comment) => (comment.id === commentId ? {
+            ...comment,
+            unread: false,
+            resolved: comment.complaint ? true : comment.resolved,
+            replies: [...(comment.replies || []), text.slice(0, 140)]
+          } : comment))
+        };
+      }
+
+      if (action === 'mute' || action === 'delete') {
+        // Muting/deleting a complaint counts as ignoring it — admin notices eventually.
+        if (target.complaint && action === 'mute') {
+          ignoredComplaintsRef.current += 1;
+          if (ignoredComplaintsRef.current >= 2) {
+            ignoredComplaintsRef.current = 0;
+            const member = staffForTrigger('brokeLink');
+            const email = member ? buildAssignmentEmail(member, 'brokeLink', {
+              title: 'the portal situation',
+              pages: countUnreadComplaints(portalPosts) + 3,
+              expectedAvg: null
+            }) : null;
+            if (email) {
+              const thread = createThread(member, email, CLOCK.period);
+              setThreads((current) => [thread, ...current]);
+              setToast('+1 UNREAD EMAIL — SOMEONE IN THE OFFICE NOTICED THE COMPLAINTS');
+            }
+          }
+        }
+        return { ...post, comments: comments.filter((comment) => comment.id !== commentId) };
+      }
+
+      if (action === 'grant' || action === 'fixLink') {
+        const replyText = action === 'grant'
+          ? 'EXTENSION GRANTED. Track meets are undefeated. New due date on the item.'
+          : 'LINK FIXED. The 2019 horse video remains, as tradition.';
+        return {
+          ...post,
+          comments: comments.map((comment) => (comment.id === commentId ? {
+            ...comment,
+            unread: false,
+            resolved: true,
+            replies: [...(comment.replies || []), replyText]
+          } : comment))
+        };
+      }
+      return post;
+    }));
+  }, [portalPosts, staffForTrigger]);
+
+  const handleSendReminder = useCallback((assignmentId) => {
+    const assignment = assignments.find((item) => item.id === assignmentId);
+    if (!assignment) return;
+    const post = buildPost({ kind: 'reminder', title: `REMINDER: ${assignment.title}`, meta: { period: assignment.period } });
+    post.body = reminderPostBody(assignment.title);
+    post.comments = buildStudentComments({ students, panic: 'LOW', submission: assignment.portal?.submission || 'paper' });
+    setPortalPosts((current) => [post, ...current]);
+    setToast('REMINDER POSTED TO STREAM');
+  }, [assignments, students]);
+
+  const handlePortalArchive = useCallback((assignmentId) => {
+    setPortalSubmissions((current) => ({
+      ...current,
+      [assignmentId]: { ...(current[assignmentId] || { statuses: {} }), archived: true }
+    }));
+    setToast('ARCHIVED — HIDDEN FROM CLASSWORK (STILL IN GRADEBOOK)');
+  }, []);
+
+  const handleSetSubmission = useCallback((assignmentId, studentId, patch) => {
+    setPortalSubmissions((current) => {
+      const entry = current[assignmentId] || { archived: false, statuses: {} };
+      const statuses = { ...entry.statuses };
+      const studentEntry = { ...(statuses[studentId] || { status: 'MISSING', score: null, flag: null, excuse: null, flaggedToAdmin: false }) };
+      const maxPoints = assignments.find((item) => item.id === assignmentId)?.maxPoints ?? 10;
+
+      if (patch.deductLate) {
+        const lateFactor = Math.max(1, Math.round(maxPoints * 0.1));
+        studentEntry.score = Math.max(0, (studentEntry.score ?? Math.round(maxPoints * 0.5)) - lateFactor);
+        studentEntry.status = 'LATE';
+      } else {
+        if (patch.status) studentEntry.status = patch.status;
+        if (patch.score !== undefined) studentEntry.score = patch.score;
+        if (patch.flaggedToAdmin !== undefined) studentEntry.flaggedToAdmin = patch.flaggedToAdmin;
+      }
+      studentEntry.reviewed = true;
+      statuses[studentId] = studentEntry;
+      return { ...current, [assignmentId]: { ...entry, statuses } };
+    });
+  }, [assignments]);
+
+  const handleApplyScores = useCallback((assignmentId, scores) => {
+    setPortalSubmissions((current) => {
+      const entry = current[assignmentId];
+      if (!entry) return current;
+      const statuses = { ...entry.statuses };
+      Object.entries(scores).forEach(([studentId, scoreValue]) => {
+        if (!statuses[studentId]) return;
+        statuses[studentId] = { ...statuses[studentId], score: scoreValue, reviewed: true };
+      });
+      return { ...current, [assignmentId]: { ...entry, statuses } };
+    });
+  }, []);
+
+  const handleSyncToGradebook = useCallback((assignmentId) => {
+    const entry = portalSubmissions[assignmentId];
+    if (!entry) return;
+    const assignment = assignments.find((item) => item.id === assignmentId);
+    if (!assignment) return;
+    let applied = 0;
+    setGrades((current) => {
+      const row = { ...(current[assignmentId] || {}) };
+      Object.entries(entry.statuses).forEach(([studentId, studentEntry]) => {
+        if (studentEntry.score === null || studentEntry.score === undefined) return;
+        row[studentId] = studentEntry.score;
+        applied += 1;
+      });
+      return { ...current, [assignmentId]: row };
+    });
+    setToast(`SYNCED ${applied} SCORES → GRADEBOOK (${assignment.title.slice(0, 20)})`);
+  }, [portalSubmissions, assignments]);
+
+  const handleFlagToAdmin = useCallback((assignmentId, studentId) => {
+    handleSetSubmission(assignmentId, studentId, { flaggedToAdmin: true });
+    const assignment = assignments.find((item) => item.id === assignmentId);
+    const student = students.find((item) => item.id === studentId);
+    const member = staffForTrigger('cheating');
+    const email = member ? buildAssignmentEmail(member, 'cheating', {
+      title: assignment?.title || 'an assignment',
+      studentName: student?.name || 'A Student',
+ flaggedKind: 'suspected file tampering'
+    }) : null;
+    if (email) {
+      const thread = createThread(member, email, CLOCK.period);
+      setThreads((current) => [thread, ...current]);
+      setToast(`FLAGGED TO ADMIN — ${student?.name || 'STUDENT'} · +1 UNREAD EMAIL`);
+    }
+  }, [assignments, students, staffForTrigger, handleSetSubmission]);
+
+  const handleFlagsViewed = useCallback((assignmentId) => {
+    if (!assignmentId) return;
+    setPortalSubmissions((current) => {
+      const entry = current[assignmentId];
+      if (!entry) return current;
+      const statuses = { ...entry.statuses };
+      Object.keys(statuses).forEach((studentId) => {
+        if (statuses[studentId]?.flag) statuses[studentId] = { ...statuses[studentId], reviewed: true };
+      });
+      return { ...current, [assignmentId]: { ...entry, statuses } };
+    });
+  }, []);
+
+  const handleMarkPortalRead = useCallback(() => {
+    setPortalPosts((current) => current.map((post) => ({
+      ...post,
+      comments: (post.comments || []).map((comment) => ({ ...comment, unread: false }))
+    })));
+  }, []);
 
   // Simulate the colleague's response after the player sends a message.
   const resolveReply = useCallback(async (thread, updatedMessages, text, tone) => {
@@ -458,6 +856,9 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                 {app.key === 'attendance' && attendancePending && activeApp !== 'attendance' && (
                   <span style={styles.dockDot} />
                 )}
+                {app.key === 'portal' && portalNotice > 0 && (
+                  <span style={{ ...styles.dockBadge, backgroundColor: '#f6d365', color: '#1a1608' }}>{portalNotice}</span>
+                )}
               </button>
             ))}
             <div style={styles.dockFooter}>
@@ -507,6 +908,38 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                 onPublish={handlePublishSyllabus}
                 isSyllabusDirty={isSyllabusDraftDirty}
                 publishAllowed={syllabusPublishAllowed}
+              />
+            ) : activeApp === 'studio' ? (
+              <StudioTab
+                library={studioLibrary}
+                onSaveToLibrary={handleSaveStudioItem}
+                onDeleteLibraryItem={handleDeleteStudioItem}
+                onPushToGradebook={handlePushToGradebook}
+                schedule={DEFAULT_SCHEDULE}
+                syllabi={syllabi}
+                onToast={setToast}
+                activePeriod={gradePeriod}
+                budget={stats.budget}
+              />
+            ) : activeApp === 'portal' ? (
+              <PortalTab
+                schedule={DEFAULT_SCHEDULE}
+                period={gradePeriod}
+                onSwitchPeriod={switchGradePeriod}
+                assignments={assignments}
+                students={students}
+                posts={portalPosts}
+                submissions={portalSubmissions}
+                onPost={handlePortalPost}
+                onCommentAction={handlePortalCommentAction}
+                onSendReminder={handleSendReminder}
+                onArchive={handlePortalArchive}
+                onSetSubmission={handleSetSubmission}
+                onApplyScores={handleApplyScores}
+                onSyncToGradebook={handleSyncToGradebook}
+                onFlagToAdmin={handleFlagToAdmin}
+                onFlagsViewed={handleFlagsViewed}
+                onStreamViewed={handleMarkPortalRead}
               />
             ) : (
               <div style={styles.appPlaceholder}>APP NOT INSTALLED</div>
