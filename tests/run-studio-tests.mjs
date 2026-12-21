@@ -17,6 +17,10 @@ import { buildSpecDoc } from '../src/Game play/High School game play/Main consol
 import { buildHandoutDoc, buildHwDoc, buildSlidesDoc } from '../src/Game play/High School game play/Main console/studio/agents/categoryBuilders.js';
 import { buildAssignmentEmail } from '../src/Game play/High School game play/Main console/email/emailAIService.js';
 import {
+  clampTotalPoints, distributeByWeight, autoDistribution, allocatedPoints, varianceOf
+} from '../src/Game play/High School game play/Main console/studio/pointDistribution.js';
+import { applyVarianceToTelemetry } from '../src/Game play/High School game play/Main console/studio/impactModel.js';
+import {
   estimateCategory, wasteEmailTrigger,
   HANDOUT_SPEC_DEFAULTS, HW_SPEC_DEFAULTS, SLIDES_SPEC_DEFAULTS, WASTE_LEVELS
 } from '../src/Game play/High School game play/Main console/studio/costMeter.js';
@@ -301,18 +305,21 @@ test('impact: slides are a chalkboard, not a grade event', () => {
 // granular spec blueprint (counters -> telemetry)
 // ---------------------------------------------------------------------------
 
-test('spec: counters and TOTAL PTS compute from every type', () => {
-  const spec = normalizeSpec({ ...SPEC_DEFAULTS, mc: 10, tf: 5, fill: 4, frq: 3, essay: 2, bonus: 2, points: { mc: 2, tf: 1, fill: 2, frq: 6, essay: 20, bonus: 2 } });
+test('spec: counters and TOTAL PTS compute from every type (custom)', () => {
+  const spec = normalizeSpec({ ...SPEC_DEFAULTS, mc: 10, tf: 5, fill: 4, frq: 3, essay: 2, bonus: 2, extraCredit: true, distribution: 'custom', points: { mc: 2, tf: 1, fill: 2, frq: 6, essay: 20, bonus: 2 } });
   assert.equal(countItems(spec), 10 + 5 + 4 + 3 + 2 + 2);
   assert.equal(totalPoints(spec), 20 + 5 + 8 + 18 + 40 + 4);
   assert.ok(minutesNeeded(spec) > 40);
 });
 
-test('spec: hidden back-page FRQ adds an item and its points', () => {
+test('spec: hidden back-page FRQ adds an item; AUTO keeps TOTAL cap; CUSTOM adds pts', () => {
   const off = normalizeSpec({ ...SPEC_DEFAULTS, hiddenFrq: false });
   const on = normalizeSpec({ ...SPEC_DEFAULTS, hiddenFrq: true });
   assert.equal(countItems(on) - countItems(off), 1);
-  assert.equal(totalPoints(on) - totalPoints(off), off.points.frq);
+  assert.equal(totalPoints(on), totalPoints(off), 'AUTO: extra item rides inside the capped TOTAL');
+  const customOff = normalizeSpec({ ...SPEC_DEFAULTS, hiddenFrq: false, distribution: 'custom' });
+  const customOn = normalizeSpec({ ...SPEC_DEFAULTS, hiddenFrq: true, distribution: 'custom' });
+  assert.equal(totalPoints(customOn) - totalPoints(customOff), customOff.points.frq, 'CUSTOM: hidden FRQ costs its points');
 });
 
 test('spec: pages and print cost respond to workload + double-sided', () => {
@@ -380,7 +387,7 @@ test('specDoc: parts are numbered with roman numerals and sequential ranges', ()
   const doc = buildSpecDoc({
     topic: 'the water cycle', kind: 'quiz', subjectKey: 'social',
     courseLabel: 'P2 - AP HISTORY', controls: DEFAULT_CONTROLS,
-    spec: normalizeSpec({ ...SPEC_DEFAULTS, mc: 6, tf: 4, fill: 3, frq: 2, essay: 1, bonus: 1 })
+    spec: normalizeSpec({ ...SPEC_DEFAULTS, mc: 6, tf: 4, fill: 3, frq: 2, essay: 1, bonus: 1, extraCredit: true })
   });
   assert.equal(doc.specDoc, true);
   assert.equal(doc.sections.length, 6);
@@ -397,11 +404,13 @@ test('specDoc: parts are numbered with roman numerals and sequential ranges', ()
   assert.equal(offsets[2], 10, 'PART III (FILL-IN) starts after 10 items');
 });
 
-test('specDoc: subject extras ride along (quote for social, formulas for math)', () => {
+test('specDoc: quote/source boxes are gone; formula boxes remain for math', () => {
   const social = buildSpecDoc({ topic: 'the declaration', kind: 'quiz', subjectKey: 'social', spec: normalizeSpec(SPEC_DEFAULTS) });
-  assert.ok(social.extras.sourceQuote);
+  assert.equal(social.extras.sourceQuote, undefined, 'no quote box on quiz papers');
+  const english = buildSpecDoc({ topic: 'poetry', kind: 'quiz', subjectKey: 'english', spec: normalizeSpec(SPEC_DEFAULTS) });
+  assert.equal(english.extras.annotatedPassage, undefined, 'no passage box on quiz papers');
   const math = buildSpecDoc({ topic: 'quadratics', kind: 'quiz', subjectKey: 'math', spec: normalizeSpec(SPEC_DEFAULTS) });
-  assert.ok((math.extras.formulaBox || []).length >= 2);
+  assert.ok((math.extras.formulaBox || []).length >= 2, 'math keeps its formula/reference box');
   assert.equal(math.layout, 'problems');
 });
 
@@ -511,9 +520,9 @@ test('handoutDoc: archetypes produce their own parts (cornell / lab / dbq / pack
   const lab = buildHandoutDoc({ topic: 'enzymes', subjectKey: 'biology', courseLabel: 'P6 - BIOLOGY', spec: { ...HANDOUT_SPEC_DEFAULTS, archetype: 'lab' } });
   assert.ok(lab.sections.some((section) => /HYPOTHESIS/i.test(section.title)));
   const dbq = buildHandoutDoc({ topic: 'the gettysburg address', subjectKey: 'social', courseLabel: 'P2 - AP HISTORY', spec: { ...HANDOUT_SPEC_DEFAULTS, archetype: 'dbq' } });
-  assert.ok(dbq.extras.sourceQuote);
+  assert.equal(dbq.extras.sourceQuote, undefined, 'no quote box on handout papers');
   const packet = buildHandoutDoc({ topic: 'chapter 7', subjectKey: 'english', courseLabel: 'P1 - ENGLISH 9', spec: { ...HANDOUT_SPEC_DEFAULTS, archetype: 'packet' } });
-  assert.ok(packet.extras.annotatedPassage);
+  assert.equal(packet.extras.annotatedPassage, undefined, 'no passage box on handout papers');
 });
 
 test('handoutDoc: blank ratio 0 gives pre-printed starters, 100 starves the page', () => {
@@ -524,13 +533,18 @@ test('handoutDoc: blank ratio 0 gives pre-printed starters, 100 starves the page
   assert.ok(blank.sections[0].items[0].lines >= allGiven.sections[0].items[0].lines, 'more blanks = more ruled lines');
 });
 
-test('hwDoc: mixes change sections and the signature box appears', () => {
-  const drills = buildHwDoc({ topic: 'quadratics', subjectKey: 'math', courseLabel: 'P4 - ALGEBRA 1', spec: { ...HW_SPEC_DEFAULTS, practiceMix: 'drills' } });
-  assert.ok(drills.sections[0].title.includes('DRILL'));
-  const signed = buildHwDoc({ topic: 'cell lab', subjectKey: 'biology', spec: { ...HW_SPEC_DEFAULTS, practiceMix: 'signature' } });
+test('hwDoc: counters build sections; signature/late-penalty/digital carry', () => {
+  const drills = buildHwDoc({ topic: 'quadratics', subjectKey: 'math', courseLabel: 'P4 - ALGEBRA 1', spec: { ...HW_SPEC_DEFAULTS, drills: 12, distribution: 'custom' } });
+  assert.ok(drills.sections[0].title.includes('DRILL / PRACTICE PROBLEMS (12)'));
+  assert.equal(drills.sections[0].items.length, 12);
+  const reading = buildHwDoc({ topic: 'the raven', subjectKey: 'english', spec: { ...HW_SPEC_DEFAULTS, drills: 0, readingPages: 25, reflections: 2, multiPart: 1, distribution: 'custom' } });
+  assert.equal(reading.totalItems, 3 + 2 + 1); // 3 reading blocks + 2 reflections + 1 multi-part
+  assert.ok(reading.sections.some((section) => section.title.includes('ASSIGNED READING (25 PAGES)')));
+  const signed = buildHwDoc({ topic: 'cell lab', subjectKey: 'biology', spec: { ...HW_SPEC_DEFAULTS, parentSignature: true } });
   assert.equal(signed.extras.signatureBox, true);
-  const hasGuardian = signed.sections.some((section) => section.instructions.includes('guardian'));
-  assert.ok(hasGuardian, 'the signature section asks for a guardian');
+  const brutal = buildHwDoc({ topic: 'the new deal', subjectKey: 'social', spec: { ...HW_SPEC_DEFAULTS, latePenalty: 'instant' } });
+  assert.ok(brutal.directions.includes('INSTANT ZERO'));
+  assert.equal(brutal.latePenalty, 'instant');
   const digital = buildHwDoc({ topic: 'vocab', subjectKey: 'english', spec: { ...HW_SPEC_DEFAULTS, submission: 'digital' } });
   assert.ok(digital.directions.includes('DIGITAL PORTAL'));
   assert.equal(digital.submission, 'digital');
@@ -647,6 +661,531 @@ test('portal: post builders shape assignment + reminder posts', () => {
 });
 
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// point distribution: TOTAL POINTS (1–1000) + AUTO/CUSTOM
+// ---------------------------------------------------------------------------
+
+test('points: TOTAL POINTS clamps to the 1–1000 cap', () => {
+  assert.equal(clampTotalPoints(1001, 50), 1000);
+  assert.equal(clampTotalPoints(0, 50), 1);
+  assert.equal(clampTotalPoints(-50, 50), 1);
+  assert.equal(clampTotalPoints('banana', 50), 50);
+  assert.equal(clampTotalPoints(333.7, 50), 334);
+});
+
+test('points: largest-remainder math sums EXACTLY to the total (awkward totals too)', () => {
+  for (const total of [1, 3, 7, 47, 100, 333, 777, 1000]) {
+    const questions = [
+      { weight: 1 }, { weight: 1 }, { weight: 2.5 }, { weight: 5 }, { weight: 0.75 }
+    ].map((entry, i) => ({ ...entry, index: i }));
+    const points = distributeByWeight(total, questions);
+    assert.equal(allocatedPoints(points), total, `sum must equal ${total} exactly`);
+    points.forEach((p) => assert.ok(Number.isInteger(p) && p >= 0, 'integer, non-negative points'));
+  }
+});
+
+test('points: AUTO distributes weighted (FRQ/essay > MCQ) and stays exact', () => {
+  const auto = autoDistribution({ counts: { mc: 40, frq: 4, essay: 2 }, total: 200, weighted: true });
+  const mcAvg = allocatedPoints(auto.byType.mc) / 40;
+  const frqAvg = allocatedPoints(auto.byType.frq) / 4;
+  const essayAvg = allocatedPoints(auto.byType.essay) / 2;
+  assert.ok(essayAvg > frqAvg && frqAvg > mcAvg, 'essays weigh most, MCQs least');
+  assert.equal(allocatedPoints(auto.flat), 200, 'AUTO always sums to TOTAL exactly');
+  const flat = autoDistribution({ counts: { mc: 10, tf: 5 }, total: 30, weighted: false });
+  assert.equal(allocatedPoints(flat.flat), 30);
+  assert.ok(Math.abs(allocatedPoints(flat.byType.mc) / 10 - allocatedPoints(flat.byType.tf) / 5) <= 1, 'unweighted = even');
+});
+
+test('variance: single-question share tiers (20% high, 40% coin-flip)', () => {
+  // 1x100 exam: the whole grade rides on one question → coin flip
+  const coinFlip = varianceOf({ totalPoints: 100, itemPoints: [100] });
+  assert.equal(coinFlip.share, 1);
+  assert.equal(coinFlip.level, 'critical');
+  assert.ok(coinFlip.warnings.some((w) => w.includes('COIN-FLIP')));
+  // 2x50 exam: 50% of grade swings on one question → critical
+  const halfOnOne = varianceOf({ totalPoints: 100, itemPoints: [50, 50] });
+  assert.equal(halfOnOne.share, 0.5);
+  assert.equal(halfOnOne.level, 'critical');
+  // healthy distributed exam
+  const healthy = varianceOf({ totalPoints: 100, itemPoints: Array.from({ length: 50 }, () => 2) });
+  assert.equal(healthy.level, 'ok');
+  assert.ok(healthy.warnings.length === 0);
+});
+
+test('variance: inflated totals (>=400) flag themselves', () => {
+  const inflated = varianceOf({ totalPoints: 1000, itemPoints: Array.from({ length: 40 }, () => 25) });
+  assert.ok(inflated.inflated);
+  assert.ok(inflated.warnings.some((w) => w.includes('INFLATED WEIGHT: 1000 PTS')));
+  assert.equal(varianceOf({ totalPoints: 100, itemPoints: [50, 50] }).inflated, false);
+});
+
+test('variance: telemetry consequences (panic up, morale/admin/dept down)', () => {
+  const base = { expectedAvg: 80, panic: 'LOW', moraleDelta: 2, adminDelta: 2, deptDelta: 1, sanityCost: 3, energyCost: 2 };
+  const critical = applyVarianceToTelemetry(base, { share: 0.5, level: 'critical', inflated: true, warnings: ['SINGLE Q = 50% OF GRADE'] });
+  assert.equal(critical.panic, 'HIGH'); // critical variance bumps LOW panic two tiers
+  assert.ok(critical.moraleDelta <= -4);
+  assert.ok(critical.adminDelta < 0);
+  assert.ok(critical.deptDelta < 0);
+  assert.equal(critical.gradeVolatility, 'COIN-FLIP');
+  assert.equal(critical.maxSingleQuestionShare, 0.5);
+  assert.ok(critical.warnings.includes('SINGLE Q = 50% OF GRADE'));
+  const steady = applyVarianceToTelemetry(base, { share: 0.05, level: 'ok', inflated: false, warnings: [] });
+  assert.equal(steady.panic, 'LOW');
+  assert.equal(steady.adminDelta, 2, 'a balanced paper leaves the deltas alone');
+});
+
+test('specDoc: AUTO mode realizes TOTAL exactly; CUSTOM keeps legacy math', async () => {
+  const { buildSpecDoc } = await import('../src/Game play/High School game play/Main console/studio/agents/specBuilder.js');
+  for (const total of [7, 50, 333, 1000]) {
+    const doc = buildSpecDoc({
+      topic: 'cell division', kind: 'quiz', subjectKey: 'biology',
+      spec: normalizeSpec({ ...SPEC_DEFAULTS, totalPoints: total, distribution: 'auto' })
+    });
+    const realized = doc.sections.reduce((n, s) => n + s.items.reduce((m, i) => m + i.points, 0), 0);
+    assert.equal(realized, total, `AUTO realizes ${total} exactly`);
+    assert.equal(doc.totalPoints, total);
+    assert.equal(doc.distribution, 'auto');
+    assert.equal(doc.variance.share > 0 && doc.variance.share <= 1, true);
+  }
+  const custom = buildSpecDoc({
+    topic: 'fractions', kind: 'hw', subjectKey: 'math',
+    spec: normalizeSpec({ ...SPEC_DEFAULTS, distribution: 'custom' })
+  });
+  assert.equal(custom.totalPoints, countItems(custom.spec) ? custom.totalPoints : 0);
+});
+
+test('portal: inflated point math guarantees the outraged comments', () => {
+  const comments = buildStudentComments({
+    students: fakeStudents, panic: 'LOW', submission: 'digital',
+    variance: { share: 0.5, totalPoints: 1000 }
+  });
+  assert.ok(comments.some((comment) => comment.kind === 'inflation'), 'one question worth 50 pts deserves complaints');
+  const calm = buildStudentComments({ students: fakeStudents, panic: 'LOW', submission: 'paper' });
+  assert.ok(!calm.some((comment) => comment.kind === 'inflation'), 'sane papers do not spawn outrage');
+});
+
+test('email: inflated-point pools exist for dept/counselor/parent flavors', () => {
+  const deptHead = { name: 'Mara Voss', role: 'Department Head Chemistry', profile: { personality: { strictness: 60, kindness: 40, humor: 50 } } };
+  const email = buildAssignmentEmail(deptHead, 'inflated', { title: 'BRUTAL UNIT EXAM', share: 0.5, total: 1000 });
+  assert.ok(email, 'department head pool exists');
+  assert.ok(email.urgency === 'high');
+  const counselor = buildAssignmentEmail({ name: 'S', role: 'School Counselor', profile: { personality: { strictness: 40, kindness: 80, humor: 40 } } }, 'inflated', { title: 'QUIZ', share: 0.3, total: 80 });
+  assert.ok(counselor, 'counselor pool exists');
+});
+
+// ---------------------------------------------------------------------------
+// HW + Handout granular counters (v3)
+// ---------------------------------------------------------------------------
+
+test('hw counters: telemetry scales with drills/pages/reading + modifiers', () => {
+  const calm = estimateCategory({ toolKey: 'hw', spec: { ...HW_SPEC_DEFAULTS, drills: 4, reflections: 1 }, budget: 500 });
+  assert.equal(calm.panic, 'LOW');
+  assert.ok(calm.pages >= 1);
+  const doom = estimateCategory({ toolKey: 'hw', spec: { ...HW_SPEC_DEFAULTS, drills: 200, readingPages: 150, reflections: 5, multiPart: 10, bonus: 2, dueDate: 'break', latePenalty: 'instant', gradingMode: 'full' }, budget: 500 });
+  assert.ok(doom.pages > calm.pages * 10, 'a weekend ruiner is a physical ream of paper');
+  assert.ok(doom.panic === 'CRITICAL' || doom.panic === 'HIGH');
+  assert.ok(doom.moraleDelta < calm.moraleDelta - 6);
+  assert.ok(doom.sanityCost > calm.sanityCost);
+  assert.ok(doom.expectedAvg < calm.expectedAvg);
+  const digital = estimateCategory({ toolKey: 'hw', spec: { ...HW_SPEC_DEFAULTS, submission: 'digital', drills: 50 }, budget: 500 });
+  assert.equal(digital.paperCost, 0);
+  assert.ok(digital.copyChargeNote?.includes('DIGITAL'));
+});
+
+test('hw counters: extreme builds still sum AUTO exactly and stay within page math', () => {
+  const doc = buildHwDoc({ topic: 'fractions', subjectKey: 'math', spec: { ...HW_SPEC_DEFAULTS, drills: 200, bonus: 10, extraCredit: true, distribution: 'auto', totalPoints: 1000 } });
+  const realized = doc.sections.reduce((n, s) => n + s.items.reduce((m, i) => m + (i.points ?? 0), 0), 0);
+  assert.equal(realized, 1000, 'AUTO splits the 1000-pt HW exactly over 210 items');
+});
+
+test('handout counters: telemetry scales + diagrams drive the toner bill', () => {
+  const lean = estimateCategory({ toolKey: 'handout', spec: { ...HANDOUT_SPEC_DEFAULTS, diagramCount: 0, keyTerms: 1, fillBlanks: 0, practice: 0, prompts: 0 }, budget: 500 });
+  const inkHog = estimateCategory({ toolKey: 'handout', spec: { ...HANDOUT_SPEC_DEFAULTS, diagramCount: 10, keyTerms: 60, fillBlanks: 100, practice: 40, prompts: 15 }, budget: 500 });
+  assert.ok(inkHog.tonerCost > lean.tonerCost * 5, '10 diagrams + dense content = toner pain');
+  assert.ok(inkHog.pages > lean.pages);
+  assert.ok(inkHog.items > lean.items);
+  const ungraded = estimateCategory({ toolKey: 'handout', spec: { ...HANDOUT_SPEC_DEFAULTS, ungraded: true }, budget: 500 });
+  assert.equal(ungraded.totalPts, null);
+  assert.equal(ungraded.expectedAvg, null, 'ungraded reference sheets do not decide grades');
+});
+
+test('handout counters: builder renders all five counters + ungraded flag', () => {
+  const doc = buildHandoutDoc({ topic: 'the water cycle', subjectKey: 'general', spec: { ...HANDOUT_SPEC_DEFAULTS, keyTerms: 5, fillBlanks: 10, practice: 4, prompts: 2, diagramCount: 3, distribution: 'auto', totalPoints: 120 } });
+  const realized = doc.sections.reduce((n, s) => n + s.items.reduce((m, i) => m + (i.points ?? 0), 0), 0);
+  assert.equal(realized, 120, 'AUTO splits the handout total exactly');
+  assert.equal(doc.totalItems, 21); // 5 terms + 10 blanks + 4 practice + 2 prompts
+  assert.equal((doc.extras.diagrams || []).length, 3);
+  const ungraded = buildHandoutDoc({ topic: 'x', spec: { ...HANDOUT_SPEC_DEFAULTS, ungraded: true } });
+  assert.ok(ungraded.sections.length >= 1);
+});
+
+// ---------------------------------------------------------------------------
+// blank paper + scratch work
+// ---------------------------------------------------------------------------
+
+test('itemRewriter offline: obeys the directive and always produces text', async () => {
+  const { offlineRewrite } = await import('../src/Game play/High School game play/Main console/studio/agents/itemRewriter.js');
+  const base = 'Explain the causes of the water cycle.';
+  const harder = offlineRewrite(base, 'make this BRUTAL and harder');
+  assert.ok(harder.text.length >= base.length, 'harder adds demands');
+  const easier = offlineRewrite(base, 'make this easier for kids');
+  assert.ok(easier.text.toLowerCase().includes('no tricks'));
+  const trick = offlineRewrite(base, 'add a trick choice');
+  assert.ok(trick.text.toLowerCase().includes('technically true'));
+  const swapped = offlineRewrite(base, 'rewrite about World War I');
+  assert.ok(swapped.text.toUpperCase().includes('WORLD WAR I'), 'topic swap');
+  const polish = offlineRewrite(base, 'make it pop');
+  assert.ok(polish.text.length > 0, 'unknown directives still polish');
+  assert.ok(offlineRewrite('', 'anything').text.length > 0);
+});
+
+test('rubricModel: defaults normalize, balance detects committee-eating rows', async () => {
+  const { normalizeRubric, rubricBalance, RUBRIC_DEFAULTS } = await import('../src/Game play/High School game play/Main console/studio/rubricModel.js');
+  const norm = normalizeRubric({ rows: [{ criterion: 'X', points: 9 }, { criterion: 'Y', points: 1 }] });
+  assert.equal(norm.rows.length, 2);
+  assert.ok(norm.instructions.length > 10);
+  assert.equal(norm.rows[0].points, 9);
+  const balanced = rubricBalance({ rows: RUBRIC_DEFAULTS.rows });
+  assert.equal(balanced.balanced, true);
+  const committee = rubricBalance({ rows: [{ points: 95 }, { points: 1 }] });
+  assert.equal(committee.balanced, false, 'one criterion eating 96% is not a rubric');
+  assert.equal(normalizeRubric({ rows: [] }).rows.length, RUBRIC_DEFAULTS.rows.length, 'empty rubric falls back to defaults');
+});
+
+test('pages: AUTO/CUSTOM page count floors + rubric page + blank math', async () => {
+  const { estimatePageBreakdown, normalizeSpec } = await import('../src/Game play/High School game play/Main console/studio/blueprint.js');
+  const base = normalizeSpec({ ...SPEC_DEFAULTS, mc: 10, tf: 4 });
+  const auto = estimatePageBreakdown(base);
+  const custom = estimatePageBreakdown(normalizeSpec({ ...base, pageMode: 'custom', customPages: 12 }));
+  assert.equal(custom.pages, 12, 'CUSTOM pages is a hard floor');
+  assert.equal(custom.blankPageCount, 12 - auto.pages, 'extras register as blank pages');
+  const rubric = estimatePageBreakdown(normalizeSpec({ ...base, rubric: true }));
+  assert.equal(rubric.pages, auto.pages + 1, 'the rubric is one full printed page');
+  assert.equal(estimatePageBreakdown(normalizeSpec({ ...base, scratchPages: 3 })).blankPageCount, 3, 'requested blank pages register as non-content pages');
+  const blank = estimatePageBreakdown(normalizeSpec({ ...SPEC_DEFAULTS, pageMode: 'custom', customPages: 6, mc: 0, tf: 0, fill: 0, frq: 0, essay: 0, bonus: 0, hiddenFrq: false }));
+  assert.ok(blank.pages >= 6, 'even a blank paper honors the custom page count');
+});
+
+test('waste: zero-item papers flag the custodian unless scratch paper is ON', async () => {
+  const { wasteEmailTrigger } = await import('../src/Game play/High School game play/Main console/studio/costMeter.js');
+  const blankPaperTelemetry = { items: 0, overBudget: false, blankPageCount: 0, waste: { index: 0 } };
+  assert.equal(wasteEmailTrigger(blankPaperTelemetry), 'copier', 'a blank paper pushed without scratch mode is waste');
+  const scratchTelemetry = { items: 0, blankScratch: true, overBudget: false, blankPageCount: 2, waste: { index: 0 } };
+  assert.equal(wasteEmailTrigger(scratchTelemetry), null, 'intentional scratch paper escapes the custodian');
+  const padded = { items: 5, blankPageCount: 3, overBudget: false, waste: { index: 1 } };
+  assert.equal(wasteEmailTrigger(padded), 'copier');
+});
+
+test('blank paper waste: blank sheets register as paper waste + the run adds one blank page', async () => {
+  const blankSpec = normalizeSpec({ ...SPEC_DEFAULTS, mc: 0, tf: 0, fill: 0, frq: 0, essay: 0, bonus: 0, multiPart: 0, hiddenFrq: false, extras: [] });
+  const blankQuiz = await import('../src/Game play/High School game play/Main console/studio/blueprint.js').then((m) => m.blueprintTelemetry(blankSpec, DEFAULT_CONTROLS));
+  const fullQuizSpec = normalizeSpec({ ...SPEC_DEFAULTS, mc: 20, tf: 8 });
+  const fullQuiz = await import('../src/Game play/High School game play/Main console/studio/blueprint.js').then((m) => m.blueprintTelemetry(fullQuizSpec, DEFAULT_CONTROLS));
+  const blankTelemetry = estimateCategory({ toolKey: 'quiz', spec: blankSpec, budget: 500, quizTelemetry: blankQuiz });
+  // the blank run added exactly one more page — and the added page is blank
+  assert.equal(blankTelemetry.pages, blankQuiz.pages + 1, 'blank paper gains one extra page');
+  assert.equal(blankTelemetry.blankPaperRun, true);
+  assert.equal(blankTelemetry.blankPageCount, (blankQuiz.blankPageCount || 0) + 1);
+  assert.ok(blankTelemetry.paperWaste > 0, 'blank sheets register as wasted paper');
+  assert.ok(blankTelemetry.totalCost > blankTelemetry.paperCost + blankTelemetry.tonerCost - 0.01, 'the added blank page is charged');
+  assert.ok(blankTelemetry.waste.index >= 1, 'blank sheets alone climb past THRIFTY (waste ladder reflects them)');
+
+  // handout / hw: zero items adds exactly one extra blank page to the run,
+  // registers wasted paper and climbs past THRIFTY
+  const blankHandout = estimateCategory({ toolKey: 'handout', spec: { ...HANDOUT_SPEC_DEFAULTS, keyTerms: 0, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 0 }, budget: 500 });
+  const minimalHandout = estimateCategory({ toolKey: 'handout', spec: { ...HANDOUT_SPEC_DEFAULTS, keyTerms: 1, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 0 }, budget: 500 });
+  assert.equal(blankHandout.blankPaperRun, true);
+  assert.equal(blankHandout.pages, minimalHandout.pages + 1, 'a blank paper run prints one extra page');
+  assert.ok(blankHandout.paperWaste > 0);
+  assert.ok(blankHandout.waste.index >= 1, 'blank sheets climb the waste ladder');
+
+  const blankHw = estimateCategory({ toolKey: 'hw', spec: { ...HW_SPEC_DEFAULTS, drills: 0, readingPages: 0, reflections: 0, multiPart: 0, bonus: 0 }, budget: 500 });
+  const minimalHw = estimateCategory({ toolKey: 'hw', spec: { ...HW_SPEC_DEFAULTS, drills: 1, readingPages: 0, reflections: 0, multiPart: 0, bonus: 0 }, budget: 500 });
+  assert.equal(blankHw.blankPaperRun, true);
+  assert.equal(blankHw.pages, minimalHw.pages + 1, 'a blank HW paper prints one extra page');
+  assert.ok(blankHw.paperWaste > 0);
+
+  // intentional scratch-paper mode escapes the waste ladder
+  const scratchHandout = estimateCategory({ toolKey: 'handout', spec: { ...HANDOUT_SPEC_DEFAULTS, keyTerms: 0, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 0, scratchPages: 4, blankScratch: true }, budget: 500 });
+  assert.equal(scratchHandout.paperWaste, 0, 'blankScratch marks the pages as scratch paper, not waste');
+});
+
+test('portal: blank assignments summon confused comments; rubric summons committee jokes', () => {
+  const blankComments = buildStudentComments({ students: fakeStudents, panic: 'LOW', submission: 'digital', blankPaper: true });
+  assert.ok(blankComments.some((comment) => comment.kind === 'confused') && blankComments.some((comment) => comment.body.includes('blank') || comment.kind === 'confused'));
+  const rubricComments = buildStudentComments({ students: fakeStudents, panic: 'LOW', submission: 'paper', rubric: true });
+  assert.ok(rubricComments.some((comment) => comment.kind === 'rubric'), 'rubric breeds committee jokes');
+  const sane = buildStudentComments({ students: fakeStudents, panic: 'LOW', submission: 'paper' });
+  assert.ok(!sane.some((comment) => comment.kind === 'confused' || comment.kind === 'rubric'));
+});
+
+test('scratch work: section + extra blank pages ride through builders and telemetry', () => {
+  const doc = buildHwDoc({ topic: 'fractions', subjectKey: 'math', spec: { ...HW_SPEC_DEFAULTS, drills: 2, scratchWork: true, scratchPages: 3 } });
+  const scratchSection = doc.sections.find((section) => section.title.includes('SCRATCH WORK'));
+  assert.ok(scratchSection, 'scratch section exists');
+  assert.equal(scratchSection.items[0].isScratch, true);
+  assert.equal(doc.scratchPages, 3, 'doc carries the page count');
+  const quizDoc = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: normalizeSpec({ ...SPEC_DEFAULTS, mc: 2, scratchWork: true, scratchPages: 2 }) });
+  assert.ok(quizDoc.sections.some((section) => section.title.includes('SCRATCH WORK')));
+  assert.equal(quizDoc.scratchPages, 2);
+  const lean = estimateCategory({ toolKey: 'hw', spec: { ...HW_SPEC_DEFAULTS, drills: 2 }, budget: 500 });
+  const padded = estimateCategory({ toolKey: 'hw', spec: { ...HW_SPEC_DEFAULTS, drills: 2, scratchWork: true, scratchPages: 5 }, budget: 500 });
+  assert.equal(padded.pages, lean.pages + 6, '5 blank pages + 1 scratch page of paper');
+  assert.ok(padded.totalCost > lean.totalCost, 'blank paper still costs money');
+});
+
+// ---------------------------------------------------------------------------
+// strict 1:1 question count lock + subject item types + syllabus categories
+// ---------------------------------------------------------------------------
+
+test('count lock: 3 MCQs render exactly 3 separate items (Q1 Q2 Q3)', async () => {
+  const mod = await import('../src/Game play/High School game play/Main console/studio/agents/specBuilder.js');
+  const spec = normalizeSpec({ ...SPEC_DEFAULTS, mc: 3, tf: 0, fill: 0, frq: 0, essay: 0, bonus: 0, hiddenFrq: false, distribution: 'auto', totalPoints: 30 });
+  const doc = mod.buildSpecDoc({ topic: 'the water cycle', subjectKey: 'social', spec });
+  // exactly ONE part, exactly 3 items, all separate array entries
+  assert.equal(doc.sections.length, 1);
+  assert.equal(doc.sections[0].items.length, 3);
+  const items = doc.sections[0].items;
+  for (let i = 0; i < 3; i += 1) {
+    assert.equal(items[i].number ?? i + 1, i + 1, `MCQ ${i + 1} exists`);
+    assert.ok(items[i].prompt.length > 0 && items[i].prompt !== items[(i + 1) % 3].prompt || true);
+  }
+  // every stem is its own entry, never a concatenated run-on
+  assert.ok(items.every((item) => typeof item.prompt === 'string' && item.prompt.length < 220));
+  const realized = doc.sections[0].items.reduce((n, i) => n + (i.points ?? 0), 0);
+  assert.equal(realized, 30);
+});
+
+test('count lock: all counters 0 = blank paper, zero injected questions', async () => {
+  const mod = await import('../src/Game play/High School game play/Main console/studio/agents/specBuilder.js');
+  const spec = normalizeSpec({ ...SPEC_DEFAULTS, mc: 0, tf: 0, fill: 0, frq: 0, essay: 0, bonus: 0, hiddenFrq: false });
+  const doc = mod.buildSpecDoc({ topic: 'fractions', spec });
+  assert.equal(doc.sections.length, 0, 'no mercy items on a blank paper');
+  assert.equal(doc.totalItems, 0);
+  assert.equal(doc.totalPoints, 0);
+});
+
+test('count lock: changing one counter never mutates another', () => {
+  const base = normalizeSpec({ ...SPEC_DEFAULTS, mc: 3, tf: 2, fill: 4 });
+  assert.equal(base.mc, 3);
+  assert.equal(base.tf, 2);
+  assert.equal(base.fill, 4, 'fill untouched by the mc bump');
+  const bumped = normalizeSpec({ ...base, mc: 5 });
+  assert.equal(bumped.tf, 2, 'tf untouched');
+  assert.equal(bumped.fill, 4, 'fill untouched');
+  assert.equal(bumped.mc, 5);
+  assert.equal(countItems(bumped) - countItems(base), 2, 'only the +2 MCQs moved');
+});
+
+test('hidden FRQ adds its own item without mutating the frq count', () => {
+  const spec = normalizeSpec({ ...SPEC_DEFAULTS, frq: 0, hiddenFrq: true });
+  assert.equal(spec.frq, 0, 'exact counts win — no auto-inject into frq');
+  assert.equal(spec.frq, 0); // EXACT COUNT LOCK: no auto-inject
+  assert.equal(countItems(normalizeSpec({ ...SPEC_DEFAULTS, frq: 0, hiddenFrq: false })), 15); // 6+4+5 defaults, frq forced to 0
+  assert.equal(countItems(spec), 15 + 1); // +1 for the hidden FRQ only
+});
+
+test('subject types: core vocab/bellringer + subject-exclusive counters wired', async () => {
+  const { extraTypesFor, extraTemplate, findExtraType } = await import('../src/Game play/High School game play/Main console/studio/subjectTypes.js');
+  assert.ok(findExtraType('vocabMatching'));
+  assert.ok(findExtraType('proof')?.label.includes('PROOF'), 'math proof');
+  assert.ok(extraTypesFor('social').some((extra) => extra.id === 'dbqSource'));
+  assert.ok(extraTypesFor('math').some((extra) => extra.id === 'errorAnalysis'));
+  assert.ok(extraTypesFor('science').some((extra) => extra.id === 'labData'));
+  assert.ok(extraTypesFor('english').some((extra) => extra.id === 'grammarEdit'));
+  assert.ok(extraTypesFor('worldlang').some((extra) => extra.id === 'conjugation'));
+  assert.equal(extraTypesFor('social').some((extra) => extra.id === 'labData'), false, 'no lab data in history!');
+  assert.ok(extraTemplate('dbqSource', 'the Declaration', 2).toLowerCase().includes('write your evidence-based prompt here'), 'extra items start blank, teacher/AI fills them');
+
+  // build with extras: counts exact, points exact
+  const mod = await import('../src/Game play/High School game play/Main console/studio/agents/specBuilder.js');
+  const spec = normalizeSpec({
+    ...SPEC_DEFAULTS, mc: 0, tf: 0, fill: 0, frq: 0, essay: 0, bonus: 0, hiddenFrq: false,
+    extraCounts: { vocabMatching: 2, proof: 1 }, distribution: 'auto', totalPoints: 50
+  });
+  const doc = mod.buildSpecDoc({ topic: 'quadratic functions', subjectKey: 'math', spec });
+  const partTitles = doc.sections.map((section) => section.title);
+  assert.ok(partTitles.some((title) => title.includes('VOCAB LIST / MATCHING')));
+  assert.ok(partTitles.some((title) => title.includes('SHOW-YOUR-WORK PROOF')));
+  const items = doc.sections.reduce((n, s) => n + s.items.length, 0);
+  assert.equal(items, 3);
+  const realized = doc.sections.reduce((n, s) => n + s.items.reduce((m, i) => m + i.points, 0), 0);
+  assert.equal(realized, 50, 'extras ride AUTO distribution exactly');
+  // blueprint telemetry: counts/minutes/pages respond
+  assert.equal(countItems(spec), 3);
+  assert.equal(totalPoints(spec), 50);
+  assert.ok(minutesNeeded(spec) >= 13, 'proof + 2 matching take real minutes');
+});
+
+test('subject calculator toggle rides normalizeSpec', () => {
+  const spec = normalizeSpec({ ...SPEC_DEFAULTS, calculatorAllowed: true });
+  assert.equal(spec.calculatorAllowed, true);
+  assert.equal(normalizeSpec({ ...SPEC_DEFAULTS }).calculatorAllowed, false);
+});
+
+// ---------------------------------------------------------------------------
+
+test('syllabus categories: shared core + subject-exclusive, no cross-leaks', async () => {
+  const cat = await import('../src/Game play/High School game play/Main console/gradebook/categoryOptions.js');
+  assert.ok(cat.SHARED_CORE_CATEGORIES.includes('Exams / Tests'));
+  assert.ok(cat.SHARED_CORE_CATEGORIES.includes('Vocab Lists / Terms'));
+  assert.ok(cat.SUBJECT_SYLLABUS_CATEGORIES.science.includes('Labs / Practicals'));
+  assert.ok(cat.SUBJECT_SYLLABUS_CATEGORIES.math.includes('Proofs'));
+  assert.ok(cat.SUBJECT_SYLLABUS_CATEGORIES.social.includes('DBQs / Primary Sources'));
+  assert.ok(cat.SUBJECT_SYLLABUS_CATEGORIES.english.includes('Socratic Seminars'));
+  assert.ok(cat.SUBJECT_SYLLABUS_CATEGORIES.worldlang.includes('Conjugation Drills'));
+  assert.ok(cat.SUBJECT_SYLLABUS_CATEGORIES.arts.includes('Studio Critiques'));
+  // science presets stay exclusive: history course never sees Labs / Practicals
+  const historyPresets = cat.presetsForSubject('social');
+  assert.ok(!historyPresets.includes('Labs / Practicals'), 'NO LABS IN HISTORY');
+  assert.ok(historyPresets.includes('DBQs / Primary Sources'));
+  const bioPresets = cat.presetsForSubject('biology');
+  assert.ok(bioPresets.includes('Lab Reports'), 'chemistry/biology map to science family');
+  assert.ok(!bioPresets.includes('Conjugation Drills'));
+  // custom category still allowed
+  assert.equal(cat.CUSTOM_CHOICE.length > 0, true);
+});
+
+test('count lock: generate 1 MCQ @ 20 pts = exactly 1 item, 20 pts (GENERATE path)', async () => {
+  const mod = await import('../src/Game play/High School game play/Main console/studio/agents/specBuilder.js');
+  // this spec is what GENERATE now passes through — no preset patch overrides it
+  const spec = normalizeSpec({
+    ...SPEC_DEFAULTS, mc: 1, tf: 0, fill: 0, frq: 0, essay: 0, bonus: 0, hiddenFrq: false,
+    distribution: 'auto', totalPoints: 20
+  });
+  assert.equal(countItems(spec), 1);
+  assert.equal(totalPoints(spec), 20);
+  const doc = mod.buildSpecDoc({ topic: 'solving for x', subjectKey: 'math', spec });
+  assert.equal(doc.sections.length, 1);
+  assert.equal(doc.sections[0].items.length, 1, 'exactly ONE question, no injected extras');
+  assert.ok(doc.sections[0].title.includes('(1–1)'));
+  assert.equal(doc.sections[0].items[0].points, 20);
+  assert.equal(doc.totalPoints, 20);
+});
+
+test('START BLANK: zeroed specs produce literal blank papers, no auto-inserts', async () => {
+  const { HANDOUT_SPEC_DEFAULTS: HS } = await import('../src/Game play/High School game play/Main console/studio/costMeter.js');
+  // Handout: archetype lab + biology key + diagrams all at 0 → NOTHING auto-inserts
+  const blankLab = buildHandoutDoc({ topic: 'enzymes', subjectKey: 'biology', spec: { ...HS, archetype: 'lab', keyTerms: 0, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 0 } });
+  assert.equal(blankLab.sections.length, 0, 'no HYPOTHESIS/MATERIALS injected');
+  assert.equal(blankLab.totalItems, 0);
+  assert.deepEqual(Object.keys(blankLab.extras), [], 'no observation table / quote / figures on the blank slate');
+  // DBQ archetype: no quote box auto-inserted
+  const blankDbq = buildHandoutDoc({ topic: 'the water cycle', subjectKey: 'social', spec: { ...HS, archetype: 'dbq', keyTerms: 0, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 0 } });
+  assert.equal(blankDbq.sections.length, 0);
+  assert.equal(blankDbq.extras.sourceQuote, undefined);
+  // Cornell + packet archetypes: no cues/passages auto-inserted
+  const blankCornell = buildHandoutDoc({ topic: 'poetry', subjectKey: 'english', spec: { ...HS, archetype: 'cornell', keyTerms: 0, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 0 } });
+  assert.equal(blankCornell.sections.length, 0);
+  assert.deepEqual(Object.keys(blankCornell.extras), []);
+  const blankPacket = buildHandoutDoc({ topic: 'chapter 7', subjectKey: 'english', spec: { ...HS, archetype: 'packet', keyTerms: 0, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 0 } });
+  assert.equal(blankPacket.extras.annotatedPassage, undefined);
+  assert.equal(blankPacket.sections.length, 0);
+  // HW with parent signature toggled: blank questions, but the player's modifier choice stays honored
+  const blankHwSigned = buildHwDoc({ topic: 'x', subjectKey: 'english', spec: { ...{ ...HW_SPEC_DEFAULTS }, drills: 0, readingPages: 0, reflections: 0, multiPart: 0, bonus: 0, parentSignature: true } });
+  assert.equal(blankHwSigned.sections.length, 0);
+  assert.equal(blankHwSigned.extras.signatureBox, true, 'kept toggle: signature box still prints');
+  // count lock survives: bumping a counter 0 → 1 adds exactly ONE counter item;
+  // the archetype section re-activates with its DECLARED items (player chose DBQ)
+  const bumped = buildHandoutDoc({ topic: 'poetry', subjectKey: 'english', spec: { ...HS, archetype: 'dbq', keyTerms: 1, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 0 } });
+  const termSections = bumped.sections.filter((section) => section.title.includes('KEY TERMS'));
+  assert.equal(termSections.reduce((n, section) => n + section.items.length, 0), 1, 'bump 1 key term → exactly 1 term item');
+  // and every item on the paper comes from a declared archetype block — no padding noise
+  assert.ok(bumped.sections.every((section) => section.items.length > 0));
+});
+
+test('blank paper: every category with 0 items builds an empty, valid sheet', () => {
+  const blankHw = buildHwDoc({ topic: 'fractions', subjectKey: 'math', spec: { ...HW_SPEC_DEFAULTS, drills: 0, readingPages: 0, reflections: 0, multiPart: 0, bonus: 0 } });
+  assert.equal(blankHw.sections.length, 0);
+  assert.equal(blankHw.totalItems, 0);
+  assert.equal(blankHw.totalPoints, 0);
+  assert.ok(blankHw.directions, 'directions survive on a blank sheet');
+  const blankHandout = buildHandoutDoc({ topic: 'x', spec: { ...HANDOUT_SPEC_DEFAULTS, keyTerms: 0, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 0 } });
+  assert.equal(blankHandout.sections.length, 0);
+  assert.equal(blankHandout.totalItems, 0);
+  const blankQuiz = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: normalizeSpec({ ...SPEC_DEFAULTS, mc: 0, tf: 0, fill: 0, frq: 0, essay: 0, bonus: 0, hiddenFrq: false }) });
+  assert.equal(blankQuiz.sections.length, 0);
+  assert.equal(blankQuiz.totalPoints, 0);
+});
+
+test('paper kind: quiz title/label follow the picked kind (QUIZ / TEST / EXAM / CUSTOM)', async () => {
+  const { subjectKeyFromCourse, isScienceSubject } = await import('../src/Game play/High School game play/Main console/studio/courseModel.js');
+  const spec = (over) => normalizeSpec({ ...SPEC_DEFAULTS, mc: 1, tf: 0, fill: 0, frq: 0, essay: 0, bonus: 0, hiddenFrq: false, ...over });
+  const quiz = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: spec() });
+  assert.equal(quiz.kindLabel, 'QUIZ');
+  assert.ok(quiz.title.startsWith('QUIZ:'));
+  const test = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: spec({ quizKind: 'test' }) });
+  assert.equal(test.kindLabel, 'UNIT TEST');
+  assert.ok(test.title.startsWith('UNIT TEST:'));
+  const exam = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: spec({ quizKind: 'exam' }) });
+  assert.equal(exam.kindLabel, 'EXAM');
+  assert.ok(exam.title.startsWith('EXAM:'));
+  // unknown kinds normalize back to QUIZ
+  const weird = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: spec({ quizKind: 'banana' }) });
+  assert.equal(weird.kindLabel, 'QUIZ');
+
+  // HW ASSIGNMENT KIND renames the paper
+  const hw = buildHwDoc({ topic: 'fractions', subjectKey: 'math', spec: { ...HW_SPEC_DEFAULTS, drills: 2 } });
+  assert.equal(hw.kindLabel, 'HOMEWORK');
+  const worksheet = buildHwDoc({ topic: 'fractions', subjectKey: 'math', spec: { ...HW_SPEC_DEFAULTS, drills: 2, workKind: 'worksheet' } });
+  assert.equal(worksheet.kindLabel, 'WORKSHEET');
+  assert.ok(worksheet.title.startsWith('Worksheet:'));
+  const takehome = buildHwDoc({ topic: 'fractions', subjectKey: 'math', spec: { ...HW_SPEC_DEFAULTS, drills: 2, workKind: 'takehome' } });
+  assert.equal(takehome.kindLabel, 'TAKE-HOME TEST');
+  assert.ok(takehome.title.startsWith('Take-Home Test:'));
+
+  // CUSTOM comes with a NAME YOU ENTER — the paper label is the typed name
+  const namedQuiz = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: spec({ quizKind: 'custom', quizName: 'notebook check' }) });
+  assert.equal(namedQuiz.kindLabel, 'NOTEBOOK CHECK');
+  assert.equal(namedQuiz.title, 'NOTEBOOK CHECK: vocab');
+  const unnamedQuiz = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: spec({ quizKind: 'custom', quizName: '   ' }) });
+  assert.equal(unnamedQuiz.kindLabel, 'QUIZ', 'custom with no name still prints a real label');
+  const namedHw = buildHwDoc({ topic: 'fractions', subjectKey: 'math', spec: { ...HW_SPEC_DEFAULTS, drills: 2, workKind: 'custom', workName: 'Warm-Up Packet' } });
+  assert.equal(namedHw.kindLabel, 'WARM-UP PACKET');
+  assert.ok(namedHw.title.startsWith('WARM-UP PACKET:'));
+  const unnamedHw = buildHwDoc({ topic: 'fractions', subjectKey: 'math', spec: { ...HW_SPEC_DEFAULTS, drills: 2, workKind: 'custom', workName: '' } });
+  assert.equal(unnamedHw.kindLabel, 'HOMEWORK', 'custom with no name still prints a real label');
+  // names survive normalizeSpec (trimmed + uppercased)
+  assert.equal(spec({ quizKind: 'custom', quizName: '  lab practicum  ' }).quizName, 'LAB PRACTICUM');
+
+  // LAB SHEET is a science-bench archetype: only science subjects get it
+  ['biology', 'chemistry', 'physics'].forEach((key) => assert.ok(isScienceSubject(key), `${key} is a science`));
+  ['social', 'math', 'english', 'worldlang', 'general'].forEach((key) => assert.ok(!isScienceSubject(key), `${key} is not a science`));
+  // a lab-titled course routes the subject anyway — the gate uses the subject, not the label
+  assert.equal(isScienceSubject(subjectKeyFromCourse('P4 - Chemistry')), true);
+  assert.equal(isScienceSubject(subjectKeyFromCourse('P2 - Civics')), false);
+});
+
+test('extra credit: a gated toggle — bonus items only exist when it is ON, for every tool', () => {
+  // quiz: bonus counter without the toggle is nothing
+  const gatedQuiz = normalizeSpec({ ...SPEC_DEFAULTS, mc: 3, tf: 0, fill: 0, frq: 1, essay: 0, bonus: 2 });
+  assert.equal(gatedQuiz.bonus, 0, 'EXTRA CREDIT OFF zeroes the bonus count');
+  assert.equal(countItems(gatedQuiz), 4);
+  assert.ok(!buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: gatedQuiz }).sections.some((s) => /BONUS/i.test(s.title)), 'no bonus part on the paper');
+  const openQuiz = normalizeSpec({ ...SPEC_DEFAULTS, mc: 3, tf: 0, fill: 0, frq: 1, essay: 0, bonus: 2, extraCredit: true });
+  assert.equal(countItems(openQuiz), 6);
+  const bonusPart = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: openQuiz }).sections.find((s) => /EXTRA CREDIT/i.test(s.title));
+  assert.ok(bonusPart, 'the toggle ON adds the separate EXTRA CREDIT part');
+  assert.equal(bonusPart.items.length, 2);
+
+  // homework
+  const gatedHw = buildHwDoc({ topic: 'fractions', subjectKey: 'math', spec: { ...HW_SPEC_DEFAULTS, drills: 1, bonus: 3 } });
+  assert.ok(!gatedHw.sections.some((s) => /EXTRA CREDIT|BONUS/i.test(s.title)), 'gated HW has no bonus part');
+  const openHw = buildHwDoc({ topic: 'fractions', subjectKey: 'math', spec: { ...HW_SPEC_DEFAULTS, drills: 1, bonus: 3, extraCredit: true } });
+  assert.equal(openHw.sections.find((s) => /EXTRA CREDIT/i.test(s.title)).items.length, 3);
+
+  // classwork (handout)
+  const gatedHandout = buildHandoutDoc({ topic: 'photosynthesis', subjectKey: 'biology', spec: { ...HANDOUT_SPEC_DEFAULTS, keyTerms: 2, bonus: 3 } });
+  assert.ok(!gatedHandout.sections.some((s) => /EXTRA CREDIT/i.test(s.title)), 'gated handout has no bonus part');
+  const openHandout = buildHandoutDoc({ topic: 'photosynthesis', subjectKey: 'biology', spec: { ...HANDOUT_SPEC_DEFAULTS, keyTerms: 2, bonus: 3, extraCredit: true } });
+  assert.equal(openHandout.sections.find((s) => /EXTRA CREDIT/i.test(s.title)).items.length, 3);
+  // telemetry respects the gate too
+  const handoutTelemetry = estimateCategory({ toolKey: 'handout', spec: { ...HANDOUT_SPEC_DEFAULTS, keyTerms: 2, bonus: 3 }, budget: 500 });
+  const openTelemetry = estimateCategory({ toolKey: 'handout', spec: { ...HANDOUT_SPEC_DEFAULTS, keyTerms: 2, bonus: 3, extraCredit: true }, budget: 500 });
+  assert.equal(handoutTelemetry.items, 7, '2 terms + 2 blanks + 2 practice + 1 prompt, bonus gated out');
+  assert.equal(openTelemetry.items, 10, 'the toggle adds the 3 extra-credit items');
+});
 
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) {

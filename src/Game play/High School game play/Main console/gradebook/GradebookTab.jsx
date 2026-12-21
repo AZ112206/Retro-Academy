@@ -5,6 +5,7 @@
 import { useMemo, useState } from 'react';
 import SyllabusMaker from './SyllabusMaker';
 import { computeClassStats, computeStudentGrade, letterColor, weightFor } from './gradeCalculations';
+import { subjectKeyFromCourse } from '../studio/courseModel';
 
 const W100 = { 1: 100, 2: 100, 3: 100, 4: 100 };
 
@@ -255,11 +256,12 @@ export default function GradebookTab({
           publishAllowed={publishAllowed}
           onBack={() => onSwitchSubTab('gradebook')}
           periodLabel={schedule.find((entry) => entry.period === period)?.label || `P${period}`}
+          subjectKey={subjectKeyFromCourse(schedule.find((entry) => entry.period === period)?.label || '')}
         />
       ) : periodAssignments.length === 0 ? (
         <div style={styles.emptyPane}>
           NO ASSIGNMENTS FOR THIS CLASS
-          <div style={styles.emptySub}>ASSIGNMENTS WILL BE PLANNED VIA THE PLANNER APP (COMING SOON)</div>
+          <div style={styles.emptySub}>NOTHING POSTED YET — PUSH MATERIALS FROM THE STUDIO APP OR POST AN ITEM IN THE PORTAL.</div>
         </div>
       ) : view === 'matrix' ? (
         /* ------------------------------------------------------------ MATRIX */

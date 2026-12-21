@@ -9,10 +9,11 @@ import GradebookTab from './gradebook/GradebookTab.jsx';
 import StudioTab from './studio/StudioTab.jsx';
 import PortalTab from './portal/PortalTab.jsx';
 import { DEFAULT_SCHEDULE } from './attendance/schedule.js';
+import { deriveConsoleProfile, buildSeedAssignmentsForPeriod, buildInitialSyllabi } from './consoleProfile.js';
 import { generateFacultyRoster } from '../../../../services/staffGenerator.js';
 import { generateRoster } from '../../../../services/studentGenerator.js';
 import { buildFallbackEmail, generateColleagueEmail, generateColleagueReply, buildAssignmentEmail } from './email/emailAIService.js';
-import { totalWeight, normalizeCutoffs, QUARTERS } from './gradebook/gradeCalculations';
+import { totalWeight, normalizeCutoffs, QUARTERS, LETTER_ROWS, weightFor } from './gradebook/gradeCalculations';
 import {
   buildStudentComments, buildPost, assignmentPostBody, reminderPostBody,
   simulateSubmissions, countUnreadComplaints
@@ -48,41 +49,8 @@ const DEFAULT_SYLLABUS = {
   policies: { lateWork: '-10', dropLowest: 0 }
 };
 
-const SEED_ASSIGNMENTS = [
-  { id: 'asg_part1', title: 'Seminar Participation', category: 'Participation', maxPoints: 25, period: 2, day: 1, quarter: 1 },
-  { id: 'asg_quiz1', title: 'Unit 1 Quiz', category: 'Quizzes', maxPoints: 20, period: 2, day: 1, quarter: 1 },
-  { id: 'asg_hw1', title: 'HW: Map Skills', category: 'Homework', maxPoints: 10, period: 2, day: 1, quarter: 1 },
-  { id: 'asg_quiz2', title: 'Civics Vocab Quiz', category: 'Quizzes', maxPoints: 15, period: 3, day: 1, quarter: 1 },
-  { id: 'asg_hw2', title: 'Document Analysis HW', category: 'Homework', maxPoints: 10, period: 3, day: 1, quarter: 1 },
-  { id: 'asg_exam1', title: 'Ch. 4 Exam', category: 'Exams', maxPoints: 50, period: 4, day: 1, quarter: 1 },
-  { id: 'asg_essay', title: 'Unit Essay', category: 'Exams', maxPoints: 40, period: 6, day: 1, quarter: 1 }
-];
+// Per-subject seed assignment templates for the player's REAL courses
 
-const TEACHING_PERIODS = DEFAULT_SCHEDULE.filter((entry) => entry.teaching).map((entry) => entry.period);
-
-// PORTAL metadata for every assignment (seed + pushed) — drives LMS badges,
-// submission simulation and status chips.
-const SEED_PORTAL_META = {
-  Participation: { submission: 'paper', panic: 'LOW', expectedAvg: 92, gradingMode: 'completion' },
-  Quizzes: { submission: 'digital', panic: 'MOD', expectedAvg: 76, gradingMode: 'full' },
-  Exams: { submission: 'paper', panic: 'HIGH', expectedAvg: 68, gradingMode: 'full' },
-  Homework: { submission: 'paper', panic: 'LOW', expectedAvg: 86, gradingMode: 'spotcheck' },
-  Attendance: { submission: 'digital', panic: 'LOW', expectedAvg: 90, gradingMode: 'completion' }
-};
-
-function seedPortalMeta(assignment) {
-  const base = SEED_PORTAL_META[assignment.category] || SEED_PORTAL_META.Homework;
-  return {
-    ...base,
-    dueLabel: `Day ${assignment.day + 1}`,
-    sourceTool: base.gradingMode === 'full' ? 'quiz' : 'hw',
-    period: assignment.period
-  };
-}
-
-const buildInitialSyllabi = () => Object.fromEntries(
-  TEACHING_PERIODS.map((period) => [period, JSON.parse(JSON.stringify(DEFAULT_SYLLABUS))])
-);
 
 const STAT_EFFECT_KEYS = [
   ['sanity', 'Sanity'],
@@ -109,9 +77,24 @@ function buildColleaguePool({ facultyRoster, playerAvatar, playerDepartment, sch
 }
 
 const makeId = (prefix) => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-const messageTs = (messageCount) => `P${(messageCount % 8) + 1} · Day ${CLOCK.day}`;
+const messageTs = (messageCount, day) => `P${(messageCount % 8) + 1} · Day ${day}`;
 
-function createThread(staffMember, email, seedIndex) {
+// A day = 8 periods; 5 school days per week, 2 weeks per quarter.
+const DAY_PERIODS = 8;
+const DAYS_PER_QUARTER = 10;
+
+function nextClock(clock) {
+  const day = clock.day + 1;
+  return {
+    day,
+    week: Math.ceil(day / 5),
+    quarter: clamp(Math.ceil(day / DAYS_PER_QUARTER), 1, 4),
+    period: 1,
+    periodLabel: 'P1 — Free'
+  };
+}
+
+function createThread(staffMember, email, seedIndex, day = 1) {
   return {
     id: makeId('thread'),
     staffId: staffMember.id,
@@ -121,7 +104,7 @@ function createThread(staffMember, email, seedIndex) {
     category: email.category,
     urgency: email.urgency,
     subject: email.subject,
-    messages: [{ from: 'them', body: email.body, ts: `P${(seedIndex % 8) + 1} · Day ${CLOCK.day}` }],
+    messages: [{ from: 'them', body: email.body, ts: `P${(seedIndex % 8) + 1} · Day ${day}` }],
     unread: true,
     resolved: false,
     waiting: false,
@@ -131,11 +114,13 @@ function createThread(staffMember, email, seedIndex) {
 }
 
 // Spread the students' own grades stat across seeded assignments; sprinkle M/E marks.
-function buildSeedGrades(assignments, rosterStudents) {
+function buildSeedGrades(assignments, rosterStudents, rosterResolver = null) {
   const seed = {};
+  const staticRoster = Array.isArray(rosterStudents) ? rosterStudents : null;
   assignments.forEach((assignment) => {
     seed[assignment.id] = {};
-    rosterStudents.forEach((student) => {
+    const roster = staticRoster || (rosterResolver ? (rosterResolver(assignment.period) || []) : []);
+    roster.forEach((student) => {
       const roll = Math.random();
       if (roll < 0.12) seed[assignment.id][student.id] = 'M';
       else if (roll < 0.18) seed[assignment.id][student.id] = 'E';
@@ -151,21 +136,119 @@ function buildSeedGrades(assignments, rosterStudents) {
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
+const signedDelta = (value) => (value > 0 ? `+${Math.round(value)}` : `${Math.round(value) || '0'}`);
+
+// Okabe-Ito colorblind-safe palette. Distinct glyph cues ride along so
+// meaning never depends on hue alone ('^' sky, '~' orange, '#' blue, '%' vermilion).
+const CB_PALETTE = {
+  sanity: '#56B4E9', // sky
+  energy: '#E69F00', // orange
+  admin: '#0072B2', // blue
+  dept: '#D55E00', // vermilion
+  warn: '#E69F00'
+};
+const DEFAULT_PALETTE = {
+  sanity: '#39FF14',
+  energy: '#f6d365',
+  admin: '#00FFFF',
+  dept: '#ff9f43',
+  warn: '#f6d365'
+};
+function paletteOf(cbSafe) {
+  return cbSafe ? CB_PALETTE : DEFAULT_PALETTE;
+}
+
+// PORTAL metadata per category — drives submission simulation + status chips.
+const SEED_PORTAL_META = {
+  Participation: { submission: 'paper', panic: 'LOW', expectedAvg: 92, gradingMode: 'completion' },
+  Quizzes: { submission: 'digital', panic: 'MOD', expectedAvg: 76, gradingMode: 'full' },
+  Exams: { submission: 'paper', panic: 'HIGH', expectedAvg: 68, gradingMode: 'full' },
+  Homework: { submission: 'paper', panic: 'LOW', expectedAvg: 86, gradingMode: 'spotcheck' },
+  Attendance: { submission: 'digital', panic: 'LOW', expectedAvg: 90, gradingMode: 'completion' },
+  // subject-exclusive seeded categories inherit sensible defaults
+  'Classwork / Handouts': { submission: 'paper', panic: 'LOW', expectedAvg: 84, gradingMode: 'spotcheck' },
+  'Lab Reports': { submission: 'paper', panic: 'MOD', expectedAvg: 78, gradingMode: 'full' },
+  'Problem Sets': { submission: 'paper', panic: 'LOW', expectedAvg: 82, gradingMode: 'spotcheck' },
+  'Essays / Writing': { submission: 'digital', panic: 'MOD', expectedAvg: 74, gradingMode: 'full' },
+  'Annotations / Drafts': { submission: 'digital', panic: 'LOW', expectedAvg: 80, gradingMode: 'completion' },
+  'Conjugation Drills': { submission: 'digital', panic: 'LOW', expectedAvg: 84, gradingMode: 'completion' },
+  'Translations': { submission: 'digital', panic: 'LOW', expectedAvg: 82, gradingMode: 'spotcheck' },
+  'Projects / Presentations': { submission: 'digital', panic: 'MOD', expectedAvg: 88, gradingMode: 'full' }
+};
+
+function seedPortalMeta(assignment) {
+  const base = SEED_PORTAL_META[assignment.category] || SEED_PORTAL_META.Homework;
+  return {
+    ...base,
+    dueLabel: `Day ${assignment.day + 1}`,
+    sourceTool: base.gradingMode === 'full' ? 'quiz' : 'hw',
+    period: assignment.period
+  };
+}
+
 export default function MainConsole({ facultyRoster = null, playerAvatar = null, playerDepartment = null, schoolType = null, playerGrade = null, onExit }) {
+  // Setup alignment: derive the REAL schedule/rosters/classes from the Teacher
+  // Set Up snapshot (contract schedule + school type). Standalone boots fall back.
+  // This MUST come first — everything below keys off the derived schedule.
+  const profile = useMemo(
+    () => deriveConsoleProfile({ playerAvatar, schoolType, playerDepartment, playerGrade }),
+    [playerAvatar, schoolType, playerDepartment, playerGrade]
+  );
+  const schedule = profile.derived ? profile.schedule : DEFAULT_SCHEDULE;
+  const TEACHING_PERIODS = schedule
+    .filter((entry) => entry.teaching)
+    .map((entry) => entry.period);
   const [colleagues] = useState(() => (
     buildColleaguePool({ facultyRoster, playerAvatar, playerDepartment, schoolType, playerGrade })
   ));
+  const FALLBACK_SEED_ASSIGNMENTS = DEFAULT_SCHEDULE.filter((entry) => entry.teaching).flatMap((entry, periodIndex) => (
+    buildSeedAssignmentsForPeriod(entry, periodIndex)
+  ));
+  const assignmentSeedList = schedule.filter((entry) => entry.teaching).flatMap((entry, periodIndex) => (
+    buildSeedAssignmentsForPeriod(entry, periodIndex)
+  ));
+  const [fallbackStudents] = useState(() => generateRoster(22));
+  const periodStudents = useCallback((period) => {
+    if (profile.derived && profile.periodRosters?.[period]) return profile.periodRosters[period];
+    return fallbackStudents;
+  }, [profile, fallbackStudents]);
+
+  // Attendance owns its own period selector — pass the union of all period rosters.
+  const attStudents = useMemo(() => {
+    if (!profile.derived) return fallbackStudents;
+    const union = [];
+    const seen = new Set();
+    schedule.forEach((entry) => {
+      if (!entry.teaching) return;
+      (periodStudents(entry.period) || []).forEach((student) => {
+        if (!seen.has(student.id)) { seen.add(student.id); union.push(student); }
+      });
+    });
+    return union.length ? union : fallbackStudents;
+  }, [profile, schedule, periodStudents, fallbackStudents]);
+
   const [activeApp, setActiveApp] = useState('email');
   const [stats, setStats] = useState(INITIAL_STATS);
-  const [students] = useState(() => generateRoster(22));
+  // Playable clock — advances period by period, day by day.
+  const [clock, setClock] = useState(CLOCK);
+  // Stats snapshot at the start of the day, for the End-of-Day delta summary.
+  const [dayStartStats, setDayStartStats] = useState(INITIAL_STATS);
+  const [daySummary, setDaySummary] = useState(null);
+  // Front-office warnings already sent for skipped attendance (`D{day}:P{period}` keys).
+  const [attendanceWarned, setAttendanceWarned] = useState({});
+  const dayLogRef = useRef({ emails: 0, budgetSpent: 0 });
   const [attendance, setAttendance] = useState({ marks: {}, posted: {} });
   const [toast, setToast] = useState(null);
   // Per-class (per period) syllabus: each teaching period owns its weights/scale/policies.
-  const [syllabi, setSyllabi] = useState(buildInitialSyllabi);
-  const [syllabusDrafts, setSyllabusDrafts] = useState(buildInitialSyllabi);
+  const [syllabi, setSyllabi] = useState(() => buildInitialSyllabi(schedule));
+  const [syllabusDrafts, setSyllabusDrafts] = useState(() => buildInitialSyllabi(schedule));
   const [gradePeriod, setGradePeriod] = useState(TEACHING_PERIODS[0]);
-  const [assignments, setAssignments] = useState(SEED_ASSIGNMENTS);
-  const [grades, setGrades] = useState(() => buildSeedGrades(SEED_ASSIGNMENTS, students));
+  const [assignments, setAssignments] = useState(profile.derived
+    ? schedule.filter((entry) => entry.teaching).flatMap((entry, periodIndex) => buildSeedAssignmentsForPeriod(entry, periodIndex))
+    : FALLBACK_SEED_ASSIGNMENTS);
+  const [grades, setGrades] = useState(() => (
+    buildSeedGrades(assignmentSeedList, null, periodStudents)
+  ));
   const [gradeSubTab, setGradeSubTab] = useState('gradebook');
   const [pendingLeave, setPendingLeave] = useState(null);
   // STUDIO: materials persist in the shell so they survive app switching.
@@ -190,12 +273,12 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   });
   const [portalSubmissions, setPortalSubmissions] = useState(() => {
     const seeded = {};
-    SEED_ASSIGNMENTS.forEach((assignment) => {
+    assignmentSeedList.forEach((assignment) => {
       const meta = seedPortalMeta(assignment);
       seeded[assignment.id] = {
         archived: false,
         statuses: simulateSubmissions({
-          students,
+          students: periodStudents(assignment.period) || fallbackStudents,
           assignmentTitle: assignment.title,
           panic: meta.panic,
           digital: meta.submission === 'digital',
@@ -206,6 +289,8 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     return seeded;
   });
   const ignoredComplaintsRef = useRef(0); // muted complaint streak → office email
+  // Colorblind-safe (Okabe-Ito) palette toggle — color is never the only signal.
+  const [cbSafe, setCbSafe] = useState(false);
   const [threads, setThreads] = useState(() => {
     // Seed 3 threads synchronously from offline fallbacks so the inbox is instant.
     const pool = colleagues;
@@ -219,7 +304,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
       if (picked.length === 3) break;
     }
     return picked.map(({ member }, index) =>
-      createThread(member, buildFallbackEmail(member, CLOCK), index)
+      createThread(member, buildFallbackEmail(member, CLOCK), index, CLOCK.day)
     );
   });
 
@@ -235,9 +320,27 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   }, [playerDepartment]);
 
   const schoolContext = useMemo(
-    () => ({ day: CLOCK.day, period: CLOCK.period, department: departmentLabel }),
-    [departmentLabel]
+    () => ({ day: clock.day, period: clock.period, department: departmentLabel }),
+    [clock.day, clock.period, departmentLabel]
   );
+
+  const staffForTrigger = useCallback((trigger) => {
+    const wanted = {
+      panic: [/counselor/, /nurse/, /principal|dean/, /.*/],
+      inflation: [/principal|dean/, /department head|department/, /.*/],
+      copier: [/custodian|facilit|maintenance/, /secretary|office|reception/, /cafeteria|meal/, /principal|dean/, /.*/],
+      budget: [/secretary|office|reception/, /principal|dean/, /.*/],
+      cheating: [/assistant|vice|dean|principal/, /counselor/, /.*/],
+      inflated: [/department head|department/, /principal|dean/, /counselor/, /.*/],
+      brokeLink: [/secretary|office|reception/, /principal|dean/, /counselor/, /.*/]
+    }[trigger] || [/.*/];
+    for (const matcher of wanted) {
+      const found = colleagues.find((member) => matcher.test(String(member.role || '').toLowerCase()));
+      if (found) return found;
+    }
+    return colleagues[0] || null;
+  }, [colleagues]);
+
 
   const applyStatEffects = useCallback((effects) => {
     if (!effects) return;
@@ -287,11 +390,12 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   }, []);
 
   const handlePostAttendance = useCallback((period) => {
+    const periodRoster = periodStudents(period);
     setAttendance((current) => {
       if (current.posted[period]) return current;
       const marks = current.marks[period] || {};
       const markedCount = Object.keys(marks).length;
-      const clean = markedCount === students.length && markedCount > 0;
+      const clean = markedCount === periodRoster.length && markedCount > 0;
 
       setStats((statCurrent) => ({
         ...statCurrent,
@@ -301,12 +405,12 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
 
       return { ...current, posted: { ...current.posted, [period]: true } };
     });
-  }, [students.length]);
+  }, [periodStudents]);
 
   // A subtle dock dot while any teaching period still has unposted attendance.
   const attendancePending = useMemo(
-    () => DEFAULT_SCHEDULE.some((entry) => entry.teaching && !attendance.posted[entry.period]),
-    [attendance.posted]
+    () => schedule.some((entry) => entry.teaching && !attendance.posted[entry.period]),
+    [schedule, attendance.posted]
   );
 
   // PORTAL dock badge: unread student comments + unreviewed flagged submissions.
@@ -354,30 +458,8 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     cutoffs: normalizeCutoffs(draftValue.cutoffs)
   }), []);
 
-  const handlePublishSyllabus = useCallback(() => {
-    const clean = cleanPublishedSyllabus(activeSyllabusDraft);
-    setSyllabi((current) => ({ ...current, [gradePeriod]: clean }));
-    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: clean }));
-    setToast(`P${gradePeriod} SYLLABUS PUBLISHED ✓ GRADES RECALCULATED`);
-  }, [gradePeriod, activeSyllabusDraft, cleanPublishedSyllabus]);
 
-  const handleSaveAndLeave = useCallback(() => {
-    if (!syllabusPublishAllowed) return;
-    const clean = cleanPublishedSyllabus(activeSyllabusDraft);
-    setSyllabi((current) => ({ ...current, [gradePeriod]: clean }));
-    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: clean }));
-    setToast('SYLLABUS PUBLISHED ✓');
-    const action = pendingLeave;
-    setPendingLeave(null);
-    action?.();
-  }, [syllabusPublishAllowed, gradePeriod, activeSyllabusDraft, pendingLeave, cleanPublishedSyllabus]);
 
-  const handleDiscardAndLeave = useCallback(() => {
-    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: syllabi[gradePeriod] }));
-    const action = pendingLeave;
-    setPendingLeave(null);
-    action?.();
-  }, [gradePeriod, syllabi, pendingLeave]);
 
   const updateSyllabusDraft = useCallback((updater) => {
     setSyllabusDrafts((current) => {
@@ -396,7 +478,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   }, []);
 
   const handleSyncAttendance = useCallback(() => {
-    const postedPeriods = DEFAULT_SCHEDULE.filter((entry) => entry.teaching && attendance.posted[entry.period]);
+    const postedPeriods = schedule.filter((entry) => entry.teaching && attendance.posted[entry.period]);
     if (postedPeriods.length === 0) {
       setToast('SYNC NEEDS POSTED ATTENDANCE FIRST');
       return;
@@ -412,13 +494,14 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
           category: 'Attendance',
           maxPoints,
           period: gradePeriod,
-          day: CLOCK.day,
-          quarter: CLOCK.quarter
+          day: clock.day,
+          quarter: clock.quarter
         }]
     ));
+    const syncRoster = periodStudents(gradePeriod);
     setGrades((current) => {
       const row = { ...(current[assignmentId] || {}) };
-      students.forEach((student) => {
+      syncRoster.forEach((student) => {
         let points = 0;
         postedPeriods.forEach((entry) => {
           const code = attendance.marks[entry.period]?.[student.id]?.code;
@@ -429,7 +512,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
       return { ...current, [assignmentId]: row };
     });
     setToast(`ATTENDANCE SYNCED TO P${gradePeriod} — ${postedPeriods.length} POSTED PERIOD${postedPeriods.length === 1 ? '' : 'S'}`);
-  }, [attendance.posted, attendance.marks, students, gradePeriod]);
+  }, [attendance.posted, attendance.marks, periodStudents, gradePeriod, clock.day, clock.quarter, schedule]);
 
   // --- STUDIO wiring: saved library + pushing generated material into the gradebook ---
   // Slides charge their print-handout run at SAVE (item.cost); paper tools charge at PUSH.
@@ -449,26 +532,85 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   // STUDIO PUSH — a generated assignment lands in the gradebook and the whole
   // school reacts: budget, sanity/energy, admin/dept trust, and sometimes an
   // urgent in-character email from the staff member who "heard about it".
-  const staffForTrigger = useCallback((trigger) => {
-    const wanted = {
-      panic: [/counselor/, /nurse/, /principal|dean/, /.*/],
-      inflation: [/principal|dean/, /department head|department/, /.*/],
-      copier: [/custodian|facilit|maintenance/, /secretary|office|reception/, /cafeteria|meal/, /principal|dean/, /.*/],
-      budget: [/secretary|office|reception/, /principal|dean/, /.*/],
-      cheating: [/assistant|vice|dean|principal/, /counselor/, /.*/],
-      brokeLink: [/counselor/, /librar|media/, /.*/]
-    }[trigger] || [/.*/];
-    for (const matcher of wanted) {
-      const found = colleagues.find((member) => matcher.test(String(member.role || '').toLowerCase()));
-      if (found) return found;
+
+
+  // Extreme syllabus choices ripple: brutal scales fire parent/department
+  // panic emails; inflated scales summon the rigor inquisition.
+  const publishSyllabusRipples = useCallback((clean) => {
+    const letters = LETTER_ROWS.filter((row) => row.letter !== 'F');
+    const scale = normalizeCutoffs(clean.cutoffs);
+    const avgDelta = letters.reduce((sum, row) => sum + (scale[row.letter] - row.defaultPct), 0) / letters.length;
+    const avgWeights = (clean.categories || []).map((cat) => QUARTERS.reduce((sum, q) => sum + weightFor(cat, q), 0) / QUARTERS.length);
+    const biggestWeight = avgWeights.length ? Math.max(...avgWeights) : 0;
+    const brutal = avgDelta >= 3 || biggestWeight >= 55 || clean.policies?.lateWork === 'zero';
+    const lenient = avgDelta <= -3 || Number(clean.policies?.dropLowest) >= 2;
+
+    if (brutal) {
+      const member = staffForTrigger('panic');
+      const email = member ? buildAssignmentEmail(member, 'panic', {
+        title: `the new P${gradePeriod} grading scale`,
+        pages: 0,
+        expectedAvg: Math.max(35, Math.round(72 - avgDelta * 4))
+      }) : null;
+      if (email) {
+        const thread = createThread(member, email, clock.period, clock.day);
+        setThreads((current) => [thread, ...current]);
+        dayLogRef.current.emails += 1;
+      }
+      setStats((statCurrent) => ({ ...statCurrent, adminApproval: clamp(statCurrent.adminApproval - 1, 0, 100), deptTrust: clamp(statCurrent.deptTrust - 1, 0, 100) }));
+      setToast(`[P${gradePeriod} SYLLABUS PUBLISHED · PANIC: HIGH · -1 ADMIN · PARENT EMAILS INCOMING]`);
+      return;
     }
-    return colleagues[0] || null;
-  }, [colleagues]);
+    if (lenient) {
+      const member = staffForTrigger('inflation');
+      const email = member ? buildAssignmentEmail(member, 'inflation', {
+        title: `your P${gradePeriod} syllabus`,
+        pages: 0,
+        expectedAvg: 99
+      }) : null;
+      if (email) {
+        const thread = createThread(member, email, clock.period, clock.day);
+        setThreads((current) => [thread, ...current]);
+        dayLogRef.current.emails += 1;
+      }
+      setToast(`[P${gradePeriod} SYLLABUS PUBLISHED · GRADE INFLATION FLAGGED · NEW EMAIL FROM DEPARTMENT]`);
+      return;
+    }
+    setToast(`[P${gradePeriod} SYLLABUS PUBLISHED · STABLE SCALE · GRADES RECALCULATED]`);
+  }, [gradePeriod, clock.period, clock.day, staffForTrigger]);
+
+
+  const handlePublishSyllabus = useCallback(() => {
+    const clean = cleanPublishedSyllabus(activeSyllabusDraft);
+    setSyllabi((current) => ({ ...current, [gradePeriod]: clean }));
+    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: clean }));
+    publishSyllabusRipples(clean);
+  }, [gradePeriod, activeSyllabusDraft, cleanPublishedSyllabus, publishSyllabusRipples]);
+
+  const handleSaveAndLeave = useCallback(() => {
+    if (!syllabusPublishAllowed) return;
+    const clean = cleanPublishedSyllabus(activeSyllabusDraft);
+    setSyllabi((current) => ({ ...current, [gradePeriod]: clean }));
+    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: clean }));
+    publishSyllabusRipples(clean);
+    const action = pendingLeave;
+    setPendingLeave(null);
+    action?.();
+  }, [syllabusPublishAllowed, gradePeriod, activeSyllabusDraft, pendingLeave, cleanPublishedSyllabus, publishSyllabusRipples]);
+
+  const handleDiscardAndLeave = useCallback(() => {
+    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: syllabi[gradePeriod] }));
+    const action = pendingLeave;
+    setPendingLeave(null);
+    action?.();
+  }, [gradePeriod, syllabi, pendingLeave]);
+
 
   // A STUDIO push simultaneously creates the CLASSWORK entry, a STREAM
   // announcement (with reactive student comments) and simulated SUBMISSIONS —
   // the spec's panic + digital flag rates directly shape who misses it.
-  const ingestPortalPost = useCallback((assignment, { panic, submission, dueLabel, brokenLink }) => {
+  const ingestPortalPost = useCallback((assignment, { panic, submission, dueLabel, brokenLink, variance = null, blankPaper = false, rubricSummary = null }) => {
+    const rosterForAssignment = periodStudents(assignment.period) || fallbackStudents;
     const post = buildPost({
       kind: 'assignment',
       title: assignment.title,
@@ -486,7 +628,21 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
       dueLabel,
       points: assignment.maxPoints
     });
-    post.comments = buildStudentComments({ students, panic, submission, brokenLink: Boolean(brokenLink) }).map((comment) => (
+    if (blankPaper) {
+      post.body += ' NOTE: the attachment is, on careful review, completely blank. This is believed to be intentional.';
+    }
+    if (rubricSummary) {
+      post.body += ` RUBRIC ATTACHED: ${rubricSummary}. Read it. It is shorter than the appeals process.`;
+    }
+    post.comments = buildStudentComments({
+      students: rosterForAssignment,
+      panic,
+      submission,
+      brokenLink: Boolean(brokenLink),
+      variance,
+      blankPaper: Boolean(blankPaper),
+      rubric: Boolean(rubricSummary)
+    }).map((comment) => (
       comment.complaint === 'brokenLink' ? { ...comment, body: `${comment.body} (the file is "${assignment.id.slice(-6)}.pdf")` } : comment
     ));
     setPortalPosts((current) => [post, ...current]);
@@ -495,7 +651,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
       [assignment.id]: {
         archived: false,
         statuses: simulateSubmissions({
-          students,
+          students: rosterForAssignment,
           assignmentTitle: assignment.title,
           panic,
           digital: submission === 'digital',
@@ -503,41 +659,57 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
         })
       }
     }));
-  }, [students]);
+  }, [periodStudents, fallbackStudents]);
 
   const handlePushToGradebook = useCallback(({
     title, category, maxPoints, period,
     telemetry = null, trigger = null,
-    submission = 'paper', gradingMode = 'full', sourceTool = null
+    submission = 'paper', gradingMode = 'full', sourceTool = null, dueLabel = 'next class',
+    latePenalty = 'ten', parentSignature = false
   }) => {
     const assignment = {
       id: makeId('asg'),
       title: String(title || 'Untitled Material').slice(0, 40),
       category: String(category || 'Homework'),
       maxPoints: Math.max(1, Math.round(Number(maxPoints) || 0)),
-      period: Number(period) || TEACHING_PERIODS[0],
-      day: CLOCK.day,
-      quarter: CLOCK.quarter,
+      period: Number(period) || (TEACHING_PERIODS[0] || 1),
+      day: clock.day,
+      quarter: clock.quarter,
       portal: {
         submission: submission === 'digital' ? 'digital' : 'paper',
         panic: telemetry?.panic || 'LOW',
         expectedAvg: Number.isFinite(Number(telemetry?.expectedAvg)) ? Number(telemetry.expectedAvg) : 78,
         gradingMode,
         sourceTool: sourceTool || 'hw',
-        dueLabel: 'next class'
+        dueLabel: String(dueLabel || 'next class'),
+        maxSingleQuestionShare: Number(telemetry?.maxSingleQuestionShare || 0),
+        latePenalty,
+        parentSignature: Boolean(parentSignature)
       }
     };
     setAssignments((current) => [...current, assignment]);
-    ingestPortalPost(assignment, {
-      panic: assignment.portal.panic,
-      submission: assignment.portal.submission,
-      dueLabel: assignment.portal.dueLabel,
-      brokenLink: sourceTool === 'handout' && Math.random() < 0.35
-    });
+    // DIGITAL submissions also post straight to the PORTAL (classwork + stream
+    // + simulated submissions). Paper stays analog: gradebook only.
+    if (assignment.portal.submission === 'digital') {
+      const blankPaperPost = (telemetry?.items ?? 1) === 0 || (telemetry?.totalItems ?? 1) === 0;
+      ingestPortalPost(assignment, {
+        panic: assignment.portal.panic,
+        submission: 'digital',
+        dueLabel: assignment.portal.dueLabel,
+        brokenLink: sourceTool === 'handout' && Math.random() < 0.35,
+        variance: {
+          share: Number(telemetry?.maxSingleQuestionShare || 0),
+          totalPoints: telemetry?.totalPoints || telemetry?.totalPts
+        },
+        blankPaper: blankPaperPost,
+        rubricSummary: telemetry?.rubricSummary || null
+      });
+    }
 
     // --- budget + stat consequences (paper + ink/toner = telemetry.totalCost) ---
     if (telemetry) {
       const printCostValue = Math.round(Number(telemetry.totalCost ?? telemetry.printCost ?? 0) * 100) / 100;
+      dayLogRef.current.budgetSpent = Math.round((dayLogRef.current.budgetSpent + printCostValue) * 100) / 100;
       setStats((statCurrent) => ({
         sanity: clamp(statCurrent.sanity - (telemetry.sanityCost || 0), 0, 100),
         energy: clamp(statCurrent.energy - (telemetry.energyCost || 0), 0, 100),
@@ -545,6 +717,13 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
         deptTrust: clamp(statCurrent.deptTrust + (telemetry.deptDelta || 0), 0, 100),
         budget: Math.max(0, statCurrent.budget - printCostValue)
       }));
+
+      // One crisp CRT telemetry line for every cross-app ripple:
+      const rippled = (emailName) => (
+        `[-$${printCostValue.toFixed(2)} BUDGET · -${telemetry.sanityCost || 0} SANITY · -${telemetry.energyCost || 0} ENERGY`
+        + ` · PANIC: ${telemetry.panic || 'LOW'}${emailName ? ` · NEW EMAIL FROM ${emailName.toUpperCase()}` : ''}`
+        + ` · P${assignment.period} CLASSWORK + STREAM POSTED]`
+      );
 
       const wasteEmail = trigger || (printCostValue > 18 ? 'copier' : null);
       if (wasteEmail) {
@@ -557,28 +736,29 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
           bustedBudget: Boolean(telemetry.overBudget)
         }) : null;
         if (member && email) {
-          const thread = createThread(member, email, CLOCK.period);
+          const thread = createThread(member, email, clock.period, clock.day);
           setThreads((current) => [thread, ...current]);
-          setToast(`PUSHED TO GRADEBOOK — -$${printCostValue.toFixed(2)} BUDGET, -${telemetry.sanityCost || 0} SANITY, +1 UNREAD: ${member.name.split(' ')[0].toUpperCase()} HAS OPINIONS`);
+          dayLogRef.current.emails += 1;
+          setToast(rippled(member.name.split(' ')[0]));
         } else {
-          setToast(`PUSHED TO GRADEBOOK — -$${printCostValue.toFixed(2)} BUDGET, -${telemetry.sanityCost || 0} SANITY, -${telemetry.energyCost || 0} ENERGY`);
+          setToast(rippled(null));
         }
       } else {
-        setToast(`PUSHED TO GRADEBOOK — P${assignment.period} / ${assignment.maxPoints} PTS · -$${printCostValue.toFixed(2)} BUDGET`);
+        setToast(rippled(null));
       }
     } else {
-      setToast(`PUSHED TO GRADEBOOK — P${assignment.period} ${assignment.category.toUpperCase()}`);
+      setToast(`[-$0.00 BUDGET · P${assignment.period} CLASSWORK + STREAM POSTED · ${assignment.category.toUpperCase()}]`);
     }
-  }, [staffForTrigger, ingestPortalPost]);
+  }, [staffForTrigger, ingestPortalPost, clock.day, clock.quarter, clock.period, TEACHING_PERIODS]);
 
   // --- PORTAL handlers ---
   const handlePortalPost = useCallback((text) => {
     const post = buildPost({ kind: 'teacher', title: 'Announcement', meta: { period: gradePeriod } });
     post.body = String(text || '').slice(0, 280);
-    post.comments = buildStudentComments({ students, panic: 'LOW', submission: 'paper', dueSoon: /quiz|due|test/i.test(post.body) });
+    post.comments = buildStudentComments({ students: periodStudents(gradePeriod) || fallbackStudents, panic: 'LOW', submission: 'paper', dueSoon: /quiz|due|test/i.test(post.body) });
     setPortalPosts((current) => [post, ...current]);
     setToast('POSTED TO STREAM');
-  }, [students, gradePeriod]);
+  }, [periodStudents, fallbackStudents, gradePeriod]);
 
   const handlePortalCommentAction = useCallback((postId, commentId, action, payload = {}) => {
     setPortalPosts((current) => current.map((post) => {
@@ -614,7 +794,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
               expectedAvg: null
             }) : null;
             if (email) {
-              const thread = createThread(member, email, CLOCK.period);
+              const thread = createThread(member, email, clock.period, clock.day);
               setThreads((current) => [thread, ...current]);
               setToast('+1 UNREAD EMAIL — SOMEONE IN THE OFFICE NOTICED THE COMPLAINTS');
             }
@@ -639,17 +819,17 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
       }
       return post;
     }));
-  }, [portalPosts, staffForTrigger]);
+  }, [portalPosts, staffForTrigger, clock.day, clock.period]);
 
   const handleSendReminder = useCallback((assignmentId) => {
     const assignment = assignments.find((item) => item.id === assignmentId);
     if (!assignment) return;
     const post = buildPost({ kind: 'reminder', title: `REMINDER: ${assignment.title}`, meta: { period: assignment.period } });
     post.body = reminderPostBody(assignment.title);
-    post.comments = buildStudentComments({ students, panic: 'LOW', submission: assignment.portal?.submission || 'paper' });
+    post.comments = buildStudentComments({ students: periodStudents(assignment.period) || fallbackStudents, panic: 'LOW', submission: assignment.portal?.submission || 'paper' });
     setPortalPosts((current) => [post, ...current]);
     setToast('REMINDER POSTED TO STREAM');
-  }, [assignments, students]);
+  }, [assignments, periodStudents, fallbackStudents]);
 
   const handlePortalArchive = useCallback((assignmentId) => {
     setPortalSubmissions((current) => ({
@@ -715,7 +895,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const handleFlagToAdmin = useCallback((assignmentId, studentId) => {
     handleSetSubmission(assignmentId, studentId, { flaggedToAdmin: true });
     const assignment = assignments.find((item) => item.id === assignmentId);
-    const student = students.find((item) => item.id === studentId);
+    const student = periodStudents(assignment?.period)?.find((item) => item.id === studentId) || fallbackStudents.find((item) => item.id === studentId);
     const member = staffForTrigger('cheating');
     const email = member ? buildAssignmentEmail(member, 'cheating', {
       title: assignment?.title || 'an assignment',
@@ -723,11 +903,12 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
  flaggedKind: 'suspected file tampering'
     }) : null;
     if (email) {
-      const thread = createThread(member, email, CLOCK.period);
+      const thread = createThread(member, email, clock.period, clock.day);
       setThreads((current) => [thread, ...current]);
-      setToast(`FLAGGED TO ADMIN — ${student?.name || 'STUDENT'} · +1 UNREAD EMAIL`);
+      dayLogRef.current.emails += 1;
+      setToast(`[INTEGRITY REFERRAL FILED · ${(student?.name || 'A STUDENT').toUpperCase().slice(0, 12)} · NEW EMAIL FROM ${member.name.split(' ')[0].toUpperCase()}]`);
     }
-  }, [assignments, students, staffForTrigger, handleSetSubmission]);
+  }, [assignments, periodStudents, fallbackStudents, staffForTrigger, handleSetSubmission, clock.period, clock.day]);
 
   const handleFlagsViewed = useCallback((assignmentId) => {
     if (!assignmentId) return;
@@ -765,7 +946,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     const thread = threads.find((item) => item.id === threadId);
     if (!thread || thread.waiting) return;
 
-    const updatedMessages = [...thread.messages, { from: 'player', body: text, tone, ts: messageTs(thread.messages.length) }];
+    const updatedMessages = [...thread.messages, { from: 'player', body: text, tone, ts: messageTs(thread.messages.length, clock.day) }];
     applyThreadUpdate(threadId, (current) => ({
       ...current,
       unread: false,
@@ -799,7 +980,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
       ]
     }));
     applyStatEffects(result.statEffects);
-  }, [threads, applyThreadUpdate, resolveReply, applyStatEffects]);
+  }, [threads, applyThreadUpdate, resolveReply, applyStatEffects, clock.day]);
 
   const handleSimulateIncoming = useCallback(async () => {
     const unused = colleagues.filter((member) =>
@@ -810,6 +991,152 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     setThreads((current) => [createThread(member, email, current.length + 1), ...current]);
   }, [colleagues, threads, schoolContext]);
 
+  const endDay = useCallback(() => {
+    const teaching = schedule.filter((entry) => entry.teaching);
+    const posted = teaching.filter((entry) => attendance.posted[entry.period]);
+    const unposted = teaching.filter((entry) => !attendance.posted[entry.period]);
+    const unresolvedFlags = Object.values(portalSubmissions).reduce((sum, entry) => (
+      sum + Object.values(entry.statuses || {}).filter((s) => s.status === 'FLAGGED' && s.flag && !s.reviewed).length
+    ), 0);
+    setDaySummary({
+      day: clock.day,
+      week: clock.week,
+      quarter: clock.quarter,
+      attendancePosted: posted.length,
+      attendanceTotal: teaching.length,
+      unpostedPeriods: unposted.map((entry) => entry.period),
+      emailsToday: dayLogRef.current.emails,
+      budgetSpentToday: dayLogRef.current.budgetSpent,
+      unresolvedFlags,
+      unresolvedComplaints: countUnreadComplaints(portalPosts),
+      deltas: {
+        sanity: stats.sanity - dayStartStats.sanity,
+        energy: stats.energy - dayStartStats.energy,
+        adminApproval: stats.adminApproval - dayStartStats.adminApproval,
+        deptTrust: stats.deptTrust - dayStartStats.deptTrust,
+        budget: Math.round((stats.budget - dayStartStats.budget) * 100) / 100
+      },
+      nextDay: clock.day + 1
+    });
+  }, [clock, attendance.posted, portalSubmissions, portalPosts, stats, dayStartStats, schedule]);
+
+  // ---------------------------------------------------------------------
+  // Playable day progression: NEXT PERIOD → … → END DAY → summary → roll.
+  // ---------------------------------------------------------------------
+
+  const complainAboutUnposted = useCallback((periods, newDayKeySource) => {
+    const keys = periods.map((entry) => `${newDayKeySource}:${entry.period}`);
+    setAttendanceWarned((current) => {
+      const next = { ...current };
+      keys.forEach((key) => { next[key] = true; });
+      return next;
+    });
+    const adminHit = periods.length * 2;
+    setStats((statCurrent) => ({ ...statCurrent, adminApproval: clamp(statCurrent.adminApproval - adminHit, 0, 100) }));
+    dayLogRef.current.emails += 1;
+    const member = staffForTrigger('brokeLink');
+    const email = member ? buildAssignmentEmail(member, 'brokeLink', {
+      title: `unposted attendance (P${periods.map((entry) => entry.period).join(', P')})`,
+      pages: 1,
+      expectedAvg: null
+    }) : null;
+    if (email) {
+      const thread = createThread(member, email, clock.period, clock.day);
+      setThreads((current) => [thread, ...current]);
+    }
+    setToast(`[ATTENDANCE SKIPPED · P${periods.map((entry) => entry.period).join(' P')} UNPOSTED · -${adminHit} ADMIN · NEW EMAIL FROM OFFICE]`);
+  }, [clock.period, clock.day, staffForTrigger]);
+
+  const advanceClock = useCallback(() => {
+    const nextPeriod = clock.period + 1;
+    // front office counts every teaching period we left behind unposted
+    const skipped = schedule.filter((entry) => (
+      entry.teaching
+      && entry.period < nextPeriod
+      && !attendance.posted[entry.period]
+      && !attendanceWarned[`${clock.day}:${entry.period}`]
+    ));
+    if (skipped.length) complainAboutUnposted(skipped, clock.day);
+
+    // overdue portal business nags once per period
+    const unresolvedFlags = Object.values(portalSubmissions).reduce((sum, entry) => (
+      sum + Object.values(entry.statuses || {}).filter((s) => s.status === 'FLAGGED' && s.flag && !s.reviewed).length
+    ), 0);
+    const unresolvedComplaints = countUnreadComplaints(portalPosts);
+    if (unresolvedComplaints >= 2 || unresolvedFlags >= 3) {
+      dayLogRef.current.emails += 1;
+      const member = staffForTrigger('brokeLink');
+      const email = member ? buildAssignmentEmail(member, 'brokeLink', {
+        title: 'the overflowing portal',
+        pages: unresolvedComplaints + unresolvedFlags,
+        expectedAvg: null
+      }) : null;
+      if (email) {
+        const thread = createThread(member, email, nextPeriod, clock.day);
+        setThreads((current) => [thread, ...current]);
+      }
+      setToast(`[PORTAL BACKLOG · ${unresolvedFlags} FLAGS · ${unresolvedComplaints} COMPLAINTS · NEW EMAIL FROM OFFICE]`);
+    }
+
+    // busted budget is the office's favorite topic
+    if (stats.budget < 20 && !attendanceWarned[`${clock.day}:budget`]) {
+      setAttendanceWarned((current) => ({ ...current, [`${clock.day}:budget`]: true }));
+      dayLogRef.current.emails += 1;
+      const member = staffForTrigger('budget');
+      const email = member ? buildAssignmentEmail(member, 'budget', {
+        title: 'the department budget',
+        pages: 1,
+        expectedAvg: null,
+        bustedBudget: stats.budget <= 0
+      }) : null;
+      if (email) {
+        const thread = createThread(member, email, nextPeriod, clock.day);
+        setThreads((current) => [thread, ...current]);
+      }
+      setToast(`[BUDGET WARNING · $${stats.budget.toFixed(2)} REMAINING · NEW EMAIL FROM OFFICE]`);
+    }
+
+    if (nextPeriod > DAY_PERIODS) {
+      endDay();
+      return;
+    }
+    const label = schedule.find((entry) => entry.period === nextPeriod)?.label || `P${nextPeriod} — Free`;
+    setClock((current) => ({ ...current, period: nextPeriod, periodLabel: label.replace('—', '-') }));
+    handleMarkPortalRead();
+  }, [clock, attendance.posted, attendanceWarned, portalPosts, portalSubmissions, stats.budget, complainAboutUnposted, staffForTrigger, handleMarkPortalRead, endDay, schedule]);
+
+
+
+  const rollNextDay = useCallback(async () => {
+    // restore vitals: sleep helps, slightly
+    setStats((statCurrent) => ({
+      ...statCurrent,
+      energy: clamp(statCurrent.energy + 18, 0, 100),
+      sanity: clamp(statCurrent.sanity + 4, 0, 100)
+    }));
+    setDayStartStats((current) => ({
+      ...current,
+      energy: clamp(current.energy + 18, 0, 100),
+      sanity: clamp(current.sanity + 4, 0, 100)
+    }));
+    dayLogRef.current = { emails: 0, budgetSpent: 0 };
+    const morning = nextClock(clock);
+    setClock(morning);
+    setDaySummary(null);
+    setToast(`DAY ${morning.day} — MORNING BELL · ENERGY RESTORED · FRESH EVENTS QUEUED`);
+    // queue a fresh school event into the inbox after the roll
+    try {
+      const member = colleagues[Math.floor(Math.random() * colleagues.length)];
+      if (member) {
+        const email = await generateColleagueEmail(member, { day: morning.day, period: 1, department: departmentLabel });
+        setThreads((current) => [createThread(member, email, 1, morning.day), ...current]);
+        dayLogRef.current.emails += 1;
+      }
+    } catch {
+      // offline fallback handled elsewhere; mornings stay quiet if it fails
+    }
+  }, [clock, colleagues, departmentLabel]);
+
   return (
     <div style={styles.desktop}>
       <div style={styles.osFrame}>
@@ -817,15 +1144,25 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
         <div style={styles.statusBar}>
           <div style={styles.statusCluster}>
             <span style={styles.osTitle}>RETRO-OS <span style={styles.osVersion}>v2.1</span></span>
-            <span style={styles.statusChip}>DAY {CLOCK.day} · WEEK {CLOCK.week} · Q{CLOCK.quarter}</span>
-            <span style={{ ...styles.statusChip, color: '#00FFFF', borderColor: '#005f5f' }}>{CLOCK.periodLabel}</span>
+            <span style={styles.statusChip}>DAY {clock.day} · WEEK {clock.week} · Q{clock.quarter}</span>
+            <span style={{ ...styles.statusChip, color: '#00FFFF', borderColor: '#005f5f' }}>{clock.periodLabel}</span>
+            <button style={styles.nextPeriodButton} onClick={advanceClock}>
+              {clock.period >= DAY_PERIODS ? 'END DAY →' : 'NEXT PERIOD →'}
+            </button>
           </div>
           <div style={styles.statusCluster}>
-            <VitalBar label="SANITY" value={stats.sanity} color="#39FF14" />
-            <VitalBar label="ENERGY" value={stats.energy} color="#f6d365" />
-            <VitalBar label="ADMIN APP." value={stats.adminApproval} color="#00FFFF" />
-            <VitalBar label="DEPT TRUST" value={stats.deptTrust} color="#ff9f43" />
-            <div style={styles.budgetChip}>BUDGET ${stats.budget}</div>
+            <VitalBar label={cbSafe ? 'SANITY ^' : 'SANITY'} value={stats.sanity} color={paletteOf(cbSafe).sanity} />
+            <VitalBar label={cbSafe ? 'ENERGY ~' : 'ENERGY'} value={stats.energy} color={paletteOf(cbSafe).energy} />
+            <VitalBar label={cbSafe ? 'ADMIN #' : 'ADMIN APP.'} value={stats.adminApproval} color={paletteOf(cbSafe).admin} />
+            <VitalBar label={cbSafe ? 'DEPT %' : 'DEPT TRUST'} value={stats.deptTrust} color={paletteOf(cbSafe).dept} />
+            <div style={{ ...styles.budgetChip, borderColor: paletteOf(cbSafe).warn }}>{`BUDGET ${stats.budget}`}</div>
+            <button
+              style={{ ...styles.nextPeriodButton, background: cbSafe ? '#0072B2' : '#333', color: cbSafe ? '#fff' : '#bbb', boxShadow: 'none' }}
+              title="COLORBLIND-SAFE PALETTE (OKABE-ITO) — COLOR GAINS SYMBOL CUES"
+              onClick={() => setCbSafe((current) => !current)}
+            >
+              {cbSafe ? 'CB-SAFE ON' : 'CB-SAFE'}
+            </button>
           </div>
           {onExit && (
             <button style={styles.exitButton} onClick={onExit}>EXIT</button>
@@ -851,13 +1188,13 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                   {app.available ? 'OPEN' : 'SOON'}
                 </span>
                 {app.key === 'email' && unreadCount > 0 && (
-                  <span style={styles.dockBadge}>{unreadCount}</span>
+                  <span style={{ ...styles.dockBadge, ...(cbSafe ? { backgroundColor: '#0072B2' } : {}) }}>{unreadCount}</span>
                 )}
                 {app.key === 'attendance' && attendancePending && activeApp !== 'attendance' && (
                   <span style={styles.dockDot} />
                 )}
                 {app.key === 'portal' && portalNotice > 0 && (
-                  <span style={{ ...styles.dockBadge, backgroundColor: '#f6d365', color: '#1a1608' }}>{portalNotice}</span>
+                  <span style={{ ...styles.dockBadge, ...(cbSafe ? { backgroundColor: '#E69F00', color: '#161616' } : { backgroundColor: '#f6d365', color: '#1a1608' }) }}>{portalNotice}</span>
                 )}
               </button>
             ))}
@@ -883,12 +1220,12 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
               />
             ) : activeApp === 'attendance' ? (
               <AttendanceTab
-                students={students}
-                schedule={DEFAULT_SCHEDULE}
+                students={attStudents}
+                schedule={schedule}
                 attendance={attendance}
                 onMarks={handleMarks}
                 onPost={handlePostAttendance}
-                clock={CLOCK}
+                clock={clock}
               />
             ) : activeApp === 'gradebook' ? (
               <GradebookTab
@@ -896,8 +1233,8 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                 onSwitchPeriod={switchGradePeriod}
                 subTab={gradeSubTab}
                 onSwitchSubTab={switchGradeSubTab}
-                students={students}
-                schedule={DEFAULT_SCHEDULE}
+                students={periodStudents(gradePeriod) || fallbackStudents}
+                schedule={schedule}
                 assignments={assignments}
                 grades={grades}
                 syllabus={activeSyllabus}
@@ -915,19 +1252,20 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                 onSaveToLibrary={handleSaveStudioItem}
                 onDeleteLibraryItem={handleDeleteStudioItem}
                 onPushToGradebook={handlePushToGradebook}
-                schedule={DEFAULT_SCHEDULE}
+                schedule={schedule}
                 syllabi={syllabi}
                 onToast={setToast}
                 activePeriod={gradePeriod}
                 budget={stats.budget}
+                schoolType={schoolType}
               />
             ) : activeApp === 'portal' ? (
               <PortalTab
-                schedule={DEFAULT_SCHEDULE}
+                schedule={schedule}
                 period={gradePeriod}
                 onSwitchPeriod={switchGradePeriod}
                 assignments={assignments}
-                students={students}
+                students={periodStudents(gradePeriod) || fallbackStudents}
                 posts={portalPosts}
                 submissions={portalSubmissions}
                 onPost={handlePortalPost}
@@ -947,6 +1285,48 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
           </div>
         </div>
       </div>
+
+      {/* END OF DAY summary */}
+      {daySummary && (
+        <div style={styles.modalOverlay}>
+          <div style={styles.guardBox}>
+            <div style={styles.guardTitle}>{`END OF DAY ${daySummary.day} — DEBRIEF`}</div>
+            <div style={styles.dayGrid}>
+              <div style={styles.dayDeltaRow}>
+                <span style={styles.dayDeltaLabel}>BUDGET SPENT</span>
+                <span style={{ ...styles.dayDeltaValue, color: daySummary.budgetSpentToday > 20 ? '#ff5a5a' : '#f6d365' }}>{`-$${daySummary.budgetSpentToday.toFixed(2)}`}</span>
+              </div>
+              <div style={styles.dayDeltaRow}>
+                <span style={styles.dayDeltaLabel}>SANITY</span>
+                <span style={{ ...styles.dayDeltaValue, color: daySummary.deltas.sanity < 0 ? '#ff5a5a' : '#39FF14' }}>{signedDelta(daySummary.deltas.sanity)}</span>
+              </div>
+              <div style={styles.dayDeltaRow}>
+                <span style={styles.dayDeltaLabel}>ENERGY</span>
+                <span style={{ ...styles.dayDeltaValue, color: daySummary.deltas.energy < 0 ? '#ff5a5a' : '#39FF14' }}>{signedDelta(daySummary.deltas.energy)}</span>
+              </div>
+              <div style={styles.dayDeltaRow}>
+                <span style={styles.dayDeltaLabel}>ADMIN APP.</span>
+                <span style={{ ...styles.dayDeltaValue, color: daySummary.deltas.adminApproval < 0 ? '#ff5a5a' : '#39FF14' }}>{signedDelta(daySummary.deltas.adminApproval)}</span>
+              </div>
+              <div style={styles.dayDeltaRow}>
+                <span style={styles.dayDeltaLabel}>DEPT TRUST</span>
+                <span style={{ ...styles.dayDeltaValue, color: daySummary.deltas.deptTrust < 0 ? '#ff5a5a' : '#39FF14' }}>{signedDelta(daySummary.deltas.deptTrust)}</span>
+              </div>
+            </div>
+            <div style={styles.dayLogSection}>
+              <div style={styles.dayLogLine}>{`ATTENDANCE: ${daySummary.attendancePosted}/${daySummary.attendanceTotal} TEACHING PERIODS POSTED${daySummary.unpostedPeriods.length ? ` (SKIPPED P${daySummary.unpostedPeriods.join(' P')})` : ''}`}</div>
+              <div style={styles.dayLogLine}>{`EMAILS TRIGGERED TODAY: ${daySummary.emailsToday}`}</div>
+              <div style={styles.dayLogLine}>{`PORTAL BACKLOG: ${daySummary.unresolvedFlags} UNREVIEWED FLAGS · ${daySummary.unresolvedComplaints} OPEN COMPLAINTS`}</div>
+            </div>
+            <div style={styles.guardMessage}>
+              ROLLING TO DAY {daySummary.nextDay} RESTORES ENERGY (+18) AND SANITY (+4). UNPOSTED ATTENDANCE AND PORTAL BACKLOG CARRY OVER.
+            </div>
+            <div style={styles.guardActions}>
+              <button style={styles.guardSave} onClick={rollNextDay}>{`ROLL TO DAY ${daySummary.nextDay} →`}</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Unsaved syllabus changes guard */}
       {pendingLeave && (
@@ -1102,6 +1482,53 @@ const styles = {
     fontFamily: 'inherit',
     fontWeight: 'bold',
     letterSpacing: '1px'
+  },
+  nextPeriodButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.66rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#0c0c0c',
+    backgroundColor: '#00FFFF',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '7px 12px',
+    cursor: 'pointer',
+    boxShadow: '0 0 10px rgba(0, 255, 255, 0.35)'
+  },
+  dayGrid: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '5px',
+    marginBottom: '12px'
+  },
+  dayDeltaRow: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    gap: '10px',
+    borderBottom: '1px solid #222',
+    paddingBottom: '3px'
+  },
+  dayDeltaLabel: {
+    color: '#8a8a8a',
+    fontSize: '0.7rem',
+    letterSpacing: '2px'
+  },
+  dayDeltaValue: {
+    fontWeight: 'bold',
+    fontSize: '0.8rem'
+  },
+  dayLogSection: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px',
+    marginBottom: '10px'
+  },
+  dayLogLine: {
+    color: '#9acb92',
+    fontSize: '0.64rem',
+    letterSpacing: '0.5px',
+    lineHeight: 1.6
   },
   body: {
     flex: 1,

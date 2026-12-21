@@ -319,8 +319,24 @@ const ASSIGNMENT_EMAILS = {
       body: ({ title }) => `Department head here. The supply order came back short — apparently one of your print runs, ${title}, is why. I put the colored paper under lock and the good toner behind the custodian's counter. This is not a punishment, it is just where we are now.`
     }
   ],
-  cheating: [
+  inflated: [
     {
+      roles: ['teacher'], urgency: 'high', category: 'Department',
+      subject: 'Department head: your point totals are a Crysis sequel',
+      body: ({ title, share, total }) => `I ran the numbers on ${title}. ${Number(total) >= 500 ? `${total} TOTAL POINTS? The state report card only goes to 100, my friend.` : 'One question is worth ' + Math.round((share || 0) * 100) + '% of the grade.'} Either this is a portfolio piece or a coin flip wearing a lanyard. Bring the weighting rationale to Tuesday's meeting — and the answer key, because frankly we'll all need it.`
+    },
+    {
+      roles: ['counselor'], urgency: 'high', category: 'Counselor',
+      subject: 'One kid cried. One laughed maniacally. Two asked if it was legal.',
+      body: ({ title, total }) => `Word about ${title} spreads fast — apparently ${Number(total) >= 500 ? `some assignments are now worth ${total} points` : 'a single question can decide the whole grade'} and the student reactions have split into four distinct phases. I'm booking overflow appointments. All I'm asking: put ONE more question on there. Give them two coin flips instead of one.`
+    },
+    {
+      roles: ['parent'], urgency: 'high', category: 'Counselor',
+      subject: 'PTO question: is a 95-point multiple choice normal now?',
+      body: ({ title }) => `Three parents forwarded me the portal post about ${title} with the subject line "IS THIS REAL?" — and honestly the answer may be above my pay grade. We would appreciate a note explaining the philosophy behind a question being worth more points than the final exam. Sincerely, a lanyard-wearing member of the Parent Board.`
+    }
+  ],
+  cheating: [    {
       roles: ['admin'], urgency: 'high', category: 'Admin',
       subject: 'Academic integrity referral — let us handle it cleanly',
       body: ({ studentName, title }) => `Thanks for the referral on ${studentName || 'the student'} (${title || 'the flagged submission'}). I'll pull the file history and call the guardian before it becomes a hallway spectacle. Keep the original in the portal, don't confront during class, and document everything else in one sentence. The paperwork is annoying; the paperwork is also why you're safe.`

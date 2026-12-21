@@ -8,7 +8,7 @@ import {
   letterColor, setLabelClassOverride, totalWeight, weightFor
 } from './gradeCalculations';
 import { classifyCategoryLabel } from './classificationService';
-import { CUSTOM_CHOICE, NEW_CATEGORY_PRESETS } from './categoryOptions';
+import { CUSTOM_CHOICE, NEW_CATEGORY_PRESETS, presetsForSubject } from './categoryOptions';
 
 const PRESETS = {
   chill: {
@@ -81,7 +81,8 @@ export default function SyllabusMaker({
   onPublish,
   publishAllowed,
   onBack,
-  periodLabel = ''
+  periodLabel = '',
+  subjectKey = 'general'
 }) {
   const [quarter, setQuarter] = useState(1);
   const [addingCategory, setAddingCategory] = useState(false);
@@ -270,7 +271,7 @@ export default function SyllabusMaker({
                   value={newCategoryChoice}
                   onChange={(event) => setNewCategoryChoice(event.target.value)}
                 >
-                  {NEW_CATEGORY_PRESETS.map((preset) => (
+                  {[...presetsForSubject(subjectKey), ...NEW_CATEGORY_PRESETS].filter((preset, i, arr) => arr.indexOf(preset) === i).map((preset) => (
                     <option key={preset} value={preset}>{preset}</option>
                   ))}
                   <option value={CUSTOM_CHOICE}>&#9998; Custom (type it)...</option>

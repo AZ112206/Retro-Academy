@@ -64,6 +64,26 @@ const COMMENT_POOLS = {
     'my dog did not eat my homework but the copier ate my paper. close enough',
     'left it in my locker. locker code is 28-4-... wait nevermind'
   ],
+  inflation: [
+    'why is this quiz worth 1,000 points?!',
+    'ONE question is worth 50 points?? one. question.',
+    'the single FRQ is 500 points. that is not a test that is a hostage situation',
+    'so if i miss the essay i fail everything. cool. cool cool cool',
+    '2 questions x 50 pts. why even include the other 38 questions'
+  ],
+  confused: [
+    'The assignment is... blank??',
+    'is the quiz in invisible ink. is this a mime assignment',
+    'portal says TOTAL: 0 PTS. i have achieved nothing and i fear everything',
+    'did the printer die mid-run. blink twice if the assignment exists',
+    'my dog could have done this assignment. no offense to the assignment'
+  ],
+  rubric: [
+    'there is a RUBRIC. on the BACK PAGE. we are being evaluated by a committee now',
+    'the rubric scores PRESENTATION. my handwriting has never met a good score',
+    'who knew homework came with a rubric... my parents are thrilled actually',
+    'criteria: ACADEMIC ACCURACY. i have never met accuracy in my life'
+  ],
   general: [
     'ok bet',
     'the real homework was the posts we complained about along the way',
@@ -72,12 +92,22 @@ const COMMENT_POOLS = {
 };
 
 /** 2–4 reactive comments for a post, driven by the situation. */
-export function buildStudentComments({ students, panic = 'LOW', submission = 'paper', dueSoon = true, brokenLink = false }) {
+export function buildStudentComments({
+  students, panic = 'LOW', submission = 'paper', dueSoon = true, brokenLink = false, variance = null,
+  blankPaper = false, rubric = false
+}) {
   const count = 2 + Math.floor(Math.random() * 3); // 2..4
   const pool = [];
   if (brokenLink) pool.push('brokenLink');
   if (panic === 'HIGH' || panic === 'CRITICAL') pool.push('panic', 'panic', 'due');
   else if (panic === 'MOD') pool.push('panic', 'extension');
+  if (blankPaper) pool.push('confused', 'confused', 'due');
+  if (rubric) pool.push('rubric');
+  // absurd point weighting / inflated totals breed their own brand of panic
+  const inflatedShare = Number(variance?.share) || 0;
+  const inflatedTotal = Number(variance?.totalPoints) || 0;
+  const outrageous = inflatedShare >= 0.25 || inflatedTotal >= 400;
+  if (outrageous) pool.push('inflation', 'inflation', 'panic');
   if (dueSoon) pool.push('due', 'extension');
   if (submission === 'digital') pool.push('digital');
   else pool.push('paper');
@@ -87,7 +117,7 @@ export function buildStudentComments({ students, panic = 'LOW', submission = 'pa
 
   const poolCopy = [...pool];
   const comments = [];
-  const guaranteed = (panic === 'HIGH' || panic === 'CRITICAL') ? 'panic' : null;
+  const guaranteed = blankPaper ? 'confused' : (outrageous ? 'inflation' : (rubric ? 'rubric' : (panic === 'HIGH' || panic === 'CRITICAL') ? 'panic' : null));
   for (let i = 0; i < count; i += 1) {
     let key;
     if (guaranteed && i === 0) key = guaranteed;

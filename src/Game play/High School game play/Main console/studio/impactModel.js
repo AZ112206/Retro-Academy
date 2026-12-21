@@ -3,6 +3,8 @@
 // class average %, morale delta, admin/rigor delta and paper/prep cost.
 // Deterministic and testable — no rendering, no state.
 
+import { varianceOf } from './pointDistribution.js';
+
 export const CONTROL_OPTIONS = {
   difficulty: [
     { id: 'easy', label: 'EASY' },
@@ -89,4 +91,49 @@ export function estimateImpact(controls = {}, toolKey = 'handout') {
     rigorDelta,
     prepCost: Math.round(prepCost * 4) / 4
   };
+}
+
+const PANIC_LADDER = ['LOW', 'MOD', 'HIGH', 'CRITICAL'];
+
+function bumpPanic(panic, steps = 0) {
+  const index = Math.max(0, PANIC_LADDER.indexOf(panic));
+  return PANIC_LADDER[Math.min(PANIC_LADDER.length - 1, index + steps)];
+}
+
+/**
+ * High-stakes / variance consequences: fold a varianceOf() analysis into the
+ * live telemetry — panic climbs, morale sinks, grade volatility becomes a
+ * visible warning, and the admin/dept deltas that reach the shell get worse.
+ */
+export function applyVarianceToTelemetry(telemetry, varianceInput = null) {
+  const variance = varianceInput || null;
+  const safe = variance || { share: 0, level: 'ok', inflated: false, warnings: [] };
+  const meta = {
+    maxSingleQuestionShare: safe.share ?? 0,
+    gradeVolatility: safe.level === 'critical' ? 'COIN-FLIP' : safe.level === 'high' ? 'HIGH' : 'NORMAL',
+    warnings: safe.warnings || []
+  };
+  if (safe.level === 'ok' && !safe.inflated) {
+    return { ...telemetry, ...meta, warnings: meta.warnings };
+  }
+  const bump = safe.level === 'critical' ? 2 : 1;
+  const expectedAvg = telemetry.expectedAvg === null || telemetry.expectedAvg === undefined
+    ? null
+    : Math.max(30, Math.round(telemetry.expectedAvg - (safe.level === 'critical' ? 6 : 3)));
+  return {
+    ...telemetry,
+    ...meta,
+    expectedAvg,
+    sanityCost: Math.round((telemetry.sanityCost || 0) + (safe.level === 'critical' ? 2 : 0)),
+    energyCost: Math.round((telemetry.energyCost || 0) + (safe.level === 'critical' ? 1 : 0)),
+    adminDelta: (telemetry.adminDelta || 0) - (safe.level === 'critical' ? 3 : 1),
+    deptDelta: (telemetry.deptDelta || 0) - (safe.level === 'critical' ? 2 : 1),
+    moraleDelta: (telemetry.moraleDelta ?? 0) - (safe.level === 'critical' ? 6 : 3),
+    panic: telemetry.panic ? bumpPanic(telemetry.panic, bump) : telemetry.panic
+  };
+}
+
+/** Convenience: variance analysis from a composed doc (sections or counts). */
+export function varianceForDoc(doc) {
+  return varianceOf({ totalPoints: doc?.totalPoints, itemPoints: (doc?.sections || []).flatMap((section) => section.items.map((item) => item.points ?? section.pointsEach)) });
 }

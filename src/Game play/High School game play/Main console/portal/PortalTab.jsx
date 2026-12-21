@@ -8,6 +8,7 @@ import { useState } from 'react';
 import {
   STATUS, summarizeStatuses, autoGradeScores, countUnreadComplaints
 } from './portalData';
+import { LATE_PENALTY_PCTS } from '../studio/costMeter';
 
 const SUB_TABS = [
   { id: 'stream', label: 'STREAM' },
@@ -110,11 +111,14 @@ export default function PortalTab({
 
   const autoGrade = () => {
     if (!selected) return;
+    const penalty = LATE_PENALTY_PCTS[selected.portal?.latePenalty || 'ten'];
+    if (penalty === undefined) return;
     const scores = autoGradeScores({
       students,
       statuses: selectedStatuses,
       expectedAvg: selected.portal?.expectedAvg ?? 78,
-      gradingMode: selected.portal?.gradingMode || 'full'
+      gradingMode: selected.portal?.gradingMode || 'full',
+      deductLate: penalty
     });
     onApplyScores?.(selected.id, scores);
   };
@@ -159,7 +163,7 @@ export default function PortalTab({
             <input
               style={styles.composeInput}
               value={draft}
-              placeholder="POST TO P2 STREAM — announcements, extensions, memes, threats of a quiz..."
+              placeholder={`POST TO STREAM (P${period}) — announcements, extensions, memes, threats of a quiz...`}
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' && draft.trim()) {

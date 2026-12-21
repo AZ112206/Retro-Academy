@@ -6,8 +6,13 @@
 // item wording when a key exists; deterministic banks fill everything else.
 
 import { normalizeSpec, ROMAN, TYPE_META } from '../blueprint.js';
+import { autoDistribution, allocatedPoints, varianceOf } from '../pointDistribution.js';
+import { countItems } from '../blueprint.js';
+import { normalizeRubric } from '../rubricModel.js';
+import { extrasList, EXTRA_DEFAULT_POINTS } from '../blueprint.js';
+import { extraTemplate, findExtraType } from '../subjectTypes.js';
 import { defaultTopicFor, SUBJECT_TAG, subjectKeyFromCourse } from '../courseModel.js';
-import { FORMULA_BOX, SOURCE_QUOTES, FALLBACK_QUOTE, PASSAGES, FALLBACK_PASSAGE } from './handoutAgent.js';
+import { FORMULA_BOX } from './handoutAgent.js';
 import { callGemini, parseGeminiJson } from './geminiClient.js';
 import { screenPrompt } from '../contentFilter.js';
 
@@ -16,59 +21,41 @@ const KIND_LABEL = { handout: 'WORKSHEET', quiz: 'QUIZ', hw: 'HOMEWORK' };
 const topicText = (topic, subjectKey) => String(topic || '').trim() || defaultTopicFor(subjectKey || 'general');
 
 // ---------------------------------------------------------------------------
-// deterministic item banks (topic-aware, offline-first)
+// NEUTRAL placeable stems: every generated question is a blank the teacher
+// overwrites (or fills with AI EDIT / AI MODIFY ALL). No topic is injected
+// into any prompt — the AI assistant handles subject-appropriate drafting.
 // ---------------------------------------------------------------------------
 
-const mcBank = (topic) => [
-  `Which statement best describes ${topic}?`,
-  `Which example shows ${topic} in action?`,
-  `Which option explains how ${topic} developed?`,
-  `A student claims X about ${topic}. Which evidence supports it?`,
-  `Which outcome follows directly from ${topic}?`,
-  `Which pair belongs with ${topic}?`,
-  `Which detail does NOT fit ${topic}?`,
-  `Select the correct relationship between ${topic} and its effects.`
-];
-const tfStatements = (topic) => [
-  `${topic} occurred before the events in the unit's next chapter.`,
-  `${topic} affected only one region of the subject area we studied.`,
-  `The causes of ${topic} were debated at the time it happened.`,
-  `The textbook gives one clear definition of ${topic}.`,
-  `Primary sources about ${topic} agree with each other completely.`
-];
-const fillStems = (topic) => [
-  `The term for the main idea behind ${topic} is the __________.`,
-  `The year/step in which ${topic} occurred is the __________.`,
-  `A person or factor directly involved in ${topic}: __________.`,
-  `The opposite (or contrast) of ${topic} is __________.`,
-  `The effect of ${topic} that we listed in class: __________.`,
-  `Vocabulary: the process name for ${topic} is the __________.`
-];
-const frqPrompts = (topic) => [
-  `Explain ${topic} in your own words, then support it with one detail from class.`,
-  `Trace the cause-and-effect chain behind ${topic}.`,
-  `Compare two effects of ${topic}. Which mattered more, and why?`,
-  `A classmate missed this lesson. Teach ${topic} back in 4–6 sentences.`,
-  `Apply ${topic} to a situation outside class.`
-];
-const essayPrompts = (topic) => [
-  `Using the document above AND at least two unit sources, argue whether ${topic} was a turning point. Cite evidence.`,
-  `Defend or attack the claim that ${topic} shaped the rest of the unit. Evidence required, vague feelings graded zero.`
-];
-const bonusPrompts = (topic) => [
-  `TRICK: Which of these is technically true about ${topic} but would fool everyone at lunch?`,
-  `BONUS: Invent one exam question about ${topic} that would make me laugh and then make me grade it seriously.`
-];
-
-const bankFor = {
-  mc: mcBank, tf: tfStatements, fill: fillStems, frq: frqPrompts, essay: essayPrompts, bonus: bonusPrompts
+const PLACEHOLDER_BANK = {
+  mc: ['Write your multiple-choice question stem here (answer choices below).'],
+  tf: ['Write your true/false statement here.'],
+  fill: ['Write the fill-in-the-blank sentence here (________ marks the blank).'],
+  frq: ['Write your short-answer prompt here.'],
+  multiPart: ['Write your multi-part problem here — parts (a), (b), (c).'],
+  essay: ['Write your essay / DBQ prompt here (full paragraphs required).'],
+  bonus: ['Write an optional bonus / trick question here.']
 };
 
-function bankItem(type, topic, i) {
-  const bank = bankFor[type] || frqPrompts;
-  const text = bank(String(topic), i % bank.length);
+
+
+function bankItem(type) {
+  const stems = PLACEHOLDER_BANK[type] || PLACEHOLDER_BANK.frq;
+  const text = stems[0];
   if (type === 'tf') return { type: 'tf', prompt: `True or False: ${text}`, lines: 0 };
   return { type, prompt: text, lines: { fill: 1, frq: 4, essay: 12, bonus: 2 }[type] ?? 0 };
+}
+
+const NEUTRAL_CHOICE_OPTIONS = [
+  'Write your choice here',
+  'Write answer choice (B) here',
+  'Write answer choice (C) here',
+  'Write answer choice (D) here'
+];
+
+function bankOptions(choices) {
+  return Array.from({ length: choices }, (_, ci) => (
+    NEUTRAL_CHOICE_OPTIONS[ci % NEUTRAL_CHOICE_OPTIONS.length]
+  ));
 }
 
 function numberedText(list, index) {
@@ -94,81 +81,118 @@ export function buildSpecDoc({
 
   const extras = {};
   if (key === 'math' || key === 'chemistry' || key === 'physics') extras.formulaBox = FORMULA_BOX[key];
-  const quote = SOURCE_QUOTES.find((entry) => entry.match.test(text)) || FALLBACK_QUOTE;
-  const passage = PASSAGES.find((entry) => entry.match.test(text)) || FALLBACK_PASSAGE;
-  if (key === 'social') { extras.sourceQuote = quote.quote; extras.quoteSource = quote.source; }
-  if (key === 'english') { extras.annotatedPassage = passage.passage; extras.passageSource = passage.source; }
 
   let number = 0;
   const sections = [];
 
-  const part = (type, title, per, items) => {
+  // AUTO (EVEN): weighted per-question distribution of the TOTAL POINTS cap;
+  // CUSTOM: the per-type point-weight steppers. Rounding is exact.
+  const auto = s.distribution === 'auto'
+    ? autoDistribution({
+      counts: { mc: s.mc, tf: s.tf, fill: s.fill, frq: s.frq + (s.hiddenFrq ? 1 : 0), essay: s.essay, bonus: s.bonus, multiPart: s.multiPart },
+      total: s.totalPoints,
+      weighted: true,
+      extras: extrasList(s)
+    })
+    : null;
+  const pointsFor = (type, i) => (s.distribution === 'auto' ? (auto.byType[type] || [])[i] ?? 1 : s.points[type]);
+  const hiddenAutoPoints = s.distribution === 'auto' ? (auto.byType.frq || [])[s.frq] ?? Math.max(1, Math.round(s.totalPoints / Math.max(1, countItems(s)))) : s.points.frq;
+
+  const pointsListFor = (type, count) => (s.distribution === 'auto' ? (auto.byType[type] || []) : Array.from({ length: count }, () => s.points[type]));
+  const extraPointsFor = (typeId, count) => (s.distribution === 'auto' ? (auto.byType[typeId] || []) : Array.from({ length: count }, () => (findExtraType(typeId)?.ptsEach ?? EXTRA_DEFAULT_POINTS)));
+
+  const part = (type, title, pointsList, items) => {
     if (!items.length) return;
     const first = number + 1;
     number += items.length;
+    const perList = items.map((item, i) => item.points ?? pointsList[i] ?? 1);
+    items.forEach((item, i) => { item.points = perList[i]; });
+    const even = perList.every((value) => value === perList[0]);
     sections.push({
       title: `PART ${ROMAN[sections.length]}: ${title} (${first}–${number})`,
       instructions: partInstructions(type, s),
-      pointsEach: per,
+      pointsLabel: even ? `${perList[0]} PT EACH` : `VARIED · ${allocatedPoints(perList)} PTS`,
+      pointsEach: perList[0],
       items
     });
   };
 
   if (s.mc > 0) {
-    part('mc', `MULTIPLE CHOICE — CHOOSE ${s.mcChoices}`, s.points.mc, Array.from({ length: s.mc }, (_, i) => {
+    part('mc', `MULTIPLE CHOICE — ANSWER ALL ${s.mc} (${s.mcChoices} CHOICES EACH)`, pointsListFor('mc', s.mc), Array.from({ length: s.mc }, (_, i) => {
       const cached = numberedText(caches.mc, i);
-      const base = cached || bankItem('mc', text, i);
+      const base = cached || bankItem('mc');
       return {
         type: 'mc',
         prompt: base.prompt,
-        options: base.options || bankOptions(s.mcChoices, i, text),
+        options: base.options || bankOptions(s.mcChoices),
         answer: base.answer ?? (i % s.mcChoices),
         lines: 0,
-        points: s.points.mc
+        points: pointsFor('mc', i)
       };
     }));
   }
 
   if (s.tf > 0) {
-    part('tf', 'TRUE / FALSE — CIRCLE ONE', s.points.tf, Array.from({ length: s.tf }, (_, i) => {
+    part('tf', 'TRUE / FALSE — CIRCLE ONE', pointsListFor('tf', s.tf), Array.from({ length: s.tf }, (_, i) => {
       const cached = numberedText(caches.tf, i);
-      const base = cached || bankItem('tf', text, i);
-      return { type: 'tf', prompt: base.prompt, lines: 0, points: s.points.tf, truth: base.truth ?? (i % 2 === 0) };
+      const base = cached || bankItem('tf');
+      return { type: 'tf', prompt: base.prompt, lines: 0, points: pointsFor('tf', i), truth: base.truth ?? (i % 2 === 0) };
     }));
   }
 
   if (s.fill > 0) {
-    part('fill', 'FILL IN THE BLANK / TERMS', s.points.fill, Array.from({ length: s.fill }, (_, i) => {
+    part('fill', 'FILL IN THE BLANK / TERMS', pointsListFor('fill', s.fill), Array.from({ length: s.fill }, (_, i) => {
       const cached = numberedText(caches.fill, i);
-      const base = cached || bankItem('fill', text, i);
-      return { type: 'fill', prompt: base.prompt, lines: base.lines ?? 1, points: s.points.fill };
+      const base = cached || bankItem('fill');
+      return { type: 'fill', prompt: base.prompt, lines: base.lines ?? 1, points: pointsFor('fill', i) };
+    }));
+  }
+
+  extrasList(s).forEach((entry) => {
+    const meta = findExtraType(entry.typeId);
+    const label = meta?.label || entry.typeId.toUpperCase();
+    const list = Array.from({ length: entry.count }, (_, i) => ({
+      type: 'extra',
+      prompt: extraTemplate(entry.typeId, text, i),
+      lines: meta?.pageWeight >= 0.4 ? 5 : 2,
+      points: extraPointsFor(entry.typeId, entry.count)[i] ?? 5,
+      extraType: entry.typeId
+    }));
+    part(entry.typeId, label, list.map((item) => item.points), list);
+  });
+
+  if (s.multiPart > 0) {
+    part('multiPart', 'MULTI-PART / CHALLENGE PROBLEMS ((a)-(c) PARTS)', pointsListFor('multiPart', s.multiPart), Array.from({ length: s.multiPart }, (_, i) => {
+      const cached = numberedText(caches.multiPart, i);
+      const base = cached || bankItem('multiPart');
+      return { type: 'multiPart', prompt: base.prompt, lines: 5, points: pointsFor('multiPart', i), isEssay: true };
     }));
   }
 
   if (s.frq > 0) {
-    part('frq', 'FREE RESPONSE (SHORT ANSWER)', s.points.frq, Array.from({ length: s.frq }, (_, i) => {
+    part('frq', 'FREE RESPONSE (SHORT ANSWER)', pointsListFor('frq', s.frq), Array.from({ length: s.frq }, (_, i) => {
       const cached = numberedText(caches.frq, i);
-      const base = cached || bankItem('frq', text, i);
-      return { type: 'frq', prompt: base.prompt, lines: base.lines ?? 4, points: s.points.frq };
+      const base = cached || bankItem('frq');
+      return { type: 'frq', prompt: base.prompt, lines: base.lines ?? 4, points: pointsFor('frq', i) };
     }));
   }
 
   if (s.essay > 0) {
     const title = key === 'social'
-      ? 'DOCUMENT-BASED ESSAY (DBQ) — USE THE SOURCES'
+      ? 'DOCUMENT-BASED ESSAY (DBQ)'
       : 'ESSAY PROMPTS — FULL PARAGRAPHS';
-    part('essay', title, s.points.essay, Array.from({ length: s.essay }, (_, i) => {
+    part('essay', title, pointsListFor('essay', s.essay), Array.from({ length: s.essay }, (_, i) => {
       const cached = numberedText(caches.essay, i);
-      const base = cached || bankItem('essay', text, i);
-      return { type: 'essay', prompt: base.prompt, lines: base.lines ?? 12, points: s.points.essay, isEssay: true };
+      const base = cached || bankItem('essay');
+      return { type: 'essay', prompt: base.prompt, lines: base.lines ?? 12, points: pointsFor('essay', i), isEssay: true };
     }));
   }
 
   if (s.bonus > 0) {
-    part('bonus', 'BONUS / TRICK QUESTIONS — OPTIONAL', s.points.bonus, Array.from({ length: s.bonus }, (_, i) => {
+    part('bonus', 'EXTRA CREDIT / BONUS — OPTIONAL', pointsListFor('bonus', s.bonus), Array.from({ length: s.bonus }, (_, i) => {
       const cached = numberedText(caches.bonus, i);
-      const base = cached || bankItem('bonus', text, i);
-      return { type: 'bonus', prompt: base.prompt, lines: base.lines ?? 2, points: s.points.bonus };
+      const base = cached || bankItem('bonus');
+      return { type: 'bonus', prompt: base.prompt, lines: base.lines ?? 2, points: pointsFor('bonus', i) };
     }));
   }
 
@@ -178,17 +202,31 @@ export function buildSpecDoc({
     sections.push({
       title: `PART ${ROMAN[sections.length]}: HIDDEN BACK-PAGE FRQ (${number})`,
       instructions: 'SURPRISE. It was here the whole time. Flip over responsibly.',
-      pointsEach: s.points.frq,
-      items: [{ type: 'frq', prompt: hiddenPrompt, lines: 6, points: s.points.frq, isHidden: true }]
+      pointsEach: hiddenAutoPoints,
+      items: [{ type: 'frq', prompt: hiddenPrompt, lines: 6, points: hiddenAutoPoints, isHidden: true }]
+    });
+  }
+
+  if (s.scratchWork) {
+    number += 1;
+    sections.push({
+      title: `PART ${ROMAN[sections.length]}: SCRATCH WORK (${number})`,
+      instructions: 'Everything else lived here. Show the chaos. Ungraded, unless the stapler judges.',
+      pointsEach: 0,
+      items: [{ prompt: 'Scratch space — not for the graded pile. Let the pencil fly.', lines: 0, isScratch: true, points: 0 }]
     });
   }
 
   const directions = specDirections(s, controls);
 
   return {
-    kindLabel: KIND_LABEL[kind] || 'QUIZ',
-    title: titleFor(kind, text),
-    subject: courseLabel || SUBJECT_TAG[key] || 'ACADEMIC COURSE',
+    scratchWork: Boolean(s.scratchWork),
+    scratchPages: s.scratchPages || 0,
+    kindLabel: quizLabelFor(kind, s),
+    topic: text,
+    answerFormat: s.answerFormat,
+    title: titleFor(kind, text, s),
+    subject: courseLabel || SUBJECT_TAG[key] || 'GENERAL ACADEMIC',
     subjectKey: key,
     layout: key === 'social' ? 'dbq' : (key === 'english' ? 'literature' : (['math', 'chemistry', 'physics'].includes(key) ? 'problems' : 'general')),
     spec: s,
@@ -196,36 +234,55 @@ export function buildSpecDoc({
     directions,
     sections,
     extras,
-    totalPoints: sections.reduce((sum, section) => sum + section.items.length * section.pointsEach, 0),
+    distribution: s.distribution,
+    totalPoints: sections.reduce((sum, section) => sum + section.items.reduce((n, item) => n + (item.points ?? section.pointsEach), 0), 0),
+    variance: varianceOf({
+      totalPoints: sections.reduce((sum, section) => sum + section.items.reduce((n, item) => n + (item.points ?? section.pointsEach), 0), 0),
+      itemPoints: sections.flatMap((section) => section.items.map((item) => item.points ?? section.pointsEach))
+    }),
     totalItems: number,
+    pageMode: s.pageMode === 'custom' ? 'custom' : 'auto',
+    customPages: s.customPages ?? 1,
+    blankHeader: s.blankHeader !== false,
+    blankScratch: Boolean(s.blankScratch),
+    rubric: Boolean(s.rubric),
+    rubricData: s.rubric ? normalizeRubric(s.rubricData || {}) : null,
     answerKey: [],
     specDoc: true,
     source
   };
 }
 
-function titleFor(kind, text) {
-  const label = KIND_LABEL[kind] || 'QUIZ';
+function titleFor(kind, text, spec = {}) {
+  const label = quizLabelFor(kind, spec);
   return `${label}: ${text}`;
 }
 
+// The QUIZ / TEST tool's PAPER KIND selector renames the paper. CUSTOM uses
+// the name the teacher types (falls back to the generic QUIZ when empty).
+const QUIZ_KIND_LABEL = { quiz: 'QUIZ', test: 'UNIT TEST', exam: 'EXAM', custom: 'QUIZ' };
+function quizLabelFor(kind, spec = {}) {
+  if (kind === 'quiz' && spec.quizKind === 'custom') {
+    const named = String(spec.quizName || '').trim().toUpperCase();
+    if (named) return named;
+  }
+  const meta = { ...KIND_LABEL, quiz: (spec.quizKind && QUIZ_KIND_LABEL[spec.quizKind]) || 'QUIZ' };
+  return meta[kind] || 'QUIZ';
+}
+
 function partInstructions(type, s) {
-  if (type === 'mc') return s.guessingPenalty ? 'Wrong answers cost -0.25. Guessing is math, not courage.' : 'Bubble clearly.';
+  if (type === 'mc') return s.guessingPenalty
+    ? `Wrong answers cost -0.25. ${s.answerFormat === 'circle' ? 'Circle' : 'Bubble'} the letter of your best guess.`
+    : s.answerFormat === 'circle' ? 'Circle the letter of your choice.' : 'Bubble the letter clearly.';
   if (type === 'tf') return s.guessingPenalty ? '-0.25 per wrong circle. Only circle what you know.' : 'Circle T or F.';
   if (type === 'fill') return 'One word or term per blank. Spelling counts (mostly).';
+  if (type === 'multiPart') return 'Every part letter counts — (a), (b), (c). No blank letters.';
   if (type === 'frq') return s.partialCredit ? 'Partial credit available — show the middle of your thinking.' : 'All-or-nothing. Complete answers only.';
   if (type === 'essay') return 'Claim + evidence + reasoning. The rubric was handed out AND is on the wall.';
   if (type === 'bonus') return 'Extra credit. Bragging rights.';
   return '';
 }
 
-function bankOptions(choices, i, text) {
-  return Array.from({ length: choices }, (_, ci) => (
-    ci === (i % choices)
-      ? `The accurate account of ${text}`
-      : ci === 1 ? 'Close, but one swapped fact' : ci === 2 ? 'A related but different concept' : 'Sounds scholarly, means nothing'
-  ));
-}
 
 function specDirections(s, controls = {}) {
   const lines = [
@@ -260,6 +317,7 @@ export async function generateSpecDoc({ topic = '', kind = 'quiz', subjectKey = 
     ask('tf', s.tf, ' plus each object needs "truth":true|false'),
     ask('fill', s.fill),
     ask('frq', s.frq),
+    ask('multiPart', s.multiPart),
     ask('essay', s.essay),
     ask('bonus', s.bonus)
   ].filter(Boolean);
@@ -269,12 +327,12 @@ export async function generateSpecDoc({ topic = '', kind = 'quiz', subjectKey = 
   }
 
   const prompt = `
-    You are writing the questions for a printable ${KIND_LABEL[kind] || 'QUIZ'} in a retro high school
+    You are writing the questions for a printable ${quizLabelFor(kind, s)} in a retro high school
     teacher-simulator game. Course: ${courseLabel || 'high school course'} (${SUBJECT_TAG[key]}).
     Topic: "${text.slice(0, 120)}". Difficulty: ${controls.difficulty || 'grade level'}. Vibe: ${controls.vibe || 'clean'}.
     Classroom-safe, mildly dry teacher voice.
     Generate these parts: ${asks.join(', ')}
-    Respond ONLY with raw JSON, no markdown, keys exactly: mc, tf, fill, frq, essay, bonus
+    Respond ONLY with raw JSON, no markdown, keys exactly: mc, tf, fill, frq, multiPart, essay, bonus
     (omit any part with zero questions).
   `;
 

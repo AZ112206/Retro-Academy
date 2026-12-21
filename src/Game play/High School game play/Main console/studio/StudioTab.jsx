@@ -6,12 +6,13 @@
 // click-to-edit document preview, SAVE TO LIBRARY, and PUSH TO GRADEBOOK
 // (which appends a real assignment column + charges the department budget).
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FILTER_BLOCKED_BANNER, screenPrompt } from './contentFilter';
 import {
-  subjectKeyFromCourse, defaultTopicFor, SUBJECT_TAG, LAYOUT_FOR_SUBJECT
+  subjectKeyFromCourse, defaultTopicFor, SUBJECT_TAG, LAYOUT_FOR_SUBJECT, isScienceSubject as isInScienceCourse
 } from './courseModel';
-import { CONTROL_OPTIONS, DEFAULT_CONTROLS } from './impactModel';
+import { CONTROL_OPTIONS, DEFAULT_CONTROLS, applyVarianceToTelemetry, varianceForDoc } from './impactModel';
+import { withRecomputedTotals, clampTotalPoints } from './pointDistribution';
 import { generateSpecDoc, buildSpecDoc } from './agents/specBuilder';
 import { buildHandoutDoc, buildHwDoc, buildSlidesDoc } from './agents/categoryBuilders';
 import {
@@ -21,6 +22,11 @@ import {
   estimateCategory, wasteEmailTrigger,
   HANDOUT_SPEC_DEFAULTS, HW_SPEC_DEFAULTS, SLIDES_SPEC_DEFAULTS, WASTE_LEVELS
 } from './costMeter';
+import { totalPoints as blueprintTotalPoints, countItems } from './blueprint';
+import { rewriteItem, rewriteAllItems } from './agents/itemRewriter';
+import { normalizeRubric } from './rubricModel';
+import { schoolHeaderFromType } from '../consoleProfile';
+import { extraTypesFor } from './subjectTypes';
 
 // Controls only ride along; a preset still owns the shape/kind knobs.
 // specPatch: each preset also reshapes the granular spec to fit its job.
@@ -33,12 +39,13 @@ const TOOLS = {
     specTool: true,
     pushDefaultCategory: 'Homework',
     presets: [
-      { id: 'guided', label: 'GUIDED NOTES TEMPLATE', specPatch: { archetype: 'guided', wordDensity: 'standard', blankRatio: 30, diagramCount: 2, fontVibe: 'clean' } },
-      { id: 'worksheet', label: 'STANDARD WORKSHEET', specPatch: { archetype: 'guided', blankRatio: 60, diagramCount: 1, fontVibe: 'tiny' } },
-      { id: 'packet', label: 'READING PACKET', specPatch: { archetype: 'packet', wordDensity: 'dense', blankRatio: 10, diagramCount: 0 } },
-      { id: 'dbq', label: 'PRIMARY SOURCE DBQ', specPatch: { archetype: 'dbq', wordDensity: 'standard', blankRatio: 50, diagramCount: 0 } },
-      { id: 'cornell', label: 'CORNELL NOTES', specPatch: { archetype: 'cornell', blankRatio: 40, fontVibe: 'clean', diagramCount: 2 } },
-      { id: 'lab', label: 'LAB SHEET', specPatch: { archetype: 'lab', blankRatio: 25, diagramCount: 4 } }
+      { id: 'guided', label: 'GUIDED NOTES TEMPLATE', specPatch: { archetype: 'guided', keyTerms: 3, fillBlanks: 2, practice: 2, prompts: 1, diagramCount: 2, wordDensity: 'standard', blankRatio: 30, fontVibe: 'clean', totalPoints: 10, distribution: 'auto' } },
+      { id: 'worksheet', label: 'STANDARD WORKSHEET', specPatch: { archetype: 'guided', keyTerms: 5, fillBlanks: 10, practice: 4, prompts: 0, blankRatio: 60, diagramCount: 1, fontVibe: 'tiny', totalPoints: 25, distribution: 'auto' } },
+      { id: 'packet', label: 'READING PACKET', specPatch: { archetype: 'packet', keyTerms: 6, fillBlanks: 4, practice: 6, prompts: 2, wordDensity: 'dense', blankRatio: 10, diagramCount: 0, totalPoints: 40, distribution: 'auto' } },
+      { id: 'dbq', label: 'PRIMARY SOURCE DBQ', specPatch: { archetype: 'dbq', keyTerms: 0, fillBlanks: 4, practice: 0, prompts: 2, wordDensity: 'standard', blankRatio: 50, diagramCount: 0, totalPoints: 50, distribution: 'auto' } },
+      { id: 'cornell', label: 'CORNELL NOTES', specPatch: { archetype: 'cornell', keyTerms: 4, fillBlanks: 0, practice: 1, prompts: 1, blankRatio: 40, fontVibe: 'clean', diagramCount: 2, totalPoints: 20, distribution: 'auto' } },
+      { id: 'lab', label: 'LAB SHEET', specPatch: { archetype: 'lab', keyTerms: 2, fillBlanks: 0, practice: 3, prompts: 1, blankRatio: 25, diagramCount: 4, totalPoints: 30, distribution: 'auto' } },
+      { id: 'reference', label: 'UNGRADED REFERENCE SHEET', specPatch: { archetype: 'guided', keyTerms: 8, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 3, ungraded: true, distribution: 'custom' } }
     ]
   },
   quiz: {
@@ -49,10 +56,10 @@ const TOOLS = {
     specTool: true,
     pushDefaultCategory: 'Quizzes',
     presets: [
-      { id: 'pop', label: 'POP QUIZ (5 Qs)', specPatch: { mc: 3, tf: 2, fill: 0, frq: 1, essay: 0, bonus: 0, timeLimit: 10, points: { mc: 2, tf: 1, frq: 8 }, guessingPenalty: false, hiddenFrq: false } },
-      { id: 'ticket', label: 'EXIT TICKET (3 Qs)', specPatch: { mc: 2, tf: 0, fill: 0, frq: 1, essay: 0, bonus: 0, timeLimit: 5 } },
-      { id: 'unit', label: 'UNIT TEST (10 Qs)', specPatch: { mc: 10, tf: 5, fill: 6, frq: 3, essay: 0, bonus: 1, timeLimit: 55 } },
-      { id: 'brutal', label: 'BRUTAL UNIT EXAM', specPatch: { mc: 30, tf: 10, fill: 12, frq: 6, essay: 2, bonus: 3, timeLimit: 90, points: { mc: 3, tf: 2, fill: 3, frq: 10, essay: 30 }, guessingPenalty: true, hiddenFrq: true, doubleSided: true } }
+      { id: 'pop', label: 'POP QUIZ (5 Qs)', specPatch: { mc: 3, tf: 2, fill: 0, frq: 1, essay: 0, timeLimit: 10, points: { mc: 2, tf: 1, frq: 8 }, guessingPenalty: false } },
+      { id: 'ticket', label: 'EXIT TICKET (3 Qs)', specPatch: { mc: 2, tf: 0, fill: 0, frq: 1, essay: 0, timeLimit: 5 } },
+      { id: 'unit', label: 'UNIT TEST (10 Qs)', specPatch: { mc: 10, tf: 5, fill: 6, frq: 3, essay: 0, timeLimit: 55 } },
+      { id: 'brutal', label: 'BRUTAL UNIT EXAM', specPatch: { mc: 30, tf: 10, fill: 12, frq: 6, essay: 2, timeLimit: 90, points: { mc: 3, tf: 2, fill: 3, frq: 10, essay: 30 }, guessingPenalty: true, doubleSided: true } }
     ]
   },
   hw: {
@@ -63,10 +70,12 @@ const TOOLS = {
     specTool: true,
     pushDefaultCategory: 'Homework',
     presets: [
-      { id: 'easy', label: 'EASY COMPLETION HW', specPatch: { completionTime: 20, practiceMix: 'drills', gradingMode: 'completion', dueDate: '2days', submission: 'paper' } },
-      { id: 'practice', label: 'PRACTICE SET', specPatch: { completionTime: 45, practiceMix: 'drills', gradingMode: 'spotcheck', dueDate: 'week', submission: 'paper' } },
-      { id: 'problem', label: 'PROBLEM SET (10+)', specPatch: { completionTime: 90, practiceMix: 'drills', gradingMode: 'full', dueDate: 'break', submission: 'paper' } },
-      { id: 'digital', label: 'DIGITAL PORTAL HW', specPatch: { submission: 'digital', completionTime: 30, gradingMode: 'spotcheck', dueDate: 'tomorrow' } }
+      { id: 'easy', label: 'EASY COMPLETION HW', specPatch: { drills: 5, readingPages: 0, reflections: 1, multiPart: 0, bonus: 0, gradingMode: 'completion', dueDate: '2days', latePenalty: 'none', parentSignature: false, submission: 'paper', totalPoints: 20, distribution: 'auto' } },
+      { id: 'practice', label: 'PRACTICE SET', specPatch: { drills: 15, reflections: 2, gradingMode: 'spotcheck', dueDate: 'week', latePenalty: 'ten', submission: 'paper', totalPoints: 50, distribution: 'auto' } },
+      { id: 'problem', label: 'PROBLEM SET (10+)', specPatch: { drills: 30, multiPart: 3, gradingMode: 'full', dueDate: 'break', latePenalty: 'twentyfive', submission: 'paper', totalPoints: 100, distribution: 'auto' } },
+      { id: 'digital', label: 'DIGITAL PORTAL HW', specPatch: { drills: 12, submission: 'digital', gradingMode: 'spotcheck', dueDate: 'tomorrow', latePenalty: 'ten', totalPoints: 40, distribution: 'auto' } },
+      { id: 'signature', label: 'PARENT SIGNATURE PACK', specPatch: { drills: 10, reflections: 1, parentSignature: true, dueDate: 'week', latePenalty: 'twentyfive', submission: 'paper', totalPoints: 30, distribution: 'auto' } },
+      { id: 'weekend', label: 'WEEKEND RUINER (200 DRILLS)', specPatch: { drills: 200, readingPages: 150, reflections: 5, dueDate: 'break', latePenalty: 'instant', gradingMode: 'full', submission: 'paper', totalPoints: 500, distribution: 'auto' } }
     ]
   },
   slides: {
@@ -86,10 +95,28 @@ const TOOLS = {
 
 const TOOL_ORDER = ['handout', 'quiz', 'hw', 'slides'];
 
+// Subjects that get a real lab bench (and therefore the LAB SHEET archetype).
+// QUIZ/TEST tool — PAPER KIND selector (coarse level above the presets).
+const QUIZ_KINDS = [
+  { id: 'quiz', label: 'QUIZ (QUICK CHECK)', specPatch: { mc: 5, tf: 2, fill: 2, frq: 1, essay: 0, bonus: 0, multiPart: 0, timeLimit: 15, totalPoints: 20, points: { mc: 2, tf: 1, fill: 2, frq: 8, essay: 20, bonus: 2, multiPart: 6 } } },
+  { id: 'test', label: 'UNIT TEST', specPatch: { mc: 10, tf: 5, fill: 6, frq: 3, essay: 0, bonus: 0, multiPart: 0, timeLimit: 55, totalPoints: 100, points: { mc: 2, tf: 1, fill: 2, frq: 10, essay: 25, bonus: 2, multiPart: 8 } } },
+  { id: 'exam', label: 'FINAL / MIDTERM EXAM', specPatch: { mc: 25, tf: 12, fill: 10, frq: 5, essay: 2, bonus: 1, extraCredit: true, multiPart: 2, timeLimit: 120, totalPoints: 200, points: { mc: 2, tf: 1, fill: 2, frq: 10, essay: 30, bonus: 2, multiPart: 10 }, doubleSided: true, guessingPenalty: true } },
+  { id: 'custom', label: 'CUSTOM', specPatch: null }
+];
+
+// HW tool — ASSIGNMENT KIND selector, same pattern as the quiz kinds.
+const HW_KINDS = [
+  { id: 'hw', label: 'HOMEWORK SET', specPatch: { drills: 8, readingPages: 0, reflections: 1, multiPart: 0, bonus: 0, gradingMode: 'spotcheck', dueDate: 'tomorrow' } },
+  { id: 'worksheet', label: 'WORKSHEET', specPatch: { drills: 14, readingPages: 0, reflections: 2, multiPart: 0, bonus: 0, gradingMode: 'completion', dueDate: 'tomorrow' } },
+  { id: 'takehome', label: 'TAKE-HOME TEST', specPatch: { drills: 25, readingPages: 0, reflections: 4, multiPart: 3, bonus: 0, gradingMode: 'full', dueDate: 'week', latePenalty: 'twentyfive', totalPoints: 100 } },
+  { id: 'custom', label: 'CUSTOM', specPatch: null }
+];
+
 const makeId = (prefix) => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
 // Quiz/Test is the one tool on the shared exam spec; the rest own their specs.
 const toolsIsQuiz = (toolKey) => TOOLS[toolKey]?.kind === 'quiz';
+const specSum = (spec, keys) => keys.reduce((sum, key) => sum + (Number(spec && spec[key]) || 0), 0);
 
 const dollar = (value) => (Number.isFinite(value) && value % 1 ? `$${value.toFixed(2)}` : `$${Math.round(value)}`);
 
@@ -102,7 +129,8 @@ export default function StudioTab({
   syllabi = {},
   onToast,
   activePeriod = null,
-  budget = 500
+  budget = 500,
+  schoolType = null
 }) {
   const teachingPeriods = schedule.filter((entry) => entry.teaching).map((entry) => entry.period);
   const [view, setView] = useState('hub'); // 'hub' | tool key | 'library'
@@ -129,9 +157,20 @@ export default function StudioTab({
 
   const setPrompt = (toolKey, value) => setPrompts((current) => ({ ...current, [toolKey]: value }));
   const setControl = (key, value) => setControls((current) => ({ ...current, [key]: value }));
-  const setSpecKey = (key, value) => setSpec(normalizeSpec({ ...spec, [key]: value }));
-  const setSpecPoint = (type, value) => setSpec(normalizeSpec({ ...spec, points: { ...spec.points, [type]: value } }));
+  // Hand-editing an item counter drops the paper kind to CUSTOM (kind patches
+  // are the only way to get the standard shapes back).
+  const ITEM_COUNT_KEYS = ['mc', 'tf', 'fill', 'frq', 'essay', 'bonus', 'multiPart', 'hiddenFrq'];
+  const setSpecKey = (key, value) => setSpec(normalizeSpec({
+    ...spec,
+    [key]: value,
+    ...(ITEM_COUNT_KEYS.includes(key) && spec.quizKind !== 'custom' ? { quizKind: 'custom' } : {})
+  }));
   const patchSpec = (patch) => setSpec(normalizeSpec({ ...spec, ...patch }));
+  const setExtraCount = (typeId, count) => setSpec(normalizeSpec({
+    ...spec,
+    quizKind: 'custom', // extras are hand-set — the paper is custom from here
+    extraCounts: { ...(spec.extraCounts || {}), [typeId]: count }
+  }));
   const categorySpec = (toolKey) => (
     toolKey === 'handout' ? handoutSpec : toolKey === 'hw' ? hwSpec : toolKey === 'slides' ? slidesSpec : spec
   );
@@ -146,6 +185,15 @@ export default function StudioTab({
   const courseLabel = courseEntry ? courseEntry.label.replace('—', '-') : 'P? — COURSE';
   const subjectKey = subjectKeyFromCourse(courseEntry?.label || '');
   const layout = LAYOUT_FOR_SUBJECT[subjectKey] || 'general';
+  const isScienceSubject = isInScienceCourse(subjectKey);
+
+  // LAB SHEET needs a lab bench: switching to a non-science course snaps a
+  // stale LAB archetype back to GUIDED NOTES.
+  useEffect(() => {
+    if (!isScienceSubject && handoutSpec.archetype === 'lab') {
+      setHandoutSpec((current) => ({ ...current, archetype: 'guided' }));
+    }
+  }, [isScienceSubject, handoutSpec.archetype]);
 
   const flashNotice = (text, tone = 'good') => {
     setNotice({ text, tone });
@@ -218,6 +266,41 @@ export default function StudioTab({
     flashNotice(previewPayload.doc.source === 'ai' ? `AI DRAFT READY ✓ (${itemCount} ITEMS)` : `DRAFT READY ✓ (${itemCount} ITEMS)`);
   };
 
+  // GENERATE uses the player's EXACT current panel counters — never a preset
+  // patch. Presets apply only when their chip is explicitly clicked.
+  const runGenerate = (toolKey) => runTool(toolKey, null);
+
+  // START BLANK: clean slate for the active tool — every content counter to 0,
+  // stale generated questions + rubric OFF, auto-inserted quotes/excerpts gone.
+  // Keeps the linked Period/Course, BLANK HEADER and SCRATCH PAPER settings.
+  const startBlank = (toolKey) => {
+    setPreview(null);
+    setSpecCaches((current) => ({ ...current, [toolKey]: {} }));
+    if (toolsIsQuiz(toolKey)) {
+      setSpec(normalizeSpec({
+        ...spec,
+        mc: 0, tf: 0, fill: 0, frq: 0, essay: 0, bonus: 0,
+        extraCounts: {}, hiddenFrq: false, rubric: false, rubricData: null,
+        quizKind: 'custom'
+      }));
+    } else if (toolKey === 'hw') {
+      setHwSpec({
+        ...HW_SPEC_DEFAULTS, ...hwSpec,
+        drills: 0, readingPages: 0, reflections: 0, multiPart: 0, bonus: 0,
+        rubric: false, rubricData: null
+      });
+    } else if (toolKey === 'handout') {
+      setHandoutSpec({
+        ...HANDOUT_SPEC_DEFAULTS, ...handoutSpec,
+        keyTerms: 0, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 0,
+        rubric: false, rubricData: null
+      });
+    }
+    onToast?.('BLANK SLATE — 0 ITEMS · PREP WINDOW OPEN');
+  };
+
+  // helper: simple sum over spec counters
+
   // Spec-built docs re-compose live from the spec, but a doc the player has
   // hand-edited wins (its counts are shown as out-of-sync until re-formed).
   const compose = (payload) => {
@@ -275,13 +358,21 @@ export default function StudioTab({
 
   const previewComposed = preview ? compose(preview) : null;
   const quizTelemetry = blueprintTelemetry(spec, controls);
-  const telemetry = estimateCategory({
+  const rawTelemetry = estimateCategory({
     toolKey: view,
     spec: categorySpec(view),
     controls,
     budget,
     quizTelemetry: view === 'quiz' ? quizTelemetry : null
   });
+  // High-stakes / variance analysis from the composed doc: a single monster
+  // question bumps panic, tanks morale, and stamps warnings on the readout.
+  const telemetry = applyVarianceToTelemetry(
+    rawTelemetry,
+    previewComposed?.doc && (previewComposed.doc.specDoc || previewComposed.doc.catSpecDoc)
+      ? varianceForDoc(previewComposed.doc)
+      : null
+  );
 
   // Physical copies cost money the moment they exist: paper tools charge the
   // department at PUSH; slides charge at SAVE (the print-handout run).
@@ -329,9 +420,26 @@ export default function StudioTab({
 
   const confirmPush = () => {
     if (!pushTarget) return;
-    const maxPoints = Math.max(1, Math.min(500, Math.round(Number(pushTarget.maxPoints) || 0)));
-    const payloadTelemetry = { ...telemetry, guessingPenalty: Boolean(spec.guessingPenalty) };
+    const maxPoints = Math.max(1, Math.min(1000, Math.round(Number(pushTarget.maxPoints) || 0)));
+    const docRubric = previewComposed?.doc?.rubric ? previewComposed.doc.rubricData : null;
+    const docTotalItems = previewComposed?.doc?.totalItems
+      ?? (previewComposed?.doc?.sections || []).reduce((n, s) => n + (s.items || []).length, 0);
+    const digitalDocBlankScratch = Boolean(previewComposed?.doc?.blankScratch);
+    const payloadTelemetry = {
+      ...telemetry,
+      guessingPenalty: Boolean(spec.guessingPenalty),
+      items: telemetry.items ?? telemetry.totalItems,
+      blankScratch: Boolean(previewComposed?.doc?.blankScratch),
+      rubricSummary: docRubric
+        ? `${docRubric.rows.length} CRITERIA / ${docRubric.rows.reduce((n, row) => n + row.points, 0)} PTS`
+        : null
+    };
+    const docVariance = previewComposed?.doc?.variance || null;
+    const digital = (previewComposed?.doc?.submission || 'paper') === 'digital';
+    // absurd single-question weighting / inflated totals summon their own email
+    const inflatedTrigger = docVariance && (docVariance.share >= 0.25 || docVariance.inflated) ? 'inflated' : null;
     const trigger = wasteEmailTrigger(payloadTelemetry)
+      || inflatedTrigger
       || (previewComposed?.doc?.specDoc ? emailTrigger(payloadTelemetry, spec) : null);
     onPushToGradebook?.({
       title: pushTarget.title,
@@ -342,12 +450,24 @@ export default function StudioTab({
       trigger,
       submission: previewComposed.doc.submission || 'paper',
       gradingMode: previewComposed.doc.gradingMode || 'full',
-      sourceTool: previewComposed.toolKey
+      sourceTool: previewComposed.toolKey,
+      dueLabel: previewComposed.doc.dueDate || 'next class',
+      latePenalty: previewComposed.doc.latePenalty || 'ten',
+      parentSignature: Boolean(previewComposed.doc.parentSignature)
     });
+    const rubricSummary = docRubric
+      ? `${docRubric.rows.length} CRITERIA / ${docRubric.rows.reduce((n, row) => n + row.points, 0)} PTS`
+      : null;
     onToast?.(
-      `PUSHED TO GRADEBOOK — ${pushTarget.title.toUpperCase().slice(0, 20)} / ${maxPoints} PTS`
-      + ` · -${dollar(telemetry.totalCost)} BUDGET · -${telemetry.sanityCost} SANITY`
-      + (trigger ? ' · +1 UNREAD EMAIL' : '')
+      `[PUSHED TO GRADEBOOK${digital ? ' + PORTAL' : ' (PAPER)'}`
+      + ` · ${maxPoints} PTS`
+      + (rubricSummary ? ` · RUBRIC (${rubricSummary})` : '')
+      + (docTotalItems === 0 ? (digitalDocBlankScratch ? ' · BLANK + SCRATCH' : ' · BLANK PAPER = WASTE') : '')
+      + (docVariance && docVariance.share >= 0.2 ? ` · SINGLE Q = ${Math.round(docVariance.share * 100)}%` : '')
+      + ` · PANIC: ${telemetry.panic}`
+      + ` · -${dollar(telemetry.totalCost)} BUDGET`
+      + (trigger ? ' · NEW EMAIL' : '')
+      + ']'
     );
     setPushTarget(null);
   };
@@ -362,6 +482,13 @@ export default function StudioTab({
   };
 
   const activeTool = TOOLS[view];
+  const prepItems = toolsIsQuiz(view)
+    ? countItems(spec)
+    : view === 'hw'
+      ? specSum(hwSpec, ['drills', 'readingPages', 'reflections', 'multiPart', 'bonus'])
+      : view === 'handout'
+        ? specSum(handoutSpec, ['keyTerms', 'fillBlanks', 'practice', 'prompts'])
+        : 0;
 
   return (
     <div className="no-scrollbar" style={styles.tab}>
@@ -426,12 +553,16 @@ export default function StudioTab({
       {activeTool && (
         <ToolWorkspace
           tool={activeTool}
+          schoolType={schoolType}
           prompt={prompts[view] || ''}
           onPrompt={(value) => setPrompt(view, value)}
           pending={pending === view}
           banner={banner?.toolKey === view ? banner : null}
           preview={preview?.toolKey === view ? previewComposed : compose(lastDocs[view])}
           onPreset={(preset) => runTool(view, preset)}
+          onGenerate={() => runGenerate(view)}
+          onStartBlank={() => startBlank(view)}
+          prepItems={prepItems}
           notice={notice}
           onSave={saveCurrent}
           onOpenPush={openPushModal}
@@ -448,8 +579,10 @@ export default function StudioTab({
           // dedicated per-category specs (quiz keeps the shared exam spec)
           spec={spec}
           onSetSpecKey={setSpecKey}
-          onSetSpecPoint={setSpecPoint}
           onPatchSpec={patchSpec}
+          onSetExtra={setExtraCount}
+          quizAllocated={toolsIsQuiz(view) ? blueprintTotalPoints(spec) : null}
+          docTotal={preview?.doc ? (previewComposed?.doc?.totalPoints ?? null) : null}
           handoutSpec={handoutSpec}
           hwSpec={hwSpec}
           slidesSpec={slidesSpec}
@@ -539,6 +672,9 @@ function ToolWorkspace({
   banner,
   preview,
   onPreset,
+  onGenerate,
+  onStartBlank,
+  prepItems,
   notice,
   onSave,
   onOpenPush,
@@ -552,8 +688,10 @@ function ToolWorkspace({
   onSetControl,
   spec,
   onSetSpecKey,
-  onSetSpecPoint,
   onPatchSpec,
+  onSetExtra,
+  quizAllocated,
+  docTotal,
   handoutSpec,
   hwSpec,
   slidesSpec,
@@ -561,8 +699,14 @@ function ToolWorkspace({
   telemetry,
   budget,
   onPatch,
-  onCommitEdit
+  onCommitEdit,
+  schoolType
 }) {
+  // LAB SHEET (preset + archetype) rides only on science courses.
+  const isScienceSubject = isInScienceCourse(String(subjectKey));
+  const visiblePresets = tool.kind === 'handout'
+    ? tool.presets.filter((preset) => preset.id !== 'lab' || isScienceSubject)
+    : tool.presets;
   return (
     <div className="no-scrollbar" style={styles.workspace}>
       <div style={styles.toolCol}>
@@ -591,13 +735,20 @@ function ToolWorkspace({
           <div style={styles.panelTitle}>{tool.label}</div>
           <div style={styles.panelSub}>{tool.sub}</div>
 
+          <div style={styles.prepTagRow}>
+            <span style={styles.prepTag}>{`PREP WINDOW · ${prepItems} ITEM${prepItems === 1 ? '' : 'S'} QUEUED`}</span>
+            {prepItems === 0 ? <span style={styles.prepTagBlank}>BLANK SLATE — 0 ITEMS</span> : null}
+          </div>
           <div style={styles.quickLabel}>QUICK PRESETS — ONE CLICK, NO TYPING</div>
           <div style={styles.presetRow}>
-            {tool.presets.map((preset) => (
+            {visiblePresets.map((preset) => (
               <button key={preset.id} style={styles.presetButton} disabled={pending} onClick={() => onPreset(preset)}>
                 {pending ? '...' : preset.label}
               </button>
             ))}
+            <button style={styles.startBlankButton} disabled={pending} onClick={onStartBlank} title="RESET EVERY COUNTER TO 0 — LITERAL BLANK PAPER">
+              START BLANK
+            </button>
           </div>
 
           <div style={styles.quickLabel}>OR WRITE IT YOURSELF</div>
@@ -607,9 +758,9 @@ function ToolWorkspace({
               value={prompt}
               placeholder={`default: ${defaultTopicFor(subjectKey)}`}
               onChange={(event) => onPrompt(event.target.value)}
-              onKeyDown={(event) => { if (event.key === 'Enter' && !pending) onPreset(tool.presets[0]); }}
+              onKeyDown={(event) => { if (event.key === 'Enter' && !pending) onGenerate(); }}
             />
-            <button style={styles.generateButton} disabled={pending} onClick={() => onPreset(tool.presets[0])}>
+            <button style={styles.generateButton} disabled={pending} onClick={() => onGenerate()}>
               {pending ? 'GENERATING…' : 'GENERATE'}
             </button>
           </div>
@@ -627,6 +778,36 @@ function ToolWorkspace({
         {tool.kind === 'quiz' && (
           <div style={styles.panel}>
             <div style={styles.panelTitle}>QUESTION SPEC</div>
+            <ChipGroup
+              label="PAPER KIND"
+              options={QUIZ_KINDS.map(({ id, label }) => ({ id, label }))}
+              value={spec.quizKind || 'quiz'}
+              onChange={(id) => {
+                const kindPreset = QUIZ_KINDS.find((entry) => entry.id === id);
+                onPatchSpec({ ...(kindPreset?.specPatch || {}), quizKind: id });
+              }}
+            />
+            {(spec.quizKind || 'quiz') === 'custom' && (
+              <div style={styles.promptRow}>
+                <input
+                  style={styles.promptInput}
+                  maxLength={28}
+                  value={spec.quizName || ''}
+                  placeholder="NAME YOUR OWN KIND — e.g. NOTEBOOK CHECK, Socratic Seminar"
+                  onChange={(event) => onSetSpecKey('quizName', event.target.value)}
+                  onKeyDown={(event) => { if (event.key === 'Enter') event.preventDefault(); }}
+                />
+              </div>
+            )}
+            <PointsModeRow
+              label="TOTAL POINTS (1–1000)"
+              total={spec.totalPoints}
+              mode={spec.distribution}
+              allocated={spec.distribution === 'custom' ? quizAllocated : null}
+              docTotal={docTotal}
+              onTotal={(value) => onSetSpecKey('totalPoints', clampTotalPoints(value, spec.totalPoints || 50))}
+              onMode={(mode) => onPatchSpec({ distribution: mode })}
+            />
             <ControlGroup
               label="DIFFICULTY TONE"
               options={CONTROL_OPTIONS.difficulty}
@@ -635,23 +816,36 @@ function ToolWorkspace({
             />
             <Counter label="MCQ" value={spec.mc} onChange={(v) => onSetSpecKey('mc', v)} hint={TYPE_META.mc} />
             <ChoiceRow value={spec.mcChoices} onChange={(v) => onSetSpecKey('mcChoices', v)} />
+            <ControlGroup
+              label="MC ANSWER FORMAT"
+              options={[
+                { id: 'bubble', label: 'BUBBLE IN' },
+                { id: 'circle', label: 'CIRCLE IN' }
+              ]}
+              value={spec.answerFormat || 'bubble'}
+              onChange={(id) => onSetSpecKey('answerFormat', id)}
+            />
+            <Counter label="VOCAB LIST / MATCHING" value={spec.extraCounts?.vocabMatching || 0} onChange={(v) => onSetExtra('vocabMatching', v)} hint={{ min: 0, max: 50 }} />
+            <Counter label="BELL RINGER / EXIT TICKET" value={spec.extraCounts?.bellRinger || 0} onChange={(v) => onSetExtra('bellRinger', v)} hint={{ min: 0, max: 20 }} />
+            {(extraTypesFor(subjectKey) || []).map((extra) => (
+              <Counter
+                key={extra.id}
+                label={extra.label}
+                value={spec.extraCounts?.[extra.id] || 0}
+                onChange={(v) => onSetExtra(extra.id, v)}
+                hint={{ min: 0, max: 30 }}
+              />
+            ))}
+            {subjectKey === 'math' && (
+              <button style={{ ...styles.chip, ...(spec.calculatorAllowed ? styles.chipActiveShort : {}), marginTop: '6px' }} onClick={() => onPatchSpec({ calculatorAllowed: !spec.calculatorAllowed })}>
+                {`CALCULATOR ALLOWED: ${spec.calculatorAllowed ? 'ON' : 'OFF'}`}
+              </button>
+            )}
             <Counter label="TRUE / FALSE" value={spec.tf} onChange={(v) => onSetSpecKey('tf', v)} hint={TYPE_META.tf} />
             <Counter label="FILL-IN / TERMS" value={spec.fill} onChange={(v) => onSetSpecKey('fill', v)} hint={TYPE_META.fill} />
             <Counter label="FRQ (SHORT ANSWER)" value={spec.frq} onChange={(v) => onSetSpecKey('frq', v)} hint={TYPE_META.frq} />
+            <Counter label="MULTI-PART / CHALLENGE" value={spec.multiPart || 0} onChange={(v) => onSetSpecKey('multiPart', v)} hint={TYPE_META.multiPart} />
             <Counter label="ESSAYS / DBQs" value={spec.essay} onChange={(v) => onSetSpecKey('essay', v)} hint={TYPE_META.essay} />
-            <Counter label="BONUS / TRICK Qs" value={spec.bonus} onChange={(v) => onSetSpecKey('bonus', v)} hint={TYPE_META.bonus} />
-
-            <div style={styles.pointsRow}>
-              {Object.keys(TYPE_META).map((type) => (
-                <PointsStepper
-                  key={type}
-                  tag={type.toUpperCase().slice(0, 4)}
-                  value={spec.points[type]}
-                  meta={TYPE_META[type]}
-                  onChange={(v) => onSetSpecPoint(type, v)}
-                />
-              ))}
-            </div>
 
             <div style={styles.panelTitle}>&#9203; TIME &amp; PAPER</div>
             <div style={styles.timeRow}>
@@ -694,18 +888,55 @@ function ToolWorkspace({
               >
                 {spec.guessingPenalty ? 'GUESSING PENALTY -0.25' : 'GUESSING PENALTY NONE'}
               </button>
-              <button
-                style={{ ...styles.chip, ...(spec.hiddenFrq ? styles.chipDanger : {}) }}
-                onClick={() => onPatchSpec({ hiddenFrq: !spec.hiddenFrq })}
-              >
-                {`HIDDEN BACK-PAGE FRQ ${spec.hiddenFrq ? 'ON' : 'OFF'}`}
+              <button style={{ ...styles.chip, ...(spec.extraCredit ? styles.chipActive : {}) }} onClick={() => onPatchSpec({ extraCredit: !spec.extraCredit })}>
+                {`EXTRA CREDIT ${spec.extraCredit ? 'ON' : 'OFF'}`}
               </button>
             </div>
+            {/* Separate extra-credit add control — bonus items only exist when the toggle is ON */}
+            {spec.extraCredit && (
+              <div style={styles.scratchRow}>
+                <Counter
+                  label="BONUS / EXTRA CREDIT (SEPARATE PART)"
+                  value={spec.bonus || 0}
+                  onChange={(v) => onSetSpecKey('bonus', v)}
+                  hint={TYPE_META.bonus}
+                />
+                {spec.bonus > 0 && (
+                  <Counter
+                    label="BONUS PTS EACH"
+                    value={spec.points?.bonus ?? 2}
+                    onChange={(v) => onPatchSpec({ points: { ...(spec.points || {}), bonus: v } })}
+                    hint={{ min: 1, max: 10 }}
+                  />
+                )}
+              </div>
+            )}
             <ControlGroup
               label="OPEN NOTE / EXTRA CREDIT"
               options={CONTROL_OPTIONS.openNote}
               value={controls.openNote}
               onChange={(id) => onSetControl('openNote', id)}
+            />
+            <div style={styles.scratchRow}>
+              <button style={{ ...styles.chip, ...(spec.scratchWork ? styles.chipActiveShort : {}) }} onClick={() => onPatchSpec({ scratchWork: !spec.scratchWork })}>
+                {`SCRATCH WORK ${spec.scratchWork ? 'ON' : 'OFF'}`}
+              </button>
+              <Counter label="EXTRA BLANK PAGES" value={spec.scratchPages || 0} onChange={(v) => onPatchSpec({ scratchPages: v })} hint={{ min: 0, max: 10 }} />
+            </div>
+            <PageModeRow pageMode={spec.pageMode} customPages={spec.customPages ?? 1} onPatch={onPatchSpec} />
+            <div style={styles.scratchRow}>
+              <button style={{ ...styles.chip, ...((spec.blankHeader !== false) ? styles.chipActiveShort : {}) }} onClick={() => onPatchSpec({ blankHeader: !(spec.blankHeader !== false) })}>
+                {`BLANK HEADER ${spec.blankHeader !== false ? 'ON' : 'OFF'}`}
+              </button>
+              <button style={{ ...styles.chip, ...(spec.blankScratch ? styles.chipActiveShort : {}) }} onClick={() => onPatchSpec({ blankScratch: !spec.blankScratch })}>
+                {`BLANK PAGES = SCRATCH PAPER ${spec.blankScratch ? 'ON' : 'OFF (PURE WASTE)'}`}
+              </button>
+            </div>
+            <RubricEditor
+              enabled={Boolean(spec.rubric)}
+              rubricData={spec.rubricData}
+              onToggle={() => onPatchSpec({ rubric: !spec.rubric })}
+              onPatchData={(data) => onPatchSpec({ rubricData: data })}
             />
           </div>
         )}
@@ -713,16 +944,30 @@ function ToolWorkspace({
         {tool.kind === 'handout' && (
           <div style={styles.panel}>
             <div style={styles.panelTitle}>HANDOUT SPEC</div>
+            <PointsModeRow
+              label="TOTAL POINTS (1–1000)"
+              total={handoutSpec.totalPoints ?? 10}
+              mode={handoutSpec.distribution || 'custom'}
+              allocated={null}
+              docTotal={docTotal}
+              onTotal={(value) => onPatchCategorySpec({ totalPoints: clampTotalPoints(value, 10) })}
+              onMode={(mode) => onPatchCategorySpec({ distribution: mode })}
+            />
             <ChipGroup
               label="LAYOUT ARCHETYPE"
               options={[
                 { id: 'guided', label: 'GUIDED NOTES' }, { id: 'packet', label: 'READING PACKET' },
-                { id: 'lab', label: 'LAB SHEET' }, { id: 'dbq', label: 'PRIMARY SOURCE DBQ' },
+                // LAB SHEET needs a lab bench — science courses only.
+                ...(isScienceSubject ? [{ id: 'lab', label: 'LAB SHEET' }] : []),
+                { id: 'dbq', label: 'PRIMARY SOURCE DBQ' },
                 { id: 'cornell', label: 'CORNELL NOTES' }
               ]}
               value={handoutSpec.archetype}
               onChange={(id) => onPatchCategorySpec({ archetype: id })}
             />
+            {handoutSpec.archetype === 'lab' && !isScienceSubject && (
+              <div style={styles.timeWarn}>LAB SHEET NEEDS A SCIENCE BENCH — PICK THE LAB PERIOD OR ANOTHER ARCHETYPE.</div>
+            )}
             <ChipGroup
               label="READING / WORD DENSITY"
               options={[
@@ -740,6 +985,18 @@ function ToolWorkspace({
               display={`${handoutSpec.blankRatio}%${handoutSpec.blankRatio === 0 ? ' (ALL GIVEN)' : handoutSpec.blankRatio >= 100 ? ' (LITERALLY BLANK)' : ''}`}
             />
             <Counter label="DIAGRAMS / VISUALS" value={handoutSpec.diagramCount} onChange={(value) => onPatchCategorySpec({ diagramCount: value })} hint={{ min: 0, max: 6 }} />
+            <Counter label="KEY TERMS / VOCAB SLOTS" value={handoutSpec.keyTerms} onChange={(v) => onPatchCategorySpec({ keyTerms: v })} hint={{ min: 0, max: 60 }} />
+            <Counter label="FILL-IN-THE-BLANK NOTES" value={handoutSpec.fillBlanks} onChange={(v) => onPatchCategorySpec({ fillBlanks: v })} hint={{ min: 0, max: 100 }} />
+            <Counter label="CHECK-IN / PRACTICE QUESTIONS" value={handoutSpec.practice} onChange={(v) => onPatchCategorySpec({ practice: v })} hint={{ min: 0, max: 40 }} />
+            <Counter label="DISCUSSION / ANNOTATION PROMPTS" value={handoutSpec.prompts} onChange={(v) => onPatchCategorySpec({ prompts: v })} hint={{ min: 0, max: 15 }} />
+            <Counter label="DIAGRAMS / VISUALS INCLUDED" value={handoutSpec.diagramCount} onChange={(v) => onPatchCategorySpec({ diagramCount: v })} hint={{ min: 0, max: 10 }} />
+            {/* Separate extra-credit add control — only when the toggle is ON */}
+            <button style={{ ...styles.chip, ...(handoutSpec.extraCredit ? styles.chipActiveShort : {}), marginTop: '6px' }} onClick={() => onPatchCategorySpec({ extraCredit: !handoutSpec.extraCredit })}>
+              {`EXTRA CREDIT ${handoutSpec.extraCredit ? 'ON' : 'OFF'}`}
+            </button>
+            {handoutSpec.extraCredit && (
+              <Counter label="EXTRA CREDIT CHALLENGES (SEPARATE PART)" value={handoutSpec.bonus || 0} onChange={(v) => onPatchCategorySpec({ bonus: v })} hint={{ min: 0, max: 20 }} />
+            )}
             <ChipGroup
               label="FONT / READABILITY VIBE"
               options={[
@@ -749,36 +1006,97 @@ function ToolWorkspace({
               value={handoutSpec.fontVibe}
               onChange={(id) => onPatchCategorySpec({ fontVibe: id })}
             />
+            <button
+              style={{ ...styles.chip, ...(handoutSpec.ungraded ? styles.chipActiveShort : {}), marginTop: '6px' }}
+              onClick={() => onPatchCategorySpec({ ungraded: !handoutSpec.ungraded })}
+            >
+              {`UNGRADED REFERENCE HANDOUT: ${handoutSpec.ungraded ? 'ON (0 PTS)' : 'OFF'}`}
+            </button>
+            <div style={styles.scratchRow}>
+              <button style={{ ...styles.chip, ...(handoutSpec.scratchWork ? styles.chipActiveShort : {}) }} onClick={() => onPatchCategorySpec({ scratchWork: !handoutSpec.scratchWork })}>
+                {`SCRATCH WORK ${handoutSpec.scratchWork ? 'ON' : 'OFF'}`}
+              </button>
+              <Counter label="EXTRA BLANK PAGES" value={handoutSpec.scratchPages || 0} onChange={(v) => onPatchCategorySpec({ scratchPages: v })} hint={{ min: 0, max: 10 }} />
+            </div>
+            <PageModeRow pageMode={handoutSpec.pageMode} customPages={handoutSpec.customPages ?? 1} onPatch={onPatchCategorySpec} />
+            <div style={styles.scratchRow}>
+              <button style={{ ...styles.chip, ...((handoutSpec.blankHeader !== false) ? styles.chipActiveShort : {}) }} onClick={() => onPatchCategorySpec({ blankHeader: !(handoutSpec.blankHeader !== false) })}>
+                {`BLANK HEADER ${handoutSpec.blankHeader !== false ? 'ON' : 'OFF'}`}
+              </button>
+              <button style={{ ...styles.chip, ...(handoutSpec.blankScratch ? styles.chipActiveShort : {}) }} onClick={() => onPatchCategorySpec({ blankScratch: !handoutSpec.blankScratch })}>
+                {`BLANK PAGES = SCRATCH PAPER ${handoutSpec.blankScratch ? 'ON' : 'OFF (PURE WASTE)'}`}
+              </button>
+            </div>
+            <RubricEditor
+              enabled={Boolean(handoutSpec.rubric)}
+              rubricData={handoutSpec.rubricData}
+              onToggle={() => onPatchCategorySpec({ rubric: !handoutSpec.rubric })}
+              onPatchData={(data) => onPatchCategorySpec({ rubricData: data })}
+            />
           </div>
         )}
 
         {tool.kind === 'hw' && (
           <div style={styles.panel}>
             <div style={styles.panelTitle}>HOMEWORK SPEC</div>
-            <SliderRow
-              label="EST. COMPLETION TIME"
-              min={5} max={180} step={5}
-              value={hwSpec.completionTime}
-              onChange={(value) => onPatchCategorySpec({ completionTime: value })}
-              display={hwSpec.completionTime >= 120 ? `${hwSpec.completionTime}M (WEEKEND RUINER)` : `${hwSpec.completionTime}M`}
-            />
             <ChipGroup
-              label="PRACTICE MIX"
-              options={[
-                { id: 'drills', label: 'DRILL PROBLEMS' }, { id: 'reflection', label: 'SHORT REFLECTION' },
-                { id: 'reading', label: 'READING CHAPTERS' }, { id: 'signature', label: 'PARENT-SIGNATURE REQUIRED' }
-              ]}
-              value={hwSpec.practiceMix}
-              onChange={(id) => onPatchCategorySpec({ practiceMix: id })}
+              label="ASSIGNMENT KIND"
+              options={HW_KINDS.map(({ id, label }) => ({ id, label }))}
+              value={hwSpec.workKind || 'hw'}
+              onChange={(id) => {
+                const kindPreset = HW_KINDS.find((entry) => entry.id === id);
+                onPatchCategorySpec({ ...(kindPreset?.specPatch || {}), workKind: id });
+              }}
             />
+            {(hwSpec.workKind || 'hw') === 'custom' && (
+              <div style={styles.promptRow}>
+                <input
+                  style={styles.promptInput}
+                  maxLength={28}
+                  value={hwSpec.workName || ''}
+                  placeholder="NAME YOUR OWN KIND — e.g. NOTEBOOK CHECK, Warm-Up Packet"
+                  onChange={(event) => onPatchCategorySpec({ workName: event.target.value })}
+                  onKeyDown={(event) => { if (event.key === 'Enter') event.preventDefault(); }}
+                />
+              </div>
+            )}
+            <PointsModeRow
+              label="TOTAL POINTS (1–1000)"
+              total={hwSpec.totalPoints ?? 20}
+              mode={hwSpec.distribution || 'custom'}
+              allocated={null}
+              docTotal={docTotal}
+              onTotal={(value) => onPatchCategorySpec({ totalPoints: clampTotalPoints(value, 20) })}
+              onMode={(mode) => onPatchCategorySpec({ distribution: mode })}
+            />
+            <Counter label="DRILL / PRACTICE PROBLEMS" value={hwSpec.drills} onChange={(v) => onPatchCategorySpec({ drills: v })} hint={{ min: 0, max: 200 }} />
+            <Counter label="READING PAGES ASSIGNED" value={hwSpec.readingPages} onChange={(v) => onPatchCategorySpec({ readingPages: v })} hint={{ min: 0, max: 150 }} />
+            <Counter label="SHORT ANSWER / REFLECTIONS" value={hwSpec.reflections} onChange={(v) => onPatchCategorySpec({ reflections: v })} hint={{ min: 0, max: 30 }} />
+            <Counter label="MULTI-PART / CHALLENGE" value={hwSpec.multiPart} onChange={(v) => onPatchCategorySpec({ multiPart: v })} hint={{ min: 0, max: 20 }} />
+            {/* Separate extra-credit add control — only when the toggle is ON */}
+            <button style={{ ...styles.chip, ...(hwSpec.extraCredit ? styles.chipActiveShort : {}), marginTop: '6px' }} onClick={() => onPatchCategorySpec({ extraCredit: !hwSpec.extraCredit })}>
+              {`EXTRA CREDIT ${hwSpec.extraCredit ? 'ON' : 'OFF'}`}
+            </button>
+            {hwSpec.extraCredit && (
+              <Counter label="BONUS / EXTRA CREDIT (SEPARATE PART)" value={hwSpec.bonus} onChange={(v) => onPatchCategorySpec({ bonus: v })} hint={{ min: 0, max: 10 }} />
+            )}
             <ChipGroup
               label="DUE DATE WINDOW"
               options={[
-                { id: 'tomorrow', label: 'TOMORROW' }, { id: '2days', label: '2 DAYS' },
-                { id: 'week', label: 'END OF WEEK' }, { id: 'break', label: 'OVER BREAK (EVIL)' }
+                { id: 'tomorrow', label: 'TOMORROW (OVERNIGHT)' }, { id: '2days', label: '2 DAYS' },
+                { id: 'week', label: 'END OF WEEK' }, { id: 'break', label: 'OVER BREAK (PURE EVIL)' }
               ]}
               value={hwSpec.dueDate}
               onChange={(id) => onPatchCategorySpec({ dueDate: id })}
+            />
+            <ChipGroup
+              label="LATE PENALTY"
+              options={[
+                { id: 'none', label: 'NONE' }, { id: 'ten', label: '-10%/DAY' },
+                { id: 'twentyfive', label: '-25%/DAY' }, { id: 'instant', label: 'INSTANT ZERO' }
+              ]}
+              value={hwSpec.latePenalty || 'ten'}
+              onChange={(id) => onPatchCategorySpec({ latePenalty: id })}
             />
             <ChipGroup
               label="GRADING MODE"
@@ -796,6 +1114,33 @@ function ToolWorkspace({
               ]}
               value={hwSpec.submission}
               onChange={(id) => onPatchCategorySpec({ submission: id })}
+            />
+            <button
+              style={{ ...styles.chip, ...(hwSpec.parentSignature ? styles.chipDanger : {}), marginTop: '8px' }}
+              onClick={() => onPatchCategorySpec({ parentSignature: !hwSpec.parentSignature })}
+            >
+              {`PARENT SIGNATURE REQUIRED: ${hwSpec.parentSignature ? 'ON' : 'OFF'}`}
+            </button>
+            <div style={styles.scratchRow}>
+              <button style={{ ...styles.chip, ...(hwSpec.scratchWork ? styles.chipActiveShort : {}) }} onClick={() => onPatchCategorySpec({ scratchWork: !hwSpec.scratchWork })}>
+                {`SCRATCH WORK ${hwSpec.scratchWork ? 'ON' : 'OFF'}`}
+              </button>
+              <Counter label="EXTRA BLANK PAGES" value={hwSpec.scratchPages || 0} onChange={(v) => onPatchCategorySpec({ scratchPages: v })} hint={{ min: 0, max: 10 }} />
+            </div>
+            <PageModeRow pageMode={hwSpec.pageMode} customPages={hwSpec.customPages ?? 1} onPatch={onPatchCategorySpec} />
+            <div style={styles.scratchRow}>
+              <button style={{ ...styles.chip, ...((hwSpec.blankHeader !== false) ? styles.chipActiveShort : {}) }} onClick={() => onPatchCategorySpec({ blankHeader: !(hwSpec.blankHeader !== false) })}>
+                {`BLANK HEADER ${hwSpec.blankHeader !== false ? 'ON' : 'OFF'}`}
+              </button>
+              <button style={{ ...styles.chip, ...(hwSpec.blankScratch ? styles.chipActiveShort : {}) }} onClick={() => onPatchCategorySpec({ blankScratch: !hwSpec.blankScratch })}>
+                {`BLANK PAGES = SCRATCH PAPER ${hwSpec.blankScratch ? 'ON' : 'OFF (PURE WASTE)'}`}
+              </button>
+            </div>
+            <RubricEditor
+              enabled={Boolean(hwSpec.rubric)}
+              rubricData={hwSpec.rubricData}
+              onToggle={() => onPatchCategorySpec({ rubric: !hwSpec.rubric })}
+              onPatchData={(data) => onPatchCategorySpec({ rubricData: data })}
             />
           </div>
         )}
@@ -876,6 +1221,21 @@ function ToolWorkspace({
           </div>
 
           {/* ---------------- COST & WASTE METER ---------------- */}
+          {(telemetry.warnings || []).length > 0 && (
+            <div style={styles.varianceWarnBox}>
+              {telemetry.warnings.map((warning) => (
+                <div key={warning} style={styles.varianceWarn}>{warning}</div>
+              ))}
+            </div>
+          )}
+          {telemetry.gradeVolatility && telemetry.gradeVolatility !== 'NORMAL' && (
+            <div style={styles.volatilityRow}>
+              <span style={styles.panicLabel}>GRADE VOLATILITY</span>
+              <span style={{ ...styles.panicChip, color: '#0c0c0c', backgroundColor: telemetry.gradeVolatility === 'COIN-FLIP' ? '#ff5a5a' : '#ff9f43' }}>
+                {telemetry.gradeVolatility}
+              </span>
+            </div>
+          )}
           <div style={styles.costMeter}>
             <div style={styles.costMeterTitle}>COST &amp; WASTE METER</div>
             <div style={styles.costRow}>
@@ -890,6 +1250,14 @@ function ToolWorkspace({
               <span style={styles.costLabel}>TOTAL ON {tool.pushDefaultCategory ? 'PUSH' : 'SAVE'}</span>
               <span style={{ ...styles.costValue, color: telemetry.totalCost > 12 ? '#f6d365' : '#fff' }}>{dollar(telemetry.totalCost)}</span>
             </div>
+            {(telemetry.paperWaste || 0) > 0 && (
+              <div style={styles.costRow}>
+                <span style={{ ...styles.costLabel, color: '#ff9f43' }}>
+                  {`WASTED PAPER — ${telemetry.blankPageCount || 0} BLANK PAGE${telemetry.blankPageCount === 1 ? '' : 'S'}`}
+                </span>
+                <span style={{ ...styles.costValue, color: '#ff5a5a' }}>{`${dollar(telemetry.paperWaste)} = PURE WASTE`}</span>
+              </div>
+            )}
             <div style={styles.costRow}>
               <span style={styles.costLabel}>BUDGET ($ {(budget ?? 0).toFixed ? budget.toFixed(2) : budget} NOW)</span>
               <span style={{
@@ -932,7 +1300,7 @@ function ToolWorkspace({
             </button>
             {tool.pushDefaultCategory && (
               <button style={{ ...styles.actionButtonPush, ...(preview?.doc ? {} : styles.actionDisabled) }} disabled={!preview?.doc} onClick={onOpenPush}>
-                PUSH TO GRADEBOOK
+                {preview?.doc?.submission === 'digital' ? 'PUSH TO GRADEBOOK + PORTAL' : 'PUSH TO GRADEBOOK (PAPER)'}
               </button>
             )}
             <button style={styles.actionGhost} onClick={onBackToHub}>CLOSE</button>
@@ -954,6 +1322,7 @@ function ToolWorkspace({
                   doc={preview.doc}
                   onPatch={onPatch}
                   onCommitEdit={onCommitEdit}
+                  schoolType={schoolType}
                 />
               ))
             : (
@@ -1007,18 +1376,6 @@ function ChoiceRow({ value, onChange }) {
 }
 
 // Per-type point weight stepper (compact).
-function PointsStepper({ tag, value, meta, onChange }) {
-  const set = (next) => onChange(Math.max(meta.minPts, Math.min(meta.maxPts, Number(next) || meta.minPts)));
-  return (
-    <div style={styles.pointChip}>
-      <span style={styles.pointChipTag}>{tag}</span>
-      <button style={styles.counterBtnSmall} onClick={() => set(value - 1)}>&minus;</button>
-      <span style={styles.pointChipValue}>{value}</span>
-      <button style={styles.counterBtnSmall} onClick={() => set(value + 1)}>+</button>
-    </div>
-  );
-}
-
 function TelemetryStat({ label, value, color }) {
   return (
     <div style={styles.telemetryStat}>
@@ -1048,6 +1405,45 @@ function ChipGroup({ label, options, value, onChange }) {
   );
 }
 
+// TOTAL POINTS (1–1000) + AUTO/CUSTOM distribution toggle + allocation chip.
+function PointsModeRow({ label, total, mode, allocated, docTotal, onTotal, onMode }) {
+  const showAllocated = mode === 'custom' && allocated !== null;
+  const balanced = showAllocated ? allocated === docTotal : true;
+  const over = showAllocated ? allocated > docTotal : false;
+  return (
+    <div style={styles.controlGroup}>
+      <span style={styles.controlLabel}>{label}</span>
+      <div style={styles.sliderRow}>
+        <input
+          type="range" min="1" max="1000" step="1"
+          style={styles.timeSlider}
+          value={total}
+          onChange={(event) => onTotal(Number(event.target.value))}
+        />
+        <input
+          type="number" min="1" max="1000"
+          style={styles.counterInput}
+          value={total}
+          onFocus={(event) => event.target.select()}
+          onChange={(event) => onTotal(Number(event.target.value))}
+        />
+        <button style={{ ...styles.chip, ...(mode === 'auto' ? styles.chipActive : {}) }} onClick={() => onMode('auto')}>AUTO</button>
+        <button style={{ ...styles.chip, ...(mode === 'custom' ? styles.chipActive : {}) }} onClick={() => onMode('custom')}>CUSTOM</button>
+      </div>
+      {showAllocated ? (
+        <span style={{
+          ...styles.sliderChip,
+          color: over ? '#ff5a5a' : balanced ? '#39FF14' : '#f6d365',
+          borderColor: over ? '#ff5a5a' : balanced ? '#2f6f2f' : '#7a5f1d'
+        }}>
+          {`ALLOCATED: ${allocated ?? 0} / ${total}${over ? ' — OVER!' : balanced ? ' — BALANCED ' : ' — UNDER'}`}
+        </span>
+      ) : docTotal !== null && docTotal !== undefined && mode === 'auto' ? (
+        <span style={styles.sliderChip}>{`AUTO RESOLVED: ${docTotal} PTS · FRQ/ESSAY WEIGHED HEAVIER THAN MCQ`}</span>
+      ) : null}
+    </div>
+  );
+}
 // Labelled range slider with a live value chip.
 function SliderRow({ label, min, max, step, value, onChange, display }) {
   return (
@@ -1062,6 +1458,97 @@ function SliderRow({ label, min, max, step, value, onChange, display }) {
         />
         <span style={styles.sliderChip}>{display ?? String(value)}</span>
       </div>
+    </div>
+  );
+}
+
+// PAGE COUNT: AUTO (from content) vs CUSTOM (1–50 physical pages).
+function PageModeRow({ pageMode, customPages, onPatch }) {
+  return (
+    <div style={styles.controlGroup}>
+      <span style={styles.controlLabel}>PAGE COUNT</span>
+      <div style={styles.sliderRow}>
+        <button style={{ ...styles.chip, ...(pageMode !== 'custom' ? styles.chipActive : {}) }} onClick={() => onPatch({ pageMode: 'auto' })}>AUTO</button>
+        <button style={{ ...styles.chip, ...(pageMode === 'custom' ? styles.chipActive : {}) }} onClick={() => onPatch({ pageMode: 'custom' })}>CUSTOM</button>
+        {pageMode === 'custom' ? (
+          <>
+            <input
+              type="range" min="1" max="50" step="1"
+              style={styles.timeSlider}
+              value={customPages}
+              onChange={(event) => onPatch({ customPages: Number(event.target.value), pageMode: 'custom' })}
+            />
+            <span style={styles.sliderChip}>{`${customPages} PAGE${customPages === 1 ? '' : 'S'} (MINIMUM)`}</span>
+          </>
+        ) : (
+          <span style={styles.sliderChip}>AUTO — FROM CONTENT + DENSITY + RUBRIC</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Rubric table editor: toggle + editable instructions + criteria rows.
+function RubricEditor({ enabled, rubricData, onToggle, onPatchData }) {
+  const data = enabled
+    ? normalizeRubric(rubricData || {})
+    : normalizeRubric({});
+  const patch = (mutator) => onPatchData(mutator(data));
+  return (
+    <div style={styles.controlGroup}>
+      <button style={{ ...styles.chip, ...(enabled ? styles.chipActiveShort : {}) }} onClick={onToggle}>
+        {`INCLUDE RUBRIC: ${enabled ? 'ON' : 'OFF'}`}
+      </button>
+      {enabled && (
+        <div style={styles.rubricEditor}>
+          <input
+            style={styles.rubricInput}
+            value={data.instructions}
+            placeholder="GRADING INSTRUCTIONS FOR THE RUBRIC..."
+            onChange={(event) => patch((current) => ({ ...current, instructions: event.target.value }))}
+          />
+          {data.rows.map((row, index) => (
+            <div key={row.key} style={styles.rubricEditRow}>
+              <input
+                style={styles.rubricCriterion}
+                value={row.criterion}
+                onChange={(event) => patch((current) => ({ ...current, rows: current.rows.map((r, i) => (i === index ? { ...r, criterion: event.target.value } : r)) }))}
+              />
+              <input
+                style={styles.rubricDescription}
+                value={row.description}
+                placeholder="EXPECTATIONS..."
+                onChange={(event) => patch((current) => ({ ...current, rows: current.rows.map((r, i) => (i === index ? { ...r, description: event.target.value } : r)) }))}
+              />
+              <input
+                type="number" min="0" max="100"
+                style={styles.rubricPoints}
+                value={row.points}
+                onFocus={(event) => event.target.select()}
+                onChange={(event) => patch((current) => ({ ...current, rows: current.rows.map((r, i) => (i === index ? { ...r, points: Math.max(0, Math.min(100, Number(event.target.value) || 0)) } : r)) }))}
+              />
+              <button style={styles.rubricRemove} onClick={() => patch((current) => ({ ...current, rows: current.rows.filter((_, i) => i !== index) }))}>X</button>
+            </div>
+          ))}
+          <div style={styles.rubricEditRow}>
+            <span style={{ ...styles.controlLabel, margin: 0 }}>{'LEVELS EDITABLE'}</span>
+            {(data.levelLabels || []).map((label, levelIndex) => (
+              <input
+                key={levelIndex}
+                style={{ ...styles.rubricPoints, flex: '1 1 52px', textAlign: 'left', minWidth: 0 }}
+                value={label}
+                onChange={(event) => patch((current) => ({ ...current, levelLabels: (current.levelLabels || []).map((l2, li) => (li === levelIndex ? event.target.value : l2)) }))}
+              />
+            ))}
+          </div>
+          {data.rows.length < 8 && (
+            <button style={styles.rubricAdd} onClick={() => patch((current) => ({ ...current, rows: [...current.rows, { key: `r_${Date.now().toString(36)}`, criterion: 'NEW CRITERION', description: '', points: 1 }] }))}>
+              + ADD CRITERION ROW
+            </button>
+          )}
+          <div style={styles.impactHint}>PERFORMANCE LEVELS: EXCEEDS / MEETS / DEVELOPING / MISSING · +1 PAGE IN AUTO MODE · SLIGHTLY CALMS PANIC, LIFTS AVG</div>
+        </div>
+      )}
     </div>
   );
 }
@@ -1168,6 +1655,7 @@ function paginate(doc) {
     if (isHidden) flushPage(); // the hidden FRQ always stars on its own last page
     part = { section, items: [], continued: false, isHidden };
     section.items.forEach((item) => {
+      if (item.isScratch) return; // scratch lives on its own page, not with the questions
       const weight = weightOf(item);
       if (page.weight + weight > 13 && (page.parts.length > 0 || part.items.length > 0)) {
         // part boundary on this page, then (CONT'D) on the fresh page
@@ -1181,10 +1669,25 @@ function paginate(doc) {
     flushPart();
   });
   flushPage();
+  if (doc.rubric && doc.rubricData) {
+    pages.push({ rubric: true, blankHeaderOff: doc.blankHeader === false, weight: 1, parts: [] }); // rubric prints on its own final page
+  }
+  // blank-paper padding: every `doc.scratchPages` requested page is a real, empty page
+  const scratchCount = Number(doc.scratchPages) || 0;
+  for (let i = 0; i < scratchCount; i += 1) pages.push({ blank: true, blankHeaderOff: doc.blankHeader === false, weight: 1, parts: [] });
+  if (doc.scratchWork) {
+    pages.push({ scratch: true, blankHeaderOff: doc.blankHeader === false, weight: 1, parts: [{ section: { title: "SCRATCH WORK (DON'T GRADE THIS SIDE)" }, items: [], continued: false, isScratch: true }] });
+  }
+  if (!pages.length) {
+    // BLANK PAPER: the run keeps the hostile 0-item sheet AND adds one extra
+    // physical page — and the added page is blank.
+    pages.push({ blankPaper: true, blankHeaderOff: doc.blankHeader === false, weight: 1, parts: [] });
+    pages.push({ blank: true, blankExtra: true, blankHeaderOff: doc.blankHeader === false, weight: 1, parts: [] });
+  }
   return pages;
 }
 
-function PaperPreview({ doc, onPatch, onCommitEdit }) {
+function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
   const layout = doc.layout || 'general';
   const extras = doc.extras || {};
   const [pageIndex, setPageIndex] = useState(0);
@@ -1214,6 +1717,93 @@ function PaperPreview({ doc, onPatch, onCommitEdit }) {
   const index = Math.min(Math.max(0, pageIndex), pages.length - 1);
   const page = pages[index] || pages[0];
 
+  // ---- hybrid question editing: manual + AI prompt-modify ----
+  const [aiBox, setAiBox] = useState(null); // { si, ii } per-item, or 'ALL'
+  const [aiDraft, setAiDraft] = useState('');
+  const [aiPending, setAiPending] = useState(false);
+  // Click a question to select it — then the DELETE key removes it. Works
+  // for every paper tool (quiz/test, homework, classwork handout).
+  const [selected, setSelected] = useState(null); // { si, ii }
+  const selectedKey = selected ? `${selected.si}-${selected.ii}` : null;
+
+  const runAiEdit = async (target) => {
+    const directive = String(aiDraft || '').trim();
+    if (!directive || aiPending) return;
+    setAiPending(true);
+    try {
+      if (target === 'ALL') {
+        const items = (doc.sections || []).flatMap((section) => section.items || []);
+        const check = screenPrompt(directive);
+        if (!check.allowed) { setAiBox(null); setAiPending(false); return; }
+        const rewritten = await rewriteAllItems({ items, prompt: directive, topic: doc.topic || doc.specMeta?.topic || '', subject: doc.subjectKey });
+        const flatRewritten = rewritten.map((item) => item.prompt);
+        let cursor = 0;
+        onPatch((current) => withRecomputedTotals({
+          ...current,
+          sections: (current.sections || []).map((section) => ({
+            ...section,
+            items: (section.items || []).map((item) => {
+              const next = flatRewritten[cursor] ?? item.prompt;
+              cursor += 1;
+              return { ...item, prompt: next };
+            })
+          }))
+        }));
+      } else {
+        const { si, ii } = target;
+        const item = ((doc.sections || [])[si] || {}).items?.[ii];
+        if (item) {
+          const check = screenPrompt(directive);
+          if (!check.allowed) { setAiBox(null); setAiPending(false); return; }
+          const result = await rewriteItem({ text: item.prompt, prompt: directive, choices: item.options || null, answer: item.answer ?? null, topic: doc.topic || doc.specMeta?.topic || '', subject: doc.subjectKey });
+          onPatch((current) => withRecomputedTotals({
+            ...current,
+            sections: (current.sections || []).map((section, sIdx) => (
+              sIdx === si
+                ? { ...section, items: section.items.map((row, iIdx) => (iIdx === ii ? { ...row, prompt: result.text, ...(result.choices ? { options: result.choices } : {}) } : row)) }
+                : section
+            ))
+          }));
+        }
+      }
+      setAiBox(null);
+      setAiDraft('');
+    } finally {
+      setAiPending(false);
+    }
+  };
+
+  const deleteItem = (si, ii) => onPatch((current) => withRecomputedTotals({
+    ...current,
+    sections: (current.sections || []).map((section, sIdx) => (
+      sIdx === si ? { ...section, items: section.items.filter((_, iIdx) => iIdx !== ii) } : section
+    ))
+  }));
+
+  // A selected question dies when you press DELETE (typing fields are safe).
+  useEffect(() => {
+    if (!selected) return undefined;
+    const handler = (event) => {
+      if (event.key !== 'Delete') return;
+      const target = event.target || {};
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable) return;
+      event.preventDefault();
+      deleteItem(selected.si, selected.ii);
+      setSelected(null);
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [selected, deleteItem]);
+
+  const duplicateItem = (si, ii) => onPatch((current) => withRecomputedTotals({
+    ...current,
+    sections: (current.sections || []).map((section, sIdx) => (
+      sIdx === si
+        ? { ...section, items: section.items.flatMap((row, iIdx) => (iIdx === ii ? [row, { ...row, isHidden: false }] : [row])) }
+        : section
+    ))
+  }));
+
   const setItemPrompt = (sectionIndex, itemIndex, prompt) => onCommitEdit(prompt, () => (
     onPatch((current) => ({
       ...current,
@@ -1225,23 +1815,56 @@ function PaperPreview({ doc, onPatch, onCommitEdit }) {
     }))
   ));
 
+  // CUSTOM distribution: click a point chip and hand out the absurd splits.
+  const setItemPoints = (sectionIndex, itemIndex, raw) => onCommitEdit(raw, () => (
+    onPatch((current) => withRecomputedTotals({
+      ...current,
+      sections: current.sections.map((section, si) => (
+        si === sectionIndex
+          ? { ...section, items: section.items.map((item, ii) => (ii === itemIndex ? { ...item, points: clampItemPoints(raw, item.points) } : item)) }
+          : section
+      ))
+    }))
+  ));
+
   const setDirections = (directions) => onCommitEdit(directions, () => onPatch((current) => ({ ...current, directions })));
   const setTitle = (title) => onCommitEdit(title, () => onPatch((current) => ({ ...current, title })));
 
+  // + ADD QUESTION: land the new item in the last REAL section — never the
+  // scratch pad, the hidden back page, or your extra-credit part.
   const addItem = () => onPatch((current) => {
-    const sectionList = current.sections && current.sections.length
-      ? current.sections
-      : [{ title: 'BONUS ITEMS', instructions: 'Extra credit arena.', pointsEach: 2, items: [] }];
-    const target = sectionList.length - 1;
+    let sectionList = current.sections || [];
+    const isRegular = (section) => !(section.items || []).some((item) => item.isScratch || item.isHidden);
+    const targetIndex = (() => {
+      for (let i = sectionList.length - 1; i >= 0; i -= 1) {
+        if (isRegular(sectionList[i])) return i;
+      }
+      return -1;
+    })();
+    if (targetIndex === -1) {
+      // No regular section (e.g. START BLANK or scratch-only): open a fresh part.
+      sectionList = [...sectionList, {
+        title: 'CUSTOM QUESTIONS',
+        instructions: 'Teacher-added items — hand-written or AI-rewritten.',
+        pointsEach: 2,
+        items: []
+      }];
+      return {
+        ...current,
+        sections: sectionList,
+        totalPoints: (current.totalPoints || 0) + 2
+      };
+    }
+    const target = sectionList[targetIndex];
     const next = sectionList.map((section, si) => (
-      si === target
+      si === targetIndex
         ? { ...section, items: [...section.items, { prompt: 'YOUR CUSTOM QUESTION — type over me:', lines: 2 }] }
         : section
     ));
     return {
       ...current,
       sections: next,
-      totalPoints: current.totalPoints + sectionList[target].pointsEach
+      totalPoints: (current.totalPoints || 0) + (target.pointsEach || 2)
     };
   });
 
@@ -1249,11 +1872,13 @@ function PaperPreview({ doc, onPatch, onCommitEdit }) {
     <div>
       <div style={{
         ...styles.paper,
+        ...(page.blankHeaderOff ? { border: '2px solid #c9c3b0' } : {}),
         ...(doc.fontVibe === 'tiny' ? { fontSize: '0.66rem' } : {}),
         ...(doc.fontVibe === 'handwritten' ? { fontFamily: '"Comic Sans MS", "Segoe Print", cursive' } : {})
       }}>
+        {!page.blankHeaderOff && (
         <div style={styles.paperPageHead}>
-          <span style={styles.paperPageCourse}>{doc.subject || 'ACADEMIC COURSE'}</span>
+          <span style={styles.paperPageCourse}>{doc.subject || 'GENERAL ACADEMIC'}</span>
           {doc.timeLimit && <span style={styles.paperPageChip}>{`TIME LIMIT: ${doc.timeLimit} MIN`}</span>}
           {doc.dueDate && (
             <span style={{ ...styles.paperPageChip, ...(doc.dueDate === 'break' ? { borderColor: '#8a1f1f', color: '#8a1f1f' } : {}) }}>
@@ -1264,26 +1889,37 @@ function PaperPreview({ doc, onPatch, onCommitEdit }) {
           {doc.estimateMinutes && <span style={styles.paperPageChip}>{`EST: ${doc.estimateMinutes}M`}</span>}
           <span style={styles.paperPageChip}>{`TOTAL: ${doc.totalPoints} PTS`}</span>
         </div>
-        <div style={styles.paperSchool}>{'RETRO SENIOR HIGH SCHOOL'}</div>
+        )}
+        {(page.blankHeaderOff && !page.blank && !page.blankPaper) ? null : (!page.blankHeaderOff && (
+        <div style={styles.paperSchool}>{schoolHeaderFromType(schoolType)}</div>
+        ))}
 
+        {!page.blankHeaderOff && !page.blank && !page.blankPaper && (
         <div style={styles.paperNameLine}>
           <span>NAME <span style={styles.paperRule} /></span>
           <span>DATE <span style={styles.paperRule} /></span>
           <span>PERIOD <span style={styles.paperRuleShort} /></span>
         </div>
+        )}
 
+        {(!page.blank && !page.blankPaper && !page.rubric) && (
         <div style={styles.paperTitle}>
           <EditableText value={doc.title} onCommit={setTitle} />
         </div>
+        )}
+        {(!page.blank && !page.blankPaper && !page.rubric) && (
         <div style={styles.paperKindChip}>
           {doc.kindLabel} · {doc.totalItems ?? (doc.sections || []).reduce((n, s) => n + s.items.length, 0)} QUESTIONS {doc.source === 'ai' ? '· AI DRAFT' : '· OFFLINE BANKS'}
         </div>
+        )}
+        {(!page.blank && !page.blankPaper && !page.rubric) && (
         <div style={styles.paperDirections}>
           <EditableText value={doc.directions || ''} onCommit={setDirections} multiline />
         </div>
+        )}
 
         {/* Cornell cue column */}
-        {(extras.cornell || { cues: [] }).cues.length > 0 && (
+        {!page.blank && !page.blankPaper && (extras.cornell || { cues: [] }).cues.length > 0 && (
           <div style={styles.cornellBox}>
             <div style={styles.cornellCues}>
               <div style={styles.cornellHead}>CUES</div>
@@ -1301,7 +1937,7 @@ function PaperPreview({ doc, onPatch, onCommitEdit }) {
         )}
 
         {/* diagrams / visuals */}
-        {(extras.diagrams || []).length > 0 && (
+        {!page.blank && !page.blankPaper && (extras.diagrams || []).length > 0 && (
           <div style={styles.diagramRow}>
             {extras.diagrams.map((figure) => (
               <div key={figure} style={styles.diagramBox}>{figure}<div style={styles.diagramSpace} /></div>
@@ -1309,14 +1945,9 @@ function PaperPreview({ doc, onPatch, onCommitEdit }) {
           </div>
         )}
 
-        {/* subject extras */}
-        {extras.sourceQuote && (
-          <div style={styles.sourceQuoteBox}>
-            <div style={styles.sourceQuoteText}>{extras.sourceQuote}</div>
-            <div style={styles.sourceQuoteSource}>{ ExtrasLine(extras.quoteSource, 'Primary source') }</div>
-          </div>
-        )}
-        {(extras.formulaBox || []).length > 0 && (
+        {/* subject extras — quote/source boxes removed by design; papers carry only
+            their declared questions (formula boxes for math/science remain). */}
+        {(!page.blank && !page.blankPaper && !page.rubric) && (extras.formulaBox || []).length > 0 && (
           <div style={styles.formulaBox}>
             <div style={styles.formulaBoxTitle}>FORMULA / REFERENCE BOX</div>
             {extras.formulaBox.map((line, i) => (
@@ -1324,27 +1955,115 @@ function PaperPreview({ doc, onPatch, onCommitEdit }) {
             ))}
           </div>
         )}
-        {extras.annotatedPassage && (
-          <div style={styles.passageBox}>
-            <div style={styles.passageText}>{extras.annotatedPassage}</div>
-            <div style={styles.passageSource}>{ ExtrasLine(extras.passageSource, 'class reader') }</div>
+
+        {/* RUBRIC page: printed table with the teacher's custom criteria */}
+        {page.rubric && (
+          <div>
+            <div style={styles.paperSectionHead}>
+              <span style={styles.paperSectionTitle}>{'GRADING RUBRIC — ATTACHED, AS PROMISED'}</span>
+              <span style={styles.paperSectionPoints}>{'PRINTED · FINAL PAGE'}</span>
+            </div>
+            {page.blankHeaderOff ? null : (
+              <div style={styles.paperSectionInstructions}>{'Student-facing criteria. Keep this side of the paper.'}</div>
+            )}
+            <div style={styles.rubricInstructions}>{doc.rubricData?.instructions || ''}</div>
+            <div style={styles.rubricTable}>
+              <div style={styles.rubricTableHead}>
+                <span style={styles.rubricCellTitle}>CRITERION</span>
+                <span style={styles.rubricCellTitle}>EXPECTATIONS</span>
+                <span style={styles.rubricCellTitle}>PTS</span>
+                <span style={styles.rubricCellTitle}>LEVELS</span>
+              </div>
+              {(doc.rubricData?.rows || []).map((row) => (
+                <div key={row.key} style={styles.rubricTableRow}>
+                  <span style={{ ...styles.rubricCell, fontWeight: 'bold' }}>{row.criterion}</span>
+                  <span style={styles.rubricCell}>{row.description}</span>
+                  <span style={{ ...styles.rubricCell, textAlign: 'center' }}>{row.points}</span>
+                  <span style={styles.rubricCell}>{(doc.rubricData?.levelLabels || ['Exceeds', 'Meets', 'Developing', 'Missing']).join(' / ')}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* blank-paper page: nothing between header and footer. Intentionally hostile. */}
+        {page.blankPaper && (
+          <div style={page.blankHeaderOff ? styles.blankPure : styles.blankPaperNote}>
+            {page.blankHeaderOff ? '' : '— THIS PAPER IS BLANK. THERE ARE NO QUESTIONS. USE IT TO JUDGE EVERYONE. —'}
+          </div>
+        )}
+        {page.blank && !page.blankPaper && (
+          doc.blankScratch ? (
+            <div>
+              <div style={styles.blankScratchLabel}>[SCRATCH PAPER / WORKSPACE — DO NOT GRADE]</div>
+              <div style={styles.scratchBox}>
+                {Array.from({ length: 24 }, (_, lineIndex) => (
+                  <div key={lineIndex} style={styles.scratchLine} />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div style={page.blankHeaderOff ? styles.blankPure : styles.blankPaperNote}>
+              {page.blankHeaderOff ? '' : '[BLANK SHEET — NO CONTENT]'}
+            </div>
+          )
+        )}
+
+        {/* AI MODIFY ALL — hybrid editing at assignment scale */}
+        {!page.blank && !page.blankPaper && !page.rubric && (doc.sections || []).some((section) => (section.items || []).length) && (
+          <div style={styles.aiBox}>
+            <span style={styles.aiBarLabel}>AI MODIFY ALL</span>
+            <input
+              style={styles.aiInput}
+              value={aiDraft}
+              placeholder="ONE PROMPT FOR EVERY QUESTION — e.g. make everything harder"
+              onChange={(event) => setAiDraft(event.target.value)}
+            />
+            <button style={styles.aiApply} disabled={aiPending || !aiDraft.trim()} onClick={() => runAiEdit('ALL')}>
+              {aiPending ? 'REWIRING…' : `REWRITE ${(doc.sections || []).reduce((n, s) => n + (s.items || []).length, 0)} ITEMS`}
+            </button>
+            <button style={styles.aiCancel} onClick={() => setAiDraft('')}>CLR</button>
           </div>
         )}
 
         {page.parts.map((part, partIndex) => (
           <div key={part.section.title + partIndex} style={styles.paperSection}>
+            {part.isScratch && (
+              <div>
+                <div style={styles.paperSectionHead}>
+                  <span style={styles.paperSectionTitle}>{part.section.title.toUpperCase()}</span>
+                  <span style={styles.paperSectionPoints}>UNGRADED · SHOW THE CHAOS</span>
+                </div>
+                <div style={styles.scratchBox}>
+                  {Array.from({ length: 24 }, (_, lineIndex) => (
+                    <div key={lineIndex} style={styles.scratchLine} />
+                  ))}
+                </div>
+                <div style={styles.paperSectionInstructions}>{part.section.instructions}</div>
+              </div>
+            )}
+            {!part.isScratch && (
+            <div>
             {part.isHidden && (
               <div style={styles.hiddenWarn}>SURPRISE — DO NOT SKIP. THE PAPER WAS NEVER ONE-SIDED.</div>
             )}
             <div style={styles.paperSectionHead}>
               <span style={styles.paperSectionTitle}>{part.continued ? `${part.section.title} (CONT'D)` : part.section.title.toUpperCase()}</span>
-              <span style={styles.paperSectionPoints}>{`${part.section.pointsEach} PT EACH · Q${part.items[0].number}–${part.items[part.items.length - 1].number}`}</span>
+              <span style={styles.paperSectionPoints}>{`${part.section.pointsLabel || `${part.section.pointsEach} PT EACH`} · Q${part.items[0].number}–${part.items[part.items.length - 1].number}`}</span>
             </div>
             {!part.continued && part.section.instructions && (
               <div style={styles.paperSectionInstructions}>{part.section.instructions}</div>
             )}
             {part.items.map((item) => (
-              <div key={item.number} style={styles.paperItem}>
+              <div
+                key={item.number}
+                style={{
+                  ...styles.paperItem,
+                  ...((!part.isScratch && selectedKey === `${item.sectionIndex}-${item.itemIndex}`) ? styles.paperItemSelected : {})
+                }}
+                onClick={() => (!part.isScratch && setSelected({ si: item.sectionIndex, ii: item.itemIndex }))}
+                title={part.isScratch ? undefined : 'CLICK TO SELECT — PRESS DELETE TO REMOVE'}
+              >
                 <div style={styles.paperItemRow}>
                   <span style={styles.paperItemNumber}>{item.number}.</span>
                   <span style={styles.paperItemPrompt}>
@@ -1354,16 +2073,29 @@ function PaperPreview({ doc, onPatch, onCommitEdit }) {
                       multiline
                     />
                   </span>
-                  <span style={{ ...styles.paperItemPoints, ...(item.isHidden ? styles.paperItemPointsHidden : {}) }}>{`(+${item.points})`}</span>
+                  <span style={{ ...styles.paperItemPoints, ...(item.isHidden ? styles.paperItemPointsHidden : {}) }}>
+                    {doc.distribution === 'custom' ? (
+                      <EditableText
+                        value={String(item.points ?? 0)}
+                        onCommit={(next) => setItemPoints(item.sectionIndex, item.itemIndex, next)}
+                        title="CLICK TO EDIT POINTS"
+                      />
+                    ) : (
+                      `[${item.points ?? 0} pts]`
+                    )}
+                  </span>
                 </div>
                 {item.isTable && (extras.observationTable || {}).columns && (
                   <LabTable table={extras.observationTable} />
                 )}
+                {/* ONE question = ONE item: MC choices render inline on the same row chain,
+                    clearly labeled as answer choices — they never read as extra questions. */}
                 {(item.options || []).length > 0 && (
                   <div style={styles.mcOptions}>
-                    {item.options.map((option, optionIndex) => (
-                      <div key={optionIndex} style={styles.mcOption}>{`${String.fromCharCode(65 + optionIndex)}) ${option}`}</div>
-                    ))}
+                    <span style={styles.mcOptionsLabel}>{doc.answerFormat === 'circle' ? 'ANSWER CHOICES (CIRCLE ONE) →' : 'ANSWER CHOICES (BUBBLE ONE) →'}</span>
+                    <span style={styles.mcOptionsLine}>
+                      {item.options.map((option, optionIndex) => `${String.fromCharCode(65 + optionIndex)}) ${option}`).join('   ·   ')}
+                    </span>
                   </div>
                 )}
                 {!item.isTable && (item.options || []).length === 0 && (item.lines || 0) > 0 && layout !== 'problems' && Array.from({ length: item.lines }, (_, lineIndex) => (
@@ -1377,8 +2109,35 @@ function PaperPreview({ doc, onPatch, onCommitEdit }) {
                     ))}
                   </div>
                 )}
+                {/* hybrid editing: inline manual + AI prompt-modify */}
+                {!part.isScratch && (
+                <div style={styles.itemActions}>
+                  <button style={styles.itemActionBtn} onClick={() => { setAiBox(aiBox?.si === item.sectionIndex && aiBox?.ii === item.itemIndex ? null : { si: item.sectionIndex, ii: item.itemIndex }); setAiDraft(''); }}>
+                    AI EDIT
+                  </button>
+                  <button style={styles.itemActionBtn} onClick={() => duplicateItem(item.sectionIndex, item.itemIndex)} title="Duplicate question">DUP</button>
+                  <button style={styles.itemActionDelete} onClick={() => deleteItem(item.sectionIndex, item.itemIndex)} title="Delete question">DEL</button>
+                </div>
+                )}
+                {aiBox && aiBox.si === item.sectionIndex && aiBox.ii === item.itemIndex && (
+                  <div style={styles.aiBox}>
+                    <input
+                      style={styles.aiInput}
+                      value={aiDraft}
+                      placeholder="AI EDIT PROMPT — e.g. make this harder / add a trick choice / rewrite about WWI"
+                      onChange={(event) => setAiDraft(event.target.value)}
+                      onKeyDown={(event) => { if (event.key === 'Enter' && !aiPending) runAiEdit({ si: item.sectionIndex, ii: item.itemIndex }); }}
+                    />
+                    <button style={styles.aiApply} disabled={aiPending} onClick={() => runAiEdit({ si: item.sectionIndex, ii: item.itemIndex })}>
+                      {aiPending ? 'REWIRING…' : 'APPLY'}
+                    </button>
+                    <button style={styles.aiCancel} onClick={() => setAiBox(null)}>X</button>
+                  </div>
+                )}
               </div>
             ))}
+            </div>
+            )}
           </div>
         ))}
 
@@ -1389,7 +2148,13 @@ function PaperPreview({ doc, onPatch, onCommitEdit }) {
           </div>
         )}
 
-        <button style={styles.addItemButton} onClick={addItem}>+ ADD QUESTION / ITEM</button>
+        <button
+          style={styles.addItemButton}
+          title="ADDS ONE QUESTION TO THE LAST GRADED PART — CLICK ANY QUESTION, THEN PRESS DELETE TO REMOVE IT"
+          onClick={() => { setSelected(null); addItem(); }}
+        >
+          + ADD QUESTION / ITEM
+        </button>
 
         {(doc.answerKey || []).length > 0 && (
           <details style={styles.paperKey}>
@@ -1425,9 +2190,11 @@ function PaperPreview({ doc, onPatch, onCommitEdit }) {
   );
 }
 
-function ExtrasLine(source, fallback) {
-  return `— ${source || fallback}`;
-}
+const clampItemPoints = (raw, currentValue) => {
+  const n = Math.round(Number(raw));
+  if (!Number.isFinite(n)) return Math.max(0, currentValue ?? 0);
+  return Math.max(0, Math.min(1000, n));
+};
 
 // The rendered observation grid for lab sheets.
 function LabTable({ table }) {
@@ -1744,6 +2511,45 @@ const styles = {
     color: '#5e6e5e',
     fontSize: '0.58rem',
     letterSpacing: '1px'
+  },
+  prepTagRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '7px',
+    flexWrap: 'wrap',
+    marginTop: '10px'
+  },
+  prepTag: {
+    color: '#9acb92',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    border: '1px solid #2b3524',
+    borderRadius: '999px',
+    padding: '3px 9px',
+    backgroundColor: '#101408'
+  },
+  prepTagBlank: {
+    color: '#0c0c0c',
+    backgroundColor: '#f6d365',
+    border: '1px solid #f6d365',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    borderRadius: '999px',
+    padding: '3px 9px'
+  },
+  startBlankButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.6rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#0c0c0c',
+    backgroundColor: '#00FFFF',
+    border: '2px dashed #0072B2',
+    borderRadius: '6px',
+    padding: '5px 10px',
+    cursor: 'pointer'
   },
   quickLabel: {
     color: '#6f7f6f',
@@ -2130,11 +2936,28 @@ const styles = {
     height: '22px'
   },
   mcOptions: {
-    margin: '4px 0 0 26px'
+    margin: '4px 0 0 26px',
+    display: 'flex',
+    alignItems: 'baseline',
+    gap: '7px',
+    flexWrap: 'wrap'
   },
-  mcOption: {
+  mcOptionsLabel: {
+    fontSize: '0.54rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#555',
+    border: '1px solid #bbb',
+    borderRadius: '4px',
+    padding: '1px 5px',
+    backgroundColor: 'rgba(28, 28, 28, 0.05)',
+    whiteSpace: 'nowrap'
+  },
+  mcOptionsLine: {
     fontSize: '0.68rem',
-    lineHeight: 1.7
+    lineHeight: 1.7,
+    flex: '1 1 auto',
+    minWidth: 0
   },
 
   // lab observation grid
@@ -2195,6 +3018,12 @@ const styles = {
   paperItem: {
     marginTop: '8px'
   },
+  paperItemSelected: {
+    outline: '2px dashed #39FF14',
+    outlineOffset: '2px',
+    backgroundColor: 'rgba(57, 255, 20, 0.06)',
+    cursor: 'pointer'
+  },
   paperItemRow: {
     display: 'flex',
     gap: '6px',
@@ -2232,6 +3061,259 @@ const styles = {
     borderRadius: '6px',
     padding: '7px 14px',
     cursor: 'pointer'
+  },
+
+  scratchRow: {
+    marginTop: '10px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    flexWrap: 'wrap'
+  },
+
+  // page count / rubric / blank dressing
+  rubricEditor: {
+    marginTop: '8px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '5px',
+    border: '1px solid #2b2b2b',
+    borderRadius: '6px',
+    padding: '8px',
+    backgroundColor: '#0f0f0f'
+  },
+  rubricInput: {
+    width: '100%',
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.6rem',
+    color: '#f5f1dd',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #39FF14',
+    borderRadius: '4px',
+    padding: '5px 8px',
+    outline: 'none'
+  },
+  rubricEditRow: {
+    display: 'flex',
+    gap: '4px',
+    alignItems: 'center'
+  },
+  rubricCriterion: {
+    flex: '0 0 90px',
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    color: '#39FF14',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #2f6f2f',
+    borderRadius: '4px',
+    padding: '4px 6px',
+    outline: 'none'
+  },
+  rubricDescription: {
+    flex: 1,
+    minWidth: 0,
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    color: '#bbb',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #2b2b2b',
+    borderRadius: '4px',
+    padding: '4px 6px',
+    outline: 'none'
+  },
+  rubricPoints: {
+    flex: '0 0 44px',
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.6rem',
+    color: '#f6d365',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #7a5f1d',
+    borderRadius: '4px',
+    padding: '4px 4px',
+    outline: 'none',
+    textAlign: 'center'
+  },
+  rubricRemove: {
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    color: '#ff8a8a',
+    width: '22px',
+    height: '22px',
+    borderRadius: '4px',
+    border: '1px solid #4a2020',
+    backgroundColor: '#1a0f0f',
+    cursor: 'pointer',
+    padding: 0
+  },
+  rubricAdd: {
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#f6d365',
+    backgroundColor: 'transparent',
+    border: '1px dashed #7a5f1d',
+    borderRadius: '5px',
+    padding: '5px 9px',
+    cursor: 'pointer',
+    width: '100%'
+  },
+  rubricInstructions: {
+    margin: '6px 18px 0',
+    fontStyle: 'italic',
+    fontSize: '0.62rem',
+    lineHeight: 1.5
+  },
+  rubricTable: {
+    margin: '10px 18px 0',
+    border: '2px solid #1c1c1c',
+    display: 'flex',
+    flexDirection: 'column'
+  },
+  rubricTableHead: {
+    display: 'grid',
+    gridTemplateColumns: '1.1fr 1.8fr 0.4fr 1.4fr',
+    borderBottom: '2px solid #1c1c1c',
+    backgroundColor: 'rgba(28,28,28,0.08)'
+  },
+  rubricCellTitle: {
+    padding: '4px 6px',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    borderRight: '1px solid #1c1c1c'
+  },
+  rubricTableRow: {
+    display: 'grid',
+    gridTemplateColumns: '1.1fr 1.8fr 0.4fr 1.4fr',
+    borderBottom: '1px solid #1c1c1c'
+  },
+  rubricCell: {
+    padding: '6px 6px',
+    fontSize: '0.62rem',
+    borderRight: '1px solid #1c1c1c'
+  },
+  blankPure: {
+    minHeight: '420px'
+  },
+  blankScratchLabel: {
+    textAlign: 'center',
+    color: '#6f7f6f',
+    fontSize: '0.6rem',
+    fontWeight: 'bold',
+    letterSpacing: '2px',
+    marginTop: '16px'
+  },
+  itemActions: {
+    display: 'flex',
+    gap: '4px',
+    marginLeft: '26px',
+    marginTop: '2px'
+  },
+  itemActionBtn: {
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    color: '#ffffff',
+    backgroundColor: '#1d4ed8',
+    border: '1px solid #1d4ed8',
+    borderRadius: '4px',
+    padding: '2px 6px',
+    cursor: 'pointer'
+  },
+  itemActionDelete: {
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    color: '#ffffff',
+    backgroundColor: '#9f1239',
+    border: '1px solid #9f1239',
+    borderRadius: '4px',
+    padding: '2px 6px',
+    cursor: 'pointer'
+  },
+  aiBox: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '5px',
+    margin: '6px 18px 4px 26px',
+    flexWrap: 'wrap'
+  },
+  aiBarLabel: {
+    color: '#111827',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '2px'
+  },
+  aiInput: {
+    flex: 1,
+    minWidth: '140px',
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    color: '#111827',
+    backgroundColor: '#ffffff',
+    border: '1px dashed #1d4ed8',
+    borderRadius: '5px',
+    padding: '5px 8px',
+    outline: 'none'
+  },
+  aiApply: {
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#ffffff',
+    backgroundColor: '#1d4ed8',
+    border: 'none',
+    borderRadius: '5px',
+    padding: '4px 9px',
+    cursor: 'pointer'
+  },
+  aiCancel: {
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    color: '#ffffff',
+    backgroundColor: '#111827',
+    border: '1px solid #111827',
+    borderRadius: '5px',
+    padding: '4px 7px',
+    cursor: 'pointer'
+  },
+
+  // blank paper + scratch work
+  blankPaperNote: {
+    textAlign: 'center',
+    color: '#8a8a7a',
+    fontSize: '0.62rem',
+    letterSpacing: '2.5px',
+    border: '2px dashed #8a8a7a',
+    borderRadius: '6px',
+    margin: '60px 20px',
+    padding: '20px 14px',
+    backgroundColor: 'rgba(28, 28, 28, 0.03)'
+  },
+  scratchBox: {
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    margin: '8px 18px 0',
+    border: '2px dashed #6a6a6a',
+    borderRadius: '3px',
+    padding: '10px 14px',
+    minHeight: '420px',
+    backgroundColor: '#faf6ea'
+  },
+  scratchLine: {
+    borderBottom: '1px dotted #b9b3a2',
+    height: '14px'
   },
   paperKey: {
     marginTop: '16px',
@@ -2650,15 +3732,22 @@ const styles = {
     gap: '8px'
   },
   sliderChip: {
+    display: 'inline-block',
     fontWeight: 'bold',
     fontSize: '0.62rem',
-    letterSpacing: '1px',
+    letterSpacing: '0.5px',
+    lineHeight: 1.5,
     color: '#39FF14',
     border: '1px solid #2f6f2f',
-    borderRadius: '999px',
+    borderRadius: '6px',
     padding: '3px 9px',
     backgroundColor: '#0f1a0f',
-    whiteSpace: 'nowrap'
+    whiteSpace: 'normal',
+    overflowWrap: 'break-word',
+    wordBreak: 'break-word',
+    minWidth: 0,
+    flex: '0 1 auto',
+    maxWidth: '100%'
   },
 
   // --- COST & WASTE METER ---
@@ -2668,6 +3757,30 @@ const styles = {
     borderRadius: '8px',
     backgroundColor: '#141208',
     padding: '10px'
+  },
+  varianceWarnBox: {
+    marginTop: '9px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px'
+  },
+  varianceWarn: {
+    color: '#ff5a5a',
+    fontWeight: 'bold',
+    fontSize: '0.6rem',
+    letterSpacing: '0.5px',
+    border: '2px solid #ff5a5a',
+    borderRadius: '5px',
+    padding: '5px 8px',
+    backgroundColor: '#1a0d0d',
+    boxShadow: '0 0 10px rgba(255, 90, 90, 0.3)'
+  },
+  volatilityRow: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '8px',
+    marginTop: '8px'
   },
   costMeterTitle: {
     color: '#f6d365',

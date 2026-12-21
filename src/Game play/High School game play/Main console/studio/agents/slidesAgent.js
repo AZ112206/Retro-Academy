@@ -72,7 +72,7 @@ const ASCII_ART = {
 export function buildOfflineSlides({ topic = '', style = 'chart', courseLabel = '', controls = {} } = {}) {
   const topicText = String(topic || '').trim() || 'Chapter Review';
   const styleKey = ASCII_ART[style] ? style : ART_STYLES[topicText.length % ART_STYLES.length];
-  const key = subjectKeyFromCourse(courseLabel) || (deriveSubject(topic) === 'ACADEMIC COURSE' ? 'general' : 'social');
+  const key = subjectKeyFromCourse(courseLabel) || (deriveSubject(topic) === 'GENERAL ACADEMIC' ? 'general' : 'social');
   return {
     kindLabel: 'SLIDES',
     title: topicText.toUpperCase(),

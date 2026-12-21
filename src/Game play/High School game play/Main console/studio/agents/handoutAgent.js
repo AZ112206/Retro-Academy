@@ -322,7 +322,7 @@ export function deriveSubject(topic) {
   if (/(chemis|atom|element|mole|periodic)/.test(lower)) return 'CHEMISTRY';
   if (/(physics|force|motion|energy|newton)/.test(lower)) return 'PHYSICS';
   if (/(novel|book|poetry|poem|essay|literature|shakespeare|reading|author)/.test(lower)) return 'ENGLISH LITERATURE';
-  return 'ACADEMIC COURSE';
+  return 'GENERAL ACADEMIC';
 }
 
 // Which layout does this handout get: DBQ / problems / lab / literature / plain?
@@ -364,7 +364,7 @@ export function buildOfflineHandout({
   return {
     kindLabel: KIND_LABEL[kindOut],
     title: `${KIND_LABEL[kindOut]}: ${titleCaseTopic(topic || defaultTopicFor(key))}`,
-    subject: courseLabel || SUBJECT_TAG[key] || 'ACADEMIC COURSE',
+    subject: courseLabel || SUBJECT_TAG[key] || 'GENERAL ACADEMIC',
     subjectArea: subject || deriveSubject(topic),
     subjectKey: key,
     layout,

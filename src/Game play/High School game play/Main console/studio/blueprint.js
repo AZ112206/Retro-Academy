@@ -1,3 +1,5 @@
+import { findExtraType } from './subjectTypes.js';
+
 // blueprint.js — the Assignment & Exam Spec Builder's pure telemetry engine.
 // From the granular spec (question counters, point weights, time, paper and
 // modifiers) it derives everything the CRT readout and the cross-app
@@ -6,6 +8,9 @@
 // Deterministic and testable — no rendering, no state.
 
 export const SPEC_DEFAULTS = {
+  quizKind: 'quiz',        // quiz | test | exam | custom (PAPER KIND selector)
+  quizName: '',            // CUSTOM kind: the name YOU type — becomes the paper label
+  extraCredit: false,      // EXTRA CREDIT toggle: bonus questions only exist when this is ON
   mc: 6,
   mcChoices: 4,
   tf: 4,
@@ -13,12 +18,30 @@ export const SPEC_DEFAULTS = {
   frq: 2,
   essay: 0,
   bonus: 0,
+  multiPart: 0,
+  answerFormat: 'bubble', // bubble in | circle in (MC answer style)
   timeLimit: 45,
   doubleSided: false,
   partialCredit: true,
   guessingPenalty: false,
   hiddenFrq: false,
-  points: { mc: 2, tf: 1, fill: 2, frq: 6, essay: 20, bonus: 2 }
+  // blank-paper & scratch customization
+  scratchWork: false,
+  scratchPages: 0,
+  // strict exact-count extras: subject/core item types, {typeId: count}
+  extraCounts: {},
+  calculatorAllowed: false,
+  // manual page count + blank/rubric dressing
+  pageMode: 'auto',        // auto | custom (custom floors the page count)
+  customPages: 1,          // 1..50 when pageMode === 'custom'
+  blankHeader: true,       // blank pages keep the school header
+  blankScratch: false,     // extra blank pages as intentional scratch paper
+  rubric: false,
+  rubricData: null,
+  // TOTAL POINTS control (1–1000) + AUTO/CUSTOM distribution mode.
+  totalPoints: 50,
+  distribution: 'auto',
+  points: { mc: 2, tf: 1, fill: 2, frq: 6, essay: 20, bonus: 2, multiPart: 6 }
 };
 
 // One table to rule the question types: caps, seconds-per-item, page weight,
@@ -29,10 +52,21 @@ export const TYPE_META = {
   fill:  { label: 'FILL-IN-THE-BLANK / TERMS', min: 0, max: 40, minPts: 1, maxPts: 10, minutes: 1,    pageWeight: 0.09, sanity: 0.5,  roman: 'III' },
   frq:   { label: 'FRQ (SHORT ANSWER)',       min: 0, max: 20,  minPts: 1, maxPts: 25, minutes: 3,    pageWeight: 0.24, sanity: 2.2,  roman: 'IV' },
   essay: { label: 'ESSAYS / DBQs',            min: 0, max: 5,   minPts: 5, maxPts: 60, minutes: 15,   pageWeight: 0.75, sanity: 7,    roman: 'V' },
-  bonus: { label: 'BONUS / TRICK QUESTIONS', min: 0, max: 5,   minPts: 1, maxPts: 10, minutes: 1,    pageWeight: 0.08, sanity: 0.2,  roman: 'VI' }
+  bonus: { label: 'BONUS / TRICK QUESTIONS', min: 0, max: 5,   minPts: 1, maxPts: 10, minutes: 1,    pageWeight: 0.08, sanity: 0.2,  roman: 'VI' },
+  multiPart: { label: 'MULTI-PART / CHALLENGE', min: 0, max: 20, minPts: 1, maxPts: 25, minutes: 4, pageWeight: 0.35, sanity: 1.8, roman: 'VI' }
 };
 
 export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
+/** Flatten the exact-count extras map into [{typeId, count}] in stable order. */
+export function extrasList(spec) {
+  return Object.entries(spec.extraCounts || {}).map(([typeId, count]) => ({ typeId, count }));
+}
+
+/** Total extra items (exact: no defaults, no clamps). */
+export function countExtras(spec) {
+  return extrasList(spec).reduce((sum, entry) => sum + entry.count, 0);
+}
 
 const clampNumber = (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0));
 
@@ -47,37 +81,80 @@ export function normalizeSpec(raw = {}) {
   });
   spec.mcChoices = [2, 4, 5, 6].includes(Number(spec.mcChoices)) ? Number(spec.mcChoices) : 4;
   spec.timeLimit = clampNumber(spec.timeLimit, 5, 180);
+  spec.totalPoints = clampNumber(spec.totalPoints, 1, 1000);
+  spec.distribution = spec.distribution === 'custom' ? 'custom' : 'auto';
+  spec.answerFormat = spec.answerFormat === 'circle' ? 'circle' : 'bubble';
+  spec.quizKind = ['quiz', 'test', 'exam', 'custom'].includes(spec.quizKind) ? spec.quizKind : 'quiz';
+  spec.quizName = String(spec.quizName ?? '').trim().slice(0, 28).toUpperCase();
+  spec.extraCredit = Boolean(spec.extraCredit);
+  if (!spec.extraCredit) spec.bonus = 0; // EXTRA CREDIT OFF = no bonus items anywhere
+  spec.scratchWork = Boolean(spec.scratchWork);
+  spec.scratchPages = clampNumber(spec.scratchPages, 0, 10);
+  spec.pageMode = spec.pageMode === 'custom' ? 'custom' : 'auto';
+  spec.customPages = clampNumber(spec.customPages, 0, 50);
+  spec.blankHeader = Boolean(spec.blankHeader);
+  spec.blankScratch = Boolean(spec.blankScratch);
+  spec.rubric = Boolean(spec.rubric);
+  spec.calculatorAllowed = Boolean(spec.calculatorAllowed);
+  const extrasIn = spec.extraCounts && typeof spec.extraCounts === 'object' ? spec.extraCounts : {};
+  const extrasOut = {};
+  Object.entries(extrasIn).forEach(([typeId, count]) => {
+    const n = Math.round(Number(count) || 0);
+    if (n > 0) extrasOut[typeId] = Math.min(200, n); // exact counts win, no clamping up
+  });
+  spec.extraCounts = extrasOut;
   spec.doubleSided = Boolean(spec.doubleSided);
   spec.partialCredit = Boolean(spec.partialCredit);
   spec.guessingPenalty = Boolean(spec.guessingPenalty);
   spec.hiddenFrq = Boolean(spec.hiddenFrq);
-  if (spec.hiddenFrq) spec.frq = clampNumber(spec.frq, 1, TYPE_META.frq.max);
-  else spec.frq = clampNumber(spec.frq, 0, TYPE_META.frq.max);
+  spec.frq = clampNumber(spec.frq, 0, TYPE_META.frq.max); // EXACT COUNT LOCK: hidden FRQ adds its own item, never mutates frq
   return spec;
 }
 
 /** Total graded items (the hidden back-page FRQ counts too). */
 export function countItems(spec) {
   const s = normalizeSpec(spec);
-  return s.mc + s.tf + s.fill + s.frq + s.essay + s.bonus + (s.hiddenFrq ? 1 : 0);
+  return s.mc + s.tf + s.fill + s.frq + s.essay + s.bonus + s.multiPart + (s.hiddenFrq ? 1 : 0) + countExtras(s);
 }
 
 /** Live TOTAL PTS — every type's count x point weight, hidden FRQ included. */
+export const EXTRA_DEFAULT_POINTS = 5;
 export function totalPoints(spec) {
   const s = normalizeSpec(spec);
+  if (s.distribution === 'auto') return s.totalPoints; // the engine realizes TOTAL exactly
   const hidden = s.hiddenFrq ? s.points.frq : 0;
+  const extras = extrasList(s).reduce((sum, entry) => {
+    const meta = findExtraTypeSafe(entry.typeId);
+    return sum + entry.count * (meta?.ptsEach ?? EXTRA_DEFAULT_POINTS);
+  }, 0);
   return s.mc * s.points.mc + s.tf * s.points.tf + s.fill * s.points.fill
-    + s.frq * s.points.frq + s.essay * s.points.essay + s.bonus * s.points.bonus + hidden;
+    + s.frq * s.points.frq + s.essay * s.points.essay + s.bonus * s.points.bonus
+    + s.multiPart * s.points.multiPart + hidden + extras;
 }
 
 export function minutesNeeded(spec) {
   const s = normalizeSpec(spec);
   const hidden = s.hiddenFrq ? TYPE_META.frq.minutes : 0;
+  const extras = extrasList(s).reduce((sum, entry) => {
+    const meta = findExtraTypeSafe(entry.typeId);
+    return sum + entry.count * (meta ? meta.minutes : 2);
+  }, 0);
   return Math.ceil(
     5 + s.mc * TYPE_META.mc.minutes + s.tf * TYPE_META.tf.minutes + s.fill * TYPE_META.fill.minutes
     + s.frq * TYPE_META.frq.minutes + s.essay * TYPE_META.essay.minutes + s.bonus * TYPE_META.bonus.minutes
-    + hidden
+    + s.multiPart * TYPE_META.multiPart.minutes + hidden + extras
   );
+}
+
+/** Physical-paper breakdown: content vs blank/rubric padding pages. */
+export function estimatePageBreakdown(spec) {
+  const s = normalizeSpec(spec);
+  const contentBase = Math.max(1, Math.ceil(estimatePages({ ...s, scratchPages: 0, rubric: false, pageMode: 'auto', customPages: 0, scratchWork: false })));
+  const contentPages = contentBase + (s.scratchWork ? 1 : 0);
+  const rubricPages = s.rubric ? 1 : 0;
+  const pages = estimatePages(s);
+  const blankPageCount = Math.max(0, pages - contentPages - rubricPages);
+  return { contentPages, blankPageCount, rubricPages, pages };
 }
 
 /** Pages of physical paper the sheet becomes. */
@@ -90,8 +167,18 @@ export function estimatePages(spec) {
     + s.frq * TYPE_META.frq.pageWeight
     + s.essay * TYPE_META.essay.pageWeight
     + s.bonus * TYPE_META.bonus.pageWeight
-    + (s.hiddenFrq ? 0.4 : 0);
-  return Math.max(1, Math.ceil(pages));
+    + s.multiPart * TYPE_META.multiPart.pageWeight
+    + (s.hiddenFrq ? 0.4 : 0)
+    + (s.scratchWork ? 0.4 : 0)
+    + (s.scratchPages || 0)
+    + (s.rubric ? 1 : 0)
+    + extrasList(s).reduce((sum, entry) => {
+      const meta = findExtraTypeSafe(entry.typeId);
+      return sum + entry.count * (meta ? meta.pageWeight : 0.15);
+    }, 0);
+  let final = Math.max(1, Math.ceil(pages));
+  if (s.pageMode === 'custom') final = Math.max(final, clampNumber(s.customPages, 1, 50));
+  return final;
 }
 
 /** PRINT COST ($) — pages x copies x sheet price from the department budget. */
@@ -107,8 +194,10 @@ export function printCost(spec, { students = 22, doubleSided = null } = {}) {
 export function gradingLoad(spec) {
   const s = normalizeSpec(spec);
   const hidden = s.hiddenFrq ? TYPE_META.frq.sanity : 0;
+  const extras = extrasList(s).reduce((sum, entry) => sum + entry.count * 0.6, 0);
   const raw = s.mc * TYPE_META.mc.sanity + s.tf * TYPE_META.tf.sanity + s.fill * TYPE_META.fill.sanity
-    + s.frq * TYPE_META.frq.sanity + s.essay * TYPE_META.essay.sanity + s.bonus * TYPE_META.bonus.sanity + hidden;
+    + s.frq * TYPE_META.frq.sanity + s.essay * TYPE_META.essay.sanity + s.bonus * TYPE_META.bonus.sanity
+    + s.multiPart * TYPE_META.multiPart.sanity + hidden + extras;
   return Math.round(raw);
 }
 
@@ -131,10 +220,11 @@ export function expectedAvg(spec, base = null) {
   const items = Math.max(1, countItems(s));
   const essayShare = (s.essay + (s.hiddenFrq ? 1 : 0)) / items;
   const frqShare = s.frq / items;
+  const mpShare = s.multiPart / items;
   const tfShare = s.tf / items;
   const bonusShare = s.bonus / items;
   avg -= Math.round(essayShare * 22);       // real writing is where averages die
-  avg -= Math.round(frqShare * 12);
+  avg -= Math.round(frqShare * 12) + Math.round(mpShare * 8);
   avg += Math.round(tfShare * 6);           // true/false is a gift
   avg += Math.round(bonusShare * 8);
   if (s.partialCredit) avg += 2;
@@ -174,7 +264,8 @@ export function blueprintTelemetry(spec, controls = {}, { students = 22 } = {}) 
     + (controls.openNote === 'allowed' ? 6 : 0);
 
   const avg = expectedAvg(s, 78 + tone);
-  const pages = estimatePages(s);
+  const breakdown = estimatePageBreakdown(s);
+  const pages = breakdown.pages;
   const cost = printCost(s, { students });
   const load = gradingLoad(s);
   const pressure = timePressure(s);
@@ -198,6 +289,9 @@ export function blueprintTelemetry(spec, controls = {}, { students = 22 } = {}) 
   return {
     totalItems: countItems(s),
     totalPts: totalPoints(s),
+    blankPageCount: breakdown.blankPageCount,
+    rubricPages: breakdown.rubricPages,
+    contentPages: breakdown.contentPages,
     pages,
     printCost: cost,
     gradingLoad: load,
@@ -220,3 +314,5 @@ export function emailTrigger(telemetry, spec) {
   if (telemetry.expectedAvg >= 96 || (countItems(s) <= 3 && totalPoints(s) >= 50)) return 'inflation';
   return null;
 }
+
+function findExtraTypeSafe(typeId) { try { return findExtraType(typeId); } catch { return null; } }

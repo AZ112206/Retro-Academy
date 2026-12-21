@@ -19,23 +19,25 @@ const CLOTHING_STYLES = ['Oversized Vintage Hoodie', 'Thrifted Corduroy Jacket',
 const ACCESSORIES = ['Thick Rimmed Glasses', 'Wireless Headphones Hanging on Neck', 'Beanie Pulled Low', 'Dangle Earrings', 'Stack of Friendship Bracelets', 'None'];
 const EXPRESSIONS = ['Slightly Bored', 'Laser Focused', 'Daydreaming Out the Window', 'Smug Smirk', 'Nervous Sweat-Drop', 'Yawning'];
 
-const getRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+// Optional seeded RNG: generateStudent(rng) / generateRoster(size, rng) produce
+// deterministic names + stats for the same seed (console-profile class rosters).
+const getRandom = (rng, arr) => arr[Math.floor((rng || Math.random)() * arr.length)];
 
 /**
  * Procedural Language AI: Assembles a completely unique name using syllable blending
  */
-const aiGenerateName = () => {
-  const first = getRandom(PHONEMES_FIRST) + getRandom(PHONEMES_MID);
-  const last = getRandom(LAST_NAMES);
+const aiGenerateName = (rng) => {
+  const first = getRandom(rng, PHONEMES_FIRST) + getRandom(rng, PHONEMES_MID);
+  const last = getRandom(rng, LAST_NAMES);
   return `${first} ${last}`;
 };
 
 /**
  * Core AI Generation Logic
  */
-export const generateStudent = () => {
-  const archetype = getRandom(ARCHETYPES);
-  const name = aiGenerateName();
+export const generateStudent = (rng = null) => {
+  const archetype = getRandom(rng, ARCHETYPES);
+  const name = aiGenerateName(rng);
 
   // AI sets baseline stats dynamically based on the chosen archetype
   let baseGrades = 75, baseBehavior = 75;
@@ -45,11 +47,11 @@ export const generateStudent = () => {
   else if (archetype === 'Rebel') { baseGrades = 60; baseBehavior = 35; }
   else if (archetype === 'Anxious Prodigy') { baseGrades = 98; baseBehavior = 80; }
 
-  const grades = Math.max(0, Math.min(100, baseGrades + Math.floor(Math.random() * 16 - 8)));
-  const behavior = Math.max(0, Math.min(100, baseBehavior + Math.floor(Math.random() * 20 - 10)));
+  const grades = Math.max(0, Math.min(100, baseGrades + Math.floor((rng || Math.random)() * 16 - 8)));
+  const behavior = Math.max(0, Math.min(100, baseBehavior + Math.floor((rng || Math.random)() * 20 - 10)));
 
   // AI Generates a unique semantic backstory sentence
-  const dynamicBio = `${name} is an ${archetype} who is ${getRandom(BACKSTORY_COMPONENTS.academicDrive)}. They are ${getRandom(BACKSTORY_COMPONENTS.secretHabit)} and are ${getRandom(BACKSTORY_COMPONENTS.campusRep)}.`;
+  const dynamicBio = `${name} is an ${archetype} who is ${getRandom(rng, BACKSTORY_COMPONENTS.academicDrive)}. They are ${getRandom(rng, BACKSTORY_COMPONENTS.secretHabit)} and are ${getRandom(rng, BACKSTORY_COMPONENTS.campusRep)}.`;
 
   return {
     id: crypto.randomUUID(),
@@ -58,17 +60,17 @@ export const generateStudent = () => {
     bio: dynamicBio,
     grades,
     behavior,
-    attendance: Math.floor(Math.random() * (100 - 60 + 1)) + 60,
+    attendance: Math.floor((rng || Math.random)() * (100 - 60 + 1)) + 60,
     appearance: {
-      hairStyle: getRandom(HAIR_STYLES),
-      hairColor: getRandom(HAIR_COLORS),
-      clothing: getRandom(CLOTHING_STYLES),
-      accessory: getRandom(ACCESSORIES),
-      expression: getRandom(EXPRESSIONS)
+      hairStyle: getRandom(rng, HAIR_STYLES),
+      hairColor: getRandom(rng, HAIR_COLORS),
+      clothing: getRandom(rng, CLOTHING_STYLES),
+      accessory: getRandom(rng, ACCESSORIES),
+      expression: getRandom(rng, EXPRESSIONS)
     }
   };
 };
 
-export const generateRoster = (size = 15) => {
-  return Array.from({ length: size }, generateStudent);
+export const generateRoster = (size = 15, rng = null) => {
+  return Array.from({ length: size }, () => generateStudent(rng));
 };
