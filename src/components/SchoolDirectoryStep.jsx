@@ -3032,7 +3032,7 @@ export default function SchoolDirectoryStep({ schoolType, playerAvatar, playerDe
                 </div>
 
                 <p style={{ margin: '14px 0 0', color: '#888', fontSize: '0.82rem' }}>
-                  Profile vitals stay locked in this directory preview until you enter the world map.
+                  Profile vitals stay locked in this directory preview until you enter the world.
                 </p>
               </>
             )}

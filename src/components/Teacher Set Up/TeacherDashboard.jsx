@@ -7,7 +7,6 @@ import HighSchoolScheduleStep from './3c. HighSchoolScheduleStep.jsx';
 import ClassSelectionStep from './4. ClassSelectionStep.jsx';
 import TeacherAvatarCustomizer from './TeacherAvatarCustomizer.jsx';
 import SchoolDirectoryStep from '../SchoolDirectoryStep.jsx';
-import ElementarySchoolMap from '../Game World/ElementarySchoolMap.jsx';
 import RetroIcon, { RetroArrow } from '../RetroIcon';
 
 // Global Retro Styles Shared Matrix
@@ -120,18 +119,18 @@ const retroStyles = {
   }
 };
 
-const WORLD_MAP_LOADING_STEPS = [
+const WORLD_LOADING_STEPS = [
   { key: 'district', label: 'District save data', color: '#39FF14' },
   { key: 'campus', label: 'School campus shell', color: '#00FFFF' },
   { key: 'faculty', label: 'Faculty directory', color: '#f6d365' },
   { key: 'students', label: 'Student roster', color: '#ff9f43' },
   { key: 'schedule', label: 'Bell schedule matrix', color: '#9acb92' },
-  { key: 'map', label: 'World map', color: '#39FF14' }
+  { key: 'world', label: 'Game world', color: '#39FF14' }
 ];
 
 export default function TeacherDashboard({ onExit, initialData = null, onStateChange = null, onSaveGame = null, activeSlotLabel = '', saveMessage = '' }) {
-  // Step workflow tracker: 'SCHOOL_TYPE' | 'GRADE_CONFIG' | 'CLASS_SELECTION' | 'SCHEDULE_MATRIX' | 'AVATAR_CUSTOMIZE' | 'SCHOOL_DIRECTORY' | 'WORLD_MAP'
-  const [step, setStep] = useState(initialData?.step || 'SCHOOL_TYPE');
+  // Step workflow tracker: 'SCHOOL_TYPE' | 'GRADE_CONFIG' | 'CLASS_SELECTION' | 'SCHEDULE_MATRIX' | 'AVATAR_CUSTOMIZE' | 'SCHOOL_DIRECTORY' | 'WORLD_ENTER'
+  const [step, setStep] = useState(initialData?.step === 'WORLD_MAP' ? 'WORLD_ENTER' : (initialData?.step || 'SCHOOL_TYPE'));
   
   // Track unified setup states configurations
   const [schoolType, setSchoolType] = useState(initialData?.schoolType || null);
@@ -242,7 +241,7 @@ export default function TeacherDashboard({ onExit, initialData = null, onStateCh
   ]);
 
   useEffect(() => {
-    if (step !== 'WORLD_MAP') {
+    if (step !== 'WORLD_ENTER') {
       setWorldLoadIndex(0);
       return undefined;
     }
@@ -250,7 +249,7 @@ export default function TeacherDashboard({ onExit, initialData = null, onStateCh
     setWorldLoadIndex(0);
     const intervalId = window.setInterval(() => {
       setWorldLoadIndex((current) => {
-        if (current >= WORLD_MAP_LOADING_STEPS.length - 1) {
+        if (current >= WORLD_LOADING_STEPS.length - 1) {
           window.clearInterval(intervalId);
           return current;
         }
@@ -331,7 +330,7 @@ export default function TeacherDashboard({ onExit, initialData = null, onStateCh
 
   const handleSchoolDirectoryProceed = (directoryData) => {
     setSchoolDirectoryData(directoryData);
-    setStep('WORLD_MAP');
+    setStep('WORLD_ENTER');
   };
 
   // ----------------------------------------------------------------
@@ -436,7 +435,7 @@ export default function TeacherDashboard({ onExit, initialData = null, onStateCh
     );
   }
 
-  // 5. Review generated school directory before entering world map
+  // 5. Review generated school directory before entering the world
   if (step === 'SCHOOL_DIRECTORY') {
     return (
       <SchoolDirectoryStep
@@ -455,40 +454,72 @@ export default function TeacherDashboard({ onExit, initialData = null, onStateCh
     );
   }
 
-  // 6. Custom Gameplay Matrix Implementation Boundary
-  if (step === 'WORLD_MAP') {
+  // 6. Final step: enter the game world (non-map based gameplay lives here in future)
+  if (step === 'WORLD_ENTER') {
     const totalStaff = schoolDirectoryData?.roster
       ? Object.values(schoolDirectoryData.roster).reduce((count, group) => count + group.length, 0)
       : 0;
     const totalStudents = schoolDirectoryData?.studentRoster
       ? Object.values(schoolDirectoryData.studentRoster).reduce((count, group) => count + group.length, 0)
       : 0;
-    const clampedLoadIndex = Math.min(worldLoadIndex, WORLD_MAP_LOADING_STEPS.length - 1);
-    const activeLoadStep = WORLD_MAP_LOADING_STEPS[clampedLoadIndex] || WORLD_MAP_LOADING_STEPS[0];
-    const loadProgress = Math.round(((clampedLoadIndex + 1) / WORLD_MAP_LOADING_STEPS.length) * 100);
-    const isLoadComplete = clampedLoadIndex >= WORLD_MAP_LOADING_STEPS.length - 1;
+    const clampedLoadIndex = Math.min(worldLoadIndex, WORLD_LOADING_STEPS.length - 1);
+    const activeLoadStep = WORLD_LOADING_STEPS[clampedLoadIndex] || WORLD_LOADING_STEPS[0];
+    const loadProgress = Math.round(((clampedLoadIndex + 1) / WORLD_LOADING_STEPS.length) * 100);
+    const isLoadComplete = clampedLoadIndex >= WORLD_LOADING_STEPS.length - 1;
 
-    if (schoolType === 'Elementary' && isLoadComplete) {
+    if (isLoadComplete) {
       return (
-        <ElementarySchoolMap
-          facultyRoster={schoolDirectoryData?.roster || {}}
-          playerGrade={elementaryGrade}
-          playerDepartment={selectedClass || highSchoolDept || null}
-          playerAvatar={teacherProfile}
-          onBack={() => setStep('SCHOOL_DIRECTORY')}
-          onExit={onExit}
-          onSaveGame={onSaveGame}
-          styles={retroStyles}
-          activeSlotLabel={activeSlotLabel}
-          saveMessage={saveMessage}
-        />
+        <div style={{ ...retroStyles.setupBox, maxWidth: '920px', minHeight: '680px', justifyContent: 'center', gap: '18px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', textAlign: 'center' }}>
+            <h2 style={{ ...retroStyles.heading, marginBottom: 0 }}>WORLD READY</h2>
+            <p style={{ ...retroStyles.subtitle, marginBottom: 0 }}>
+              {schoolType || 'School'} world loaded. In-game exploration is coming soon — the overworld stops here for now.
+            </p>
+          </div>
+
+          <div style={{ width: '100%', maxWidth: '720px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
+            <div style={{ backgroundColor: '#141414', border: '1px solid #252525', borderRadius: '6px', padding: '10px 12px' }}>
+              <div style={{ color: '#39FF14', fontSize: '0.72rem', letterSpacing: '0.5px' }}>FACULTY</div>
+              <div style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 'bold' }}>{totalStaff}</div>
+            </div>
+            <div style={{ backgroundColor: '#141414', border: '1px solid #252525', borderRadius: '6px', padding: '10px 12px' }}>
+              <div style={{ color: '#39FF14', fontSize: '0.72rem', letterSpacing: '0.5px' }}>STUDENTS</div>
+              <div style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 'bold' }}>{totalStudents}</div>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+            <button
+              onClick={() => setStep('SCHOOL_DIRECTORY')}
+              style={{
+                backgroundColor: '#101010', color: '#f5f1dd', border: '1px solid #2b2b2b',
+                borderRadius: '6px', padding: '10px 22px', cursor: 'pointer',
+                fontFamily: '"Courier New", Courier, monospace', letterSpacing: '1px',
+                fontWeight: 'bold', fontSize: '0.85rem'
+              }}
+            >
+              BACK TO DIRECTORY
+            </button>
+            <button
+              onClick={onExit}
+              style={{
+                backgroundColor: '#101010', color: '#39FF14', border: '1px solid #39FF14',
+                borderRadius: '6px', padding: '10px 22px', cursor: 'pointer',
+                fontFamily: '"Courier New", Courier, monospace', letterSpacing: '1px',
+                fontWeight: 'bold', fontSize: '0.85rem'
+              }}
+            >
+              EXIT
+            </button>
+          </div>
+        </div>
       );
     }
 
     return (
       <div style={{ ...retroStyles.setupBox, maxWidth: '920px', minHeight: '680px', justifyContent: 'center', gap: '18px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-          <h2 style={{ ...retroStyles.heading, marginBottom: 0 }}>WORLD MAP LOADING</h2>
+          <h2 style={{ ...retroStyles.heading, marginBottom: 0 }}>WORLD LOADING</h2>
           <p style={{ ...retroStyles.subtitle, marginBottom: 0 }}>Booting your retro campus runtime and syncing live school data.</p>
         </div>
 
@@ -503,7 +534,7 @@ export default function TeacherDashboard({ onExit, initialData = null, onStateCh
           </div>
 
           <div style={{ marginTop: '14px', display: 'grid', gap: '8px' }}>
-            {WORLD_MAP_LOADING_STEPS.map((item, index) => {
+            {WORLD_LOADING_STEPS.map((item, index) => {
               const isComplete = index < clampedLoadIndex;
               const isActive = index === clampedLoadIndex;
               return (
@@ -550,7 +581,7 @@ export default function TeacherDashboard({ onExit, initialData = null, onStateCh
           {activeLoadStep.label}
         </div>
         <div style={{ color: '#9acb92', fontSize: '0.78rem', textAlign: 'center', maxWidth: '720px', lineHeight: 1.6 }}>
-          Loading {activeLoadStep.label.toLowerCase()}... world map assets, school systems, and roster links are being locked into this save.
+          Loading {activeLoadStep.label.toLowerCase()}... school systems and roster links are being locked into this save.
         </div>
       </div>
     );
