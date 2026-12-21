@@ -2,15 +2,20 @@
 // Owns shared state (email threads, vitals, clock, colleague pool) so future apps
 // (Attendance, Gradebook, Classroom Live, Planner) can plug into the dock without rewrites.
 
-import { useCallback, useMemo, useState } from 'react';
-import InboxTab from './components/InboxTab.jsx';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import InboxTab from './email/InboxTab.jsx';
+import AttendanceTab from './attendance/AttendanceTab.jsx';
+import GradebookTab from './gradebook/GradebookTab.jsx';
+import { DEFAULT_SCHEDULE } from './attendance/schedule.js';
 import { generateFacultyRoster } from '../../../../services/staffGenerator.js';
-import { buildFallbackEmail, generateColleagueEmail, generateColleagueReply } from './services/emailAIService.js';
+import { generateRoster } from '../../../../services/studentGenerator.js';
+import { buildFallbackEmail, generateColleagueEmail, generateColleagueReply } from './email/emailAIService.js';
+import { totalWeight, normalizeCutoffs, QUARTERS } from './gradebook/gradeCalculations';
 
 const APPS = [
   { key: 'email', label: 'EMAIL', sub: 'Inbox', available: true },
-  { key: 'attendance', label: 'ATTENDANCE', sub: 'Rosters', available: false },
-  { key: 'gradebook', label: 'GRADEBOOK', sub: 'Grades', available: false },
+  { key: 'attendance', label: 'ATTENDANCE', sub: 'Rosters', available: true },
+  { key: 'gradebook', label: 'GRADEBOOK', sub: 'Grades', available: true },
   { key: 'classroom', label: 'CLASSROOM LIVE', sub: 'Students', available: false },
   { key: 'planner', label: 'PLANNER', sub: 'Schedule', available: false }
 ];
@@ -24,6 +29,35 @@ const INITIAL_STATS = {
 };
 
 const CLOCK = { day: 1, week: 1, quarter: 1, period: 1, periodLabel: 'P1 — Free' };
+
+const DEFAULT_SYLLABUS = {
+  categories: [
+    { id: 'cat_att', label: 'Attendance', weights: { 1: 15, 2: 15, 3: 15, 4: 15 } },
+    { id: 'cat_part', label: 'Participation', weights: { 1: 10, 2: 10, 3: 10, 4: 10 } },
+    { id: 'cat_hw', label: 'Homework', weights: { 1: 20, 2: 20, 3: 20, 4: 20 } },
+    { id: 'cat_quiz', label: 'Quizzes', weights: { 1: 25, 2: 25, 3: 25, 4: 25 } },
+    { id: 'cat_exam', label: 'Exams', weights: { 1: 30, 2: 30, 3: 30, 4: 30 } }
+  ],
+  cutoffs: { 'A+': 97, A: 93, 'A-': 90, 'B+': 87, B: 83, 'B-': 80, 'C+': 77, C: 73, 'C-': 70, 'D+': 67, D: 63, 'D-': 60 },
+  policies: { lateWork: '-10', dropLowest: 0 }
+};
+
+const SEED_ASSIGNMENTS = [
+  { id: 'asg_part1', title: 'Seminar Participation', category: 'Participation', maxPoints: 25, period: 2, day: 1, quarter: 1 },
+  { id: 'asg_quiz1', title: 'Unit 1 Quiz', category: 'Quizzes', maxPoints: 20, period: 2, day: 1, quarter: 1 },
+  { id: 'asg_hw1', title: 'HW: Map Skills', category: 'Homework', maxPoints: 10, period: 2, day: 1, quarter: 1 },
+  { id: 'asg_quiz2', title: 'Civics Vocab Quiz', category: 'Quizzes', maxPoints: 15, period: 3, day: 1, quarter: 1 },
+  { id: 'asg_hw2', title: 'Document Analysis HW', category: 'Homework', maxPoints: 10, period: 3, day: 1, quarter: 1 },
+  { id: 'asg_exam1', title: 'Ch. 4 Exam', category: 'Exams', maxPoints: 50, period: 4, day: 1, quarter: 1 },
+  { id: 'asg_essay', title: 'Unit Essay', category: 'Exams', maxPoints: 40, period: 6, day: 1, quarter: 1 }
+];
+
+const TEACHING_PERIODS = DEFAULT_SCHEDULE.filter((entry) => entry.teaching).map((entry) => entry.period);
+
+const buildInitialSyllabi = () => Object.fromEntries(
+  TEACHING_PERIODS.map((period) => [period, JSON.parse(JSON.stringify(DEFAULT_SYLLABUS))])
+);
+
 const STAT_EFFECT_KEYS = [
   ['sanity', 'Sanity'],
   ['energy', 'Energy'],
@@ -70,6 +104,25 @@ function createThread(staffMember, email, seedIndex) {
   };
 }
 
+// Spread the students' own grades stat across seeded assignments; sprinkle M/E marks.
+function buildSeedGrades(assignments, rosterStudents) {
+  const seed = {};
+  assignments.forEach((assignment) => {
+    seed[assignment.id] = {};
+    rosterStudents.forEach((student) => {
+      const roll = Math.random();
+      if (roll < 0.12) seed[assignment.id][student.id] = 'M';
+      else if (roll < 0.18) seed[assignment.id][student.id] = 'E';
+      else if (roll < 0.85) {
+        seed[assignment.id][student.id] = Math.round(
+          clamp((student.grades ?? 75) + (Math.random() * 16 - 8), 0, assignment.maxPoints)
+        );
+      }
+    });
+  });
+  return seed;
+}
+
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export default function MainConsole({ facultyRoster = null, playerAvatar = null, playerDepartment = null, schoolType = null, playerGrade = null, onExit }) {
@@ -78,6 +131,17 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   ));
   const [activeApp, setActiveApp] = useState('email');
   const [stats, setStats] = useState(INITIAL_STATS);
+  const [students] = useState(() => generateRoster(22));
+  const [attendance, setAttendance] = useState({ marks: {}, posted: {} });
+  const [toast, setToast] = useState(null);
+  // Per-class (per period) syllabus: each teaching period owns its weights/scale/policies.
+  const [syllabi, setSyllabi] = useState(buildInitialSyllabi);
+  const [syllabusDrafts, setSyllabusDrafts] = useState(buildInitialSyllabi);
+  const [gradePeriod, setGradePeriod] = useState(TEACHING_PERIODS[0]);
+  const [assignments, setAssignments] = useState(SEED_ASSIGNMENTS);
+  const [grades, setGrades] = useState(() => buildSeedGrades(SEED_ASSIGNMENTS, students));
+  const [gradeSubTab, setGradeSubTab] = useState('gradebook');
+  const [pendingLeave, setPendingLeave] = useState(null);
   const [threads, setThreads] = useState(() => {
     // Seed 3 threads synchronously from offline fallbacks so the inbox is instant.
     const pool = colleagues;
@@ -137,6 +201,155 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const handleToggleArchive = useCallback((threadId) => {
     applyThreadUpdate(threadId, (thread) => ({ ...thread, archived: !thread.archived }));
   }, [applyThreadUpdate]);
+
+  // Show a short retro confirmation toast that clears itself.
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timeoutId = window.setTimeout(() => setToast(null), 2400);
+    return () => window.clearTimeout(timeoutId);
+  }, [toast]);
+
+  const handleMarks = useCallback((period, studentId, patch) => {
+    setAttendance((current) => ({
+      ...current,
+      marks: {
+        ...current.marks,
+        [period]: {
+          ...(current.marks[period] || {}),
+          [studentId]: patch
+        }
+      }
+    }));
+  }, []);
+
+  const handlePostAttendance = useCallback((period) => {
+    setAttendance((current) => {
+      if (current.posted[period]) return current;
+      const marks = current.marks[period] || {};
+      const markedCount = Object.keys(marks).length;
+      const clean = markedCount === students.length && markedCount > 0;
+
+      setStats((statCurrent) => ({
+        ...statCurrent,
+        adminApproval: clamp(statCurrent.adminApproval + (clean ? 2 : 1), 0, 100)
+      }));
+      setToast(`P${period} ATTENDANCE POSTED ✓${clean ? ' — CLEAN ROSTER +2 ADMIN' : ' +1 ADMIN'}`);
+
+      return { ...current, posted: { ...current.posted, [period]: true } };
+    });
+  }, [students.length]);
+
+  // A subtle dock dot while any teaching period still has unposted attendance.
+  const attendancePending = useMemo(
+    () => DEFAULT_SCHEDULE.some((entry) => entry.teaching && !attendance.posted[entry.period]),
+    [attendance.posted]
+  );
+
+  // --- Gradebook / syllabus wiring (per-class: everything keyed by the selected period) ---
+  const activeSyllabus = syllabi[gradePeriod] || DEFAULT_SYLLABUS;
+  const activeSyllabusDraft = syllabusDrafts[gradePeriod] || DEFAULT_SYLLABUS;
+  const isSyllabusDraftDirty = useMemo(
+    () => JSON.stringify(activeSyllabusDraft) !== JSON.stringify(activeSyllabus),
+    [activeSyllabusDraft, activeSyllabus]
+  );
+  const syllabusPublishAllowed = QUARTERS.every((q) => totalWeight(activeSyllabusDraft.categories, q) === 100);
+
+  // Guarded navigation: leaving the Syllabus Maker with unsaved changes pops the modal.
+  const requestSwitch = useCallback((action) => {
+    if (gradeSubTab === 'syllabus' && isSyllabusDraftDirty) setPendingLeave(action);
+    else action();
+  }, [gradeSubTab, isSyllabusDraftDirty]);
+
+  const switchGradeSubTab = useCallback((tab) => {
+    requestSwitch(() => setGradeSubTab(tab));
+  }, [requestSwitch]);
+
+  const switchGradePeriod = useCallback((period) => {
+    requestSwitch(() => setGradePeriod(period));
+  }, [requestSwitch]);
+
+  // Publishing always normalizes: clamps cutoffs so mid-edit fields can't leak through.
+  const cleanPublishedSyllabus = useCallback((draftValue) => ({
+    ...draftValue,
+    cutoffs: normalizeCutoffs(draftValue.cutoffs)
+  }), []);
+
+  const handlePublishSyllabus = useCallback(() => {
+    const clean = cleanPublishedSyllabus(activeSyllabusDraft);
+    setSyllabi((current) => ({ ...current, [gradePeriod]: clean }));
+    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: clean }));
+    setToast(`P${gradePeriod} SYLLABUS PUBLISHED ✓ GRADES RECALCULATED`);
+  }, [gradePeriod, activeSyllabusDraft, cleanPublishedSyllabus]);
+
+  const handleSaveAndLeave = useCallback(() => {
+    if (!syllabusPublishAllowed) return;
+    const clean = cleanPublishedSyllabus(activeSyllabusDraft);
+    setSyllabi((current) => ({ ...current, [gradePeriod]: clean }));
+    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: clean }));
+    setToast('SYLLABUS PUBLISHED ✓');
+    const action = pendingLeave;
+    setPendingLeave(null);
+    action?.();
+  }, [syllabusPublishAllowed, gradePeriod, activeSyllabusDraft, pendingLeave, cleanPublishedSyllabus]);
+
+  const handleDiscardAndLeave = useCallback(() => {
+    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: syllabi[gradePeriod] }));
+    const action = pendingLeave;
+    setPendingLeave(null);
+    action?.();
+  }, [gradePeriod, syllabi, pendingLeave]);
+
+  const updateSyllabusDraft = useCallback((updater) => {
+    setSyllabusDrafts((current) => {
+      const active = current[gradePeriod] || DEFAULT_SYLLABUS;
+      return { ...current, [gradePeriod]: updater(active) };
+    });
+  }, [gradePeriod]);
+
+  const handleSetGrade = useCallback((assignmentId, studentId, value) => {
+    setGrades((current) => {
+      const row = { ...(current[assignmentId] || {}) };
+      if (value === undefined) delete row[studentId];
+      else row[studentId] = value;
+      return { ...current, [assignmentId]: row };
+    });
+  }, []);
+
+  const handleSyncAttendance = useCallback(() => {
+    const postedPeriods = DEFAULT_SCHEDULE.filter((entry) => entry.teaching && attendance.posted[entry.period]);
+    if (postedPeriods.length === 0) {
+      setToast('SYNC NEEDS POSTED ATTENDANCE FIRST');
+      return;
+    }
+    const assignmentId = 'asg_attendance_sync';
+    const maxPoints = postedPeriods.length * 10;
+    setAssignments((current) => (
+      current.some((assignment) => assignment.id === assignmentId)
+        ? current.map((assignment) => (assignment.id === assignmentId ? { ...assignment, maxPoints, period: gradePeriod } : assignment))
+        : [...current, {
+          id: assignmentId,
+          title: 'Attendance Participation (Synced)',
+          category: 'Attendance',
+          maxPoints,
+          period: gradePeriod,
+          day: CLOCK.day,
+          quarter: CLOCK.quarter
+        }]
+    ));
+    setGrades((current) => {
+      const row = { ...(current[assignmentId] || {}) };
+      students.forEach((student) => {
+        let points = 0;
+        postedPeriods.forEach((entry) => {
+          const code = attendance.marks[entry.period]?.[student.id]?.code;
+          points += code === 'P' ? 10 : (code === 'T' || code === 'E' || code === 'D') ? 5 : 0;
+        });
+        row[student.id] = points;
+      });
+      return { ...current, [assignmentId]: row };
+    });
+    setToast(`ATTENDANCE SYNCED TO P${gradePeriod} — ${postedPeriods.length} POSTED PERIOD${postedPeriods.length === 1 ? '' : 'S'}`);
+  }, [attendance.posted, attendance.marks, students, gradePeriod]);
 
   // Simulate the colleague's response after the player sends a message.
   const resolveReply = useCallback(async (thread, updatedMessages, text, tone) => {
@@ -233,7 +446,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                   ...(activeApp === app.key ? styles.dockActive : {})
                 }}
                 disabled={!app.available}
-                onClick={() => app.available && setActiveApp(app.key)}
+                onClick={() => app.available && requestSwitch(() => setActiveApp(app.key))}
               >
                 <span style={styles.dockLabel}>{app.label}</span>
                 <span style={styles.dockSub}>
@@ -241,6 +454,9 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                 </span>
                 {app.key === 'email' && unreadCount > 0 && (
                   <span style={styles.dockBadge}>{unreadCount}</span>
+                )}
+                {app.key === 'attendance' && attendancePending && activeApp !== 'attendance' && (
+                  <span style={styles.dockDot} />
                 )}
               </button>
             ))}
@@ -264,12 +480,73 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                 onToggleArchive={handleToggleArchive}
                 statEffectKeys={STAT_EFFECT_KEYS}
               />
+            ) : activeApp === 'attendance' ? (
+              <AttendanceTab
+                students={students}
+                schedule={DEFAULT_SCHEDULE}
+                attendance={attendance}
+                onMarks={handleMarks}
+                onPost={handlePostAttendance}
+                clock={CLOCK}
+              />
+            ) : activeApp === 'gradebook' ? (
+              <GradebookTab
+                period={gradePeriod}
+                onSwitchPeriod={switchGradePeriod}
+                subTab={gradeSubTab}
+                onSwitchSubTab={switchGradeSubTab}
+                students={students}
+                schedule={DEFAULT_SCHEDULE}
+                assignments={assignments}
+                grades={grades}
+                syllabus={activeSyllabus}
+                onSetGrade={handleSetGrade}
+                onSyncAttendance={handleSyncAttendance}
+                syllabusDraft={activeSyllabusDraft}
+                onDraftChange={updateSyllabusDraft}
+                onPublish={handlePublishSyllabus}
+                isSyllabusDirty={isSyllabusDraftDirty}
+                publishAllowed={syllabusPublishAllowed}
+              />
             ) : (
               <div style={styles.appPlaceholder}>APP NOT INSTALLED</div>
             )}
           </div>
         </div>
       </div>
+
+      {/* Unsaved syllabus changes guard */}
+      {pendingLeave && (
+        <div style={styles.modalOverlay}>
+          <div style={styles.guardBox}>
+            <div style={styles.guardTitle}>UNSAVED CHANGES</div>
+            <div style={styles.guardMessage}>
+              You have unpublished syllabus changes. Leaving now will discard them.
+            </div>
+            <div style={styles.guardActions}>
+              <button
+                style={{
+                  ...styles.guardSave,
+                  ...(syllabusPublishAllowed ? {} : styles.guardDisabled)
+                }}
+                disabled={!syllabusPublishAllowed}
+                onClick={handleSaveAndLeave}
+              >
+                SAVE &amp; LEAVE
+              </button>
+              <button style={styles.guardDiscard} onClick={handleDiscardAndLeave}>DISCARD &amp; LEAVE</button>
+              <button style={styles.guardStay} onClick={() => setPendingLeave(null)}>STAY HERE</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Retro confirmation toast */}
+      {toast && (
+        <div style={styles.toast}>
+          {toast}
+        </div>
+      )}
     </div>
   );
 }
@@ -288,21 +565,21 @@ function VitalBar({ label, value, color }) {
 
 const styles = {
   desktop: {
-    minHeight: '100vh',
-    width: '100%',
+    position: 'fixed',
+    inset: 0,
     backgroundColor: '#0a0a0a',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     padding: '16px',
     boxSizing: 'border-box',
-    fontFamily: '"Courier New", Courier, monospace'
+    fontFamily: '"Courier New", Courier, monospace',
+    overflow: 'hidden'
   },
   osFrame: {
     width: '100%',
     maxWidth: '1280px',
-    height: 'calc(100vh - 32px)',
-    minHeight: '640px',
+    height: '100%',
     display: 'flex',
     flexDirection: 'column',
     backgroundColor: '#121212',
@@ -454,6 +731,112 @@ const styles = {
     fontSize: '0.7rem',
     fontWeight: 'bold',
     padding: '1px 5px'
+  },
+  dockDot: {
+    position: 'absolute',
+    top: '12px',
+    right: '12px',
+    width: '8px',
+    height: '8px',
+    borderRadius: '50%',
+    backgroundColor: '#f6d365',
+    boxShadow: '0 0 8px #f6d365'
+  },
+  toast: {
+    position: 'fixed',
+    top: '18px',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    zIndex: 90,
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    border: '1px solid #24a10e',
+    borderRadius: '6px',
+    padding: '9px 18px',
+    fontSize: '0.76rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    fontFamily: '"Courier New", Courier, monospace',
+    boxShadow: '0 0 18px rgba(57, 255, 20, 0.45)'
+  },
+  modalOverlay: {
+    position: 'fixed',
+    inset: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.82)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '20px',
+    zIndex: 95
+  },
+  guardBox: {
+    width: '100%',
+    maxWidth: '430px',
+    backgroundColor: '#161616',
+    border: '2px solid #39FF14',
+    borderRadius: '10px',
+    padding: '24px',
+    boxShadow: '0 0 20px rgba(57, 255, 20, 0.25)',
+    fontFamily: '"Courier New", Courier, monospace'
+  },
+  guardTitle: {
+    color: '#f6d365',
+    fontWeight: 'bold',
+    letterSpacing: '2px',
+    fontSize: '0.95rem',
+    marginBottom: '12px'
+  },
+  guardMessage: {
+    color: '#f5f1dd',
+    fontSize: '0.82rem',
+    lineHeight: 1.55,
+    marginBottom: '18px'
+  },
+  guardActions: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: '10px'
+  },
+  guardSave: {
+    fontFamily: 'inherit',
+    fontSize: '0.72rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#000',
+    backgroundColor: '#39FF14',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '10px 14px',
+    cursor: 'pointer'
+  },
+  guardDisabled: {
+    backgroundColor: '#333',
+    color: '#777',
+    cursor: 'not-allowed'
+  },
+  guardDiscard: {
+    fontFamily: 'inherit',
+    fontSize: '0.72rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#ff5a5a',
+    backgroundColor: '#271414',
+    border: '1px solid #ff5a5a',
+    borderRadius: '6px',
+    padding: '10px 14px',
+    cursor: 'pointer'
+  },
+  guardStay: {
+    fontFamily: 'inherit',
+    fontSize: '0.72rem',
+    letterSpacing: '1px',
+    color: '#ddd',
+    backgroundColor: 'transparent',
+    border: '1px solid #888',
+    borderRadius: '6px',
+    padding: '10px 14px',
+    cursor: 'pointer'
   },
   dockFooter: {
     marginTop: 'auto',

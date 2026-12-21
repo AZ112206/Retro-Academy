@@ -1,0 +1,310 @@
+// gradeCalculations.js — pure helper functions for the Gradebook & Syllabus Maker.
+// No side effects, no component code — safe to unit test or reuse in future apps.
+
+// Full traditional letter scale, A+ down to F (F = below the lowest cutoff).
+export const LETTER_ROWS = [
+  { letter: 'A+', defaultPct: 97 },
+  { letter: 'A', defaultPct: 93 },
+  { letter: 'A-', defaultPct: 90 },
+  { letter: 'B+', defaultPct: 87 },
+  { letter: 'B', defaultPct: 83 },
+  { letter: 'B-', defaultPct: 80 },
+  { letter: 'C+', defaultPct: 77 },
+  { letter: 'C', defaultPct: 73 },
+  { letter: 'C-', defaultPct: 70 },
+  { letter: 'D+', defaultPct: 67 },
+  { letter: 'D', defaultPct: 63 },
+  { letter: 'D-', defaultPct: 60 },
+  { letter: 'F', defaultPct: 0 }
+];
+
+export const DEFAULT_CUTOFFS = Object.fromEntries(LETTER_ROWS.map((row) => [row.letter, row.defaultPct]));
+
+export const QUARTERS = [1, 2, 3, 4];
+
+export const LATE_WORK_OPTIONS = [
+  { value: 'none', label: 'None' },
+  { value: '-10', label: '-10%/day' },
+  { value: '-25', label: '-25%/day' },
+  { value: 'zero', label: 'Instant Zero' },
+  { value: 'custom', label: 'Custom' }
+];
+
+export const DROP_LOWEST_OPTIONS = [
+  { value: 0, label: 'Off' },
+  { value: 1, label: 'Drop 1' },
+  { value: 2, label: 'Drop 2' },
+  { value: 'custom', label: 'Custom' }
+];
+
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+// A category either carries per-quarter weights ({ 1: n, 2: n, 3: n, 4: n })
+// or (legacy) a single flat `weight` shared by every quarter.
+export function weightFor(category, quarter) {
+  if (category?.weights && typeof category.weights === 'object') {
+    return Number(category.weights[quarter]) || 0;
+  }
+  return Number(category?.weight) || 0;
+}
+
+export function totalWeight(categories, quarter = 1) {
+  return (categories || []).reduce((sum, cat) => sum + weightFor(cat, quarter), 0);
+}
+
+// Scale the selected quarter's weights proportionally so they total exactly 100.
+// Other quarters' weights are left untouched.
+export function autoBalanceWeights(categories, quarter = 1) {
+  const list = (categories || []).map((cat) => ({ ...cat }));
+  const total = totalWeight(list, quarter);
+  const applyWeight = (cat, weight) => ({
+    ...cat,
+    weights: { 1: 0, 2: 0, 3: 0, 4: 0, ...(cat.weights || {}), [quarter]: weight }
+  });
+  if (total <= 0) {
+    const even = Math.floor(100 / Math.max(list.length, 1));
+    let remainder = 100 - even * list.length;
+    return list.map((cat) => {
+      const weight = even + (remainder > 0 ? 1 : 0);
+      remainder -= remainder > 0 ? 1 : 0;
+      return applyWeight(cat, weight);
+    });
+  }
+  let running = 0;
+  return list.map((cat, index) => {
+    if (index === list.length - 1) {
+      // Last category absorbs rounding drift so the quarter totals exactly 100.
+      return applyWeight(cat, Math.max(0, 100 - running));
+    }
+    const weight = Math.round((weightFor(cat, quarter) / total) * 100);
+    running += weight;
+    return applyWeight(cat, weight);
+  });
+}
+
+export function normalizeCutoffs(cutoffs) {
+  const source = cutoffs && typeof cutoffs === 'object' ? cutoffs : {};
+  return Object.fromEntries(LETTER_ROWS.map((row) => [row.letter, Number(source[row.letter] ?? row.defaultPct)]));
+}
+
+export function letterFor(percent, cutoffs = DEFAULT_CUTOFFS) {
+  if (percent === null || percent === undefined || !Number.isFinite(percent)) return '—';
+  const scale = normalizeCutoffs(cutoffs);
+  const value = Number(percent);
+  for (const row of LETTER_ROWS) {
+    if (row.letter === 'F') return 'F';
+    if (value >= scale[row.letter]) return row.letter;
+  }
+  return 'F';
+}
+
+export function letterColor(letter) {
+  if (letter === '—') return '#555';
+  if (letter.startsWith('A') || letter.startsWith('B')) return '#39FF14';
+  if (letter.startsWith('C')) return '#f6d365';
+  if (letter.startsWith('D') || letter === 'F') return '#ff5a5a';
+  return '#555';
+}
+
+// Raw grade cell value: number, 'M' (missing), 'E' (excused), or undefined (ungraded).
+// Scores are custom but follow the rules: 0..maxPoints. Extra credit gets its own
+// category (and weight) instead of oversized scores.
+export function computeStudentGrade({ studentId, grades, assignments, syllabus, quarter = 1 }) {
+  const cutoffs = syllabus?.cutoffs || DEFAULT_CUTOFFS;
+  const policies = syllabus?.policies || { lateWork: 'none', dropLowest: 0 };
+  const categories = syllabus?.categories || [];
+  let weightSum = 0;
+  let weightedSum = 0;
+  const breakdown = [];
+
+  for (const cat of categories) {
+    const weight = weightFor(cat, quarter);
+    if (weight <= 0) continue;
+    const catAssignments = (assignments || []).filter(
+      (a) => a.category === cat.label && (Number(a.quarter) || 1) === quarter
+    );
+    const scored = [];
+    for (const assignment of catAssignments) {
+      const raw = grades?.[assignment.id]?.[studentId];
+      if (raw === 'E') continue; // excused — ignored entirely
+      const score = raw === 'M' ? 0 : Number(raw);
+      if (!Number.isFinite(score)) continue; // ungraded — ignored
+      scored.push(clamp(score, 0, assignment.maxPoints) / Math.max(assignment.maxPoints, 1));
+    }
+    if (scored.length === 0) continue;
+    const dropCount = Number(policies.dropLowest) || 0;
+    const used = dropCount > 0 && scored.length > dropCount
+      ? [...scored].sort((a, b) => a - b).slice(dropCount)
+      : scored;
+    const categoryPercent = (used.reduce((sum, value) => sum + value, 0) / used.length) * 100;
+    weightedSum += categoryPercent * weight;
+    weightSum += weight;
+    breakdown.push({ label: cat.label, percent: categoryPercent, weight });
+  }
+
+  const percent = weightSum > 0 ? weightedSum / weightSum : null;
+  return { percent, letter: letterFor(percent, cutoffs), breakdown };
+}
+
+export function computeClassStats({ students, grades, assignments, syllabus, quarter = 1 }) {
+  let sum = 0;
+  let graded = 0;
+  let failing = 0;
+  (students || []).forEach((student) => {
+    const grade = computeStudentGrade({ studentId: student.id, grades, assignments, syllabus, quarter });
+    if (grade.percent === null) return;
+    sum += grade.percent;
+    graded += 1;
+    if (grade.letter === 'F') failing += 1;
+  });
+  return {
+    average: graded ? sum / graded : null,
+    passingRate: graded ? ((graded - failing) / graded) * 100 : null,
+    failingCount: failing,
+    gradedCount: graded
+  };
+}
+
+// Heuristic readout: what does this syllabus do to the classroom climate?
+// Every meter reacts to the category weights (averaged across the four quarters)
+// AND to the full A+..F cutoff ladder — including custom/renamed categories, which
+// are classified by keywords (exam/test = hard, participation/attendance = soft,
+// everything else = mid) so ANY weighting edit or new category moves the preview.
+const HARD_CATEGORY_RE = /exam|test|final|assessment/i;
+const SOFT_CATEGORY_RE = /particip|attend|effort|behav|citizenship|conduct/i;
+
+// Known grading-category vocabulary with common misspellings/abbreviations baked in,
+// so typed names like "HomeWrk", "Atendence" or "xtra credit" still classify correctly.
+const CLASSIFIER_DICT = {
+  hard: ['exam', 'exams', 'test', 'tests', 'testing', 'final', 'finals', 'midterm', 'assessment', 'assessments', 'benchmark', 'benchmarks'],
+  soft: ['participation', 'attendance', 'attendence', 'atendence', 'effort', 'behavior', 'behaviour', 'citizenship', 'conduct', 'engagement', 'discussion', 'discussions'],
+  mid: ['homework', 'homewrk', 'homewrok', 'hwork', 'hw', 'classwork', 'class wrk', 'clswrk', 'quiz', 'quizzes', 'quizes', 'quizzez', 'lab', 'labs', 'labwork', 'project', 'projects', 'essay', 'essays', 'paper', 'papers', 'presentation', 'presentations', 'seminar', 'seminars', 'group work', 'groupwork', 'worksheet', 'worksheets', 'assignment', 'assignments', 'notebook', 'portfolio', 'reading', 'report', 'reports', 'practicum', 'activity', 'activities', 'extra credit', 'extracredit', 'xtra credit', 'ec', 'bonus', 'retake', 'redo']
+};
+
+const isAnagram = (a, b) => [...a].sort().join('') === [...b].sort().join('');
+
+function editDistance(a, b) {
+  const m = a.length;
+  const n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  let previous = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i += 1) {
+    const current = [i];
+    for (let j = 1; j <= n; j += 1) {
+      current[j] = Math.min(
+        previous[j] + 1,
+        current[j - 1] + 1,
+        previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+    previous = current;
+  }
+  return previous[n];
+}
+
+// Best-effort local classification: exact/substring vocabulary match first, then a
+// fuzzy edit-distance pass over the tokens (catches typos and abbreviations).
+export function fuzzyCategoryClass(label) {
+  const normalized = ` ${String(label || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  if (normalized.trim() === '') return null;
+  for (const [cls, words] of Object.entries(CLASSIFIER_DICT)) {
+    if (words.some((word) => normalized.includes(` ${word} `))) return cls;
+  }
+  const tokens = normalized.trim().split(' ').filter(Boolean);
+  for (const token of tokens) {
+    for (const [cls, words] of Object.entries(CLASSIFIER_DICT)) {
+      for (const word of words) {
+        if (token === word) return cls;
+        if (token.length < 4 || word.length < 4) continue;
+        const threshold = word.length >= 8 ? 2 : 1;
+        const distance = editDistance(token, word);
+        if (distance <= threshold) return cls;
+        // Transposed-letter typos ("Exma" ≈ "exam") slip through strict distance —
+        // accept near-same-length anagrams and close pairs.
+        if (Math.abs(word.length - token.length) <= 1 && isAnagram(token, word)) return cls;
+        if (word.length >= 5 && token.length >= 5 && distance === 2) return cls;
+      }
+    }
+  }
+  return null;
+}
+
+// AI/refined label classifications land here at runtime (see classificationService.js).
+const labelClassOverrides = new Map();
+
+export function setLabelClassOverride(label, className) {
+  const key = String(label || '').toLowerCase();
+  if (key && ['hard', 'mid', 'soft'].includes(className)) labelClassOverrides.set(key, className);
+}
+
+export function getLabelClassOverride(label) {
+  return labelClassOverrides.get(String(label || '').toLowerCase()) || null;
+}
+
+function classifyCategory(label) {
+  const override = getLabelClassOverride(label);
+  if (override) return override;
+  if (HARD_CATEGORY_RE.test(String(label || ''))) return 'hard';
+  if (SOFT_CATEGORY_RE.test(String(label || ''))) return 'soft';
+  return fuzzyCategoryClass(label);
+}
+
+export function evaluateSyllabusImpact(syllabus) {
+  const categories = syllabus?.categories || [];
+  const weightOfClass = (cls) => QUARTERS.reduce(
+    (sum, q) => sum + categories.reduce(
+      (catSum, cat) => catSum + ((classifyCategory(cat.label) || 'mid') === cls ? weightFor(cat, q) : 0),
+      0
+    ), 0
+  ) / QUARTERS.length;
+  const scale = normalizeCutoffs(syllabus?.cutoffs);
+  const policies = syllabus?.policies || { lateWork: 'none', dropLowest: 0 };
+
+  const hardWeight = weightOfClass('hard');
+  const midWeight = weightOfClass('mid');
+  const softWeight = weightOfClass('soft');
+  // Average drift of the letter ladder from the traditional 97/93/90..60 scale.
+  const scoreRows = LETTER_ROWS.filter((row) => row.letter !== 'F');
+  const ladderShift = scoreRows.reduce(
+    (sum, row) => sum + (scale[row.letter] - row.defaultPct), 0
+  ) / scoreRows.length;
+  const lateSeverity = policies.lateWork === 'zero' ? 3
+    : policies.lateWork === 'custom' ? clamp((Number(policies.latePercent) || 0) / 25, 0, 3)
+    : { none: 0, '-10': 1, '-25': 2 }[policies.lateWork] ?? 0;
+  const drops = Number(policies.dropLowest) || 0;
+
+  const rigor = clamp(
+    20
+    + hardWeight * 0.8
+    + midWeight * 0.35
+    + ladderShift * 8
+    + lateSeverity * 5
+    - softWeight * 0.5
+    - drops * 2,
+    0, 100
+  );
+  const morale = clamp(
+    100 - rigor * 0.6 - lateSeverity * 6 - drops * 3 + softWeight * 0.45,
+    0, 100
+  );
+  const parentRisk = clamp(
+    Math.max(0, ladderShift) * 10 + lateSeverity * 5 + (hardWeight + midWeight) * 0.3 - drops * 6,
+    0, 100
+  );
+  const adminScrutiny = clamp(
+    Math.max(0, -ladderShift) * 10 + (100 - rigor) * 0.45,
+    0, 100
+  );
+
+  const flags = [];
+  if (ladderShift <= -4 || morale >= 85) flags.push('GRADE INFLATION RISK');
+  if (ladderShift >= 4 || scale.A >= 95) flags.push('HIGH FAILURE RISK');
+  if (parentRisk >= 55) flags.push('PARENT COMPLAINT RISK');
+  if (adminScrutiny >= 55) flags.push('ADMIN ATTENTION');
+  const offQuarter = QUARTERS.find((q) => totalWeight(categories, q) !== 100);
+  if (offQuarter) flags.push(`Q${offQuarter} WEIGHTS NOT 100%`);
+  if (flags.length === 0) flags.push('BALANCED PROFILE');
+
+  return { rigor, morale, parentRisk, adminScrutiny, flags };
+}

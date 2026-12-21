@@ -76,7 +76,7 @@ export default function InboxTab({
   return (
     <div style={styles.client}>
       {/* Left sidebar */}
-      <div style={styles.sidebar}>
+      <div className="no-scrollbar" style={styles.sidebar}>
         <div style={styles.sectionLabel}>FOLDERS</div>
         {FOLDERS.map((entry) => (
           <button
@@ -110,7 +110,7 @@ export default function InboxTab({
       </div>
 
       {/* Middle pane: thread list */}
-      <div style={styles.threadList}>
+      <div className="no-scrollbar" style={styles.threadList}>
         <div style={styles.paneTitle}>
           {FOLDERS.find((f) => f.key === folder)?.label || 'Inbox'}
           <span style={styles.paneCount}>{visibleThreads.length}</span>
@@ -156,7 +156,7 @@ export default function InboxTab({
                   style={styles.headerButton}
                   onClick={() => onToggleFlag?.(selected.id)}
                 >
-                  {selected.flagged ? '&#9733; FLAGGED' : '&#9734; FLAG'}
+                  {selected.flagged ? '★ FLAGGED' : '☆ FLAG'}
                 </button>
                 <button
                   style={styles.headerButton}
@@ -175,7 +175,7 @@ export default function InboxTab({
               {selected.resolved && <span style={styles.chipResolved}>RESOLVED &#10003;</span>}
             </div>
 
-            <div style={styles.messages}>
+            <div className="no-scrollbar" style={styles.messages}>
               <div style={styles.convSubject}>RE: {selected.subject}</div>
               {selected.messages.map((message, index) => (
                 <div key={index}>
@@ -265,13 +265,16 @@ const styles = {
   client: {
     flex: 1,
     minWidth: 0,
+    minHeight: 0,
     display: 'flex',
+    overflow: 'hidden',
     fontFamily: '"Courier New", Courier, monospace',
     backgroundColor: '#101010'
   },
   sidebar: {
     width: '190px',
     flexShrink: 0,
+    overflowY: 'auto',
     padding: '14px 10px',
     backgroundColor: '#0e0e0e',
     borderRight: '2px solid #252525',
