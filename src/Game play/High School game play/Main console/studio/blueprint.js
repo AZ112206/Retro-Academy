@@ -108,6 +108,13 @@ export function normalizeSpec(raw = {}) {
   spec.guessingPenalty = Boolean(spec.guessingPenalty);
   spec.hiddenFrq = Boolean(spec.hiddenFrq);
   spec.frq = clampNumber(spec.frq, 0, TYPE_META.frq.max); // EXACT COUNT LOCK: hidden FRQ adds its own item, never mutates frq
+  // SECTION ORDER: the drag list reorders the paper's parts. Only real part
+  // keys (core types + this spec's subject extras) are kept, empty → null.
+  const partKeys = new Set(['mc', 'tf', 'fill', 'multiPart', 'frq', 'essay', 'bonus', 'hidden', 'scratch', ...extrasList(spec).map((entry) => entry.typeId)]);
+  spec.sectionOrder = Array.isArray(spec.sectionOrder)
+    ? spec.sectionOrder.map(String).filter((key) => partKeys.has(key))
+    : null;
+  if (Array.isArray(spec.sectionOrder) && !spec.sectionOrder.length) spec.sectionOrder = null;
   return spec;
 }
 
@@ -146,21 +153,29 @@ export function minutesNeeded(spec) {
   );
 }
 
-/** Physical-paper breakdown: content vs blank/rubric padding pages. */
+/** Physical-paper breakdown: content vs blank padding pages.
+ *  Scratch paper is real paper — SCRATCH WORK is a full page and every
+ *  EXTRA BLANK PAGE is a full page; the CUSTOM floor rides on top. */
 export function estimatePageBreakdown(spec) {
   const s = normalizeSpec(spec);
-  const contentBase = Math.max(1, Math.ceil(estimatePages({ ...s, scratchPages: 0, rubric: false, pageMode: 'auto', customPages: 0, scratchWork: false })));
-  const contentPages = contentBase + (s.scratchWork ? 1 : 0);
+  const contentBase = Math.max(1, Math.ceil(estimatePages({ ...s, hiddenFrq: false, scratchPages: 0, rubric: false, pageMode: 'auto', customPages: 0, scratchWork: false })));
+  const contentPages = contentBase + (s.hiddenFrq ? 1 : 0) + (s.scratchWork ? 1 : 0);
   const rubricPages = s.rubric ? 1 : 0;
   const pages = estimatePages(s);
   const blankPageCount = Math.max(0, pages - contentPages - rubricPages);
   return { contentPages, blankPageCount, rubricPages, pages };
 }
 
-/** Pages of physical paper the sheet becomes. */
+/** Pages of physical paper the sheet becomes. One page rule on every tool:
+ *  - content takes the pages it needs (ceil of the printed weight);
+ *  - SCRATCH WORK section = exactly +1 full page (it prints on its own);
+ *  - every EXTRA BLANK PAGE (scratchPages) = exactly +1 page;
+ *  - the HIDDEN BACK-PAGE FRQ always stars on its own page = +1;
+ *  - the rubric = +1 page;
+ *  - CUSTOM page mode applies its floor after all of that. */
 export function estimatePages(spec) {
   const s = normalizeSpec(spec);
-  const pages = 0.6 /* header + name strip */
+  const contentWeight = 0.6 /* header + name strip */
     + s.mc * TYPE_META.mc.pageWeight * (s.mcChoices >= 5 ? 1.2 : 1)
     + s.tf * TYPE_META.tf.pageWeight
     + s.fill * TYPE_META.fill.pageWeight
@@ -168,15 +183,15 @@ export function estimatePages(spec) {
     + s.essay * TYPE_META.essay.pageWeight
     + s.bonus * TYPE_META.bonus.pageWeight
     + s.multiPart * TYPE_META.multiPart.pageWeight
-    + (s.hiddenFrq ? 0.4 : 0)
-    + (s.scratchWork ? 0.4 : 0)
-    + (s.scratchPages || 0)
-    + (s.rubric ? 1 : 0)
     + extrasList(s).reduce((sum, entry) => {
       const meta = findExtraTypeSafe(entry.typeId);
       return sum + entry.count * (meta ? meta.pageWeight : 0.15);
     }, 0);
-  let final = Math.max(1, Math.ceil(pages));
+  let final = Math.max(1, Math.ceil(contentWeight));
+  if (s.scratchWork) final += 1;                       // the scratch page is a page
+  final += clampNumber(s.scratchPages, 0, 10);         // extra blank pages are pages
+  if (s.hiddenFrq) final += 1;                         // the back page is its own page
+  if (s.rubric) final += 1;                            // the rubric is its own page
   if (s.pageMode === 'custom') final = Math.max(final, clampNumber(s.customPages, 1, 50));
   return final;
 }

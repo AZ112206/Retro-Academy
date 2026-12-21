@@ -867,6 +867,35 @@ test('pages: AUTO/CUSTOM page count floors + rubric page + blank math', async ()
   assert.ok(blank.pages >= 6, 'even a blank paper honors the custom page count');
 });
 
+test('scratch page math: scratch section is a full page, blank pages add exactly, custom floors after', async () => {
+  const { estimatePages, estimatePageBreakdown, printCost, normalizeSpec } = await import('../src/Game play/High School game play/Main console/studio/blueprint.js');
+  const { estimateCategory, HW_SPEC_DEFAULTS } = await import('../src/Game play/High School game play/Main console/studio/costMeter.js');
+  const lean = normalizeSpec({ ...SPEC_DEFAULTS, mc: 5, tf: 0, fill: 0, frq: 0, essay: 0, bonus: 0, hiddenFrq: false, scratchWork: false, scratchPages: 0 });
+  const leanPages = estimatePages(lean);
+
+  // SCRATCH WORK = exactly +1 page, never a rounding remainder
+  assert.equal(estimatePages({ ...lean, scratchWork: true }), leanPages + 1, 'the scratch section is one full page');
+  // every EXTRA BLANK PAGE = exactly +1 page, and they register as blank (not content)
+  const paddedBreakdown = estimatePageBreakdown({ ...lean, scratchWork: true, scratchPages: 4 });
+  assert.equal(paddedBreakdown.pages, leanPages + 5, '4 blank pages + 1 scratch page');
+  assert.equal(paddedBreakdown.blankPageCount, 4, 'requested blank pages stay blank pages');
+  assert.equal(paddedBreakdown.contentPages, leanPages + 1, 'content is untouched by the padding');
+  // hidden back page + rubric are single full pages too
+  assert.equal(estimatePages({ ...lean, hiddenFrq: true }), leanPages + 1, 'the hidden FRQ owns its page');
+  assert.equal(estimatePages({ ...lean, rubric: true }), leanPages + 1, 'the rubric owns its page');
+  // the CUSTOM floor applies after scratch paper is added
+  const floored = estimatePages({ ...lean, scratchWork: true, scratchPages: 4, pageMode: 'custom', customPages: 20 });
+  assert.equal(floored, 20, 'custom page count still wins');
+  assert.equal(estimatePageBreakdown({ ...lean, scratchWork: true, scratchPages: 4, pageMode: 'custom', customPages: 20 }).blankPageCount, 19 - leanPages, 'floor extras beyond the 5 real pages register as blank');
+  // scratch paper costs real money
+  assert.ok(printCost({ ...lean, scratchPages: 5 }, { students: 22 }) > printCost(lean, { students: 22 }), 'blank pages are charged');
+  // the same rule holds on the HW tool (scratch section = full page + N blanks)
+  const hwLean = estimateCategory({ toolKey: 'hw', spec: { ...HW_SPEC_DEFAULTS, drills: 2 }, budget: 500 });
+  const hwPadded = estimateCategory({ toolKey: 'hw', spec: { ...HW_SPEC_DEFAULTS, drills: 2, scratchWork: true, scratchPages: 5 }, budget: 500 });
+  assert.equal(hwPadded.pages, hwLean.pages + 6, 'HW: 5 blank pages + 1 scratch page of paper');
+  assert.ok(hwPadded.totalCost > hwLean.totalCost, 'scratch paper costs money on HW too');
+});
+
 test('waste: zero-item papers flag the custodian unless scratch paper is ON', async () => {
   const { wasteEmailTrigger } = await import('../src/Game play/High School game play/Main console/studio/costMeter.js');
   const blankPaperTelemetry = { items: 0, overBudget: false, blankPageCount: 0, waste: { index: 0 } };
@@ -1185,6 +1214,42 @@ test('extra credit: a gated toggle — bonus items only exist when it is ON, for
   const openTelemetry = estimateCategory({ toolKey: 'handout', spec: { ...HANDOUT_SPEC_DEFAULTS, keyTerms: 2, bonus: 3, extraCredit: true }, budget: 500 });
   assert.equal(handoutTelemetry.items, 7, '2 terms + 2 blanks + 2 practice + 1 prompt, bonus gated out');
   assert.equal(openTelemetry.items, 10, 'the toggle adds the 3 extra-credit items');
+});
+
+test('section order: dragging parts reflows the paper (MCQ second etc), unlisted + special parts stay', () => {
+  const baseSpec = normalizeSpec({
+    ...SPEC_DEFAULTS, mc: 3, tf: 2, fill: 5, frq: 2, essay: 1, bonus: 1,
+    extraCredit: true, hiddenFrq: true, scratchWork: true
+  });
+  const base = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: baseSpec });
+  // default flow: MC -> TF -> FILL -> MULTIPART(0) -> FRQ -> ESSAY -> BONUS -> HIDDEN -> SCRATCH
+  assert.equal(base.sections[0].title.includes('MULTIPLE CHOICE'), true);
+  assert.equal(base.sections[5].title.includes('BONUS'), true);
+  assert.equal(base.sections[6].title.includes('HIDDEN BACK-PAGE FRQ'), true);
+  assert.equal(base.sections[7].title.includes('SCRATCH WORK'), true);
+
+  // drag: essay first, MCQ second
+  const ordered = normalizeSpec({ ...baseSpec, sectionOrder: ['essay', 'mc'] });
+  const doc = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: ordered });
+  assert.equal(doc.sections[0].title.includes('ESSAY'), true, 'essay dragged to first');
+  assert.equal(doc.sections[1].title.includes('MULTIPLE CHOICE'), true, 'MCQ dragged to second');
+  // ranges retile to the new flow — numbering stays sequential 1..N
+  assert.match(doc.sections[0].title, /\(1–1\)/);
+  assert.match(doc.sections[1].title, /\(2–4\)/);
+  // the roman numerals walk in order even past VI
+  assert.match(doc.sections[0].title, /PART I:/);
+  assert.match(doc.sections[7].title, /PART VIII:/, 'scratch still gets a real part number');
+  // unlisted parts keep their default slot AFTER the dragged ones; hidden/scratch pin the back
+  assert.equal(doc.sections[doc.sections.length - 1].title.includes('SCRATCH WORK'), true);
+  assert.equal(doc.sections.reduce((n, s) => n + s.items.length, 0), base.sections.reduce((n, s) => n + s.items.length, 0), 'order moves nothing in or out');
+
+  // invalid keys are scrubbed — the paper never loses its default flow
+  const scrubbed = normalizeSpec({ ...baseSpec, sectionOrder: ['mc', 'banana', 'essay', ''] });
+  assert.deepEqual(scrubbed.sectionOrder, ['mc', 'essay']);
+  // empty list = default flow preserved
+  const cleared = normalizeSpec({ ...baseSpec, sectionOrder: [] });
+  assert.equal(cleared.sectionOrder, null);
+  assert.equal(buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: cleared }).sections[0].title.includes('MULTIPLE CHOICE'), true);
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

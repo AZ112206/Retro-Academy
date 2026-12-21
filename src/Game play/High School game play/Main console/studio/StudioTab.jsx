@@ -26,7 +26,7 @@ import { totalPoints as blueprintTotalPoints, countItems } from './blueprint';
 import { rewriteItem, rewriteAllItems } from './agents/itemRewriter';
 import { normalizeRubric } from './rubricModel';
 import { schoolHeaderFromType } from '../consoleProfile';
-import { extraTypesFor } from './subjectTypes';
+import { extraTypesFor, findExtraType } from './subjectTypes';
 
 // Controls only ride along; a preset still owns the shape/kind knobs.
 // specPatch: each preset also reshapes the granular spec to fit its job.
@@ -707,6 +707,46 @@ function ToolWorkspace({
   const visiblePresets = tool.kind === 'handout'
     ? tool.presets.filter((preset) => preset.id !== 'lab' || isScienceSubject)
     : tool.presets;
+
+  // SECTION ORDER (quiz): the paper's parts as a drag list. Reordering
+  // patches spec.sectionOrder — the spec builder lays parts out in that order.
+  const [sectionDragIndex, setSectionDragIndex] = useState(null);
+  const quizSection = (() => {
+    if (tool.kind !== 'quiz') return null;
+    const SECTION_TYPE_META = {
+      mc: 'MCQ (MULTIPLE CHOICE)', tf: 'TRUE / FALSE', fill: 'FILL-IN / TERMS',
+      multiPart: 'MULTI-PART / CHALLENGE', frq: 'FRQ (SHORT ANSWER)', essay: 'ESSAYS / DBQs',
+      bonus: 'BONUS / EXTRA CREDIT', hidden: 'HIDDEN BACK-PAGE FRQ', scratch: 'SCRATCH WORK'
+    };
+    const extraIds = Object.entries(spec.extraCounts || {}).filter(([, count]) => count > 0).map(([id]) => id);
+    const counts = {
+      mc: spec.mc || 0, tf: spec.tf || 0, fill: spec.fill || 0, multiPart: spec.multiPart || 0,
+      frq: spec.frq || 0, essay: spec.essay || 0,
+      bonus: spec.extraCredit ? (spec.bonus || 0) : 0,
+      hidden: spec.hiddenFrq ? 1 : 0, scratch: spec.scratchWork ? 1 : 0,
+      ...Object.fromEntries(extraIds.map((id) => [id, spec.extraCounts[id] || 0]))
+    };
+    const defaultIds = ['mc', 'tf', 'fill', ...extraIds, 'multiPart', 'frq', 'essay', 'bonus', 'hidden', 'scratch'];
+    const present = defaultIds.filter((id) => (counts[id] || 0) > 0);
+    const requested = Array.isArray(spec.sectionOrder) ? spec.sectionOrder.filter((id) => present.includes(id)) : [];
+    const order = requested.length ? [...requested, ...present.filter((id) => !requested.includes(id))] : present;
+    return {
+      isCustom: requested.length > 0,
+      rows: order.map((id) => ({
+        id,
+        count: counts[id],
+        label: SECTION_TYPE_META[id] || ((findExtraType(id)?.label || id) + '').toUpperCase()
+      }))
+    };
+  })();
+  const reorderSections = (dropIndex) => {
+    if (sectionDragIndex === null || sectionDragIndex === dropIndex || !quizSection) { setSectionDragIndex(null); return; }
+    const ids = quizSection.rows.map((row) => row.id);
+    const [moved] = ids.splice(sectionDragIndex, 1);
+    ids.splice(dropIndex, 0, moved);
+    setSectionDragIndex(null);
+    onPatchSpec({ sectionOrder: ids });
+  };
   return (
     <div className="no-scrollbar" style={styles.workspace}>
       <div style={styles.toolCol}>
@@ -932,6 +972,46 @@ function ToolWorkspace({
                 {`BLANK PAGES = SCRATCH PAPER ${spec.blankScratch ? 'ON' : 'OFF (PURE WASTE)'}`}
               </button>
             </div>
+            {/* SECTION ORDER — drag the parts into the paper flow you want */}
+            {quizSection && (
+              <div style={styles.sectionOrderBlock}>
+                <div style={styles.panelTitle}>&#8597; SECTION ORDER — DRAG TO REARRANGE THE PAPER</div>
+                <div style={styles.sectionOrderRows}>
+                  {quizSection.rows.length === 0 && (
+                    <span style={styles.sectionOrderEmpty}>START BLANK OR SET A COUNTER — NOTHING TO ORDER YET</span>
+                  )}
+                  {quizSection.rows.map((row, index) => (
+                    <div
+                      key={row.id}
+                      draggable
+                      onDragStart={(event) => { event.dataTransfer.effectAllowed = 'move'; setSectionDragIndex(index); }}
+                      onDragOver={(event) => event.preventDefault()}
+                      onDrop={(event) => { event.preventDefault(); reorderSections(index); }}
+                      onDragEnd={() => setSectionDragIndex(null)}
+                      style={{
+                        ...styles.sectionOrderRow,
+                        ...(sectionDragIndex === index ? styles.sectionOrderRowActive : {})
+                      }}
+                    >
+                      <span style={styles.sectionOrderHandle}>{'⠿'}</span>
+                      <span style={styles.sectionOrderIndex}>{`${index + 1}.`}</span>
+                      <span style={styles.sectionOrderLabel}>{row.label}</span>
+                      <span style={styles.sectionOrderCount}>{`${row.count} Q${row.count === 1 ? '' : 'S'}`}</span>
+                    </div>
+                  ))}
+                </div>
+                <div style={styles.sectionOrderFooter}>
+                  <span>
+                    {quizSection.isCustom
+                      ? 'CUSTOM FLOW — THE PARTS PRINT EXACTLY IN THIS ORDER.'
+                      : 'DEFAULT FLOW. DRAG A PART TO MOVE IT — MCQ SECOND, ESSAY FIRST, ETC.'}
+                  </span>
+                  {quizSection.isCustom && (
+                    <button style={styles.chip} onClick={() => onPatchSpec({ sectionOrder: null })}>RESET ORDER</button>
+                  )}
+                </div>
+              </div>
+            )}
             <RubricEditor
               enabled={Boolean(spec.rubric)}
               rubricData={spec.rubricData}
@@ -1827,46 +1907,26 @@ function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
     }))
   ));
 
+  // SECTION WEIGHTING: click the part header's PTS/Q and give every question
+  // in that part a new point weight — on any tool's paper (quiz, HW, handout).
+  const setSectionPoints = (sectionIndex, raw) => onCommitEdit(raw, () => (
+    onPatch((current) => withRecomputedTotals({
+      ...current,
+      sections: (current.sections || []).map((section, si) => {
+        if (si !== sectionIndex) return section;
+        const pts = clampItemPoints(raw, section.pointsEach ?? 1);
+        return {
+          ...section,
+          pointsEach: pts,
+          pointsLabel: `${pts} PT EACH`,
+          items: section.items.map((item) => (item.isScratch ? item : { ...item, points: pts }))
+        };
+      })
+    }))
+  ));
+
   const setDirections = (directions) => onCommitEdit(directions, () => onPatch((current) => ({ ...current, directions })));
   const setTitle = (title) => onCommitEdit(title, () => onPatch((current) => ({ ...current, title })));
-
-  // + ADD QUESTION: land the new item in the last REAL section — never the
-  // scratch pad, the hidden back page, or your extra-credit part.
-  const addItem = () => onPatch((current) => {
-    let sectionList = current.sections || [];
-    const isRegular = (section) => !(section.items || []).some((item) => item.isScratch || item.isHidden);
-    const targetIndex = (() => {
-      for (let i = sectionList.length - 1; i >= 0; i -= 1) {
-        if (isRegular(sectionList[i])) return i;
-      }
-      return -1;
-    })();
-    if (targetIndex === -1) {
-      // No regular section (e.g. START BLANK or scratch-only): open a fresh part.
-      sectionList = [...sectionList, {
-        title: 'CUSTOM QUESTIONS',
-        instructions: 'Teacher-added items — hand-written or AI-rewritten.',
-        pointsEach: 2,
-        items: []
-      }];
-      return {
-        ...current,
-        sections: sectionList,
-        totalPoints: (current.totalPoints || 0) + 2
-      };
-    }
-    const target = sectionList[targetIndex];
-    const next = sectionList.map((section, si) => (
-      si === targetIndex
-        ? { ...section, items: [...section.items, { prompt: 'YOUR CUSTOM QUESTION — type over me:', lines: 2 }] }
-        : section
-    ));
-    return {
-      ...current,
-      sections: next,
-      totalPoints: (current.totalPoints || 0) + (target.pointsEach || 2)
-    };
-  });
 
   return (
     <div>
@@ -2049,7 +2109,20 @@ function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
             )}
             <div style={styles.paperSectionHead}>
               <span style={styles.paperSectionTitle}>{part.continued ? `${part.section.title} (CONT'D)` : part.section.title.toUpperCase()}</span>
-              <span style={styles.paperSectionPoints}>{`${part.section.pointsLabel || `${part.section.pointsEach} PT EACH`} · Q${part.items[0].number}–${part.items[part.items.length - 1].number}`}</span>
+              <span style={styles.paperSectionPoints}>
+                {!part.continued && (
+                  <>
+                    <EditableText
+                      value={String(part.section.pointsEach ?? 0)}
+                      onCommit={(next) => setSectionPoints(part.section.sectionIndex, next)}
+                      title="CLICK TO SET THE POINT WEIGHT FOR EVERY QUESTION IN THIS PART"
+                      minWidth="22px"
+                    />
+                    <span style={styles.paperSectionPtsNote}>{' PTS/Q · '}</span>
+                  </>
+                )}
+                <span>{`Q${part.items[0].number}–${part.items[part.items.length - 1].number}`}</span>
+              </span>
             </div>
             {!part.continued && part.section.instructions && (
               <div style={styles.paperSectionInstructions}>{part.section.instructions}</div>
@@ -2074,15 +2147,11 @@ function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
                     />
                   </span>
                   <span style={{ ...styles.paperItemPoints, ...(item.isHidden ? styles.paperItemPointsHidden : {}) }}>
-                    {doc.distribution === 'custom' ? (
-                      <EditableText
-                        value={String(item.points ?? 0)}
-                        onCommit={(next) => setItemPoints(item.sectionIndex, item.itemIndex, next)}
-                        title="CLICK TO EDIT POINTS"
-                      />
-                    ) : (
-                      `[${item.points ?? 0} pts]`
-                    )}
+                    <EditableText
+                      value={String(item.points ?? 0)}
+                      onCommit={(next) => setItemPoints(item.sectionIndex, item.itemIndex, next)}
+                      title="CLICK TO EDIT THIS QUESTION'S POINT WEIGHT"
+                    />
                   </span>
                 </div>
                 {item.isTable && (extras.observationTable || {}).columns && (
@@ -2091,11 +2160,36 @@ function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
                 {/* ONE question = ONE item: MC choices render inline on the same row chain,
                     clearly labeled as answer choices — they never read as extra questions. */}
                 {(item.options || []).length > 0 && (
-                  <div style={styles.mcOptions}>
+                  <div style={{ ...styles.mcOptions, ...(doc.answerFormat === 'circle' ? styles.mcOptionsColumn : {}) }}>
                     <span style={styles.mcOptionsLabel}>{doc.answerFormat === 'circle' ? 'ANSWER CHOICES (CIRCLE ONE) →' : 'ANSWER CHOICES (BUBBLE ONE) →'}</span>
-                    <span style={styles.mcOptionsLine}>
-                      {item.options.map((option, optionIndex) => `${String.fromCharCode(65 + optionIndex)}) ${option}`).join('   ·   ')}
-                    </span>
+                    {doc.answerFormat === 'circle' ? (
+                      <div style={styles.mcCircleColumn}>
+                        {item.options.map((option, optionIndex) => (
+                          <div key={optionIndex} style={styles.mcCircleRow}>
+                            <span style={styles.mcCircleLetter}>{`${String.fromCharCode(65 + optionIndex)}.`}</span>
+                            <span style={styles.mcCircleText}>{option}</span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div style={styles.mcBubbleStrip}>
+                        {item.options.map((option, optionIndex) => (
+                          <span key={optionIndex} style={styles.mcBubbleChip}>
+                            <span style={styles.mcBubble}>{'◯'}</span>
+                            <span style={styles.mcBubbleText}>{`${String.fromCharCode(65 + optionIndex)}. ${option}`}</span>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+                {/* T/F prints its own answer markers to circle — the type is
+                    unmistakable on the paper, same treatment for every subject. */}
+                {item.type === 'tf' && (
+                  <div style={styles.tfMarkerRow}>
+                    <span style={styles.tfMarkerLabel}>{'TRUE / FALSE (CIRCLE ONE) →'}</span>
+                    <span style={styles.tfMark}>{'◯ T'}</span>
+                    <span style={styles.tfMark}>{'◯ F'}</span>
                   </div>
                 )}
                 {!item.isTable && (item.options || []).length === 0 && (item.lines || 0) > 0 && layout !== 'problems' && Array.from({ length: item.lines }, (_, lineIndex) => (
@@ -2147,14 +2241,6 @@ function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
             <div style={styles.signatureLine}>{'DATE: ____________  COMMENTS: ______________________'}</div>
           </div>
         )}
-
-        <button
-          style={styles.addItemButton}
-          title="ADDS ONE QUESTION TO THE LAST GRADED PART — CLICK ANY QUESTION, THEN PRESS DELETE TO REMOVE IT"
-          onClick={() => { setSelected(null); addItem(); }}
-        >
-          + ADD QUESTION / ITEM
-        </button>
 
         {(doc.answerKey || []).length > 0 && (
           <details style={styles.paperKey}>
@@ -2959,6 +3045,146 @@ const styles = {
     flex: '1 1 auto',
     minWidth: 0
   },
+  // CIRCLE IN — each choice prints on its own line: A. / B. / C. / D.
+  mcOptionsColumn: {
+    alignItems: 'flex-start'
+  },
+  mcCircleColumn: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '2px',
+    fontSize: '0.68rem',
+    lineHeight: 1.7,
+    flex: '1 1 auto',
+    minWidth: 0
+  },
+  mcCircleRow: {
+    display: 'flex',
+    gap: '5px',
+    alignItems: 'baseline'
+  },
+  mcCircleLetter: {
+    fontWeight: 'bold',
+    minWidth: '16px',
+    color: '#1c1c1c'
+  },
+  mcCircleText: {
+    color: '#2b2b2b'
+  },
+  // BUBBLE IN — a classic one-row bubble strip: ◯ A ◯ B ◯ C ◯ D
+  mcBubbleStrip: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '10px',
+    fontSize: '0.68rem',
+    lineHeight: 1.7,
+    flex: '1 1 auto',
+    minWidth: 0
+  },
+  mcBubbleChip: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '3px',
+    whiteSpace: 'nowrap'
+  },
+  mcBubble: {
+    fontSize: '0.82rem',
+    color: '#1c1c1c',
+    lineHeight: 1
+  },
+  mcBubbleText: {
+    color: '#2b2b2b'
+  },
+  // T/F answer markers — circles to fill, the same on every subject paper
+  tfMarkerRow: {
+    margin: '4px 0 0 26px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px'
+  },
+  tfMarkerLabel: {
+    fontSize: '0.54rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#555',
+    border: '1px solid #bbb',
+    borderRadius: '4px',
+    padding: '1px 5px',
+    backgroundColor: 'rgba(28, 28, 28, 0.05)',
+    whiteSpace: 'nowrap'
+  },
+  tfMark: {
+    fontSize: '0.82rem',
+    color: '#1c1c1c',
+    lineHeight: 1
+  },
+
+  // SECTION ORDER — drag the paper's parts into the flow you want
+  sectionOrderBlock: {
+    marginTop: '12px',
+    border: '1px dashed #2f6f2f',
+    borderRadius: '6px',
+    backgroundColor: 'rgba(57, 255, 20, 0.04)',
+    padding: '10px'
+  },
+  sectionOrderRows: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px',
+    marginTop: '6px'
+  },
+  sectionOrderRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    padding: '5px 8px',
+    backgroundColor: '#141414',
+    border: '1px solid #2b2b2b',
+    borderRadius: '5px',
+    cursor: 'grab',
+    userSelect: 'none'
+  },
+  sectionOrderRowActive: {
+    border: '1px solid #39FF14',
+    boxShadow: '0 0 8px rgba(57, 255, 20, 0.25)'
+  },
+  sectionOrderHandle: {
+    color: '#666',
+    fontSize: '0.8rem',
+    lineHeight: 1
+  },
+  sectionOrderIndex: {
+    color: '#39FF14',
+    fontSize: '0.68rem',
+    fontWeight: 'bold',
+    minWidth: '18px'
+  },
+  sectionOrderLabel: {
+    color: '#ccc',
+    fontSize: '0.68rem',
+    letterSpacing: '1px',
+    flex: 1
+  },
+  sectionOrderCount: {
+    color: '#888',
+    fontSize: '0.62rem',
+    whiteSpace: 'nowrap'
+  },
+  sectionOrderEmpty: {
+    color: '#666',
+    fontSize: '0.64rem',
+    letterSpacing: '1px'
+  },
+  sectionOrderFooter: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '8px',
+    marginTop: '8px',
+    color: '#8a8a8a',
+    fontSize: '0.58rem',
+    letterSpacing: '0.5px'
+  },
 
   // lab observation grid
   labTable: {
@@ -3008,6 +3234,14 @@ const styles = {
   },
   paperSectionPoints: {
     fontSize: '0.6rem',
+    letterSpacing: '1px',
+    display: 'flex',
+    alignItems: 'baseline',
+    gap: '3px'
+  },
+  paperSectionPtsNote: {
+    fontSize: '0.56rem',
+    color: '#555',
     letterSpacing: '1px'
   },
   paperSectionInstructions: {
@@ -3048,21 +3282,6 @@ const styles = {
     marginLeft: '26px',
     marginRight: '30px'
   },
-  addItemButton: {
-    display: 'block',
-    margin: '14px auto 0',
-    fontFamily: '"Courier New", Courier, monospace',
-    fontSize: '0.64rem',
-    fontWeight: 'bold',
-    letterSpacing: '1px',
-    color: '#1c5c1c',
-    backgroundColor: 'rgba(57, 255, 20, 0.12)',
-    border: '1px dashed #2f6f2f',
-    borderRadius: '6px',
-    padding: '7px 14px',
-    cursor: 'pointer'
-  },
-
   scratchRow: {
     marginTop: '10px',
     display: 'flex',

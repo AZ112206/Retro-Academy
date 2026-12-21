@@ -18,6 +18,10 @@ import { screenPrompt } from '../contentFilter.js';
 
 const KIND_LABEL = { handout: 'WORKSHEET', quiz: 'QUIZ', hw: 'HOMEWORK' };
 
+// Parts can stack past VI (hidden FRQ + scratch on a 7-section paper) —
+// the drag list never prints "PART undefined".
+const ROMAN_PARTS = [...ROMAN, 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+
 const topicText = (topic, subjectKey) => String(topic || '').trim() || defaultTopicFor(subjectKey || 'general');
 
 // ---------------------------------------------------------------------------
@@ -83,7 +87,23 @@ export function buildSpecDoc({
   if (key === 'math' || key === 'chemistry' || key === 'physics') extras.formulaBox = FORMULA_BOX[key];
 
   let number = 0;
-  const sections = [];
+  const partStore = {};
+  // Every typed part lands in partStore[typeKey]; the assembly loop below
+  // then lays them out in the requested (or default) SECTION ORDER.
+  const part = (typeKey, title, pointsList, items) => {
+    if (!items.length) return;
+    const perList = items.map((item, i) => item.points ?? pointsList[i] ?? 1);
+    items.forEach((item, i) => { item.points = perList[i]; });
+    const even = perList.every((value) => value === perList[0]);
+    partStore[typeKey] = [...(partStore[typeKey] || []), {
+      typeKey,
+      label: String(title || typeKey).toUpperCase(),
+      instructions: partInstructions(typeKey, s),
+      items,
+      pointsEach: perList[0],
+      pointsLabel: even ? `${perList[0]} PT EACH` : `VARIED · ${allocatedPoints(perList)} PTS`
+    }];
+  };
 
   // AUTO (EVEN): weighted per-question distribution of the TOTAL POINTS cap;
   // CUSTOM: the per-type point-weight steppers. Rounding is exact.
@@ -100,22 +120,6 @@ export function buildSpecDoc({
 
   const pointsListFor = (type, count) => (s.distribution === 'auto' ? (auto.byType[type] || []) : Array.from({ length: count }, () => s.points[type]));
   const extraPointsFor = (typeId, count) => (s.distribution === 'auto' ? (auto.byType[typeId] || []) : Array.from({ length: count }, () => (findExtraType(typeId)?.ptsEach ?? EXTRA_DEFAULT_POINTS)));
-
-  const part = (type, title, pointsList, items) => {
-    if (!items.length) return;
-    const first = number + 1;
-    number += items.length;
-    const perList = items.map((item, i) => item.points ?? pointsList[i] ?? 1);
-    items.forEach((item, i) => { item.points = perList[i]; });
-    const even = perList.every((value) => value === perList[0]);
-    sections.push({
-      title: `PART ${ROMAN[sections.length]}: ${title} (${first}–${number})`,
-      instructions: partInstructions(type, s),
-      pointsLabel: even ? `${perList[0]} PT EACH` : `VARIED · ${allocatedPoints(perList)} PTS`,
-      pointsEach: perList[0],
-      items
-    });
-  };
 
   if (s.mc > 0) {
     part('mc', `MULTIPLE CHOICE — ANSWER ALL ${s.mc} (${s.mcChoices} CHOICES EACH)`, pointsListFor('mc', s.mc), Array.from({ length: s.mc }, (_, i) => {
@@ -198,24 +202,49 @@ export function buildSpecDoc({
 
   if (s.hiddenFrq) {
     const hiddenPrompt = (caches.hidden && caches.hidden[0]?.prompt) || `THE HIDDEN BACK-PAGE QUESTION: ${text} — the one they thought they escaped. Prove you retained it, in 5+ sentences.`;
-    number += 1;
-    sections.push({
-      title: `PART ${ROMAN[sections.length]}: HIDDEN BACK-PAGE FRQ (${number})`,
+    partStore.hidden = [{
+      typeKey: 'hidden',
+      label: 'HIDDEN BACK-PAGE FRQ',
       instructions: 'SURPRISE. It was here the whole time. Flip over responsibly.',
+      items: [{ type: 'frq', prompt: hiddenPrompt, lines: 6, points: hiddenAutoPoints, isHidden: true }],
       pointsEach: hiddenAutoPoints,
-      items: [{ type: 'frq', prompt: hiddenPrompt, lines: 6, points: hiddenAutoPoints, isHidden: true }]
-    });
+      pointsLabel: `${hiddenAutoPoints} PT EACH`
+    }];
   }
 
   if (s.scratchWork) {
-    number += 1;
-    sections.push({
-      title: `PART ${ROMAN[sections.length]}: SCRATCH WORK (${number})`,
+    partStore.scratch = [{
+      typeKey: 'scratch',
+      label: 'SCRATCH WORK',
       instructions: 'Everything else lived here. Show the chaos. Ungraded, unless the stapler judges.',
+      items: [{ prompt: 'Scratch space — not for the graded pile. Let the pencil fly.', lines: 0, isScratch: true, points: 0 }],
       pointsEach: 0,
-      items: [{ prompt: 'Scratch space — not for the graded pile. Let the pencil fly.', lines: 0, isScratch: true, points: 0 }]
-    });
+      pointsLabel: 'UNGRADED'
+    }];
   }
+
+  // SECTION ORDER — the assembled paper follows spec.sectionOrder (the drag
+  // list); every part not listed keeps its default slot, and types with a
+  // zero count never materialize.
+  const extraIds = extrasList(s).map((entry) => entry.typeId);
+  const defaultOrder = ['mc', 'tf', 'fill', ...extraIds, 'multiPart', 'frq', 'essay', 'bonus', 'hidden', 'scratch'];
+  const requested = Array.isArray(s.sectionOrder) ? s.sectionOrder.filter((key) => defaultOrder.includes(key)) : [];
+  const orderedKeys = requested.length ? [...requested, ...defaultOrder.filter((key) => !requested.includes(key))] : defaultOrder;
+
+  const sections = orderedKeys.flatMap((key) => partStore[key] || []).map((entry, index) => {
+    const count = entry.items.length;
+    const first = number + 1;
+    number += count;
+    const range = count === 1 && (entry.typeKey === 'hidden' || entry.typeKey === 'scratch') ? `${number}` : `${first}–${number}`;
+    return {
+      typeKey: entry.typeKey,
+      title: `PART ${ROMAN_PARTS[index]}: ${entry.label} (${range})`,
+      instructions: entry.instructions,
+      pointsLabel: entry.pointsLabel,
+      pointsEach: entry.pointsEach,
+      items: entry.items
+    };
+  });
 
   const directions = specDirections(s, controls);
 
