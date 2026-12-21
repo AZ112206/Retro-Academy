@@ -110,8 +110,9 @@ const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 const signedDelta = (value) => (value > 0 ? `+${Math.round(value)}` : `${Math.round(value) || '0'}`);
 
-// Okabe-Ito colorblind-safe palette. Distinct glyph cues ride along so
-// meaning never depends on hue alone ('^' sky, '~' orange, '#' blue, '%' vermilion).
+// Okabe-Ito palette — the console default (the old CB-safe toggle is gone).
+// Every meter also carries a glyph cue so meaning never rides on hue alone
+// ('^' sky, '~' orange, '#' blue, '%' vermilion).
 const CB_PALETTE = {
   sanity: '#56B4E9', // sky
   energy: '#E69F00', // orange
@@ -119,16 +120,6 @@ const CB_PALETTE = {
   dept: '#D55E00', // vermilion
   warn: '#E69F00'
 };
-const DEFAULT_PALETTE = {
-  sanity: '#39FF14',
-  energy: '#f6d365',
-  admin: '#00FFFF',
-  dept: '#ff9f43',
-  warn: '#f6d365'
-};
-function paletteOf(cbSafe) {
-  return cbSafe ? CB_PALETTE : DEFAULT_PALETTE;
-}
 
 export default function MainConsole({ facultyRoster = null, playerAvatar = null, playerDepartment = null, schoolType = null, playerGrade = null, onExit }) {
   // Setup alignment: derive the REAL schedule/rosters/classes from the Teacher
@@ -194,8 +185,6 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const [portalPosts, setPortalPosts] = useState([]);
   const [portalSubmissions, setPortalSubmissions] = useState({});
   const ignoredComplaintsRef = useRef(0); // muted complaint streak → office email
-  // Colorblind-safe (Okabe-Ito) palette toggle — color is never the only signal.
-  const [cbSafe, setCbSafe] = useState(false);
   // EMAIL — DAY 1: an empty inbox. Every email is earned by gameplay (an
   // extreme STUDIO push, wasted blank sheets, attendance/policy triggers, or
   // the Daily Bell Loop) — never seeded.
@@ -1066,18 +1055,14 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
             </button>
           </div>
           <div style={styles.statusCluster}>
-            <VitalBar label={cbSafe ? 'SANITY ^' : 'SANITY'} value={stats.sanity} color={paletteOf(cbSafe).sanity} />
-            <VitalBar label={cbSafe ? 'ENERGY ~' : 'ENERGY'} value={stats.energy} color={paletteOf(cbSafe).energy} />
-            <VitalBar label={cbSafe ? 'ADMIN #' : 'ADMIN APP.'} value={stats.adminApproval} color={paletteOf(cbSafe).admin} />
-            <VitalBar label={cbSafe ? 'DEPT %' : 'DEPT TRUST'} value={stats.deptTrust} color={paletteOf(cbSafe).dept} />
-            <div style={{ ...styles.budgetChip, borderColor: paletteOf(cbSafe).warn }}>{`BUDGET ${stats.budget}`}</div>
-            <button
-              style={{ ...styles.nextPeriodButton, background: cbSafe ? '#0072B2' : '#333', color: cbSafe ? '#fff' : '#bbb', boxShadow: 'none' }}
-              title="COLORBLIND-SAFE PALETTE (OKABE-ITO) — COLOR GAINS SYMBOL CUES"
-              onClick={() => setCbSafe((current) => !current)}
-            >
-              {cbSafe ? 'CB-SAFE ON' : 'CB-SAFE'}
-            </button>
+            {/* Okabe-Ito colorblind-safe palette is the console default: every meter
+                also carries a glyph cue so meaning never rides on hue alone
+                ('^' sky, '~' orange, '#' blue, '%' vermilion). */}
+            <VitalBar label="SANITY ^" value={stats.sanity} color={CB_PALETTE.sanity} />
+            <VitalBar label="ENERGY ~" value={stats.energy} color={CB_PALETTE.energy} />
+            <VitalBar label="ADMIN #" value={stats.adminApproval} color={CB_PALETTE.admin} />
+            <VitalBar label="DEPT %" value={stats.deptTrust} color={CB_PALETTE.dept} />
+            <div style={{ ...styles.budgetChip, borderColor: CB_PALETTE.warn }}>{`BUDGET ${stats.budget}`}</div>
           </div>
           {onExit && (
             <button style={styles.exitButton} onClick={onExit}>EXIT</button>
@@ -1103,13 +1088,13 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                   {app.available ? 'OPEN' : 'SOON'}
                 </span>
                 {app.key === 'email' && unreadCount > 0 && (
-                  <span style={{ ...styles.dockBadge, ...(cbSafe ? { backgroundColor: '#0072B2' } : {}) }}>{unreadCount}</span>
+                  <span style={{ ...styles.dockBadge, backgroundColor: '#0072B2' }}>{unreadCount}</span>
                 )}
                 {app.key === 'attendance' && attendancePending && activeApp !== 'attendance' && (
                   <span style={styles.dockDot} />
                 )}
                 {app.key === 'portal' && portalNotice > 0 && (
-                  <span style={{ ...styles.dockBadge, ...(cbSafe ? { backgroundColor: '#E69F00', color: '#161616' } : { backgroundColor: '#f6d365', color: '#1a1608' }) }}>{portalNotice}</span>
+                  <span style={{ ...styles.dockBadge, backgroundColor: '#E69F00', color: '#161616' }}>{portalNotice}</span>
                 )}
               </button>
             ))}
