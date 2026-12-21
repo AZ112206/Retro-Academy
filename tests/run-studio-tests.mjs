@@ -20,6 +20,11 @@ import {
   estimateCategory, wasteEmailTrigger,
   HANDOUT_SPEC_DEFAULTS, HW_SPEC_DEFAULTS, SLIDES_SPEC_DEFAULTS, WASTE_LEVELS
 } from '../src/Game play/High School game play/Main console/studio/costMeter.js';
+import {
+  STATUS, buildStudentComments, buildPost, assignmentPostBody, reminderPostBody,
+  simulateSubmissions, summarizeStatuses, autoGradeScores, lateExcuse,
+  blankUpload, aiFlag, countUnreadComplaints
+} from '../src/Game play/High School game play/Main console/portal/portalData.js';
 
 let passed = 0;
 let failed = 0;
@@ -542,6 +547,103 @@ test('slidesDoc: decks honor slide count, text rules and prop styles', () => {
   assert.ok(silent.slides.every((slide) => !slide.title && !slide.caption), 'zero text = pure improv');
   const titled = buildSlidesDoc({ topic: 'fractions', spec: { ...SLIDES_SPEC_DEFAULTS, slideCount: 2, textAllowed: 'title' } });
   assert.ok(titled.slides.every((slide) => slide.title && !slide.caption));
+});
+
+// ---------------------------------------------------------------------------
+// PORTAL (LMS): comments, submissions, anomalies, auto-grading
+// ---------------------------------------------------------------------------
+
+const fakeStudents = [
+  { id: 's1', name: 'Al Ex Smith', trait: 'Overachiever', grades: 94, behavior: 90, attendance: 95 },
+  { id: 's2', name: 'Sam Dan Chen', trait: 'Slacker', grades: 52, behavior: 50, attendance: 65 },
+  { id: 's3', name: 'Jor Ler Davis', trait: 'Average Joe', grades: 76, behavior: 70, attendance: 80 }
+];
+
+test('portal: stream posts get 2–4 student comments, complaint kinds tagged', () => {
+  for (let i = 0; i < 6; i += 1) {
+    const comments = buildStudentComments({ students: fakeStudents, panic: 'HIGH', submission: 'digital', brokenLink: true });
+    assert.ok(comments.length >= 2 && comments.length <= 4);
+    comments.forEach((comment) => {
+      assert.ok(['due', 'brokenLink', 'extension', 'panic', 'digital', 'paper', 'general', 'easy'].includes(comment.kind));
+      if (comment.kind === 'brokenLink' || comment.kind === 'extension') assert.ok(comment.complaint);
+    });
+    const panicish = buildStudentComments({ students: fakeStudents, panic: 'HIGH' });
+    assert.ok(panicish.some((comment) => comment.kind === 'panic' || comment.kind === 'due'), 'high panic breeds panic');
+  }
+});
+
+test('portal: simulated submissions react to panic + digital (missing/flags)', () => {
+  let calmMissing = 0;
+  let doomMissing = 0;
+  for (let i = 0; i < 40; i += 1) {
+    const calm = simulateSubmissions({ students: fakeStudents, assignmentTitle: 'Q', panic: 'LOW', digital: false });
+    const doom = simulateSubmissions({ students: fakeStudents, assignmentTitle: 'EXAM', panic: 'CRITICAL', digital: true });
+    calmMissing += Object.values(calm).filter((s) => s.status === STATUS.MISSING).length;
+    doomMissing += Object.values(doom).filter((s) => s.status === STATUS.MISSING).length;
+  }
+  assert.ok(doomMissing > calmMissing, 'a critical-panic exam loses more students');
+  // flags are overwhelmingly a digital affliction
+  let digitalFlags = 0;
+  let paperFlags = 0;
+  for (let i = 0; i < 30; i += 1) {
+    digitalFlags += Object.values(simulateSubmissions({ students: fakeStudents, panic: 'HIGH', digital: true })).filter((s) => s.status === STATUS.FLAGGED).length;
+    paperFlags += Object.values(simulateSubmissions({ students: fakeStudents, panic: 'HIGH', digital: false })).filter((s) => s.status === STATUS.FLAGGED).length;
+  }
+  assert.ok(digitalFlags > paperFlags, 'digital submissions attract the cheating flags');
+});
+
+test('portal: anomaly generators are shaped (flags, excuses, uploads)', () => {
+  for (let i = 0; i < 8; i += 1) {
+    const flag = aiFlag();
+    assert.ok(['essay_final.docx', 'short_answer.docx', 'homework_set.pdf', 'lab_report.docx'].includes(flag.fileName));
+    assert.ok(flag.similarity >= 0.8);
+    const blank = blankUpload();
+    assert.ok(blank.note.length > 10);
+    const excuse = lateExcuse('HW 3');
+    assert.ok(excuse.note.includes('HW 3') || excuse.note.length > 20);
+  }
+});
+
+test('portal: auto-grade respects completion mode, late penalties and skips flagged', () => {
+  const statuses = {
+    s1: { status: STATUS.TURNED_IN, score: null, flag: null },
+    s2: { status: STATUS.LATE, score: null, flag: null },
+    s3: { status: STATUS.FLAGGED, score: null, flag: aiFlag() }
+  };
+  const full = autoGradeScores({ students: fakeStudents, statuses, expectedAvg: 78, gradingMode: 'full', deductLate: 10 });
+  assert.ok(Number.isFinite(full.s1), 'a clean turn-in gets a score');
+  assert.equal(full.s3, undefined, 'flagged work waits for the teacher');
+  assert.ok(full.s2 >= 0 && full.s2 <= 100, 'late student gets a clamped score');
+  const completion = autoGradeScores({ students: fakeStudents, statuses, gradingMode: 'completion' });
+  assert.equal(completion.s2, 90, 'completion-check = 100, minus the 10% late penalty');
+});
+
+test('portal: summary counts and unread complaint math', () => {
+  const counts = summarizeStatuses({
+    a: { status: STATUS.TURNED_IN },
+    b: { status: STATUS.LATE },
+    c: { status: STATUS.MISSING },
+    d: { status: STATUS.FLAGGED, flag: aiFlag(), reviewed: false },
+    e: { status: STATUS.FLAGGED, flag: blankUpload(), reviewed: true },
+    f: { status: STATUS.EXCUSED }
+  });
+  assert.equal(counts.turnedIn, 1);
+  assert.equal(counts.late, 1);
+  assert.equal(counts.missing, 1);
+  assert.equal(counts.unresolvedFlags, 1);
+  const posts = [
+    { comments: [{ complaint: 'brokenLink', resolved: false }, { complaint: null, resolved: false }, { complaint: 'extension', resolved: true }] },
+    { comments: [] }
+  ];
+  assert.equal(countUnreadComplaints(posts), 1);
+});
+
+test('portal: post builders shape assignment + reminder posts', () => {
+  const post = buildPost({ kind: 'assignment', title: 'QUIZ', meta: { period: 2, dueLabel: 'Day 2', points: 20, submission: 'paper', panic: 'MOD' } });
+  post.body = assignmentPostBody({ title: 'QUIZ', kindLabel: 'ASSIGNMENT', dueLabel: 'Day 2', points: 20 });
+  assert.ok(post.title);
+  assert.ok(post.body.includes('QUIZ') && post.body.includes('20 points'));
+  assert.equal(reminderPostBody('HW 4').includes('REMINDER'), true);
 });
 
 // ---------------------------------------------------------------------------

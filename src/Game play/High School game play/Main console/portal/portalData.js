@@ -87,8 +87,11 @@ export function buildStudentComments({ students, panic = 'LOW', submission = 'pa
 
   const poolCopy = [...pool];
   const comments = [];
+  const guaranteed = (panic === 'HIGH' || panic === 'CRITICAL') ? 'panic' : null;
   for (let i = 0; i < count; i += 1) {
-    const key = poolCopy.length ? poolCopy.splice(Math.floor(Math.random() * poolCopy.length), 1)[0] : pick(Object.keys(COMMENT_POOLS));
+    let key;
+    if (guaranteed && i === 0) key = guaranteed;
+    else key = poolCopy.length ? poolCopy.splice(Math.floor(Math.random() * poolCopy.length), 1)[0] : pick(Object.keys(COMMENT_POOLS));
     const student = students && students.length ? pick(students) : null;
     comments.push({
       id: `cmt_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}_${i}`,
