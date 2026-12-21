@@ -1,0 +1,671 @@
+// InboxTab.jsx — App #1: self-contained retro email client (3-pane).
+
+import { useMemo, useState } from 'react';
+
+const FOLDERS = [
+  { key: 'inbox', label: 'Inbox' },
+  { key: 'sent', label: 'Sent' },
+  { key: 'flagged', label: 'Flagged / Urgent' },
+  { key: 'archive', label: 'Archive' }
+];
+
+const CATEGORIES = ['All', 'Admin', 'Department', 'Counselor', 'Union'];
+
+const TONE_PRESETS = {
+  'Supportive': 'Thanks for flagging this — I want to help make it work. Give me until end of day to sort out the details and I will get back to you.',
+  'Strict / By the Book': 'I reviewed the policy and I am doing exactly what the handbook says. Nothing more, nothing less.',
+  'Defer to Later': 'Understood. This week is a wall-to-wall mess — let us revisit this next week when things calm down.',
+  'Push Back': 'I hear you, but I have to push back. What you are asking for is not in my contract, and I am not taking it on.'
+};
+
+export default function InboxTab({
+  threads,
+  onReply,
+  onSimulate,
+  onOpenThread,
+  onToggleFlag,
+  onToggleArchive,
+  statEffectKeys = []
+}) {
+  const [folder, setFolder] = useState('inbox');
+  const [category, setCategory] = useState('All');
+  const [selectedId, setSelectedId] = useState(threads[0]?.id || null);
+  const [draft, setDraft] = useState('');
+  const [appliedTone, setAppliedTone] = useState(null);
+
+  const unreadCount = useMemo(
+    () => threads.filter((thread) => thread.unread && !thread.archived).length,
+    [threads]
+  );
+
+  const visibleThreads = useMemo(() => {
+    return threads.filter((thread) => {
+      if (folder === 'archive' && !thread.archived) return false;
+      if (folder !== 'archive' && thread.archived) return false;
+      if (folder === 'sent' && !thread.messages.some((m) => m.from === 'player')) return false;
+      if (folder === 'flagged' && !(thread.urgency === 'high' || thread.flagged)) return false;
+      if (category !== 'All' && thread.category !== category) return false;
+      return true;
+    });
+  }, [threads, folder, category]);
+
+  const selected = useMemo(
+    () => threads.find((thread) => thread.id === selectedId) || visibleThreads[0] || null,
+    [threads, selectedId, visibleThreads]
+  );
+
+  const handleSelect = (threadId) => {
+    setSelectedId(threadId);
+    const thread = threads.find((item) => item.id === threadId);
+    if (thread?.unread) onOpenThread?.(threadId);
+  };
+
+  const sendReply = () => {
+    if (!selected || selected.waiting || !draft.trim()) return;
+    const tone = appliedTone || 'Supportive';
+    onReply?.(selected.id, draft.trim(), tone);
+    setDraft('');
+    setAppliedTone(null);
+  };
+
+  const applyTone = (tone) => {
+    setAppliedTone(tone);
+    if (!draft.trim()) setDraft(TONE_PRESETS[tone]);
+  };
+
+  return (
+    <div style={styles.client}>
+      {/* Left sidebar */}
+      <div style={styles.sidebar}>
+        <div style={styles.sectionLabel}>FOLDERS</div>
+        {FOLDERS.map((entry) => (
+          <button
+            key={entry.key}
+            style={{ ...styles.folderButton, ...(folder === entry.key ? styles.folderActive : {}) }}
+            onClick={() => { setFolder(entry.key); setAppliedTone(null); }}
+          >
+            <span>{entry.label}</span>
+            {entry.key === 'inbox' && unreadCount > 0 && (
+              <span style={styles.folderBadge}>{unreadCount}</span>
+            )}
+          </button>
+        ))}
+
+        <div style={{ ...styles.sectionLabel, marginTop: '16px' }}>CATEGORY</div>
+        <div style={styles.tagWrap}>
+          {CATEGORIES.map((tag) => (
+            <button
+              key={tag}
+              style={{ ...styles.tag, ...(category === tag ? styles.tagActive : {}) }}
+              onClick={() => setCategory(tag)}
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+
+        <button style={styles.simulateButton} onClick={() => onSimulate?.()}>
+          + SIMULATE INCOMING
+        </button>
+      </div>
+
+      {/* Middle pane: thread list */}
+      <div style={styles.threadList}>
+        <div style={styles.paneTitle}>
+          {FOLDERS.find((f) => f.key === folder)?.label || 'Inbox'}
+          <span style={styles.paneCount}>{visibleThreads.length}</span>
+        </div>
+        {visibleThreads.map((thread) => (
+          <button
+            key={thread.id}
+            style={{
+              ...styles.threadCard,
+              ...(selected?.id === thread.id ? styles.threadCardActive : {})
+            }}
+            onClick={() => handleSelect(thread.id)}
+          >
+            <div style={styles.threadTop}>
+              {thread.unread && <span style={styles.unreadDot} />}
+              <span style={styles.senderName}>{thread.senderName}</span>
+              {thread.urgency === 'high' && <span style={styles.urgentBadge}>&#9873; URGENT</span>}
+              {thread.flagged && <span style={styles.flagBadge}>&#9733;</span>}
+            </div>
+            <div style={styles.threadRoleBadge}>{thread.category} · {thread.senderRole}</div>
+            <div style={styles.threadSubject}>{thread.subject}</div>
+            <div style={styles.threadTs}>{thread.messages[thread.messages.length - 1]?.ts}</div>
+          </button>
+        ))}
+        {visibleThreads.length === 0 && (
+          <div style={styles.emptyPane}>NOTHING HERE</div>
+        )}
+      </div>
+
+      {/* Right pane: conversation */}
+      <div style={styles.conversation}>
+        {!selected ? (
+          <div style={styles.emptyPane}>SELECT A THREAD</div>
+        ) : (
+          <>
+            <div style={styles.convHeader}>
+              <div>
+                <div style={styles.convSender}>{selected.senderName}</div>
+                <div style={styles.convRole}>{selected.senderRole}{selected.senderCourse ? ` — ${selected.senderCourse}` : ''}</div>
+              </div>
+              <div style={styles.convHeaderActions}>
+                <button
+                  style={styles.headerButton}
+                  onClick={() => onToggleFlag?.(selected.id)}
+                >
+                  {selected.flagged ? '&#9733; FLAGGED' : '&#9734; FLAG'}
+                </button>
+                <button
+                  style={styles.headerButton}
+                  onClick={() => onToggleArchive?.(selected.id)}
+                >
+                  {selected.archived ? 'UNARCHIVE' : 'ARCHIVE'}
+                </button>
+              </div>
+            </div>
+
+            <div style={styles.tagChips}>
+              <span style={styles.chip}>{selected.category}</span>
+              <span style={{ ...styles.chip, ...(selected.urgency === 'high' ? styles.chipUrgent : {}) }}>
+                {selected.urgency === 'high' ? 'URGENT' : 'NORMAL'}
+              </span>
+              {selected.resolved && <span style={styles.chipResolved}>RESOLVED &#10003;</span>}
+            </div>
+
+            <div style={styles.messages}>
+              <div style={styles.convSubject}>RE: {selected.subject}</div>
+              {selected.messages.map((message, index) => (
+                <div key={index}>
+                  <div style={message.from === 'player' ? styles.bubblePlayer : styles.bubbleThem}>
+                    <div style={message.from === 'player' ? styles.bubbleMetaPlayer : styles.bubbleMetaThem}>
+                      {message.from === 'player' ? `YOU${message.tone ? ` · ${message.tone}` : ''}` : selected.senderName}
+                      <span style={styles.bubbleTs}>{message.ts}</span>
+                    </div>
+                    <div style={styles.bubbleBody}>{message.body}</div>
+                    {message.statEffects && <StatEffectsStrip effects={message.statEffects} keys={statEffectKeys} sentiment={message.sentiment} />}
+                    {message.resolvedThread && <div style={styles.resolvedStrip}>THREAD RESOLVED &#10003;</div>}
+                  </div>
+                </div>
+              ))}
+              {selected.waiting && (
+                <div style={styles.waiting}>
+                  <span style={styles.waitingDot}>&#9679;</span> WAITING FOR REPLY...
+                </div>
+              )}
+            </div>
+
+            <div style={styles.composer}>
+              <div style={styles.toneRow}>
+                {Object.keys(TONE_PRESETS).map((tone) => (
+                  <button
+                    key={tone}
+                    style={{ ...styles.toneChip, ...(appliedTone === tone ? styles.toneChipActive : {}) }}
+                    onClick={() => applyTone(tone)}
+                  >
+                    {tone}
+                  </button>
+                ))}
+              </div>
+              <textarea
+                style={styles.composerInput}
+                value={draft}
+                placeholder="Type your reply..."
+                onChange={(event) => setDraft(event.target.value)}
+                disabled={selected.waiting}
+              />
+              <button
+                style={{
+                  ...styles.sendButton,
+                  ...(selected.waiting || !draft.trim() ? styles.sendDisabled : {})
+                }}
+                disabled={selected.waiting || !draft.trim()}
+                onClick={sendReply}
+              >
+                {selected.waiting ? 'WAITING FOR REPLY...' : `SEND REPLY${appliedTone ? ` (${appliedTone})` : ''}`}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function StatEffectsStrip({ effects, keys, sentiment }) {
+  const deltas = keys
+    .map(([key, label]) => {
+      const value = effects?.[key] || 0;
+      if (!value) return null;
+      const formatted = key === 'budget' ? `${value > 0 ? '+' : '-'}$${Math.abs(value)}` : `${value > 0 ? '+' : ''}${value}`;
+      return `${label} ${formatted}`;
+    })
+    .filter(Boolean);
+  if (!deltas.length && !sentiment) return null;
+
+  const sentimentLabel = sentiment === 'positive' ? 'WARM RESPONSE' : sentiment === 'negative' ? 'COLD RESPONSE' : 'NEUTRAL';
+  return (
+    <div style={styles.effectsStrip}>
+      <span style={styles.effectsSentiment}>{sentimentLabel}</span>
+      {deltas.map((delta) => (
+        <span
+          key={delta}
+          style={{ ...styles.effectChip, ...(delta.includes('-') ? styles.effectNegative : {}) }}
+        >
+          {delta.replace('$-', '-$')}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+const styles = {
+  client: {
+    flex: 1,
+    minWidth: 0,
+    display: 'flex',
+    fontFamily: '"Courier New", Courier, monospace',
+    backgroundColor: '#101010'
+  },
+  sidebar: {
+    width: '190px',
+    flexShrink: 0,
+    padding: '14px 10px',
+    backgroundColor: '#0e0e0e',
+    borderRight: '2px solid #252525',
+    display: 'flex',
+    flexDirection: 'column'
+  },
+  sectionLabel: {
+    color: '#5e5e5e',
+    fontSize: '0.62rem',
+    letterSpacing: '2px',
+    margin: '0 0 6px 4px'
+  },
+  folderButton: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    fontFamily: 'inherit',
+    textAlign: 'left',
+    color: '#9acb92',
+    fontSize: '0.8rem',
+    letterSpacing: '0.5px',
+    backgroundColor: 'transparent',
+    border: '1px solid transparent',
+    borderRadius: '6px',
+    padding: '8px 10px',
+    cursor: 'pointer'
+  },
+  folderActive: {
+    border: '1px solid #39FF14',
+    backgroundColor: '#141a14',
+    color: '#39FF14',
+    boxShadow: '0 0 8px rgba(57, 255, 20, 0.15)'
+  },
+  folderBadge: {
+    backgroundColor: '#ff5a5a',
+    color: '#fff',
+    borderRadius: '999px',
+    minWidth: '18px',
+    textAlign: 'center',
+    fontSize: '0.66rem',
+    fontWeight: 'bold',
+    padding: '1px 5px'
+  },
+  tagWrap: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '5px'
+  },
+  tag: {
+    fontFamily: 'inherit',
+    fontSize: '0.66rem',
+    letterSpacing: '0.5px',
+    color: '#888',
+    backgroundColor: '#141414',
+    border: '1px solid #2b2b2b',
+    borderRadius: '999px',
+    padding: '4px 9px',
+    cursor: 'pointer'
+  },
+  tagActive: {
+    color: '#00FFFF',
+    borderColor: '#006666',
+    backgroundColor: '#0c1a1a'
+  },
+  simulateButton: {
+    marginTop: 'auto',
+    fontFamily: 'inherit',
+    color: '#f6d365',
+    backgroundColor: '#1a1608',
+    border: '1px dashed #f6d365',
+    borderRadius: '6px',
+    padding: '10px 8px',
+    fontSize: '0.7rem',
+    letterSpacing: '1px',
+    cursor: 'pointer'
+  },
+  threadList: {
+    width: '270px',
+    flexShrink: 0,
+    overflowY: 'auto',
+    borderRight: '2px solid #252525',
+    backgroundColor: '#111'
+  },
+  paneTitle: {
+    position: 'sticky',
+    top: 0,
+    backgroundColor: '#111',
+    color: '#39FF14',
+    fontSize: '0.7rem',
+    letterSpacing: '2px',
+    padding: '10px 12px',
+    borderBottom: '1px solid #222',
+    zIndex: 1
+  },
+  paneCount: {
+    float: 'right',
+    color: '#555'
+  },
+  threadCard: {
+    width: '100%',
+    textAlign: 'left',
+    fontFamily: 'inherit',
+    backgroundColor: 'transparent',
+    color: '#bbb',
+    border: 'none',
+    borderBottom: '1px solid #1d1d1d',
+    padding: '10px 12px',
+    cursor: 'pointer',
+    display: 'block'
+  },
+  threadCardActive: {
+    backgroundColor: '#161f16'
+  },
+  threadTop: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '7px'
+  },
+  unreadDot: {
+    width: '8px',
+    height: '8px',
+    borderRadius: '50%',
+    backgroundColor: '#39FF14',
+    boxShadow: '0 0 6px #39FF14',
+    flexShrink: 0
+  },
+  senderName: {
+    color: '#f5f1dd',
+    fontSize: '0.82rem',
+    fontWeight: 'bold'
+  },
+  urgentBadge: {
+    color: '#ff9f43',
+    fontSize: '0.6rem',
+    letterSpacing: '1px',
+    border: '1px solid #7a4a1d',
+    borderRadius: '4px',
+    padding: '1px 5px'
+  },
+  flagBadge: {
+    color: '#f6d365',
+    fontSize: '0.8rem'
+  },
+  threadRoleBadge: {
+    color: '#6f7f6f',
+    fontSize: '0.62rem',
+    letterSpacing: '0.5px',
+    margin: '3px 0'
+  },
+  threadSubject: {
+    color: '#bbb',
+    fontSize: '0.76rem',
+    textOverflow: 'ellipsis',
+    overflow: 'hidden',
+    whiteSpace: 'nowrap'
+  },
+  threadTs: {
+    color: '#555',
+    fontSize: '0.62rem',
+    marginTop: '2px'
+  },
+  emptyPane: {
+    flex: 1,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: '#333',
+    letterSpacing: '2px',
+    fontSize: '0.9rem'
+  },
+  conversation: {
+    flex: 1,
+    minWidth: 0,
+    display: 'flex',
+    flexDirection: 'column'
+  },
+  convHeader: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: '10px',
+    padding: '12px 16px',
+    borderBottom: '2px solid #252525',
+    backgroundColor: '#131313'
+  },
+  convSender: {
+    color: '#f5f1dd',
+    fontWeight: 'bold',
+    fontSize: '0.95rem'
+  },
+  convRole: {
+    color: '#777',
+    fontSize: '0.68rem',
+    letterSpacing: '0.5px'
+  },
+  convHeaderActions: {
+    display: 'flex',
+    gap: '8px'
+  },
+  headerButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.66rem',
+    letterSpacing: '1px',
+    color: '#9acb92',
+    backgroundColor: '#12140f',
+    border: '1px solid #2b3524',
+    borderRadius: '6px',
+    padding: '6px 10px',
+    cursor: 'pointer'
+  },
+  tagChips: {
+    display: 'flex',
+    gap: '6px',
+    padding: '8px 16px',
+    borderBottom: '1px solid #1e1e1e',
+    backgroundColor: '#0f0f0f'
+  },
+  chip: {
+    color: '#8a8a8a',
+    fontSize: '0.62rem',
+    letterSpacing: '1px',
+    border: '1px solid #2b2b2b',
+    borderRadius: '999px',
+    padding: '3px 9px',
+    backgroundColor: '#141414'
+  },
+  chipUrgent: {
+    color: '#ff9f43',
+    borderColor: '#7a4a1d'
+  },
+  chipResolved: {
+    color: '#39FF14',
+    borderColor: '#2f6f2f'
+  },
+  messages: {
+    flex: 1,
+    overflowY: 'auto',
+    padding: '14px 16px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '10px',
+    backgroundColor: '#0d0d0d'
+  },
+  convSubject: {
+    color: '#f6d365',
+    fontSize: '0.8rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px'
+  },
+  bubbleThem: {
+    alignSelf: 'flex-start',
+    maxWidth: '85%',
+    backgroundColor: '#151a15',
+    border: '1px solid #2f4a2f',
+    borderRadius: '10px 10px 10px 2px',
+    padding: '10px 12px'
+  },
+  bubblePlayer: {
+    alignSelf: 'flex-end',
+    maxWidth: '85%',
+    backgroundColor: '#141a1f',
+    border: '1px solid #1d4a55',
+    borderRadius: '10px 10px 2px 10px',
+    padding: '10px 12px'
+  },
+  bubbleMetaThem: {
+    color: '#39FF14',
+    fontSize: '0.66rem',
+    letterSpacing: '1px',
+    marginBottom: '5px'
+  },
+  bubbleMetaPlayer: {
+    color: '#00FFFF',
+    fontSize: '0.66rem',
+    letterSpacing: '1px',
+    marginBottom: '5px',
+    textAlign: 'right'
+  },
+  bubbleTs: {
+    color: '#555',
+    marginLeft: '8px'
+  },
+  bubbleBody: {
+    color: '#ddd',
+    fontSize: '0.82rem',
+    lineHeight: 1.55,
+    whiteSpace: 'pre-wrap'
+  },
+  effectsStrip: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '6px',
+    alignItems: 'center',
+    marginTop: '8px'
+  },
+  effectsSentiment: {
+    color: '#666',
+    fontSize: '0.6rem',
+    letterSpacing: '1px'
+  },
+  effectChip: {
+    color: '#9acb92',
+    fontSize: '0.66rem',
+    border: '1px solid #2f6f2f',
+    borderRadius: '4px',
+    padding: '2px 7px',
+    backgroundColor: '#0f140f'
+  },
+  effectNegative: {
+    color: '#ff9f9f',
+    borderColor: '#6f2f2f',
+    backgroundColor: '#140c0c'
+  },
+  resolvedStrip: {
+    marginTop: '6px',
+    color: '#39FF14',
+    fontSize: '0.64rem',
+    letterSpacing: '1px'
+  },
+  waiting: {
+    alignSelf: 'flex-start',
+    color: '#f6d365',
+    fontSize: '0.72rem',
+    letterSpacing: '2px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    padding: '8px 0'
+  },
+  waitingDot: {
+    animation: 'blink 1s steps(2, start) infinite',
+    color: '#f6d365'
+  },
+  composer: {
+    borderTop: '2px solid #252525',
+    backgroundColor: '#131313',
+    padding: '10px 16px 14px'
+  },
+  toneRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '6px',
+    marginBottom: '8px'
+  },
+  toneChip: {
+    fontFamily: 'inherit',
+    fontSize: '0.64rem',
+    letterSpacing: '0.5px',
+    color: '#9acb92',
+    backgroundColor: '#12140f',
+    border: '1px solid #2b3524',
+    borderRadius: '999px',
+    padding: '4px 10px',
+    cursor: 'pointer'
+  },
+  toneChipActive: {
+    color: '#39FF14',
+    borderColor: '#39FF14',
+    backgroundColor: '#141a14',
+    boxShadow: '0 0 8px rgba(57, 255, 20, 0.2)'
+  },
+  composerInput: {
+    width: '100%',
+    boxSizing: 'border-box',
+    minHeight: '64px',
+    resize: 'vertical',
+    backgroundColor: '#0d0d0d',
+    color: '#f5f1dd',
+    border: '1px solid #2b2b2b',
+    borderRadius: '8px',
+    padding: '10px 12px',
+    fontFamily: 'inherit',
+    fontSize: '0.82rem',
+    lineHeight: 1.5
+  },
+  sendButton: {
+    marginTop: '8px',
+    fontFamily: 'inherit',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    fontSize: '0.76rem',
+    color: '#000',
+    backgroundColor: '#39FF14',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '10px 20px',
+    cursor: 'pointer',
+    boxShadow: '0 3px #24a10e',
+    float: 'right'
+  },
+  sendDisabled: {
+    backgroundColor: '#333',
+    color: '#777',
+    boxShadow: 'none',
+    cursor: 'not-allowed'
+  }
+};

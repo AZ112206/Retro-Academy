@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import MainConsole from '../../Game play/High School game play/Main console/Main console.jsx';
 import SchoolTypeStep from './1. SchoolTypeStep.jsx';
 import GradeConfigStep from './2. GradeConfigStep.jsx';
 import ElementarySchoolScheduleStep from './3a. ElementarySchoolScheduleStep.jsx';
@@ -468,51 +469,16 @@ export default function TeacherDashboard({ onExit, initialData = null, onStateCh
     const isLoadComplete = clampedLoadIndex >= WORLD_LOADING_STEPS.length - 1;
 
     if (isLoadComplete) {
+      // Setup complete — land directly in the retro desktop console.
       return (
-        <div style={{ ...retroStyles.setupBox, maxWidth: '920px', minHeight: '680px', justifyContent: 'center', gap: '18px' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', textAlign: 'center' }}>
-            <h2 style={{ ...retroStyles.heading, marginBottom: 0 }}>WORLD READY</h2>
-            <p style={{ ...retroStyles.subtitle, marginBottom: 0 }}>
-              {schoolType || 'School'} world loaded. In-game exploration is coming soon — the overworld stops here for now.
-            </p>
-          </div>
-
-          <div style={{ width: '100%', maxWidth: '720px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
-            <div style={{ backgroundColor: '#141414', border: '1px solid #252525', borderRadius: '6px', padding: '10px 12px' }}>
-              <div style={{ color: '#39FF14', fontSize: '0.72rem', letterSpacing: '0.5px' }}>FACULTY</div>
-              <div style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 'bold' }}>{totalStaff}</div>
-            </div>
-            <div style={{ backgroundColor: '#141414', border: '1px solid #252525', borderRadius: '6px', padding: '10px 12px' }}>
-              <div style={{ color: '#39FF14', fontSize: '0.72rem', letterSpacing: '0.5px' }}>STUDENTS</div>
-              <div style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 'bold' }}>{totalStudents}</div>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
-            <button
-              onClick={() => setStep('SCHOOL_DIRECTORY')}
-              style={{
-                backgroundColor: '#101010', color: '#f5f1dd', border: '1px solid #2b2b2b',
-                borderRadius: '6px', padding: '10px 22px', cursor: 'pointer',
-                fontFamily: '"Courier New", Courier, monospace', letterSpacing: '1px',
-                fontWeight: 'bold', fontSize: '0.85rem'
-              }}
-            >
-              BACK TO DIRECTORY
-            </button>
-            <button
-              onClick={onExit}
-              style={{
-                backgroundColor: '#101010', color: '#39FF14', border: '1px solid #39FF14',
-                borderRadius: '6px', padding: '10px 22px', cursor: 'pointer',
-                fontFamily: '"Courier New", Courier, monospace', letterSpacing: '1px',
-                fontWeight: 'bold', fontSize: '0.85rem'
-              }}
-            >
-              EXIT
-            </button>
-          </div>
-        </div>
+        <MainConsole
+          schoolType={schoolType}
+          facultyRoster={schoolDirectoryData?.roster || null}
+          playerAvatar={teacherProfile}
+          playerDepartment={highSchoolDept || selectedClass || null}
+          playerGrade={schoolType === 'Middle' ? middleGrade : (elementaryGrade ?? null)}
+          onExit={onExit}
+        />
       );
     }
 
