@@ -1575,7 +1575,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
                   ))}
                   <button style={styles.notepadTabAdd} title="ADD A NEW TAB" onClick={addNotepadTab}>+ TAB</button>
                 </div>
-                {notepadTabs.length >= 0 && (
+                {(
                   <input
                     style={styles.notepadTabNameInput}
                     value={notepadTab === 0 ? notepadName : (notepadTabs[notepadTab - 1] ? notepadTabs[notepadTab - 1].name : '')}
