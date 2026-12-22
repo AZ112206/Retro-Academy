@@ -18,8 +18,13 @@ import {
   buildStudentComments, buildPost, assignmentPostBody, reminderPostBody,
   simulateSubmissions, countUnreadComplaints
 } from './portal/portalData.js';
+import { buildDayTimeline, resolveTimeline, tickMsFor } from './Classroom/liveClock.js';
+import { isAnnounced, blindsidedReaction, announcedReaction, applyMeters } from './Classroom/perception.js';
+import { handOutPlan } from './Classroom/handOutPlan.js';
+import ClassroomLive from './Classroom/ClassroomLive.jsx';
 
 const APPS = [
+  { key: 'classroom', label: 'CLASSROOM', sub: 'BEV Live', available: true },
   { key: 'email', label: 'EMAIL', sub: 'Inbox', available: true },
   { key: 'attendance', label: 'ATTENDANCE', sub: 'Rosters', available: true },
   { key: 'gradebook', label: 'GRADEBOOK', sub: 'Grades', available: true },
@@ -72,8 +77,8 @@ function buildColleaguePool({ facultyRoster, playerAvatar, playerDepartment, sch
 const makeId = (prefix) => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 const messageTs = (messageCount, day) => `P${(messageCount % 8) + 1} · Day ${day}`;
 
-// A day = 8 periods; 5 school days per week, 2 weeks per quarter.
-const DAY_PERIODS = 8;
+// A day = the shared live block schedule (see Classroom/liveClock.js);
+// 5 school days per week, 2 weeks per quarter.
 const DAYS_PER_QUARTER = 10;
 
 function nextClock(clock) {
@@ -160,6 +165,24 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const [stats, setStats] = useState(INITIAL_STATS);
   // Playable clock — advances period by period, day by day.
   const [clock, setClock] = useState(CLOCK);
+  // SHARED LIVE CLOCK: one sim minute per tick (PAUSE freezes; 2x halves the
+  // tick). The block schedule (liveClock.js) maps the minute onto the real
+  // day, so the wall clock, period and bell phases drive RETRO-OS + the BEV
+  // Classroom together — no manual day/period skipping.
+  const [liveMinute, setLiveMinute] = useState(0);
+  const [speed, setSpeed] = useState(1);
+  // Full-screen mode: 'console' | 'classroom' (the desk computer toggles back).
+  const [screen, setScreen] = useState('console');
+  // Interactive Whiteboard + Notepad — lifted so RETRO-OS ↔ Classroom toggles
+  // never wipe what the teacher wrote.
+  const [whiteboard, setWhiteboard] = useState({ agenda: '', announcements: '', dueSoons: '' });
+  const [notepad, setNotepad] = useState('');
+  // Live classroom meters + per-student desk statuses/thoughts.
+  const [classroom, setClassroom] = useState({
+    meters: { focus: 60, noise: 25, morale: 65, trust: 60, panic: 10 },
+    statuses: {},
+    thoughts: {}
+  });
   // Stats snapshot at the start of the day, for the End-of-Day delta summary.
   const [dayStartStats, setDayStartStats] = useState(INITIAL_STATS);
   const [daySummary, setDaySummary] = useState(null);
@@ -974,16 +997,59 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     setToast(`[ATTENDANCE SKIPPED · P${periods.map((entry) => entry.period).join(' P')} UNPOSTED · -${adminHit} ADMIN · NEW EMAIL FROM OFFICE]`);
   }, [clock.period, clock.day, staffForTrigger]);
 
-  const advanceClock = useCallback(() => {
-    const nextPeriod = clock.period + 1;
+  // --- SHARED LIVE CLOCK (replaces the manual NEXT PERIOD button) -----------
+  const dayTimeline = useMemo(() => buildDayTimeline(schedule), [schedule]);
+  const live = useMemo(
+    () => resolveTimeline(dayTimeline, liveMinute),
+    [dayTimeline, liveMinute]
+  );
+
+  // The interval only advances the sim minute; everything else derives below.
+  useEffect(() => {
+    const ms = tickMsFor(speed);
+    if (!ms) return undefined;
+    const intervalId = window.setInterval(() => {
+      setLiveMinute((current) => current + 1);
+    }, ms);
+    return () => window.clearInterval(intervalId);
+  }, [speed]);
+
+  // Reconciliation: on period boundary crossings fire exactly what the old
+  // manual advance did (unposted-attendance nag, portal backlog, budget mail)
+  // and when the block schedule runs out, open the End-of-Day debrief.
+  const lastLivePeriodRef = useRef(1);
+  const dayDoneRef = useRef(false);
+  useEffect(() => {
+    if (daySummary) return; // day over — the debrief modal owns the stage
+    if (live.dayDone) {
+      if (!dayDoneRef.current) {
+        dayDoneRef.current = true;
+        endDay();
+      }
+      return;
+    }
+    if (live.period === null) return;
+    if (lastLivePeriodRef.current === live.period) return;
+    const previousPeriod = lastLivePeriodRef.current;
+    lastLivePeriodRef.current = live.period;
+
     // front office counts every teaching period we left behind unposted
     const skipped = schedule.filter((entry) => (
       entry.teaching
-      && entry.period < nextPeriod
+      && entry.period > previousPeriod
+      && entry.period < live.period
       && !attendance.posted[entry.period]
       && !attendanceWarned[`${clock.day}:${entry.period}`]
     ));
-    if (skipped.length) complainAboutUnposted(skipped, clock.day);
+    const fullySkipped = schedule.filter((entry) => (
+      entry.teaching
+      && entry.period === previousPeriod
+      && !attendance.posted[entry.period]
+      && !attendanceWarned[`${clock.day}:${entry.period}`]
+    ));
+    // the period just left, plus any jumped over while the clock was offscreen
+    const nagList = [...fullySkipped, ...skipped];
+    if (nagList.length) complainAboutUnposted(nagList, clock.day);
 
     // overdue portal business nags once per period
     const unresolvedFlags = Object.values(portalSubmissions).reduce((sum, entry) => (
@@ -999,7 +1065,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
         expectedAvg: null
       }) : null;
       if (email) {
-        const thread = createThread(member, email, nextPeriod, clock.day);
+        const thread = createThread(member, email, live.period, clock.day);
         setThreads((current) => [thread, ...current]);
       }
       setToast(`[PORTAL BACKLOG · ${unresolvedFlags} FLAGS · ${unresolvedComplaints} COMPLAINTS · NEW EMAIL FROM OFFICE]`);
@@ -1017,20 +1083,61 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
         bustedBudget: stats.budget <= 0
       }) : null;
       if (email) {
-        const thread = createThread(member, email, nextPeriod, clock.day);
+        const thread = createThread(member, email, live.period, clock.day);
         setThreads((current) => [thread, ...current]);
       }
       setToast(`[BUDGET WARNING · $${stats.budget.toFixed(2)} REMAINING · NEW EMAIL FROM OFFICE]`);
     }
 
-    if (nextPeriod > DAY_PERIODS) {
-      endDay();
+    // keep the shared clock chip in sync with the live block schedule
+    setClock((current) => ({ ...current, period: live.period, periodLabel: live.periodLabel }));
+    handleMarkPortalRead();
+  }, [liveMinute, live, dayTimeline, schedule, attendance.posted, attendanceWarned, portalPosts, portalSubmissions, stats.budget, clock.day, daySummary, complainAboutUnposted, staffForTrigger, handleMarkPortalRead, endDay]);
+
+  // LIBRARY hand-out: copies plan + budget check + whiteboard perception.
+  const patchClassroom = useCallback((updater) => {
+    setClassroom((current) => {
+      const next = typeof updater === 'function' ? updater(current) : updater;
+      return { ...next, meters: applyMeters(next.meters || current.meters, {}) };
+    });
+  }, []);
+
+  const handOutFromLibrary = useCallback((item) => {
+    const roster = periodStudents(clock.period) || [];
+    const plan = handOutPlan(item, roster.length);
+    if (!plan.handout) {
+      setToast(`[HAND-OUT BLOCKED · ${(plan.reason || 'NOT HAND-OUT-ABLE')} · ${(item?.kindLabel || 'ITEM').toUpperCase()}]`);
       return;
     }
-    const label = schedule.find((entry) => entry.period === nextPeriod)?.label || `P${nextPeriod} — Free`;
-    setClock((current) => ({ ...current, period: nextPeriod, periodLabel: label.replace('—', '-') }));
-    handleMarkPortalRead();
-  }, [clock, attendance.posted, attendanceWarned, portalPosts, portalSubmissions, stats.budget, complainAboutUnposted, staffForTrigger, handleMarkPortalRead, endDay, schedule]);
+    if (plan.extraCost > stats.budget) {
+      setToast('[NOT ENOUGH COPIES — RUN TO THE COPIER · BUDGET IS SHORT]');
+      return;
+    }
+    if (plan.extraCost > 0) {
+      setStats((statCurrent) => ({ ...statCurrent, budget: Math.max(0, statCurrent.budget - plan.extraCost) }));
+    }
+
+    const applyPerception = (announced) => {
+      const reaction = announced ? announcedReaction(roster) : blindsidedReaction(roster);
+      patchClassroom((current) => ({
+        ...current,
+        statuses: { ...(current.statuses || {}), ...reaction.statuses },
+        thoughts: { ...(current.thoughts || {}), ...reaction.thoughts },
+        meters: applyMeters(current.meters, reaction.meterDeltas)
+      }));
+    };
+
+    if (plan.digital) {
+      applyPerception(isAnnounced(whiteboard, item));
+      setToast(`[DIGITAL TASK PASSED OUT · ${(item?.title || '').slice(0, 24).toUpperCase()} · $0.00 COPIES]`);
+      return;
+    }
+    const announced = isAnnounced(whiteboard, item);
+    applyPerception(announced);
+    setToast(`[HAND OUT: ${(item?.title || 'PAPER').slice(0, 24).toUpperCase()}`
+      + ` · +${plan.extraCopies} EXTRA COPY${plan.extraCopies === 1 ? '' : 'S'} · -$${plan.extraCost.toFixed(2)}`
+      + (announced ? ' · ANNOUNCED — READY AND SEATED]' : ' · UNANNOUNCED — CLASS BLINDSIDED!]'));
+  }, [periodStudents, clock.period, stats.budget, whiteboard, patchClassroom]);
 
 
 
@@ -1049,6 +1156,10 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     dayLogRef.current = { emails: 0, budgetSpent: 0 };
     const morning = nextClock(clock);
     setClock(morning);
+    // the live block schedule rewinds to pre-bell; speed carries over
+    setLiveMinute(0);
+    lastLivePeriodRef.current = 1;
+    dayDoneRef.current = false;
     setDaySummary(null);
     setToast(`DAY ${morning.day} — MORNING BELL · ENERGY RESTORED · FRESH EVENTS QUEUED`);
     // queue a fresh school event into the inbox after the roll
@@ -1071,11 +1182,27 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
         <div style={styles.statusBar}>
           <div style={styles.statusCluster}>
             <span style={styles.osTitle}>RETRO-OS <span style={styles.osVersion}>v2.1</span></span>
-            <span style={styles.statusChip}>DAY {clock.day} · WEEK {clock.week} · Q{clock.quarter}</span>
-            <span style={{ ...styles.statusChip, color: '#00FFFF', borderColor: '#005f5f' }}>{clock.periodLabel}</span>
-            <button style={styles.nextPeriodButton} onClick={advanceClock}>
-              {clock.period >= DAY_PERIODS ? 'END DAY →' : 'NEXT PERIOD →'}
-            </button>
+            <span style={styles.statusChip}>{`DAY ${clock.day} · WEEK ${clock.week} · Q${clock.quarter}`}</span>
+            {/* SHARED LIVE CLOCK — one clock for RETRO-OS + BEV Classroom */}
+            <span style={{ ...styles.statusChip, color: '#f5f1dd' }}>{`${live.timeLabel} · ${live.periodLabel}`}</span>
+            <span
+              style={{
+                ...styles.statusChip,
+                color: live.phase === 'IN CLASS' ? '#39FF14' : live.phase === 'BELL RINGS' ? '#E69F00' : '#56B4E9'
+              }}
+            >
+              {live.phase}
+            </span>
+            {[['⏸', 'PAUSE'], ['1x', 1], ['2x', 2]].map(([label, value]) => (
+              <button
+                key={label}
+                style={{ ...styles.speedButton, ...(speed === value ? styles.speedActive : {}) }}
+                onClick={() => setSpeed(value)}
+                title={value === 'PAUSE' ? 'FREEZE THE LIVE CLOCK (READ EMAILS, BUILD IN STUDIO)' : 'LIVE CLOCK SPEED'}
+              >
+                {label}
+              </button>
+            ))}
           </div>
           <div style={styles.statusCluster}>
             {/* Okabe-Ito colorblind-safe palette is the console default: every meter
@@ -1093,6 +1220,36 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
         </div>
 
         <div style={styles.body}>
+          {screen === 'classroom' ? (
+            <ClassroomLive
+              schedule={schedule}
+              live={{ ...live, minute: liveMinute }}
+              clock={clock}
+              speed={speed}
+              onSetSpeed={setSpeed}
+              roster={live.period === null ? [] : (periodStudents(live.period) || [])}
+              playerAvatar={playerAvatar}
+              whiteboard={whiteboard}
+              onPatchBoard={setWhiteboard}
+              notepad={notepad}
+              onSetNotepad={setNotepad}
+              classroom={classroom}
+              onClassroomPatch={patchClassroom}
+              assignments={assignments}
+              grades={grades}
+              syllabus={syllabi[live.period] || DEFAULT_SYLLABUS}
+              attendance={attendance}
+              onMarks={handleMarks}
+              onPost={handlePostAttendance}
+              onStatEffects={applyStatEffects}
+              onToast={setToast}
+              budget={stats.budget}
+              libraryItems={studioLibrary}
+              onHandOut={handOutFromLibrary}
+              onOpenConsole={() => setScreen('console')}
+            />
+          ) : (
+            <>
           {/* Left dock */}
           <div style={styles.dock}>
             {APPS.map((app) => (
@@ -1101,10 +1258,10 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                 style={{
                   ...styles.dockButton,
                   ...(app.available ? styles.dockAvailable : {}),
-                  ...(activeApp === app.key ? styles.dockActive : {})
+                  ...((screen === 'classroom' && app.key === 'classroom') || activeApp === app.key ? styles.dockActive : {})
                 }}
                 disabled={!app.available}
-                onClick={() => app.available && requestSwitch(() => setActiveApp(app.key))}
+                onClick={() => requestSwitch(() => (app.key === 'classroom' ? setScreen('classroom') : setActiveApp(app.key)))}
               >
                 <span style={styles.dockLabel}>{app.label}</span>
                 <span style={styles.dockSub}>
@@ -1207,6 +1364,8 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
               <div style={styles.appPlaceholder}>APP NOT INSTALLED</div>
             )}
           </div>
+            </>
+          )}
         </div>
       </div>
 
@@ -1407,19 +1566,19 @@ const styles = {
     fontWeight: 'bold',
     letterSpacing: '1px'
   },
-  nextPeriodButton: {
+  speedButton: {
     fontFamily: 'inherit',
-    fontSize: '0.66rem',
+    fontSize: '0.62rem',
     fontWeight: 'bold',
     letterSpacing: '1px',
-    color: '#0c0c0c',
-    backgroundColor: '#00FFFF',
-    border: 'none',
-    borderRadius: '6px',
-    padding: '7px 12px',
-    cursor: 'pointer',
-    boxShadow: '0 0 10px rgba(0, 255, 255, 0.35)'
+    color: '#9acb92',
+    backgroundColor: '#0f130f',
+    border: '1px solid #2b2b2b',
+    borderRadius: '5px',
+    padding: '5px 9px',
+    cursor: 'pointer'
   },
+  speedActive: { color: '#0c0c0c', backgroundColor: '#39FF14', border: 'none' },
   dayGrid: {
     display: 'flex',
     flexDirection: 'column',
