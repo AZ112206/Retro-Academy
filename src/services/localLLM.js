@@ -99,11 +99,13 @@ function resolveFallback(fallback) {
   return typeof fallback === 'function' ? fallback() : fallback;
 }
 
-/** Local-only chat call. Throws nothing: null on any failure. */
-async function chat({ system, prompt, temperature = 0.7, json = false }) {
-  if (mode !== 'local') return null;
+/** Granular local-only call. Throws nothing: returns `{ ok, text | reason }` so
+ *  callers (e.g. the emailAgent) can tell "Ollama unreachable" from "empty output"
+ *  and surface a retryable error instead of silently degrading. */
+async function chatResult({ system, prompt, temperature = 0.7, json = false, timeoutMs = null }) {
+  if (mode !== 'local') return { ok: false, reason: 'not_local' };
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timer = controller ? setTimeout(() => controller.abort(), GENERATE_TIMEOUT_MS) : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs ?? GENERATE_TIMEOUT_MS) : null;
   try {
     const response = await fetch(`${baseURL}/api/chat`, {
       method: 'POST',
@@ -120,14 +122,32 @@ async function chat({ system, prompt, temperature = 0.7, json = false }) {
         ]
       })
     });
-    if (!response.ok) return null;
+    if (!response.ok) return { ok: false, reason: 'unreachable' };
     const data = await response.json();
-    return String(data?.message?.content || '').trim() || null;
-  } catch {
-    return null;
+    const text = String(data?.message?.content || '').trim();
+    if (!text) return { ok: false, reason: 'empty' };
+    return { ok: true, text };
+  } catch (error) {
+    if (error && error.name === 'AbortError') return { ok: false, reason: 'timeout' };
+    return { ok: false, reason: 'unreachable' };
   } finally {
     if (timer) clearTimeout(timer);
   }
+}
+
+/** Local-only chat call. Throws nothing: null on any failure. */
+async function chat(options) {
+  const result = await chatResult(options);
+  return result.ok ? result.text : null;
+}
+
+/** Granular generation used by agents that must distinguish reachability from a
+ *  malformed/empty reply. Returns `{ ok: true, text }` or `{ ok: false, reason }`
+ *  where reason ∈ not_local | unreachable | timeout | empty. `timeoutMs` lets a
+ *  caller (e.g. the 4B email agent) ask for extra headroom without disturbing the
+ *  shared default. */
+export async function generateRaw({ system = '', prompt = '', temperature = 0.7, json = false, timeoutMs = null } = {}) {
+  return chatResult({ system, prompt, temperature, json, timeoutMs });
 }
 
 /** Plain text generation. Offline/not-running/timeout → `fallback` immediately. */

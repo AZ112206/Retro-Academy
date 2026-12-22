@@ -9,7 +9,29 @@ const FOLDERS = [
   { key: 'archive', label: 'Archive' }
 ];
 
-const CATEGORIES = ['All', 'Admin', 'Department', 'Counselor', 'Union'];
+const SENDER_TABS = [
+  { key: 'ALL', label: 'ALL' },
+  { key: 'ADMIN', label: 'ADMIN' },
+  { key: 'PARENT', label: 'PARENTS' },
+  { key: 'STUDENT', label: 'STUDENTS' },
+  { key: 'STAFF', label: 'STAFF' },
+  { key: 'SUPPORT', label: 'SUPPORT' }
+];
+
+// Compact [SENDER] tag shown on each row. Threads always carry senderType now;
+// this falls back to a legacy-category mapping for any pre-senderType thread.
+const senderTypeOf = (thread) => {
+  if (thread?.senderType) return thread.senderType;
+  switch (String(thread?.category || '').toLowerCase()) {
+    case 'admin': return 'ADMIN';
+    case 'department': return 'STAFF';
+    case 'counselor': return 'SUPPORT';
+    case 'union': return 'SUPPORT';
+    case 'parent': return 'PARENT';
+    case 'student': return 'STUDENT';
+    default: return 'STAFF';
+  }
+};
 
 const TONE_PRESETS = {
   'Supportive': 'Thanks for flagging this — I want to help make it work. Give me until end of day to sort out the details and I will get back to you.',
@@ -21,13 +43,14 @@ const TONE_PRESETS = {
 export default function InboxTab({
   threads,
   onReply,
+  onRetry,
   onOpenThread,
   onToggleFlag,
-  onToggleArchive,
-  statEffectKeys = []
+  onToggleArchive
 }) {
   const [folder, setFolder] = useState('inbox');
-  const [category, setCategory] = useState('All');
+  const [senderFilter, setSenderFilter] = useState('ALL');
+  const [quickFilter, setQuickFilter] = useState(null); // null | 'unread' | 'urgent'
   const [selectedId, setSelectedId] = useState(threads[0]?.id || null);
   const [draft, setDraft] = useState('');
   const [appliedTone, setAppliedTone] = useState(null);
@@ -42,11 +65,13 @@ export default function InboxTab({
       if (folder === 'archive' && !thread.archived) return false;
       if (folder !== 'archive' && thread.archived) return false;
       if (folder === 'sent' && !thread.messages.some((m) => m.from === 'player')) return false;
-      if (folder === 'flagged' && !(thread.urgency === 'high' || thread.flagged)) return false;
-      if (category !== 'All' && thread.category !== category) return false;
+      if (folder === 'flagged' && !(thread.urgency === 'urgent' || thread.flagged)) return false;
+      if (senderFilter !== 'ALL' && senderTypeOf(thread) !== senderFilter) return false;
+      if (quickFilter === 'unread' && !thread.unread) return false;
+      if (quickFilter === 'urgent' && thread.urgency !== 'urgent') return false;
       return true;
     });
-  }, [threads, folder, category]);
+  }, [threads, folder, senderFilter, quickFilter]);
 
   const selected = useMemo(
     () => threads.find((thread) => thread.id === selectedId) || visibleThreads[0] || null,
@@ -90,15 +115,32 @@ export default function InboxTab({
           </button>
         ))}
 
-        <div style={{ ...styles.sectionLabel, marginTop: '16px' }}>CATEGORY</div>
+        <div style={{ ...styles.sectionLabel, marginTop: '16px' }}>SENDER</div>
         <div style={styles.tagWrap}>
-          {CATEGORIES.map((tag) => (
+          {SENDER_TABS.map((tab) => (
             <button
-              key={tag}
-              style={{ ...styles.tag, ...(category === tag ? styles.tagActive : {}) }}
-              onClick={() => setCategory(tag)}
+              key={tab.key}
+              style={{ ...styles.tag, ...(senderFilter === tab.key ? styles.tagActive : {}) }}
+              onClick={() => setSenderFilter(tab.key)}
             >
-              {tag}
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div style={{ ...styles.sectionLabel, marginTop: '16px' }}>QUICK</div>
+        <div style={styles.tagWrap}>
+          {[
+            { key: null, label: 'ALL' },
+            { key: 'unread', label: 'UNREAD' },
+            { key: 'urgent', label: 'URGENT' }
+          ].map((pill) => (
+            <button
+              key={String(pill.key)}
+              style={{ ...styles.quickPill, ...(quickFilter === pill.key ? styles.quickPillActive : {}) }}
+              onClick={() => setQuickFilter(pill.key)}
+            >
+              {pill.label}
             </button>
           ))}
         </div>
@@ -121,11 +163,12 @@ export default function InboxTab({
           >
             <div style={styles.threadTop}>
               {thread.unread && <span style={styles.unreadDot} />}
+              <span style={styles.senderTag}>[{senderTypeOf(thread)}]</span>
               <span style={styles.senderName}>{thread.senderName}</span>
-              {thread.urgency === 'high' && <span style={styles.urgentBadge}>&#9873; URGENT</span>}
+              {thread.urgency === 'urgent' && <span style={styles.urgentBadge}>&#9679; URGENT</span>}
               {thread.flagged && <span style={styles.flagBadge}>&#9733;</span>}
             </div>
-            <div style={styles.threadRoleBadge}>{thread.category} · {thread.senderRole}</div>
+            <div style={styles.threadRoleBadge}>{thread.senderRole}</div>
             <div style={styles.threadSubject}>{thread.subject}</div>
             <div style={styles.threadTs}>{thread.messages[thread.messages.length - 1]?.ts}</div>
           </button>
@@ -167,9 +210,9 @@ export default function InboxTab({
             </div>
 
             <div style={styles.tagChips}>
-              <span style={styles.chip}>{selected.category}</span>
-              <span style={{ ...styles.chip, ...(selected.urgency === 'high' ? styles.chipUrgent : {}) }}>
-                {selected.urgency === 'high' ? 'URGENT' : 'NORMAL'}
+              <span style={styles.chip}>[{senderTypeOf(selected)}]</span>
+              <span style={{ ...styles.chip, ...(selected.urgency === 'urgent' ? styles.chipUrgent : {}) }}>
+                {selected.urgency === 'urgent' ? 'URGENT' : selected.urgency === 'low' ? 'LOW' : 'NORMAL'}
               </span>
               {selected.resolved && <span style={styles.chipResolved}>RESOLVED &#10003;</span>}
             </div>
@@ -184,17 +227,24 @@ export default function InboxTab({
                       <span style={styles.bubbleTs}>{message.ts}</span>
                     </div>
                     <div style={styles.bubbleBody}>{message.body}</div>
-                    {message.statEffects && <StatEffectsStrip effects={message.statEffects} keys={statEffectKeys} sentiment={message.sentiment} />}
+                    {message.meterDelta && <MeterDeltaStrip delta={message.meterDelta} sentiment={message.sentiment} />}
                     {message.resolvedThread && <div style={styles.resolvedStrip}>THREAD RESOLVED &#10003;</div>}
                   </div>
                 </div>
               ))}
               {selected.waiting && (
                 <div style={styles.waiting}>
-                  <span style={styles.waitingDot}>&#9679;</span> WAITING FOR REPLY...
+                  <span style={styles.waitingDot}>&#9679;</span> Waiting for {selected.senderName} to reply...
                 </div>
               )}
             </div>
+
+            {selected.error && (
+              <div style={styles.errorBanner}>
+                <span>{selected.error.message}</span>
+                <button style={styles.retryButton} onClick={() => onRetry?.(selected.id)}>RETRY</button>
+              </div>
+            )}
 
             <div style={styles.composer}>
               <div style={styles.toneRow}>
@@ -223,7 +273,7 @@ export default function InboxTab({
                 disabled={selected.waiting || !draft.trim()}
                 onClick={sendReply}
               >
-                {selected.waiting ? 'WAITING FOR REPLY...' : `SEND REPLY${appliedTone ? ` (${appliedTone})` : ''}`}
+                {selected.waiting ? `WAITING FOR ${selected.senderName.toUpperCase()}...` : `SEND REPLY${appliedTone ? ` (${appliedTone})` : ''}`}
               </button>
             </div>
           </>
@@ -233,13 +283,20 @@ export default function InboxTab({
   );
 }
 
-function StatEffectsStrip({ effects, keys, sentiment }) {
-  const deltas = keys
+const METER_LABELS = [
+  ['admin', 'ADMIN'],
+  ['dept', 'DEPT'],
+  ['sanity', 'SANITY'],
+  ['morale', 'MORALE'],
+  ['trust', 'TRUST']
+];
+
+function MeterDeltaStrip({ delta, sentiment }) {
+  const deltas = METER_LABELS
     .map(([key, label]) => {
-      const value = effects?.[key] || 0;
+      const value = delta?.[key] || 0;
       if (!value) return null;
-      const formatted = key === 'budget' ? `${value > 0 ? '+' : '-'}$${Math.abs(value)}` : `${value > 0 ? '+' : ''}${value}`;
-      return `${label} ${formatted}`;
+      return `${label} ${value > 0 ? '+' : ''}${value}`;
     })
     .filter(Boolean);
   if (!deltas.length && !sentiment) return null;
@@ -253,7 +310,7 @@ function StatEffectsStrip({ effects, keys, sentiment }) {
           key={delta}
           style={{ ...styles.effectChip, ...(delta.includes('-') ? styles.effectNegative : {}) }}
         >
-          {delta.replace('$-', '-$')}
+          {delta}
         </span>
       ))}
     </div>
@@ -392,6 +449,52 @@ const styles = {
     color: '#f5f1dd',
     fontSize: '0.82rem',
     fontWeight: 'bold'
+  },
+  senderTag: {
+    color: '#00FFFF',
+    fontSize: '0.6rem',
+    letterSpacing: '1px',
+    flexShrink: 0
+  },
+  quickPill: {
+    fontFamily: 'inherit',
+    fontSize: '0.66rem',
+    letterSpacing: '0.5px',
+    color: '#888',
+    backgroundColor: '#141414',
+    border: '1px solid #2b2b2b',
+    borderRadius: '999px',
+    padding: '4px 9px',
+    cursor: 'pointer'
+  },
+  quickPillActive: {
+    color: '#f6d365',
+    borderColor: '#7a5a1d',
+    backgroundColor: '#1a140c'
+  },
+  errorBanner: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '10px',
+    padding: '10px 16px',
+    borderTop: '1px solid #6f2f2f',
+    backgroundColor: '#160d0d',
+    color: '#ff9f9f',
+    fontSize: '0.72rem',
+    letterSpacing: '0.5px'
+  },
+  retryButton: {
+    fontFamily: 'inherit',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    fontSize: '0.68rem',
+    color: '#000',
+    backgroundColor: '#ff9f43',
+    border: 'none',
+    borderRadius: '5px',
+    padding: '6px 14px',
+    cursor: 'pointer'
   },
   urgentBadge: {
     color: '#ff9f43',

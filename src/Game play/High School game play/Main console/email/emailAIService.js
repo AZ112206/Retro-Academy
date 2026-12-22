@@ -6,6 +6,8 @@
 // local model can react to exactly what happened in the room.
 
 import { getAIMode, generateText } from '../../../../services/localLLM.js';
+import * as emailAgent from '../../../../services/agents/emailAgent/index.js';
+import { senderTypeFromCategory, normalizeSenderType } from '../../../../services/agents/emailAgent/validator.js';
 
 const API_KEY = import.meta.env?.VITE_GEMINI_API_KEY;
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
@@ -73,48 +75,73 @@ const CONTEXT_LINE = (context) =>
   + (context?.boardText ? ` The whiteboard says: "${String(context.boardText).slice(0, 120)}"` : '')
   + (context?.classroomMeters ? ` Classroom meters: focus ${context.classroomMeters.focus}, noise ${context.classroomMeters.noise}, morale ${context.classroomMeters.morale}.` : '');
 
+// --- senderType/meterDelta shims shared by the offline (deterministic) path ---
+
+const zeroMeterDelta = () => ({ admin: 0, dept: 0, sanity: 0, morale: 0, trust: 0 });
+
+function meterDeltaFromStatEffects(effects = {}) {
+  return {
+    admin: effects.adminApproval || 0,
+    dept: effects.deptTrust || 0,
+    sanity: effects.sanity || 0,
+    morale: 0,
+    trust: 0
+  };
+}
+
+function senderTypeForStaff(staffMember) {
+  const roleKey = roleKeyOf(staffMember);
+  if (roleKey === 'admin') return 'ADMIN';
+  if (roleKey === 'counselor' || roleKey === 'nurse') return 'SUPPORT';
+  return 'STAFF';
+}
+
+// Offline deterministic incoming email for a trigger with no concrete sender.
+// Only reached when AI is OFFLINE (the game's "deterministic builders back" mode);
+// the local-AI path never reaches here.
+function offlineIncomingFromTrigger(trigger, gameState = {}) {
+  const label = String(trigger || 'school business').replace(/_/g, ' ');
+  return {
+    subject: `A note about ${label}`,
+    body: `Routine office business regarding "${label}" reached your inbox on Day ${gameState.day ?? 1}, period ${gameState.period ?? 1}. Nothing urgent — just keeping you in the loop.`,
+    urgency: 'normal',
+    category: 'Department'
+  };
+}
+
 // ---------------------------------------------------------------------------
 // incoming email generation
 // ---------------------------------------------------------------------------
 
-export async function generateColleagueEmail(staffMember, schoolContext) {
-  const prompt = `
-    You are writing an in-character email from a fictional high school colleague for a retro teacher simulator game.
-    Colleague: ${staffMember.name}, role: "${staffMember.role}", teaches: ${courseOf(staffMember)}.
-    Personality: ${personalityOf(staffMember)}.
-    School context: ${CONTEXT_LINE(schoolContext)} The player is a fellow teacher.
-    Pick exactly ONE realistic situation from this list:
-    - covering a class during prep (Admin)
-    - a principal/assistant-principal memo (Admin)
-    - a committee invite (Admin)
-    - borrowing supplies or equipment (Department)
-    - a grading policy disagreement (Department)
-    - curriculum alignment planning (Department)
-    - a student concern referral (Counselor)
-    - a parent escalation that reached the counselor (Counselor)
-    - a union notice about contract/duties (Union)
-    - department gossip about staffing changes (Union)
-    Category MUST be exactly one of: Admin, Department, Counselor, Union.
-    Suggested tones MUST be this exact array: ["Supportive", "Strict / By the Book", "Defer to Later", "Push Back"].
-    The body should be 2-5 sentences, first-person, in-character, referencing the situation concretely.
-    Respond ONLY with raw JSON, no markdown or commentary:
-    {"subject":"...","body":"...","urgency":"high"|"normal","category":"Admin|Department|Counselor|Union","suggestedTones":["Supportive","Strict / By the Book","Defer to Later","Push Back"]}
-  `;
+export async function generateColleagueEmail(staffMember, schoolContext = {}) {
+  return generateIncomingEmail({
+    trigger: 'staff_reachout',
+    gameState: schoolContext,
+    sender: { senderType: 'STAFF', senderName: staffMember?.name, senderRole: staffMember?.role }
+  });
+}
 
-  const raw = await callGemini(prompt);
-  const parsed = raw ? safeParseJson(raw) : null;
-  if (parsed && typeof parsed.body === 'string' && parsed.body.trim()) {
-    return {
-      subject: String(parsed.subject || '(no subject)').slice(0, 120),
-      body: String(parsed.body).trim(),
-      urgency: parsed.urgency === 'high' ? 'high' : 'normal',
-      category: ['Admin', 'Department', 'Counselor', 'Union'].includes(parsed.category)
-        ? parsed.category
-        : deriveCategory(staffMember),
-      suggestedTones: TONES
-    };
+// New agent-backed incoming path. LOCAL AI → emailAgent (no template fallback);
+// offline → the deterministic builders, re-shaped to the senderType schema.
+// Returns { ok: true, email } or { ok: false, error }.
+export async function generateIncomingEmail({ trigger, gameState = {}, sender = {} }) {
+  if (getAIMode() === 'local') {
+    return emailAgent.generateIncomingEmail({ trigger, gameState, sender });
   }
-  return buildFallbackEmail(staffMember, schoolContext);
+  const member = sender && (sender.name || sender.senderName) ? sender : null;
+  const email = member ? buildFallbackEmail(member, gameState) : offlineIncomingFromTrigger(trigger, gameState);
+  return {
+    ok: true,
+    email: {
+      subject: email.subject,
+      body: email.body,
+      senderType: sender.senderType ? normalizeSenderType(sender.senderType) : senderTypeFromCategory(email.category),
+      urgency: email.urgency === 'high' ? 'urgent' : 'normal',
+      meterDelta: zeroMeterDelta(),
+      senderName: sender.senderName || sender.name || '',
+      senderRole: sender.senderRole || sender.role || ''
+    }
+  };
 }
 
 // Synchronous fallback — also used by the console shell to seed the inbox instantly.
@@ -383,37 +410,41 @@ const ASSIGNMENT_EMAILS = {
 // ---------------------------------------------------------------------------
 
 export async function generateColleagueReply(staffMember, threadHistory, playerReplyText, schoolContext, tone) {
-  const historyText = threadHistory
-    .map((m) => `${m.from === 'player' ? 'TEACHER (player)' : `${staffMember.name}`}: ${m.body}`)
-    .join('\n');
+  return generateThreadReply({
+    thread: {
+      senderType: senderTypeForStaff(staffMember),
+      senderName: staffMember?.name,
+      senderRole: staffMember?.role,
+      messages: threadHistory
+    },
+    playerReply: playerReplyText,
+    gameState: schoolContext
+  });
+}
 
-  const prompt = `
-    Continue an in-character email conversation for a retro teacher simulator game.
-    Colleague: ${staffMember.name}, role: "${staffMember.role}", teaches: ${courseOf(staffMember)}.
-    Personality: ${personalityOf(staffMember)}.
-    ${CONTEXT_LINE(schoolContext)}
-    Full thread so far:
-    ${historyText}
-    The player (a fellow teacher) just replied with tone "${tone}": "${String(playerReplyText).slice(0, 500)}"
-    Write the colleague's next message (2-4 sentences, referencing what the player said).
-    The reply can wrap up the topic (resolved: true) or escalate/continue (resolved: false).
-    statEffects: small integer swings, each between -6 and 6, most being 0. Keys: sanity, energy, adminApproval, deptTrust, budget.
-    A positive reply helps deptTrust/adminApproval; a hostile one costs the player sanity. Only mention budget in money situations.
-    Respond ONLY with raw JSON, no markdown:
-    {"replyBody":"...","sentiment":"positive"|"neutral"|"negative","resolved":true|false,"statEffects":{"sanity":0,"energy":0,"adminApproval":0,"deptTrust":0,"budget":0}}
-  `;
-
-  const raw = await callGemini(prompt);
-  const parsed = raw ? safeParseJson(raw) : null;
-  if (parsed && typeof parsed.replyBody === 'string' && parsed.replyBody.trim()) {
-    return {
-      replyBody: String(parsed.replyBody).trim(),
-      sentiment: ['positive', 'neutral', 'negative'].includes(parsed.sentiment) ? parsed.sentiment : 'neutral',
-      resolved: Boolean(parsed.resolved),
-      statEffects: sanitizeStatEffects(parsed.statEffects)
-    };
+// New agent-backed reply path. LOCAL AI → emailAgent (no template fallback);
+// offline → deterministic builders, re-shaped to the meterDelta schema.
+// Returns { ok: true, reply } or { ok: false, error }.
+export async function generateThreadReply({ thread, playerReply, gameState = {} }) {
+  if (getAIMode() === 'local') {
+    return emailAgent.generateThreadReply({ thread, playerReply, gameState });
   }
-  return buildFallbackReply(staffMember, threadHistory, playerReplyText, schoolContext, tone);
+  const reply = buildFallbackReply(
+    { name: thread?.senderName, role: thread?.senderRole },
+    thread?.messages || [],
+    playerReply,
+    gameState,
+    'neutral'
+  );
+  return {
+    ok: true,
+    reply: {
+      replyBody: reply.replyBody,
+      sentiment: reply.sentiment,
+      resolved: reply.resolved,
+      meterDelta: meterDeltaFromStatEffects(reply.statEffects)
+    }
+  };
 }
 
 // Synchronous fallback for replies when the API is unavailable or fails.

@@ -13,7 +13,7 @@ import { deriveConsoleProfile, buildInitialSyllabi } from './consoleProfile.js';
 import { generateFacultyRoster } from '../../../../services/staffGenerator.js';
 import { generateRoster } from '../../../../services/studentGenerator.js';
 import { buildStudentPixelAppearance } from '../../../../services/studentPixelAppearance.js';
-import { generateColleagueEmail, generateColleagueReply, buildAssignmentEmail } from './email/emailAIService.js';
+import { generateIncomingEmail, generateThreadReply, buildAssignmentEmail } from './email/emailAIService.js';
 import { totalWeight, normalizeCutoffs, QUARTERS, LETTER_ROWS, weightFor } from './gradebook/gradeCalculations';
 import {
   buildStudentComments, buildPost, assignmentPostBody, reminderPostBody,
@@ -27,6 +27,7 @@ import { plainTextFromHtml } from '../Classroom/richBoard.js';
 import {
   getAIMode, setAIMode, getLocalModel, checkLocalLLMStatus, subscribe as subscribeAIMode, generateJSON
 } from '../../../services/localLLM.js';
+import { senderTypeFromCategory } from '../../../services/agents/emailAgent/validator.js';
 
 const APPS = [
   { key: 'classroom', label: 'CLASSROOM', sub: 'BEV Live', available: true },
@@ -64,14 +65,6 @@ const DEFAULT_SYLLABUS = {
 // Per-subject seed assignment templates for the player's REAL courses
 
 
-const STAT_EFFECT_KEYS = [
-  ['sanity', 'Sanity'],
-  ['energy', 'Energy'],
-  ['adminApproval', 'Admin'],
-  ['deptTrust', 'Dept Trust'],
-  ['budget', 'Budget']
-];
-
 // Flatten the generated roster into a single colleague pool (player's own card excluded).
 function buildColleaguePool({ facultyRoster, playerAvatar, playerDepartment, schoolType, playerGrade }) {
   const roster = facultyRoster
@@ -100,19 +93,26 @@ function nextClock(clock) {
 }
 
 function createThread(staffMember, email, seedIndex, day = 1) {
+  const senderType = email.senderType || senderTypeFromCategory(email.category);
+  const urgency = (email.urgency === 'urgent' || email.urgency === 'high')
+    ? 'urgent'
+    : (email.urgency === 'low' ? 'low' : 'normal');
   return {
     id: makeId('thread'),
-    staffId: staffMember.id,
-    senderName: staffMember.name,
-    senderRole: staffMember.role,
-    senderCourse: staffMember.courseSpecialty || null,
-    category: email.category,
-    urgency: email.urgency,
+    staffId: staffMember?.id || null,
+    senderName: email.senderName || staffMember?.name || 'Staff',
+    senderRole: email.senderRole || staffMember?.role || '',
+    senderCourse: staffMember?.courseSpecialty || null,
+    senderType,
+    category: email.category || null,
+    urgency,
     subject: email.subject,
+    meterDelta: email.meterDelta || null,
     messages: [{ from: 'them', body: email.body, ts: `P${(seedIndex % 8) + 1} · Day ${day}` }],
     unread: true,
     resolved: false,
     waiting: false,
+    error: null,
     archived: false,
     flagged: false
   };
@@ -316,6 +316,30 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
       deptTrust: clamp(current.deptTrust + (effects.deptTrust || 0), 0, 100),
       budget: Math.max(0, current.budget + (effects.budget || 0))
     }));
+  }, []);
+
+  // meterDelta (the emailAgent contract) spans two state systems: admin/dept/sanity
+  // land on the console vitals, morale/trust land on the live classroom meters.
+  const applyMeterDelta = useCallback((delta) => {
+    if (!delta) return;
+    setStats((current) => ({
+      sanity: clamp(current.sanity + (delta.sanity || 0), 0, 100),
+      energy: current.energy,
+      adminApproval: clamp(current.adminApproval + (delta.admin || 0), 0, 100),
+      deptTrust: clamp(current.deptTrust + (delta.dept || 0), 0, 100),
+      budget: current.budget
+    }));
+    setClassroom((current) => {
+      const meters = current.meters || { focus: 60, noise: 25, morale: 65, trust: 60, panic: 10 };
+      return {
+        ...current,
+        meters: {
+          ...meters,
+          morale: clamp((meters.morale || 0) + (delta.morale || 0), 0, 100),
+          trust: clamp((meters.trust || 0) + (delta.trust || 0), 0, 100)
+        }
+      };
+    });
   }, []);
 
   const applyThreadUpdate = useCallback((threadId, updater) => {
@@ -1001,57 +1025,73 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
     })));
   }, []);
 
-  // Simulate the colleague's response after the player sends a message.
-  const resolveReply = useCallback(async (thread, updatedMessages, text, tone) => {
-    const result = await generateColleagueReply(
-      colleagues.find((member) => member.id === thread.staffId) || thread,
-      updatedMessages,
-      text,
-      schoolContext,
-      tone
-    );
-    return result;
-  }, [colleagues, schoolContext]);
+  // Simulate the sender's response after the player sends a message. Resolves on
+  // real wall-clock time (never gated by the game clock), so hitting Send works
+  // identically at 1x / 2x or in PAUSED — PLANNING MODE.
+  const resolveReply = useCallback(async (thread) => {
+    const lastPlayer = [...thread.messages].reverse().find((m) => m.from === 'player');
+    if (!lastPlayer) return { ok: false, error: 'empty' };
+    return generateThreadReply({
+      thread,
+      playerReply: lastPlayer.body,
+      gameState: schoolContext
+    });
+  }, [schoolContext]);
 
-  const handleReply = useCallback(async (threadId, text, tone) => {
+  const finalizeReply = useCallback(async (thread, updatedMessages) => {
+    const replyThread = { ...thread, messages: updatedMessages };
+    const result = await resolveReply(replyThread);
+    if (!result || !result.ok) {
+      // Ollama unreachable / timed out / malformed → retryable error, never a
+      // placeholder template. The player's own message stays in the thread.
+      applyThreadUpdate(thread.id, (current) => ({
+        ...current,
+        waiting: false,
+        error: { message: `Could not reach Ollama (${getLocalModel()}) — Retry` }
+      }));
+      return;
+    }
+    const reply = result.reply;
+    applyThreadUpdate(thread.id, (current) => ({
+      ...current,
+      waiting: false,
+      error: null,
+      resolved: current.resolved || reply.resolved,
+      messages: [
+        ...current.messages,
+        {
+          from: 'them',
+          body: reply.replyBody,
+          ts: messageTs(current.messages.length),
+          sentiment: reply.sentiment,
+          meterDelta: reply.meterDelta,
+          resolvedThread: reply.resolved
+        }
+      ]
+    }));
+    applyMeterDelta(reply.meterDelta);
+  }, [resolveReply, applyThreadUpdate, applyMeterDelta]);
+
+  const handleReply = useCallback((threadId, text, tone) => {
     const thread = threads.find((item) => item.id === threadId);
     if (!thread || thread.waiting) return;
-
     const updatedMessages = [...thread.messages, { from: 'player', body: text, tone, ts: messageTs(thread.messages.length, clock.day) }];
     applyThreadUpdate(threadId, (current) => ({
       ...current,
       unread: false,
       waiting: true,
+      error: null,
       messages: updatedMessages
     }));
+    finalizeReply(thread, updatedMessages);
+  }, [threads, applyThreadUpdate, finalizeReply, clock.day]);
 
-    // The service itself falls back offline, so this always resolves.
-    let result = null;
-    try {
-      result = await resolveReply(thread, updatedMessages, text, tone);
-    } catch {
-      result = null;
-    }
-    if (!result || !result.replyBody) return; // composer stays waiting; nothing to append
-
-    applyThreadUpdate(threadId, (current) => ({
-      ...current,
-      waiting: false,
-      resolved: current.resolved || result.resolved,
-      messages: [
-        ...current.messages,
-        {
-          from: 'them',
-          body: result.replyBody,
-          ts: messageTs(current.messages.length),
-          sentiment: result.sentiment,
-          statEffects: result.statEffects,
-          resolvedThread: result.resolved
-        }
-      ]
-    }));
-    applyStatEffects(result.statEffects);
-  }, [threads, applyThreadUpdate, resolveReply, applyStatEffects, clock.day]);
+  const handleRetry = useCallback((threadId) => {
+    const thread = threads.find((item) => item.id === threadId);
+    if (!thread || thread.waiting) return;
+    applyThreadUpdate(threadId, (current) => ({ ...current, waiting: true, error: null }));
+    finalizeReply(thread, thread.messages);
+  }, [threads, applyThreadUpdate, finalizeReply]);
 
 
   const endDay = useCallback(() => {
@@ -1294,14 +1334,22 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
     try {
       const member = colleagues[Math.floor(Math.random() * colleagues.length)];
       if (member) {
-        const email = await generateColleagueEmail(member, { day: morning.day, period: 1, department: departmentLabel });
-        setThreads((current) => [createThread(member, email, 1, morning.day), ...current]);
-        dayLogRef.current.emails += 1;
+        const result = await generateIncomingEmail({
+          trigger: 'staff_reachout',
+          gameState: { day: morning.day, period: 1, department: departmentLabel },
+          sender: { senderType: 'STAFF', senderName: member.name, senderRole: member.role }
+        });
+        if (result && result.ok) {
+          const thread = createThread(member, result.email, 1, morning.day);
+          setThreads((current) => [thread, ...current]);
+          dayLogRef.current.emails += 1;
+          if (result.email.meterDelta) applyMeterDelta(result.email.meterDelta);
+        }
       }
     } catch {
       // offline fallback handled elsewhere; mornings stay quiet if it fails
     }
-  }, [clock, colleagues, departmentLabel]);
+  }, [clock, colleagues, departmentLabel, applyMeterDelta]);
 
   return (
     <div style={styles.desktop}>
@@ -1443,10 +1491,10 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
                 threads={threads}
                 schoolContext={schoolContext}
                 onReply={handleReply}
+                onRetry={handleRetry}
                 onOpenThread={handleOpenThread}
                 onToggleFlag={handleToggleFlag}
                 onToggleArchive={handleToggleArchive}
-                statEffectKeys={STAT_EFFECT_KEYS}
               />
             ) : activeApp === 'attendance' ? (
               <AttendanceTab
