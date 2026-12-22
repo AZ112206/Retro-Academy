@@ -1,6 +1,11 @@
 // emailAIService.js — powers two-way in-character colleague email conversations.
 // Mirrors the Gemini call pattern from src/components/aiService.js, with strict
 // JSON validation and offline fallbacks so the game works without an API key.
+// LOCAL AI MODE: Ollama is tried first when the player toggles `AI: LOCAL` on
+// the HUD — prompts carry the teacher's whiteboard + classroom meters so the
+// local model can react to exactly what happened in the room.
+
+import { getAIMode, generateText } from '../../../../services/localLLM.js';
 
 const API_KEY = import.meta.env?.VITE_GEMINI_API_KEY;
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
@@ -33,6 +38,16 @@ function clampInt(value, min, max, fallback) {
 }
 
 async function callGemini(prompt) {
+  // LOCAL (Ollama) first when the player flipped AI: LOCAL — dead server = null
+  // (the caller's offline templates apply).
+  if (getAIMode() === 'local') {
+    return (await generateText({
+      system: 'You write short, mildly dry, classroom-safe in-character emails for a retro high-school teacher simulator. Follow the user prompt exactly.',
+      prompt,
+      temperature: 0.7,
+      fallback: null
+    })) ?? null;
+  }
   if (!API_KEY) return null;
   try {
     const response = await fetch(API_URL, {
@@ -54,7 +69,9 @@ const personalityOf = (staff) => staff?.profile?.personality
   : 'balanced';
 
 const CONTEXT_LINE = (context) =>
-  `Day ${context?.day ?? 1} of the quarter, currently period ${context?.period ?? 1}, ${context?.department || 'Math'} department.`;
+  `Day ${context?.day ?? 1} of the quarter, currently period ${context?.period ?? 1}, ${context?.department || 'Math'} department.`
+  + (context?.boardText ? ` The whiteboard says: "${String(context.boardText).slice(0, 120)}"` : '')
+  + (context?.classroomMeters ? ` Classroom meters: focus ${context.classroomMeters.focus}, noise ${context.classroomMeters.noise}, morale ${context.classroomMeters.morale}.` : '');
 
 // ---------------------------------------------------------------------------
 // incoming email generation

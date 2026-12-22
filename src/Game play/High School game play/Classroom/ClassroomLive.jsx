@@ -9,6 +9,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { PixelAvatar } from '../../../components/Teacher Set Up/TeacherAvatarCustomizer.jsx';
 import { buildDayTimeline, resolveTimeline } from './liveClock.js';
 import { isAnnounced, blindsidedReaction, announcedReaction, driftRoom, applyMeters } from './perception.js';
+import { aiStudentReply, aiRoomFlavor } from './aiReactions.js';
+import { getAIMode } from '../../../services/localLLM.js';
 import { handOutPlan } from './handOutPlan.js';
 import { sanitizeBoardHtml, plainTextFromHtml, BOARD_COLORS } from './richBoard.js';
 import { computeStudentGrade, standinGradeFor, letterColor } from '../Main console/gradebook/gradeCalculations';
@@ -80,6 +82,9 @@ export default function ClassroomLive({
   const paused = speed === 'PAUSE';
 
   const meters = classroom.meters || { focus: 60, noise: 25, morale: 65, trust: 60, panic: 10 };
+  // live read for deferred (queued) handlers that need the freshest meters
+  const currentMetersRef = useRef(meters);
+  currentMetersRef.current = meters;
   const statuses = classroom.statuses || {};
   const thoughts = classroom.thoughts || {};
 
@@ -161,6 +166,7 @@ export default function ClassroomLive({
     } else if (action === 'confiscate') {
       setStudent(selected.id, 'focused', OFFTASK_THOUGHTS[seed(selected.id, 3) % OFFTASK_THOUGHTS.length]);
       patchMeters({ noise: -6, morale: -3 });
+      applyAiFlavor('confiscate-phone');
       onToast?.(`PHONE CONFISCATED (${selected.name.split(' ')[0].toUpperCase()}) — SILENCE, SULKING`);
     }
     setSelectedId(null);
@@ -188,6 +194,7 @@ export default function ClassroomLive({
         meters: applyMeters(current.meters || meters, { focus: 12, noise: -8, panic: -5 })
       }));
       onToast?.('[LECTURE STARTED · FOCUS +12 · NOISE -8]');
+      applyAiFlavor("lecture");
     } else if (action === 'quiet') {
       const nextStatuses = {};
       roster.forEach((student) => {
@@ -217,6 +224,7 @@ export default function ClassroomLive({
         meters: applyMeters(current.meters || meters, { noise: 4, focus: -3, panic: -2 })
       }));
       onToast?.('[FLOOR OPEN · HANDS ▲ WENT UP]');
+      applyAiFlavor("floor");
     } else if (action === 'improvise') {
       const patch = {};
       roster.forEach((student, index) => {
@@ -229,6 +237,7 @@ export default function ClassroomLive({
       }));
       onStatEffects?.({ sanity: -1 });
       onToast?.('[IMPROV LESSON · MORALE +8 · YOU IMPROVISED, SANITY -1]');
+      applyAiFlavor("improvise");
     }
     setHotbar(null);
   };
@@ -248,17 +257,49 @@ export default function ClassroomLive({
   const prompt = (action) => execute(PROMPT_NAMES[action] || action.toUpperCase(), () => runPromptAction(action));
 
   // ---- CUSTOM TYPED PROMPT (desk card): SAY / TYPE TO STUDENT... ----
+  // Deterministic baseline; LOCAL AI mode upgrades it via Ollama (clamped).
   const [sayDraft, setSayDraft] = useState('');
-  const runSayToStudent = () => {
+  const runSayToStudent = async () => {
     const text = String(sayDraft || '').trim();
     if (!text || !selected) return;
-    setStudent(selected.id, 'focused', `${selected.name.split(' ')[0]}: “Ok... got it, ${String(playerAvatar?.firstName || 'Mr. T').toUpperCase()}.”`);
-    patchMeters({ focus: 2, noise: -1 });
+    let thought = `${selected.name.split(' ')[0]}: “Ok... got it, ${String(playerAvatar?.firstName || 'Mr. T').toUpperCase()}.”`;
     onToast?.(`SAID TO ${selected.name.toUpperCase().split(' ')[0]} — “${text.slice(0, 30)}”`);
+    setStudent(selected.id, 'focused', thought);
+    patchMeters({ focus: 2, noise: -1 });
     setSayDraft('');
     setSelectedId(null);
+    if (getAIMode() === 'local') {
+      const ai = await aiStudentReply({ text, student: selected, meters: currentMetersRef.current, boardText: boardPlain });
+      if (ai) {
+        if (ai.thought) {
+          onClassroomPatch?.((current) => ({
+            ...current,
+            statuses: { ...(current.statuses || {}), [selected.id]: 'focused' },
+            thoughts: { ...(current.thoughts || {}), [selected.id]: ai.thought }
+          }));
+        }
+        if (ai.reply) onToast?.(`${selected.name.toUpperCase().split(' ')[0]} REPLIED: “${ai.reply.slice(0, 40)}”`);
+        patchMeters(ai.delta || {});
+      }
+    }
   };
   const sayToStudent = () => execute('SAY / TYPE TO STUDENT', runSayToStudent);
+
+  // LOCAL AI: best-effort flavor lines for key room moments — never blocking,
+  // the deterministic quips stay whenever Ollama is off.
+  const applyAiFlavor = (kind, event = '') => {
+    if (getAIMode() !== 'local' || !roster.length) return;
+    aiRoomFlavor(kind, roster.slice(0, 6), { meters: currentMetersRef.current, boardText: boardPlain, event })
+      .then((flavor) => {
+        if (!flavor) return;
+        onClassroomPatch?.((current) => ({
+          ...current,
+          thoughts: { ...(current.thoughts || {}), ...flavor.thoughts },
+          meters: applyMeters(current.meters || meters, flavor.delta)
+        }));
+      })
+      .catch(() => { /* AI is always optional */ });
+  };
 
   // RESUME: fire every queued action in order with fresh state.
   const queueRef = useRef(queued);

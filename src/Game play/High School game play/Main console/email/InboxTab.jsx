@@ -21,7 +21,6 @@ const TONE_PRESETS = {
 export default function InboxTab({
   threads,
   onReply,
-  onSimulate,
   onOpenThread,
   onToggleFlag,
   onToggleArchive,
@@ -103,10 +102,6 @@ export default function InboxTab({
             </button>
           ))}
         </div>
-
-        <button style={styles.simulateButton} onClick={() => onSimulate?.()}>
-          + SIMULATE INCOMING
-        </button>
       </div>
 
       {/* Middle pane: thread list */}
@@ -342,18 +337,6 @@ const styles = {
     color: '#00FFFF',
     borderColor: '#006666',
     backgroundColor: '#0c1a1a'
-  },
-  simulateButton: {
-    marginTop: 'auto',
-    fontFamily: 'inherit',
-    color: '#f6d365',
-    backgroundColor: '#1a1608',
-    border: '1px dashed #f6d365',
-    borderRadius: '6px',
-    padding: '10px 8px',
-    fontSize: '0.7rem',
-    letterSpacing: '1px',
-    cursor: 'pointer'
   },
   threadList: {
     width: '270px',

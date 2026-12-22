@@ -23,6 +23,10 @@ import { buildDayTimeline, resolveTimeline, tickMsFor, dayNameFor, legacyTimelin
 import { isAnnounced, blindsidedReaction, announcedReaction, applyMeters } from '../Classroom/perception.js';
 import { handOutPlan } from '../Classroom/handOutPlan.js';
 import ClassroomLive from '../Classroom/ClassroomLive.jsx';
+import { plainTextFromHtml } from '../Classroom/richBoard.js';
+import {
+  getAIMode, setAIMode, getLocalModel, checkLocalLLMStatus, subscribe as subscribeAIMode, generateJSON
+} from '../../../services/localLLM.js';
 
 const APPS = [
   { key: 'classroom', label: 'CLASSROOM', sub: 'BEV Live', available: true },
@@ -180,6 +184,10 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   // Classroom together — no manual day/period skipping.
   const [liveMinute, setLiveMinute] = useState(0);
   const [speed, setSpeed] = useState(1);
+  // UNIFIED AI ENGINE: 'offline' (deterministic builders) vs 'local' (Ollama).
+  // The pill in the HUD reflects + toggles it; everything falls back instantly.
+  const [aiMode, setAiModeState] = useState(getAIMode());
+  useEffect(() => subscribeAIMode(setAiModeState), []);
   // Full-screen mode: 'console' | 'classroom' (the desk computer toggles back).
   const [screen, setScreen] = useState('console');
   // Interactive Whiteboard (docs-style rich HTML, sanitized on write) +
@@ -235,8 +243,15 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   }, [playerDepartment]);
 
   const schoolContext = useMemo(
-    () => ({ day: clock.day, period: clock.period, department: departmentLabel }),
-    [clock.day, clock.period, departmentLabel]
+    () => ({
+      day: clock.day,
+      period: clock.period,
+      department: departmentLabel,
+      // LOCAL AI context: the model sees the real board + the live classroom
+      boardText: plainBoardText(whiteboard),
+      classroomMeters: classroom.meters
+    }),
+    [clock.day, clock.period, departmentLabel, whiteboard, classroom.meters]
   );
 
   const staffForTrigger = useCallback((trigger) => {
@@ -324,6 +339,24 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   // First POST saves the roll call (+admin on a clean roster). Pressing it
   // again UPDATES the posted record with the latest marks/notes instead of
   // locking — the day's posted slot stays lit either way.
+  // AI ENGINE TOGGLE: probe Ollama (:11434) and flip LOCAL/OFFLINE. The pill
+  // re-renders via subscribeAIMode; every generate call degrades instantly.
+  const toggleAIMode = useCallback(async () => {
+    if (getAIMode() === 'local') {
+      setAIMode('offline');
+      setToast('[AI: OFFLINE — DETERMINISTIC BUILDERS BACK]');
+      return;
+    }
+    setToast('[CHECKING OLLAMA ON :11434…]');
+    const status = await checkLocalLLMStatus();
+    if (status.online) {
+      setAIMode('local');
+      setToast(`[AI: LOCAL — ${getLocalModel()} @ OLLAMA :11434]`);
+    } else {
+      setToast('[OLLAMA NOT RUNNING ON :11434 — GAME RUNS OFFLINE]');
+    }
+  }, []);
+
   const handlePostAttendance = useCallback((period) => {
     const periodRoster = periodStudents(period);
     setAttendance((current) => {
@@ -718,7 +751,38 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     post.comments = buildStudentComments({ students: periodStudents(gradePeriod) || fallbackStudents, panic: 'LOW', submission: 'paper', dueSoon: /quiz|due|test/i.test(post.body) });
     setPortalPosts((current) => [post, ...current]);
     setToast('POSTED TO STREAM');
-  }, [periodStudents, fallbackStudents, gradePeriod]);
+    // LOCAL AI (optional): upgrade the template comments with Ollama lines that
+    // reflect the stream text + live class morale. Template comments keep the
+    // stream readable when Ollama is off/dead (fire-and-forget).
+    if (getAIMode() === 'local') {
+      generateJSON({
+        system: 'You voice 2-4 short high-school student reactions to a teacher announcement. Mildly dry, classroom-safe. Each max 20 words.',
+        prompt: `Announcement: "${post.body}". Class: focus ${classroom.meters?.focus ?? 50}, morale ${classroom.meters?.morale ?? 60}, noise ${classroom.meters?.noise ?? 25}. Whiteboard: "${plainBoardText(whiteboard).slice(0, 100)}".
+Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`,
+        temperature: 0.85,
+        fallback: null
+      }).then((result) => {
+        const lines = Array.isArray(result?.comments)
+          ? result.comments.map((line) => String(line || '').trim()).filter(Boolean).slice(0, 4)
+          : [];
+        if (!lines.length) return;
+        setPortalPosts((current) => current.map((entry) => (entry.id === post.id ? {
+          ...entry,
+          comments: [
+            ...lines.map((line, index) => ({
+              id: `comment_ai_${makeId('c')}_${index}`,
+              studentName: (periodStudents(gradePeriod) || fallbackStudents)[index % Math.max(1, (periodStudents(gradePeriod) || fallbackStudents).length)]?.name.toUpperCase() || 'A STUDENT',
+              body: line,
+              unread: true,
+              mine: false,
+              kind: 'ai'
+            })),
+            ...(entry.comments || [])
+          ]
+        } : entry)));
+      }).catch(() => { /* templates already posted — AI is optional */ });
+    }
+  }, [periodStudents, fallbackStudents, gradePeriod, classroom.meters, whiteboard]);
 
   const handlePortalCommentAction = useCallback((postId, commentId, action, payload = {}) => {
     setPortalPosts((current) => current.map((post) => {
@@ -942,14 +1006,6 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     applyStatEffects(result.statEffects);
   }, [threads, applyThreadUpdate, resolveReply, applyStatEffects, clock.day]);
 
-  const handleSimulateIncoming = useCallback(async () => {
-    const unused = colleagues.filter((member) =>
-      !threads.some((thread) => thread.staffId === member.id && !thread.archived)
-    );
-    const member = (unused.length ? unused : colleagues)[Math.floor(Math.random() * (unused.length ? unused.length : colleagues.length))];
-    const email = await generateColleagueEmail(member, schoolContext);
-    setThreads((current) => [createThread(member, email, current.length + 1), ...current]);
-  }, [colleagues, threads, schoolContext]);
 
   const endDay = useCallback(() => {
     const teaching = schedule.filter((entry) => entry.teaching);
@@ -1244,6 +1300,16 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
             <VitalBar label="ADMIN #" value={stats.adminApproval} color={CB_PALETTE.admin} />
             <VitalBar label="DEPT %" value={stats.deptTrust} color={CB_PALETTE.dept} />
             <div style={{ ...styles.budgetChip, borderColor: CB_PALETTE.warn }}>{`BUDGET ${stats.budget}`}</div>
+            {/* UNIFIED AI ENGINE — click to probe Ollama and flip LOCAL/OFFLINE */}
+            <button
+              style={aiMode === 'local' ? styles.aiPillLocal : styles.aiPillOffline}
+              onClick={toggleAIMode}
+              title={aiMode === 'local'
+                ? 'LOCAL AI (OLLAMA) — CLICK TO GO BACK TO OFFLINE'
+                : 'CLICK TO CHECK LOCAL OLLAMA (qwen3.5:4b @ :11434)'}
+            >
+              {aiMode === 'local' ? `AI: LOCAL (${getLocalModel()})` : 'AI: OFFLINE'}
+            </button>
             {/* LIVE CLOCK SPEED — top-right cluster, beside the vitals */}
             {[['⏸', 'PAUSE'], ['1x', 1], ['2x', 2]].map(([label, value]) => (
               <button
@@ -1338,7 +1404,6 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                 threads={threads}
                 schoolContext={schoolContext}
                 onReply={handleReply}
-                onSimulate={handleSimulateIncoming}
                 onOpenThread={handleOpenThread}
                 onToggleFlag={handleToggleFlag}
                 onToggleArchive={handleToggleArchive}
@@ -1963,6 +2028,33 @@ const styles = {
     letterSpacing: '0.5px',
     lineHeight: 1.6,
     marginTop: '8px'
+  },
+  aiPillLocal: {
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    border: '1px solid #f5f1dd',
+    borderRadius: '999px',
+    padding: '5px 10px',
+    cursor: 'pointer',
+    boxShadow: '0 0 8px rgba(57, 255, 20, 0.4)',
+    whiteSpace: 'nowrap'
+  },
+  aiPillOffline: {
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#9acb92',
+    backgroundColor: '#0f130f',
+    border: '1px solid #2b2b2b',
+    borderRadius: '999px',
+    padding: '5px 10px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
   },
   notepadAppMeta: {
     color: '#556566',
