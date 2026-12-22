@@ -128,10 +128,15 @@ test('liveClock: phases walk HOMEROOM → IN CLASS → BELL RINGS → LUNCH → 
   assert.equal(resolveTimeline(timeline, 414).dayDone, false);
   assert.equal(resolveTimeline(timeline, 415).dayDone, true);
 
-  // a letter without a contract slot reads as PREP / FREE
-  const prep = buildDayTimeline({ periodB: { name: 'Prep', isPrep: true } }, { dayName: 'Day 2', lunchWave: 'Wave 1' });
-  const prepResolve = resolveTimeline(prep, 20);
-  assert.equal(prepResolve.phase, 'PREP / FREE');
+  // study hall (prep) takes roll: 'STUDY HALL' phase, period kept for roll call
+  const studyHall = buildDayTimeline({ periodB: { name: 'Prep', isPrep: true } }, { dayName: 'Day 2', lunchWave: 'Wave 1' });
+  const prepResolve = resolveTimeline(studyHall, 20);
+  assert.equal(prepResolve.phase, 'STUDY HALL');
+  assert.equal(prepResolve.period, 2, 'study hall keeps its period key for attendance');
+  // a letter without a contract slot reads as PREP / FREE (nothing scheduled)
+  const freeSlot = buildDayTimeline({}, { dayName: 'Day 2', lunchWave: 'Wave 1' });
+  const freeResolve = resolveTimeline(freeSlot, 20);
+  assert.equal(freeResolve.phase, 'PREP / FREE');
 });
 
 test('liveClock: wall-clock labels format like a real morning', () => {

@@ -248,7 +248,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
       period: clock.period,
       department: departmentLabel,
       // LOCAL AI context: the model sees the real board + the live classroom
-      boardText: plainBoardText(whiteboard),
+      boardText: plainTextFromHtml(whiteboard?.html || ''),
       classroomMeters: classroom.meters
     }),
     [clock.day, clock.period, departmentLabel, whiteboard, classroom.meters]
@@ -395,15 +395,27 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     });
   }, [periodStudents, clock.day]);
 
-  // A subtle dock dot ONLY for teaching periods the day has already moved past
-  // without posted roll call — Day 1 P1 boots with no stale warning.
+  const bellDayName = dayNameFor(clock.day);
+  const bellWave = playerAvatar?.randomLunchWave || playerAvatar?.contractLunchWave || 'Wave 1';
+  const dayTimeline = useMemo(
+    () => buildDayTimeline(playerAvatar?.contractSchedule || legacyTimelineFromSchedule(schedule), { dayName: bellDayName, lunchWave: bellWave }),
+    [playerAvatar?.contractSchedule, bellDayName, bellWave, schedule]
+  );
+  const live = useMemo(
+    () => resolveTimeline(dayTimeline, liveMinute),
+    [dayTimeline, liveMinute]
+  );
+
+  // A subtle dock dot for any ROLL-CALL block (class / homeroom / study
+  // hall) that has already ENDED on the bell timeline without posted marks.
   const attendancePending = useMemo(
-    () => schedule.some((entry) => (
-      entry.teaching
-      && entry.period < clock.period
-      && !attendance.posted[entry.period]
+    () => (dayTimeline.blocks || []).some((block) => (
+      block.kind === 'block'
+      && (block.teaching || block.attending)
+      && block.end <= liveMinute
+      && !attendance.posted[block.period]
     )),
-    [schedule, attendance.posted, clock.period]
+    [dayTimeline, liveMinute, attendance.posted]
   );
 
   // PORTAL dock badge: unread student comments + unreviewed flagged submissions.
@@ -757,7 +769,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     if (getAIMode() === 'local') {
       generateJSON({
         system: 'You voice 2-4 short high-school student reactions to a teacher announcement. Mildly dry, classroom-safe. Each max 20 words.',
-        prompt: `Announcement: "${post.body}". Class: focus ${classroom.meters?.focus ?? 50}, morale ${classroom.meters?.morale ?? 60}, noise ${classroom.meters?.noise ?? 25}. Whiteboard: "${plainBoardText(whiteboard).slice(0, 100)}".
+        prompt: `Announcement: "${post.body}". Class: focus ${classroom.meters?.focus ?? 50}, morale ${classroom.meters?.morale ?? 60}, noise ${classroom.meters?.noise ?? 25}. Whiteboard: "${plainTextFromHtml(whiteboard?.html || '').slice(0, 100)}".
 Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`,
         temperature: 0.85,
         fallback: null
@@ -1008,7 +1020,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
 
 
   const endDay = useCallback(() => {
-    const teaching = schedule.filter((entry) => entry.teaching);
+    const teaching = schedule.filter((entry) => entry.teaching || entry.attending);
     const posted = teaching.filter((entry) => attendance.posted[entry.period]);
     const unposted = teaching.filter((entry) => !attendance.posted[entry.period]);
     const unresolvedFlags = Object.values(portalSubmissions).reduce((sum, entry) => (
@@ -1069,17 +1081,6 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
   // rotation picks each day's letters, and the saved lunch wave splits the
   // 10:40–12:40 long slot. Exact windows (7:55–8:45 … 1:40–2:30) are the
   // setup's canonical PERIOD_SLOT_TIMES, mirrored in liveClock.js.
-  const bellDayName = dayNameFor(clock.day);
-  const bellWave = playerAvatar?.randomLunchWave || playerAvatar?.contractLunchWave || 'Wave 1';
-  const dayTimeline = useMemo(
-    () => buildDayTimeline(playerAvatar?.contractSchedule || legacyTimelineFromSchedule(schedule), { dayName: bellDayName, lunchWave: bellWave }),
-    [playerAvatar?.contractSchedule, bellDayName, bellWave, schedule]
-  );
-  const live = useMemo(
-    () => resolveTimeline(dayTimeline, liveMinute),
-    [dayTimeline, liveMinute]
-  );
-
   // The interval only advances the sim minute; everything else derives below.
   useEffect(() => {
     const ms = tickMsFor(speed);
@@ -1109,22 +1110,17 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
     const previousPeriod = lastLivePeriodRef.current;
     lastLivePeriodRef.current = live.period;
 
-    // front office counts every teaching period we left behind unposted
-    const skipped = schedule.filter((entry) => (
-      entry.teaching
-      && entry.period > previousPeriod
-      && entry.period < live.period
-      && !attendance.posted[entry.period]
-      && !attendanceWarned[`${clock.day}:${entry.period}`]
+    // front office counts every roll-call block (class / homeroom / study
+    // hall) that ENDED before now still unposted — timeline order is truth
+    // (homeroom leads the day, period numbers ascend after it).
+    const skipped = (dayTimeline.blocks || []).filter((block) => (
+      block.kind === 'block'
+      && (block.teaching || block.attending)
+      && block.end <= liveMinute
+      && !attendance.posted[block.period]
+      && !attendanceWarned[`${clock.day}:${block.period}`]
     ));
-    const fullySkipped = schedule.filter((entry) => (
-      entry.teaching
-      && entry.period === previousPeriod
-      && !attendance.posted[entry.period]
-      && !attendanceWarned[`${clock.day}:${entry.period}`]
-    ));
-    // the period just left, plus any jumped over while the clock was offscreen
-    const nagList = [...fullySkipped, ...skipped];
+    const nagList = skipped;
     if (nagList.length) complainAboutUnposted(nagList, clock.day);
 
     // overdue portal business nags once per period

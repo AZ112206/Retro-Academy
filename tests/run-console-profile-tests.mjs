@@ -44,19 +44,23 @@ const AVATAR = { name: 'Alex Zhu', contractSchedule: CONTRACT };
 test('schedule: contract slots map letters → periods with real course labels', () => {
   const { schedule, derived } = deriveConsoleProfile({ playerAvatar: AVATAR });
   assert.equal(derived, true);
-  assert.equal(schedule.length, 8);
-  assert.equal(schedule[0].period, 1);
-  assert.match(schedule[0].label, /AP History/);
-  assert.equal(schedule[0].teaching, true);
-  assert.equal(schedule[0].courseName, 'AP History');
+  assert.equal(schedule.length, 9, 'eight slots + HOMEROOM (P9)');
+  // CLASS ORDER: homeroom first, then the slots, free last
+  assert.equal(schedule[0].isHomeroom, true, 'HOMEROOM leads the day');
+  assert.equal(schedule[0].period, 9);
+  assert.equal(schedule[0].attending, true);
+  assert.equal(schedule[1].period, 1);
+  assert.match(schedule[1].label, /AP History/);
   assert.equal(schedule[1].teaching, true);
+  assert.equal(schedule[1].courseName, 'AP History');
 });
 
 test('schedule: prep and lunch slots are non-teaching with labels', () => {
   const { schedule } = deriveConsoleProfile({ playerAvatar: AVATAR });
   const prep = schedule.find((entry) => entry.period === 3);
   assert.equal(prep.teaching, false);
-  assert.match(prep.label, /PREP/i);
+  assert.match(prep.label, /STUDY HALL/i);
+  assert.equal(prep.attending, true, 'study hall takes roll');
   const lunch = schedule.find((entry) => entry.period === 4);
   assert.equal(lunch.teaching, false);
   assert.match(lunch.label, /Lunch/i);
@@ -81,7 +85,11 @@ test('rosters: teaching periods get 18–24 students with real course labels', (
   assert.ok(p1.every((student) => student.className === 'AP History'));
   assert.ok(p1[0].rosterLabel.includes('AP History'));
   assert.ok(p1[0].rosterLabel.includes('Period A'));
-  assert.ok(periodRosters[3] === undefined, 'prep period has no roster');
+  // STUDY HALL now takes attendance (roster for roll call) but stays ungraded
+  assert.ok(periodRosters[3] && periodRosters[3].length >= 18 && periodRosters[3].length <= 24, 'prep/study hall gets an attendance roster');
+  assert.ok(schedule.find((entry) => entry.period === 3).attending === true, 'prep is attending');
+  assert.ok(periodRosters[9] && periodRosters[9].length >= 18, 'HOMEROOM gets an attendance roster');
+  assert.equal(schedule.find((entry) => entry.period === 9).teaching, false, 'homeroom never grades (still non-teaching)');
   assert.ok(periodRosters[4] === undefined, 'lunch period has no roster');
 });
 

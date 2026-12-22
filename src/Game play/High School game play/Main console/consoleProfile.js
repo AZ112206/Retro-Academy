@@ -44,10 +44,13 @@ function slotToEntry(period, letter, slot) {
   if (!slot) return { ...base, label: `P${period} — Free`, teaching: false };
   if (slot.isLunch) return { ...base, label: `P${period} — Lunch Wave`, teaching: false };
   if (slot.isPrep) {
+    // STUDY HALL / PREP: roll call is taken (attending) but never graded.
     return {
       ...base,
-      label: `P${period} — PREP: ${String(slot.name || 'Planning').toUpperCase()}`,
-      teaching: false
+      label: `P${period} — STUDY HALL (${letter})`,
+      teaching: false,
+      attending: true,
+      courseName: 'Study Hall'
     };
   }
   const level = slot.level || 'Standard';
@@ -74,7 +77,17 @@ export function deriveConsoleProfile({ playerAvatar = null } = {}) {
     return { derived: false, schedule: DEFAULT_SCHEDULE, periodRosters: null, subjects: {}, fallbackStudents: null };
   }
 
-  const schedule = [];
+  // CLASS ORDER — HOMEROOM first (the day opens with it), then the class
+  // slots in order, free last. Every period dropdown reads this order.
+  const schedule = [{
+    period: 9,
+    letter: 'HR',
+    label: 'P9 — HOMEROOM | HR',
+    teaching: false,
+    attending: true,
+    isHomeroom: true,
+    courseName: 'Homeroom'
+  }];
   LETTER_PERIODS.forEach((letter, index) => {
     const slot = contract[`period${letter}`] || null;
     schedule.push(slotToEntry(index + 1, letter, slot));
@@ -85,7 +98,9 @@ export function deriveConsoleProfile({ playerAvatar = null } = {}) {
     const periodRosters = {};
   const subjects = {};
   schedule.forEach((entry) => {
-    if (!entry.teaching) return;
+    // rosters exist wherever roll call happens (teaching OR attending);
+    // GRADES stay teaching-only — homeroom/study hall never grade.
+    if (!entry.teaching && !entry.attending) return;
     const rosterKey = `${teacherName}|P${entry.period}|${entry.label}`;
     const size = 18 + (seedFromKey(rosterKey) % 7); // 18..24 students
     const students = seedRoster(rosterKey, size).map((student, studentIndex) => ({
@@ -94,14 +109,14 @@ export function deriveConsoleProfile({ playerAvatar = null } = {}) {
       // avatar system the School Directory renders (shared seeded draw).
       appearance: buildStudentPixelAppearance(rosterKey, studentIndex),
       id: `${entry.letter}-${entry.sec || 'S'}-${studentIndex + 1}-${student.name.replace(/\s+/g, '')}`,
-      className: entry.courseName || 'Class',
+      className: entry.courseName || (entry.isHomeroom ? 'Homeroom' : 'Class'),
       classGrade: entry.level || 'Standard',
       sectionCode: entry.sec || null,
       rosterLabel: `${entry.courseName || 'Class'} | ${entry.sec || 'Sec #000'} | Period ${entry.letter}`,
       sectionTeacherName: teacherName
     }));
     periodRosters[entry.period] = students;
-    subjects[entry.period] = subjectKeyFromCourse(entry.courseName || entry.label);
+    if (entry.teaching) subjects[entry.period] = subjectKeyFromCourse(entry.courseName || entry.label);
   });
 
   return { derived: true, schedule, periodRosters, subjects, fallbackStudents: null };

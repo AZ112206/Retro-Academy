@@ -40,7 +40,8 @@ export default function AttendanceTab({
   clock
 }) {
   const [view, setView] = useState('list');
-  const [period, setPeriod] = useState(() => schedule.find((entry) => entry.teaching)?.period ?? 1);
+  // opens on HOMEROOM — the first roll call of the day, per class order
+  const [period, setPeriod] = useState(() => schedule.find((entry) => entry.teaching || entry.attending)?.period ?? 1);
   const [noteEditor, setNoteEditor] = useState(null); // { studentId, draft }
 
   const currentEntry = schedule.find((entry) => entry.period === period) || schedule[0];
@@ -124,7 +125,7 @@ export default function AttendanceTab({
             value={String(period)}
             onChange={(event) => { setPeriod(Number(event.target.value)); setNoteEditor(null); }}
           >
-            {schedule.filter((entry) => entry.teaching).map((entry) => (
+            {schedule.filter((entry) => entry.teaching || entry.attending).map((entry) => (
               <option key={entry.period} value={String(entry.period)}>
                 {entry.label.replace('—', '-')}
               </option>
@@ -168,7 +169,7 @@ export default function AttendanceTab({
           <button
             style={styles.postButton}
             onClick={postAttendance}
-            disabled={!currentEntry.teaching}
+            disabled={(!(currentEntry.teaching || currentEntry.attending))}
             title={posted ? 'RE-SAVE — UPDATES THIS PERIOD’S POSTED MARKS AND NOTES' : 'SAVE AND POST THIS PERIOD’S ROLL CALL'}
           >
             {posted ? 'UPDATE ATTENDANCE' : 'POST ATTENDANCE'}
@@ -194,15 +195,15 @@ export default function AttendanceTab({
       {/* Secondary bar */}
       <div style={styles.subBar}>
         <span style={styles.rosterMeta}>
-          ROSTER {roster.length} · MARKED {roster.length - tally.unmarked} · {currentEntry.teaching ? 'TAKING ATTENDANCE' : 'FREE PERIOD'}
+          ROSTER {roster.length} · MARKED {roster.length - tally.unmarked} · {(currentEntry.teaching || currentEntry.attending) ? (currentEntry.isHomeroom ? 'HOMEROOM ROLL CALL · UNGRADED' : 'TAKING ATTENDANCE') : 'FREE PERIOD'}
         </span>
-        <button style={styles.allPresentButton} onClick={setAllPresent} disabled={!currentEntry.teaching}>
+        <button style={styles.allPresentButton} onClick={setAllPresent} disabled={(!(currentEntry.teaching || currentEntry.attending))}>
           MARK ALL PRESENT
         </button>
       </div>
 
       {/* Roster body */}
-      {!currentEntry.teaching ? (
+      {(!(currentEntry.teaching || currentEntry.attending)) ? (
         <div style={styles.freePane}>
           PERIOD {period} IS A FREE PERIOD
           <div style={styles.freeSub}>NO ATTENDANCE IS TAKEN DURING PLANNING time</div>

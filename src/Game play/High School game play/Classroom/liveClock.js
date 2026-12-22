@@ -116,11 +116,13 @@ function slotLabel(slotEntry, period, letter) {
 function slotBlock(letter, slotEntry, start, end, timeLabel) {
   const period = periodOfLetter(letter);
   const teaching = Boolean(slotEntry) && !slotEntry.isPrep && !slotEntry.isLunch;
+  const attending = Boolean(slotEntry?.isPrep); // study hall: roll call, never graded
   return {
     kind: 'block',
     period,
     letter,
     teaching,
+    attending,
     label: slotEntry
       ? (slotEntry.isPrep
         ? `P${period} - ${(slotEntry.name || 'Prep / Study Hall').toUpperCase()}`
@@ -145,11 +147,15 @@ export function buildDayTimeline(contractSchedule = null, { dayName = 'Day 1', l
 
   const blocks = [];
 
-  // fixed daily HOMEROOM 7:35–7:50 (the setup's fixed block)
+  // fixed daily HOMEROOM 7:35–7:50 (the setup's fixed block).
+  // period 9 = the shell's HOMEROOM roster key: attendance IS taken here,
+  // but the block stays non-teaching — homeroom never grades.
   blocks.push({
     kind: 'homeroom',
-    period: null,
+    period: 9,
+    letter: 'HR',
     teaching: false,
+    attending: true,
     label: 'HOMEROOM',
     timeLabel: HOMEROOM_TIME_LABEL,
     start: 0,
@@ -229,7 +235,7 @@ export function resolveTimeline(timeline, minute) {
   const m = Math.max(0, Math.floor(Number(minute) || 0));
   const timeLabel = timeLabelFor(m);
   if (m < HOMEROOM_MINUTES) {
-    return { period: null, periodLabel: 'HOMEROOM (7:35 - 7:50)', phase: 'HOMEROOM', timeLabel, dayName: t.dayName, dayDone: false };
+    return { period: 9, periodLabel: 'HOMEROOM (7:35 - 7:50)', phase: 'HOMEROOM', timeLabel, dayName: t.dayName, dayDone: false };
   }
   for (const span of t.blocks) {
     if (m >= span.start && m < span.end) {
@@ -240,9 +246,9 @@ export function resolveTimeline(timeline, minute) {
         return { period: null, periodLabel: span.label, phase: 'LUNCH', timeLabel, dayName: t.dayName, dayDone: false };
       }
       if (span.kind === 'homeroom') {
-        return { period: null, periodLabel: span.label, phase: 'HOMEROOM', timeLabel, dayName: t.dayName, dayDone: false };
+        return { period: span.period, periodLabel: span.label, phase: 'HOMEROOM', timeLabel, dayName: t.dayName, dayDone: false };
       }
-      return { period: span.period, periodLabel: span.label, phase: span.teaching ? 'IN CLASS' : 'PREP / FREE', timeLabel, dayName: t.dayName, dayDone: false };
+      return { period: span.period, periodLabel: span.label, phase: span.teaching ? 'IN CLASS' : (span.attending ? 'STUDY HALL' : 'PREP / FREE'), timeLabel, dayName: t.dayName, dayDone: false };
     }
   }
   return { period: null, periodLabel: 'FINAL BELL', phase: 'BELL RINGS', timeLabel: timeLabelFor(t.dayLength), dayName: t.dayName, dayDone: true };
