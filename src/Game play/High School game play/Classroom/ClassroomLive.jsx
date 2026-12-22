@@ -1,16 +1,20 @@
 // ClassroomLive.jsx — the top-down BEV Classroom Live screen of RETRO-OS v2.1.
 // The teacher stands in their room in real time (shared live clock), watching
-// the active period's real roster at desks; the RETRO-OS computer sits on the
-// desk, one click from the console. Bottom hotbar: RETRO-OS / LIBRARY / BOARD /
+// the active period's real roster at desks; the hotbar's RETRO-OS button is
+// one click from the console. Bottom hotbar: RETRO-OS / LIBRARY / BOARD /
 // PROMPT / SCHEDULE / NOTEPAD. The Interactive Whiteboard drives perception:
 // a blank board turns any surprise hand-out into a BLINDSIDED moment.
 
-import { useEffect, useMemo, useState } from 'react';
-import StudentAvatar from '../../../components/Avatar/StudentAvatar.jsx';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { PixelAvatar } from '../../../components/Teacher Set Up/TeacherAvatarCustomizer.jsx';
-import { buildDayTimeline, resolveTimeline, timeLabelFor } from './liveClock.js';
-import { isAnnounced, blindsidedReaction, announcedReaction, driftRoom, applyMeters, clampMeters } from './perception.js';
+import { buildDayTimeline, resolveTimeline } from './liveClock.js';
+import { isAnnounced, blindsidedReaction, announcedReaction, driftRoom, applyMeters } from './perception.js';
+import { sanitizeBoardHtml, plainTextFromHtml, BOARD_COLORS } from './richBoard.js';
 import { computeStudentGrade, standinGradeFor, letterColor } from '../Main console/gradebook/gradeCalculations';
+
+// THE DESK AVATAR RENDER = THE SCHOOL DIRECTORY'S RENDER (same component,
+// same size, same direction, same motion defaults) — see DirectoryAvatarMini.
+const DESK_MOTION = { blink: false, mouthShift: 0, armSwing: 0, footShift: 0, browShift: 0, hairX: 0, hairY: 0 };
 
 // CB-SAFE (Okabe-Ito default) desk status glyphs — color never rides alone.
 const STATUS_GLYPHS = {
@@ -44,7 +48,7 @@ export default function ClassroomLive({
   onSetSpeed,
   roster = [],
   playerAvatar = null,
-  whiteboard = { agenda: '', announcements: '', dueSoons: '' },
+  whiteboard = { html: '' },
   onPatchBoard,
   notepad = '',
   onSetNotepad,
@@ -65,6 +69,10 @@ export default function ClassroomLive({
 }) {
   const [hotbar, setHotbar] = useState(null); // 'library' | 'board' | 'prompt' | 'schedule' | 'notepad'
   const [selectedId, setSelectedId] = useState(null);
+  // TACTICAL PAUSE: actions chosen while PAUSED wait here (name + executor)
+  // and fire, in order, the moment the player resumes 1x / 2x.
+  const [queued, setQueued] = useState([]); // [{ name, run }]
+  const paused = speed === 'PAUSE';
 
   const meters = classroom.meters || { focus: 60, noise: 25, morale: 65, trust: 60, panic: 10 };
   const statuses = classroom.statuses || {};
@@ -122,8 +130,15 @@ export default function ClassroomLive({
     thoughts: { ...(current.thoughts || {}), [studentId]: thought }
   }));
 
-  // ---- QUICK ACTIONS (desk card) ----
-  const quickAction = (action) => {
+  // ---- QUICK ACTIONS (desk card) — PAUSE queues them, RESUME fires them ----
+  const QUICK_ACTION_NAMES = {
+    callOn: 'CALL ON / HELP',
+    praise: 'PRAISE',
+    warn: 'WARN',
+    confiscate: 'CONFISCATE PHONE'
+  };
+
+  const runQuickAction = (action) => {
     if (!selected) return;
     if (action === 'callOn') {
       setStudent(selected.id, 'focused', PRAISE_THOUGHTS[seed(selected.id, 1) % PRAISE_THOUGHTS.length]);
@@ -146,8 +161,16 @@ export default function ClassroomLive({
     setSelectedId(null);
   };
 
-  // ---- PROMPT actions (class-wide) ----
-  const prompt = (action) => {
+  // ---- PROMPT actions (class-wide) — PAUSE queues them, RESUME fires them ----
+  const PROMPT_NAMES = {
+    lecture: 'START LECTURE',
+    quiet: 'CALL QUIET',
+    roll: 'TAKE ROLL',
+    floor: 'OPEN FLOOR',
+    improvise: 'IMPROVISE LESSON'
+  };
+
+  const runPromptAction = (action) => {
     if (!roster.length) { onToast?.('NO ROSTER SEATED — LINK A TEACHING PERIOD'); setHotbar(null); return; }
     if (action === 'lecture') {
       const nextStatuses = {};
@@ -205,34 +228,43 @@ export default function ClassroomLive({
     setHotbar(null);
   };
 
-  const thoughtsProxy = (studentId, thought) => onClassroomPatch?.((current) => ({
-    ...current,
-    thoughts: { ...(current.thoughts || {}), [studentId]: thought }
-  }));
+  // TACTICAL PAUSE: run now, or stack into the queue while PAUSED; the
+  // resume effect below fires the whole queue in order.
+  const execute = (name, run) => {
+    if (paused) {
+      setQueued((current) => [...current, { name, run }]);
+      onToast?.(`[QUEUED: ${name} — RESUME TO EXECUTE]`);
+      return;
+    }
+    run();
+  };
 
-  const boardBlank = !String(whiteboard.agenda || '').trim()
-    && !String(whiteboard.announcements || '').trim()
-    && !String(whiteboard.dueSoons || '').trim();
+  const quickAction = (action) => execute(QUICK_ACTION_NAMES[action] || action.toUpperCase(), () => runQuickAction(action));
+  const prompt = (action) => execute(PROMPT_NAMES[action] || action.toUpperCase(), () => runPromptAction(action));
+
+  // RESUME: fire every queued action in order with fresh state.
+  const queueRef = useRef(queued);
+  queueRef.current = queued;
+  useEffect(() => {
+    if (paused || queueRef.current.length === 0) return;
+    const pending = queueRef.current;
+    setQueued([]);
+    pending.forEach((entry) => entry.run?.());
+    onToast?.(`[RESUMED — ${pending.length} QUEUED ACTION${pending.length === 1 ? '' : 'S'} EXECUTED]`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paused]);
+
+  const boardHtml = sanitizeBoardHtml(whiteboard.html || '');
+  const boardPlain = plainTextFromHtml(boardHtml);
+  const boardBlank = boardPlain.length === 0;
   const boardAnnounced = !boardBlank && isAnnounced(whiteboard, {});
   const scheduleRows = useMemo(() => scheduleBlockRows(schedule, live), [schedule, live]);
 
   return (
     <div className="no-scrollbar" style={styles.screen}>
-      {/* ---------- HUD ---------- */}
+      {/* ---------- HUD (room-only: the unified DAY/WEEK/Q clock + speed bar
+          lives once, up on the RETRO-OS status bar) ---------- */}
       <div style={styles.hud}>
-        <div style={styles.hudCluster}>
-          <span style={styles.hudChip}>{`DAY ${clock.day} · WEEK ${clock.week} · Q${clock.quarter}`}</span>
-          <span style={{ ...styles.hudChip, color: '#f5f1dd' }}>{`${live.timeLabel} · ${live.periodLabel}`}</span>
-          <span
-            style={{
-              ...styles.hudChip,
-              color: live.phase === 'IN CLASS' ? '#39FF14' : live.phase === 'BELL RINGS' ? '#E69F00' : '#56B4E9',
-              borderColor: live.phase === 'IN CLASS' ? '#2f6f2f' : '#2b2b2b'
-            }}
-          >
-            {live.phase}
-          </span>
-        </div>
         <div style={styles.hudCluster}>
           {[['FOCUS ↑', 'focus', '#56B4E9'], ['NOISE ▓', 'noise', '#E69F00'], ['MORALE ☺', 'morale', '#009E73'], ['TRUST ♦', 'trust', '#0072B2'], ['PANIC !', 'panic', '#CC79C7']].map(([label, key, color]) => (
             <span key={key} style={styles.meterChip}>
@@ -244,41 +276,56 @@ export default function ClassroomLive({
           ))}
         </div>
         <div style={styles.hudCluster}>
-          {[['⏸', 'PAUSE'], ['1x', 1], ['2x', 2]].map(([label, value]) => (
-            <button
-              key={label}
-              style={{ ...styles.speedButton, ...(speed === value ? styles.speedActive : {}) }}
-              onClick={() => onSetSpeed?.(value)}
-            >
-              {label}
-            </button>
+          {paused && (
+            <span style={styles.pausedPill}>{'⏸ PAUSED — PLANNING MODE'}</span>
+          )}
+          {queued.map((entry, index) => (
+            <span key={index} style={styles.queuedPill} title="EXECUTES WHEN THE CLOCK RESUMES (1x / 2x)">
+              {`QUEUED: ${entry.name} — RESUME TO EXECUTE`}
+            </span>
           ))}
         </div>
       </div>
       {/* ---------- ROOM ---------- */}
       <div className="no-scrollbar" style={styles.room}>
-        {/* whiteboard — the live lines the teacher wrote */}
+        {/* whiteboard — the live docs-style lines the teacher wrote */}
         <div style={{ ...styles.board, ...(!boardBlank ? styles.boardWritten : {}) }}>
           <div style={styles.boardHead}>INTERACTIVE WHITEBOARD{boardAnnounced ? ' · TOPIC ON BOARD ✓' : ''}</div>
           {boardBlank ? (
             <div style={styles.boardBlank}>— BOARD LEFT BLANK —</div>
           ) : (
-            <div style={styles.boardLines}>
-              {whiteboard.agenda && <div style={styles.boardLine}>{`AGENDA — ${whiteboard.agenda}`}</div>}
-              {whiteboard.announcements && <div style={styles.boardLine}>{`ANNOUNCEMENTS — ${whiteboard.announcements}`}</div>}
-              {whiteboard.dueSoons && <div style={{ ...styles.boardLine, color: '#E69F00' }}>{`DUE SOON — ${whiteboard.dueSoons}`}</div>}
-            </div>
+            <div
+              className="no-scrollbar"
+              style={styles.boardRich}
+              dangerouslySetInnerHTML={{ __html: boardHtml }}
+            />
           )}
+          <button style={styles.boardEditHint} title="EDIT THIS BOARD" onClick={() => setHotbar('board')}>
+            EDIT BOARD
+          </button>
         </div>
 
-        {/* seating grid — the active period's REAL roster */}
+        {/* TEACHER ZONE — the player's custom avatar at the LEFT of the front
+            strip, directly below the whiteboard and above Row 1, facing the
+            class (back to the console runs through the hotbar's RETRO-OS) */}
+        <div style={styles.frontStrip}>
+          <div style={styles.teacherZone}>
+            <PixelAvatar appearance={playerAvatar || undefined} size="small" direction="Front" />
+            <span style={styles.teacherChip}>{`${String(playerAvatar?.title || '').toUpperCase()} ${String(playerAvatar?.rosterName || playerAvatar?.name || 'TEACHER').toUpperCase()}`}</span>
+          </div>
+          <div style={styles.deskProps}>
+            {'STACK OF PAPERS: '}{libraryItems.length}{' SAVED · BUDGET $'}{clampMoney(budget)}
+          </div>
+        </div>
+
+        {/* seating grid — the active period's REAL roster (row 1 = front) */}
         <div style={styles.deskGrid}>
           {roster.length === 0 && (
             <div style={styles.roomEmpty}>
               NO STUDENTS SEATED — THIS IS A PREP / FREE BLOCK. KIDS ARRIVE WHEN A CLASS PERIOD STARTS.
             </div>
           )}
-          {roster.slice().reverse().map((student) => {
+          {roster.map((student) => {
             const status = (statuses[student.id] || 'focused');
             const glyph = STATUS_GLYPHS[status] || STATUS_GLYPHS.focused;
             return (
@@ -289,27 +336,17 @@ export default function ClassroomLive({
                 title={`${student.name} — ${glyph.label}`}
               >
                 <span style={{ ...styles.deskGlyph, color: glyph.color }}>{glyph.glyph}</span>
-                <StudentAvatar appearance={student.appearance || {}} />
+                <PixelAvatar
+                  appearance={student.appearance || undefined}
+                  size="small"
+                  direction="Front"
+                  motion={DESK_MOTION}
+                />
                 <span style={styles.deskName}>{student.name.split(' ')[0]}</span>
                 {thoughts[student.id] && <span style={styles.thoughtBubble}>{thoughts[student.id]}</span>}
               </button>
             );
           })}
-        </div>
-
-        {/* teacher desk — player avatar + RETRO-OS computer */}
-        <div style={styles.frontStrip}>
-          <button style={styles.computer} onClick={onOpenConsole} title="BACK TO THE RETRO-OS CONSOLE">
-            <span style={styles.computerScreen}>{'> RETRO'}</span>
-            <span style={styles.computerLabel}>RETRO-OS</span>
-          </button>
-          <div style={styles.teacherZone}>
-            <PixelAvatar appearance={playerAvatar || undefined} size="small" direction="Back" />
-            <span style={styles.teacherChip}>{`${String(playerAvatar?.title || '').toUpperCase()} ${String(playerAvatar?.rosterName || playerAvatar?.name || 'TEACHER').toUpperCase()}`}</span>
-          </div>
-          <div style={styles.deskProps}>
-            {'STACK OF PAPERS: '}{libraryItems.length}{' SAVED · BUDGET $'}{clampMoney(budget)}
-          </div>
         </div>
       </div>
 
@@ -357,19 +394,11 @@ export default function ClassroomLive({
             </div>
           )}
           {hotbar === 'board' && (
-            <div style={styles.panel}>
-              <div style={styles.panelHead}>INTERACTIVE WHITEBOARD — WHAT YOU WRITE, THEY SEE</div>
-              {['agenda', 'announcements', 'dueSoons'].map((field) => (
-                <input
-                  key={field}
-                  style={styles.boardInput}
-                  placeholder={field === 'agenda' ? "TODAY'S AGENDA — e.g. Warm-up, notes, QUIZ" : field === 'announcements' ? 'ANNOUNCEMENTS / REMINDERS' : 'DUE SOON / WARNING — e.g. LAB REPORT DUE TODAY'}
-                  value={whiteboard[field] || ''}
-                  onChange={(event) => onPatchBoard?.({ ...whiteboard, [field]: event.target.value })}
-                />
-              ))}
-              <div style={styles.panelHint}>BLANK BOARD = EVERY HAND-OUT IS "UNANNOUNCED". WRITE THE TOPIC AND SPARE THE PANIC.</div>
-            </div>
+            <BoardEditor
+              html={whiteboard.html || ''}
+              onChange={(html) => onPatchBoard?.({ html })}
+              onClear={() => onPatchBoard?.({ html: '' })}
+            />
           )}
           {hotbar === 'prompt' && (
             <div style={styles.panel}>
@@ -440,6 +469,65 @@ export default function ClassroomLive({
 
 const clampMoney = (value) => (Number.isFinite(value) ? (value % 1 ? value.toFixed(2) : Math.round(value)) : 0);
 
+/** Docs-style rich-text whiteboard editor + formatting toolbar. */
+function BoardEditor({ html, onChange, onClear }) {
+  const editorRef = useRef(null);
+  // contentEditable stays uncontrolled (no caret jumps): seed once, drain out.
+  useEffect(() => {
+    if (editorRef.current) editorRef.current.innerHTML = sanitizeBoardHtml(html || '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const commit = () => onChange?.(sanitizeBoardHtml(editorRef.current?.innerHTML || ''));
+  const exec = (command, value = null) => {
+    if (command === 'foreColor') {
+      try { document.execCommand('styleWithCSS', false, true); } catch { /* old engine */ }
+    }
+    document.execCommand(command, false, value);
+    if (editorRef.current) editorRef.current.focus();
+    commit();
+  };
+  const clearBoard = () => {
+    if (editorRef.current) editorRef.current.innerHTML = '';
+    onClear?.();
+  };
+  return (
+    <div style={styles.panel}>
+      <div style={styles.panelHead}>INTERACTIVE WHITEBOARD — DOCS-STYLE · WHAT YOU WRITE, THEY SEE</div>
+      <div style={styles.editorToolbar}>
+        <button style={styles.toolBold} onMouseDown={(event) => { event.preventDefault(); exec('bold'); }} title="BOLD">B</button>
+        <button style={styles.toolItalic} onMouseDown={(event) => { event.preventDefault(); exec('italic'); }} title="ITALIC">I</button>
+        <button style={{ ...styles.toolButton, textDecoration: 'underline' }} onMouseDown={(event) => { event.preventDefault(); exec('underline'); }} title="UNDERLINE">U</button>
+        <button style={styles.toolButton} onMouseDown={(event) => { event.preventDefault(); exec('insertUnorderedList'); }} title="BULLET LIST">• LIST</button>
+        <button style={styles.toolButton} onMouseDown={(event) => { event.preventDefault(); exec('insertOrderedList'); }} title="NUMBERED LIST">1. LIST</button>
+        <button style={styles.toolButton} onMouseDown={(event) => { event.preventDefault(); exec('formatBlock', 'H2'); }} title="HEADING / TITLE">H</button>
+        <button style={styles.toolButton} onMouseDown={(event) => { event.preventDefault(); exec('justifyLeft'); }} title="ALIGN LEFT">⇤</button>
+        <button style={styles.toolButton} onMouseDown={(event) => { event.preventDefault(); exec('justifyCenter'); }} title="ALIGN CENTER">⇔</button>
+        {BOARD_COLORS.map((swatch) => (
+          <button
+            key={swatch.id}
+            style={{ ...styles.swatch, backgroundColor: swatch.color }}
+            title={swatch.label}
+            onMouseDown={(event) => { event.preventDefault(); exec('foreColor', swatch.color); }}
+          />
+        ))}
+        <button style={styles.toolClear} onMouseDown={(event) => { event.preventDefault(); clearBoard(); }}>CLEAR BOARD</button>
+      </div>
+      <div
+        ref={editorRef}
+        className="no-scrollbar"
+        contentEditable
+        suppressContentEditableWarning
+        role="textbox"
+        aria-label="Whiteboard editor"
+        style={styles.editorArea}
+        onInput={commit}
+        onBlur={commit}
+      />
+      <div style={styles.panelHint}>BLANK BOARD = EVERY HAND-OUT IS "UNANNOUNCED". WRITE THE TOPIC AND SPARE THE PANIC.</div>
+    </div>
+  );
+}
+
 /** SCHEDULE panel rows: each block resolved once from the timeline. */
 function scheduleBlockRows(schedule, live) {
   const timeline = buildDayTimeline(schedule);
@@ -500,22 +588,30 @@ const styles = {
     display: 'block'
   },
   meterFill: { height: '100%', display: 'block', transition: 'width .3s ease' },
-  speedButton: {
-    fontFamily: 'inherit',
-    fontSize: '0.62rem',
+  pausedPill: {
+    color: '#f0e442',
+    backgroundColor: 'rgba(240,228,66,0.08)',
+    border: '1px solid #8a8432',
+    borderRadius: '999px',
+    fontSize: '0.6rem',
     fontWeight: 'bold',
     letterSpacing: '1px',
-    color: '#9acb92',
-    backgroundColor: '#0f130f',
-    border: '1px solid #2b2b2b',
-    borderRadius: '5px',
-    padding: '5px 9px',
-    cursor: 'pointer'
+    padding: '4px 10px'
   },
-  speedActive: { color: '#0c0c0c', backgroundColor: '#39FF14', border: 'none' },
+  queuedPill: {
+    color: '#0c0c0c',
+    backgroundColor: '#E69F00',
+    borderRadius: '999px',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    padding: '4px 10px',
+    whiteSpace: 'nowrap'
+  },
 
   room: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: '10px 14px', gap: '10px', overflowY: 'auto' },
   board: {
+    position: 'relative',
     border: '2px solid #4a4237',
     borderRadius: '8px',
     backgroundColor: '#1d2b1d',
@@ -526,8 +622,26 @@ const styles = {
   boardWritten: { borderColor: '#39FF14' },
   boardHead: { color: '#6f7f6f', fontSize: '0.54rem', letterSpacing: '2px', marginBottom: '4px' },
   boardBlank: { color: '#4a5a4a', fontSize: '0.72rem', letterSpacing: '2px' },
-  boardLines: { display: 'flex', flexDirection: 'column', gap: '3px' },
-  boardLine: { fontSize: '0.72rem', letterSpacing: '0.5px' },
+  boardRich: {
+    maxHeight: '120px',
+    overflowY: 'auto',
+    fontSize: '0.78rem',
+    lineHeight: 1.55
+  },
+  boardEditHint: {
+    position: 'absolute',
+    top: '4px',
+    right: '6px',
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    letterSpacing: '1px',
+    color: '#9acb92',
+    backgroundColor: 'rgba(0,0,0,0.45)',
+    border: '1px solid #2f6f2f',
+    borderRadius: '5px',
+    padding: '2px 6px',
+    cursor: 'pointer'
+  },
 
   deskGrid: {
     flex: 1,
@@ -589,27 +703,13 @@ const styles = {
   frontStrip: {
     display: 'flex',
     alignItems: 'center',
+    justifyContent: 'flex-start',
     gap: '16px',
     padding: '10px 14px',
     backgroundColor: '#101510',
     border: '2px solid #2b2b2b',
     borderRadius: '8px'
   },
-  computer: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '3px',
-    fontFamily: 'inherit',
-    backgroundColor: '#121a12',
-    border: '2px solid #39FF14',
-    borderRadius: '8px',
-    padding: '8px 12px',
-    cursor: 'pointer',
-    boxShadow: '0 0 12px rgba(57,255,20,0.25)'
-  },
-  computerScreen: { color: '#39FF14', fontSize: '0.8rem', fontWeight: 'bold', letterSpacing: '1px' },
-  computerLabel: { color: '#6f7f6f', fontSize: '0.5rem', letterSpacing: '2px' },
   teacherZone: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' },
   teacherChip: { color: '#9acb92', fontSize: '0.6rem', letterSpacing: '1px' },
   deskProps: { marginLeft: 'auto', color: '#5e6e5e', fontSize: '0.6rem', letterSpacing: '1px', textAlign: 'right' },
@@ -696,16 +796,84 @@ const styles = {
     padding: '6px 12px',
     cursor: 'pointer'
   },
-  boardInput: {
-    boxSizing: 'border-box',
-    width: '100%',
+  editorToolbar: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: '6px',
+    padding: '6px',
+    backgroundColor: '#151515',
+    border: '1px solid #2b2b2b',
+    borderRadius: '6px'
+  },
+  toolBold: {
     fontFamily: 'inherit',
+    fontWeight: 'bold',
     fontSize: '0.7rem',
     color: '#f5f1dd',
-    backgroundColor: '#0d0d0d',
-    border: '1px solid #39FF14',
-    borderRadius: '5px',
-    padding: '8px 10px',
+    backgroundColor: '#0f130f',
+    border: '1px solid #2f6f2f',
+    borderRadius: '4px',
+    padding: '4px 9px',
+    cursor: 'pointer'
+  },
+  toolItalic: {
+    fontFamily: 'inherit',
+    fontStyle: 'italic',
+    fontSize: '0.7rem',
+    color: '#f5f1dd',
+    backgroundColor: '#0f130f',
+    border: '1px solid #2f6f2f',
+    borderRadius: '4px',
+    padding: '4px 9px',
+    cursor: 'pointer'
+  },
+  toolButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    color: '#9acb92',
+    backgroundColor: '#0f130f',
+    border: '1px solid #2b2b2b',
+    borderRadius: '4px',
+    padding: '4px 8px',
+    cursor: 'pointer'
+  },
+  swatch: {
+    width: '20px',
+    height: '18px',
+    border: '1px solid #111',
+    borderRadius: '4px',
+    cursor: 'pointer',
+    boxShadow: '0 0 5px rgba(0,0,0,0.5)'
+  },
+  toolClear: {
+    fontFamily: 'inherit',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#0c0c0c',
+    backgroundColor: '#ff5a5a',
+    border: 'none',
+    borderRadius: '4px',
+    padding: '5px 9px',
+    cursor: 'pointer'
+  },
+  editorArea: {
+    boxSizing: 'border-box',
+    width: '100%',
+    minHeight: '110px',
+    maxHeight: '20vh',
+    overflowY: 'auto',
+    fontFamily: 'inherit',
+    fontSize: '0.78rem',
+    lineHeight: 1.6,
+    color: '#f5f1dd',
+    backgroundColor: '#233523',
+    border: '2px solid #39FF14',
+    borderRadius: '6px',
+    padding: '10px',
     outline: 'none'
   },
   promptRow: { display: 'flex', flexWrap: 'wrap', gap: '8px' },

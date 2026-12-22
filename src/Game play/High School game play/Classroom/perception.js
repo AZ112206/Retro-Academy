@@ -2,6 +2,9 @@
 // activity checks the Interactive Whiteboard text first: an announced paper
 // lands on a prepared room; a blank board triggers the BLINDSIDED reaction
 // (! badges, confused thought bubbles, panic/noise spikes). Pure + testable.
+// The board may be the docs-style rich HTML ({ html }) or the legacy fields.
+
+import { plainTextFromHtml } from './richBoard.js';
 
 const ANNOUNCE_KEYWORDS = /quiz|test|exam|assessment|assignment|hw|homework|lab|essay|reading|project|due|packet|vocab|paper|worksheet/i;
 
@@ -70,8 +73,9 @@ export function applyMeters(current = {}, deltas = {}) {
   });
 }
 
-/** Board text joins the three whiteboard fields. */
+/** Board text = the docs-style rich board's STRIPPED PLAIN TEXT (legacy fields still read). */
 export function boardText(board = {}) {
+  if (typeof board.html === 'string') return plainTextFromHtml(board.html).toLowerCase();
   return [board.agenda, board.announcements, board.dueSoons]
     .map((field) => String(field || ''))
     .join(' ')

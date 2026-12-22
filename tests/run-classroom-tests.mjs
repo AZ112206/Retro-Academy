@@ -10,8 +10,10 @@ import {
 import {
   isAnnounced, isBoardBlank, blindsidedReaction, announcedReaction
 } from '../src/Game play/High School game play/Classroom/perception.js';
+import { sanitizeBoardHtml, plainTextFromHtml, isBoardHtmlBlank } from '../src/Game play/High School game play/Classroom/richBoard.js';
 import { handOutPlan, STUDIO_STACK_SIZE } from '../src/Game play/High School game play/Classroom/handOutPlan.js';
 import { SPECIAL_STUDENTS } from './fixtures/students.mjs';
+import { buildStudentPixelAppearance } from '../services/studentPixelAppearance.js';
 
 let passed = 0;
 let failed = 0;
@@ -93,10 +95,11 @@ test('liveClock: wall-clock labels format like a real morning', () => {
   assert.equal(resolveTimeline(timeline, timeline.dayLength).timeLabel, '02:35 PM');
 });
 
-test('liveClock: tick speeds freeze on PAUSE and halve at 2x', () => {
+test('liveClock: tick speeds freeze on PAUSE, run 1000ms at 1x and 500ms at 2x', () => {
   assert.equal(tickMsFor('PAUSE'), null);
-  assert.equal(tickMsFor(1), TICK_MS);
-  assert.equal(tickMsFor(2), Math.round(TICK_MS / 2));
+  assert.equal(TICK_MS, 1000);
+  assert.equal(tickMsFor(1), TICK_MS, '1x = one tick every real second');
+  assert.equal(tickMsFor(2), 500, '2x ticks twice as fast');
 });
 
 // ---------------------------------------------------------------------------
@@ -108,24 +111,30 @@ const fakeStudents = SPECIAL_STUDENTS; // 12 deterministic fixture students
 test('perception: a blank board never announces anything', () => {
   assert.equal(isBoardBlank({}), true);
   assert.equal(isBoardBlank({ agenda: '   ', announcements: '', dueSoons: null }), true);
-  assert.equal(isAnnounced({}, { title: 'Unit 1 Quiz' }), false);
+  // the rich board is blank when its PLAIN TEXT is empty, however fancy the markup
+  assert.equal(isBoardHtmlBlank('<b><i>  </i></b><ul></ul>'), true);
+  assert.equal(isAnnounced({ html: '<b>   </b>' }, { title: 'Unit 1 Quiz' }), false);
 });
 
-test('perception: the board announces the topic it names', () => {
-  const board = { agenda: 'Warm-up, notes, QUIZ on the water cycle', announcements: '', dueSoons: '' };
+test('perception: the board announces the topic it names (rich text stripped first)', () => {
+  const board = { html: '<b>Warm-up</b>, notes, <span style="color: #ff6f5e">QUIZ on the water cycle</span>' };
   assert.equal(isAnnounced(board, { title: 'The Water Cycle Quiz' }), true);
-  assert.equal(isAnnounced({ agenda: 'Reading check on ch. 7' }, { title: 'Reading Packet: Chapter 7' }), true, 'keyword route');
-  // topic-word route: board shares a 4+ letter word with the title
+  assert.equal(isAnnounced({ html: 'Reading check on ch. 7' }, { title: 'Reading Packet: Chapter 7' }), true, 'keyword route');
+  // topic-word route: the board shares a 4+ letter word with the title
   assert.equal(
-    isAnnounced({ agenda: 'Water cycle deep dive' }, { title: 'The Water Cycle Worksheet' }),
+    isAnnounced({ html: '<h2>Water cycle deep dive</h2>' }, { title: 'The Water Cycle Worksheet' }),
     true,
     'topic word match counts as announced'
   );
   assert.equal(
-    isAnnounced({ agenda: 'Binder organization day' }, { title: 'Long Division Drill' }),
+    isAnnounced({ html: '<b>Binder organization day</b>' }, { title: 'Long Division Drill' }),
     false,
     'unrelated board + unrelated paper = unannounced'
   );
+});
+
+test('perception: legacy three-field boards still read', () => {
+  assert.equal(isAnnounced({ agenda: 'notes, QUIZ today' }, { title: 'Unit 1 Quiz' }), true);
 });
 
 test('perception: blindsided blank-board hand-out panics about 1/3 of the room', () => {
@@ -146,6 +155,37 @@ test('perception: an announced hand-out keeps the room calm', () => {
   assert.ok(reaction.meterDeltas.focus > 0);
   assert.ok(reaction.meterDeltas.noise < 0);
   assert.ok(reaction.meterDeltas.panic <= 0);
+});
+
+// ---------------------------------------------------------------------------
+// 2b. Rich-board sanitizer
+// ---------------------------------------------------------------------------
+
+test('richBoard: scripts/frames die with their contents, handlers die with attributes', () => {
+  const sanitized = sanitizeBoardHtml('<b>Agenda</b><script>alert(1)</script><iframe src="x"></iframe>');
+  assert.equal(sanitized, '<b>Agenda</b>', 'script/iframe vanish entirely');
+  assert.equal(sanitizeBoardHtml('<b onmouseover="alert(1)">hi</b>'), '<b>hi</b>', 'event handlers stripped');
+  assert.equal(sanitizeBoardHtml('<a href="javascript:alert(1)">x</a>'), 'x', 'non-allowlisted tags + hrefs stripped');
+  assert.equal(
+    sanitizeBoardHtml('<img src=x onerror=alert(1)>'),
+    '',
+    'void non-allowlisted tags stripped'
+  );
+});
+
+test('richBoard: allowed formatting + dry-erase colors survive sanitization', () => {
+  const src = '<b>bold</b> <i>it</i> <u>un</u><ul><li>step</li></ul><h2>Title</h2>'
+    + '<span style="color: #ff6f5e; onmouseover: 1" onclick="steal()">red words</span>'
+    + '<div style="text-align: center; width: 999px">centered</div>';
+  const sanitized = sanitizeBoardHtml(src);
+  assert.ok(sanitized.includes('<b>bold</b>') && sanitized.includes('<i>it</i>') && sanitized.includes('<u>un</u>'));
+  assert.ok(sanitized.includes('<ul><li>step</li></ul>'), 'lists kept');
+  assert.ok(sanitized.includes('<h2>Title</h2>'), 'headings kept');
+  assert.ok(/<span style="color:\s*#ff6f5e">red words<\/span>/.test(sanitized), 'marker colors kept, handlers gone');
+  assert.ok(/<div style="text-align:\s*center">centered<\/div>/.test(sanitized), 'alignment kept, junk style gone');
+  // the perception layer reads the STRIPPED plain text
+  assert.equal(plainTextFromHtml(sanitized), 'bold it un step Title red words centered');
+  assert.equal(isBoardHtmlBlank(sanitized), false);
 });
 
 // ---------------------------------------------------------------------------
@@ -208,6 +248,37 @@ test('handOut: double-sided runs cost less per extra copy', () => {
   const single = handOutPlan({ ...hwItem, doc: { ...hwItem.doc, spec: { ...hwItem.doc.spec } } }, 30);
   const double = handOutPlan({ ...hwItem, doc: { ...hwItem.doc, spec: { ...hwItem.doc.spec, doubleSided: true } } }, 30);
   assert.ok(double.extraCost < single.extraCost, '2-sided cuts the extra run');
+});
+
+// ---------------------------------------------------------------------------
+// 4. Avatar design parity with the School Directory (Set Up)
+// ---------------------------------------------------------------------------
+
+const SKIN_ALL = [
+  '#8B5A3C', '#6F432B', '#55301F', '#D39A73', '#B97D57', '#9A6142',
+  '#F3D9C7', '#EBC4AF', '#D9AA8D', '#F0D2B3', '#D9B089', '#C28F69',
+  '#D7AC7E', '#BE8C5E', '#9A6945', '#E3BF9D', '#C68F69', '#8C5D40'
+];
+
+test('design parity: classroom students carry the DIRECTORY pixel appearance', () => {
+  // deterministic: the same roster + seat always draws the same kid
+  const a = buildStudentPixelAppearance('P2 - AP History', 3);
+  const b = buildStudentPixelAppearance('P2 - AP History', 3);
+  assert.deepEqual(a, b, 'the same save renders the same kid');
+
+  // the exact fields PixelAvatar renders (what the directory feeds it)
+  const required = ['gender', 'hairStyle', 'hairColor', 'skinTone', 'faceShape', 'eyeShape',
+    'eyeColor', 'browStyle', 'noseShape', 'mouthStyle', 'lipColor', 'topColor', 'bottomColor', 'shoeColor'];
+  required.forEach((key) => assert.ok(a[key], `appearance carries ${key}`));
+
+  // the values come from the directory's palettes, not the old emoji/label system
+  const hairStyles = ['Side Part', 'Crop', 'Waves', 'Slick Back', 'Fade', 'Long Straight', 'Curly Long', 'Ponytail', 'Bun', 'Braids'];
+  assert.ok(hairStyles.includes(a.hairStyle), `directory hair style, got "${a.hairStyle}"`);
+  assert.ok(['Oval', 'Round', 'Square', 'Heart'].includes(a.faceShape));
+  const skinTones = SKIN_ALL;
+  assert.ok(skinTones.includes(a.skinTone), `directory skin tone, got "${a.skinTone}"`);
+  const wardrobe = ['#1F3A5F', '#2D6A4F', '#7A3E2B', '#5B3F8C', '#6E4B2A', '#3C3C3C', '#9A2D2D', '#E8E1D4'];
+  assert.ok(wardrobe.includes(a.topColor), `directory wardrobe, got "${a.topColor}"`);
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

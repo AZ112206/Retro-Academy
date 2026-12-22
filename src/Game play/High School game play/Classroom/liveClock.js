@@ -15,7 +15,7 @@ export const SCHOOL_START_MINUTE = 7 * 60 + 40; // 07:40 AM wall-clock at minute
 export const PREBELL_MINUTES = 20;              // 07:40–08:00 PRE-BELL PREP
 export const BLOCK_MINUTES = 45;                // each class/prep block
 export const PASSING_MINUTES = 5;               // passing window between blocks
-export const TICK_MS = 250;                     // 1 sim minute per tick at 1x
+export const TICK_MS = 1000;                    // 1 sim minute per real second at 1x (500ms at 2x)
 
 /** Map the real schedule (derived or default) onto a minute timeline. */
 export function buildDayTimeline(schedule = DEFAULT_DAY) {

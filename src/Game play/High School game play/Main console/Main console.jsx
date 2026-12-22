@@ -12,16 +12,17 @@ import { DEFAULT_SCHEDULE } from './attendance/schedule.js';
 import { deriveConsoleProfile, buildInitialSyllabi } from './consoleProfile.js';
 import { generateFacultyRoster } from '../../../../services/staffGenerator.js';
 import { generateRoster } from '../../../../services/studentGenerator.js';
+import { buildStudentPixelAppearance } from '../../../../services/studentPixelAppearance.js';
 import { generateColleagueEmail, generateColleagueReply, buildAssignmentEmail } from './email/emailAIService.js';
 import { totalWeight, normalizeCutoffs, QUARTERS, LETTER_ROWS, weightFor } from './gradebook/gradeCalculations';
 import {
   buildStudentComments, buildPost, assignmentPostBody, reminderPostBody,
   simulateSubmissions, countUnreadComplaints
 } from './portal/portalData.js';
-import { buildDayTimeline, resolveTimeline, tickMsFor } from './Classroom/liveClock.js';
-import { isAnnounced, blindsidedReaction, announcedReaction, applyMeters } from './Classroom/perception.js';
-import { handOutPlan } from './Classroom/handOutPlan.js';
-import ClassroomLive from './Classroom/ClassroomLive.jsx';
+import { buildDayTimeline, resolveTimeline, tickMsFor } from '../Classroom/liveClock.js';
+import { isAnnounced, blindsidedReaction, announcedReaction, applyMeters } from '../Classroom/perception.js';
+import { handOutPlan } from '../Classroom/handOutPlan.js';
+import ClassroomLive from '../Classroom/ClassroomLive.jsx';
 
 const APPS = [
   { key: 'classroom', label: 'CLASSROOM', sub: 'BEV Live', available: true },
@@ -29,7 +30,8 @@ const APPS = [
   { key: 'attendance', label: 'ATTENDANCE', sub: 'Rosters', available: true },
   { key: 'gradebook', label: 'GRADEBOOK', sub: 'Grades', available: true },
   { key: 'studio', label: 'STUDIO', sub: 'Assignments', available: true },
-  { key: 'portal', label: 'PORTAL', sub: 'LMS', available: true }
+  { key: 'portal', label: 'PORTAL', sub: 'LMS', available: true },
+  { key: 'notepad', label: 'NOTEPAD', sub: 'Notes', available: true }
 ];
 
 const INITIAL_STATS = {
@@ -141,7 +143,13 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const [colleagues] = useState(() => (
     buildColleaguePool({ facultyRoster, playerAvatar, playerDepartment, schoolType, playerGrade })
   ));
-  const [fallbackStudents] = useState(() => generateRoster(22));
+  const [fallbackStudents] = useState(() => (
+    generateRoster(22).map((student, index) => ({
+      ...student,
+      // same directory-style pixel look as the derived classroom rosters
+      appearance: buildStudentPixelAppearance('standalone-roster', index)
+    }))
+  ));
   const periodStudents = useCallback((period) => {
     if (profile.derived && profile.periodRosters?.[period]) return profile.periodRosters[period];
     return fallbackStudents;
@@ -173,9 +181,10 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const [speed, setSpeed] = useState(1);
   // Full-screen mode: 'console' | 'classroom' (the desk computer toggles back).
   const [screen, setScreen] = useState('console');
-  // Interactive Whiteboard + Notepad — lifted so RETRO-OS ↔ Classroom toggles
-  // never wipe what the teacher wrote.
-  const [whiteboard, setWhiteboard] = useState({ agenda: '', announcements: '', dueSoons: '' });
+  // Interactive Whiteboard (docs-style rich HTML, sanitized on write) +
+  // Notepad — lifted so RETRO-OS ↔ Classroom toggles never wipe what the
+  // teacher wrote.
+  const [whiteboard, setWhiteboard] = useState({ html: '' });
   const [notepad, setNotepad] = useState('');
   // Live classroom meters + per-student desk statuses/thoughts.
   const [classroom, setClassroom] = useState({
@@ -1360,6 +1369,21 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                 onFlagsViewed={handleFlagsViewed}
                 onStreamViewed={handleMarkPortalRead}
               />
+            ) : activeApp === 'notepad' ? (
+              /* NOTEPAD — the SAME scratchpad as the Classroom hotbar's: one
+                 lifted note, carried across RETRO-OS ↔ Classroom toggles. */
+              <div style={styles.notepadApp}>
+                <div style={styles.notepadAppHead}>NOTEPAD — PERSISTENT SCRATCHPAD (CARRIES INTO THE CLASSROOM HOTBAR)</div>
+                <textarea
+                  className="no-scrollbar"
+                  rows={12}
+                  style={styles.notepadAppArea}
+                  placeholder="Personal reminders: copy keys, parent call-backs, the copier's favorite jam…"
+                  value={notepad}
+                  onChange={(event) => setNotepad(event.target.value)}
+                />
+                <div style={styles.notepadAppMeta}>{`${notepad.length} CHARS · SAVED WITH THE GAME STATE (NOT PERSISTED TO DISK)`}</div>
+              </div>
             ) : (
               <div style={styles.appPlaceholder}>APP NOT INSTALLED</div>
             )}
@@ -1792,6 +1816,43 @@ const styles = {
     flex: 1,
     minWidth: 0,
     display: 'flex'
+  },
+  // NOTEPAD app — same scratchpad as the Classroom hotbar's (same state)
+  notepadApp: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '10px',
+    padding: '16px',
+    fontFamily: '"Courier New", Courier, monospace',
+    backgroundColor: '#101010'
+  },
+  notepadAppHead: {
+    color: '#39FF14',
+    fontWeight: 'bold',
+    fontSize: '0.72rem',
+    letterSpacing: '2px'
+  },
+  notepadAppArea: {
+    flex: 1,
+    boxSizing: 'border-box',
+    resize: 'none',
+    fontFamily: 'inherit',
+    fontSize: '0.78rem',
+    lineHeight: 1.7,
+    color: '#f5f1dd',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #39FF14',
+    borderRadius: '6px',
+    padding: '12px',
+    outline: 'none'
+  },
+  notepadAppMeta: {
+    color: '#556566',
+    fontSize: '0.58rem',
+    letterSpacing: '1px'
   },
   appPlaceholder: {
     flex: 1,

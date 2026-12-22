@@ -7,6 +7,7 @@ import { DEFAULT_SCHEDULE } from './attendance/schedule.js';
 import { subjectKeyFromCourse } from './studio/courseModel.js';
 import { presetsForSubject, SUBJECT_SYLLABUS_CATEGORIES } from './gradebook/categoryOptions.js';
 import { generateRoster } from '../../../../services/studentGenerator.js';
+import { buildStudentPixelAppearance } from '../../../../services/studentPixelAppearance.js';
 
 const LETTER_PERIODS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
@@ -81,7 +82,7 @@ export function deriveConsoleProfile({ playerAvatar = null } = {}) {
   // period 8: rotating lunch / free close
   schedule.push({ period: 8, letter: 'H', label: 'P8 — Free', teaching: false });
 
-  const periodRosters = {};
+    const periodRosters = {};
   const subjects = {};
   schedule.forEach((entry) => {
     if (!entry.teaching) return;
@@ -89,6 +90,9 @@ export function deriveConsoleProfile({ playerAvatar = null } = {}) {
     const size = 18 + (seedFromKey(rosterKey) % 7); // 18..24 students
     const students = seedRoster(rosterKey, size).map((student, studentIndex) => ({
       ...student,
+      // CLASSROOM DESIGN = THE SET UP DIRECTORY'S DESIGN: the same pixel
+      // avatar system the School Directory renders (shared seeded draw).
+      appearance: buildStudentPixelAppearance(rosterKey, studentIndex),
       id: `${entry.letter}-${entry.sec || 'S'}-${studentIndex + 1}-${student.name.replace(/\s+/g, '')}`,
       className: entry.courseName || 'Class',
       classGrade: entry.level || 'Standard',
