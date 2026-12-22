@@ -19,7 +19,7 @@ import {
   buildStudentComments, buildPost, assignmentPostBody, reminderPostBody,
   simulateSubmissions, countUnreadComplaints
 } from './portal/portalData.js';
-import { buildDayTimeline, resolveTimeline, tickMsFor } from '../Classroom/liveClock.js';
+import { buildDayTimeline, resolveTimeline, tickMsFor, dayNameFor, legacyTimelineFromSchedule, PERIOD_SLOT_TIMES } from '../Classroom/liveClock.js';
 import { isAnnounced, blindsidedReaction, announcedReaction, applyMeters } from '../Classroom/perception.js';
 import { handOutPlan } from '../Classroom/handOutPlan.js';
 import ClassroomLive from '../Classroom/ClassroomLive.jsx';
@@ -31,6 +31,7 @@ const APPS = [
   { key: 'gradebook', label: 'GRADEBOOK', sub: 'Grades', available: true },
   { key: 'studio', label: 'STUDIO', sub: 'Assignments', available: true },
   { key: 'portal', label: 'PORTAL', sub: 'LMS', available: true },
+  { key: 'bellschedule', label: 'BELL SCHEDULE', sub: 'Times', available: true },
   { key: 'notepad', label: 'NOTEPAD', sub: 'Notes', available: true }
 ];
 
@@ -1007,7 +1008,17 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   }, [clock.period, clock.day, staffForTrigger]);
 
   // --- SHARED LIVE CLOCK (replaces the manual NEXT PERIOD button) -----------
-  const dayTimeline = useMemo(() => buildDayTimeline(schedule), [schedule]);
+  // The bell schedule reads 1:1 from the TEACHER SETUP'S saved data: the
+  // contract slots (periodA..periodG) drive names/preps, the setup's Day 1-7
+  // rotation picks each day's letters, and the saved lunch wave splits the
+  // 10:40–12:40 long slot. Exact windows (7:55–8:45 … 1:40–2:30) are the
+  // setup's canonical PERIOD_SLOT_TIMES, mirrored in liveClock.js.
+  const bellDayName = dayNameFor(clock.day);
+  const bellWave = playerAvatar?.randomLunchWave || playerAvatar?.contractLunchWave || 'Wave 1';
+  const dayTimeline = useMemo(
+    () => buildDayTimeline(playerAvatar?.contractSchedule || legacyTimelineFromSchedule(schedule), { dayName: bellDayName, lunchWave: bellWave }),
+    [playerAvatar?.contractSchedule, bellDayName, bellWave, schedule]
+  );
   const live = useMemo(
     () => resolveTimeline(dayTimeline, liveMinute),
     [dayTimeline, liveMinute]
@@ -1111,7 +1122,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     });
   }, []);
 
-  const handOutFromLibrary = useCallback((item) => {
+  const handOutFromLibrary = useCallback((item, queueUid = null) => {
     const roster = periodStudents(clock.period) || [];
     const plan = handOutPlan(item, roster.length);
     if (!plan.handout) {
@@ -1139,14 +1150,35 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     if (plan.digital) {
       applyPerception(isAnnounced(whiteboard, item));
       setToast(`[DIGITAL TASK PASSED OUT · ${(item?.title || '').slice(0, 24).toUpperCase()} · $0.00 COPIES]`);
+      if (queueUid) setDeskQueue((current) => current.filter((entry) => entry.uid !== queueUid));
       return;
     }
     const announced = isAnnounced(whiteboard, item);
     applyPerception(announced);
+    if (queueUid) setDeskQueue((current) => current.filter((entry) => entry.uid !== queueUid));
     setToast(`[HAND OUT: ${(item?.title || 'PAPER').slice(0, 24).toUpperCase()}`
       + ` · +${plan.extraCopies} EXTRA COPY${plan.extraCopies === 1 ? '' : 'S'} · -$${plan.extraCost.toFixed(2)}`
       + (announced ? ' · ANNOUNCED — READY AND SEATED]' : ' · UNANNOUNCED — CLASS BLINDSIDED!]'));
   }, [periodStudents, clock.period, stats.budget, whiteboard, patchClassroom]);
+
+  // ACTIVE DESK QUEUE: saved items placed on the teacher's desk for a live
+  // hand-out (STUDIO saves → LIBRARY → PLACE ON DESK → tray → popover).
+  const [deskQueue, setDeskQueue] = useState([]);
+  const queueOnDesk = useCallback((item, period) => {
+    const roster = periodStudents(period || clock.period) || [];
+    const plan = handOutPlan(item, roster.length);
+    setDeskQueue((current) => [...current, {
+      uid: makeId('desk'),
+      item,
+      period: period || clock.period,
+      note: plan.digital ? 'DIGITAL' : `${plan.studentsCovered}/${roster.length} COPIES`
+    }]);
+    setToast(`[PLACED ON DESK · ${(item?.title || 'PAPER').slice(0, 24).toUpperCase()} · ${plan.digital ? 'DIGITAL — HANDS OUT FREE' : `${plan.studentsCovered}/${roster.length} COPIES`}]`);
+  }, [periodStudents, clock.period]);
+  const removeFromDeskQueue = useCallback((uid) => {
+    setDeskQueue((current) => current.filter((entry) => entry.uid !== uid));
+    setToast('REMOVED FROM DESK — STILL SAFE IN LIBRARY ✓');
+  }, []);
 
 
 
@@ -1191,8 +1223,8 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
         <div style={styles.statusBar}>
           <div style={styles.statusCluster}>
             <span style={styles.osTitle}>RETRO-OS <span style={styles.osVersion}>v2.1</span></span>
-            <span style={styles.statusChip}>{`DAY ${clock.day} · WEEK ${clock.week} · Q${clock.quarter}`}</span>
-            {/* SHARED LIVE CLOCK — one clock for RETRO-OS + BEV Classroom */}
+            <span style={styles.statusChip}>{`DAY ${clock.day} · WEEK ${clock.week} · Q${clock.quarter} · ${live.dayName || dayNameFor(clock.day)}`}</span>
+            {/* SHARED LIVE CLOCK — setup bell schedule, one clock for RETRO-OS + BEV Classroom */}
             <span style={{ ...styles.statusChip, color: '#f5f1dd' }}>{`${live.timeLabel} · ${live.periodLabel}`}</span>
             <span
               style={{
@@ -1202,6 +1234,17 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
             >
               {live.phase}
             </span>
+          </div>
+          <div style={styles.statusCluster}>
+            {/* Okabe-Ito colorblind-safe palette is the console default: every meter
+                also carries a glyph cue so meaning never rides on hue alone
+                ('^' sky, '~' orange, '#' blue, '%' vermilion). */}
+            <VitalBar label="SANITY ^" value={stats.sanity} color={CB_PALETTE.sanity} />
+            <VitalBar label="ENERGY ~" value={stats.energy} color={CB_PALETTE.energy} />
+            <VitalBar label="ADMIN #" value={stats.adminApproval} color={CB_PALETTE.admin} />
+            <VitalBar label="DEPT %" value={stats.deptTrust} color={CB_PALETTE.dept} />
+            <div style={{ ...styles.budgetChip, borderColor: CB_PALETTE.warn }}>{`BUDGET ${stats.budget}`}</div>
+            {/* LIVE CLOCK SPEED — top-right cluster, beside the vitals */}
             {[['⏸', 'PAUSE'], ['1x', 1], ['2x', 2]].map(([label, value]) => (
               <button
                 key={label}
@@ -1213,16 +1256,6 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
               </button>
             ))}
           </div>
-          <div style={styles.statusCluster}>
-            {/* Okabe-Ito colorblind-safe palette is the console default: every meter
-                also carries a glyph cue so meaning never rides on hue alone
-                ('^' sky, '~' orange, '#' blue, '%' vermilion). */}
-            <VitalBar label="SANITY ^" value={stats.sanity} color={CB_PALETTE.sanity} />
-            <VitalBar label="ENERGY ~" value={stats.energy} color={CB_PALETTE.energy} />
-            <VitalBar label="ADMIN #" value={stats.adminApproval} color={CB_PALETTE.admin} />
-            <VitalBar label="DEPT %" value={stats.deptTrust} color={CB_PALETTE.dept} />
-            <div style={{ ...styles.budgetChip, borderColor: CB_PALETTE.warn }}>{`BUDGET ${stats.budget}`}</div>
-          </div>
           {onExit && (
             <button style={styles.exitButton} onClick={onExit}>EXIT</button>
           )}
@@ -1232,6 +1265,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
           {screen === 'classroom' ? (
             <ClassroomLive
               schedule={schedule}
+              timeline={dayTimeline}
               live={{ ...live, minute: liveMinute }}
               clock={clock}
               speed={speed}
@@ -1256,6 +1290,9 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
               libraryItems={studioLibrary}
               onHandOut={handOutFromLibrary}
               onOpenConsole={() => setScreen('console')}
+              deskQueue={deskQueue}
+              onQueueOnDesk={queueOnDesk}
+              onRemoveFromDeskQueue={removeFromDeskQueue}
             />
           ) : (
             <>
@@ -1369,6 +1406,42 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
                 onFlagsViewed={handleFlagsViewed}
                 onStreamViewed={handleMarkPortalRead}
               />
+            ) : activeApp === 'bellschedule' ? (
+              /* BELL SCHEDULE — the SAME one used by the clock: the setup's
+                 slots, exact times, passing gaps, lunch wave and prep blocks. */
+              <div className="no-scrollbar" style={styles.bellApp}>
+                <div style={styles.bellAppHead}>
+                  {`BELL SCHEDULE — ${live.dayName} ${(dayTimeline?.sequence || []).map((letter) => `P${letter}`).join(' · ')} · LUNCH: ${String(bellWave || 'Wave 1').toUpperCase()}`}
+                </div>
+                {(dayTimeline?.blocks || []).map((block, index) => {
+                  const now = liveMinute >= block.start && liveMinute < block.end;
+                  const kindTag = block.kind === 'passing' ? 'PASSING'
+                    : block.kind === 'lunch' ? 'LUNCH'
+                    : block.kind === 'homeroom' ? 'HOMEROOM'
+                    : block.teaching ? 'CLASS' : 'PREP/FREE';
+                  const kindColor = block.kind === 'lunch' ? '#E69F00' : block.kind === 'homeroom' ? '#00FFFF'
+                    : block.teaching ? '#39FF14' : block.kind === 'passing' ? '#8a8a8a' : '#777';
+                  return (
+                    <div
+                      key={index}
+                      style={{
+                        ...styles.bellRow,
+                        ...(now ? styles.bellRowNow : {}),
+                        ...(block.kind === 'passing' ? styles.bellRowGap : {})
+                      }}
+                    >
+                      <span style={styles.bellTime}>{block.timeLabel}</span>
+                      <span style={{ ...styles.bellLabel, color: kindColor }}>
+                        {block.kind === 'passing' ? `PASSING → ${block.toLabel}` : block.label}
+                      </span>
+                      <span style={styles.bellTag} title={kindTag}>{now ? 'NOW' : kindTag}</span>
+                    </div>
+                  );
+                })}
+                <div style={styles.bellAppFoot}>
+                  SYNCED FROM TEACHER SETUP — SLOTS {`(${PERIOD_SLOT_TIMES.join(' · ')})`} ROTATE DAY 1-7; LONG SLOT {`(${PERIOD_SLOT_TIMES[3]})`} CARRIES THE LUNCH SPLIT.
+                </div>
+              </div>
             ) : activeApp === 'notepad' ? (
               /* NOTEPAD — the SAME scratchpad as the Classroom hotbar's: one
                  lifted note, carried across RETRO-OS ↔ Classroom toggles. */
@@ -1848,6 +1921,48 @@ const styles = {
     borderRadius: '6px',
     padding: '12px',
     outline: 'none'
+  },
+  bellApp: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px',
+    padding: '16px',
+    fontFamily: '"Courier New", Courier, monospace',
+    backgroundColor: '#101010',
+    overflowY: 'auto'
+  },
+  bellAppHead: {
+    color: '#39FF14',
+    fontWeight: 'bold',
+    fontSize: '0.72rem',
+    letterSpacing: '1px',
+    marginBottom: '8px'
+  },
+  bellRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+    padding: '5px 10px',
+    borderBottom: '1px solid #1b1b1b'
+  },
+  bellRowNow: {
+    backgroundColor: 'rgba(57, 255, 20, 0.07)',
+    border: '1px solid #39FF14',
+    borderRadius: '5px'
+  },
+  bellRowGap: { opacity: 0.55 },
+  bellTime: { color: '#8a8a8a', fontSize: '0.62rem', minWidth: '150px' },
+  bellLabel: { flex: 1, fontSize: '0.7rem', letterSpacing: '0.5px' },
+  bellTag: { color: '#556566', fontSize: '0.54rem', letterSpacing: '1px', whiteSpace: 'nowrap' },
+  bellAppFoot: {
+    color: '#556566',
+    fontSize: '0.56rem',
+    letterSpacing: '0.5px',
+    lineHeight: 1.6,
+    marginTop: '8px'
   },
   notepadAppMeta: {
     color: '#556566',

@@ -5,7 +5,8 @@
 
 import assert from 'node:assert/strict';
 import {
-  buildDayTimeline, resolveTimeline, timeLabelFor, tickMsFor, TICK_MS, PREBELL_MINUTES
+  buildDayTimeline, resolveTimeline, timeLabelFor, tickMsFor, TICK_MS,
+  dayNameFor, PERIOD_SLOT_TIMES, LUNCH_SPLIT_BY_WAVE
 } from '../src/Game play/High School game play/Classroom/liveClock.js';
 import {
   isAnnounced, isBoardBlank, blindsidedReaction, announcedReaction
@@ -31,68 +32,112 @@ function test(name, run) {
   }
 }
 
-const schedule = [
-  { period: 1, label: 'P1 — Free', teaching: false },
-  { period: 2, label: 'P2 — AP History', teaching: true },
-  { period: 3, label: 'P3 — Honors Civics', teaching: true },
-  { period: 4, label: 'P4 — AP Government', teaching: true },
-  { period: 5, label: 'P5 — Dept Planning', teaching: false },
-  { period: 6, label: 'P6 — US History', teaching: true },
-  { period: 7, label: 'P7 — Study Hall', teaching: true },
-  { period: 8, label: 'P8 — Free', teaching: false }
-];
+const contractSchedule = {
+  periodA: { name: 'AP History', sec: 'Sec #802', teaching: true },
+  periodB: { name: 'Physics', sec: 'Sec #806', teaching: true },
+  periodC: { name: 'Honors Civics', sec: 'Sec #810', teaching: true },
+  periodD: { name: 'AP Government', sec: 'Sec #814', teaching: true },
+  periodE: { name: 'US History', sec: 'Sec #818', teaching: true },
+  periodF: { name: 'Spanish II', sec: 'Sec #822', teaching: true },
+  periodG: { name: 'Creative Writing', sec: 'Sec #826', teaching: true }
+};
+
+function minuteOfHelper(timeLabel) {
+  const match = /(\d+):(\d+)\s*(AM|PM)/i.exec(timeLabel);
+  let hours = Number(match[1]);
+  if (match[3] === 'PM' && hours !== 12) hours += 12;
+  if (match[3] === 'AM' && hours === 12) hours = 0;
+  return (hours * 60 + Number(match[2])) - (7 * 60 + 35);
+}
 
 // ---------------------------------------------------------------------------
-// 1. Live clock / block schedule
+// 1. Live clock / setup bell schedule (3c. HighSchoolScheduleStep, mirrored 1:1)
 // ---------------------------------------------------------------------------
 
-test('liveClock: timeline maps 8 blocks + 7 passing windows + prebell', () => {
-  const timeline = buildDayTimeline(schedule);
-  const blockSpans = timeline.blocks.filter((span) => span.kind === 'block');
-  assert.equal(blockSpans.length, 8);
-  assert.equal(timeline.blocks.filter((span) => span.kind === 'passing').length, 7);
-  // 20 prebell + 8*45 blocks + 7*5 passing = 415 sim minutes
-  assert.equal(timeline.dayLength, 20 + 8 * 45 + 7 * 5);
-  assert.equal(blockSpans[0].period, 1);
-  assert.equal(blockSpans[7].period, 8);
+test('liveClock: the day grid mirrors the SETUP bell schedule 1:1', () => {
+  const timeline = buildDayTimeline(contractSchedule, { dayName: 'Day 5', lunchWave: 'Wave 4' });
+  // Day 5 sequence: A, C, D, B, G, E
+  assert.deepEqual(timeline.sequence, ['A', 'C', 'D', 'B', 'G', 'E']);
+  assert.equal(timeline.dayName, 'Day 5');
+  // opening: HOMEROOM 7:35-7:50 then passing 7:50-7:55
+  const homeroom = timeline.blocks[0];
+  assert.equal(homeroom.kind, 'homeroom');
+  assert.equal(homeroom.start, 0);
+  assert.equal(timeLabelFor(homeroom.end), '07:50 AM');
+  // slot 1 window: 7:55 AM - 8:45 AM = letter A's AP History block
+  const slot1 = timeline.blocks[2];
+  assert.equal(slot1.kind, 'block');
+  assert.equal(slot1.letter, 'A');
+  assert.equal(slot1.period, 1);
+  assert.equal(slot1.label, 'P1 - AP History - Sec #802');
+  assert.equal(timeLabelFor(slot1.start), '07:55 AM');
+  assert.equal(timeLabelFor(slot1.end), '08:45 AM');
+  // passing windows are exactly 5 minutes between slots
+  const passing = timeline.blocks[3];
+  assert.equal(passing.kind, 'passing');
+  assert.equal(passing.end - passing.start, 5);
+  // the LONG slot (10:40 - 12:40) carries the Wave 4 lunch split
+  const longLunch = timeline.blocks.find((block) => block.kind === 'lunch');
+  assert.ok(longLunch, 'the long slot has a lunch block');
+  assert.equal(timeLabelFor(longLunch.start), '12:10 PM');
+  assert.equal(timeLabelFor(longLunch.end), '12:40 PM');
+  assert.ok(longLunch.label.includes('Wave 4'));
+  // the day ends at the final bell, 2:30 PM
+  assert.equal(timeline.dayLength, minuteOfHelper('2:30 PM'));
+  assert.equal(timeLabelFor(timeline.dayLength), '02:30 PM');
 });
 
-test('liveClock: phases walk PRE-BELL PREP → IN CLASS → BELL RINGS → day done', () => {
-  const timeline = buildDayTimeline(schedule);
-  const prebell = resolveTimeline(timeline, 0);
-  assert.equal(prebell.phase, 'PRE-BELL PREP');
-  assert.equal(prebell.period, null);
+test('liveClock: day rotation walks the setup Day 1-7 patterns', () => {
+  assert.equal(dayNameFor(1), 'Day 1');
+  assert.equal(dayNameFor(8), 'Day 1', 'pattern cycles every 7 school days');
+  const t1 = buildDayTimeline(contractSchedule, { dayName: 'Day 1', lunchWave: 'Wave 1' });
+  const t2 = buildDayTimeline(contractSchedule, { dayName: 'Day 2', lunchWave: 'Wave 1' });
+  assert.deepEqual(t1.sequence, ['A', 'B', 'G', 'D', 'E', 'F']);
+  assert.deepEqual(t2.sequence, ['B', 'C', 'A', 'E', 'F', 'G']);
+  // the six slot windows match the setup's exact rows
+  assert.equal(PERIOD_SLOT_TIMES[0], '7:55 AM - 8:45 AM');
+  assert.equal(PERIOD_SLOT_TIMES[5], '1:40 PM - 2:30 PM');
+  // lunch splits differ per wave inside the long slot
+  const w3 = buildDayTimeline(contractSchedule, { dayName: 'Day 3', lunchWave: 'Wave 3' });
+  const w3Lunch = w3.blocks.find((block) => block.kind === 'lunch');
+  assert.equal(timeLabelFor(w3Lunch.start), '11:40 AM', 'Wave 3 lunch sits mid-block');
+  assert.ok(LUNCH_SPLIT_BY_WAVE['Wave 2'].length === 3, 'Wave 2 = class, lunch, class');
+});
 
-  // first block starts at minute 20 — a prep/free variant for P1
-  const firstBlock = resolveTimeline(timeline, PREBELL_MINUTES);
-  assert.equal(firstBlock.period, 1);
-  assert.equal(firstBlock.phase, 'PREP / FREE');
+test('liveClock: phases walk HOMEROOM → IN CLASS → BELL RINGS → LUNCH → day done', () => {
+  const timeline = buildDayTimeline(contractSchedule, { dayName: 'Day 5', lunchWave: 'Wave 4' });
+  const homeroom = resolveTimeline(timeline, 0);
+  assert.equal(homeroom.phase, 'HOMEROOM');
+  assert.equal(homeroom.timeLabel, '07:35 AM');
 
-  // P2 is a class block: P1 block + passing = 20 + 45 + 5 = minute 70
-  const classBlock = resolveTimeline(timeline, 70);
-  assert.equal(classBlock.period, 2);
-  assert.equal(classBlock.phase, 'IN CLASS');
-  assert.equal(classBlock.periodLabel, 'P2 — AP History');
+  // 7:55 = minute 20 → letter A in class
+  const slot1 = resolveTimeline(timeline, 20);
+  assert.equal(slot1.phase, 'IN CLASS');
+  assert.equal(slot1.period, 1);
+  assert.equal(slot1.periodLabel, 'P1 - AP History - Sec #802');
 
-  // passing window: first block ends at 20+45 = 65
-  const passing = resolveTimeline(timeline, 65);
+  // 8:45-8:50 passing = BELL RINGS
+  const passing = resolveTimeline(timeline, 70);
   assert.equal(passing.phase, 'BELL RINGS');
-  assert.equal(passing.period, 2);
 
-  // the day ends after all blocks + passing: 415 sim minutes
-  const done = resolveTimeline(timeline, 415);
-  assert.equal(done.dayDone, true);
-  assert.equal(done.phase, 'BELL RINGS');
-  const notYet = resolveTimeline(timeline, 414);
-  assert.equal(notYet.dayDone, false);
+  // Wave 4: lunch 12:10-12:40 → minutes 275-305
+  const lunch = resolveTimeline(timeline, 280);
+  assert.equal(lunch.phase, 'LUNCH');
+
+  // the day is done after 2:30 PM (minute 415)
+  assert.equal(resolveTimeline(timeline, 414).dayDone, false);
+  assert.equal(resolveTimeline(timeline, 415).dayDone, true);
+
+  // a letter without a contract slot reads as PREP / FREE
+  const prep = buildDayTimeline({ periodB: { name: 'Prep', isPrep: true } }, { dayName: 'Day 2', lunchWave: 'Wave 1' });
+  const prepResolve = resolveTimeline(prep, 20);
+  assert.equal(prepResolve.phase, 'PREP / FREE');
 });
 
 test('liveClock: wall-clock labels format like a real morning', () => {
-  assert.equal(timeLabelFor(0), '07:40 AM');
-  assert.equal(timeLabelFor(32), '08:12 AM');
-  assert.equal(timeLabelFor(PREBELL_MINUTES), '08:00 AM');
-  const timeline = buildDayTimeline(schedule);
-  assert.equal(resolveTimeline(timeline, timeline.dayLength).timeLabel, '02:35 PM');
+  assert.equal(timeLabelFor(0), '07:35 AM');
+  assert.equal(timeLabelFor(37), '08:12 AM');
+  assert.equal(timeLabelFor(20), '07:55 AM');
 });
 
 test('liveClock: tick speeds freeze on PAUSE, run 1000ms at 1x and 500ms at 2x', () => {

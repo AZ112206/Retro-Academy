@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { PixelAvatar } from '../../../components/Teacher Set Up/TeacherAvatarCustomizer.jsx';
 import { buildDayTimeline, resolveTimeline } from './liveClock.js';
 import { isAnnounced, blindsidedReaction, announcedReaction, driftRoom, applyMeters } from './perception.js';
+import { handOutPlan } from './handOutPlan.js';
 import { sanitizeBoardHtml, plainTextFromHtml, BOARD_COLORS } from './richBoard.js';
 import { computeStudentGrade, standinGradeFor, letterColor } from '../Main console/gradebook/gradeCalculations';
 
@@ -42,7 +43,8 @@ const clamp100 = (value) => Math.max(0, Math.min(100, Math.round(Number(value) |
 
 export default function ClassroomLive({
   schedule = [],
-  live = { minute: 0, period: null, periodLabel: 'PRE-BELL PREP', phase: 'PRE-BELL PREP', timeLabel: '07:40 AM', dayDone: false },
+  timeline = null,
+  live = { minute: 0, period: null, periodLabel: 'HOMEROOM', phase: 'HOMEROOM', timeLabel: '07:35 AM', dayName: 'Day 1', dayDone: false },
   clock = { day: 1, week: 1, quarter: 1 },
   speed = 1,
   onSetSpeed,
@@ -64,6 +66,9 @@ export default function ClassroomLive({
   onToast,
   budget = 500,
   libraryItems = [],
+  deskQueue = [],
+  onQueueOnDesk,
+  onRemoveFromDeskQueue,
   onHandOut,
   onOpenConsole
 }) {
@@ -242,6 +247,19 @@ export default function ClassroomLive({
   const quickAction = (action) => execute(QUICK_ACTION_NAMES[action] || action.toUpperCase(), () => runQuickAction(action));
   const prompt = (action) => execute(PROMPT_NAMES[action] || action.toUpperCase(), () => runPromptAction(action));
 
+  // ---- CUSTOM TYPED PROMPT (desk card): SAY / TYPE TO STUDENT... ----
+  const [sayDraft, setSayDraft] = useState('');
+  const runSayToStudent = () => {
+    const text = String(sayDraft || '').trim();
+    if (!text || !selected) return;
+    setStudent(selected.id, 'focused', `${selected.name.split(' ')[0]}: “Ok... got it, ${String(playerAvatar?.firstName || 'Mr. T').toUpperCase()}.”`);
+    patchMeters({ focus: 2, noise: -1 });
+    onToast?.(`SAID TO ${selected.name.toUpperCase().split(' ')[0]} — “${text.slice(0, 30)}”`);
+    setSayDraft('');
+    setSelectedId(null);
+  };
+  const sayToStudent = () => execute('SAY / TYPE TO STUDENT', runSayToStudent);
+
   // RESUME: fire every queued action in order with fresh state.
   const queueRef = useRef(queued);
   queueRef.current = queued;
@@ -258,7 +276,20 @@ export default function ClassroomLive({
   const boardPlain = plainTextFromHtml(boardHtml);
   const boardBlank = boardPlain.length === 0;
   const boardAnnounced = !boardBlank && isAnnounced(whiteboard, {});
-  const scheduleRows = useMemo(() => scheduleBlockRows(schedule, live), [schedule, live]);
+  const scheduleRows = useMemo(
+    () => scheduleBlockRows(timeline || buildDayTimeline(null, { dayName: 'Day 1', lunchWave: 'Wave 1' }), live),
+    [timeline, live]
+  );
+
+  // ---- ACTIVE DESK QUEUE (right side of the teacher desk) ----
+  const typeLabelOf = (toolKey) => ({ quiz: 'QUIZ', hw: 'HW', handout: 'HANDOUT', slides: 'DECK' }[toolKey] || (toolKey || 'ITEM').toUpperCase());
+  const deskPlanOf = (entry, rosterSize) => handOutPlan(entry.item, rosterSize);
+  const [deskPopover, setDeskPopover] = useState(null); // queue entry uid
+  const queueCopies = (entry) => {
+    const plan = deskPlanOf(entry, roster.length);
+    return plan.digital ? 'DIGITAL' : `${plan.studentsCovered}/${roster.length || 0} COPIES`;
+  };
+  const deskPopoverEntry = (deskQueue || []).find((entry) => entry.uid === deskPopover) || null;
 
   return (
     <div className="no-scrollbar" style={styles.screen}>
@@ -272,6 +303,7 @@ export default function ClassroomLive({
               <span style={styles.meterTrack}>
                 <span style={{ ...styles.meterFill, width: `${clamp100(meters[key])}%`, backgroundColor: color }} />
               </span>
+              <span style={styles.meterValue}>{clamp100(meters[key])}</span>
             </span>
           ))}
         </div>
@@ -288,6 +320,16 @@ export default function ClassroomLive({
       </div>
       {/* ---------- ROOM ---------- */}
       <div className="no-scrollbar" style={styles.room}>
+        {/* GLYPH KEY — every desk dot's meaning, color + symbol never alone */}
+        <div style={styles.glyphKey}>
+          <span style={styles.glyphKeyLabel}>DESK KEY</span>
+          {Object.entries(STATUS_GLYPHS).map(([key, meta]) => (
+            <span key={key} style={styles.glyphKeyItem}>
+              <span style={{ ...styles.glyphKeyDot, color: meta.color }}>{meta.glyph}</span>
+              <span style={styles.glyphKeyText}>{meta.label}</span>
+            </span>
+          ))}
+        </div>
         {/* whiteboard — the live docs-style lines the teacher wrote */}
         <div style={{ ...styles.board, ...(!boardBlank ? styles.boardWritten : {}) }}>
           <div style={styles.boardHead}>INTERACTIVE WHITEBOARD{boardAnnounced ? ' · TOPIC ON BOARD ✓' : ''}</div>
@@ -305,17 +347,70 @@ export default function ClassroomLive({
           </button>
         </div>
 
-        {/* TEACHER ZONE — the player's custom avatar at the LEFT of the front
-            strip, directly below the whiteboard and above Row 1, facing the
-            class (back to the console runs through the hotbar's RETRO-OS) */}
+        {/* TEACHER ZONE — compact teacher desk (left) + the live DESK QUEUE
+            paper tray (right), directly below the whiteboard and above Row 1 */}
         <div style={styles.frontStrip}>
-          <div style={styles.teacherZone}>
-            <PixelAvatar appearance={playerAvatar || undefined} size="small" direction="Front" />
-            <span style={styles.teacherChip}>{`${String(playerAvatar?.title || '').toUpperCase()} ${String(playerAvatar?.rosterName || playerAvatar?.name || 'TEACHER').toUpperCase()}`}</span>
+          <div style={styles.teacherDesk}>
+            <div style={styles.teacherZone}>
+              <TeacherBust appearance={playerAvatar} />
+              <span style={styles.teacherChip}>{`${String(playerAvatar?.title || '').toUpperCase()} ${String(playerAvatar?.rosterName || playerAvatar?.name || 'TEACHER').toUpperCase()}`}</span>
+            </div>
           </div>
-          <div style={styles.deskProps}>
-            {'STACK OF PAPERS: '}{libraryItems.length}{' SAVED · BUDGET $'}{clampMoney(budget)}
+          {/* DESK QUEUE / PAPER STACK TRAY */}
+          <div style={styles.deskTray}>
+            <span style={styles.deskTrayLabel}>DESK QUEUE</span>
+            {(deskQueue || []).length === 0 ? (
+              <button style={styles.deskTrayEmpty} onClick={() => setHotbar('library')} title="OPEN THE LIBRARY TO QUEUE A STACK">
+                NO PAPERS ON DESK — SAVE IN STUDIO OR OPEN LIBRARY
+              </button>
+            ) : (
+              <div style={styles.deskTrayRow}>
+                {deskQueue.filter((entry) => !entry.period || String(entry.period) === String(live.period)).map((entry) => {
+                  const plan = deskPlanOf(entry, roster.length);
+                  return (
+                    <button
+                      key={entry.uid}
+                      style={styles.stackCard}
+                      onClick={() => setDeskPopover(deskPopover === entry.uid ? null : entry.uid)}
+                      title={entry.item.title}
+                    >
+                      <span style={{ ...styles.stackType, color: entry.item.toolKey === 'quiz' ? '#E69F00' : '#56B4E9' }}>{typeLabelOf(entry.item.toolKey)}</span>
+                      <span style={styles.stackTitle}>{entry.item.title.slice(0, 22)}</span>
+                      <span style={styles.stackMeta}>{queueCopies(entry)} · {plan.digital ? 'DIGITAL' : 'PAPER'}</span>
+                    </button>
+                  );
+                })}
+                {(deskQueue || []).filter((entry) => !entry.period || String(entry.period) === String(live.period)).length === 0 && (
+                  <span style={styles.deskTrayHint}>NOTHING QUEUED FOR THIS PERIOD</span>
+                )}
+              </div>
+            )}
+            <span style={styles.deskBudget}>{`BUDGET $${clampMoney(budget)}`}</span>
           </div>
+          {/* stack popover — hand out / preview / remove */}
+          {deskPopoverEntry && (
+            <div style={styles.stackPopover}>
+              <span style={styles.stackPopTitle}>{deskPopoverEntry.item.title}</span>
+              <span style={styles.stackPopMeta}>
+                {typeLabelOf(deskPopoverEntry.item.toolKey)} · {deskPopoverEntry.item.points ?? 0} PTS · {queueCopies(deskPopoverEntry)} · {deskPopoverEntry.item.source === 'ai' ? 'AI DRAFT' : 'OFFLINE'}
+              </span>
+              <button
+                style={styles.stackPopAction}
+                onClick={() => { onHandOut?.(deskPopoverEntry.item, deskPopoverEntry.uid); setDeskPopover(null); }}
+              >
+                {paused ? 'HAND OUT NOW (QUEUES — PAUSED)' : 'HAND OUT NOW'}
+              </button>
+              <div style={styles.stackPopPreview}>
+                <span>{`PREVIEW: ${(deskPopoverEntry.item.kindLabel || 'ITEM').toUpperCase()} · ${(deskPopoverEntry.item.doc?.totalItems ?? deskPopoverEntry.item.doc?.slideCount ?? 0)} ITEMS`}</span>
+              </div>
+              <button
+                style={styles.stackPopRemove}
+                onClick={() => { onRemoveFromDeskQueue?.(deskPopoverEntry.uid); setDeskPopover(null); }}
+              >
+                REMOVE FROM DESK
+              </button>
+            </div>
+          )}
         </div>
 
         {/* seating grid — the active period's REAL roster (row 1 = front) */}
@@ -335,22 +430,23 @@ export default function ClassroomLive({
                 onClick={() => { setSelectedId(student.id === selectedId ? null : student.id); setHotbar(null); }}
                 title={`${student.name} — ${glyph.label}`}
               >
-                <span style={{ ...styles.deskGlyph, color: glyph.color }}>{glyph.glyph}</span>
-                <PixelAvatar
-                  appearance={student.appearance || undefined}
-                  size="small"
-                  direction="Front"
-                  motion={DESK_MOTION}
-                />
-                <span style={styles.deskName}>{student.name.split(' ')[0]}</span>
-                {thoughts[student.id] && <span style={styles.thoughtBubble}>{thoughts[student.id]}</span>}
+                {/* 3 strict zones, flex column, no overlap */}
+                <span style={styles.deskHead}>
+                  <span style={styles.deskName}>{student.name}</span>
+                  <span style={{ ...styles.deskGlyph, color: glyph.color }}>{glyph.glyph}</span>
+                </span>
+                <DeskBust appearance={student.appearance} />
+                <span style={styles.deskThought} title={thoughts[student.id] || '...'}>
+                  {thoughts[student.id] || '...'}
+                </span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* ---------- DESK CARD ---------- */}
+      {/* ---------- DESK CARD — side panel, right-anchored: never covers the
+          whiteboard or the teacher desk ---------- */}
       {selected && (
         <div style={styles.deskCard}>
           <button style={styles.cardClose} onClick={() => setSelectedId(null)}>✕</button>
@@ -370,6 +466,18 @@ export default function ClassroomLive({
             <button style={styles.cardAction} onClick={() => quickAction('warn')}>WARN</button>
             <button style={styles.cardAction} onClick={() => quickAction('confiscate')}>CONFISCATE PHONE</button>
           </div>
+          {/* custom typed prompt — runs now, or QUEUES while PAUSED */}
+          <div style={styles.sayRow}>
+            <input
+              style={styles.sayInput}
+              value={sayDraft}
+              maxLength={80}
+              placeholder="SAY / TYPE TO STUDENT..."
+              onChange={(event) => setSayDraft(event.target.value)}
+              onKeyDown={(event) => { if (event.key === 'Enter' && sayDraft.trim()) sayToStudent(); }}
+            />
+            <button style={styles.saySend} disabled={!sayDraft.trim()} onClick={sayToStudent}>SEND</button>
+          </div>
         </div>
       )}
 
@@ -386,7 +494,10 @@ export default function ClassroomLive({
                 <div key={item.id} style={styles.libRow}>
                   <span style={styles.libKind}>{item.kindLabel}</span>
                   <span style={styles.libTitle}>{item.title}</span>
-                  <button style={styles.handOutButton} onClick={() => { onHandOut?.(item); setHotbar(null); }}>
+                  <button style={styles.libQueueButton} onClick={() => { onQueueOnDesk?.(item, live.period); setHotbar(null); }} title="QUEUE ON THE TEACHER DESK FOR HAND-OUT">
+                    PLACE ON DESK
+                  </button>
+                  <button style={styles.handOutButton} onClick={() => { onHandOut?.(item, null); setHotbar(null); }}>
                     HAND OUT
                   </button>
                 </div>
@@ -469,47 +580,103 @@ export default function ClassroomLive({
 
 const clampMoney = (value) => (Number.isFinite(value) ? (value % 1 ? value.toFixed(2) : Math.round(value)) : 0);
 
-/** Docs-style rich-text whiteboard editor + formatting toolbar. */
+// PixelAvatar 'small' prints a fixed 108px full-body canvas — clip + scale it
+// into a compact bust so a desk's 3 zones (name / face / thought) all fit.
+function DeskBust({ appearance }) {
+  return (
+    <span style={styles.bustClip}>
+      <span style={{ ...styles.bustInner, transform: 'scale(0.42)' }}>
+        <PixelAvatar appearance={appearance || undefined} size="small" direction="Front" motion={DESK_MOTION} />
+      </span>
+    </span>
+  );
+}
+
+function TeacherBust({ appearance }) {
+  return (
+    <span style={{ ...styles.bustClip, width: '54px', height: '58px' }}>
+      <span style={{ ...styles.bustInner, marginLeft: '-22px', transform: 'scale(0.46)' }}>
+        <PixelAvatar appearance={appearance || undefined} size="small" direction="Front" motion={DESK_MOTION} />
+      </span>
+    </span>
+  );
+}
+
+/** Docs-style rich-text whiteboard editor + formatting toolbar with live
+    ACTIVE-BLUE states (queryCommandState on the caret/selection) and a
+    custom dry-erase color picker. */
 function BoardEditor({ html, onChange, onClear }) {
   const editorRef = useRef(null);
+  const [activeStates, setActiveStates] = useState({});
+  const [activeColor, setActiveColor] = useState('#f5f1dd');
   // contentEditable stays uncontrolled (no caret jumps): seed once, drain out.
   useEffect(() => {
     if (editorRef.current) editorRef.current.innerHTML = sanitizeBoardHtml(html || '');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const commit = () => onChange?.(sanitizeBoardHtml(editorRef.current?.innerHTML || ''));
+  const refreshStates = () => {
+    try {
+      setActiveStates({
+        bold: document.queryCommandState('bold'),
+        italic: document.queryCommandState('italic'),
+        underline: document.queryCommandState('underline'),
+        ul: document.queryCommandState('insertUnorderedList'),
+        ol: document.queryCommandState('insertOrderedList'),
+        h: document.queryCommandValue('formatBlock') === 'h2',
+        left: document.queryCommandState('justifyLeft'),
+        center: document.queryCommandState('justifyCenter')
+      });
+    } catch { /* engines vary — buttons stay neutral */ }
+  };
+  useEffect(() => {
+    const handler = () => refreshStates();
+    document.addEventListener('selectionchange', handler);
+    return () => document.removeEventListener('selectionchange', handler);
+  }, []);
   const exec = (command, value = null) => {
     if (command === 'foreColor') {
       try { document.execCommand('styleWithCSS', false, true); } catch { /* old engine */ }
+      setActiveColor(value);
     }
     document.execCommand(command, false, value);
     if (editorRef.current) editorRef.current.focus();
+    refreshStates();
     commit();
   };
   const clearBoard = () => {
     if (editorRef.current) editorRef.current.innerHTML = '';
     onClear?.();
+    refreshStates();
   };
+  const on = (key) => activeStates[key] ? styles.toolActive : {};
   return (
     <div style={styles.panel}>
       <div style={styles.panelHead}>INTERACTIVE WHITEBOARD — DOCS-STYLE · WHAT YOU WRITE, THEY SEE</div>
       <div style={styles.editorToolbar}>
-        <button style={styles.toolBold} onMouseDown={(event) => { event.preventDefault(); exec('bold'); }} title="BOLD">B</button>
-        <button style={styles.toolItalic} onMouseDown={(event) => { event.preventDefault(); exec('italic'); }} title="ITALIC">I</button>
-        <button style={{ ...styles.toolButton, textDecoration: 'underline' }} onMouseDown={(event) => { event.preventDefault(); exec('underline'); }} title="UNDERLINE">U</button>
-        <button style={styles.toolButton} onMouseDown={(event) => { event.preventDefault(); exec('insertUnorderedList'); }} title="BULLET LIST">• LIST</button>
-        <button style={styles.toolButton} onMouseDown={(event) => { event.preventDefault(); exec('insertOrderedList'); }} title="NUMBERED LIST">1. LIST</button>
-        <button style={styles.toolButton} onMouseDown={(event) => { event.preventDefault(); exec('formatBlock', 'H2'); }} title="HEADING / TITLE">H</button>
-        <button style={styles.toolButton} onMouseDown={(event) => { event.preventDefault(); exec('justifyLeft'); }} title="ALIGN LEFT">⇤</button>
-        <button style={styles.toolButton} onMouseDown={(event) => { event.preventDefault(); exec('justifyCenter'); }} title="ALIGN CENTER">⇔</button>
+        <button style={{ ...styles.toolBold, ...on('bold') }} onMouseDown={(event) => { event.preventDefault(); exec('bold'); }} title="BOLD">B</button>
+        <button style={{ ...styles.toolItalic, ...on('italic') }} onMouseDown={(event) => { event.preventDefault(); exec('italic'); }} title="ITALIC">I</button>
+        <button style={{ ...styles.toolButton, textDecoration: 'underline', ...on('underline') }} onMouseDown={(event) => { event.preventDefault(); exec('underline'); }} title="UNDERLINE">U</button>
+        <button style={{ ...styles.toolButton, ...on('ul') }} onMouseDown={(event) => { event.preventDefault(); exec('insertUnorderedList'); }} title="BULLET LIST">• LIST</button>
+        <button style={{ ...styles.toolButton, ...on('ol') }} onMouseDown={(event) => { event.preventDefault(); exec('insertOrderedList'); }} title="NUMBERED LIST">1. LIST</button>
+        <button style={{ ...styles.toolButton, ...on('h') }} onMouseDown={(event) => { event.preventDefault(); exec('formatBlock', 'H2'); }} title="HEADING / TITLE">H</button>
+        <button style={{ ...styles.toolButton, ...on('left') }} onMouseDown={(event) => { event.preventDefault(); exec('justifyLeft'); }} title="ALIGN LEFT">⇤</button>
+        <button style={{ ...styles.toolButton, ...on('center') }} onMouseDown={(event) => { event.preventDefault(); exec('justifyCenter'); }} title="ALIGN CENTER">⇔</button>
         {BOARD_COLORS.map((swatch) => (
           <button
             key={swatch.id}
-            style={{ ...styles.swatch, backgroundColor: swatch.color }}
+            style={{ ...styles.swatch, backgroundColor: swatch.color, ...(activeColor === swatch.color ? styles.swatchActive : {}) }}
             title={swatch.label}
             onMouseDown={(event) => { event.preventDefault(); exec('foreColor', swatch.color); }}
           />
         ))}
+        <input
+          type="color"
+          style={styles.colorPicker}
+          title="CUSTOM MARKER COLOR"
+          value={activeColor}
+          onChange={(event) => { setActiveColor(event.target.value); exec('foreColor', event.target.value); }}
+        />
         <button style={styles.toolClear} onMouseDown={(event) => { event.preventDefault(); clearBoard(); }}>CLEAR BOARD</button>
       </div>
       <div
@@ -522,28 +689,28 @@ function BoardEditor({ html, onChange, onClear }) {
         style={styles.editorArea}
         onInput={commit}
         onBlur={commit}
+        onKeyUp={refreshStates}
+        onMouseUp={refreshStates}
       />
       <div style={styles.panelHint}>BLANK BOARD = EVERY HAND-OUT IS "UNANNOUNCED". WRITE THE TOPIC AND SPARE THE PANIC.</div>
     </div>
   );
 }
 
-/** SCHEDULE panel rows: each block resolved once from the timeline. */
-function scheduleBlockRows(schedule, live) {
-  const timeline = buildDayTimeline(schedule);
-  return timeline.blocks
-    .filter((span) => span.kind === 'block')
-    .map((span) => {
-      const resolved = resolveTimeline(timeline, span.start);
-      return {
-        period: span.period,
-        label: span.label,
-        teaching: span.teaching,
-        timeLabel: resolved.timeLabel,
-        tag: live.period === span.period ? 'NOW' : span.teaching ? 'CLASS' : 'PREP/FREE',
-        current: live.period === span.period
-      };
-    });
+/** SCHEDULE drawer rows: every timeline block with its exact setup times. */
+function scheduleBlockRows(timeline, live) {
+  const t = timeline || buildDayTimeline(null, { dayName: 'Day 1', lunchWave: 'Wave 1' });
+  return t.blocks
+    .filter((block) => block.kind === 'block' || block.kind === 'lunch' || block.kind === 'homeroom')
+    .map((block) => ({
+      key: `${block.kind}-${block.period ?? block.label}-${block.start}`,
+      period: block.letter ? block.period : `${block.kind}`,
+      label: `P${block.period ?? ''} ${block.kind === 'block' ? (block.label.replace(/^P\d+ - /, '') || 'BLOCK') : block.label}`,
+      teaching: block.kind === 'block' ? Boolean(block.teaching) : false,
+      timeLabel: block.timeLabel,
+      tag: block.kind === 'lunch' ? 'LUNCH' : block.kind === 'homeroom' ? 'HOMEROOM' : (live.period === block.period ? 'NOW' : block.teaching ? 'CLASS' : 'PREP/FREE'),
+      current: block.kind === 'block' && live.period === block.period
+    }));
 }
 
 const styles = {
@@ -557,13 +724,32 @@ const styles = {
     position: 'relative',
     overflow: 'hidden'
   },
+  glyphKey: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '10px',
+    padding: '4px 12px',
+    backgroundColor: '#0f130f',
+    border: '1px solid #243124',
+    borderRadius: '7px'
+  },
+  glyphKeyLabel: {
+    color: '#39FF14',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '2px'
+  },
+  glyphKeyItem: { display: 'flex', alignItems: 'center', gap: '4px' },
+  glyphKeyDot: { fontSize: '0.75rem', lineHeight: 1, textShadow: '0 0 5px currentColor' },
+  glyphKeyText: { color: '#8a9a8a', fontSize: '0.52rem', letterSpacing: '0.5px' },
   hud: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: '10px',
     flexWrap: 'wrap',
-    padding: '8px 14px',
+    padding: '5px 14px',
     backgroundColor: '#101510',
     borderBottom: '2px solid #39FF14'
   },
@@ -588,6 +774,46 @@ const styles = {
     display: 'block'
   },
   meterFill: { height: '100%', display: 'block', transition: 'width .3s ease' },
+  meterValue: { color: '#fff', fontSize: '0.6rem', minWidth: '18px', textAlign: 'right' },
+  sayRow: { display: 'flex', gap: '6px', marginTop: '8px' },
+  sayInput: {
+    flex: 1,
+    minWidth: 0,
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    color: '#f5f1dd',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #2f6f2f',
+    borderRadius: '5px',
+    padding: '6px 8px',
+    outline: 'none'
+  },
+  saySend: {
+    fontFamily: 'inherit',
+    fontSize: '0.6rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    border: 'none',
+    borderRadius: '5px',
+    padding: '6px 10px',
+    cursor: 'pointer'
+  },
+  libQueueButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    color: '#9acb92',
+    backgroundColor: '#12140f',
+    border: '1px solid #2b3524',
+    borderRadius: '5px',
+    padding: '6px 9px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
   pausedPill: {
     color: '#f0e442',
     backgroundColor: 'rgba(240,228,66,0.08)',
@@ -617,7 +843,7 @@ const styles = {
     backgroundColor: '#1d2b1d',
     padding: '8px 12px',
     color: '#f5f1dd',
-    minHeight: '58px'
+    minHeight: '44px'
   },
   boardWritten: { borderColor: '#39FF14' },
   boardHead: { color: '#6f7f6f', fontSize: '0.54rem', letterSpacing: '2px', marginBottom: '4px' },
@@ -647,10 +873,11 @@ const styles = {
     flex: 1,
     minHeight: 0,
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
-    gridAutoRows: '92px',
-    gap: '10px',
-    alignContent: 'start'
+    gridTemplateColumns: 'repeat(auto-fill, minmax(118px, 1fr))',
+    gridAutoRows: '84px',
+    gap: '8px',
+    alignContent: 'start',
+    paddingBottom: '12px'
   },
   roomEmpty: {
     gridColumn: '1 / -1',
@@ -661,65 +888,207 @@ const styles = {
     fontSize: '0.7rem',
     letterSpacing: '1px'
   },
+  // three strict, non-overlapping zones: header / avatar / thought strip
   desk: {
-    position: 'relative',
     display: 'flex',
     flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: '2px',
+    alignItems: 'stretch',
+    justifyContent: 'space-between',
     fontFamily: 'inherit',
     backgroundColor: '#151a15',
     border: '1px solid #2b2b2b',
     borderRadius: '8px',
-    padding: '6px 4px',
-    cursor: 'pointer'
+    padding: '4px 6px',
+    cursor: 'pointer',
+    overflow: 'hidden'
+  },
+  deskHead: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '4px',
+    minHeight: '14px'
   },
   deskGlyph: {
-    position: 'absolute',
-    top: '4px',
-    right: '7px',
-    fontSize: '0.9rem',
+    fontSize: '0.82rem',
     lineHeight: 1,
-    textShadow: `0 0 6px currentColor`
+    textShadow: '0 0 6px currentColor'
   },
-  deskName: { color: '#c9d4c9', fontSize: '0.62rem', letterSpacing: '0.5px' },
-  thoughtBubble: {
-    position: 'absolute',
-    bottom: '3px',
-    left: '50%',
-    transform: 'translateX(-50%)',
-    maxWidth: '94%',
+  deskName: {
+    color: '#c9d4c9',
+    fontSize: '0.6rem',
+    letterSpacing: '0.3px',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap'
+  },  bustClip: {
+    display: 'flex',
+    justifyContent: 'center',
+    width: '50px',
+    height: '52px',
+    overflow: 'hidden'
+  },
+  bustInner: {
+    display: 'block',
+    width: '108px',
+    transformOrigin: 'center top'
+  },
+  deskThought: {
+    display: 'block',
     whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
     color: '#8a8a8a',
-    fontSize: '0.52rem',
-    backgroundColor: 'rgba(0,0,0,0.65)',
-    borderRadius: '8px',
-    padding: '1px 5px'
+    fontSize: '0.5rem',
+    lineHeight: 1.3,
+    minHeight: '10px',
+    borderTop: '1px dotted #243124',
+    paddingTop: '1px'
   },
 
   frontStrip: {
+    position: 'relative',
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: '16px',
-    padding: '10px 14px',
+    justifyContent: 'space-between',
+    gap: '12px',
+    padding: '6px 12px',
     backgroundColor: '#101510',
     border: '2px solid #2b2b2b',
     borderRadius: '8px'
   },
-  teacherZone: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' },
-  teacherChip: { color: '#9acb92', fontSize: '0.6rem', letterSpacing: '1px' },
-  deskProps: { marginLeft: 'auto', color: '#5e6e5e', fontSize: '0.6rem', letterSpacing: '1px', textAlign: 'right' },
+  teacherDesk: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    border: '1px solid #243124',
+    borderRadius: '8px',
+    padding: '4px 8px',
+    backgroundColor: '#0d120d'
+  },
+  teacherZone: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' },
+  teacherChip: { color: '#9acb92', fontSize: '0.56rem', letterSpacing: '1px' },
+  // DESK QUEUE tray
+  deskTray: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    flex: 1,
+    minWidth: 0,
+    backgroundColor: '#0d120d',
+    border: '1px dashed #2f6f2f',
+    borderRadius: '8px',
+    padding: '4px 10px'
+  },
+  deskTrayLabel: {
+    color: '#39FF14',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    whiteSpace: 'nowrap'
+  },
+  deskTrayEmpty: {
+    flex: 1,
+    textAlign: 'left',
+    fontFamily: 'inherit',
+    color: '#5e6e5e',
+    fontSize: '0.56rem',
+    letterSpacing: '0.5px',
+    backgroundColor: 'transparent',
+    border: 'none',
+    cursor: 'pointer',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap'
+  },
+  deskTrayRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    flex: 1,
+    minWidth: 0,
+    overflow: 'hidden'
+  },
+  deskTrayHint: { color: '#5e6e5e', fontSize: '0.54rem', letterSpacing: '0.5px', whiteSpace: 'nowrap' },
+  stackCard: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '1px',
+    alignItems: 'flex-start',
+    fontFamily: 'inherit',
+    backgroundColor: '#121a12',
+    border: '1px solid #2f6f2f',
+    borderRadius: '6px',
+    padding: '3px 7px',
+    cursor: 'pointer',
+    maxWidth: '150px',
+    overflow: 'hidden'
+  },
+  stackType: { fontSize: '0.48rem', fontWeight: 'bold', letterSpacing: '1px' },
+  stackTitle: {
+    color: '#c9d4c9',
+    fontSize: '0.54rem',
+    maxWidth: '146px',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap'
+  },
+  stackMeta: { color: '#5e6e5e', fontSize: '0.48rem', letterSpacing: '0.3px' },
+  deskPopover: {
+    position: 'absolute',
+    right: '12px',
+    bottom: '102%',
+    zIndex: 60,
+    width: '250px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
+    backgroundColor: '#141414',
+    border: '2px solid #39FF14',
+    borderRadius: '8px',
+    padding: '10px',
+    boxShadow: '0 0 14px rgba(57,255,20,0.25)'
+  },
+  stackPopTitle: { color: '#f5f1dd', fontSize: '0.68rem' },
+  stackPopMeta: { color: '#8a8a8a', fontSize: '0.52rem', letterSpacing: '0.3px' },
+  stackPopAction: {
+    fontFamily: 'inherit',
+    fontSize: '0.6rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    border: 'none',
+    borderRadius: '5px',
+    padding: '6px 10px',
+    cursor: 'pointer'
+  },
+  stackPopPreview: { color: '#6f7f6f', fontSize: '0.5rem', letterSpacing: '0.3px' },
+  stackPopRemove: {
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#ff5a5a',
+    backgroundColor: '#271414',
+    border: '1px solid #7a2020',
+    borderRadius: '5px',
+    padding: '5px 8px',
+    cursor: 'pointer'
+  },
+  deskBudget: {
+    color: '#8a8a8a',
+    fontSize: '0.54rem',
+    letterSpacing: '0.5px',
+    whiteSpace: 'nowrap'
+  },
 
   deskCard: {
     position: 'absolute',
-    top: '46px',
-    left: '14px',
+    bottom: '58px',
+    right: '14px',
     zIndex: 40,
-    width: '246px',
+    width: '250px',
     backgroundColor: '#141414',
     border: '2px solid #39FF14',
     borderRadius: '10px',
@@ -838,6 +1207,22 @@ const styles = {
     border: '1px solid #2b2b2b',
     borderRadius: '4px',
     padding: '4px 8px',
+    cursor: 'pointer'
+  },
+  toolActive: {
+    color: '#0c0c0c',
+    backgroundColor: '#56B4E9',
+    border: '1px solid #f5f1dd',
+    boxShadow: '0 0 8px rgba(86, 180, 233, 0.65)'
+  },
+  swatchActive: { border: '2px solid #f5f1dd', boxShadow: '0 0 6px rgba(245,241,221,0.6)' },
+  colorPicker: {
+    width: '24px',
+    height: '20px',
+    padding: 0,
+    border: '1px solid #2b2b2b',
+    borderRadius: '4px',
+    backgroundColor: '#0f130f',
     cursor: 'pointer'
   },
   swatch: {
