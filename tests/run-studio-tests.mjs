@@ -1295,42 +1295,6 @@ test('planAgent: APPROVE converts the plan to exact spec patches for the builder
   assert.ok(slidesPatch.patch.slideCount >= 1);
 });
 
-test('chatAgent: OFFLINE TEMPLATE MODE parses surgical edits + plans deterministically', async () => {
-  const { offlineTurn, applyDocEdit } = await import('../src/Game play/High School game play/Main console/studio/agents/chatAgent.js');
-  const pts = offlineTurn('Drop Q3 to 5 points', { title: 'Quiz', sections: [] });
-  assert.equal(pts.action, 'update_item');
-  assert.equal(pts.payload.number, 3);
-  assert.equal(pts.payload.value, 5);
-  assert.ok(pts.chips[0].includes('Q3'));
-  const kind = offlineTurn('Make Q2 multiple choice', { title: 'Quiz', sections: [] });
-  assert.equal(kind.payload.field, 'kind');
-  assert.equal(kind.payload.value, 'mc');
-  const title = offlineTurn('Rewrite the title to sound funnier: The Momentum Mayhem', { title: 'Quiz', sections: [] });
-  assert.equal(title.action, 'update_meta');
-  assert.equal(title.payload.field, 'title');
-  assert.ok(title.payload.value.includes('Momentum Mayhem'));
-  const plan = offlineTurn('Make a 4-question momentum quiz blueprint');
-  assert.equal(plan.action, 'plan');
-  assert.equal(plan.payload.itemCount, 4);
-  assert.ok(plan.chips[0].includes('PLAN DRAFTED'));
-  assert.ok(String(pts.message).includes('[OFFLINE TEMPLATE MODE]'));
-  const doc = {
-    title: 'Quiz',
-    sections: [
-      { items: [{ prompt: 'A', points: 2 }, { prompt: 'B', points: 2 }] },
-      { items: [{ prompt: 'C', points: 2 }, { prompt: 'D', points: 2 }] }
-    ]
-  };
-  const next = applyDocEdit(doc, { number: 3, field: 'points', value: 9 });
-  assert.equal(next.sections[0].items[0].points, 2, 'Q1 untouched');
-  assert.equal(next.sections[1].items[0].points, 9, 'Q3 hit');
-  assert.equal(next.sections[1].items[1].points, 2, 'Q4 untouched');
-  assert.equal(next.title, 'Quiz');
-  const kindDoc = applyDocEdit(doc, { number: 2, field: 'kind', value: 'tf' });
-  assert.equal(kindDoc.sections[0].items[1].type, 'tf');
-  const titled = applyDocEdit(doc, { field: 'title', value: 'Momentum Mayhem' });
-  assert.equal(titled.title, 'Momentum Mayhem');
-});
 
 test('planAgent: the AI badge names LOCAL (model) vs OFFLINE (Deterministic)', async () => {
   const { studioAIBadge } = await import('../src/Game play/High School game play/Main console/studio/agents/planAgent.js');

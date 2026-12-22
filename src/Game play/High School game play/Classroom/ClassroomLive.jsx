@@ -56,6 +56,13 @@ export default function ClassroomLive({
   onPatchBoard,
   notepad = '',
   onSetNotepad,
+  notepadTabs = [],
+  notepadTab = 0,
+  notepadPx = 420,
+  onSwitchNotepadTab = null,
+  onRenameNotepadTab = null,
+  onAddNotepadTab = null,
+  onCloseNotepadTab = null,
   classroom = { meters: { focus: 60, noise: 25, morale: 65, trust: 60, panic: 10 }, statuses: {}, thoughts: {} },
   onClassroomPatch,
   assignments = [],
@@ -73,7 +80,7 @@ export default function ClassroomLive({
   onRemoveFromDeskQueue,
   onHandOut,
   onOpenConsole,
-  onToggleAgent
+  notepadName
 }) {
   const [hotbar, setHotbar] = useState(null); // 'library' | 'board' | 'prompt' | 'schedule' | 'notepad'
   const [selectedId, setSelectedId] = useState(null);
@@ -587,15 +594,68 @@ export default function ClassroomLive({
           )}
           {hotbar === 'notepad' && (
             <div style={styles.panel}>
-              <div style={styles.panelHead}>NOTEPAD — PERSISTENT SCRATCHPAD</div>
+              <div style={styles.panelHead}>NOTEPAD — TABBED SCRATCHPAD (TAB 1 = CLASS NOTE)</div>
+              <div style={styles.notepadTabRow}>
+                <button
+                  style={{ ...styles.notepadTabChip, ...(notepadTab === 0 ? styles.notepadTabActive : {}) }}
+                  onClick={() => onSwitchNotepadTab?.(0)}
+                  title="CLASS NOTE — shared across the whole console"
+                >1 · ${notepadName || 'CLASS NOTES'}</button>
+                {notepadTabs.map((tab, index) => (
+                  <span
+                    key={tab.id}
+                    style={{ ...styles.notepadTabChip, ...(notepadTab === index + 1 ? styles.notepadTabActiveExtra : {}) }}
+                  >
+                    <span style={styles.notepadTabName} title={tab.name}>{`${index + 2} · ${tab.name}`}</span>
+                    <button style={styles.notepadTabSwitch} onClick={() => onSwitchNotepadTab?.(index + 1)} title="OPEN TAB">▸</button>
+                    <button style={styles.notepadTabClose} title="CLOSE TAB" onClick={() => onCloseNotepadTab?.(index + 1)}>✕</button>
+                  </span>
+                ))}
+                <button style={styles.notepadTabAdd} title="ADD A NEW TAB" onClick={() => onAddNotepadTab?.()}>+ TAB</button>
+              </div>
+              {(
+                <input
+                  style={styles.notepadTabNameInput}
+                  value={notepadTab === 0 ? notepadName : (notepadTabs[notepadTab - 1] ? notepadTabs[notepadTab - 1].name : '')}
+                  maxLength={24}
+                  title="RENAME THIS TAB"
+                  onChange={(event) => onRenameNotepadTab?.(notepadTab, event.target.value)}
+                />
+              )}
+              <div style={styles.notepadResizeRow}>
+                <button
+                  style={styles.notepadResizeBtn}
+                  onClick={() => onSetNotepadPx?.(Math.max(160, notepadPx - 40))}
+                  title="SHRINK THE PAD (−40PX)"
+                >▼ SHRINK</button>
+                <span
+                  style={styles.notepadGrip}
+                  title="DRAG TO RESIZE — UP = TALLER, DOWN = SHORTER"
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                    const startY = event.clientY;
+                    const startPx = notepadPx;
+                    const move = (moveEvent) => onSetNotepadPx?.(Math.max(160, Math.min(900, Math.round(startPx + (startY - moveEvent.clientY)))));
+                    const up = () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+                    window.addEventListener('mousemove', move);
+                    window.addEventListener('mouseup', up);
+                  }}
+                >&#8942;&#8942; DRAG TO RESIZE</span>
+                <button
+                  style={styles.notepadResizeBtn}
+                  onClick={() => onSetNotepadPx?.(Math.min(900, notepadPx + 40))}
+                  title="GROW THE PAD (+40PX)"
+                >▲ GROW</button>
+                <span style={styles.notepadFillChip}>{`PAD ${notepadPx}PX`}</span>
+              </div>
               <textarea
                 className="no-scrollbar"
-                rows={5}
-                style={styles.notepad}
+                style={{ ...styles.notepad, height: notepadPx }}
                 placeholder="Personal reminders: copy keys, parent call-backs, the copier's favorite jam…"
                 value={notepad}
                 onChange={(event) => onSetNotepad?.(event.target.value)}
               />
+              <div style={styles.panelHint}>{`${notepad.length} CHARS · TAB 1 IS THE SHARED CLASS NOTE — RENAME EXTRA TABS ABOVE`}</div>
             </div>
           )}
         </div>
@@ -604,7 +664,6 @@ export default function ClassroomLive({
       {/* ---------- HOTBAR DOCK ---------- */}
       <div style={styles.hotbar}>
         {[
-          ['AGENT ⊳', () => onToggleAgent?.()],
           ['RETRO-OS', () => onOpenConsole?.()],
           ['LIBRARY', () => setHotbar(hotbar === 'library' ? null : 'library')],
           ['BOARD', () => setHotbar(hotbar === 'board' ? null : 'board')],
@@ -1324,6 +1383,113 @@ const styles = {
   scheduleTime: { color: '#777', fontSize: '0.62rem', minWidth: '60px' },
   scheduleLabel: { flex: 1, fontSize: '0.68rem', letterSpacing: '0.5px' },
   scheduleTag: { color: '#556566', fontSize: '0.56rem', letterSpacing: '1px' },
+  notepadTabRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    flexWrap: 'wrap'
+  },
+  notepadTabChip: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '2px',
+    color: '#9acb92',
+    fontSize: '0.54rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    backgroundColor: '#0f130f',
+    border: '1px solid #2b2b2b',
+    borderRadius: '6px',
+    padding: '4px 6px',
+    whiteSpace: 'nowrap'
+  },
+  notepadTabActive: { color: '#000', backgroundColor: '#39FF14', border: '1px solid #24a10e' },
+  notepadTabActiveExtra: { color: '#0c0c0c', backgroundColor: '#00FFFF', border: '1px solid #00FFFF' },
+  notepadTabName: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100px' },
+  notepadTabSwitch: {
+    fontFamily: 'inherit',
+    fontSize: '0.48rem',
+    color: '#39FF14',
+    backgroundColor: 'transparent',
+    border: 'none',
+    cursor: 'pointer',
+    padding: '0 2px'
+  },
+  notepadTabClose: {
+    fontFamily: 'inherit',
+    fontSize: '0.48rem',
+    color: '#ff5a5a',
+    backgroundColor: 'transparent',
+    border: 'none',
+    cursor: 'pointer',
+    padding: '0 2px'
+  },
+  notepadTabAdd: {
+    fontFamily: 'inherit',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#0c0c0c',
+    backgroundColor: '#00FFFF',
+    border: 'none',
+    borderRadius: '999px',
+    padding: '3px 8px',
+    cursor: 'pointer'
+  },
+  notepadTabNameInput: {
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    color: '#f5f1dd',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #00FFFF',
+    borderRadius: '5px',
+    padding: '6px 9px',
+    outline: 'none',
+    width: '100%'
+  },
+  notepadResizeRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    padding: '2px 0'
+  },
+  notepadResizeBtn: {
+    fontFamily: 'inherit',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#9acb92',
+    backgroundColor: '#0f130f',
+    border: '1px solid #2b2b2b',
+    borderRadius: '5px',
+    padding: '4px 8px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  notepadGrip: {
+    flex: 1,
+    textAlign: 'center',
+    color: '#5e7a5e',
+    fontSize: '0.56rem',
+    letterSpacing: '2px',
+    cursor: 'ns-resize',
+    userSelect: 'none',
+    backgroundColor: '#141814',
+    border: '1px dashed #2b2b2b',
+    borderRadius: '999px',
+    padding: '3px 8px'
+  },
+  notepadFillChip: {
+    color: '#f6d365',
+    fontSize: '0.48rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    border: '1px solid #5f4d1d',
+    borderRadius: '4px',
+    padding: '3px 5px',
+    whiteSpace: 'nowrap'
+  },
   notepad: {
     boxSizing: 'border-box',
     width: '100%',

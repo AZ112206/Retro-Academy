@@ -24,10 +24,6 @@ import { isAnnounced, blindsidedReaction, announcedReaction, applyMeters } from 
 import { handOutPlan } from '../Classroom/handOutPlan.js';
 import ClassroomLive from '../Classroom/ClassroomLive.jsx';
 import { plainTextFromHtml } from '../Classroom/richBoard.js';
-import AgentDrawer from './AgentDrawer.jsx';
-import {
-  AGENT_OFFLINE_NOTICE, agentCostFor, agentLookup, agentTurn, snapshotText
-} from './agentCore.js';
 import {
   getAIMode, setAIMode, getLocalModel, checkLocalLLMStatus, subscribe as subscribeAIMode, generateJSON
 } from '../../../services/localLLM.js';
@@ -40,7 +36,6 @@ const APPS = [
   { key: 'studio', label: 'STUDIO', sub: 'Assignments', available: true },
   { key: 'portal', label: 'PORTAL', sub: 'LMS', available: true },
   { key: 'bellschedule', label: 'BELL SCHEDULE', sub: 'Times', available: true },
-  { key: 'agent', label: 'AGENT', sub: 'Copilot', available: true },
   { key: 'notepad', label: 'NOTEPAD', sub: 'Notes', available: true }
 ];
 
@@ -193,14 +188,6 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   // The pill in the HUD reflects + toggles it; everything falls back instantly.
   const [aiMode, setAiModeState] = useState(getAIMode());
   useEffect(() => subscribeAIMode(setAiModeState), []);
-  // GLOBAL AGENT — one shared side-copilot chat across every app
-  const [agentOpen, setAgentOpen] = useState(false);
-  const [agentLog, setAgentLog] = useState([]);
-  const [agentPending, setAgentPending] = useState(false);
-  const [agentBias, setAgentBias] = useState('PLAN');
-  const [studioRequest, setStudioRequest] = useState(null);
-  const agentUsageRef = useRef({ day: 1, week: 1, count: 0 });
-  const studioSnapshotRef = useRef(null);
   // Full-screen mode: 'console' | 'classroom' (the desk computer toggles back).
   const [screen, setScreen] = useState('console');
   // Interactive Whiteboard (docs-style rich HTML, sanitized on write) +
@@ -208,6 +195,34 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   // teacher wrote.
   const [whiteboard, setWhiteboard] = useState({ html: '' });
   const [notepad, setNotepad] = useState('');
+  const [notepadName, setNotepadName] = useState('CLASS NOTES');
+  // NOTEPAD tab resize: the pad's px height (drag the grip or step − / +)
+  const [notepadPx, setNotepadPx] = useState(420);
+  // NOTEPAD tabs: tab 1 mirrors the shared CLASS NOTE; extra tabs are personal
+  const [notepadTabs, setNotepadTabs] = useState([{ id: 'note_1', name: 'PERSONAL', text: '' }]);
+  const [notepadTab, setNotepadTab] = useState(0);
+  // derived: the ACTIVE tab's text — the classroom hotbar's pad binds here
+  const notepadTabText = notepadTab === 0 ? notepad : (notepadTabs[notepadTab - 1] ? notepadTabs[notepadTab - 1].text : '');
+  const setNotepadTabText = (next) => {
+    if (notepadTab === 0) setNotepad(next);
+    else setNotepadTabs((current) => current.map((tab, tabIndex) => (tabIndex === notepadTab - 1 ? { ...tab, text: next } : tab)));
+  };
+
+  const switchNotepadTab = (index) => setNotepadTab(Math.max(0, Math.min(notepadTabs.length, Number(index) || 0)));
+  const renameNotepadTab = (index, name) => {
+    if (Math.round(Number(index)) === 0) { setNotepadName(String(name || '').trim().slice(0, 24) || 'CLASS NOTES'); return; }
+    setNotepadTabs((current) => current.map((tab, tabIndex) => (tabIndex === Math.max(0, index - 1) ? { ...tab, name: String(name || '').slice(0, 24) || tab.name } : tab)));
+  };
+  const addNotepadTab = () => setNotepadTabs((current) => {
+    const next = [...current, { id: `note_${makeId('t')}`, name: `NOTE ${current.length + 2}`, text: '' }];
+    setNotepadTab(next.length);
+    return next;
+  });
+  const closeNotepadTab = (index) => {
+    if (index <= 0 || notepadTabs.length <= 1) return; // the CLASS NOTE always leads
+    setNotepadTabs((current) => current.filter((_, tabIndex) => tabIndex !== index - 1));
+    setNotepadTab((current) => (current === index ? (index - 1 <= 0 ? 0 : index - 1) : (current > index ? current - 1 : current)));
+  };
   // Live classroom meters + per-student desk statuses/thoughts.
   const [classroom, setClassroom] = useState({
     meters: { focus: 60, noise: 25, morale: 65, trust: 60, panic: 10 },
@@ -355,109 +370,6 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
       }
     }));
   }, []);
-
-  // ---- GLOBAL AGENT: snapshot, costs, friction, send ----
-  const pushAgent = (entry) => setAgentLog((current) => [...current, entry]);
-  const buildAgentSnapshot = () => {
-    const period = live.period;
-    const roster = (period != null && periodStudents(period)) || [];
-    const marks = attendance.marks?.[period] || {};
-    const counts = { present: 0, absent: 0, tardy: 0, unmarked: 0 };
-    roster.forEach((student) => {
-      const code = marks[student.id]?.code;
-      if (code === 'P') counts.present += 1;
-      else if (code === 'A') counts.absent += 1;
-      else if (code === 'T') counts.tardy += 1;
-      else counts.unmarked += 1;
-    });
-    const names = (filterFn) => roster.filter(filterFn).map((s) => s.name.split(' ')[0]);
-    const status = classroom.statuses || {};
-    const awaiting = (dayTimeline.blocks || [])
-      .filter((block) => block.kind === 'block' && (block.teaching || block.attending) && block.end <= liveMinute && !attendance.posted[block.period])
-      .map((block) => block.label);
-    return {
-      clock: { day: clock.day, week: clock.week, quarter: clock.quarter, dayName: live.dayName, time: live.timeLabel, period: live.periodLabel, phase: live.phase, paused: speed === 'PAUSE' },
-      attendance: { counts, awaiting, posted: attendance.posted?.[period] ? 'yes' : 'no' },
-      classroom: {
-        raised: names((s) => status[s.id] === 'raised'),
-        offTask: names((s) => status[s.id] === 'offtask'),
-        panic: names((s) => status[s.id] === 'panic')
-      },
-      students: roster.slice(0, 24).map((s) => ({
-        name: s.name.split(' ')[0],
-        mark: marks[s.id]?.code || '—',
-        status: status[s.id] || 'focused',
-        thought: String(classroom.thoughts?.[s.id] || '').slice(0, 40)
-      })),
-      studio: studioSnapshotRef.current,
-      deskQueue: deskQueue.map((entry) => `${entry.item.title} (${entry.note || 'queued'})`),
-      whiteboard: plainTextFromHtml(whiteboard.html || '').slice(0, 160),
-      meters: classroom.meters,
-      stats: { sanity: stats.sanity, energy: stats.energy, admin: stats.adminApproval, dept: stats.deptTrust, budget: stats.budget },
-      agentUsage: agentUsageRef.current.count
-    };
-  };
-
-  const handleAgentSend = async (input) => {
-    const text = String(input || '').trim();
-    if (!text || agentPending) return;
-    const snapshot = buildAgentSnapshot();
-    // resource costs — shown next to SEND before the prompt even fires
-    const cost = agentCostFor(text);
-    applyStatEffects({ energy: -cost.energy });
-    if (cost.budget) setStats((current) => ({ ...current, budget: Math.max(0, current.budget - cost.budget) }));
-    // live-class friction: eyes on the screen instead of the room
-    if (speed !== 'PAUSE') {
-      patchClassroom((current) => ({
-        ...current,
-        meters: applyMeters(current.meters, { noise: 2, focus: -2 })
-      }));
-    }
-    agentUsageRef.current.count += 1;
-    pushAgent({ role: 'you', text });
-
-    // pure read-only lookups answer in ANY mode (free of the honesty error)
-    const looked = agentLookup(text, snapshot);
-    if (looked) {
-      pushAgent({ role: 'ai', text: looked, chips: ['[CONTEXT LOOKUP · -1 EN]'] });
-      return;
-    }
-    if (getAIMode() !== 'local') {
-      setAIMode('offline');
-      pushAgent({ role: 'ai', text: AGENT_OFFLINE_NOTICE, error: true, chips: ['[AI: OFFLINE]'] });
-      return;
-    }
-    setAgentPending(true);
-    try {
-      const turn = await agentTurn({
-        history: agentLog.slice(-8),
-        input: text,
-        snapshotText: snapshotText(snapshot),
-        bias: agentBias
-      });
-      if (!turn) {
-        pushAgent({ role: 'ai', text: AGENT_OFFLINE_NOTICE, error: true, chips: [] });
-        return;
-      }
-      const chips = [];
-      if (turn.action === 'plan') chips.push('[PLAN DRAFTED — REVIEW IN STUDIO]');
-      if (turn.action === 'build') chips.push('[DRAFTED — REVIEW IN STUDIO WORKSPACE]');
-      if (turn.action === 'update_item' || turn.action === 'update_meta') chips.push('[EDIT QUEUED — REVIEW IN STUDIO]');
-      pushAgent({ role: 'ai', text: turn.message, chips, error: false });
-      // ACCOUNTABILITY: the agent never executes — it routes DRAFTS into the
-      // Studio for the player to review, edit, and commit themselves.
-      if (turn.action === 'plan' && Array.isArray(turn.payload?.items)) {
-        setStudioRequest({ type: 'plan', plan: turn.payload, id: makeId('req') });
-      } else if (turn.action === 'build' && turn.payload?.toolKey) {
-        setStudioRequest({ type: 'build', toolKey: turn.payload.toolKey, prompt: turn.payload.prompt || text, id: makeId('req') });
-      } else if (turn.action === 'update_item' || turn.action === 'update_meta') {
-        setStudioRequest({ type: 'edit', payload: turn.payload, id: makeId('req') });
-      }
-    } finally {
-      setAgentPending(false);
-    }
-  };
-  const agentCostBadge = (input) => agentCostFor(input || '').label;
 
   // First POST saves the roll call (+admin on a clean roster). Pressing it
   // again UPDATES the posted record with the latest marks/notes instead of
@@ -1370,7 +1282,6 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
       sanity: clamp(current.sanity + 4, 0, 100)
     }));
     dayLogRef.current = { emails: 0, budgetSpent: 0 };
-    agentUsageRef.current = { day: morning.day, week: morning.week, count: 0 };
     const morning = nextClock(clock);
     setClock(morning);
     // the live block schedule rewinds to pre-bell; speed carries over
@@ -1460,8 +1371,16 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
               playerAvatar={playerAvatar}
               whiteboard={whiteboard}
               onPatchBoard={setWhiteboard}
-              notepad={notepad}
-              onSetNotepad={setNotepad}
+              notepad={notepadTabText}
+              onSetNotepad={setNotepadTabText}
+              notepadName={notepadName}
+              notepadTabs={notepadTabs}
+              notepadTab={notepadTab}
+              notepadPx={notepadPx}
+              onSwitchNotepadTab={switchNotepadTab}
+              onRenameNotepadTab={renameNotepadTab}
+              onAddNotepadTab={addNotepadTab}
+              onCloseNotepadTab={closeNotepadTab}
               classroom={classroom}
               onClassroomPatch={patchClassroom}
               assignments={assignments}
@@ -1476,10 +1395,6 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
               libraryItems={studioLibrary}
               onHandOut={handOutFromLibrary}
               onOpenConsole={() => setScreen('console')}
-              onToggleAgent={() => setAgentOpen(true)}
-              agentRequest={studioRequest}
-              onAgentRequestConsumed={() => setStudioRequest(null)}
-              onSnapshot={(payload) => { studioSnapshotRef.current = payload; }}
               deskQueue={deskQueue}
               onQueueOnDesk={queueOnDesk}
               onRemoveFromDeskQueue={removeFromDeskQueue}
@@ -1494,10 +1409,10 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
                 style={{
                   ...styles.dockButton,
                   ...(app.available ? styles.dockAvailable : {}),
-                                      ...(((agentOpen && app.key === 'agent') || (screen === 'classroom' && app.key === 'classroom') || activeApp === app.key) ? styles.dockActive : {})
+                                      ...(((screen === 'classroom' && app.key === 'classroom') || activeApp === app.key) ? styles.dockActive : {})
                 }}
                 disabled={!app.available}
-                onClick={() => { if (app.key === 'agent') { setAgentOpen((open) => !open); } else { requestSwitch(() => (app.key === 'classroom' ? setScreen('classroom') : setActiveApp(app.key))); } }}
+                onClick={() => requestSwitch(() => (app.key === 'classroom' ? setScreen('classroom') : setActiveApp(app.key)))}
               >
                 <span style={styles.dockLabel}>{app.label}</span>
                 <span style={styles.dockSub}>
@@ -1632,19 +1547,77 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
                 </div>
               </div>
             ) : activeApp === 'notepad' ? (
-              /* NOTEPAD — the SAME scratchpad as the Classroom hotbar's: one
-                 lifted note, carried across RETRO-OS ↔ Classroom toggles. */
+              /* NOTEPAD — tabbed scratchpad. TAB 0 = the CLASS NOTE shared
+                 with the Classroom hotbar; extra tabs are personal notes.
+                 RESIZABLE: drag the grip (up = taller) or step − / +. */
               <div style={styles.notepadApp}>
-                <div style={styles.notepadAppHead}>NOTEPAD — PERSISTENT SCRATCHPAD (CARRIES INTO THE CLASSROOM HOTBAR)</div>
+                <div style={styles.notepadAppHead}>NOTEPAD — TABBED SCRATCHPAD · TAB 1 IS THE CLASS NOTE (CARRIES INTO THE CLASSROOM HOTBAR)</div>
+                <div style={styles.notepadTabRow}>
+                  <button
+                    key="tab0"
+                    style={{ ...styles.notepadTabChip, ...(notepadTab === 0 ? styles.notepadTabActive : {}) }}
+                    onClick={() => switchNotepadTab(0)}
+                    title="THE CLASS NOTE — rename it below"
+                  >1 · ${notepadName}</button>
+                  {notepadTabs.map((tab, index) => (
+                    <span
+                      key={tab.id}
+                      style={{ ...styles.notepadTabChip, ...(notepadTab === index + 1 ? styles.notepadTabActiveExtra : {}) }}
+                    >
+                      <span style={styles.notepadTabName}>{`${index + 2} · ${tab.name}`}</span>
+                      <button style={styles.notepadTabSwitch} onClick={() => switchNotepadTab(index + 1)} title="OPEN TAB">▸</button>
+                      <button
+                        style={styles.notepadTabClose}
+                        title="CLOSE TAB"
+                        onClick={() => closeNotepadTab(index + 1)}
+                      >✕</button>
+                    </span>
+                  ))}
+                  <button style={styles.notepadTabAdd} title="ADD A NEW TAB" onClick={addNotepadTab}>+ TAB</button>
+                </div>
+                {notepadTabs.length >= 0 && (
+                  <input
+                    style={styles.notepadTabNameInput}
+                    value={notepadTab === 0 ? notepadName : (notepadTabs[notepadTab - 1] ? notepadTabs[notepadTab - 1].name : '')}
+                    maxLength={24}
+                    onChange={(event) => renameNotepadTab(notepadTab, event.target.value)}
+                    title="RENAME THIS TAB"
+                  />
+                )}
+                <div style={styles.notepadResizeRow}>
+                  <button
+                    style={styles.notepadResizeBtn}
+                    onClick={() => setNotepadPx((current) => Math.max(160, current - 40))}
+                    title="SHRINK THE PAD (−40PX)"
+                  >▼ SHRINK</button>
+                  <span
+                    style={styles.notepadGrip}
+                    title="DRAG TO RESIZE — UP = TALLER, DOWN = SHORTER"
+                    onMouseDown={(event) => {
+                      event.preventDefault();
+                      const startY = event.clientY;
+                      const startPx = notepadPx;
+                      const move = (moveEvent) => setNotepadPx(Math.max(160, Math.min(900, Math.round(startPx + (startY - moveEvent.clientY)))));
+                      const up = () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+                      window.addEventListener('mousemove', move);
+                      window.addEventListener('mouseup', up);
+                    }}
+                  >&#8942;&#8942; RESIZE GRIP — DRAG ME</span>
+                  <button
+                    style={styles.notepadResizeBtn}
+                    onClick={() => setNotepadPx((current) => Math.min(900, current + 40))}
+                    title="GROW THE PAD (+40PX)"
+                  >▲ GROW</button>
+                  <span style={styles.notepadFillChip}>{`PAD ${notepadPx}PX`}</span>
+                </div>
                 <textarea
                   className="no-scrollbar"
-                  rows={12}
-                  style={styles.notepadAppArea}
+                  style={{ ...styles.notepadAppArea, flex: 'none', height: notepadPx }}
                   placeholder="Personal reminders: copy keys, parent call-backs, the copier's favorite jam…"
-                  value={notepad}
-                  onChange={(event) => setNotepad(event.target.value)}
+                  value={notepadTabText}
+                  onChange={(event) => setNotepadTabText(event.target.value)}
                 />
-                <div style={styles.notepadAppMeta}>{`${notepad.length} CHARS · SAVED WITH THE GAME STATE (NOT PERSISTED TO DISK)`}</div>
+                <div style={styles.notepadAppMeta}>{`${notepadTab === 0 ? 'TAB 1: SHARED CLASS NOTE' : 'TAB ' + (notepadTab + 1) + ': PERSONAL'} · ${(notepadTab === 0 ? notepad : (notepadTabs[notepadTab - 1] ? notepadTabs[notepadTab - 1].text : '')).length} CHARS · SAVED WITH THE GAME STATE (NOT PERSISTED TO DISK)`}</div>
               </div>
             ) : (
               <div style={styles.appPlaceholder}>APP NOT INSTALLED</div>
@@ -1723,20 +1696,6 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
         </div>
       )}
 
-      {/* GLOBAL AGENT DRAWER — shared across every app */}
-      <AgentDrawer
-        open={agentOpen}
-        onClose={() => setAgentOpen(false)}
-        log={agentLog}
-        pending={agentPending}
-        badge={aiMode === 'local' ? `AI: LOCAL (${getLocalModel()})` : 'AI: OFFLINE'}
-        bias={agentBias}
-        onBias={setAgentBias}
-        costFor={agentCostFor}
-        onSend={handleAgentSend}
-        onClear={() => setAgentLog([])}
-        footerLine={`CONTEXT: ${live.timeLabel} · ${live.periodLabel} · ${speed === 'PAUSE' ? 'PAUSED — PLANNING' : 'LIVE'} · USES TODAY ${agentUsageRef.current.count}`}
-      />
 
       {/* Retro confirmation toast */}
       {toast && (
@@ -2125,6 +2084,113 @@ const styles = {
     borderRadius: '6px',
     padding: '12px',
     outline: 'none'
+  },
+  // NOTEPAD resize: grip + step buttons + fill chip
+  notepadTabRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    flexWrap: 'wrap'
+  },
+  notepadTabChip: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '2px',
+    color: '#9acb92',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    backgroundColor: '#0f130f',
+    border: '1px solid #2b2b2b',
+    borderRadius: '6px',
+    padding: '5px 7px',
+    whiteSpace: 'nowrap'
+  },
+  notepadTabActive: { color: '#000', backgroundColor: '#39FF14', border: '1px solid #24a10e' },
+  notepadTabActiveExtra: { color: '#0c0c0c', backgroundColor: '#00FFFF', border: '1px solid #00FFFF' },
+  notepadTabName: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '120px' },
+  notepadTabSwitch: {
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    color: '#39FF14',
+    backgroundColor: 'transparent',
+    border: 'none',
+    cursor: 'pointer',
+    padding: '0 2px'
+  },
+  notepadTabClose: {
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    color: '#ff5a5a',
+    backgroundColor: 'transparent',
+    border: 'none',
+    cursor: 'pointer',
+    padding: '0 2px'
+  },
+  notepadTabAdd: {
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#0c0c0c',
+    backgroundColor: '#00FFFF',
+    border: 'none',
+    borderRadius: '999px',
+    padding: '4px 9px',
+    cursor: 'pointer'
+  },
+  notepadTabNameInput: {
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    color: '#f5f1dd',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #00FFFF',
+    borderRadius: '5px',
+    padding: '6px 9px',
+    outline: 'none'
+  },
+  notepadResizeRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    padding: '4px 2px'
+  },
+  notepadResizeBtn: {
+    fontFamily: 'inherit',
+    fontSize: '0.54rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#9acb92',
+    backgroundColor: '#0f130f',
+    border: '1px solid #2b2b2b',
+    borderRadius: '5px',
+    padding: '5px 9px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  notepadGrip: {
+    flex: 1,
+    textAlign: 'center',
+    color: '#5e7a5e',
+    fontSize: '0.6rem',
+    letterSpacing: '2px',
+    cursor: 'ns-resize',
+    userSelect: 'none',
+    backgroundColor: '#141814',
+    border: '1px dashed #2b2b2b',
+    borderRadius: '999px',
+    padding: '4px 10px'
+  },
+  notepadFillChip: {
+    color: '#f6d365',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    border: '1px solid #5f4d1d',
+    borderRadius: '4px',
+    padding: '4px 6px',
+    whiteSpace: 'nowrap'
   },
   bellApp: {
     flex: 1,

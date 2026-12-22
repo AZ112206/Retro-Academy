@@ -131,11 +131,7 @@ export default function StudioTab({
   onToast,
   activePeriod = null,
   budget = 500,
-  schoolType = null,
-  onOpenAgent = null,
-  agentRequest = null,
-  onAgentRequestConsumed = null,
-  onSnapshot = null
+  schoolType = null
 }) {
   const teachingPeriods = schedule.filter((entry) => entry.teaching).map((entry) => entry.period);
   const [view, setView] = useState('hub'); // 'hub' | tool key | 'library'
@@ -406,50 +402,6 @@ export default function StudioTab({
   };
 
   const previewComposed = preview ? compose(preview) : null;
-  // ---- GLOBAL AGENT integration: report a compact draft snapshot upward,
-  // and DRAFT the agent's plan/build/edit requests for player review.
-  useEffect(() => {
-    if (!previewComposed?.doc) { onSnapshot?.(null); return; }
-    const doc = previewComposed.doc;
-    let position = 0;
-    const items = (doc.sections || []).flatMap((section) => (section.items || []).map((item) => {
-      position += 1;
-      return { number: position, kind: item.type || 'item', notes: String(item.prompt || '').slice(0, 40), points: item.points ?? section.pointsEach ?? 0 };
-    }));
-    onSnapshot?.({
-      title: doc.title || 'Draft', type: doc.kindLabel || 'DRAFT',
-      mode: doc.submission || 'PAPER', totalPoints: doc.totalPoints ?? 0,
-      items: items.slice(0, 16)
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [previewComposed, view]);
-
-  useEffect(() => {
-    if (!agentRequest) return;
-    const run = async () => {
-      try {
-        if (agentRequest.type === 'plan' && Array.isArray(agentRequest.plan?.items)) {
-          setPlanCard(agentRequest.plan);
-          flashNotice('AGENT DRAFTED A BLUEPRINT — REVIEW + APPROVE');
-        } else if (agentRequest.type === 'build' && agentRequest.toolKey) {
-          setPrompt(agentRequest.toolKey, String(agentRequest.prompt || 'AGENT build request'));
-          setView(agentRequest.toolKey);
-          await runTool(agentRequest.toolKey, null);
-        } else if (agentRequest.type === 'edit' && agentRequest.payload) {
-          const result = applyDocEdit(previewComposed?.doc || null, agentRequest.payload);
-          if (result) {
-            patchPreview(() => result);
-            flashNotice('AGENT EDIT QUEUED — REVIEW THE DRAFT');
-          }
-        }
-      } finally {
-        onAgentRequestConsumed?.();
-      }
-    };
-    run();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [agentRequest]);
-
   const quizTelemetry = blueprintTelemetry(spec, controls);
   const rawTelemetry = estimateCategory({
     toolKey: view,
