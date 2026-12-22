@@ -167,6 +167,39 @@ const DEFAULT_SYLLABUS_CATEGORIES = [
   { id: 'cat_exam', label: 'Exams', weights: { 1: 30, 2: 30, 3: 30, 4: 30 } }
 ];
 
+const normalizeClassPart = (value) => String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+/**
+ * Stable identity for "same class name + type" (e.g. World History + Advanced).
+ * Section and period are ignored so multiple sections share one syllabus.
+ * Returns null for non-teaching entries.
+ */
+export function classGroupKey(entry) {
+  if (!entry || !entry.teaching) return null;
+  let name = entry.courseName || '';
+  let level = entry.level || 'Standard';
+  if (!name) {
+    // Standalone DEFAULT_SCHEDULE labels: "P2 — AP History" / "P1 - World History [Advanced] - Sec #001"
+    const raw = String(entry.label || '').replace(/^P\d+\s*[\u2014\u2013-]\s*/i, '');
+    const levelMatch = raw.match(/\[([^\]]+)\]/);
+    if (levelMatch) level = levelMatch[1];
+    name = raw.replace(/\[[^\]]+\]/g, '').replace(/\s*-\s*Sec\s*#?\s*\S+\s*$/i, '').trim();
+  }
+  const normalizedName = normalizeClassPart(name);
+  if (!normalizedName) return null;
+  return `${normalizedName}|${normalizeClassPart(level) || 'standard'}`;
+}
+
+/** Every teaching schedule entry that shares the class name + type of `period`. */
+export function linkedPeriodsFor(schedule, period) {
+  const entries = schedule || DEFAULT_SCHEDULE;
+  const target = entries.find((entry) => entry.period === period);
+  if (!target) return [];
+  const key = classGroupKey(target);
+  if (!key) return [target];
+  return entries.filter((entry) => classGroupKey(entry) === key);
+}
+
 /** Syllabus map keyed by period for a schedule (subject-aware when derived). */
 export function buildInitialSyllabi(schedule = null) {
   return Object.fromEntries(

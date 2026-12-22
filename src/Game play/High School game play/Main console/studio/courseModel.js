@@ -46,19 +46,9 @@ export function isScienceSubject(subjectKey) {
   return SCIENCE_SUBJECTS.includes(String(subjectKey));
 }
 
-const COURSE_TOPICS = {
-  social: 'Primary Source Analysis: The Declaration in Practice',
-  math: 'Multi-Step Equations — Practice Set',
-  chemistry: 'Atomic Structure & Periodic Trends',
-  physics: 'Forces, Motion & F = ma Problems',
-  biology: 'Cell Respiration Observation Lab',
-  english: 'Theme + Evidence: Short Passage Close Read',
-  worldlang: 'Daily Conjugation & Translation Drill',
-  general: 'Chapter Review Check-In'
-};
-
-export function defaultTopicFor(subjectKey) {
-  return COURSE_TOPICS[subjectKey] || COURSE_TOPICS.general;
+// No example topics: a blank topic stays blank. The teacher types the topic.
+export function defaultTopicFor() {
+  return '';
 }
 
 export const SUBJECT_TAG = {

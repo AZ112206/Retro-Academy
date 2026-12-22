@@ -7,7 +7,7 @@
 
 import { callGemini, parseGeminiJson, clampInt } from './geminiClient.js';
 import { screenPrompt } from '../contentFilter.js';
-import { defaultTopicFor, SUBJECT_TAG, subjectKeyFromCourse, LAYOUT_FOR_SUBJECT } from '../courseModel.js';
+import { SUBJECT_TAG, subjectKeyFromCourse, LAYOUT_FOR_SUBJECT } from '../courseModel.js';
 
 const KIND_LABEL = {
   worksheet: 'WORKSHEET',
@@ -161,7 +161,7 @@ function dbqSections(topic, count, itemsPerSection, pointsEach) {
 }
 
 function problemSections(kind, subjectKey, topic, count, itemsPerSection, pointsEach) {
-  const topicText = String(topic || '').trim() || defaultTopicFor(subjectKey);
+  const topicText = String(topic || '').trim() || 'this topic';
   return {
     extras: { formulaBox: FORMULA_BOX[subjectKey] || FORMULA_BOX.math, workLabel: 'Show your work:' },
     sections: [
@@ -196,7 +196,7 @@ function problemSections(kind, subjectKey, topic, count, itemsPerSection, points
 }
 
 function labSections(topic, count, pointsEach) {
-  const topicText = String(topic || '').trim() || defaultTopicFor('biology');
+  const topicText = String(topic || '').trim();
   return {
     extras: {
       observationTable: {
@@ -209,7 +209,7 @@ function labSections(topic, count, pointsEach) {
         title: 'HYPOTHESIS',
         instructions: 'One sentence, this exact shape: If ___, then ___, because ___.',
         pointsEach,
-        items: [{ prompt: `Predict what will happen in the ${topicText} lab and why.`, lines: 3 }]
+        items: [{ prompt: `Predict what will happen in the ${topicText || 'unit'} lab and why.`, lines: 3 }]
       },
       {
         title: 'MATERIALS',
@@ -310,7 +310,7 @@ function generalSections(kind, count, itemsPerSection, pointsEach) {
 
 function titleCaseTopic(topic) {
   const text = String(topic || '').trim();
-  if (!text) return defaultTopicFor('general');
+  if (!text) return '';
   return text.replace(/\s+/g, ' ');
 }
 
@@ -363,7 +363,7 @@ export function buildOfflineHandout({
 
   return {
     kindLabel: KIND_LABEL[kindOut],
-    title: `${KIND_LABEL[kindOut]}: ${titleCaseTopic(topic || defaultTopicFor(key))}`,
+    title: titleCaseTopic(topic) ? `${KIND_LABEL[kindOut]}: ${titleCaseTopic(topic)}` : KIND_LABEL[kindOut],
     subject: courseLabel || SUBJECT_TAG[key] || 'GENERAL ACADEMIC',
     subjectArea: subject || deriveSubject(topic),
     subjectKey: key,
@@ -404,7 +404,7 @@ export async function generateHandout({
   const count = clampInt(preset.count, 1, 4, 3);
   const itemsPerSection = clampInt(preset.itemsPerSection, 2, 6, 3);
   const pointsEach = clampInt(preset.pointsEach ?? preset.suggestPoints ?? 2, 1, 10, 2);
-  const safeTopic = String(topic || '').trim() || defaultTopicFor(key);
+  const safeTopic = String(topic || '').trim();
 
   const prompt = `
     You are generating a printable ${KIND_LABEL[safeKind]} for a retro high school teacher-simulator game.

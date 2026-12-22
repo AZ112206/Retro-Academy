@@ -68,6 +68,27 @@ export function countExtras(spec) {
   return extrasList(spec).reduce((sum, entry) => sum + entry.count, 0);
 }
 
+// Ordered parts a spec actually puts on the paper. A zero-count question type
+// never appears here — this is the single source of truth for SECTION ORDER.
+function activePartsOfNormalized(s) {
+  const entries = [
+    ['mc', s.mc, true], ['tf', s.tf, true], ['fill', s.fill, true],
+    ...extrasList(s).map((entry) => [entry.typeId, entry.count, true]),
+    ['multiPart', s.multiPart, true], ['frq', s.frq, true], ['essay', s.essay, true],
+    ['bonus', s.bonus, true],
+    ['hidden', s.hiddenFrq ? 1 : 0, true],
+    ['scratch', s.scratchWork ? 1 : 0, false]
+  ];
+  return entries
+    .filter(([, count]) => count > 0)
+    .map(([id, count, isQuestion]) => ({ id, count, isQuestion }));
+}
+
+/** Active parts in default paper order: [{ id, count, isQuestion }]. */
+export function activeSections(spec) {
+  return activePartsOfNormalized(normalizeSpec(spec));
+}
+
 const clampNumber = (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0));
 
 // A spec is safe for math even when freshly hand-built from presets.
@@ -108,11 +129,12 @@ export function normalizeSpec(raw = {}) {
   spec.guessingPenalty = Boolean(spec.guessingPenalty);
   spec.hiddenFrq = Boolean(spec.hiddenFrq);
   spec.frq = clampNumber(spec.frq, 0, TYPE_META.frq.max); // EXACT COUNT LOCK: hidden FRQ adds its own item, never mutates frq
-  // SECTION ORDER: the drag list reorders the paper's parts. Only real part
-  // keys (core types + this spec's subject extras) are kept, empty → null.
-  const partKeys = new Set(['mc', 'tf', 'fill', 'multiPart', 'frq', 'essay', 'bonus', 'hidden', 'scratch', ...extrasList(spec).map((entry) => entry.typeId)]);
+  // SECTION ORDER: keep only parts that actually exist on this paper (count > 0).
+  // Zeroing a question counter drops its key here too, so the drag list and the
+  // stored spec always match the questions included.
+  const activeIds = new Set(activePartsOfNormalized(spec).map((part) => part.id));
   spec.sectionOrder = Array.isArray(spec.sectionOrder)
-    ? spec.sectionOrder.map(String).filter((key) => partKeys.has(key))
+    ? [...new Set(spec.sectionOrder.map(String).filter((key) => activeIds.has(key)))]
     : null;
   if (Array.isArray(spec.sectionOrder) && !spec.sectionOrder.length) spec.sectionOrder = null;
   return spec;

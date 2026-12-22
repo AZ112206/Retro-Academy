@@ -331,7 +331,7 @@ export default function ClassroomLive({
   );
 
   // ---- ACTIVE DESK QUEUE (right side of the teacher desk) ----
-  const typeLabelOf = (toolKey) => ({ quiz: 'QUIZ', hw: 'HW', handout: 'HANDOUT', slides: 'DECK' }[toolKey] || (toolKey || 'ITEM').toUpperCase());
+  const typeLabelOf = (toolKey) => ({ quiz: 'QUIZ', hw: 'HW', handout: 'HANDOUT', slides: 'DECK', syllabus: 'SYLLABUS' }[toolKey] || (toolKey || 'ITEM').toUpperCase());
   const deskPlanOf = (entry, rosterSize) => handOutPlan(entry.item, rosterSize);
   const [deskPopover, setDeskPopover] = useState(null); // queue entry uid
   const queueCopies = (entry) => {
@@ -413,17 +413,20 @@ export default function ClassroomLive({
                 NO PAPERS ON DESK — SAVE IN STUDIO OR OPEN LIBRARY
               </button>
             ) : (
-              <div style={styles.deskTrayRow}>
+              <div className="no-scrollbar" style={styles.deskTrayRow}>
                 {deskQueue.filter((entry) => !entry.period || String(entry.period) === String(live.period)).map((entry) => {
                   const plan = deskPlanOf(entry, roster.length);
+                  const versionTag = entry.item.version > 1 ? ` · V${entry.item.version} UPDATED` : '';
                   return (
                     <button
                       key={entry.uid}
                       style={styles.stackCard}
                       onClick={() => setDeskPopover(deskPopover === entry.uid ? null : entry.uid)}
-                      title={entry.item.title}
+                      title={`${entry.item.title}${versionTag}`}
                     >
-                      <span style={{ ...styles.stackType, color: entry.item.toolKey === 'quiz' ? '#E69F00' : '#56B4E9' }}>{typeLabelOf(entry.item.toolKey)}</span>
+                      <span style={{ ...styles.stackType, color: entry.item.toolKey === 'quiz' ? '#E69F00' : entry.item.toolKey === 'syllabus' ? '#CC79C7' : '#56B4E9' }}>
+                        {`${typeLabelOf(entry.item.toolKey)}${versionTag}`}
+                      </span>
                       <span style={styles.stackTitle}>{entry.item.title.slice(0, 22)}</span>
                       <span style={styles.stackMeta}>{queueCopies(entry)} · {plan.digital ? 'DIGITAL' : 'PAPER'}</span>
                     </button>
@@ -439,9 +442,14 @@ export default function ClassroomLive({
           {/* stack popover — hand out / preview / remove */}
           {deskPopoverEntry && (
             <div style={styles.stackPopover}>
-              <span style={styles.stackPopTitle}>{deskPopoverEntry.item.title}</span>
+              <span style={styles.stackPopTitle}>
+                {deskPopoverEntry.item.title}
+                {deskPopoverEntry.item.version > 1 ? ` · V${deskPopoverEntry.item.version} UPDATED` : ''}
+              </span>
               <span style={styles.stackPopMeta}>
-                {typeLabelOf(deskPopoverEntry.item.toolKey)} · {deskPopoverEntry.item.points ?? 0} PTS · {queueCopies(deskPopoverEntry)} · {deskPopoverEntry.item.source === 'ai' ? 'AI DRAFT' : 'OFFLINE'}
+                {typeLabelOf(deskPopoverEntry.item.toolKey)} · {deskPopoverEntry.item.toolKey === 'syllabus'
+                  ? `${deskPopoverEntry.item.doc?.totalItems ?? 0} CATEGORIES · Q1-Q4`
+                  : `${deskPopoverEntry.item.points ?? 0} PTS`} · {queueCopies(deskPopoverEntry)} · {deskPopoverEntry.item.source === 'ai' ? 'AI DRAFT' : 'OFFLINE'}
               </span>
               <button
                 style={styles.stackPopAction}
@@ -450,7 +458,11 @@ export default function ClassroomLive({
                 {paused ? 'HAND OUT NOW (QUEUES — PAUSED)' : 'HAND OUT NOW'}
               </button>
               <div style={styles.stackPopPreview}>
-                <span>{`PREVIEW: ${(deskPopoverEntry.item.kindLabel || 'ITEM').toUpperCase()} · ${(deskPopoverEntry.item.doc?.totalItems ?? deskPopoverEntry.item.doc?.slideCount ?? 0)} ITEMS`}</span>
+                <span>
+                  {deskPopoverEntry.item.toolKey === 'syllabus'
+                    ? `PREVIEW: SYLLABUS · ${deskPopoverEntry.item.doc?.totalItems ?? 0} CATEGORIES · ${deskPopoverEntry.item.doc?.totalPages ?? 2} PAGES`
+                    : `PREVIEW: ${(deskPopoverEntry.item.kindLabel || 'ITEM').toUpperCase()} · ${(deskPopoverEntry.item.doc?.totalItems ?? deskPopoverEntry.item.doc?.slideCount ?? 0)} ITEMS`}
+                </span>
               </div>
               <button
                 style={styles.stackPopRemove}
@@ -1109,10 +1121,12 @@ const styles = {
     gap: '6px',
     flex: 1,
     minWidth: 0,
-    overflow: 'hidden'
+    overflowX: 'auto',
+    overflowY: 'hidden'
   },
   deskTrayHint: { color: '#5e6e5e', fontSize: '0.54rem', letterSpacing: '0.5px', whiteSpace: 'nowrap' },
   stackCard: {
+    flex: '0 0 auto',
     display: 'flex',
     flexDirection: 'column',
     gap: '1px',
@@ -1123,14 +1137,14 @@ const styles = {
     borderRadius: '6px',
     padding: '3px 7px',
     cursor: 'pointer',
-    maxWidth: '150px',
+    maxWidth: '184px',
     overflow: 'hidden'
   },
-  stackType: { fontSize: '0.48rem', fontWeight: 'bold', letterSpacing: '1px' },
+  stackType: { fontSize: '0.48rem', fontWeight: 'bold', letterSpacing: '1px', whiteSpace: 'nowrap' },
   stackTitle: {
     color: '#c9d4c9',
     fontSize: '0.54rem',
-    maxWidth: '146px',
+    maxWidth: '176px',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap'

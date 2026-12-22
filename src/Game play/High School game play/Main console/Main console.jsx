@@ -9,7 +9,7 @@ import GradebookTab from './gradebook/GradebookTab.jsx';
 import StudioTab from './studio/StudioTab.jsx';
 import PortalTab from './portal/PortalTab.jsx';
 import { DEFAULT_SCHEDULE } from './attendance/schedule.js';
-import { deriveConsoleProfile, buildInitialSyllabi } from './consoleProfile.js';
+import { deriveConsoleProfile, buildInitialSyllabi, linkedPeriodsFor } from './consoleProfile.js';
 import { generateFacultyRoster } from '../../../../services/staffGenerator.js';
 import { generateRoster } from '../../../../services/studentGenerator.js';
 import { buildStudentPixelAppearance } from '../../../../services/studentPixelAppearance.js';
@@ -22,6 +22,8 @@ import {
 import { buildDayTimeline, resolveTimeline, tickMsFor, dayNameFor, legacyTimelineFromSchedule, PERIOD_SLOT_TIMES } from '../Classroom/liveClock.js';
 import { isAnnounced, blindsidedReaction, announcedReaction, applyMeters } from '../Classroom/perception.js';
 import { handOutPlan } from '../Classroom/handOutPlan.js';
+import { appendDeskQueueEntry, nextDeskVersion, versionKeyForItem } from '../Classroom/deskQueue.js';
+import { buildSyllabusDeskItem } from './gradebook/syllabusPaper.js';
 import ClassroomLive from '../Classroom/ClassroomLive.jsx';
 import { plainTextFromHtml } from '../Classroom/richBoard.js';
 import {
@@ -524,6 +526,11 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   }, [portalPosts, portalSubmissions]);
 
   // --- Gradebook / syllabus wiring (per-class: everything keyed by the selected period) ---
+  // LINKED SYLLABUS: periods with the same class name + type share one syllabus.
+  const linkedSyllabusPeriods = useMemo(
+    () => linkedPeriodsFor(schedule, gradePeriod).map((entry) => entry.period),
+    [schedule, gradePeriod]
+  );
   const activeSyllabus = syllabi[gradePeriod] || DEFAULT_SYLLABUS;
   const activeSyllabusDraft = syllabusDrafts[gradePeriod] || DEFAULT_SYLLABUS;
   const isSyllabusDraftDirty = useMemo(
@@ -558,9 +565,12 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const updateSyllabusDraft = useCallback((updater) => {
     setSyllabusDrafts((current) => {
       const active = current[gradePeriod] || DEFAULT_SYLLABUS;
-      return { ...current, [gradePeriod]: updater(active) };
+      const next = updater(active);
+      const updated = { ...current };
+      linkedSyllabusPeriods.forEach((linkedPeriod) => { updated[linkedPeriod] = next; });
+      return updated;
     });
-  }, [gradePeriod]);
+  }, [gradePeriod, linkedSyllabusPeriods]);
 
   const handleSetGrade = useCallback((assignmentId, studentId, value) => {
     setGrades((current) => {
@@ -628,9 +638,35 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   // urgent in-character email from the staff member who "heard about it".
 
 
+  // ACTIVE DESK QUEUE: published syllabi and saved STUDIO paper items placed on
+  // the teacher's desk for a live hand-out (tray → popover → HAND OUT / REMOVE).
+  // Clicking publish / PLACE ON DESK again appends a NEW updated version card
+  // to the right, so earlier versions stay available and nothing is overwritten.
+  const [deskQueue, setDeskQueue] = useState([]);
+  const queueOnDesk = useCallback((item, period, options = {}) => {
+    const targetPeriod = period || clock.period;
+    const roster = periodStudents(targetPeriod) || [];
+    const plan = handOutPlan(item, roster.length);
+    const versionKey = versionKeyForItem(item, targetPeriod);
+    const nextVersion = nextDeskVersion(deskQueue, versionKey, targetPeriod);
+    const queuedItem = {
+      ...item,
+      note: plan.digital ? 'DIGITAL' : `${plan.studentsCovered}/${roster.length} COPIES`
+    };
+    setDeskQueue((current) => appendDeskQueueEntry(current, queuedItem, targetPeriod, makeId).queue);
+    if (!options.suppressToast) {
+      setToast(`[PLACED ON DESK · V${nextVersion}${nextVersion > 1 ? ' · UPDATED' : ''} · ${(item?.title || 'PAPER').slice(0, 24).toUpperCase()} · ${plan.digital ? 'DIGITAL — HANDS OUT FREE' : `${plan.studentsCovered}/${roster.length} COPIES`}]`);
+    }
+    return nextVersion;
+  }, [deskQueue, periodStudents, clock.period]);
+  const removeFromDeskQueue = useCallback((uid) => {
+    setDeskQueue((current) => current.filter((entry) => entry.uid !== uid));
+    setToast('REMOVED FROM DESK — STILL SAFE IN YOUR LIBRARY / SYLLABUS ✓');
+  }, []);
+
   // Extreme syllabus choices ripple: brutal scales fire parent/department
   // panic emails; inflated scales summon the rigor inquisition.
-  const publishSyllabusRipples = useCallback((clean) => {
+  const publishSyllabusRipples = useCallback((clean, deskNote = '') => {
     const letters = LETTER_ROWS.filter((row) => row.letter !== 'F');
     const scale = normalizeCutoffs(clean.cutoffs);
     const avgDelta = letters.reduce((sum, row) => sum + (scale[row.letter] - row.defaultPct), 0) / letters.length;
@@ -652,7 +688,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
         dayLogRef.current.emails += 1;
       }
       setStats((statCurrent) => ({ ...statCurrent, adminApproval: clamp(statCurrent.adminApproval - 1, 0, 100), deptTrust: clamp(statCurrent.deptTrust - 1, 0, 100) }));
-      setToast(`[P${gradePeriod} SYLLABUS PUBLISHED · PANIC: HIGH · -1 ADMIN · PARENT EMAILS INCOMING]`);
+      setToast(`[P${gradePeriod} SYLLABUS PUBLISHED · PANIC: HIGH · -1 ADMIN · PARENT EMAILS INCOMING${deskNote}]`);
       return;
     }
     if (lenient) {
@@ -667,37 +703,70 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
         setThreads((current) => [thread, ...current]);
         dayLogRef.current.emails += 1;
       }
-      setToast(`[P${gradePeriod} SYLLABUS PUBLISHED · GRADE INFLATION FLAGGED · NEW EMAIL FROM DEPARTMENT]`);
+      setToast(`[P${gradePeriod} SYLLABUS PUBLISHED · GRADE INFLATION FLAGGED · NEW EMAIL FROM DEPARTMENT${deskNote}]`);
       return;
     }
-    setToast(`[P${gradePeriod} SYLLABUS PUBLISHED · STABLE SCALE · GRADES RECALCULATED]`);
+    setToast(`[P${gradePeriod} SYLLABUS PUBLISHED · STABLE SCALE · GRADES RECALCULATED${deskNote}]`);
   }, [gradePeriod, clock.period, clock.day, staffForTrigger]);
 
 
+  const writeSyllabusToLinked = useCallback((setter, clean) => {
+    setter((current) => {
+      const updated = { ...current };
+      linkedSyllabusPeriods.forEach((linkedPeriod) => { updated[linkedPeriod] = clean; });
+      return updated;
+    });
+  }, [linkedSyllabusPeriods]);
+
+  // Publishing snapshots the syllabus onto the desk queue of every linked
+  // period. Repeat publishes append a NEW updated version to the right.
+  const queuePublishedSyllabusOnDesk = useCallback((clean) => {
+    const periods = linkedSyllabusPeriods.length ? linkedSyllabusPeriods : [gradePeriod];
+    let primaryVersion = 1;
+    periods.forEach((period) => {
+      const periodLabel = schedule.find((entry) => entry.period === period)?.label || `P${period}`;
+      const version = queueOnDesk(
+        buildSyllabusDeskItem({ draft: clean, period, periodLabel, schoolType }),
+        period,
+        { suppressToast: true }
+      );
+      if (period === gradePeriod) primaryVersion = version;
+    });
+    return ` · ON DESK V${primaryVersion}${primaryVersion > 1 ? ' (UPDATED)' : ''}`;
+  }, [linkedSyllabusPeriods, gradePeriod, schedule, schoolType, queueOnDesk]);
+
   const handlePublishSyllabus = useCallback(() => {
     const clean = cleanPublishedSyllabus(activeSyllabusDraft);
-    setSyllabi((current) => ({ ...current, [gradePeriod]: clean }));
-    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: clean }));
-    publishSyllabusRipples(clean);
-  }, [gradePeriod, activeSyllabusDraft, cleanPublishedSyllabus, publishSyllabusRipples]);
+    writeSyllabusToLinked(setSyllabi, clean);
+    writeSyllabusToLinked(setSyllabusDrafts, clean);
+    const deskNote = queuePublishedSyllabusOnDesk(clean);
+    publishSyllabusRipples(clean, deskNote);
+  }, [activeSyllabusDraft, cleanPublishedSyllabus, writeSyllabusToLinked, queuePublishedSyllabusOnDesk, publishSyllabusRipples]);
 
   const handleSaveAndLeave = useCallback(() => {
     if (!syllabusPublishAllowed) return;
     const clean = cleanPublishedSyllabus(activeSyllabusDraft);
-    setSyllabi((current) => ({ ...current, [gradePeriod]: clean }));
-    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: clean }));
-    publishSyllabusRipples(clean);
+    writeSyllabusToLinked(setSyllabi, clean);
+    writeSyllabusToLinked(setSyllabusDrafts, clean);
+    const deskNote = queuePublishedSyllabusOnDesk(clean);
+    publishSyllabusRipples(clean, deskNote);
     const action = pendingLeave;
     setPendingLeave(null);
     action?.();
-  }, [syllabusPublishAllowed, gradePeriod, activeSyllabusDraft, pendingLeave, cleanPublishedSyllabus, publishSyllabusRipples]);
+  }, [syllabusPublishAllowed, activeSyllabusDraft, pendingLeave, cleanPublishedSyllabus, writeSyllabusToLinked, queuePublishedSyllabusOnDesk, publishSyllabusRipples]);
 
   const handleDiscardAndLeave = useCallback(() => {
-    setSyllabusDrafts((current) => ({ ...current, [gradePeriod]: syllabi[gradePeriod] }));
+    setSyllabusDrafts((current) => {
+      const updated = { ...current };
+      linkedSyllabusPeriods.forEach((linkedPeriod) => {
+        updated[linkedPeriod] = syllabi[linkedPeriod] || DEFAULT_SYLLABUS;
+      });
+      return updated;
+    });
     const action = pendingLeave;
     setPendingLeave(null);
     action?.();
-  }, [gradePeriod, syllabi, pendingLeave]);
+  }, [linkedSyllabusPeriods, syllabi, pendingLeave]);
 
 
   // A STUDIO push simultaneously creates the CLASSWORK entry, a STREAM
@@ -1345,24 +1414,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
       + (announced ? ' · ANNOUNCED — READY AND SEATED]' : ' · UNANNOUNCED — CLASS BLINDSIDED!]'));
   }, [periodStudents, clock.period, stats.budget, whiteboard, patchClassroom]);
 
-  // ACTIVE DESK QUEUE: saved items placed on the teacher's desk for a live
-  // hand-out (STUDIO saves → LIBRARY → PLACE ON DESK → tray → popover).
-  const [deskQueue, setDeskQueue] = useState([]);
-  const queueOnDesk = useCallback((item, period) => {
-    const roster = periodStudents(period || clock.period) || [];
-    const plan = handOutPlan(item, roster.length);
-    setDeskQueue((current) => [...current, {
-      uid: makeId('desk'),
-      item,
-      period: period || clock.period,
-      note: plan.digital ? 'DIGITAL' : `${plan.studentsCovered}/${roster.length} COPIES`
-    }]);
-    setToast(`[PLACED ON DESK · ${(item?.title || 'PAPER').slice(0, 24).toUpperCase()} · ${plan.digital ? 'DIGITAL — HANDS OUT FREE' : `${plan.studentsCovered}/${roster.length} COPIES`}]`);
-  }, [periodStudents, clock.period]);
-  const removeFromDeskQueue = useCallback((uid) => {
-    setDeskQueue((current) => current.filter((entry) => entry.uid !== uid));
-    setToast('REMOVED FROM DESK — STILL SAFE IN LIBRARY ✓');
-  }, []);
+
 
 
 
@@ -1575,6 +1627,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
                 onPublish={handlePublishSyllabus}
                 isSyllabusDirty={isSyllabusDraftDirty}
                 publishAllowed={syllabusPublishAllowed}
+                schoolType={schoolType}
               />
             ) : activeApp === 'studio' ? (
               <StudioTab
@@ -1582,6 +1635,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
                 onSaveToLibrary={handleSaveStudioItem}
                 onDeleteLibraryItem={handleDeleteStudioItem}
                 onPushToGradebook={handlePushToGradebook}
+                onQueueOnDesk={queueOnDesk}
                 schedule={schedule}
                 syllabi={syllabi}
                 onToast={setToast}

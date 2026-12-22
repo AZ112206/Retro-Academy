@@ -6,7 +6,7 @@
 import { callGemini, parseGeminiJson, clampInt } from './geminiClient.js';
 import { screenPrompt } from '../contentFilter.js';
 import { deriveSubject } from './handoutAgent.js';
-import { defaultTopicFor, LAYOUT_FOR_SUBJECT, SUBJECT_TAG, subjectKeyFromCourse } from '../courseModel.js';
+import { LAYOUT_FOR_SUBJECT, SUBJECT_TAG, subjectKeyFromCourse } from '../courseModel.js';
 
 const KIND_LABEL = {
   quiz: 'QUIZ',
@@ -42,7 +42,7 @@ const DIFFICULTY_VOICE = {
 
 export function buildOfflineQuiz({ topic, kind = 'quiz', count = 5, difficulty = 'standard', subjectKey = null, courseLabel = '', controls = {} } = {}) {
   const safeKind = KIND_LABEL[kind] ? kind : 'quiz';
-  const topicText = String(topic || '').trim() || defaultTopicFor(subjectKey || 'general');
+  const topicText = String(topic || '').trim();
   const key = subjectKey && LAYOUT_FOR_SUBJECT[subjectKey] ? subjectKey : subjectKeyFromCourse(courseLabel) || 'general';
   const shortCount = safeKind === 'exit ticket' ? count : Math.min(3, Math.max(1, count - 2));
   const mcCount = Math.max(0, count - shortCount);
@@ -68,7 +68,7 @@ export function buildOfflineQuiz({ topic, kind = 'quiz', count = 5, difficulty =
 
   return {
     kindLabel: KIND_LABEL[safeKind],
-    title: `${KIND_LABEL[safeKind]}: ${topicText}`,
+    title: topicText ? `${KIND_LABEL[safeKind]}: ${topicText}` : KIND_LABEL[safeKind],
     subject: courseLabel || SUBJECT_TAG[key] || deriveSubject(topic),
     subjectKey: key,
     directions: quizDirections(safeKind, controls),
@@ -85,21 +85,22 @@ export function buildOfflineQuiz({ topic, kind = 'quiz', count = 5, difficulty =
 }
 
 function offlineMcPrompt(topicText, difficulty, index) {
+  const focus = topicText || 'this topic';
   const frames = {
     easy: [
-      `Which statement best describes ${topicText}?`,
-      `Which example clearly shows ${topicText} in action?`,
-      `Pick the correct basic definition of ${topicText}.`
+      `Which statement best describes ${focus}?`,
+      `Which example clearly shows ${focus} in action?`,
+      `Pick the correct basic definition of ${focus}.`
     ],
     standard: [
-      `Applying what we studied: which option shows ${topicText} causing the outcome?`,
-      `Which pair of facts correctly pairs with ${topicText}?`,
-      `A student claimed X about ${topicText}. Which evidence supports the claim?`
+      `Applying what we studied: which option shows ${focus} causing the outcome?`,
+      `Which pair of facts correctly pairs with ${focus}?`,
+      `A student claimed X about ${focus}. Which evidence supports the claim?`
     ],
     brutal: [
-      `Which option is the ONLY defensible interpretation of ${topicText}?`,
-      `Two scenarios are nearly identical except one detail — which still fails as ${topicText}?`,
-      `Select the option whose reasoning about ${topicText} does NOT collapse on inspection.`
+      `Which option is the ONLY defensible interpretation of ${focus}?`,
+      `Two scenarios are nearly identical except one detail — which still fails as ${focus}?`,
+      `Select the option whose reasoning about ${focus} does NOT collapse on inspection.`
     ]
   };
   const bank = frames[difficulty] || frames.standard;
@@ -107,16 +108,17 @@ function offlineMcPrompt(topicText, difficulty, index) {
 }
 
 function offlineMcOptions(topicText, difficulty, index) {
+  const focus = topicText || 'this topic';
   if (difficulty === 'brutal') {
     return [
-      `The correct-but-annoyingly-worded reading of ${topicText} (option set ${index + 1})`,
+      `The correct-but-annoyingly-worded reading of ${focus} (option set ${index + 1})`,
       'The tempting trap with one swapped term',
       'The overgeneralized distractor',
       'The answer that sounds scholarly and means nothing'
     ];
   }
   return [
-    `Correct application of ${topicText}`,
+    `Correct application of ${focus}`,
     'Close, but confuses cause with correlation',
     'Describes a related but different concept',
     'Correct definition, wrong context'
@@ -124,21 +126,22 @@ function offlineMcOptions(topicText, difficulty, index) {
 }
 
 function offlineShortPrompt(topicText, difficulty, index) {
+  const focus = topicText || 'this topic';
   const frames = {
     easy: [
-      `In 2–3 sentences, explain ${topicText} like the notes say.`,
-      `Give one real-world example of ${topicText}.`,
-      `What is the most important thing to remember about ${topicText}?`
+      `In 2–3 sentences, explain ${focus} like the notes say.`,
+      `Give one real-world example of ${focus}.`,
+      `What is the most important thing to remember about ${focus}?`
     ],
     standard: [
-      `Explain how ${topicText} works, then give one piece of evidence.`,
-      `Compare two effects of ${topicText}. Support each with a detail.`,
-      `Trace the sequence we covered in class involving ${topicText}.`
+      `Explain how ${focus} works, then give one piece of evidence.`,
+      `Compare two effects of ${focus}. Support each with a detail.`,
+      `Trace the sequence we covered in class involving ${focus}.`
     ],
     brutal: [
-      `Defend or attack the thesis: "${topicText} explains more than any rival theory." Cite specifics.`,
-      `Two claims about ${topicText} conflict below. Resolve them with evidence, or mark both wrong.`,
-      `Prove you understand ${topicText} deeply enough to teach it. Vague answers score zero.`
+      `Defend or attack the thesis: "${focus} explains more than any rival theory." Cite specifics.`,
+      `Two claims about ${focus} conflict below. Resolve them with evidence, or mark both wrong.`,
+      `Prove you understand ${focus} deeply enough to teach it. Vague answers score zero.`
     ]
   };
   const bank = frames[difficulty] || frames.standard;
@@ -161,7 +164,7 @@ export async function generateQuiz({ topic = '', kind = 'quiz', preset = {}, sub
   const difficulty = controls.difficulty && controls.difficulty !== 'grade' ? controls.difficulty : (preset.difficulty || 'standard');
   const pointsEachMC = clampInt(preset.pointsEachMC ?? (safeKind === 'exam' ? 4 : 2), 1, 10, 2);
   const pointsEachShort = clampInt(preset.pointsEachShort ?? (safeKind === 'exam' ? 10 : 5), 1, 25, 5);
-  const topicText = String(topic || '').trim() || defaultTopicFor(key);
+  const topicText = String(topic || '').trim();
 
   const prompt = `
     You are writing a printable ${KIND_LABEL[safeKind]} for a retro high school teacher-simulator game.

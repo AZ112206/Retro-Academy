@@ -82,6 +82,16 @@ export function autoBalanceWeights(categories, quarter = 1) {
   });
 }
 
+// One weight plan for the whole year: balance Q1, then copy the same weights
+// to Q2, Q3 and Q4 so the teacher never has to copy them by hand.
+export function autoBalanceWeightsAllQuarters(categories) {
+  const balanced = autoBalanceWeights(categories, 1);
+  return balanced.map((cat) => {
+    const weight = weightFor(cat, 1);
+    return { ...cat, weights: Object.fromEntries(QUARTERS.map((q) => [q, weight])) };
+  });
+}
+
 export function normalizeCutoffs(cutoffs) {
   const source = cutoffs && typeof cutoffs === 'object' ? cutoffs : {};
   return Object.fromEntries(LETTER_ROWS.map((row) => [row.letter, Number(source[row.letter] ?? row.defaultPct)]));

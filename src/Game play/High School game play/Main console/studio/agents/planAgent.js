@@ -69,7 +69,7 @@ const KIND_POINTS = { mc: 2, tf: 1, fill: 2, frq: 8, essay: 20, bonus: 3, multi:
 
 /** Build one plan item with an even share of the plan's TOTAL points. */
 function seedItem(index, kind, topic, perItemPoints) {
-  const label = String(topic || 'the topic');
+  const label = String(topic || '');
   return {
     number: index + 1,
     kind,

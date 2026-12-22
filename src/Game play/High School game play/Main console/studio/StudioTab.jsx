@@ -17,7 +17,7 @@ import { generateSpecDoc, buildSpecDoc } from './agents/specBuilder';
 import { buildHandoutDoc, buildHwDoc, buildSlidesDoc } from './agents/categoryBuilders';
 import { buildPlan, applyPlanToSpec, classifyTool, studioAIBadge } from './agents/planAgent.js';
 import {
-  SPEC_DEFAULTS, TYPE_META, blueprintTelemetry, emailTrigger, normalizeSpec
+  SPEC_DEFAULTS, TYPE_META, activeSections, blueprintTelemetry, emailTrigger, normalizeSpec
 } from './blueprint';
 import {
   estimateCategory, wasteEmailTrigger,
@@ -26,7 +26,9 @@ import {
 import { totalPoints as blueprintTotalPoints, countItems } from './blueprint';
 import { rewriteItem, rewriteAllItems } from './agents/itemRewriter';
 import { normalizeRubric } from './rubricModel';
-import { schoolHeaderFromType } from '../consoleProfile';
+import PreviewModal from '../PreviewModal.jsx';
+import PaperSheetHeader from './paperSheet.jsx';
+import { paperSheetStyles } from './paperSheetStyles.js';
 import { extraTypesFor, findExtraType } from './subjectTypes';
 
 // Controls only ride along; a preset still owns the shape/kind knobs.
@@ -126,6 +128,7 @@ export default function StudioTab({
   onSaveToLibrary,
   onDeleteLibraryItem,
   onPushToGradebook,
+  onQueueOnDesk,
   schedule = [],
   syllabi = {},
   onToast,
@@ -138,7 +141,6 @@ export default function StudioTab({
   const [prompts, setPrompts] = useState({}); // { [toolKey]: draft string }
   const [pending, setPending] = useState(null); // tool key mid-generation
   const [banner, setBanner] = useState(null); // { toolKey, rule }
-  const [lastDocs, setLastDocs] = useState({}); // { [toolKey]: previewPayload }
   const [preview, setPreview] = useState(null); // { toolKey, doc, savedItem }
   const [pushTarget, setPushTarget] = useState(null); // { toolKey, title, period, category, maxPoints }
   // STUDIO AI AGENT (PLAN ↔ BUILD)
@@ -305,15 +307,29 @@ export default function StudioTab({
     }
     if (!previewPayload.doc) return;
 
-    setLastDocs((current) => ({ ...current, [toolKey]: previewPayload }));
     setPreview(previewPayload);
     const itemCount = previewPayload.doc.totalItems ?? previewPayload.doc.slideCount ?? '?';
     flashNotice(previewPayload.doc.source === 'ai' ? `AI DRAFT READY ✓ (${itemCount} ITEMS)` : `DRAFT READY ✓ (${itemCount} ITEMS)`);
   };
 
-  // GENERATE uses the player's EXACT current panel counters — never a preset
-  // patch. Presets apply only when their chip is explicitly clicked.
-  const runGenerate = (toolKey) => runTool(toolKey, null);
+  // LIVE DRAFT: the paper is always composed straight from the current spec /
+  // category counters, so no separate GENERATE step is needed. Clicking a preset
+  // still runs the AI-or-offline builder and can supply drafted item text.
+  const draftFor = (toolKey) => {
+    const topic = String(prompts[toolKey] || '').trim() || defaultTopicFor(subjectKey);
+    const doc = toolsIsQuiz(toolKey)
+      ? buildSpecDoc({
+        topic, kind: 'quiz', subjectKey, courseLabel, controls,
+        spec: normalizeSpec(spec), caches: specCaches[toolKey] || {}, source: 'offline'
+      })
+      : buildCategoryDoc(toolKey, topic, categorySpec(toolKey), 'offline');
+    return {
+      toolKey,
+      doc,
+      specMeta: toolsIsQuiz(toolKey) ? { topic, kind: 'quiz' } : { topic },
+      savedItem: null
+    };
+  };
 
   // START BLANK: clean slate for the active tool — every content counter to 0,
   // stale generated questions + rubric OFF, auto-inserted quotes/excerpts gone.
@@ -385,10 +401,7 @@ export default function StudioTab({
       ...payload,
       doc: payload.doc.specDoc || payload.doc.catSpecDoc ? { ...mutator(payload.doc), edited: true } : mutator(payload.doc)
     } : payload);
-    setPreview((current) => edit(current));
-    if (view !== 'hub' && TOOLS[view]) {
-      setLastDocs((current) => (current[view]?.doc ? { ...current, [view]: edit(current[view]) } : current));
-    }
+    setPreview((current) => edit(current || (view !== 'hub' && TOOLS[view] ? draftFor(view) : null)));
   };
 
   // Player-typed edits pass the same admin gate as generation.
@@ -401,7 +414,9 @@ export default function StudioTab({
     apply();
   };
 
-  const previewComposed = preview ? compose(preview) : null;
+  const previewComposed = view !== 'hub' && TOOLS[view]
+    ? compose(preview?.toolKey === view ? preview : draftFor(view))
+    : null;
   const quizTelemetry = blueprintTelemetry(spec, controls);
   const rawTelemetry = estimateCategory({
     toolKey: view,
@@ -431,6 +446,7 @@ export default function StudioTab({
     const chargeOnSave = toolsIsQuiz(shown.toolKey) || shown.toolKey === 'handout' || shown.toolKey === 'hw' ? 0 : telemetry.totalCost;
     const item = {
       id: makeId('mat'),
+      versionKey: `studio:${shown.toolKey}:${coursePeriod}`,
       toolKey: shown.toolKey,
       kindLabel: shown.doc.kindLabel,
       title: shown.doc.title,
@@ -444,6 +460,34 @@ export default function StudioTab({
     onToast?.(chargeOnSave > 0
       ? `SAVED + PRINT RUN CHARGED — -${dollar(chargeOnSave)} BUDGET`
       : `SAVED TO LIBRARY — ${item.title.toUpperCase().slice(0, 24)}`);
+  };
+
+  // PLACE ON DESK (paper tools only): append the current paper as a versioned
+  // card in the Classroom Live desk tray. Clicking again adds an UPDATED card
+  // to the right instead of replacing the earlier version.
+  const queueCurrent = () => {
+    const shown = previewComposed;
+    if (!shown?.doc || !onQueueOnDesk || shown.toolKey === 'slides') return;
+    const item = {
+      versionKey: shown.savedItem?.versionKey || `studio:${shown.toolKey}:${coursePeriod}`,
+      toolKey: shown.toolKey,
+      kindLabel: shown.doc.kindLabel,
+      title: shown.doc.title,
+      points: shown.doc.totalPoints ?? null,
+      source: shown.doc.source,
+      doc: shown.doc // snapshot the CURRENT draft, never a stale saved item
+    };
+    onQueueOnDesk(item, coursePeriod);
+  };
+
+  // PUBLISH (all assignment types): save the current paper to the library and
+  // append it to the desk queue for paper types — the same PREVIEW + PUBLISH
+  // pair Syllabus Maker uses. Slides publish to the library only (no stack).
+  const publishCurrent = () => {
+    const shown = previewComposed;
+    if (!shown?.doc) return;
+    if (!shown.savedItem) saveCurrent();
+    if (shown.toolKey !== 'slides') queueCurrent();
   };
 
   // --- push to gradebook (paper docs only) ---
@@ -566,7 +610,7 @@ export default function StudioTab({
             </button>
           </div>
           <div style={styles.hubFooter}>
-            EVERY TOOL: QUICK PRESETS OR TYPE A TOPIC + GENERATE &middot; AI DRAFTS PASS THE ADMIN CONTENT FILTER FIRST
+            EVERY TOOL: QUICK PRESETS + LIVE COUNTERS &middot; AI DRAFTS PASS THE ADMIN CONTENT FILTER FIRST
           </div>
         </div>
       )}
@@ -574,7 +618,7 @@ export default function StudioTab({
       {view === 'library' && (
         <div style={styles.libraryPane}>
           {library.length === 0 ? (
-            <div style={styles.emptyPane}>LIBRARY EMPTY — GENERATE SOMETHING AND PRESS SAVE TO LIBRARY</div>
+            <div style={styles.emptyPane}>LIBRARY EMPTY — MAKE SOMETHING AND PRESS PUBLISH OR SAVE TO LIBRARY</div>
           ) : library.map((item) => (
             <div key={item.id} style={styles.libRow}>
               <span style={styles.libBox}>{TOOLS[item.toolKey]?.box || '[?]'}</span>
@@ -603,13 +647,13 @@ export default function StudioTab({
           onPrompt={(value) => setPrompt(view, value)}
           pending={pending === view}
           banner={banner?.toolKey === view ? banner : null}
-          preview={preview?.toolKey === view ? previewComposed : compose(lastDocs[view])}
+          preview={previewComposed}
           onPreset={(preset) => runTool(view, preset)}
-          onGenerate={() => runGenerate(view)}
           onStartBlank={() => startBlank(view)}
           prepItems={prepItems}
           notice={notice}
           onSave={saveCurrent}
+          onPublish={publishCurrent}
           onOpenPush={openPushModal}
           onBackToHub={() => { setPreview(null); setView('hub'); }}
           // course linking
@@ -797,7 +841,7 @@ export default function StudioTab({
 }
 
 // ---------------------------------------------------------------------------
-// Tool workspace: course link → presets + prompt + controls + impact preview.
+// Tool workspace: course link → presets + live spec + controls + preview/publish.
 // ---------------------------------------------------------------------------
 
 function ToolWorkspace({
@@ -808,11 +852,11 @@ function ToolWorkspace({
   banner,
   preview,
   onPreset,
-  onGenerate,
   onStartBlank,
   prepItems,
   notice,
   onSave,
+  onPublish,
   onOpenPush,
   onBackToHub,
   schedule,
@@ -844,6 +888,8 @@ function ToolWorkspace({
     ? tool.presets.filter((preset) => preset.id !== 'lab' || isScienceSubject)
     : tool.presets;
 
+  const [previewOpen, setPreviewOpen] = useState(false);
+
   // SECTION ORDER (quiz): the paper's parts as a drag list. Reordering
   // patches spec.sectionOrder — the spec builder lays parts out in that order.
   const [sectionDragIndex, setSectionDragIndex] = useState(null);
@@ -854,23 +900,17 @@ function ToolWorkspace({
       multiPart: 'MULTI-PART / CHALLENGE', frq: 'FRQ (SHORT ANSWER)', essay: 'ESSAYS / DBQs',
       bonus: 'BONUS / EXTRA CREDIT', hidden: 'HIDDEN BACK-PAGE FRQ', scratch: 'SCRATCH WORK'
     };
-    const extraIds = Object.entries(spec.extraCounts || {}).filter(([, count]) => count > 0).map(([id]) => id);
-    const counts = {
-      mc: spec.mc || 0, tf: spec.tf || 0, fill: spec.fill || 0, multiPart: spec.multiPart || 0,
-      frq: spec.frq || 0, essay: spec.essay || 0,
-      bonus: spec.extraCredit ? (spec.bonus || 0) : 0,
-      hidden: spec.hiddenFrq ? 1 : 0, scratch: spec.scratchWork ? 1 : 0,
-      ...Object.fromEntries(extraIds.map((id) => [id, spec.extraCounts[id] || 0]))
-    };
-    const defaultIds = ['mc', 'tf', 'fill', ...extraIds, 'multiPart', 'frq', 'essay', 'bonus', 'hidden', 'scratch'];
-    const present = defaultIds.filter((id) => (counts[id] || 0) > 0);
-    const requested = Array.isArray(spec.sectionOrder) ? spec.sectionOrder.filter((id) => present.includes(id)) : [];
-    const order = requested.length ? [...requested, ...present.filter((id) => !requested.includes(id))] : present;
+    // Exact same active parts the spec builder prints — zero-count types never
+    // appear in the drag list or the stored sectionOrder.
+    const active = activeSections(spec);
+    const activeIds = active.map((part) => part.id);
+    const byId = Object.fromEntries(active.map((part) => [part.id, part]));
+    const requested = Array.isArray(spec.sectionOrder) ? spec.sectionOrder.filter((id) => activeIds.includes(id)) : [];
+    const order = requested.length ? [...requested, ...activeIds.filter((id) => !requested.includes(id))] : activeIds;
     return {
       isCustom: requested.length > 0,
       rows: order.map((id) => ({
-        id,
-        count: counts[id],
+        ...byId[id],
         label: SECTION_TYPE_META[id] || ((findExtraType(id)?.label || id) + '').toUpperCase()
       }))
     };
@@ -886,6 +926,9 @@ function ToolWorkspace({
   return (
     <div className="no-scrollbar" style={styles.workspace}>
       <div style={styles.toolCol}>
+        {preview?.specStale && (
+          <div style={styles.specStale}>SPEC CHANGED — THIS DRAFT HOLDS YOUR EDITS. HIT A PRESET TO RE-FORM.</div>
+        )}
         {/* Period / course selector */}
         <div style={styles.panel}>
           <div style={styles.panelTitle}>COURSE LINK</div>
@@ -927,18 +970,14 @@ function ToolWorkspace({
             </button>
           </div>
 
-          <div style={styles.quickLabel}>OR WRITE IT YOURSELF</div>
+          <div style={styles.quickLabel}>OPTIONAL TOPIC (USED BY PRESETS)</div>
           <div style={styles.promptRow}>
             <input
               style={styles.promptInput}
               value={prompt}
-              placeholder={`default: ${defaultTopicFor(subjectKey)}`}
+              placeholder="OPTIONAL TOPIC"
               onChange={(event) => onPrompt(event.target.value)}
-              onKeyDown={(event) => { if (event.key === 'Enter' && !pending) onGenerate(); }}
             />
-            <button style={styles.generateButton} disabled={pending} onClick={() => onGenerate()}>
-              {pending ? 'GENERATING…' : 'GENERATE'}
-            </button>
           </div>
 
           {banner && <div style={styles.blockBanner}>{FILTER_BLOCKED_BANNER}</div>}
@@ -1132,7 +1171,9 @@ function ToolWorkspace({
                       <span style={styles.sectionOrderHandle}>{'⠿'}</span>
                       <span style={styles.sectionOrderIndex}>{`${index + 1}.`}</span>
                       <span style={styles.sectionOrderLabel}>{row.label}</span>
-                      <span style={styles.sectionOrderCount}>{`${row.count} Q${row.count === 1 ? '' : 'S'}`}</span>
+                      <span style={styles.sectionOrderCount}>
+                        {row.isQuestion ? `${row.count} Q${row.count === 1 ? '' : 'S'}` : 'UNGRADED'}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -1507,9 +1548,26 @@ function ToolWorkspace({
           </div>
         </div>
 
-        {/* Actions */}
+        {/* Actions — same PREVIEW + PUBLISH pair as Syllabus Maker */}
         <div style={styles.panel}>
           <div style={styles.panelTitle}>ACTIONS</div>
+          <div style={styles.primaryActionRow}>
+            <button
+              style={{ ...styles.previewActionButton, ...(preview?.doc ? {} : styles.actionDisabled) }}
+              disabled={!preview?.doc}
+              onClick={() => setPreviewOpen(true)}
+            >
+              {`PREVIEW ${tool.label.toUpperCase()}`}
+            </button>
+            <button
+              style={{ ...styles.publishActionButton, ...(preview?.doc ? {} : styles.publishActionDisabled) }}
+              disabled={!preview?.doc}
+              onClick={() => { setPreviewOpen(false); onPublish?.(); }}
+              title="SAVE TO LIBRARY + APPEND TO THE CLASSROOM DESK QUEUE (REPEAT = UPDATED VERSION TO THE RIGHT)"
+            >
+              PUBLISH
+            </button>
+          </div>
           <div style={styles.actionRow}>
             <button style={{ ...styles.actionButton, ...(preview?.doc ? {} : styles.actionDisabled) }} disabled={!preview?.doc} onClick={onSave}>
               {preview?.savedItem ? 'SAVED ✓' : 'SAVE TO LIBRARY'}
@@ -1521,34 +1579,23 @@ function ToolWorkspace({
             )}
             <button style={styles.actionGhost} onClick={onBackToHub}>CLOSE</button>
           </div>
-          {!preview?.doc && <div style={styles.actionHint}>GENERATE SOMETHING FIRST.</div>}
         </div>
       </div>
 
-      <div style={styles.previewCol}>
-        <div style={styles.previewFrame}>
-          {preview?.specStale && (
-            <div style={styles.specStale}>SPEC CHANGED — THIS DRAFT HOLDS YOUR EDITS. HIT A PRESET / GENERATE TO RE-FORM.</div>
-          )}
-          {preview?.doc
-            ? (preview.doc.kindLabel === 'SLIDES'
-              ? <SlidePreview doc={preview.doc} onPatch={onPatch} onCommitEdit={onCommitEdit} />
-              : (
-                <PaperPreview
-                  doc={preview.doc}
-                  onPatch={onPatch}
-                  onCommitEdit={onCommitEdit}
-                  schoolType={schoolType}
-                />
-              ))
-            : (
-              <div style={styles.previewEmpty}>
-                DOCUMENT PREVIEW
-                <div style={styles.previewEmptySub}>YOUR GENERATED {tool.box} APPEARS HERE</div>
-              </div>
-            )}
-        </div>
-      </div>
+      {previewOpen && preview?.doc && (
+        <PreviewModal
+          title={`PREVIEW · ${tool.label.toUpperCase()}`}
+          warn={preview.specStale ? 'SPEC CHANGED — THIS DRAFT HOLDS YOUR EDITS. HIT A PRESET TO RE-FORM.' : null}
+          publishLabel="PUBLISH"
+          publishDisabled={!preview?.doc}
+          onPublish={() => { setPreviewOpen(false); onPublish?.(); }}
+          onClose={() => setPreviewOpen(false)}
+        >
+          {preview.doc.kindLabel === 'SLIDES'
+            ? <SlidePreview doc={preview.doc} onPatch={onPatch} onCommitEdit={onCommitEdit} />
+            : <PaperPreview doc={preview.doc} onPatch={onPatch} onCommitEdit={onCommitEdit} schoolType={schoolType} />}
+        </PreviewModal>
+      )}
     </div>
   );
 }
@@ -2073,52 +2120,29 @@ function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
   return (
     <div>
       <div style={{
-        ...styles.paper,
+        ...paperSheetStyles.paper,
         ...(page.blankHeaderOff ? { border: '2px solid #c9c3b0' } : {}),
         ...(doc.fontVibe === 'tiny' ? { fontSize: '0.66rem' } : {}),
         ...(doc.fontVibe === 'handwritten' ? { fontFamily: '"Comic Sans MS", "Segoe Print", cursive' } : {})
       }}>
-        {!page.blankHeaderOff && (
-        <div style={styles.paperPageHead}>
-          <span style={styles.paperPageCourse}>{doc.subject || 'GENERAL ACADEMIC'}</span>
-          {doc.timeLimit && <span style={styles.paperPageChip}>{`TIME LIMIT: ${doc.timeLimit} MIN`}</span>}
-          {doc.dueDate && (
-            <span style={{ ...styles.paperPageChip, ...(doc.dueDate === 'break' ? { borderColor: '#8a1f1f', color: '#8a1f1f' } : {}) }}>
-              {`DUE: ${doc.dueDate.toUpperCase()}`}
-            </span>
-          )}
-          {doc.submission && <span style={styles.paperPageChip}>{`SUBMIT: ${doc.submission.toUpperCase()}`}</span>}
-          {doc.estimateMinutes && <span style={styles.paperPageChip}>{`EST: ${doc.estimateMinutes}M`}</span>}
-          <span style={styles.paperPageChip}>{`TOTAL: ${doc.totalPoints} PTS`}</span>
-        </div>
-        )}
-        {(page.blankHeaderOff && !page.blank && !page.blankPaper) ? null : (!page.blankHeaderOff && (
-        <div style={styles.paperSchool}>{schoolHeaderFromType(schoolType)}</div>
-        ))}
-
-        {!page.blankHeaderOff && !page.blank && !page.blankPaper && (
-        <div style={styles.paperNameLine}>
-          <span>NAME <span style={styles.paperRule} /></span>
-          <span>DATE <span style={styles.paperRule} /></span>
-          <span>PERIOD <span style={styles.paperRuleShort} /></span>
-        </div>
-        )}
-
-        {(!page.blank && !page.blankPaper && !page.rubric) && (
-        <div style={styles.paperTitle}>
-          <EditableText value={doc.title} onCommit={setTitle} />
-        </div>
-        )}
-        {(!page.blank && !page.blankPaper && !page.rubric) && (
-        <div style={styles.paperKindChip}>
-          {doc.kindLabel} · {doc.totalItems ?? (doc.sections || []).reduce((n, s) => n + s.items.length, 0)} QUESTIONS {doc.source === 'ai' ? '· AI DRAFT' : '· OFFLINE BANKS'}
-        </div>
-        )}
-        {(!page.blank && !page.blankPaper && !page.rubric) && (
-        <div style={styles.paperDirections}>
-          <EditableText value={doc.directions || ''} onCommit={setDirections} multiline />
-        </div>
-        )}
+        <PaperSheetHeader
+          showPageHead={!page.blankHeaderOff}
+          course={doc.subject || 'GENERAL ACADEMIC'}
+          chips={[
+            ...(doc.timeLimit ? [{ label: `TIME LIMIT: ${doc.timeLimit} MIN` }] : []),
+            ...(doc.dueDate ? [{ label: `DUE: ${doc.dueDate.toUpperCase()}`, danger: doc.dueDate === 'break' }] : []),
+            ...(doc.submission ? [{ label: `SUBMIT: ${doc.submission.toUpperCase()}` }] : []),
+            ...(doc.estimateMinutes ? [{ label: `EST: ${doc.estimateMinutes}M` }] : []),
+            { label: `TOTAL: ${doc.totalPoints} PTS` }
+          ]}
+          showSchool={!page.blankHeaderOff}
+          showNameLine={!page.blankHeaderOff && !page.blank && !page.blankPaper}
+          showBodyHead={!page.blank && !page.blankPaper && !page.rubric}
+          schoolType={schoolType}
+          title={<EditableText value={doc.title} onCommit={setTitle} />}
+          kindChip={`${doc.kindLabel} · ${doc.totalItems ?? (doc.sections || []).reduce((n, s) => n + s.items.length, 0)} QUESTIONS ${doc.source === 'ai' ? '· AI DRAFT' : '· OFFLINE BANKS'}`}
+          directions={<EditableText value={doc.directions || ''} onCommit={setDirections} multiline />}
+        />
 
         {/* Cornell cue column */}
         {!page.blank && !page.blankPaper && (extras.cornell || { cues: [] }).cues.length > 0 && (
@@ -2302,27 +2326,19 @@ function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
                 {/* ONE question = ONE item: MC choices render inline on the same row chain,
                     clearly labeled as answer choices — they never read as extra questions. */}
                 {(item.options || []).length > 0 && (
-                  <div style={{ ...styles.mcOptions, ...(doc.answerFormat === 'circle' ? styles.mcOptionsColumn : {}) }}>
+                  <div style={{ ...styles.mcOptions, ...styles.mcOptionsColumn }}>
                     <span style={styles.mcOptionsLabel}>{doc.answerFormat === 'circle' ? 'ANSWER CHOICES (CIRCLE ONE) →' : 'ANSWER CHOICES (BUBBLE ONE) →'}</span>
-                    {doc.answerFormat === 'circle' ? (
-                      <div style={styles.mcCircleColumn}>
-                        {item.options.map((option, optionIndex) => (
-                          <div key={optionIndex} style={styles.mcCircleRow}>
-                            <span style={styles.mcCircleLetter}>{`${String.fromCharCode(65 + optionIndex)}.`}</span>
-                            <span style={styles.mcCircleText}>{option}</span>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div style={styles.mcBubbleStrip}>
-                        {item.options.map((option, optionIndex) => (
-                          <span key={optionIndex} style={styles.mcBubbleChip}>
+                    <div style={styles.mcCircleColumn}>
+                      {item.options.map((option, optionIndex) => (
+                        <div key={optionIndex} style={styles.mcCircleRow}>
+                          {doc.answerFormat === 'circle' ? null : (
                             <span style={styles.mcBubble}>{'◯'}</span>
-                            <span style={styles.mcBubbleText}>{`${String.fromCharCode(65 + optionIndex)}. ${option}`}</span>
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                          )}
+                          <span style={styles.mcCircleLetter}>{`${String.fromCharCode(65 + optionIndex)}.`}</span>
+                          <span style={styles.mcCircleText}>{option}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
                 {/* T/F prints its own answer markers to circle — the type is
@@ -2972,18 +2988,19 @@ const styles = {
     paddingTop: '10px'
   },
 
-  // --- tool workspace ---
+  // --- tool workspace (centered maker; preview opens on demand in a modal) ---
   workspace: {
-    display: 'grid',
-    gridTemplateColumns: 'minmax(250px, 330px) minmax(0, 1fr)',
-    gap: '12px',
+    display: 'flex',
+    justifyContent: 'center',
     padding: '12px',
-    alignItems: 'start'
+    alignItems: 'flex-start'
   },
   toolCol: {
     display: 'flex',
     flexDirection: 'column',
     gap: '12px',
+    width: '100%',
+    maxWidth: '920px',
     minWidth: 0
   },
   panel: {
@@ -3123,19 +3140,6 @@ const styles = {
     padding: '8px 10px',
     outline: 'none'
   },
-  generateButton: {
-    fontFamily: 'inherit',
-    fontSize: '0.66rem',
-    fontWeight: 'bold',
-    letterSpacing: '1px',
-    color: '#000',
-    backgroundColor: '#39FF14',
-    border: 'none',
-    borderRadius: '6px',
-    padding: '8px 12px',
-    cursor: 'pointer',
-    boxShadow: '0 3px #24a10e'
-  },
   blockBanner: {
     marginTop: '10px',
     color: '#ff5a5a',
@@ -3244,7 +3248,45 @@ const styles = {
     marginTop: '8px'
   },
 
-  // --- actions / preview frame ---
+  // --- actions (PREVIEW + PUBLISH primary pair; secondary save/push/close) ---
+  primaryActionRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '8px',
+    marginTop: '10px'
+  },
+  previewActionButton: {
+    flex: '0 0 auto',
+    fontFamily: 'inherit',
+    fontSize: '0.72rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.5px',
+    color: '#00FFFF',
+    backgroundColor: '#0c1a1a',
+    border: '1px solid #006666',
+    borderRadius: '6px',
+    padding: '10px 14px',
+    cursor: 'pointer'
+  },
+  publishActionButton: {
+    flex: 1,
+    fontFamily: 'inherit',
+    fontSize: '0.82rem',
+    fontWeight: 'bold',
+    letterSpacing: '2px',
+    color: '#000',
+    backgroundColor: '#39FF14',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '10px 20px',
+    cursor: 'pointer',
+    boxShadow: '0 4px #24a10e'
+  },
+  publishActionDisabled: {
+    opacity: 0.4,
+    boxShadow: 'none',
+    cursor: 'not-allowed'
+  },
   actionRow: {
     display: 'flex',
     flexWrap: 'wrap',
@@ -3290,107 +3332,7 @@ const styles = {
     opacity: 0.35,
     cursor: 'not-allowed'
   },
-  actionHint: {
-    color: '#4d5d4d',
-    fontSize: '0.58rem',
-    letterSpacing: '1px',
-    marginTop: '8px'
-  },
-  previewCol: {
-    minWidth: 0
-  },
-  previewFrame: {
-    border: '2px solid #39FF14',
-    borderRadius: '10px',
-    backgroundColor: '#0d0d0d',
-    padding: '14px',
-    minHeight: '380px'
-  },
-  previewEmpty: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '6px',
-    alignItems: 'center',
-    justifyContent: 'center',
-    minHeight: '340px',
-    color: '#444',
-    fontSize: '0.8rem',
-    letterSpacing: '3px'
-  },
-  previewEmptySub: {
-    color: '#333',
-    fontSize: '0.6rem',
-    letterSpacing: '1px'
-  },
-
-  // --- paper (school sheet) ---
-  paper: {
-    backgroundColor: '#f2eddf',
-    color: '#1c1c1c',
-    borderRadius: '2px',
-    padding: '18px 22px',
-    boxSizing: 'border-box',
-    maxWidth: '820px',
-    margin: '0 auto',
-    boxShadow: '0 0 18px rgba(0, 0, 0, 0.6)',
-    fontFamily: '"Courier New", Courier, monospace'
-  },
-  paperSchool: {
-    textAlign: 'center',
-    fontWeight: 'bold',
-    fontSize: '0.85rem',
-    letterSpacing: '4px'
-  },
-  paperSubject: {
-    textAlign: 'center',
-    fontSize: '0.66rem',
-    letterSpacing: '3px',
-    marginTop: '2px',
-    marginBottom: '10px'
-  },
-  paperNameLine: {
-    display: 'flex',
-    gap: '18px',
-    fontSize: '0.7rem',
-    letterSpacing: '1px',
-    alignItems: 'flex-end',
-    borderTop: '2px solid #1c1c1c',
-    borderBottom: '1px solid #1c1c1c',
-    padding: '6px 0'
-  },
-  paperRule: {
-    display: 'inline-block',
-    width: '150px',
-    borderBottom: '1px solid #1c1c1c',
-    height: '12px'
-  },
-  paperRuleShort: {
-    display: 'inline-block',
-    width: '60px',
-    borderBottom: '1px solid #1c1c1c',
-    height: '12px'
-  },
-  paperTitle: {
-    textAlign: 'center',
-    fontWeight: 'bold',
-    fontSize: '1rem',
-    letterSpacing: '2px',
-    marginTop: '14px',
-    textDecoration: 'underline',
-    padding: '2px 6px'
-  },
-  paperKindChip: {
-    textAlign: 'center',
-    fontSize: '0.6rem',
-    letterSpacing: '1.5px',
-    marginTop: '4px'
-  },
-  paperDirections: {
-    fontSize: '0.68rem',
-    fontStyle: 'italic',
-    marginTop: '10px',
-    lineHeight: 1.5
-  },
+  // --- paper sheet styles live in ./paperSheetStyles.js (shared with SyllabusPreview)
 
   // subject-aware layout blocks
   sourceQuoteBox: {
@@ -3490,23 +3432,33 @@ const styles = {
     flex: '1 1 auto',
     minWidth: 0
   },
-  // CIRCLE IN — each choice prints on its own line: A. / B. / C. / D.
+  // CHOICES — label stacked above, each choice on its own line A. / B. / C. / D.,
+  // pinned to the left edge (same left margin as the question text).
   mcOptionsColumn: {
-    alignItems: 'flex-start'
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
+    flexWrap: 'nowrap'
   },
   mcCircleColumn: {
     display: 'flex',
     flexDirection: 'column',
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
     gap: '2px',
     fontSize: '0.68rem',
     lineHeight: 1.7,
     flex: '1 1 auto',
-    minWidth: 0
+    width: '100%',
+    minWidth: 0,
+    textAlign: 'left'
   },
   mcCircleRow: {
     display: 'flex',
     gap: '5px',
-    alignItems: 'baseline'
+    alignItems: 'baseline',
+    justifyContent: 'flex-start',
+    textAlign: 'left'
   },
   mcCircleLetter: {
     fontWeight: 'bold',
@@ -4546,30 +4498,6 @@ const styles = {
     backgroundColor: '#1a1608'
   },
 
-  // --- paper v3 additions ---
-  paperPageHead: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    flexWrap: 'wrap',
-    marginBottom: '8px'
-  },
-  paperPageCourse: {
-    color: '#1c1c1c',
-    fontWeight: 'bold',
-    fontSize: '0.72rem',
-    letterSpacing: '2px'
-  },
-  paperPageChip: {
-    fontSize: '0.56rem',
-    fontWeight: 'bold',
-    letterSpacing: '1px',
-    border: '1px solid #1c1c1c',
-    borderRadius: '999px',
-    padding: '2px 8px',
-    color: '#1c1c1c',
-    backgroundColor: 'rgba(28, 28, 28, 0.06)'
-  },
   hiddenWarn: {
     margin: '0 18px 6px',
     border: '2px dashed #8a1f1f',

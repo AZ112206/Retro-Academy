@@ -6,7 +6,9 @@ import assert from 'node:assert/strict';
 import {
   deriveConsoleProfile,
   buildInitialSyllabusFor,
-  schoolHeaderFromType
+  schoolHeaderFromType,
+  classGroupKey,
+  linkedPeriodsFor
 } from '../src/Game play/High School game play/Main console/consoleProfile.js';
 import { subjectKeyFromCourse } from '../src/Game play/High School game play/Main console/studio/courseModel.js';
 import { presetsForSubject, SUBJECT_SYLLABUS_CATEGORIES } from '../src/Game play/High School game play/Main console/gradebook/categoryOptions.js';
@@ -128,6 +130,34 @@ test('syllabus defaults: subject-exclusive weights per course', () => {
   const history = buildInitialSyllabusFor({ courseName: 'AP History' });
   assert.ok(history.categories.map((cat) => cat.label).some((label) => label.length > 0));
   assert.ok(!history.categories.map((cat) => cat.label).includes('Lab Reports'), 'no labs in history syllabus!');
+});
+
+// ---------------------------------------------------------------------------
+// linked syllabi (same class name + type)
+// ---------------------------------------------------------------------------
+
+test('linked syllabi: same class name + level share a group, section and period ignored', () => {
+  const schedule = [
+    { period: 1, label: 'P1 - World History [Advanced] - Sec #001', teaching: true, courseName: 'World History', level: 'Advanced', sec: 'Sec #001' },
+    { period: 2, label: 'P2 - World History [Standard] - Sec #002', teaching: true, courseName: 'World History', level: 'Standard', sec: 'Sec #002' },
+    { period: 3, label: 'P3 - World History [Advanced] - Sec #003', teaching: true, courseName: 'World History', level: 'Advanced', sec: 'Sec #003' },
+    { period: 4, label: 'P4 - Chemistry [Honors] - Sec #004', teaching: true, courseName: 'Chemistry', level: 'Honors', sec: 'Sec #004' },
+    { period: 5, label: 'P5 — STUDY HALL (E)', teaching: false, attending: true }
+  ];
+  assert.equal(classGroupKey(schedule[0]), classGroupKey(schedule[2]), 'same name + level links');
+  assert.notEqual(classGroupKey(schedule[0]), classGroupKey(schedule[1]), 'different level stays separate');
+  assert.equal(classGroupKey(schedule[4]), null, 'non-teaching entries never link');
+  const linked = linkedPeriodsFor(schedule, 1).map((entry) => entry.period);
+  assert.deepEqual(linked, [1, 3]);
+  assert.deepEqual(linkedPeriodsFor(schedule, 2).map((entry) => entry.period), [2]);
+});
+
+test('linked syllabi: label fallback parses DEFAULT_SCHEDULE-style entries', () => {
+  const a = { period: 2, label: 'P2 — AP History', teaching: true };
+  const b = { period: 4, label: 'P4 — AP History', teaching: true };
+  const c = { period: 6, label: 'P6 — US History', teaching: true };
+  assert.equal(classGroupKey(a), classGroupKey(b));
+  assert.notEqual(classGroupKey(a), classGroupKey(c));
 });
 
 // ---------------------------------------------------------------------------

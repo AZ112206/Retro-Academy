@@ -4,11 +4,12 @@
 import { useCallback, useState } from 'react';
 import {
   LETTER_ROWS, QUARTERS, LATE_WORK_OPTIONS, DROP_LOWEST_OPTIONS,
-  autoBalanceWeights, evaluateSyllabusImpact, fuzzyCategoryClass,
+  autoBalanceWeightsAllQuarters, evaluateSyllabusImpact, fuzzyCategoryClass,
   letterColor, setLabelClassOverride, totalWeight, weightFor
 } from './gradeCalculations';
 import { classifyCategoryLabel } from './classificationService';
 import { CUSTOM_CHOICE, NEW_CATEGORY_PRESETS, presetsForSubject } from './categoryOptions';
+import SyllabusPreview from './SyllabusPreview';
 
 const PRESETS = {
   chill: {
@@ -82,9 +83,13 @@ export default function SyllabusMaker({
   publishAllowed,
   onBack,
   periodLabel = '',
-  subjectKey = 'general'
+  subjectKey = 'general',
+  linkedPeriods = [],
+  schoolType = null
 }) {
+  const isLinked = linkedPeriods.length > 1;
   const [quarter, setQuarter] = useState(1);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const [addingCategory, setAddingCategory] = useState(false);
   const [newCategoryChoice, setNewCategoryChoice] = useState(NEW_CATEGORY_PRESETS[0]);
   const [newCategoryText, setNewCategoryText] = useState('');
@@ -99,11 +104,13 @@ export default function SyllabusMaker({
     onDraftChange((current) => ({ ...current, categories: updater(current.categories) }));
   }, [onDraftChange]);
 
+  // All 4 quarters share one weight plan: an edit lands on Q1, Q2, Q3 and Q4
+  // together so the teacher never copies weights by hand.
   const setWeight = (categoryId, value) => {
     const weight = Math.max(0, Math.min(100, Number(value) || 0));
     setCategories((cats) => cats.map((cat) => (
       cat.id === categoryId
-        ? { ...cat, weights: { 1: 0, 2: 0, 3: 0, 4: 0, ...(cat.weights || {}), [quarter]: weight } }
+        ? { ...cat, weights: { 1: weight, 2: weight, 3: weight, 4: weight } }
         : cat
     )));
   };
@@ -211,11 +218,16 @@ export default function SyllabusMaker({
         {periodLabel && (
           <span style={styles.periodChip}>{`EDITING: ${periodLabel.toUpperCase()}`}</span>
         )}
+        {isLinked && (
+          <span style={styles.linkChip} title="Same class name and type — changes apply to every linked period">
+            {`LINKED: ${linkedPeriods.map((entry) => `P${entry.period}`).join(' + ')}`}
+          </span>
+        )}
         {isDirty && <span style={styles.dirtyBadge}>&#9679; UNSAVED CHANGES</span>}
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <span style={{ ...styles.totalChip, color: totalColor, borderColor: `${totalColor}55` }}>{`TOTAL Q${quarter}: ${total}%`}</span>
-          <button style={styles.balanceButton} onClick={() => setCategories((cats) => autoBalanceWeights(cats, quarter))}>
-            AUTO-BALANCE Q{quarter} TO 100%
+          <button style={styles.balanceButton} onClick={() => setCategories((cats) => autoBalanceWeightsAllQuarters(cats))}>
+            AUTO-BALANCE ALL QUARTERS TO 100%
           </button>
         </div>
       </div>
@@ -235,7 +247,7 @@ export default function SyllabusMaker({
         <div style={styles.column}>
           <div style={styles.panel}>
             <div style={styles.panelTitle}>CATEGORY WEIGHTS</div>
-            <div style={styles.quarterHint}>SYLLABUS CARRIES OVER ALL 4 QUARTERS — ADJUST EACH QUARTER'S WEIGHTS SEPARATELY (TABS AT TOP)</div>
+            <div style={styles.quarterHint}>ONE WEIGHT PLAN FOR ALL 4 QUARTERS — EVERY EDIT APPLIES TO Q1-Q4 TOGETHER</div>
             {draft.categories.map((cat) => (
               <div key={cat.id} style={styles.weightRow}>
                 <input
@@ -401,21 +413,37 @@ export default function SyllabusMaker({
             <div style={styles.cutoffHint}>EVERY WEIGHT, CUSTOM CATEGORY, CUTOFF AND POLICY EDIT MOVES THESE METERS</div>
           </div>
 
-          <button
-            style={{
-              ...styles.publishButton,
-              ...(publishAllowed ? {} : styles.publishDisabled)
-            }}
-            disabled={!publishAllowed}
-            onClick={onPublish}
-          >
-            PUBLISH SYLLABUS
-          </button>
+          <div style={styles.actionRow}>
+            <button style={styles.previewButton} onClick={() => setPreviewOpen(true)}>
+              PREVIEW SYLLABUS
+            </button>
+            <button
+              style={{
+                ...styles.publishButton,
+                ...(publishAllowed ? {} : styles.publishDisabled)
+              }}
+              disabled={!publishAllowed}
+              onClick={onPublish}
+            >
+              PUBLISH SYLLABUS
+            </button>
+          </div>
           {!publishAllowed && (
             <div style={styles.publishHint}>EVERY QUARTER (Q1-Q4) MUST TOTAL 100% TO PUBLISH</div>
           )}
         </div>
       </div>
+
+      {previewOpen && (
+        <SyllabusPreview
+          draft={draft}
+          periodLabel={periodLabel}
+          schoolType={schoolType}
+          publishAllowed={publishAllowed}
+          onClose={() => setPreviewOpen(false)}
+          onPublish={() => { setPreviewOpen(false); onPublish(); }}
+        />
+      )}
     </div>
   );
 }
@@ -585,6 +613,24 @@ const styles = {
     borderRadius: '999px',
     padding: '4px 10px',
     backgroundColor: '#0c1a1a'
+  },
+  linkChip: {
+    color: '#f6d365',
+    fontSize: '0.6rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    border: '1px solid #7a5f1d',
+    borderRadius: '999px',
+    padding: '4px 10px',
+    backgroundColor: '#1a1608'
+  },
+  linkHint: {
+    color: '#c9a23a',
+    fontSize: '0.58rem',
+    letterSpacing: '1px',
+    marginBottom: '10px',
+    borderBottom: '1px dashed #7a5f1d',
+    paddingBottom: '6px'
   },
   quarterTab: {
     fontFamily: 'inherit',
@@ -913,7 +959,25 @@ const styles = {
     borderColor: '#2f6f2f',
     backgroundColor: '#0f1a0f'
   },
+  actionRow: {
+    display: 'flex',
+    gap: '8px'
+  },
+  previewButton: {
+    flex: '0 0 auto',
+    fontFamily: 'inherit',
+    fontSize: '0.72rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.5px',
+    color: '#00FFFF',
+    backgroundColor: '#0c1a1a',
+    border: '1px solid #006666',
+    borderRadius: '6px',
+    padding: '10px 14px',
+    cursor: 'pointer'
+  },
   publishButton: {
+    flex: 1,
     fontFamily: 'inherit',
     fontSize: '0.82rem',
     fontWeight: 'bold',

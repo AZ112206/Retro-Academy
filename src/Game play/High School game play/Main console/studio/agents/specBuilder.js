@@ -11,7 +11,7 @@ import { countItems } from '../blueprint.js';
 import { normalizeRubric } from '../rubricModel.js';
 import { extrasList, EXTRA_DEFAULT_POINTS } from '../blueprint.js';
 import { extraTemplate, findExtraType } from '../subjectTypes.js';
-import { defaultTopicFor, SUBJECT_TAG, subjectKeyFromCourse } from '../courseModel.js';
+import { SUBJECT_TAG, subjectKeyFromCourse } from '../courseModel.js';
 import { FORMULA_BOX } from './handoutAgent.js';
 import { callGemini, parseGeminiJson } from './geminiClient.js';
 import { screenPrompt } from '../contentFilter.js';
@@ -28,7 +28,7 @@ const KIND_LABEL = { handout: 'WORKSHEET', quiz: 'QUIZ', hw: 'HOMEWORK' };
 // the drag list never prints "PART undefined".
 const ROMAN_PARTS = [...ROMAN, 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
-const topicText = (topic, subjectKey) => String(topic || '').trim() || defaultTopicFor(subjectKey || 'general');
+const topicText = (topic) => String(topic || '').trim();
 
 // ---------------------------------------------------------------------------
 // NEUTRAL placeable stems: every generated question is a blank the teacher
@@ -207,7 +207,9 @@ export function buildSpecDoc({
   }
 
   if (s.hiddenFrq) {
-    const hiddenPrompt = (caches.hidden && caches.hidden[0]?.prompt) || `THE HIDDEN BACK-PAGE QUESTION: ${text} — the one they thought they escaped. Prove you retained it, in 5+ sentences.`;
+    const hiddenPrompt = (caches.hidden && caches.hidden[0]?.prompt) || (text
+      ? `THE HIDDEN BACK-PAGE QUESTION: ${text} — the one they thought they escaped. Prove you retained it, in 5+ sentences.`
+      : 'THE HIDDEN BACK-PAGE QUESTION — the one they thought they escaped. Prove you retained it, in 5+ sentences.');
     partStore.hidden = [{
       typeKey: 'hidden',
       label: 'HIDDEN BACK-PAGE FRQ',
@@ -230,11 +232,13 @@ export function buildSpecDoc({
   }
 
   // SECTION ORDER — the assembled paper follows spec.sectionOrder (the drag
-  // list); every part not listed keeps its default slot, and types with a
-  // zero count never materialize.
+  // list); normalizeSpec already scrubs it to parts with count > 0, so the
+  // drag list and the printed sections are always the exact same parts.
   const extraIds = extrasList(s).map((entry) => entry.typeId);
   const defaultOrder = ['mc', 'tf', 'fill', ...extraIds, 'multiPart', 'frq', 'essay', 'bonus', 'hidden', 'scratch'];
-  const requested = Array.isArray(s.sectionOrder) ? s.sectionOrder.filter((key) => defaultOrder.includes(key)) : [];
+  const requested = Array.isArray(s.sectionOrder)
+    ? s.sectionOrder.filter((key) => defaultOrder.includes(key) && Boolean(partStore[key]?.length))
+    : [];
   const orderedKeys = requested.length ? [...requested, ...defaultOrder.filter((key) => !requested.includes(key))] : defaultOrder;
 
   const sections = orderedKeys.flatMap((key) => partStore[key] || []).map((entry, index) => {
@@ -290,7 +294,7 @@ export function buildSpecDoc({
 
 function titleFor(kind, text, spec = {}) {
   const label = quizLabelFor(kind, spec);
-  return `${label}: ${text}`;
+  return text ? `${label}: ${text}` : label;
 }
 
 // The QUIZ / TEST tool's PAPER KIND selector renames the paper. CUSTOM uses

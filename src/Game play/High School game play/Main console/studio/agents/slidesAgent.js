@@ -70,12 +70,12 @@ const ASCII_ART = {
 };
 
 export function buildOfflineSlides({ topic = '', style = 'chart', courseLabel = '', controls = {} } = {}) {
-  const topicText = String(topic || '').trim() || 'Chapter Review';
+  const topicText = String(topic || '').trim();
   const styleKey = ASCII_ART[style] ? style : ART_STYLES[topicText.length % ART_STYLES.length];
   const key = subjectKeyFromCourse(courseLabel) || (deriveSubject(topic) === 'GENERAL ACADEMIC' ? 'general' : 'social');
   return {
     kindLabel: 'SLIDES',
-    title: topicText.toUpperCase(),
+    title: topicText ? topicText.toUpperCase() : 'SLIDES',
     subject: courseLabel || SUBJECT_TAG[key] || deriveSubject(topic),
     caption: offlineCaption(topicText, styleKey, controls.vibe),
     artText: ASCII_ART[styleKey].join('\n'),
@@ -84,7 +84,8 @@ export function buildOfflineSlides({ topic = '', style = 'chart', courseLabel = 
   };
 }
 
-function offlineCaption(topicText, styleKey, vibe = 'clean') {
+function offlineCaption(rawTopic, styleKey, vibe = 'clean') {
+  const topicText = rawTopic || 'Today';
   const captions = {
     chart: `${topicText}: numbers went SOMEWHERE. Ask me which.`,
     flow: `${topicText} cause → effect → you explain the missing box.`,
@@ -121,7 +122,7 @@ export async function generateSlides({ topic = '', preset = {}, courseLabel = ''
     return { blocked: true, rule: check.rule, reason: check.reason };
   }
 
-  const topicText = String(topic || '').trim() || 'Chapter Review';
+  const topicText = String(topic || '').trim();
   const prompt = `
     You are designing ONE visual-only whiteboard slide for a retro high school
     teacher-simulator game. Topic: "${topicText.slice(0, 120)}".

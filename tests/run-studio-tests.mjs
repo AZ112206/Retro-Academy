@@ -10,7 +10,7 @@ import { buildOfflineSlides, stripBulletPoints, ART_STYLES } from '../src/Game p
 import { subjectKeyFromCourse, defaultTopicFor, LAYOUT_FOR_SUBJECT } from '../src/Game play/High School game play/Main console/studio/courseModel.js';
 import { estimateImpact, CONTROL_OPTIONS, DEFAULT_CONTROLS } from '../src/Game play/High School game play/Main console/studio/impactModel.js';
 import {
-  SPEC_DEFAULTS, TYPE_META, normalizeSpec, countItems, totalPoints, minutesNeeded,
+  SPEC_DEFAULTS, TYPE_META, activeSections, normalizeSpec, countItems, totalPoints, minutesNeeded,
   estimatePages, printCost, timePressure, gradingLoad, blueprintTelemetry, emailTrigger
 } from '../src/Game play/High School game play/Main console/studio/blueprint.js';
 import { buildSpecDoc } from '../src/Game play/High School game play/Main console/studio/agents/specBuilder.js';
@@ -135,7 +135,7 @@ test('course model: schedule labels map to the right subject families', () => {
   assert.equal(LAYOUT_FOR_SUBJECT.biology, 'lab');
   assert.equal(LAYOUT_FOR_SUBJECT.math, 'problems');
   assert.equal(LAYOUT_FOR_SUBJECT.english, 'literature');
-  assert.ok(defaultTopicFor('math').length > 0);
+  assert.equal(defaultTopicFor('math'), '', 'no placeholder example topic per subject');
 });
 
 test('handout offline: DBQ layout for social studies (quote box + DBQ items)', () => {
@@ -1250,6 +1250,30 @@ test('section order: dragging parts reflows the paper (MCQ second etc), unlisted
   const cleared = normalizeSpec({ ...baseSpec, sectionOrder: [] });
   assert.equal(cleared.sectionOrder, null);
   assert.equal(buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: cleared }).sections[0].title.includes('MULTIPLE CHOICE'), true);
+});
+
+test('section order: only question types with items appear; zeroed parts drop out of the drag list', () => {
+  const full = normalizeSpec({
+    ...SPEC_DEFAULTS, mc: 3, tf: 2, fill: 0, frq: 1, essay: 0, bonus: 1,
+    extraCredit: true, hiddenFrq: false, scratchWork: false
+  });
+  const active = activeSections(full);
+  assert.deepEqual(active.map((part) => part.id), ['mc', 'tf', 'frq', 'bonus'], 'fill/essay/hidden/scratch absent');
+  assert.equal(active.every((part) => part.count > 0 && part.isQuestion), true);
+
+  // A stale drag order from before counters were zeroed is scrubbed to live parts.
+  const trimmed = normalizeSpec({ ...full, sectionOrder: ['essay', 'fill', 'mc', 'bonus'] });
+  assert.deepEqual(trimmed.sectionOrder, ['mc', 'bonus'], 'zero-count keys removed from stored order');
+  const doc = buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: trimmed });
+  assert.equal(doc.sections.length, active.length, 'section order list matches printed sections 1:1');
+  assert.equal(doc.sections[0].title.includes('MULTIPLE CHOICE'), true);
+  assert.equal(doc.sections[1].title.includes('BONUS'), true);
+
+  // Every counter 0 = no sections to order at all.
+  const blank = normalizeSpec({ ...SPEC_DEFAULTS, mc: 0, tf: 0, fill: 0, frq: 0, essay: 0, bonus: 0, multiPart: 0, extraCounts: {} });
+  assert.deepEqual(activeSections(blank), []);
+  assert.equal(blank.sectionOrder, null);
+  assert.equal(buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: blank }).sections.length, 0);
 });
 
 // ---------------------------------------------------------------------------

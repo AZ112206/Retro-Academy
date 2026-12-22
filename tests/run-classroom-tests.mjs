@@ -12,7 +12,9 @@ import {
   isAnnounced, isBoardBlank, blindsidedReaction, announcedReaction
 } from '../src/Game play/High School game play/Classroom/perception.js';
 import { sanitizeBoardHtml, plainTextFromHtml, isBoardHtmlBlank } from '../src/Game play/High School game play/Classroom/richBoard.js';
-import { handOutPlan, STUDIO_STACK_SIZE } from '../src/Game play/High School game play/Classroom/handOutPlan.js';
+import { handOutPlan, STUDIO_STACK_SIZE, SYLLABUS_PAPER_PAGES } from '../src/Game play/High School game play/Classroom/handOutPlan.js';
+import { appendDeskQueueEntry, nextDeskVersion, versionKeyForItem } from '../src/Game play/High School game play/Classroom/deskQueue.js';
+import { buildSyllabusDeskItem, syllabusTitleFor } from '../src/Game play/High School game play/Main console/gradebook/syllabusPaper.js';
 import { SPECIAL_STUDENTS } from './fixtures/students.mjs';
 import { buildStudentPixelAppearance } from '../services/studentPixelAppearance.js';
 
@@ -298,6 +300,72 @@ test('handOut: double-sided runs cost less per extra copy', () => {
   const single = handOutPlan({ ...hwItem, doc: { ...hwItem.doc, spec: { ...hwItem.doc.spec } } }, 30);
   const double = handOutPlan({ ...hwItem, doc: { ...hwItem.doc, spec: { ...hwItem.doc.spec, doubleSided: true } } }, 30);
   assert.ok(double.extraCost < single.extraCost, '2-sided cuts the extra run');
+});
+
+test('handOut: a published syllabus snapshots its own paper stack and copy cost', () => {
+  const draft = {
+    categories: [{ id: 'c1', label: 'Exams', weights: { 1: 100, 2: 100, 3: 100, 4: 100 } }],
+    cutoffs: { 'A+': 97, A: 93, 'A-': 90, 'B+': 87, B: 83, 'B-': 80, 'C+': 77, C: 73, 'C-': 70, 'D+': 67, D: 63, 'D-': 60 },
+    policies: { lateWork: 'zero', dropLowest: 0 }
+  };
+  const item = buildSyllabusDeskItem({ draft, period: 1, periodLabel: 'P1 - AP History', schoolType: 'High' });
+  assert.equal(item.toolKey, 'syllabus');
+  assert.equal(item.versionKey, 'syllabus:P1');
+  assert.equal(item.title, syllabusTitleFor('P1 - AP History'));
+  assert.equal(item.doc.syllabus.categories[0].weights[4], 100);
+  assert.equal(item.doc.schoolHeader, 'RETRO HIGH SCHOOL');
+
+  const plan = handOutPlan(item, 28);
+  assert.equal(plan.handout, true);
+  assert.equal(plan.digital, false);
+  assert.equal(plan.pages, SYLLABUS_PAPER_PAGES);
+  assert.equal(plan.extraCopies, 6);
+  assert.ok(Math.abs(plan.extraCost - 6 * SYLLABUS_PAPER_PAGES * 0.07) < 1e-9);
+});
+
+// ---------------------------------------------------------------------------
+// 3b. Append-only versioned desk queue (all paper types)
+// ---------------------------------------------------------------------------
+
+let uidTick = 0;
+const uidFactory = () => `desk_test_${uidTick++}`;
+
+test('deskQueue: repeat placements append updated versions to the right, never replace', () => {
+  const first = { versionKey: 'studio:quiz:1', toolKey: 'quiz', kindLabel: 'QUIZ', title: 'Unit 1 Quiz v1', doc: { title: 'Unit 1 Quiz v1', totalItems: 5 } };
+  const step1 = appendDeskQueueEntry([], first, 1, uidFactory);
+  assert.equal(step1.version, 1);
+  assert.equal(step1.queue.length, 1);
+  assert.equal(step1.entry.item.version, 1);
+  assert.equal(step1.entry.item.updated, false);
+
+  const updated = { ...first, title: 'Unit 1 Quiz v2', doc: { title: 'Unit 1 Quiz v2', totalItems: 7 } };
+  const step2 = appendDeskQueueEntry(step1.queue, updated, 1, uidFactory);
+  assert.equal(step2.version, 2);
+  assert.equal(step2.queue.length, 2);
+  assert.equal(step2.queue[0].item.title, 'Unit 1 Quiz v1', 'older version untouched');
+  assert.equal(step2.queue[1].item.title, 'Unit 1 Quiz v2', 'newest version appended to the right');
+  assert.equal(step2.queue[1].item.updated, true);
+  assert.notEqual(step2.queue[0].uid, step2.queue[1].uid);
+  assert.equal(nextDeskVersion(step2.queue, 'studio:quiz:1', 1), 3);
+});
+
+test('deskQueue: syllabus versions are keyed per period and snapshots stay independent', () => {
+  const draft1 = { categories: [{ id: 'a', label: 'Homework', weights: { 1: 100, 2: 100, 3: 100, 4: 100 } }], cutoffs: {}, policies: {} };
+  const draft2 = { categories: [{ id: 'a', label: 'Exams', weights: { 1: 100, 2: 100, 3: 100, 4: 100 } }], cutoffs: {}, policies: {} };
+  const p1v1 = buildSyllabusDeskItem({ draft: draft1, period: 1, periodLabel: 'P1 - AP History' });
+  const step1 = appendDeskQueueEntry([], p1v1, 1, uidFactory);
+  const p1v2 = buildSyllabusDeskItem({ draft: draft2, period: 1, periodLabel: 'P1 - AP History' });
+  const step2 = appendDeskQueueEntry(step1.queue, p1v2, 1, uidFactory);
+  assert.equal(versionKeyForItem(p1v2, 1), 'syllabus:P1');
+  assert.equal(step2.version, 2);
+  assert.equal(step2.queue[0].item.doc.syllabus.categories[0].label, 'Homework');
+  assert.equal(step2.queue[1].item.doc.syllabus.categories[0].label, 'Exams');
+
+  // A different period's syllabus starts its own V1 queue.
+  const p3v1 = buildSyllabusDeskItem({ draft: draft2, period: 3, periodLabel: 'P3 - AP History' });
+  const step3 = appendDeskQueueEntry(step2.queue, p3v1, 3, uidFactory);
+  assert.equal(step3.version, 1);
+  assert.equal(step3.queue.length, 3);
 });
 
 // ---------------------------------------------------------------------------

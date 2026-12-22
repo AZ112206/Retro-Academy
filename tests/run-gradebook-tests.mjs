@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {
   LETTER_ROWS,
   autoBalanceWeights,
+  autoBalanceWeightsAllQuarters,
   computeClassStats,
   computeStudentGrade,
   evaluateSyllabusImpact,
@@ -341,6 +342,18 @@ test('weights: autoBalance fixes the selected quarter without touching others', 
   assert.ok(Math.abs(weightFor(balanced[0], 1) - 57) <= 1);
   assert.equal(totalWeight(balanced, 2), 40); // Q2 untouched
   assert.equal(totalWeight(balanced, 1) + 0, 100);
+});
+
+test('weights: autoBalanceAllQuarters copies one weight plan to Q1-Q4', () => {
+  const categories = [
+    { id: '1', label: 'Homework', weights: { 1: 80, 2: 10, 3: 10, 4: 10 } },
+    { id: '2', label: 'Quizzes', weights: { 1: 60, 2: 30, 3: 30, 4: 30 } }
+  ];
+  const balanced = autoBalanceWeightsAllQuarters(categories);
+  [1, 2, 3, 4].forEach((q) => {
+    assert.equal(totalWeight(balanced, q), 100);
+    assert.equal(weightFor(balanced[0], q), weightFor(balanced[0], 1));
+  });
 });
 
 test('weights: totalWeight per quarter uses the per-quarter map', () => {

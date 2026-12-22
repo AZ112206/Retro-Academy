@@ -10,12 +10,14 @@ import { DEFAULT_CONTROLS } from '../Main console/studio/impactModel.js';
 
 export const STUDIO_STACK_SIZE = 22;   // the print run STUDIO priced against
 export const SHEET_COST = 0.07;        // $ per page-copy (single-sided)
+export const SYLLABUS_PAPER_PAGES = 2; // syllabus sheet: weights/scale + policies
 
 const rounded = (value) => Math.round(Number(value) * 100) / 100;
 
 /** Pages of paper the doc becomes (1 minimum for any paper hand-out). */
 function pagesFor(item) {
   const toolKey = item.toolKey;
+  if (toolKey === 'syllabus') return SYLLABUS_PAPER_PAGES;
   const spec = item.doc?.spec || {};
   try {
     if (toolKey === 'quiz') {

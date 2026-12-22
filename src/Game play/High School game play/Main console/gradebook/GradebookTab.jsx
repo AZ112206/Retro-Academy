@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react';
 import SyllabusMaker from './SyllabusMaker';
 import { computeClassStats, computeStudentGrade, letterColor, standinClassStatsFor, standinGradeFor, weightFor } from './gradeCalculations';
 import { subjectKeyFromCourse } from '../studio/courseModel';
+import { linkedPeriodsFor } from '../consoleProfile.js';
 
 const W100 = { 1: 100, 2: 100, 3: 100, 4: 100 };
 
@@ -25,7 +26,8 @@ export default function GradebookTab({
   onDraftChange,
   onPublish,
   isSyllabusDirty,
-  publishAllowed
+  publishAllowed,
+  schoolType = null
 }) {
   const [view, setView] = useState('students'); // 'students' | 'student' | 'matrix'
   const [selectedStudentId, setSelectedStudentId] = useState(students[0]?.id || null);
@@ -266,6 +268,8 @@ export default function GradebookTab({
           onBack={() => onSwitchSubTab('gradebook')}
           periodLabel={schedule.find((entry) => entry.period === period)?.label || `P${period}`}
           subjectKey={subjectKeyFromCourse(schedule.find((entry) => entry.period === period)?.label || '')}
+          linkedPeriods={linkedPeriodsFor(schedule, period)}
+          schoolType={schoolType}
         />
       ) : (
         <>

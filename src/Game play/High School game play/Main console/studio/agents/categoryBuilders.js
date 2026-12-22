@@ -3,7 +3,7 @@
 // reading packet, lab sheet, DBQ, Cornell), Homework practice mixes, and
 // visual-only Slides decks. Deterministic offline banks; topic-aware.
 
-import { defaultTopicFor, SUBJECT_TAG } from '../courseModel.js';
+import { SUBJECT_TAG } from '../courseModel.js';
 import { distributeByWeight, allocatedPoints, varianceOf, clampTotalPoints } from '../pointDistribution.js';
 import { normalizeRubric } from '../rubricModel.js';
 import { HW_SPEC_DEFAULTS, HANDOUT_SPEC_DEFAULTS } from '../costMeter.js';
@@ -51,7 +51,7 @@ function finishCategoryDoc(base) {
 }
 
 
-const text = (topic, key) => String(topic || '').trim() || defaultTopicFor(key || 'general');
+const text = (topic) => String(topic || '').trim();
 
 // ---------------------------------------------------------------------------
 // Handout / Doc — granular key-terms / fill-blank / practice / prompt counters
@@ -83,7 +83,8 @@ export function buildHandoutDoc({
   const diagrams = clampNumber(s.diagramCount, 0, 10);
   const blanks = Number(s.blankRatio) || 0;
   const key = subjectKey || 'general';
-  const t = text(topic, key);
+  const t = text(topic);
+  const tp = t || 'this topic';
   const linesFor = (base) => {
     const stretch = s.wordDensity === 'dense' ? 1.5 : s.wordDensity === 'skim' ? 0.6 : 1;
     return Math.max(1, Math.round(base * stretch * (0.5 + blanks / 100)));
@@ -106,7 +107,7 @@ export function buildHandoutDoc({
     extras.observationTable = { columns: ['TRIAL', 'MEASUREMENT', 'UNITS', 'OBSERVATION'], rows: 4 };
     if (FORMULA_BOX[key]) extras.formulaBox = FORMULA_BOX[key];
     sections.push(
-      { title: 'HYPOTHESIS', instructions: 'If ___, then ___, because ___.', pointsEach: 3, items: [{ prompt: given(`Predict what will happen in the ${t} lab and why.`), lines: linesFor(3) }] },
+      { title: 'HYPOTHESIS', instructions: 'If ___, then ___, because ___.', pointsEach: 3, items: [{ prompt: given(`Predict what will happen in the ${tp} lab and why.`), lines: linesFor(3) }] },
       { title: 'MATERIALS & SAFETY', instructions: 'Check the supply list before you touch anything.', pointsEach: 2, items: [{ prompt: given('List 4 materials this lab requires.'), lines: linesFor(2) }] }
     );
   } else if (!blankSlate && (arch === 'dbq' || key === 'social')) {
@@ -115,7 +116,7 @@ export function buildHandoutDoc({
       { title: 'CONTEXT & TIMELINE', instructions: 'Place the unit content in its moment.', pointsEach: 3, items: [{ prompt: given('Year and 3-word context: what was happening in this era?'), lines: linesFor(2) }] }
     );
   } else if (!blankSlate && arch === 'cornell') {
-    extras.cornell = { cues: [`Key idea about ${t}`, 'Vocabulary', 'The confusing part', 'Test-watcher: what will be asked?'] };
+    extras.cornell = { cues: [`Key idea about ${tp}`, 'Vocabulary', 'The confusing part', 'Test-watcher: what will be asked?'] };
   } else if (!blankSlate && arch === 'packet') {
     // quote/passage boxes removed by design — packet questions stand alone
   }
@@ -127,7 +128,7 @@ export function buildHandoutDoc({
       instructions: 'Define in your own words. Copy-paste is a crime scene.',
       pointsEach: 3,
       items: Array.from({ length: keyTerms }, (_, i) => (
-        { prompt: given(`TERM ${i + 1}: define, then use it in a sentence about ${t}.`), lines: linesFor(1) }
+        { prompt: given(`TERM ${i + 1}: define, then use it in a sentence about ${tp}.`), lines: linesFor(1) }
       ))
     });
   }
@@ -137,7 +138,7 @@ export function buildHandoutDoc({
       instructions: 'One word or term per blank. Spelling counts (mostly).',
       pointsEach: 2,
       items: Array.from({ length: fillBlanks }, (_, i) => (
-        { prompt: given(`BLANK ${i + 1}: complete the guided note for ${t} — step ${((i * 3) % 8) + 1}.`), lines: 1 }
+        { prompt: given(`BLANK ${i + 1}: complete the guided note for ${tp} — step ${((i * 3) % 8) + 1}.`), lines: 1 }
       ))
     });
   }
@@ -182,7 +183,7 @@ export function buildHandoutDoc({
       pointsEach: 5,
       items: [
         { prompt: given('State the claim and quote the supporting line from your notes.'), lines: linesFor(2) },
-        { prompt: given(`Argue: was ${t} a turning point? Use class notes AND unit evidence.`), lines: linesFor(6), isEssay: true }
+        { prompt: given(`Argue: was ${tp} a turning point? Use class notes AND unit evidence.`), lines: linesFor(6), isEssay: true }
       ]
     });
   }
@@ -204,7 +205,7 @@ export function buildHandoutDoc({
       pointsEach: 3,
       items: [
         { prompt: given('Answer with a quote as evidence.'), lines: linesFor(2) },
-        { prompt: given(`How does this connect to ${t}?`), lines: linesFor(2) }
+        { prompt: given(`How does this connect to ${tp}?`), lines: linesFor(2) }
       ]
     });
   }
@@ -216,7 +217,7 @@ export function buildHandoutDoc({
       instructions: 'Not required. Nobody says no to glory, though.',
       pointsEach: 2,
       items: Array.from({ length: bonusItems }, (_, i) => (
-        { prompt: i % 2 === 0 ? `BONUS CHALLENGE ${i + 1}: take ${t} one step further than the assignment asks.` : `BONUS CHALLENGE ${i + 1}: connect ${t} to something outside class your notes never mentioned.`, lines: linesFor(2) }
+        { prompt: i % 2 === 0 ? `BONUS CHALLENGE ${i + 1}: take ${tp} one step further than the assignment asks.` : `BONUS CHALLENGE ${i + 1}: connect ${tp} to something outside class your notes never mentioned.`, lines: linesFor(2) }
       ))
     });
   }
@@ -244,7 +245,7 @@ export function buildHandoutDoc({
     catSpecDoc: true,
     kindLabel: arch === 'cornell' ? 'CORNELL NOTES' : arch === 'packet' ? 'READING PACKET' : arch === 'lab' ? 'LAB SHEET' : arch === 'dbq' ? 'PRIMARY SOURCE DBQ' : 'GUIDED NOTES',
     topic: t,
-    title: `${arch === 'cornell' ? 'Cornell Notes' : 'Handout'}: ${t}`,
+    title: t ? `${arch === 'cornell' ? 'Cornell Notes' : 'Handout'}: ${t}` : (arch === 'cornell' ? 'Cornell Notes' : 'Handout'),
     subject: courseLabel || SUBJECT_TAG[key] || 'GENERAL ACADEMIC',
     subjectKey: key,
     layout,
@@ -309,7 +310,7 @@ export function buildHwDoc({
   // EXTRA CREDIT is a separate toggle — no bonus items when it is OFF
   const bonus = s.extraCredit ? clampNumber(s.bonus, 0, 10) : 0;
   const key = subjectKey || 'general';
-  const t = text(topic, key);
+  const t = text(topic);
   const dueLine = {
     tomorrow: 'DUE TOMORROW (overnight special).',
     '2days': 'Due in two class days.',
@@ -421,7 +422,7 @@ export function buildHwDoc({
     workKind: s.workKind || 'hw',
     kindLabel: kindMeta.label,
     topic: t,
-    title: `${kindMeta.prefix}: ${t}`,
+    title: t ? `${kindMeta.prefix}: ${t}` : kindMeta.prefix,
     subject: courseLabel || SUBJECT_TAG[key] || 'GENERAL ACADEMIC',
     subjectKey: key,
     layout,
@@ -499,7 +500,7 @@ export function buildSlidesDoc({
   };
   const count = Math.max(1, Math.min(40, Number(s.slideCount) || 1));
   const key = subjectKey || 'general';
-  const t = text(topic, key);
+  const t = text(topic);
 
   const slides = Array.from({ length: count }, (_, i) => {
     const art = DECK_ART[s.propStyle] || DECK_ART.minimal;
@@ -510,7 +511,7 @@ export function buildSlidesDoc({
       transition: s.transitionChaos
     };
     if (s.textAllowed === 'title' || s.textAllowed === 'caption') {
-      slide.title = i === 0 ? t.toUpperCase() : `${t.toUpperCase()} — SLIDE ${i + 1}`;
+      slide.title = i === 0 ? (t ? t.toUpperCase() : 'SLIDE 1') : `${t ? `${t.toUpperCase()} — ` : ''}SLIDE ${i + 1}`;
     }
     if (s.textAllowed === 'caption') {
       slide.caption = i === count - 1 ? `${DECK_CAPTION[s.propStyle] || DECK_CAPTION.minimal} (yes, that was the whole deck)` : (DECK_CAPTION[s.propStyle] || DECK_CAPTION.minimal);
@@ -521,7 +522,7 @@ export function buildSlidesDoc({
   return {
     kindLabel: 'SLIDES',
     catSpecDoc: true,
-    title: `${t.toUpperCase()} — VISUAL DECK`,
+    title: t ? `${t.toUpperCase()} — VISUAL DECK` : 'VISUAL DECK',
     subject: courseLabel || SUBJECT_TAG[key] || 'UNIT SLIDES',
     subjectKey: key,
     slideCount: count,
