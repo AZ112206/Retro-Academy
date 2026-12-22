@@ -40,7 +40,7 @@ async function main() {
 const reset = () => {
   setAIMode('offline');
   setBaseURL('http://localhost:11434');
-  setLocalModel('qwen3.5:4b');
+  setLocalModel('qwen2.5:3b');
   clearStatusCache();
   setGenerateTimeout(20000);
 };
@@ -62,7 +62,7 @@ const chatResponse = (content) => ({
 
 // ---------------------------------------------------------------------------
 
-test('mode defaults offline and the setter persists + notifies observers', () => {
+test('mode setter persists + notifies observers (reset sets offline as a fixture)', () => {
   reset();
   assert.equal(getAIMode(), 'offline');
   const seen = [];
@@ -96,7 +96,7 @@ test('LOCAL mode routes to /api/chat and returns the model text', async () => {
     generateText({ prompt: 'say hi', fallback: 'FALLBACK' })
   ));
   assert.equal(result, 'Hello from qwen');
-  assert.equal(getLocalModel(), 'qwen3.5:4b', 'default model is qwen3.5:4b');
+  assert.equal(getLocalModel(), 'qwen2.5:3b', 'default model is qwen2.5:3b');
 });
 
 test('LOCAL mode parses strict JSON and falls back on malformed output', async () => {
@@ -130,11 +130,11 @@ test('a hung Ollama never hangs the game — generate falls back on timeout', as
 
 test('checkLocalLLMStatus probes /api/tags with a short timeout', async () => {
   reset();
-  const online = await withFetch(async () => ({ ok: true, json: async () => ({ models: [{ name: 'qwen3.5:4b' }] }) }), async () => (
+  const online = await withFetch(async () => ({ ok: true, json: async () => ({ models: [{ name: 'qwen2.5:3b' }] }) }), async () => (
     checkLocalLLMStatus()
   ));
   assert.equal(online.result.online, true);
-  assert.ok(online.result.models.includes('qwen3.5:4b'));
+  assert.ok(online.result.models.includes('qwen2.5:3b'));
 
   clearStatusCache();
   const offline = await withFetch(async () => { throw new Error('ECONNREFUSED'); }, async () => (

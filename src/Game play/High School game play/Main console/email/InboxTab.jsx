@@ -42,7 +42,10 @@ const TONE_PRESETS = {
 
 export default function InboxTab({
   threads,
+  faculty = [],
+  students = [],
   onReply,
+  onComposeSend,
   onRetry,
   onOpenThread,
   onToggleFlag,
@@ -54,6 +57,13 @@ export default function InboxTab({
   const [selectedId, setSelectedId] = useState(threads[0]?.id || null);
   const [draft, setDraft] = useState('');
   const [appliedTone, setAppliedTone] = useState(null);
+  const [composeOpen, setComposeOpen] = useState(false);
+  const [composeTab, setComposeTab] = useState('faculty');
+  const [composeSearch, setComposeSearch] = useState('');
+  const [composeRecipient, setComposeRecipient] = useState(null);
+  const [composeSubject, setComposeSubject] = useState('');
+  const [composeBody, setComposeBody] = useState('');
+  const [composeTone, setComposeTone] = useState('Supportive');
 
   const unreadCount = useMemo(
     () => threads.filter((thread) => thread.unread && !thread.archived).length,
@@ -97,10 +107,73 @@ export default function InboxTab({
     if (!draft.trim()) setDraft(TONE_PRESETS[tone]);
   };
 
+  const people = composeTab === 'faculty' ? (faculty || []) : (students || []);
+  const filtered = composeSearch.trim()
+    ? people.filter((person) => `${person.name} ${person.role || ''} ${person.email || ''}`.toLowerCase().includes(composeSearch.trim().toLowerCase()))
+    : people;
+
+  const sendCompose = () => {
+    if (!composeRecipient || !composeBody.trim()) return;
+    onComposeSend?.({ recipient: composeRecipient, subject: composeSubject.trim() || '(no subject)', body: composeBody.trim(), tone: composeTone });
+    setComposeOpen(false);
+    setComposeRecipient(null);
+    setComposeSubject('');
+    setComposeBody('');
+  };
+
   return (
     <div style={styles.client}>
+      {/* COMPOSE OVERLAY - directory + new message */}
+      {composeOpen && (
+        <div style={styles.composeOverlay}>
+          <div style={styles.composeHeader}>
+            <button style={styles.composeBack} onClick={() => { setComposeOpen(false); setComposeRecipient(null); }}>&lt;- BACK</button>
+            <div style={styles.composeTitle}>COMPOSE</div>
+            <input style={styles.composeSearch} value={composeSearch} placeholder='SEARCH NAME / ROLE / EMAIL...' onChange={(event) => setComposeSearch(event.target.value)} />
+          </div>
+          <div style={styles.composeTabs}>
+            <button style={{ ...styles.composeTab, ...(composeTab === 'faculty' ? styles.composeTabActive : {}) }} onClick={() => { setComposeTab('faculty'); setComposeRecipient(null); }}>FACULTY ({faculty.length})</button>
+            <button style={{ ...styles.composeTab, ...(composeTab === 'student' ? styles.composeTabActive : {}) }} onClick={() => { setComposeTab('student'); setComposeRecipient(null); }}>STUDENTS ({students.length})</button>
+          </div>
+          <div style={styles.composeBody}>
+            <div style={styles.composeList}>
+              {filtered.map((person) => (
+                <button key={person.kind + person.id + person.name} style={{ ...styles.composeRow, ...(composeRecipient?.id === person.id && composeRecipient?.kind === person.kind ? styles.composeRowActive : {}) }} onClick={() => setComposeRecipient(person)}>
+                  <div style={styles.composeRowName}>{person.name}</div>
+                  <div style={styles.composeRowRole}>{person.role}</div>
+                  <div style={styles.composeRowEmail}>{person.email}</div>
+                  <div style={styles.composeRowSchedule}>{person.schedule}</div>
+                </button>
+              ))}
+              {filtered.length === 0 && <div style={styles.composeEmpty}>NO MATCHES</div>}
+            </div>
+            <div style={styles.composeForm}>
+              {composeRecipient ? (
+                <>
+                  <div style={styles.composeRecipient}>
+                    <div style={styles.composeRecipientName}>{composeRecipient.name}</div>
+                    <div style={styles.composeRecipientMeta}>{composeRecipient.role} | {composeRecipient.email}</div>
+                    <div style={styles.composeRecipientSchedule}>{composeRecipient.schedule}</div>
+                  </div>
+                  <input style={styles.composeSubject} value={composeSubject} placeholder='SUBJECT' onChange={(event) => setComposeSubject(event.target.value)} />
+                  <textarea style={styles.composeTextarea} value={composeBody} placeholder='Write your message...' onChange={(event) => setComposeBody(event.target.value)} />
+                  <div style={styles.composeToneRow}>
+                    {Object.keys(TONE_PRESETS).map((tone) => (
+                      <button key={tone} style={{ ...styles.toneChip, ...(composeTone === tone ? styles.toneChipActive : {}) }} onClick={() => { setComposeTone(tone); if (!composeBody.trim()) setComposeBody(TONE_PRESETS[tone]); }}>{tone}</button>
+                    ))}
+                  </div>
+                  <button style={{ ...styles.sendButton, ...(!composeBody.trim() ? styles.sendDisabled : {}) }} disabled={!composeBody.trim()} onClick={sendCompose}>SEND TO {composeRecipient.name.toUpperCase().slice(0, 14)}</button>
+                </>
+              ) : (
+                <div style={styles.composeEmpty}>SELECT A RECIPIENT FROM THE DIRECTORY</div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
       {/* Left sidebar */}
       <div className="no-scrollbar" style={styles.sidebar}>
+        <button style={styles.composeButton} onClick={() => { setComposeOpen(true); setComposeRecipient(null); setComposeSubject(''); setComposeBody(''); }}>[+] COMPOSE</button>
         <div style={styles.sectionLabel}>FOLDERS</div>
         {FOLDERS.map((entry) => (
           <button
@@ -323,6 +396,7 @@ const styles = {
     minWidth: 0,
     minHeight: 0,
     display: 'flex',
+    position: 'relative',
     overflow: 'hidden',
     fontFamily: '"Courier New", Courier, monospace',
     backgroundColor: '#101010'
@@ -760,5 +834,207 @@ const styles = {
     color: '#777',
     boxShadow: 'none',
     cursor: 'not-allowed'
+  },
+  composeOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 20,
+    display: 'flex',
+    flexDirection: 'column',
+    backgroundColor: '#101010'
+  },
+  composeButton: {
+    fontFamily: 'inherit',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    fontSize: '0.8rem',
+    color: '#000',
+    backgroundColor: '#39FF14',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '10px 12px',
+    margin: '0 0 14px 0',
+    cursor: 'pointer',
+    boxShadow: '0 3px #24a10e'
+  },
+  composeHeader: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    padding: '10px 12px',
+    borderBottom: '2px solid #252525',
+    backgroundColor: '#131313'
+  },
+  composeBack: {
+    fontFamily: 'inherit',
+    fontSize: '0.7rem',
+    letterSpacing: '1px',
+    color: '#9acb92',
+    backgroundColor: '#12140f',
+    border: '1px solid #2b3524',
+    borderRadius: '6px',
+    padding: '6px 10px',
+    cursor: 'pointer'
+  },
+  composeTitle: {
+    color: '#39FF14',
+    fontWeight: 'bold',
+    fontSize: '0.85rem',
+    letterSpacing: '2px'
+  },
+  composeSearch: {
+    flex: 1,
+    minWidth: 0,
+    backgroundColor: '#0d0d0d',
+    color: '#f5f1dd',
+    border: '1px solid #2b2b2b',
+    borderRadius: '6px',
+    padding: '8px 10px',
+    fontFamily: 'inherit',
+    fontSize: '0.78rem'
+  },
+  composeTabs: {
+    display: 'flex',
+    gap: '6px',
+    padding: '8px 12px',
+    borderBottom: '1px solid #1e1e1e',
+    backgroundColor: '#0f0f0f'
+  },
+  composeTab: {
+    fontFamily: 'inherit',
+    fontSize: '0.72rem',
+    letterSpacing: '1px',
+    color: '#888',
+    backgroundColor: '#141414',
+    border: '1px solid #2b2b2b',
+    borderRadius: '999px',
+    padding: '5px 12px',
+    cursor: 'pointer'
+  },
+  composeTabActive: {
+    color: '#00FFFF',
+    borderColor: '#006666',
+    backgroundColor: '#0c1a1a'
+  },
+  composeBody: {
+    flex: 1,
+    minHeight: 0,
+    display: 'flex'
+  },
+  composeList: {
+    width: '320px',
+    flexShrink: 0,
+    overflowY: 'auto',
+    borderRight: '2px solid #252525',
+    backgroundColor: '#111'
+  },
+  composeRow: {
+    width: '100%',
+    textAlign: 'left',
+    fontFamily: 'inherit',
+    backgroundColor: 'transparent',
+    color: '#bbb',
+    border: 'none',
+    borderBottom: '1px solid #1d1d1d',
+    padding: '10px 12px',
+    cursor: 'pointer',
+    display: 'block'
+  },
+  composeRowActive: {
+    backgroundColor: '#161f16'
+  },
+  composeRowName: {
+    color: '#f5f1dd',
+    fontSize: '0.82rem',
+    fontWeight: 'bold'
+  },
+  composeRowRole: {
+    color: '#6f7f6f',
+    fontSize: '0.62rem',
+    letterSpacing: '0.5px',
+    margin: '3px 0'
+  },
+  composeRowEmail: {
+    color: '#00FFFF',
+    fontSize: '0.66rem',
+    margin: '2px 0'
+  },
+  composeRowSchedule: {
+    color: '#9acb92',
+    fontSize: '0.62rem',
+    marginTop: '3px'
+  },
+  composeForm: {
+    flex: 1,
+    minWidth: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+    padding: '14px 16px',
+    backgroundColor: '#0d0d0d'
+  },
+  composeRecipient: {
+    padding: '10px 12px',
+    borderBottom: '1px solid #252525',
+    backgroundColor: '#131313',
+    borderRadius: '6px'
+  },
+  composeRecipientName: {
+    color: '#f5f1dd',
+    fontWeight: 'bold',
+    fontSize: '0.95rem'
+  },
+  composeRecipientMeta: {
+    color: '#777',
+    fontSize: '0.68rem',
+    letterSpacing: '0.5px',
+    marginTop: '3px'
+  },
+  composeRecipientSchedule: {
+    color: '#9acb92',
+    fontSize: '0.66rem',
+    marginTop: '4px'
+  },
+  composeSubject: {
+    width: '100%',
+    boxSizing: 'border-box',
+    backgroundColor: '#0d0d0d',
+    color: '#f5f1dd',
+    border: '1px solid #2b2b2b',
+    borderRadius: '8px',
+    padding: '10px 12px',
+    fontFamily: 'inherit',
+    fontSize: '0.82rem'
+  },
+  composeTextarea: {
+    width: '100%',
+    boxSizing: 'border-box',
+    minHeight: '120px',
+    resize: 'vertical',
+    backgroundColor: '#0d0d0d',
+    color: '#f5f1dd',
+    border: '1px solid #2b2b2b',
+    borderRadius: '8px',
+    padding: '10px 12px',
+    fontFamily: 'inherit',
+    fontSize: '0.82rem',
+    lineHeight: 1.5
+  },
+  composeToneRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '6px'
+  },
+  composeEmpty: {
+    color: '#333',
+    letterSpacing: '2px',
+    fontSize: '0.9rem',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '20px'
   }
 };

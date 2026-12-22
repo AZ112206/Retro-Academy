@@ -10,8 +10,12 @@ import { systemPrompt, buildIncomingPrompt, buildReplyPrompt } from './prompts.j
 import { sanitizeEmail, sanitizeReply, errorState, normalizeSenderType } from './validator.js';
 
 /** Human label shown by the UI for any retryable Ollama failure. */
-export function errorLabel() {
-  return `Could not reach Ollama (${getLocalModel()}) — Retry`;
+export function errorLabel(reason = 'unreachable') {
+  const model = getLocalModel();
+  if (reason === 'timeout') return `Ollama timed out (${model}) - Retry`;
+  if (reason === 'empty' || reason === 'malformed') return `Ollama returned an invalid reply (${model}) - Retry`;
+  if (reason === 'not_local') return `AI is OFFLINE - flip AI: LOCAL on the HUD`;
+  return `Could not reach Ollama (${model}) - Retry`;
 }
 
 function resolveSender(sender = {}) {

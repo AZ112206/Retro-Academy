@@ -13,7 +13,7 @@ import { deriveConsoleProfile, buildInitialSyllabi } from './consoleProfile.js';
 import { generateFacultyRoster } from '../../../../services/staffGenerator.js';
 import { generateRoster } from '../../../../services/studentGenerator.js';
 import { buildStudentPixelAppearance } from '../../../../services/studentPixelAppearance.js';
-import { generateIncomingEmail, generateThreadReply, buildAssignmentEmail } from './email/emailAIService.js';
+import { generateIncomingEmail, generateThreadReply, buildAssignmentEmail, senderTypeForStaff } from './email/emailAIService.js';
 import { totalWeight, normalizeCutoffs, QUARTERS, LETTER_ROWS, weightFor } from './gradebook/gradeCalculations';
 import {
   buildStudentComments, buildPost, assignmentPostBody, reminderPostBody,
@@ -25,9 +25,10 @@ import { handOutPlan } from '../Classroom/handOutPlan.js';
 import ClassroomLive from '../Classroom/ClassroomLive.jsx';
 import { plainTextFromHtml } from '../Classroom/richBoard.js';
 import {
-  getAIMode, setAIMode, getLocalModel, checkLocalLLMStatus, subscribe as subscribeAIMode, generateJSON
+  getAIMode, setAIMode, checkLocalLLMStatus, generateJSON, warmUpModel
 } from '../../../services/localLLM.js';
 import { senderTypeFromCategory } from '../../../services/agents/emailAgent/validator.js';
+import { errorLabel } from '../../../services/agents/emailAgent/index.js';
 
 const APPS = [
   { key: 'classroom', label: 'CLASSROOM', sub: 'BEV Live', available: true },
@@ -72,6 +73,31 @@ function buildColleaguePool({ facultyRoster, playerAvatar, playerDepartment, sch
   return Object.values(roster)
     .flat()
     .filter((member) => member && !member.isPlayer);
+}
+
+// Derive a deterministic retro .edu address from a name (directory / compose).
+function emailFor(name, kind = 'staff') {
+  const parts = String(name || '').trim().split(/\s+/);
+  const first = (parts[0] || 'user').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const last = (parts[parts.length - 1] || 'user').toLowerCase().replace(/[^a-z0-9]/g, '');
+  return kind === 'student' ? `${first}.${last}@student.retroacademy.edu` : `${first}.${last}@retroacademy.edu`;
+}
+
+// Human schedule line for a faculty member (no stored schedule -> derive from role).
+function facultyScheduleLine(staff) {
+  const role = String(staff?.role || '').toLowerCase();
+  if (/principal|dean/.test(role)) return 'Office Hours · Admin Wing · All Day';
+  if (/counselor/.test(role)) return 'Student Appointments · Guidance Office';
+  if (/nurse/.test(role)) return 'Clinic Hours · Nurse Office · All Day';
+  if (/cafeteria|meal|food/.test(role)) return 'Lunch Service · Cafeteria · Waves 1-4';
+  if (/custodian|maintenance|building|facilit/.test(role)) return 'Facilities · Campus · Rotating';
+  if (/librar|media/.test(role)) return 'Media Center · Library · All Day';
+  return `Periods 1-6 · ${staff?.courseSpecialty || 'Core Instruction'}`;
+}
+
+// Human schedule line for a student (rosterLabel already carries class | section | period).
+function studentScheduleLine(student) {
+  return student?.rosterLabel || `${student?.className || 'Class'} · ${student?.sectionCode || 'Section'}`;
 }
 
 const makeId = (prefix) => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -174,6 +200,28 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     return union.length ? union : fallbackStudents;
   }, [profile, schedule, periodStudents, fallbackStudents]);
 
+  // COMPOSE DIRECTORY — faculty + students flattened with derived .edu addresses
+  // and a human schedule line, mirroring the Set Up directory for quick emailing.
+  const directoryFaculty = useMemo(() => colleagues.map((member) => ({
+    id: member.id || member.name,
+    kind: 'faculty',
+    name: member.name,
+    role: member.role || '',
+    course: member.courseSpecialty || null,
+    email: emailFor(member.name, 'staff'),
+    schedule: facultyScheduleLine(member)
+  })), [colleagues]);
+
+  const directoryStudents = useMemo(() => attStudents.map((student) => ({
+    id: student.id,
+    kind: 'student',
+    name: student.name,
+    role: student.className || 'Student',
+    course: student.sectionCode || null,
+    email: emailFor(student.name, 'student'),
+    schedule: studentScheduleLine(student)
+  })), [attStudents]);
+
   const [activeApp, setActiveApp] = useState('email');
   const [stats, setStats] = useState(INITIAL_STATS);
   // Playable clock — advances period by period, day by day.
@@ -184,10 +232,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   // Classroom together — no manual day/period skipping.
   const [liveMinute, setLiveMinute] = useState(0);
   const [speed, setSpeed] = useState(1);
-  // UNIFIED AI ENGINE: 'offline' (deterministic builders) vs 'local' (Ollama).
-  // The pill in the HUD reflects + toggles it; everything falls back instantly.
-  const [aiMode, setAiModeState] = useState(getAIMode());
-  useEffect(() => subscribeAIMode(setAiModeState), []);
+
   // Full-screen mode: 'console' | 'classroom' (the desk computer toggles back).
   const [screen, setScreen] = useState('console');
   // Interactive Whiteboard (docs-style rich HTML, sanitized on write) +
@@ -286,6 +331,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   useEffect(() => {
     checkLocalLLMStatus().then((status) => {
       if (status.online && getAIMode() !== 'local') setAIMode('local');
+      if (status.online) warmUpModel(); // pre-load the model so the first email is instant
     }).catch(() => { /* offline stays offline */ });
   }, []);
 
@@ -398,23 +444,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   // First POST saves the roll call (+admin on a clean roster). Pressing it
   // again UPDATES the posted record with the latest marks/notes instead of
   // locking — the day's posted slot stays lit either way.
-  // AI ENGINE TOGGLE: probe Ollama (:11434) and flip LOCAL/OFFLINE. The pill
-  // re-renders via subscribeAIMode; every generate call degrades instantly.
-  const toggleAIMode = useCallback(async () => {
-    if (getAIMode() === 'local') {
-      setAIMode('offline');
-      setToast('[AI: OFFLINE — DETERMINISTIC BUILDERS BACK]');
-      return;
-    }
-    setToast('[CHECKING OLLAMA ON :11434…]');
-    const status = await checkLocalLLMStatus();
-    if (status.online) {
-      setAIMode('local');
-      setToast(`[AI: LOCAL — ${getLocalModel()} @ OLLAMA :11434]`);
-    } else {
-      setToast('[OLLAMA NOT RUNNING ON :11434 — GAME RUNS OFFLINE]');
-    }
-  }, []);
+
 
   const handlePostAttendance = useCallback((period) => {
     const periodRoster = periodStudents(period);
@@ -1047,7 +1077,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
       applyThreadUpdate(thread.id, (current) => ({
         ...current,
         waiting: false,
-        error: { message: `Could not reach Ollama (${getLocalModel()}) — Retry` }
+        error: { message: errorLabel(result.error) }
       }));
       return;
     }
@@ -1062,7 +1092,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
         {
           from: 'them',
           body: reply.replyBody,
-          ts: messageTs(current.messages.length),
+          ts: messageTs(current.messages.length, clock.day),
           sentiment: reply.sentiment,
           meterDelta: reply.meterDelta,
           resolvedThread: reply.resolved
@@ -1070,7 +1100,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
       ]
     }));
     applyMeterDelta(reply.meterDelta);
-  }, [resolveReply, applyThreadUpdate, applyMeterDelta]);
+  }, [resolveReply, applyThreadUpdate, applyMeterDelta, clock.day]);
 
   const handleReply = useCallback((threadId, text, tone) => {
     const thread = threads.find((item) => item.id === threadId);
@@ -1094,6 +1124,33 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
   }, [threads, applyThreadUpdate, finalizeReply]);
 
 
+  // COMPOSE — start a new outbound thread to any faculty/student from the directory.
+  const handleComposeSend = useCallback(async ({ recipient, subject, body, tone }) => {
+    if (!recipient) return;
+    const senderType = recipient.kind === 'student' ? 'STUDENT' : senderTypeForStaff(recipient);
+    const thread = {
+      id: makeId('thread'),
+      staffId: recipient.kind === 'faculty' ? recipient.id : null,
+      senderName: recipient.name,
+      senderRole: recipient.role || '',
+      senderCourse: recipient.kind === 'faculty' ? recipient.course : null,
+      senderType,
+      category: null,
+      urgency: 'normal',
+      subject,
+      meterDelta: null,
+      messages: [{ from: 'player', body, tone: tone || 'Supportive', ts: `P${clock.period} · Day ${clock.day}` }],
+      unread: false,
+      resolved: false,
+      waiting: true,
+      error: null,
+      archived: false,
+      flagged: false
+    };
+    setThreads((current) => [thread, ...current]);
+    setToast(`[EMAIL SENT · ${recipient.name.toUpperCase().slice(0, 16)} · ${senderType}]`);
+    finalizeReply(thread, thread.messages);
+  }, [clock.period, clock.day, finalizeReply]);
   const endDay = useCallback(() => {
     const teaching = schedule.filter((entry) => entry.teaching || entry.attending);
     const posted = teaching.filter((entry) => attendance.posted[entry.period]);
@@ -1379,16 +1436,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
             <VitalBar label="ADMIN #" value={stats.adminApproval} color={CB_PALETTE.admin} />
             <VitalBar label="DEPT %" value={stats.deptTrust} color={CB_PALETTE.dept} />
             <div style={{ ...styles.budgetChip, borderColor: CB_PALETTE.warn }}>{`BUDGET ${stats.budget}`}</div>
-            {/* UNIFIED AI ENGINE — click to probe Ollama and flip LOCAL/OFFLINE */}
-            <button
-              style={aiMode === 'local' ? styles.aiPillLocal : styles.aiPillOffline}
-              onClick={toggleAIMode}
-              title={aiMode === 'local'
-                ? 'LOCAL AI (OLLAMA) — CLICK TO GO BACK TO OFFLINE'
-                : 'CLICK TO CHECK LOCAL OLLAMA (qwen3.5:4b @ :11434)'}
-            >
-              {aiMode === 'local' ? `AI: LOCAL (${getLocalModel()})` : 'AI: OFFLINE'}
-            </button>
+
             {/* LIVE CLOCK SPEED — top-right cluster, beside the vitals */}
             {[['⏸', 'PAUSE'], ['1x', 1], ['2x', 2]].map(([label, value]) => (
               <button
@@ -1489,6 +1537,9 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
             {activeApp === 'email' ? (
               <InboxTab
                 threads={threads}
+                faculty={directoryFaculty}
+                students={directoryStudents}
+                onComposeSend={handleComposeSend}
                 schoolContext={schoolContext}
                 onReply={handleReply}
                 onRetry={handleRetry}
@@ -2282,33 +2333,7 @@ const styles = {
     lineHeight: 1.6,
     marginTop: '8px'
   },
-  aiPillLocal: {
-    fontFamily: 'inherit',
-    fontSize: '0.56rem',
-    fontWeight: 'bold',
-    letterSpacing: '1px',
-    color: '#0c0c0c',
-    backgroundColor: '#39FF14',
-    border: '1px solid #f5f1dd',
-    borderRadius: '999px',
-    padding: '5px 10px',
-    cursor: 'pointer',
-    boxShadow: '0 0 8px rgba(57, 255, 20, 0.4)',
-    whiteSpace: 'nowrap'
-  },
-  aiPillOffline: {
-    fontFamily: 'inherit',
-    fontSize: '0.56rem',
-    fontWeight: 'bold',
-    letterSpacing: '1px',
-    color: '#9acb92',
-    backgroundColor: '#0f130f',
-    border: '1px solid #2b2b2b',
-    borderRadius: '999px',
-    padding: '5px 10px',
-    cursor: 'pointer',
-    whiteSpace: 'nowrap'
-  },
+
   notepadAppMeta: {
     color: '#556566',
     fontSize: '0.58rem',

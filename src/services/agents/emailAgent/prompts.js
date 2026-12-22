@@ -1,6 +1,6 @@
 // prompts.js — role-specific system + user prompts for each senderType. Injects
 // real student/staff names, the current period, whiteboard plain text, active
-// assignments, and full thread history so qwen3.5:4b writes concretely instead
+// assignments, and full thread history so qwen2.5:3b writes concretely instead
 // of generically. Pure + dependency-free.
 
 const SENDER_PERSONAS = {

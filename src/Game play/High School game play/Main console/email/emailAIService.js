@@ -89,10 +89,10 @@ function meterDeltaFromStatEffects(effects = {}) {
   };
 }
 
-function senderTypeForStaff(staffMember) {
-  const roleKey = roleKeyOf(staffMember);
-  if (roleKey === 'admin') return 'ADMIN';
-  if (roleKey === 'counselor' || roleKey === 'nurse') return 'SUPPORT';
+export function senderTypeForStaff(staffMember) {
+  const role = String(staffMember?.role || '').toLowerCase();
+  if (/principal|dean|department head|dept chair|department chair|dept head/.test(role)) return 'ADMIN';
+  if (/counselor|nurse|\bit\b|information technology|tech support/.test(role)) return 'SUPPORT';
   return 'STAFF';
 }
 

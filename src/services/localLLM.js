@@ -7,9 +7,9 @@
 const AI_MODE_KEY = 'retro-console:aimode';
 export const AI_MODES = ['local', 'offline'];
 export const DEFAULT_OLLAMA_BASE = 'http://localhost:11434';
-export const DEFAULT_LOCAL_MODEL = 'qwen3.5:4b';
+export const DEFAULT_LOCAL_MODEL = 'qwen2.5:3b';
 const STATUS_TIMEOUT_MS = 1500;
-let GENERATE_TIMEOUT_MS = 45000; // full quiz generation on a local 4B model breathes here
+let GENERATE_TIMEOUT_MS = 180000; // full quiz generation on a local 4B model breathes here
 
 let baseURL = DEFAULT_OLLAMA_BASE;
 let model = DEFAULT_LOCAL_MODEL;
@@ -18,12 +18,8 @@ const listeners = new Set();
 let statusCache = null; // { at, online, model, models }
 
 function readStoredMode() {
-  try {
-    const stored = String(window.localStorage?.getItem(AI_MODE_KEY) || '').toLowerCase();
-    return AI_MODES.includes(stored) ? stored : 'offline';
-  } catch {
-    return 'offline'; // node tests / blocked storage default offline
-  }
+  // Local AI is always on by default - the offline toggle was removed.
+  return 'local';
 }
 
 function storeMode(next) {
@@ -95,6 +91,24 @@ export async function checkLocalLLMStatus() {
   }
 }
 
+/** Best-effort warm-up: pre-load the model into memory so the first real request
+ *  is instant. Fire-and-forget - never throws and never blocks gameplay. */
+export async function warmUpModel() {
+  if (mode !== 'local') return;
+  try {
+    await fetch(`${baseURL}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model,
+        stream: false,
+        keep_alive: '1h',
+        messages: [{ role: 'user', content: 'Say ok.' }]
+      })
+    });
+  } catch { /* warm-up is best-effort */ }
+}
+
 function resolveFallback(fallback) {
   return typeof fallback === 'function' ? fallback() : fallback;
 }
@@ -114,8 +128,9 @@ async function chatResult({ system, prompt, temperature = 0.7, json = false, tim
       body: JSON.stringify({
         model,
         stream: false,
+        keep_alive: '1h',
         format: json ? 'json' : undefined,
-        options: { temperature },
+        options: { temperature, think: false },
         messages: [
           ...(system ? [{ role: 'system', content: system }] : []),
           { role: 'user', content: prompt }

@@ -20,7 +20,7 @@ import { getAIMode } from '../../../../../services/localLLM.js';
 
 // Shown in the Studio chat panel instead of silent placeholder filler when
 // the player runs AI: LOCAL but Ollama is unreachable / returns garbage.
-export const OLLAMA_ERROR_TEXT = 'Could not reach Ollama at http://localhost:11434 — make sure qwen3.5:4b is running, then click Retry.';
+export const OLLAMA_ERROR_TEXT = 'Could not reach Ollama at http://localhost:11434 — make sure qwen2.5:3b is running, then click Retry.';
 
 const KIND_LABEL = { handout: 'WORKSHEET', quiz: 'QUIZ', hw: 'HOMEWORK' };
 

@@ -106,7 +106,7 @@ import { getAIMode } from '../../../../../services/localLLM.js';
 
 // Visible error for AI: LOCAL when Ollama is unreachable (never silently
 // swap canned assists).
-export const REWRITE_ERROR = 'Could not reach Ollama at http://localhost:11434 — make sure qwen3.5:4b is running, then click Retry.';
+export const REWRITE_ERROR = 'Could not reach Ollama at http://localhost:11434 — make sure qwen2.5:3b is running, then click Retry.';
 
 export async function rewriteItem({ text = '', prompt = '', choices = null, answer = null, topic = '', subject = '' } = {}) {
   const promptText = String(prompt || '').trim() || 'draft a clear classroom question';
