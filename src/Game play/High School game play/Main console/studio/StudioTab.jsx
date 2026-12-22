@@ -15,6 +15,7 @@ import { CONTROL_OPTIONS, DEFAULT_CONTROLS, applyVarianceToTelemetry, varianceFo
 import { withRecomputedTotals, clampTotalPoints } from './pointDistribution';
 import { generateSpecDoc, buildSpecDoc } from './agents/specBuilder';
 import { buildHandoutDoc, buildHwDoc, buildSlidesDoc } from './agents/categoryBuilders';
+import { buildPlan, applyPlanToSpec, classifyTool, studioAIBadge } from './agents/planAgent.js';
 import {
   SPEC_DEFAULTS, TYPE_META, blueprintTelemetry, emailTrigger, normalizeSpec
 } from './blueprint';
@@ -130,7 +131,11 @@ export default function StudioTab({
   onToast,
   activePeriod = null,
   budget = 500,
-  schoolType = null
+  schoolType = null,
+  onOpenAgent = null,
+  agentRequest = null,
+  onAgentRequestConsumed = null,
+  onSnapshot = null
 }) {
   const teachingPeriods = schedule.filter((entry) => entry.teaching).map((entry) => entry.period);
   const [view, setView] = useState('hub'); // 'hub' | tool key | 'library'
@@ -140,6 +145,13 @@ export default function StudioTab({
   const [lastDocs, setLastDocs] = useState({}); // { [toolKey]: previewPayload }
   const [preview, setPreview] = useState(null); // { toolKey, doc, savedItem }
   const [pushTarget, setPushTarget] = useState(null); // { toolKey, title, period, category, maxPoints }
+  // STUDIO AI AGENT (PLAN ↔ BUILD)
+  const [aiBar, setAiBar] = useState('');           // freeform prompt draft
+  const [studioMode, setStudioMode] = useState('PLAN'); // PLAN | BUILD
+  const [planCard, setPlanCard] = useState(null);   // editable blueprint
+  const [planPending, setPlanPending] = useState(false);
+  const [planNote, setPlanNote] = useState('');     // quick refinement draft
+  // STUDIO AI CHAT — multi-turn panel state
   const [notice, setNotice] = useState(null); // { text }
   // Steam-sim tone controls (quiz difficulty / open-note shaping).
   const [controls, setControls] = useState(DEFAULT_CONTROLS);
@@ -207,6 +219,43 @@ export default function StudioTab({
     if (toolKey === 'hw') return buildHwDoc({ topic, spec: catSpec, ...ctx, source });
     if (toolKey === 'slides') return buildSlidesDoc({ topic, spec: catSpec, ...ctx, source });
     return null;
+  };
+
+  // ---- STUDIO AI AGENT (PLAN ↔ BUILD) ----
+
+
+  const refinePlanCard = async () => {
+    const note = String(planNote || '').trim();
+    if (!note || !planCard) return;
+    const check = screenPrompt(note);
+    if (!check.allowed) { flashNotice('[ADMIN FILTER TRIGGERED: Inappropriate language detected — prompt blocked.]', 'bad'); return; }
+    setPlanPending(true);
+    try {
+      const prior = planCard;
+      const revised = await buildPlan({ prompt: `Revision request: "${note.slice(0, 120)}" — original: "${prior.title}" (${prior.type}, ${prior.itemCount} items)`, toolKey: prior.type, subjectKey });
+      setPlanCard({ ...revised, title: revised.title || prior.title });
+      flashNotice('BLUEPRINT REVISED ✓');
+    } finally {
+      setPlanPending(false);
+    }
+    setPlanNote('');
+  };
+
+  const approvePlan = async () => {
+    if (!planCard || pending) return;
+    const { toolKey, patch } = applyPlanToSpec(planCard);
+    // hand the locked blueprint straight to the builders: the item/point locks
+    // live in the builder pipeline, which runs the normal AI-or-offline path.
+    const blueprintPrompt = [
+      planCard.title,
+      ...(planCard.items || []).map((item) => `#${item.number} ${item.kind}${item.topic ? ` about ${item.topic}` : ''}${item.notes ? ` — ${item.notes}` : ''}`)
+    ].join(' | ');
+    const check = screenPrompt(blueprintPrompt);
+    if (!check.allowed) { setNotice({ text: '[ADMIN FILTER TRIGGERED ON BLUEPRINT — EDIT THE NOTES.]', tone: 'bad' }); return; }
+    setPrompt(toolKey, blueprintPrompt.slice(0, 400));
+    setPlanCard(null);
+    setView(toolKey);
+    await runTool(toolKey, { specPatch: patch });
   };
 
   const runTool = async (toolKey, preset) => {
@@ -357,6 +406,50 @@ export default function StudioTab({
   };
 
   const previewComposed = preview ? compose(preview) : null;
+  // ---- GLOBAL AGENT integration: report a compact draft snapshot upward,
+  // and DRAFT the agent's plan/build/edit requests for player review.
+  useEffect(() => {
+    if (!previewComposed?.doc) { onSnapshot?.(null); return; }
+    const doc = previewComposed.doc;
+    let position = 0;
+    const items = (doc.sections || []).flatMap((section) => (section.items || []).map((item) => {
+      position += 1;
+      return { number: position, kind: item.type || 'item', notes: String(item.prompt || '').slice(0, 40), points: item.points ?? section.pointsEach ?? 0 };
+    }));
+    onSnapshot?.({
+      title: doc.title || 'Draft', type: doc.kindLabel || 'DRAFT',
+      mode: doc.submission || 'PAPER', totalPoints: doc.totalPoints ?? 0,
+      items: items.slice(0, 16)
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [previewComposed, view]);
+
+  useEffect(() => {
+    if (!agentRequest) return;
+    const run = async () => {
+      try {
+        if (agentRequest.type === 'plan' && Array.isArray(agentRequest.plan?.items)) {
+          setPlanCard(agentRequest.plan);
+          flashNotice('AGENT DRAFTED A BLUEPRINT — REVIEW + APPROVE');
+        } else if (agentRequest.type === 'build' && agentRequest.toolKey) {
+          setPrompt(agentRequest.toolKey, String(agentRequest.prompt || 'AGENT build request'));
+          setView(agentRequest.toolKey);
+          await runTool(agentRequest.toolKey, null);
+        } else if (agentRequest.type === 'edit' && agentRequest.payload) {
+          const result = applyDocEdit(previewComposed?.doc || null, agentRequest.payload);
+          if (result) {
+            patchPreview(() => result);
+            flashNotice('AGENT EDIT QUEUED — REVIEW THE DRAFT');
+          }
+        }
+      } finally {
+        onAgentRequestConsumed?.();
+      }
+    };
+    run();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [agentRequest]);
+
   const quizTelemetry = blueprintTelemetry(spec, controls);
   const rawTelemetry = estimateCategory({
     toolKey: view,
@@ -501,6 +594,7 @@ export default function StudioTab({
         )}
         {view === 'library' && <span style={styles.libCountChip}>{`${library.length} SAVED ITEM${library.length === 1 ? '' : 'S'}`}</span>}
         <span style={styles.topHint}>ASSIGNMENT APP · BUILD 0.5</span>
+        <button style={styles.aiBar} onClick={onOpenAgent} title="OPEN THE GLOBAL AGENT DRAWER">AGENT ▸</button>
       </div>
 
       {view === 'hub' && (
@@ -597,6 +691,97 @@ export default function StudioTab({
       )}
 
       {/* PUSH TO GRADEBOOK modal */}
+      {/* PLAN CARD — editable blueprint before the builders run */}
+      {planCard && (
+        <div style={styles.modalOverlay}>
+          <div className="no-scrollbar" style={styles.planCard}>
+            <div style={styles.planCardHead}>BLUEPRINT — REVIEW, EDIT, APPROVE</div>
+            <div style={styles.planRow}>
+              <input
+                style={{ ...styles.planInput, ...styles.planTitleInput }}
+                value={planCard.title}
+                maxLength={60}
+                onChange={(event) => setPlanCard({ ...planCard, title: event.target.value })}
+              />
+            </div>
+            <div style={styles.planRow}>
+              <select
+                style={styles.planInput}
+                value={planCard.type}
+                onChange={(event) => setPlanCard({ ...planCard, type: event.target.value })}
+              >
+                <option value="quiz">QUIZ / TEST</option>
+                <option value="hw">HOMEWORK</option>
+                <option value="handout">HANDOUT / DOC</option>
+                <option value="slides">SLIDES DECK</option>
+              </select>
+              <select
+                style={styles.planInput}
+                value={planCard.mode}
+                onChange={(event) => setPlanCard({ ...planCard, mode: event.target.value })}
+              >
+                <option value="PAPER">PAPER</option>
+                <option value="DIGITAL">DIGITAL</option>
+              </select>
+              <label style={styles.planPtsLabel}>
+                {'TOTAL PTS '}
+                <input
+                  type="number"
+                  min="0"
+                  max="1000"
+                  style={styles.planPtsInput}
+                  value={planCard.totalPoints}
+                  onChange={(event) => setPlanCard({ ...planCard, totalPoints: Math.max(0, Math.min(1000, Number(event.target.value) || 0)) })}
+                />
+              </label>
+            </div>
+            <div style={styles.planItemsHead}>{`ITEMS — ${planCard.items.length} · EDIT NOTES + POINTS (1:1 COUNT LOCKED AT BUILD)`}</div>
+            <div className="no-scrollbar" style={styles.planItems}>
+              {planCard.items.map((item, index) => (
+                <div key={index} style={styles.planItem}>
+                  <span style={styles.planItemNo}>{`Q${item.number}`}</span>
+                  <input
+                    style={{ ...styles.planInput, ...styles.planItemKind }}
+                    value={item.kind}
+                    maxLength={16}
+                    onChange={(event) => setPlanCard({ ...planCard, items: planCard.items.map((row, i) => (i === index ? { ...row, kind: event.target.value } : row)) })}
+                  />
+                  <input
+                    style={{ ...styles.planInput, ...styles.planItemNote }}
+                    value={item.notes || item.topic}
+                    maxLength={80}
+                    placeholder="WHAT ITEM N COVERS..."
+                    onChange={(event) => setPlanCard({ ...planCard, items: planCard.items.map((row, i) => (i === index ? { ...row, notes: event.target.value } : row)) })}
+                  />
+                  <input
+                    type="number"
+                    min="0"
+                    style={{ ...styles.planInput, ...styles.planItemPts }}
+                    value={item.points}
+                    onChange={(event) => setPlanCard({ ...planCard, items: planCard.items.map((row, i) => (i === index ? { ...row, points: Math.max(0, Math.round(Number(event.target.value) || 0)) } : row)) })}
+                  />
+                </div>
+              ))}
+            </div>
+            <div style={styles.planRefine}>
+              <input
+                style={styles.planInput}
+                value={planNote}
+                maxLength={120}
+                placeholder="REVISION — e.g. MAKE Q3 MULTIPLE CHOICE AND WORTH 10 PTS"
+                onChange={(event) => setPlanNote(event.target.value)}
+                onKeyDown={(event) => { if (event.key === 'Enter' && !planPending) refinePlanCard(); }}
+              />
+              <button style={styles.planRefineBtn} disabled={planPending} onClick={refinePlanCard}>REFINE</button>
+            </div>
+            <div style={styles.planActions}>
+              <button style={styles.planCancel} onClick={() => setPlanCard(null)}>CANCEL</button>
+              <button style={styles.planApprove} disabled={planPending} onClick={approvePlan}>APPROVE &amp; BUILD</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {pushTarget && (
         <div style={styles.modalOverlay}>
           <div style={styles.modal}>
@@ -1836,6 +2021,12 @@ function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
           const check = screenPrompt(directive);
           if (!check.allowed) { setAiBox(null); setAiPending(false); return; }
           const result = await rewriteItem({ text: item.prompt, prompt: directive, choices: item.options || null, answer: item.answer ?? null, topic: doc.topic || doc.specMeta?.topic || '', subject: doc.subjectKey });
+          if (result?.error) {
+            setAiDraft('');
+            setAiPending(false);
+            window.alert(result.error + '\n\n(AI EDIT OFF — switch the HUD pill to AI: LOCAL settings, or edit the text manually.)');
+            return;
+          }
           onPatch((current) => withRecomputedTotals({
             ...current,
             sections: (current.sections || []).map((section, sIdx) => (
@@ -2408,6 +2599,309 @@ const styles = {
     fontFamily: '"Courier New", Courier, monospace',
     backgroundColor: '#101010',
     overflowY: 'auto'
+  },
+  chatPanel: {
+    margin: '8px 12px 0',
+    backgroundColor: '#0f130f',
+    border: '2px solid #39FF14',
+    borderRadius: '8px',
+    padding: '8px 10px'
+  },
+  chatPanelSlim: {
+    margin: '8px 12px 0',
+    backgroundColor: '#0f130f',
+    border: '2px solid #39FF14',
+    borderRadius: '8px',
+    padding: '6px 10px'
+  },
+  chatHead: { display: 'flex', alignItems: 'center', gap: '8px' },
+  chatToggle: {
+    fontFamily: 'inherit',
+    fontSize: '0.64rem',
+    fontWeight: 'bold',
+    letterSpacing: '2px',
+    color: '#39FF14',
+    backgroundColor: 'transparent',
+    border: 'none',
+    cursor: 'pointer',
+    padding: '2px 4px'
+  },
+  chatHeadStatus: {
+    color: '#9acb92',
+    fontSize: '0.54rem',
+    letterSpacing: '1px',
+    border: '1px solid #2b2b2b',
+    borderRadius: '999px',
+    padding: '3px 9px',
+    backgroundColor: '#0c0c0c',
+    whiteSpace: 'nowrap'
+  },
+  chatClear: {
+    marginLeft: 'auto',
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    letterSpacing: '1px',
+    color: '#ff5a5a',
+    backgroundColor: '#271414',
+    border: '1px solid #7a2020',
+    borderRadius: '5px',
+    padding: '4px 8px',
+    cursor: 'pointer'
+  },
+  chatLog: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
+    maxHeight: '180px',
+    overflowY: 'auto',
+    margin: '8px 0',
+    padding: '6px 8px',
+    backgroundColor: '#0b0e0b',
+    border: '1px solid #243124',
+    borderRadius: '6px'
+  },
+  chatEmpty: { color: '#4a5a4a', fontSize: '0.6rem', letterSpacing: '0.5px' },
+  chatYou: {
+    alignSelf: 'flex-end',
+    maxWidth: '85%',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '2px',
+    backgroundColor: '#18281c',
+    border: '1px solid #2f6f2f',
+    borderRadius: '8px 8px 2px 8px',
+    padding: '6px 9px'
+  },
+  chatAi: {
+    alignSelf: 'flex-start',
+    maxWidth: '88%',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '3px',
+    backgroundColor: '#101a10',
+    border: '1px solid #39FF1444',
+    borderRadius: '8px 8px 8px 2px',
+    padding: '6px 9px'
+  },
+  chatRole: { color: '#5e7a5e', fontSize: '0.48rem', fontWeight: 'bold', letterSpacing: '2px' },
+  chatText: { color: '#e8e4d4', fontSize: '0.66rem', lineHeight: 1.5 },
+  chatError: { color: '#ff8a7a', fontWeight: 'bold' },
+  chatChip: {
+    alignSelf: 'flex-start',
+    color: '#0c0c0c',
+    backgroundColor: '#00FFFF',
+    borderRadius: '4px',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    padding: '2px 7px'
+  },
+  chatThinking: { color: '#f6d365', fontSize: '0.6rem', letterSpacing: '2px', animation: 'none' },
+  chatInputRow: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' },
+  chatInput: {
+    flex: '1 1 220px',
+    minWidth: '160px',
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.72rem',
+    color: '#f5f1dd',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #2f6f2f',
+    borderRadius: '6px',
+    padding: '10px 12px',
+    outline: 'none'
+  },
+  chatSend: {
+    fontFamily: 'inherit',
+    fontSize: '0.66rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#000',
+    backgroundColor: '#00FFFF',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '10px 14px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  chatRetry: {
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#f6d365',
+    backgroundColor: '#1a1608',
+    border: '1px dashed #f6d365',
+    borderRadius: '6px',
+    padding: '9px 10px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  aiBar: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    flexWrap: 'wrap',
+    margin: '8px 12px 0',
+    padding: '8px 10px',
+    backgroundColor: '#0f130f',
+    border: '2px solid #39FF14',
+    borderRadius: '8px',
+    boxShadow: '0 0 12px rgba(57, 255, 20, 0.18)'
+  },
+  aiModeChip: {
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '2px',
+    color: '#9acb92',
+    backgroundColor: '#0c0c0c',
+    border: '1px solid #2b2b2b',
+    borderRadius: '6px',
+    padding: '8px 12px',
+    cursor: 'pointer'
+  },
+  aiModeActive: {
+    color: '#000000',
+    backgroundColor: '#39FF14',
+    border: '1px solid #24a10e'
+  },
+  aiBarInput: {
+    flex: '1 1 260px',
+    minWidth: '180px',
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.72rem',
+    color: '#f5f1dd',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #2f6f2f',
+    borderRadius: '6px',
+    padding: '10px 12px',
+    outline: 'none'
+  },
+  aiBarSubmit: {
+    fontFamily: 'inherit',
+    fontSize: '0.68rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#000',
+    backgroundColor: '#00FFFF',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '10px 14px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  aiBarStatus: {
+    color: '#9acb92',
+    fontSize: '0.54rem',
+    letterSpacing: '1px',
+    border: '1px solid #2b2b2b',
+    borderRadius: '999px',
+    padding: '5px 10px',
+    backgroundColor: '#0c0c0c',
+    whiteSpace: 'nowrap'
+  },
+  planCard: {
+    width: '100%',
+    maxWidth: '720px',
+    maxHeight: '84vh',
+    overflowY: 'auto',
+    backgroundColor: '#161616',
+    border: '2px solid #39FF14',
+    borderRadius: '10px',
+    padding: '18px',
+    boxShadow: '0 0 22px rgba(57, 255, 20, 0.28)'
+  },
+  planCardHead: {
+    color: '#39FF14',
+    fontWeight: 'bold',
+    letterSpacing: '2px',
+    fontSize: '0.86rem',
+    marginBottom: '12px'
+  },
+  planRow: { display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' },
+  planInput: {
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.68rem',
+    color: '#f5f1dd',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #2f6f2f',
+    borderRadius: '5px',
+    padding: '8px 9px',
+    outline: 'none'
+  },
+  planTitleInput: { flex: '1 1 220px', fontWeight: 'bold', fontSize: '0.78rem' },
+  planPtsLabel: {
+    color: '#9acb92',
+    fontSize: '0.6rem',
+    letterSpacing: '1px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px'
+  },
+  planPtsInput: { width: '70px' },
+  planItemsHead: {
+    color: '#8a8a8a',
+    fontSize: '0.58rem',
+    letterSpacing: '1px',
+    margin: '10px 0 6px'
+  },
+  planItems: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '5px',
+    maxHeight: '40vh',
+    overflowY: 'auto'
+  },
+  planItem: { display: 'flex', alignItems: 'center', gap: '6px' },
+  planItemNo: { color: '#39FF14', fontSize: '0.6rem', fontWeight: 'bold', minWidth: '26px' },
+  planItemKind: { width: '90px', flex: '0 0 90px' },
+  planItemNote: { flex: 1, minWidth: '120px' },
+  planItemPts: { width: '54px', flex: '0 0 54px' },
+  planRefine: { display: 'flex', gap: '6px', flex: '1 1 auto', margin: '10px 0 0' },
+  planRefineBtn: {
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#9acb92',
+    backgroundColor: '#12140f',
+    border: '1px solid #2b3524',
+    borderRadius: '5px',
+    padding: '8px 10px',
+    cursor: 'pointer'
+  },
+  planActions: {
+    display: 'flex',
+    justifyContent: 'flex-end',
+    gap: '8px',
+    marginTop: '12px'
+  },
+  planCancel: {
+    fontFamily: 'inherit',
+    fontSize: '0.66rem',
+    letterSpacing: '1px',
+    color: '#ddd',
+    backgroundColor: 'transparent',
+    border: '1px solid #888',
+    borderRadius: '6px',
+    padding: '9px 14px',
+    cursor: 'pointer'
+  },
+  planApprove: {
+    fontFamily: 'inherit',
+    fontSize: '0.7rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#000',
+    backgroundColor: '#39FF14',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '10px 16px',
+    cursor: 'pointer',
+    boxShadow: '0 0 10px rgba(57, 255, 20, 0.35)'
   },
   topBar: {
     position: 'sticky',

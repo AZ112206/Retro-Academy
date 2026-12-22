@@ -72,7 +72,8 @@ export default function ClassroomLive({
   onQueueOnDesk,
   onRemoveFromDeskQueue,
   onHandOut,
-  onOpenConsole
+  onOpenConsole,
+  onToggleAgent
 }) {
   const [hotbar, setHotbar] = useState(null); // 'library' | 'board' | 'prompt' | 'schedule' | 'notepad'
   const [selectedId, setSelectedId] = useState(null);
@@ -603,6 +604,7 @@ export default function ClassroomLive({
       {/* ---------- HOTBAR DOCK ---------- */}
       <div style={styles.hotbar}>
         {[
+          ['AGENT ⊳', () => onToggleAgent?.()],
           ['RETRO-OS', () => onOpenConsole?.()],
           ['LIBRARY', () => setHotbar(hotbar === 'library' ? null : 'library')],
           ['BOARD', () => setHotbar(hotbar === 'board' ? null : 'board')],

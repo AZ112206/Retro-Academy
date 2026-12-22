@@ -24,6 +24,10 @@ import { isAnnounced, blindsidedReaction, announcedReaction, applyMeters } from 
 import { handOutPlan } from '../Classroom/handOutPlan.js';
 import ClassroomLive from '../Classroom/ClassroomLive.jsx';
 import { plainTextFromHtml } from '../Classroom/richBoard.js';
+import AgentDrawer from './AgentDrawer.jsx';
+import {
+  AGENT_OFFLINE_NOTICE, agentCostFor, agentLookup, agentTurn, snapshotText
+} from './agentCore.js';
 import {
   getAIMode, setAIMode, getLocalModel, checkLocalLLMStatus, subscribe as subscribeAIMode, generateJSON
 } from '../../../services/localLLM.js';
@@ -36,6 +40,7 @@ const APPS = [
   { key: 'studio', label: 'STUDIO', sub: 'Assignments', available: true },
   { key: 'portal', label: 'PORTAL', sub: 'LMS', available: true },
   { key: 'bellschedule', label: 'BELL SCHEDULE', sub: 'Times', available: true },
+  { key: 'agent', label: 'AGENT', sub: 'Copilot', available: true },
   { key: 'notepad', label: 'NOTEPAD', sub: 'Notes', available: true }
 ];
 
@@ -188,6 +193,14 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   // The pill in the HUD reflects + toggles it; everything falls back instantly.
   const [aiMode, setAiModeState] = useState(getAIMode());
   useEffect(() => subscribeAIMode(setAiModeState), []);
+  // GLOBAL AGENT — one shared side-copilot chat across every app
+  const [agentOpen, setAgentOpen] = useState(false);
+  const [agentLog, setAgentLog] = useState([]);
+  const [agentPending, setAgentPending] = useState(false);
+  const [agentBias, setAgentBias] = useState('PLAN');
+  const [studioRequest, setStudioRequest] = useState(null);
+  const agentUsageRef = useRef({ day: 1, week: 1, count: 0 });
+  const studioSnapshotRef = useRef(null);
   // Full-screen mode: 'console' | 'classroom' (the desk computer toggles back).
   const [screen, setScreen] = useState('console');
   // Interactive Whiteboard (docs-style rich HTML, sanitized on write) +
@@ -253,6 +266,13 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     }),
     [clock.day, clock.period, departmentLabel, whiteboard, classroom.meters]
   );
+
+  // AUTO-CHECK OLLAMA HEALTH on boot — flips AI: LOCAL automatically when it runs.
+  useEffect(() => {
+    checkLocalLLMStatus().then((status) => {
+      if (status.online && getAIMode() !== 'local') setAIMode('local');
+    }).catch(() => { /* offline stays offline */ });
+  }, []);
 
   const staffForTrigger = useCallback((trigger) => {
     const wanted = {
@@ -335,6 +355,109 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
       }
     }));
   }, []);
+
+  // ---- GLOBAL AGENT: snapshot, costs, friction, send ----
+  const pushAgent = (entry) => setAgentLog((current) => [...current, entry]);
+  const buildAgentSnapshot = () => {
+    const period = live.period;
+    const roster = (period != null && periodStudents(period)) || [];
+    const marks = attendance.marks?.[period] || {};
+    const counts = { present: 0, absent: 0, tardy: 0, unmarked: 0 };
+    roster.forEach((student) => {
+      const code = marks[student.id]?.code;
+      if (code === 'P') counts.present += 1;
+      else if (code === 'A') counts.absent += 1;
+      else if (code === 'T') counts.tardy += 1;
+      else counts.unmarked += 1;
+    });
+    const names = (filterFn) => roster.filter(filterFn).map((s) => s.name.split(' ')[0]);
+    const status = classroom.statuses || {};
+    const awaiting = (dayTimeline.blocks || [])
+      .filter((block) => block.kind === 'block' && (block.teaching || block.attending) && block.end <= liveMinute && !attendance.posted[block.period])
+      .map((block) => block.label);
+    return {
+      clock: { day: clock.day, week: clock.week, quarter: clock.quarter, dayName: live.dayName, time: live.timeLabel, period: live.periodLabel, phase: live.phase, paused: speed === 'PAUSE' },
+      attendance: { counts, awaiting, posted: attendance.posted?.[period] ? 'yes' : 'no' },
+      classroom: {
+        raised: names((s) => status[s.id] === 'raised'),
+        offTask: names((s) => status[s.id] === 'offtask'),
+        panic: names((s) => status[s.id] === 'panic')
+      },
+      students: roster.slice(0, 24).map((s) => ({
+        name: s.name.split(' ')[0],
+        mark: marks[s.id]?.code || '—',
+        status: status[s.id] || 'focused',
+        thought: String(classroom.thoughts?.[s.id] || '').slice(0, 40)
+      })),
+      studio: studioSnapshotRef.current,
+      deskQueue: deskQueue.map((entry) => `${entry.item.title} (${entry.note || 'queued'})`),
+      whiteboard: plainTextFromHtml(whiteboard.html || '').slice(0, 160),
+      meters: classroom.meters,
+      stats: { sanity: stats.sanity, energy: stats.energy, admin: stats.adminApproval, dept: stats.deptTrust, budget: stats.budget },
+      agentUsage: agentUsageRef.current.count
+    };
+  };
+
+  const handleAgentSend = async (input) => {
+    const text = String(input || '').trim();
+    if (!text || agentPending) return;
+    const snapshot = buildAgentSnapshot();
+    // resource costs — shown next to SEND before the prompt even fires
+    const cost = agentCostFor(text);
+    applyStatEffects({ energy: -cost.energy });
+    if (cost.budget) setStats((current) => ({ ...current, budget: Math.max(0, current.budget - cost.budget) }));
+    // live-class friction: eyes on the screen instead of the room
+    if (speed !== 'PAUSE') {
+      patchClassroom((current) => ({
+        ...current,
+        meters: applyMeters(current.meters, { noise: 2, focus: -2 })
+      }));
+    }
+    agentUsageRef.current.count += 1;
+    pushAgent({ role: 'you', text });
+
+    // pure read-only lookups answer in ANY mode (free of the honesty error)
+    const looked = agentLookup(text, snapshot);
+    if (looked) {
+      pushAgent({ role: 'ai', text: looked, chips: ['[CONTEXT LOOKUP · -1 EN]'] });
+      return;
+    }
+    if (getAIMode() !== 'local') {
+      setAIMode('offline');
+      pushAgent({ role: 'ai', text: AGENT_OFFLINE_NOTICE, error: true, chips: ['[AI: OFFLINE]'] });
+      return;
+    }
+    setAgentPending(true);
+    try {
+      const turn = await agentTurn({
+        history: agentLog.slice(-8),
+        input: text,
+        snapshotText: snapshotText(snapshot),
+        bias: agentBias
+      });
+      if (!turn) {
+        pushAgent({ role: 'ai', text: AGENT_OFFLINE_NOTICE, error: true, chips: [] });
+        return;
+      }
+      const chips = [];
+      if (turn.action === 'plan') chips.push('[PLAN DRAFTED — REVIEW IN STUDIO]');
+      if (turn.action === 'build') chips.push('[DRAFTED — REVIEW IN STUDIO WORKSPACE]');
+      if (turn.action === 'update_item' || turn.action === 'update_meta') chips.push('[EDIT QUEUED — REVIEW IN STUDIO]');
+      pushAgent({ role: 'ai', text: turn.message, chips, error: false });
+      // ACCOUNTABILITY: the agent never executes — it routes DRAFTS into the
+      // Studio for the player to review, edit, and commit themselves.
+      if (turn.action === 'plan' && Array.isArray(turn.payload?.items)) {
+        setStudioRequest({ type: 'plan', plan: turn.payload, id: makeId('req') });
+      } else if (turn.action === 'build' && turn.payload?.toolKey) {
+        setStudioRequest({ type: 'build', toolKey: turn.payload.toolKey, prompt: turn.payload.prompt || text, id: makeId('req') });
+      } else if (turn.action === 'update_item' || turn.action === 'update_meta') {
+        setStudioRequest({ type: 'edit', payload: turn.payload, id: makeId('req') });
+      }
+    } finally {
+      setAgentPending(false);
+    }
+  };
+  const agentCostBadge = (input) => agentCostFor(input || '').label;
 
   // First POST saves the roll call (+admin on a clean roster). Pressing it
   // again UPDATES the posted record with the latest marks/notes instead of
@@ -1247,6 +1370,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
       sanity: clamp(current.sanity + 4, 0, 100)
     }));
     dayLogRef.current = { emails: 0, budgetSpent: 0 };
+    agentUsageRef.current = { day: morning.day, week: morning.week, count: 0 };
     const morning = nextClock(clock);
     setClock(morning);
     // the live block schedule rewinds to pre-bell; speed carries over
@@ -1352,6 +1476,11 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
               libraryItems={studioLibrary}
               onHandOut={handOutFromLibrary}
               onOpenConsole={() => setScreen('console')}
+              onToggleAgent={() => setAgentOpen(true)}
+              agentRequest={studioRequest}
+              onAgentRequestConsumed={() => setStudioRequest(null)}
+              onSnapshot={(payload) => { studioSnapshotRef.current = payload; }}
+              onOpenAgent={() => setAgentOpen(true)}
               deskQueue={deskQueue}
               onQueueOnDesk={queueOnDesk}
               onRemoveFromDeskQueue={removeFromDeskQueue}
@@ -1366,10 +1495,10 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
                 style={{
                   ...styles.dockButton,
                   ...(app.available ? styles.dockAvailable : {}),
-                  ...((screen === 'classroom' && app.key === 'classroom') || activeApp === app.key ? styles.dockActive : {})
+                                      ...(((agentOpen && app.key === 'agent') || (screen === 'classroom' && app.key === 'classroom') || activeApp === app.key) ? styles.dockActive : {})
                 }}
                 disabled={!app.available}
-                onClick={() => requestSwitch(() => (app.key === 'classroom' ? setScreen('classroom') : setActiveApp(app.key)))}
+                onClick={() => { if (app.key === 'agent') { setAgentOpen((open) => !open); } else { requestSwitch(() => (app.key === 'classroom' ? setScreen('classroom') : setActiveApp(app.key))); } }}
               >
                 <span style={styles.dockLabel}>{app.label}</span>
                 <span style={styles.dockSub}>
@@ -1594,6 +1723,21 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
           </div>
         </div>
       )}
+
+      {/* GLOBAL AGENT DRAWER — shared across every app */}
+      <AgentDrawer
+        open={agentOpen}
+        onClose={() => setAgentOpen(false)}
+        log={agentLog}
+        pending={agentPending}
+        badge={aiMode === 'local' ? `AI: LOCAL (${getLocalModel()})` : 'AI: OFFLINE'}
+        bias={agentBias}
+        onBias={setAgentBias}
+        costFor={agentCostFor}
+        onSend={handleAgentSend}
+        onClear={() => setAgentLog([])}
+        footerLine={`CONTEXT: ${live.timeLabel} · ${live.periodLabel} · ${speed === 'PAUSE' ? 'PAUSED — PLANNING' : 'LIVE'} · USES TODAY ${agentUsageRef.current.count}`}
+      />
 
       {/* Retro confirmation toast */}
       {toast && (

@@ -16,6 +16,12 @@ import { FORMULA_BOX } from './handoutAgent.js';
 import { callGemini, parseGeminiJson } from './geminiClient.js';
 import { screenPrompt } from '../contentFilter.js';
 
+import { getAIMode } from '../../../../../services/localLLM.js';
+
+// Shown in the Studio chat panel instead of silent placeholder filler when
+// the player runs AI: LOCAL but Ollama is unreachable / returns garbage.
+export const OLLAMA_ERROR_TEXT = 'Could not reach Ollama at http://localhost:11434 — make sure qwen3.5:4b is running, then click Retry.';
+
 const KIND_LABEL = { handout: 'WORKSHEET', quiz: 'QUIZ', hw: 'HOMEWORK' };
 
 // Parts can stack past VI (hidden FRQ + scratch on a 7-section paper) —
@@ -367,6 +373,16 @@ export async function generateSpecDoc({ topic = '', kind = 'quiz', subjectKey = 
 
   const raw = await callGemini(prompt);
   const parsed = raw ? parseGeminiJson(raw) : null;
+  if (getAIMode() === 'local' && !parsed) {
+    // AI: LOCAL is on — dead transport or invalid JSON must SURFACE, never
+    // silently swap in canned placeholder text.
+    return {
+      blocked: false,
+      error: OLLAMA_ERROR_TEXT,
+      doc: null,
+      caches: existingCaches
+    };
+  }
 
   const caches = {};
   if (parsed && typeof parsed === 'object') {

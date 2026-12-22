@@ -9,7 +9,7 @@ export const AI_MODES = ['local', 'offline'];
 export const DEFAULT_OLLAMA_BASE = 'http://localhost:11434';
 export const DEFAULT_LOCAL_MODEL = 'qwen3.5:4b';
 const STATUS_TIMEOUT_MS = 1500;
-let GENERATE_TIMEOUT_MS = 20000;
+let GENERATE_TIMEOUT_MS = 45000; // full quiz generation on a local 4B model breathes here
 
 let baseURL = DEFAULT_OLLAMA_BASE;
 let model = DEFAULT_LOCAL_MODEL;

@@ -1252,6 +1252,92 @@ test('section order: dragging parts reflows the paper (MCQ second etc), unlisted
   assert.equal(buildSpecDoc({ topic: 'vocab', subjectKey: 'general', spec: cleared }).sections[0].title.includes('MULTIPLE CHOICE'), true);
 });
 
+// ---------------------------------------------------------------------------
+// Studio AI agent: PLAN ↔ BUILD (planAgent)
+// ---------------------------------------------------------------------------
+
+test('planAgent: offline PLAN parses counts + type straight from the prompt', async () => {
+  const { buildPlan, classifyTool } = await import('../src/Game play/High School game play/Main console/studio/agents/planAgent.js');
+  assert.equal(classifyTool('Make a 5-question Physics quiz on momentum with a hard trick question at the end'), 'quiz');
+  assert.equal(classifyTool('Build 6 slides deck about photosynthesis'), 'slides');
+  assert.equal(classifyTool('Give me a guided notes handout on WWI'), 'handout');
+  assert.equal(classifyTool('12 drills homework on fractions'), 'hw');
+
+  // offline (no Ollama in tests) — the plan is fully deterministic
+  const plan = await buildPlan({ prompt: 'Make a 5-question Physics quiz on momentum with a hard trick question at the end', subjectKey: 'physics' });
+  assert.equal(plan.type, 'quiz');
+  assert.equal(plan.itemCount, 5);
+  assert.equal(plan.items.length, 5, 'strict 1:1 item count in the blueprint itself');
+  assert.match(plan.title, /quiz/i);
+  assert.ok(plan.items.every((item) => Number.isFinite(item.number) && Number.isFinite(item.points)));
+  assert.equal(plan.items.reduce((sum, item) => sum + item.points, 0) > 0, true);
+  // a hung/nonexistent Ollama can never block the offline path is verified by
+  // local mode tests — here mode is offline so zero fetch is implied
+});
+
+test('planAgent: APPROVE converts the plan to exact spec patches for the builders', async () => {
+  const { applyPlanToSpec, offlinePlanFor } = await import('../src/Game play/High School game play/Main console/studio/agents/planAgent.js');
+  const quizPlan = offlinePlanFor({ prompt: '4-question quiz', toolKey: 'quiz' });
+  const quizPatch = applyPlanToSpec(quizPlan);
+  assert.equal(quizPatch.toolKey, 'quiz');
+  const tally = quizPatch.patch;
+  assert.equal(tally.mc + tally.tf + tally.fill + tally.frq + tally.essay + tally.bonus + tally.multiPart, quizPlan.itemCount, '1:1: patches count = blueprint count');
+  assert.equal(tally.quizKind, 'custom');
+
+  const hwPlan = { ...offlinePlanFor({ prompt: 'digital homework 3 items', toolKey: 'hw' }), mode: 'DIGITAL' };
+  const hwPatch = applyPlanToSpec(hwPlan);
+  assert.equal(hwPatch.patch.submission, 'digital', 'DIGITAL mode rides the spec');
+  assert.equal(hwPatch.patch.drills + hwPatch.patch.reflections + hwPatch.patch.multiPart + hwPatch.patch.bonus, hwPlan.itemCount);
+
+  const slidesPlan = offlinePlanFor({ prompt: '5 slides', toolKey: 'slides' });
+  const slidesPatch = applyPlanToSpec(slidesPlan);
+  assert.equal(slidesPatch.toolKey, 'slides');
+  assert.ok(slidesPatch.patch.slideCount >= 1);
+});
+
+test('chatAgent: OFFLINE TEMPLATE MODE parses surgical edits + plans deterministically', async () => {
+  const { offlineTurn, applyDocEdit } = await import('../src/Game play/High School game play/Main console/studio/agents/chatAgent.js');
+  const pts = offlineTurn('Drop Q3 to 5 points', { title: 'Quiz', sections: [] });
+  assert.equal(pts.action, 'update_item');
+  assert.equal(pts.payload.number, 3);
+  assert.equal(pts.payload.value, 5);
+  assert.ok(pts.chips[0].includes('Q3'));
+  const kind = offlineTurn('Make Q2 multiple choice', { title: 'Quiz', sections: [] });
+  assert.equal(kind.payload.field, 'kind');
+  assert.equal(kind.payload.value, 'mc');
+  const title = offlineTurn('Rewrite the title to sound funnier: The Momentum Mayhem', { title: 'Quiz', sections: [] });
+  assert.equal(title.action, 'update_meta');
+  assert.equal(title.payload.field, 'title');
+  assert.ok(title.payload.value.includes('Momentum Mayhem'));
+  const plan = offlineTurn('Make a 4-question momentum quiz blueprint');
+  assert.equal(plan.action, 'plan');
+  assert.equal(plan.payload.itemCount, 4);
+  assert.ok(plan.chips[0].includes('PLAN DRAFTED'));
+  assert.ok(String(pts.message).includes('[OFFLINE TEMPLATE MODE]'));
+  const doc = {
+    title: 'Quiz',
+    sections: [
+      { items: [{ prompt: 'A', points: 2 }, { prompt: 'B', points: 2 }] },
+      { items: [{ prompt: 'C', points: 2 }, { prompt: 'D', points: 2 }] }
+    ]
+  };
+  const next = applyDocEdit(doc, { number: 3, field: 'points', value: 9 });
+  assert.equal(next.sections[0].items[0].points, 2, 'Q1 untouched');
+  assert.equal(next.sections[1].items[0].points, 9, 'Q3 hit');
+  assert.equal(next.sections[1].items[1].points, 2, 'Q4 untouched');
+  assert.equal(next.title, 'Quiz');
+  const kindDoc = applyDocEdit(doc, { number: 2, field: 'kind', value: 'tf' });
+  assert.equal(kindDoc.sections[0].items[1].type, 'tf');
+  const titled = applyDocEdit(doc, { field: 'title', value: 'Momentum Mayhem' });
+  assert.equal(titled.title, 'Momentum Mayhem');
+});
+
+test('planAgent: the AI badge names LOCAL (model) vs OFFLINE (Deterministic)', async () => {
+  const { studioAIBadge } = await import('../src/Game play/High School game play/Main console/studio/agents/planAgent.js');
+  const badge = studioAIBadge();
+  assert.ok(/AI: OFFLINE \(Deterministic\)/.test(badge) || /AI: LOCAL \(/.test(badge));
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) {
   failures.forEach(({ name, error }) => console.error(`- ${name}: ${error.message}`));

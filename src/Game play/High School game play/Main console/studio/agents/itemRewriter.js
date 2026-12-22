@@ -102,6 +102,12 @@ export function offlineRewrite(text, directive = '', { choices = null, answer = 
 }
 
 /** AI path: one call per item, subject/topic-aware, silent fallback. */
+import { getAIMode } from '../../../../../services/localLLM.js';
+
+// Visible error for AI: LOCAL when Ollama is unreachable (never silently
+// swap canned assists).
+export const REWRITE_ERROR = 'Could not reach Ollama at http://localhost:11434 — make sure qwen3.5:4b is running, then click Retry.';
+
 export async function rewriteItem({ text = '', prompt = '', choices = null, answer = null, topic = '', subject = '' } = {}) {
   const promptText = String(prompt || '').trim() || 'draft a clear classroom question';
   const isBlank = isPlaceholder(text);
@@ -117,6 +123,9 @@ export async function rewriteItem({ text = '', prompt = '', choices = null, answ
     {"text":"the new question text"${choices ? ',"choices":["a","b","c","d"]' : ''},"note":"3-word summary of what changed"}
   `);
   const parsed = raw ? parseGeminiJson(raw) : null;
+  if (getAIMode() === 'local' && (!parsed || (raw === null))) {
+    return { error: REWRITE_ERROR, source: 'error' };
+  }
   if (parsed && typeof parsed.text === 'string' && parsed.text.trim()) {
     return {
       text: parsed.text.trim().slice(0, 240),
