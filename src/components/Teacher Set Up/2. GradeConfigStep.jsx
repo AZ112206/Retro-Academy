@@ -179,9 +179,6 @@ export default function GradeConfigStep({ schoolType, stateVars, stateSetters, o
           <button style={{ ...styles.backButton, flex: '1 1 220px' }} onClick={onBack}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}><RetroArrow direction="left" /> BACK</span>
           </button>
-          <button style={{ ...styles.exitButton, flex: '1 1 220px' }} onClick={onExit}>
-            RETURN TO MAIN MENU
-          </button>
           <button style={{ ...styles.saveButton, flex: '2 1 240px' }} onClick={onSaveGame}>
             SAVE GAME
           </button>

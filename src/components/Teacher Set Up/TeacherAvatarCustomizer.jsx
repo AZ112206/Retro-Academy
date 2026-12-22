@@ -781,7 +781,6 @@ export default function TeacherAvatarCustomizer({ initialData = null, onStateCha
         <button style={{ ...styles.backButton, flex: '1 1 180px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }} onClick={onBack}>
           <RetroArrow direction="left" /> BACK
         </button>
-        <button style={{ ...styles.exitButton, flex: '1 1 180px' }} onClick={onExit}>MAIN MENU</button>
         <button style={{ ...styles.saveButton, flex: '2 1 240px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }} onClick={onSaveGame}>SAVE GAME</button>
         <button style={{ ...styles.actionButton, flex: '2 1 240px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }} onClick={handleFinishCustomization}>
           VALIDATE BADGE <RetroArrow color="#0a0a0a" />

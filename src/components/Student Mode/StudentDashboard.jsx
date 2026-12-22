@@ -131,7 +131,6 @@ function StudentDashboard({ onExit, initialData = null, onStateChange = null, on
         </div>
 
         <div style={styles.footerActions}>
-          <button style={styles.backButton} onClick={onExit}>Back to Main Menu</button>
           <button style={styles.saveButton} onClick={onSaveGame}>Save Game</button>
         </div>
         {saveMessage ? <p style={styles.slotText}>{saveMessage}</p> : null}

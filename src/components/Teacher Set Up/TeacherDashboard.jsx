@@ -129,7 +129,7 @@ const WORLD_LOADING_STEPS = [
   { key: 'world', label: 'Game world', color: '#39FF14' }
 ];
 
-export default function TeacherDashboard({ onExit, initialData = null, onStateChange = null, onSaveGame = null, activeSlotLabel = '', saveMessage = '' }) {
+export default function TeacherDashboard({ onExit, initialData = null, onStateChange = null, onSaveGame = null, activeSlotLabel = '', saveMessage = '', hasUnsavedChanges = false }) {
   // Step workflow tracker: 'SCHOOL_TYPE' | 'GRADE_CONFIG' | 'CLASS_SELECTION' | 'SCHEDULE_MATRIX' | 'AVATAR_CUSTOMIZE' | 'SCHOOL_DIRECTORY' | 'WORLD_ENTER'
   const [step, setStep] = useState(initialData?.step === 'WORLD_MAP' ? 'WORLD_ENTER' : (initialData?.step || 'SCHOOL_TYPE'));
   
@@ -478,6 +478,8 @@ export default function TeacherDashboard({ onExit, initialData = null, onStateCh
           playerDepartment={highSchoolDept || selectedClass || null}
           playerGrade={schoolType === 'Middle' ? middleGrade : (elementaryGrade ?? null)}
           onExit={onExit}
+          onSave={onSaveGame}
+          hasUnsavedChanges={hasUnsavedChanges}
         />
       );
     }

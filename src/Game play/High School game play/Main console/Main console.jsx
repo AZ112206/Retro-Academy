@@ -25,6 +25,7 @@ import { handOutPlan } from '../Classroom/handOutPlan.js';
 import { appendDeskQueueEntry, nextDeskVersion, versionKeyForItem } from '../Classroom/deskQueue.js';
 import { buildSyllabusDeskItem } from './gradebook/syllabusPaper.js';
 import ClassroomLive from '../Classroom/ClassroomLive.jsx';
+import GameMenu from '../../../components/GameMenu.jsx';
 import { plainTextFromHtml } from '../Classroom/richBoard.js';
 import {
   getAIMode, setAIMode, checkLocalLLMStatus, generateJSON, warmUpModel
@@ -142,6 +143,7 @@ function createThread(staffMember, email, seedIndex, day = 1) {
     waiting: false,
     error: null,
     archived: false,
+    trashed: false,
     flagged: false
   };
 }
@@ -161,7 +163,7 @@ const CB_PALETTE = {
   warn: '#E69F00'
 };
 
-export default function MainConsole({ facultyRoster = null, playerAvatar = null, playerDepartment = null, schoolType = null, playerGrade = null, onExit }) {
+export default function MainConsole({ facultyRoster = null, playerAvatar = null, playerDepartment = null, schoolType = null, playerGrade = null, onExit, onSave = null, hasUnsavedChanges = false }) {
   // Setup alignment: derive the REAL schedule/rosters/classes from the Teacher
   // Set Up snapshot (contract schedule + school type). Standalone boots fall back.
   // This MUST come first — everything below keys off the derived schedule.
@@ -307,7 +309,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const [threads, setThreads] = useState([]);
 
   const unreadCount = useMemo(
-    () => threads.filter((thread) => thread.unread && !thread.archived).length,
+    () => threads.filter((thread) => thread.unread && !thread.archived && !thread.trashed).length,
     [threads]
   );
 
@@ -405,6 +407,18 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const handleToggleArchive = useCallback((threadId) => {
     applyThreadUpdate(threadId, (thread) => ({ ...thread, archived: !thread.archived }));
   }, [applyThreadUpdate]);
+
+  const handleTrashThread = useCallback((threadId) => {
+    applyThreadUpdate(threadId, (thread) => ({ ...thread, trashed: true }));
+  }, [applyThreadUpdate]);
+
+  const handleRestoreThread = useCallback((threadId) => {
+    applyThreadUpdate(threadId, (thread) => ({ ...thread, trashed: false, archived: false }));
+  }, [applyThreadUpdate]);
+
+  const handleDeleteThread = useCallback((threadId) => {
+    setThreads((current) => current.filter((thread) => thread.id !== threadId));
+  }, []);
 
   // Show a short retro confirmation toast that clears itself.
   useEffect(() => {
@@ -1214,6 +1228,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
       waiting: true,
       error: null,
       archived: false,
+      trashed: false,
       flagged: false
     };
     setThreads((current) => [thread, ...current]);
@@ -1500,10 +1515,10 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
                 {label}
               </button>
             ))}
+
+            {/* 3-DOTS MENU — top right of the class indicator bar */}
+            <GameMenu inline onSave={onSave} onExit={onExit} hasUnsavedChanges={hasUnsavedChanges} />
           </div>
-          {onExit && (
-            <button style={styles.exitButton} onClick={onExit}>EXIT</button>
-          )}
         </div>
 
         <div style={styles.body}>
@@ -1598,6 +1613,9 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
                 onOpenThread={handleOpenThread}
                 onToggleFlag={handleToggleFlag}
                 onToggleArchive={handleToggleArchive}
+                onTrashThread={handleTrashThread}
+                onRestoreThread={handleRestoreThread}
+                onDeleteThread={handleDeleteThread}
               />
             ) : activeApp === 'attendance' ? (
               <AttendanceTab

@@ -6,7 +6,8 @@ const FOLDERS = [
   { key: 'inbox', label: 'Inbox' },
   { key: 'sent', label: 'Sent' },
   { key: 'flagged', label: 'Flagged / Urgent' },
-  { key: 'archive', label: 'Archive' }
+  { key: 'archive', label: 'Archive' },
+  { key: 'trash', label: 'Trash' }
 ];
 
 const SENDER_TABS = [
@@ -49,7 +50,10 @@ export default function InboxTab({
   onRetry,
   onOpenThread,
   onToggleFlag,
-  onToggleArchive
+  onToggleArchive,
+  onTrashThread,
+  onRestoreThread,
+  onDeleteThread
 }) {
   const [folder, setFolder] = useState('inbox');
   const [senderFilter, setSenderFilter] = useState('ALL');
@@ -66,12 +70,18 @@ export default function InboxTab({
   const [composeTone, setComposeTone] = useState('Supportive');
 
   const unreadCount = useMemo(
-    () => threads.filter((thread) => thread.unread && !thread.archived).length,
+    () => threads.filter((thread) => thread.unread && !thread.archived && !thread.trashed).length,
+    [threads]
+  );
+  const trashCount = useMemo(
+    () => threads.filter((thread) => thread.trashed).length,
     [threads]
   );
 
   const visibleThreads = useMemo(() => {
     return threads.filter((thread) => {
+      if (folder === 'trash') return Boolean(thread.trashed);
+      if (thread.trashed) return false;
       if (folder === 'archive' && !thread.archived) return false;
       if (folder !== 'archive' && thread.archived) return false;
       if (folder === 'sent' && !thread.messages.some((m) => m.from === 'player')) return false;
@@ -185,6 +195,9 @@ export default function InboxTab({
             {entry.key === 'inbox' && unreadCount > 0 && (
               <span style={styles.folderBadge}>{unreadCount}</span>
             )}
+            {entry.key === 'trash' && trashCount > 0 && (
+              <span style={styles.folderBadge}>{trashCount}</span>
+            )}
           </button>
         ))}
 
@@ -248,9 +261,11 @@ export default function InboxTab({
         ))}
         {visibleThreads.length === 0 && (
           <div style={styles.emptyPane}>
-            {threads.length === 0
-              ? 'INBOX ZERO — EMAILS ARRIVE WHEN GAMEPLAY EARNS THEM.'
-              : 'NOTHING HERE'}
+            {folder === 'trash'
+              ? 'TRASH IS EMPTY'
+              : threads.length === 0
+                ? 'INBOX ZERO — EMAILS ARRIVE WHEN GAMEPLAY EARNS THEM.'
+                : 'NOTHING HERE'}
           </div>
         )}
       </div>
@@ -267,18 +282,47 @@ export default function InboxTab({
                 <div style={styles.convRole}>{selected.senderRole}{selected.senderCourse ? ` — ${selected.senderCourse}` : ''}</div>
               </div>
               <div style={styles.convHeaderActions}>
-                <button
-                  style={styles.headerButton}
-                  onClick={() => onToggleFlag?.(selected.id)}
-                >
-                  {selected.flagged ? '★ FLAGGED' : '☆ FLAG'}
-                </button>
-                <button
-                  style={styles.headerButton}
-                  onClick={() => onToggleArchive?.(selected.id)}
-                >
-                  {selected.archived ? 'UNARCHIVE' : 'ARCHIVE'}
-                </button>
+                {selected.trashed ? (
+                  <>
+                    <button
+                      style={styles.headerButton}
+                      onClick={() => onRestoreThread?.(selected.id)}
+                    >
+                      PUT BACK IN INBOX
+                    </button>
+                    <button
+                      style={{ ...styles.headerButton, ...styles.headerButtonDanger }}
+                      onClick={() => {
+                        if (window.confirm('Permanently delete this email? This cannot be undone.')) {
+                          onDeleteThread?.(selected.id);
+                        }
+                      }}
+                    >
+                      PERMANENT DELETE
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      style={{ ...styles.headerButton, ...styles.headerButtonDanger }}
+                      onClick={() => onTrashThread?.(selected.id)}
+                    >
+                      DELETE
+                    </button>
+                    <button
+                      style={styles.headerButton}
+                      onClick={() => onToggleArchive?.(selected.id)}
+                    >
+                      {selected.archived ? 'UNARCHIVE' : 'ARCHIVE'}
+                    </button>
+                    <button
+                      style={styles.headerButton}
+                      onClick={() => onToggleFlag?.(selected.id)}
+                    >
+                      {selected.flagged ? '★ FLAGGED' : '☆ FLAG'}
+                    </button>
+                  </>
+                )}
               </div>
             </div>
 
@@ -636,6 +680,9 @@ const styles = {
   },
   convHeaderActions: {
     display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
     gap: '8px'
   },
   headerButton: {
@@ -648,6 +695,11 @@ const styles = {
     borderRadius: '6px',
     padding: '6px 10px',
     cursor: 'pointer'
+  },
+  headerButtonDanger: {
+    color: '#ff9f9f',
+    backgroundColor: '#140c0c',
+    border: '1px solid #6f2f2f'
   },
   tagChips: {
     display: 'flex',

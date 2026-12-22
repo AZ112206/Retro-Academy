@@ -207,7 +207,6 @@ export default function MiddleSchoolScheduleStep({ middleGrade, middleLunchWave,
             <RetroArrow direction="left" /> BACK
           </span>
         </button>
-        <button style={{ ...styles.exitButton, flex: '1 1 180px' }} onClick={onExit}>RETURN TO MAIN MENU</button>
         <button style={{ ...styles.saveButton, flex: '2 1 240px' }} onClick={onSaveGame}>SAVE GAME</button>
         <button style={{ ...styles.actionButton, flex: '2 1 240px' }} onClick={() => onLaunchGame({ wave: actualWaveOutput, specialistRotationRule: specialistRotationRules[resolvedGrade] })}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', justifyContent: 'center' }}>

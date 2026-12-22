@@ -122,7 +122,6 @@ export default function ClassSelectionStep({ schoolType, elementaryGrade, middle
           </p>
           <div style={styles.footerActions}>
             <button style={{ ...styles.backButton, flex: '1 1 180px' }} onClick={onBack}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}><RetroArrow direction="left" /> BACK</span></button>
-            <button style={{ ...styles.exitButton, flex: '1 1 180px' }} onClick={onExit}>RETURN TO MAIN MENU</button>
             <button style={{ ...styles.saveButton, flex: '2 1 240px' }} onClick={onSaveGame}>SAVE GAME</button>
             <button style={{ ...styles.actionButton, flex: '2 1 240px' }} onClick={() => onSelectClass({ id: 'general_core', name: 'General Classroom Block' })}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', justifyContent: 'center' }}>START GAME <RetroArrow color="#0a0a0a" /></span>
@@ -157,9 +156,6 @@ export default function ClassSelectionStep({ schoolType, elementaryGrade, middle
         <div style={styles.footerActions}>
           <button style={{ ...styles.backButton, flex: '1 1 220px' }} onClick={onBack}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}><RetroArrow direction="left" /> BACK</span>
-          </button>
-          <button style={{ ...styles.exitButton, flex: '1 1 220px' }} onClick={onExit}>
-            RETURN TO MAIN MENU
           </button>
           <button style={{ ...styles.saveButton, flex: '2 1 240px' }} onClick={onSaveGame}>SAVE GAME</button>
         </div>

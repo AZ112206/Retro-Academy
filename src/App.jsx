@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import MainMenu from './components/MainMenu';
 import TeacherDashboard from './components/Teacher Set Up/TeacherDashboard';
 import StudentDashboard from './components/Student Mode/StudentDashboard'; // Placeholder for next step
+import GameMenu from './components/GameMenu';
 
 const SAVE_STORAGE_KEY = 'retro_academy_save_slots_v1';
 const ACTIVE_SESSION_KEY = 'retro_academy_active_session_v1';
@@ -98,6 +99,7 @@ function App() {
   const [sessionSnapshot, setSessionSnapshot] = useState(null);
   const [saveMessage, setSaveMessage] = useState('');
   const [showSavePopup, setShowSavePopup] = useState(false);
+  const [savedSnapshot, setSavedSnapshot] = useState(null);
 
   const handleStartSlot = ({ role, slotIndex, slotName, saveData = null, restart = false }) => {
     const fallbackSnapshot = getDefaultSessionSnapshot(role);
@@ -119,6 +121,7 @@ function App() {
     const nextActiveSlot = { role, slotIndex, slotName };
     setActiveSlot(nextActiveSlot);
     setSessionSnapshot(resolvedSaveData);
+    setSavedSnapshot(resolvedSaveData);
     setCurrentRole(role);
     setSaveMessage('');
 
@@ -130,6 +133,7 @@ function App() {
     setCurrentRole(null);
     setActiveSlot(null);
     setSessionSnapshot(null);
+    setSavedSnapshot(null);
     setSaveMessage('');
     persistActiveSession(null);
   };
@@ -168,6 +172,7 @@ function App() {
     };
 
     setSaveSlots(nextSlots);
+    setSavedSnapshot(sessionSnapshot);
     persistSaveSlots(nextSlots);
     persistActiveSession(activeSlot, sessionSnapshot);
     setSaveMessage(`Saved ${activeSlot.slotName}. You will return to this same screen when you load this slot.`);
@@ -215,6 +220,9 @@ function App() {
   }, [activeSlot, currentRole, sessionSnapshot]);
 
   const currentSlotLabel = useMemo(() => activeSlot?.slotName || '', [activeSlot]);
+  const hasUnsavedChanges = Boolean(
+    activeSlot && currentRole && JSON.stringify(sessionSnapshot) !== JSON.stringify(savedSnapshot)
+  );
 
   // Cross-platform styling overlay wrapper ensuring clean centering on windows + touch devices
   const appWrapperStyle = {
@@ -237,7 +245,7 @@ function App() {
         <MainMenu onStartSlot={handleStartSlot} onDeleteSlot={handleDeleteSlot} saveSlots={saveSlots} />
       ) : currentRole === 'Teacher' ? (
         /* 2. Show the Teacher Setup / Dashboard / 2D Moving Engine Overworld */
-        <TeacherDashboard onExit={handleExitGame} initialData={sessionSnapshot} onStateChange={setSessionSnapshot} onSaveGame={handleSaveGame} activeSlotLabel={currentSlotLabel} saveMessage={saveMessage} />
+        <TeacherDashboard onExit={handleExitGame} initialData={sessionSnapshot} onStateChange={setSessionSnapshot} onSaveGame={handleSaveGame} activeSlotLabel={currentSlotLabel} saveMessage={saveMessage} hasUnsavedChanges={hasUnsavedChanges} />
       ) : currentRole === 'Student' ? (
         /* 3. Show Student Gameplay Loop */
         <StudentDashboard onExit={handleExitGame} initialData={sessionSnapshot} onStateChange={setSessionSnapshot} onSaveGame={handleSaveGame} activeSlotLabel={currentSlotLabel} saveMessage={saveMessage} />
@@ -253,6 +261,14 @@ function App() {
             Return to Menu
           </button>
         </div>
+      )}
+
+      {currentRole === 'Student' && (
+        <GameMenu
+          onSave={handleSaveGame}
+          onExit={handleExitGame}
+          hasUnsavedChanges={hasUnsavedChanges}
+        />
       )}
 
       {showSavePopup && (
