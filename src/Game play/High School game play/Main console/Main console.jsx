@@ -1480,7 +1480,6 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
               agentRequest={studioRequest}
               onAgentRequestConsumed={() => setStudioRequest(null)}
               onSnapshot={(payload) => { studioSnapshotRef.current = payload; }}
-              onOpenAgent={() => setAgentOpen(true)}
               deskQueue={deskQueue}
               onQueueOnDesk={queueOnDesk}
               onRemoveFromDeskQueue={removeFromDeskQueue}
