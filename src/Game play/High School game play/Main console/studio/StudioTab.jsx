@@ -594,7 +594,6 @@ export default function StudioTab({
         )}
         {view === 'library' && <span style={styles.libCountChip}>{`${library.length} SAVED ITEM${library.length === 1 ? '' : 'S'}`}</span>}
         <span style={styles.topHint}>ASSIGNMENT APP · BUILD 0.5</span>
-        <button style={styles.aiBar} onClick={onOpenAgent} title="OPEN THE GLOBAL AGENT DRAWER">AGENT ▸</button>
       </div>
 
       {view === 'hub' && (
