@@ -1,6 +1,6 @@
 // AttendanceTab.jsx — App #2: Follett Aspen-style attendance in RETRO-OS v2.1 theme.
 
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { DEFAULT_SCHEDULE } from './schedule';
 
 const CODES = [
@@ -13,11 +13,6 @@ const CODES = [
 
 const REASON_OPTIONS = ['—', 'Unexcused', 'Sick', 'Nurse', 'Guidance', 'Field Trip', 'Parent Note'];
 const CODE_COLOR = Object.fromEntries(CODES.map((c) => [c.code, c.color]));
-
-// DAY 1 CLEAN SLATE: no student carries a fabricated attendance history into a
-// new game — the 5-day pattern starts as five unmarked slots and only fills
-// with real, posted roll calls as the days happen.
-const EMPTY_HISTORY = [null, null, null, null, null];
 
 function studentNumber(studentId) {
   let hash = 2166136261;
@@ -37,6 +32,7 @@ const lastFirst = (fullName) => {
 
 export default function AttendanceTab({
   students,
+  rosterFor = null, // (period) => that period's own roster — switching periods switches rosters
   schedule = DEFAULT_SCHEDULE,
   attendance,
   onMarks,
@@ -51,16 +47,47 @@ export default function AttendanceTab({
   const periodMarks = useMemo(() => attendance?.marks?.[period] || {}, [attendance, period]);
   const posted = Boolean(attendance?.posted?.[period]);
 
+  // THE PERIOD IS THE ROSTER: each teaching period shows its own section's kids
+  // (a callback period -> roster from the shell) with the shared list as fallback.
+  const roster = useMemo(() => {
+    const own = rosterFor ? rosterFor(period) : null;
+    return Array.isArray(own) && own.length ? own : students;
+  }, [rosterFor, period, students]);
+
   const tally = useMemo(() => {
     const counts = { P: 0, A: 0, T: 0, E: 0, D: 0, unmarked: 0 };
-    students.forEach((student) => {
+    roster.forEach((student) => {
       const mark = periodMarks[student.id];
       if (mark?.code && CODE_COLOR[mark.code] && mark.code !== 'P') counts[mark.code] += 1;
       else if (mark?.code === 'P') counts.P += 1;
       else counts.unmarked += 1;
     });
     return counts;
-  }, [students, periodMarks]);
+  }, [roster, periodMarks]);
+
+  // LIVE 5-DAY PATTERN: one slot per school day of the current week, COLOR
+  // DRIVEN BY WHAT WAS ACTUALLY MARKED. Each student's slot reads their own
+  // posted code for that day (worst across the day's posted periods — an
+  // absence outranks a tardy), falling back to 'P' when they were present
+  // unmarked. Unposted days stay hollow. 5 school days per week, so slot N of
+  // week W is global school day (W-1)*5 + 1 + N.
+  const DAY_CODE_PRIORITY = { P: 0, D: 1, E: 2, T: 3, A: 4 };
+  const historyFor = useCallback((studentId) => {
+    const postedDays = attendance?.postedDays || {};
+    const weekStartDay = ((clock?.week || 1) - 1) * 5 + 1;
+    return Array.from({ length: 5 }, (_, slot) => {
+      const dayRecord = postedDays[weekStartDay + slot];
+      if (!dayRecord) return null;
+      let best = 'P';
+      Object.values(dayRecord).forEach((periodCodes) => {
+        const code = periodCodes?.[studentId] || 'P';
+        if (DAY_CODE_PRIORITY[code] > DAY_CODE_PRIORITY[best]) best = code;
+      });
+      return best;
+    });
+  }, [attendance, clock?.week]);
+
+  const weekStartDay = useMemo(() => ((clock?.week || 1) - 1) * 5 + 1, [clock?.week]);
 
   const markStudent = (studentId, patch) => {
     const existing = periodMarks[studentId] || {};
@@ -68,7 +95,7 @@ export default function AttendanceTab({
   };
 
   const setAllPresent = () => {
-    students.forEach((student) => {
+    roster.forEach((student) => {
       const existing = periodMarks[student.id] || {};
       if (existing.code !== 'P') onMarks?.(period, student.id, { ...existing, code: 'P' });
     });
@@ -97,7 +124,7 @@ export default function AttendanceTab({
             value={String(period)}
             onChange={(event) => { setPeriod(Number(event.target.value)); setNoteEditor(null); }}
           >
-            {schedule.map((entry) => (
+            {schedule.filter((entry) => entry.teaching).map((entry) => (
               <option key={entry.period} value={String(entry.period)}>
                 {entry.label.replace('—', '-')}
               </option>
@@ -138,8 +165,13 @@ export default function AttendanceTab({
               GRID VIEW
             </button>
           </div>
-          <button style={styles.postButton} onClick={postAttendance} disabled={!currentEntry.teaching || posted}>
-            POST ATTENDANCE
+          <button
+            style={styles.postButton}
+            onClick={postAttendance}
+            disabled={!currentEntry.teaching}
+            title={posted ? 'RE-SAVE — UPDATES THIS PERIOD’S POSTED MARKS AND NOTES' : 'SAVE AND POST THIS PERIOD’S ROLL CALL'}
+          >
+            {posted ? 'UPDATE ATTENDANCE' : 'POST ATTENDANCE'}
           </button>
         </div>
       </div>
@@ -162,7 +194,7 @@ export default function AttendanceTab({
       {/* Secondary bar */}
       <div style={styles.subBar}>
         <span style={styles.rosterMeta}>
-          ROSTER {students.length} · MARKED {students.length - tally.unmarked} · {currentEntry.teaching ? 'TAKING ATTENDANCE' : 'FREE PERIOD'}
+          ROSTER {roster.length} · MARKED {roster.length - tally.unmarked} · {currentEntry.teaching ? 'TAKING ATTENDANCE' : 'FREE PERIOD'}
         </span>
         <button style={styles.allPresentButton} onClick={setAllPresent} disabled={!currentEntry.teaching}>
           MARK ALL PRESENT
@@ -184,7 +216,7 @@ export default function AttendanceTab({
             <span style={{ ...styles.colNote, textAlign: 'center' }}>NOTES</span>
             <span style={styles.colHistory}>5-DAY PATTERN</span>
           </div>
-          {students.map((student) => {
+          {roster.map((student) => {
             const mark = periodMarks[student.id] || {};
             return (
               <div key={student.id}>
@@ -217,7 +249,7 @@ export default function AttendanceTab({
                     </button>
                   </span>
                   <span style={styles.colHistory}>
-                    <HistoryDots history={EMPTY_HISTORY} />
+                    <HistoryDots history={historyFor(student.id)} startDay={weekStartDay} />
                   </span>
                 </div>
                 {noteEditor?.studentId === student.id && (
@@ -240,7 +272,7 @@ export default function AttendanceTab({
         </div>
       ) : (
         <div className="no-scrollbar" style={styles.gridView}>
-          {students.map((student) => {
+          {roster.map((student) => {
             const mark = periodMarks[student.id] || {};
             return (
               <div key={student.id} style={{ ...styles.card, borderLeft: `3px solid ${CODE_COLOR[mark.code || 'D'] || '#333'}` }}>
@@ -250,7 +282,7 @@ export default function AttendanceTab({
                   <CodePills marks={mark} onMark={markStudent} studentId={student.id} />
                 </div>
                 <div style={styles.cardFooter}>
-                  <HistoryDots history={EMPTY_HISTORY} />
+                  <HistoryDots history={historyFor(student.id)} startDay={weekStartDay} />
                   <button
                     style={{ ...styles.noteButton, ...(mark.note ? styles.noteSet : {}) }}
                     onClick={() => openNote(student)}
@@ -310,15 +342,16 @@ function CodePills({ marks, onMark, studentId }) {
   );
 }
 
-function HistoryDots({ history }) {
+function HistoryDots({ history, startDay = 1 }) {
   return (
     <span style={styles.dotsRow}>
       {history.map((code, index) => (
         <span
           key={index}
+          title={`SCHOOL DAY ${startDay + index}${code ? ' — POSTED' : ' — NOT POSTED YET'}`}
           style={{
             ...styles.historyDot,
-            // unmarked slot = hollow grey dot; real posted codes carry their color
+            // unposted slot = hollow grey dot; a posted day's slot turns green
             ...(code === null
               ? { backgroundColor: 'transparent', border: '1px solid #333' }
               : { backgroundColor: CODE_COLOR[code] || '#333', border: 'none' }),

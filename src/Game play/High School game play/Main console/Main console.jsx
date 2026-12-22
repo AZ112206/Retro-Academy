@@ -166,7 +166,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   // Front-office warnings already sent for skipped attendance (`D{day}:P{period}` keys).
   const [attendanceWarned, setAttendanceWarned] = useState({});
   const dayLogRef = useRef({ emails: 0, budgetSpent: 0 });
-  const [attendance, setAttendance] = useState({ marks: {}, posted: {} });
+  const [attendance, setAttendance] = useState({ marks: {}, posted: {}, postedDays: {} });
   const [toast, setToast] = useState(null);
   // Per-class (per period) syllabus: each teaching period owns its weights/scale/policies.
   const [syllabi, setSyllabi] = useState(() => buildInitialSyllabi(schedule));
@@ -288,23 +288,46 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
     }));
   }, []);
 
+  // First POST saves the roll call (+admin on a clean roster). Pressing it
+  // again UPDATES the posted record with the latest marks/notes instead of
+  // locking — the day's posted slot stays lit either way.
   const handlePostAttendance = useCallback((period) => {
     const periodRoster = periodStudents(period);
     setAttendance((current) => {
-      if (current.posted[period]) return current;
+      const wasPosted = Boolean(current.posted[period]);
       const marks = current.marks[period] || {};
       const markedCount = Object.keys(marks).length;
       const clean = markedCount === periodRoster.length && markedCount > 0;
 
-      setStats((statCurrent) => ({
-        ...statCurrent,
-        adminApproval: clamp(statCurrent.adminApproval + (clean ? 2 : 1), 0, 100)
-      }));
-      setToast(`P${period} ATTENDANCE POSTED ✓${clean ? ' — CLEAN ROSTER +2 ADMIN' : ' +1 ADMIN'}`);
+      if (!wasPosted) {
+        setStats((statCurrent) => ({
+          ...statCurrent,
+          adminApproval: clamp(statCurrent.adminApproval + (clean ? 2 : 1), 0, 100)
+        }));
+      }
+      setToast(wasPosted
+        ? `P${period} ATTENDANCE UPDATED ✓ (${markedCount}/${periodRoster.length} MARKED)`
+        : `P${period} ATTENDANCE POSTED ✓${clean ? ' — CLEAN ROSTER +2 ADMIN' : ' +1 ADMIN'}`);
 
-      return { ...current, posted: { ...current.posted, [period]: true } };
+      // The 5-day pattern keeps a per-period snapshot of what was actually
+      // marked: postedDays[day][period] = { studentId: code }. The marker then
+      // colors by the student's own real code (A red, T amber, …), and
+      // re-posting a period replaces its snapshot.
+      return {
+        ...current,
+        posted: { ...current.posted, [period]: true },
+        postedDays: {
+          ...(current.postedDays || {}),
+          [clock.day]: {
+            ...(current.postedDays?.[clock.day] || {}),
+            [period]: Object.fromEntries(
+              Object.entries(marks).map(([studentId, mark]) => [studentId, mark?.code || 'P'])
+            )
+          }
+        }
+      };
     });
-  }, [periodStudents]);
+  }, [periodStudents, clock.day]);
 
   // A subtle dock dot ONLY for teaching periods the day has already moved past
   // without posted roll call — Day 1 P1 boots with no stale warning.
@@ -1121,6 +1144,7 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
             ) : activeApp === 'attendance' ? (
               <AttendanceTab
                 students={attStudents}
+                rosterFor={periodStudents}
                 schedule={schedule}
                 attendance={attendance}
                 onMarks={handleMarks}
