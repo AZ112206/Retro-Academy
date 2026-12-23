@@ -62,10 +62,7 @@ export default function TextbookView({
   const [expandedUnits, setExpandedUnits] = useState(() => new Set(initialRef ? [initialRef.unit.id] : []));
   const [expandedChapters, setExpandedChapters] = useState(() => new Set(initialRef ? [initialRef.chapter.id] : []));
   const [query, setQuery] = useState('');
-  const [askQuery, setAskQuery] = useState('');
-  const [agentStatus, setAgentStatus] = useState('idle'); // idle | thinking
-  const [agentMatch, setAgentMatch] = useState(null);
-  const agentRequestRef = useRef(0);
+  const [agentMatch, setAgentMatch] = useState(null); // last assistant match: { sectionId, matchedSectionIds }
   const viewerRef = useRef(null);
 
   const entry = courses.find((course) => textbookCourseKey(course) === courseKey) || initialCourse;
@@ -80,19 +77,15 @@ export default function TextbookView({
     if (viewerRef.current) viewerRef.current.scrollTop = 0;
   }, [currentSectionId]);
 
-  useEffect(() => () => {
-    agentRequestRef.current += 1;
-  }, []);
-
   const linkedPeriod = useMemo(() => (
     entry ? findPeriodForSubject(schedule, entry.subject, activePeriod) : null
   ), [schedule, entry, activePeriod]);
 
   const searchActive = query.trim().length > 0;
-  const localFiltering = searchActive && !agentMatch;
+  const localFiltering = searchActive;
   const searchResults = useMemo(() => (
-    entry && localFiltering ? searchTextbook(entry, query) : null
-  ), [entry, query, localFiltering]);
+    entry && searchActive ? searchTextbook(entry, query) : null
+  ), [entry, query, searchActive]);
   const matchIds = useMemo(
     () => new Set((searchResults || []).map((row) => row.section.id)),
     [searchResults]
@@ -149,13 +142,6 @@ export default function TextbookView({
   const sectionFigures = (current.section.figureIds || [])
     .map((figureId) => entry.figures?.[figureId])
     .filter(Boolean);
-  const askRunnerUps = agentMatch
-    ? agentMatch.matchedSectionIds
-      .filter((id) => id !== agentMatch.sectionId)
-      .map((id) => findSectionRef(entry, id))
-      .filter(Boolean)
-    : [];
-
   const optionLabel = (course) => {
     const period = findPeriodForSubject(schedule, course.subject, activePeriod);
     return `${course.textbook.title.toUpperCase()}${period ? ` · P${period}` : ''}`;
@@ -165,7 +151,6 @@ export default function TextbookView({
     const next = courses.find((course) => textbookCourseKey(course) === nextKey);
     if (!next) return;
     const ref = flattenSections(next)[0] || null;
-    agentRequestRef.current += 1;
     setCourseKey(nextKey);
     setSelection({
       unitId: ref?.unit.id || '',
@@ -175,8 +160,6 @@ export default function TextbookView({
     setExpandedUnits(new Set(ref ? [ref.unit.id] : []));
     setExpandedChapters(new Set(ref ? [ref.chapter.id] : []));
     setQuery('');
-    setAskQuery('');
-    setAgentStatus('idle');
     setAgentMatch(null);
   };
 
@@ -215,17 +198,11 @@ export default function TextbookView({
   };
 
   const handleQueryChange = (event) => {
-    agentRequestRef.current += 1;
     setQuery(event.target.value);
-    setAgentStatus('idle');
-    setAgentMatch(null);
   };
 
   const clearSearch = () => {
-    agentRequestRef.current += 1;
     setQuery('');
-    setAgentStatus('idle');
-    setAgentMatch(null);
   };
 
   const jumpToMatch = (sectionId) => {
@@ -233,88 +210,9 @@ export default function TextbookView({
     const ref = findSectionRef(entry, sectionId);
     if (!ref) return;
     selectSection(ref.unit, ref.chapter, ref.section);
-    setAgentMatch((previous) => {
-      if (!previous) return previous;
-      const ids = [ref.section.id, ...previous.matchedSectionIds.filter((id) => id !== ref.section.id)];
-      return {
-        ...previous,
-        sectionId: ref.section.id,
-        sectionNumber: ref.section.sectionNumber,
-        sectionTitle: ref.section.title,
-        matchedSectionIds: ids
-      };
-    });
-  };
-
-  const runAsk = async (rawQuery = askQuery) => {
-    const text = String(rawQuery ?? '').trim();
-    if (!entry || !text) return;
-    const requestId = agentRequestRef.current + 1;
-    agentRequestRef.current = requestId;
-    setAskQuery(text);
-    setAgentStatus('thinking');
-    setAgentMatch(null);
-    let result = null;
-    try {
-      result = await askTextbook({
-        query: text,
-        textbook: entry.textbook,
-        activeSectionId: currentSectionId,
-        subject: entry.subject
-      });
-    } catch {
-      // keep result = null when the local model is unreachable
-    }
-    if (requestId !== agentRequestRef.current) return;
-    setAgentStatus('idle');
-    const validIds = (Array.isArray(result?.matchedSectionIds) ? result.matchedSectionIds : [])
-      .filter((id) => Boolean(findSectionRef(entry, id)));
-    const primaryId = result?.sectionId && findSectionRef(entry, result.sectionId)
-      ? result.sectionId
-      : validIds[0] || null;
-    const primary = primaryId ? findSectionRef(entry, primaryId) : null;
-    const questions = (Array.isArray(result?.questions) ? result.questions : [])
-      .map((question) => {
-        const ref = question?.sectionId ? findSectionRef(entry, question.sectionId) : null;
-        return ref ? { ...question, sectionId: ref.section.id } : null;
-      })
-      .filter(Boolean);
-    if (!primary && !questions.length) {
-      setAgentMatch({
-        sectionId: null,
-        sectionNumber: '',
-        sectionTitle: '',
-        matchedSectionIds: [],
-        reason: result?.reason || '',
-        answer: result?.answer || '',
-        questions: [],
-        source: result?.source || 'fallback',
-        query: text
-      });
-      return;
-    }
-    const orderedIds = primary
-      ? [primary.section.id, ...validIds.filter((id) => id !== primary.section.id)]
-      : [];
-    if (primary) selectSection(primary.unit, primary.chapter, primary.section);
-    setAgentMatch({
-      sectionId: primary?.section.id || questions[0]?.sectionId || null,
-      sectionNumber: primary?.section.sectionNumber || '',
-      sectionTitle: primary?.section.title || '',
-      matchedSectionIds: orderedIds,
-      reason: result?.reason || '',
-      answer: result?.answer || '',
-      questions,
-      source: result?.source || 'fallback',
-      query: text
-    });
   };
 
   const handleSearchKey = (event) => {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      runAsk(query);
-    }
     if (event.key === 'Escape') clearSearch();
   };
 
@@ -335,22 +233,26 @@ export default function TextbookView({
     else onToast?.(`QUIZ LINK READY — ${link.pageRef}`);
   };
 
-  const handleSaveFigure = (figure) => {
+  const handleSaveFigure = (figure, refArg = null) => {
     if (isFigureSaved(library, entry, figure.id)) return;
-    const item = makeFigureLibraryItem(entry, current.unit, current.chapter, current.section, figure);
+    const target = refArg || current;
+    const item = makeFigureLibraryItem(entry, target.unit, target.chapter, target.section, figure);
     onSaveToLibrary?.(item);
   };
 
-  const handleSaveFormula = (formula) => {
+  const handleSaveFormula = (formula, refArg = null) => {
     if (isFormulaSaved(library, entry, formula.id)) return;
-    const item = makeFormulaLibraryItem(entry, current.unit, current.chapter, current.section, formula);
+    const target = refArg || current;
+    const item = makeFormulaLibraryItem(entry, target.unit, target.chapter, target.section, formula);
     onSaveToLibrary?.(item);
   };
 
-  const handleUseIn = (toolKey) => {
-    const link = buildTextbookLink(entry, current.unit, current.chapter, current.section, toolKey, linkedPeriod);
+  const handleUseIn = (toolKey, sectionId = null) => {
+    const target = sectionId ? findSectionRef(entry, sectionId) : current;
+    if (!target) return;
+    const link = buildTextbookLink(entry, target.unit, target.chapter, target.section, toolKey, linkedPeriod);
     if (onUseIn) onUseIn(toolKey, link);
-    else onToast?.(`TEXTBOOK LINK READY — ${pageRef}`);
+    else onToast?.(`TEXTBOOK LINK READY — ${chapterPageRef(target.chapter, target.section)}`);
   };
 
   return (
@@ -384,22 +286,12 @@ export default function TextbookView({
               value={query}
               onChange={handleQueryChange}
               onKeyDown={handleSearchKey}
-              placeholder="ASK THE TEXTBOOK OR REQUEST QUIZ QUESTIONS... (ENTER)"
-              aria-label="Search sections"
+              placeholder="FILTER SECTIONS BY TITLE, TERM, OR FORMULA... (ESC TO CLEAR)"
+              aria-label="Filter sections"
             />
-            {agentStatus === 'thinking' ? <span style={styles.searchingTag}>THINKING...</span> : null}
             {query ? (
               <button type="button" style={styles.searchClear} onClick={clearSearch} aria-label="Clear search">&times;</button>
             ) : null}
-            <button
-              type="button"
-              style={styles.searchButton}
-              onClick={() => runAsk(query)}
-              disabled={!query.trim() || agentStatus === 'thinking'}
-              title="Ask the textbook agent in the ASK THE BOOK panel"
-            >
-              ASK
-            </button>
           </span>
         </label>
         <div style={styles.topChips}>
@@ -490,133 +382,20 @@ export default function TextbookView({
           </div>
           </div>
 
-          <div style={styles.askPanel} aria-label="Ask the book curriculum assistant">
-            <div style={styles.askHead}>
-              <span style={styles.askTitle}>ASK THE BOOK</span>
-              <span style={styles.askSourceTag}>
-                {agentMatch ? (agentMatch.source === 'llm' ? 'AI ANSWER' : 'BOOK MATCH') : 'READY'}
-              </span>
-            </div>
-            <div className="no-scrollbar" style={styles.askResults}>
-              {agentStatus === 'thinking' ? (
-                <div style={styles.askThinking}>THINKING...</div>
-              ) : null}
-              {!agentMatch && agentStatus !== 'thinking' ? (
-                <div style={styles.askHint}>
-                  ASK A QUESTION OR SAY &quot;MAKE 2 QUIZ QUESTIONS ON MOMENTUM&quot;.
-                </div>
-              ) : null}
-              {agentMatch ? (
-                <div style={styles.askBody}>
-                  {agentMatch.sectionId ? (
-                    <div style={styles.askAnswer}>{agentMatch.answer || agentMatch.reason}</div>
-                  ) : (
-                    <div style={styles.askHint}>
-                      {agentMatch.reason || 'NO SECTION MATCHED — TRY A FORMULA, VOCAB TERM, OR CHAPTER NAME.'}
-                    </div>
-                  )}
-                  {agentMatch.sectionId ? (
-                    <div style={styles.askJumpRow}>
-                      <button
-                        type="button"
-                        style={styles.askJumpButton}
-                        onClick={() => jumpToMatch(agentMatch.sectionId)}
-                        title={agentMatch.reason || agentMatch.sectionTitle}
-                      >
-                        {`OPEN SEC. ${agentMatch.sectionNumber}`}
-                      </button>
-                      {askRunnerUps.length > 0 ? (
-                        <>
-                          <span style={styles.askRunnerLabel}>MORE:</span>
-                          {askRunnerUps.map(({ section }) => (
-                            <button
-                              key={section.id}
-                              type="button"
-                              style={styles.askRunnerButton}
-                              onClick={() => jumpToMatch(section.id)}
-                              title={`Jump to Sec. ${section.sectionNumber} — ${section.title}`}
-                            >
-                              {`SEC. ${section.sectionNumber}`}
-                            </button>
-                          ))}
-                        </>
-                      ) : null}
-                    </div>
-                  ) : null}
-                  {agentMatch.questions.length > 0 ? (
-                    <div style={styles.askQuestions}>
-                      {agentMatch.questions.map((question, index) => {
-                        const qRef = findSectionRef(entry, question.sectionId) || current;
-                        const saved = isQuestionSaved(library, entry, question.id);
-                        return (
-                          <div key={question.id} style={styles.askQuestionCard}>
-                            <div style={styles.askQuestionHead}>
-                              <span style={styles.askQuestionNum}>
-                                {`Q${index + 1} · ${question.type === 'multiple_choice' ? 'MULTIPLE CHOICE' : 'SHORT ANSWER'}`}
-                              </span>
-                              <span style={styles.askQuestionSec}>{`SEC. ${qRef.section.sectionNumber}`}</span>
-                            </div>
-                            <div style={styles.askQuestionPrompt}>{question.prompt}</div>
-                            {Array.isArray(question.choices) && question.choices.length > 0 ? (
-                              <div style={styles.askChoices}>
-                                {question.choices.map((choice) => (
-                                  <div key={choice} style={styles.askChoice}>{choice}</div>
-                                ))}
-                              </div>
-                            ) : null}
-                            <div style={styles.askAnswerKey}>{`ANSWER: ${question.answer}`}</div>
-                            <div style={styles.askQuestionActions}>
-                              <button
-                                type="button"
-                                style={{ ...styles.askSaveButton, ...(saved ? styles.askSaveButtonSaved : {}) }}
-                                disabled={saved}
-                                onClick={() => handleSaveQuestion(question, qRef)}
-                                title="Save this question to Studio's SAVED LIBRARY"
-                              >
-                                {saved ? 'SAVED ✓' : '+ SAVE TO LIBRARY'}
-                              </button>
-                              <button
-                                type="button"
-                                style={styles.askQuizButton}
-                                onClick={() => handleQuestionToQuiz(question, qRef, saved)}
-                                title="Open Studio's QUIZ / TEST builder with this question and section linked"
-                              >
-                                &rarr; QUIZ / TEST
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-            <div style={styles.askInputRow}>
-              <input
-                style={styles.askInput}
-                value={askQuery}
-                onChange={(event) => setAskQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter') {
-                    event.preventDefault();
-                    runAsk(askQuery);
-                  }
-                }}
-                placeholder="Ask or make quiz questions..."
-                aria-label="Ask the book"
-              />
-              {agentStatus === 'thinking' ? <span style={styles.askThinkingTag}>THINKING...</span> : null}
-              <button
-                type="button"
-                style={styles.askButton}
-                onClick={() => runAsk(askQuery)}
-                disabled={!askQuery.trim() || agentStatus === 'thinking'}
-              >
-                ASK
-              </button>
-            </div>
-          </div>
+          <AskBookPanel
+            entry={entry}
+            current={current}
+            currentSectionId={currentSectionId}
+            library={library}
+            onMatchChange={setAgentMatch}
+            onJumpSection={jumpToMatch}
+            onSaveQuestion={handleSaveQuestion}
+            onQuestionToQuiz={handleQuestionToQuiz}
+            onSaveFormula={handleSaveFormula}
+            onSaveFigure={handleSaveFigure}
+            onUseIn={handleUseIn}
+            onToast={onToast}
+          />
         </aside>
 
         <section style={styles.viewer} aria-label="Active textbook section">
@@ -779,6 +558,870 @@ export default function TextbookView({
   );
 }
 
+const ASK_MODES = ['chat', 'plan', 'act'];
+const CHAT_STORAGE_PREFIX = 'retro-academy:textbook-chat:';
+const STARTER_CHIPS = [
+  { label: 'Explain simply', mode: 'chat' },
+  { label: 'Make 2 quiz questions', mode: 'act' },
+  { label: 'Plan a 45m lesson', mode: 'plan' },
+  { label: 'Key formula recap', mode: 'act' }
+];
+let chatIdSeq = 0;
+
+function nowMs() {
+  return Date.now();
+}
+
+function newChatId(prefix) {
+  chatIdSeq += 1;
+  return `${prefix}-${Date.now().toString(36)}-${chatIdSeq}`;
+}
+
+function titleFromPrompt(text) {
+  const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (!clean) return 'NEW CHAT';
+  return clean.length > 26 ? `${clean.slice(0, 26)}…` : clean;
+}
+
+function makeEmptyThread() {
+  return { id: newChatId('thread'), title: 'NEW CHAT', mode: 'chat', createdAt: Date.now(), messages: [] };
+}
+
+function createInitialChatState() {
+  const thread = makeEmptyThread();
+  return { threads: [thread], activeId: thread.id };
+}
+
+function loadChatState(courseKey) {
+  try {
+    const raw = window.localStorage?.getItem(`${CHAT_STORAGE_PREFIX}${courseKey}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.threads) || !parsed.threads.length) return null;
+    const threads = parsed.threads
+      .filter((thread) => thread && typeof thread === 'object' && Array.isArray(thread.messages))
+      .map((thread) => ({
+        id: String(thread.id || newChatId('thread')),
+        title: String(thread.title || 'NEW CHAT'),
+        mode: ASK_MODES.includes(thread.mode) ? thread.mode : 'chat',
+        createdAt: Number(thread.createdAt) || Date.now(),
+        messages: thread.messages
+          .filter((message) => message && (message.role === 'user' || message.role === 'assistant'))
+          .map((message) => ({
+            ...message,
+            id: String(message.id || newChatId('m')),
+            text: String(message.text || ''),
+            questions: Array.isArray(message.questions) ? message.questions : [],
+            formulas: Array.isArray(message.formulas) ? message.formulas : [],
+            figureIds: Array.isArray(message.figureIds) ? message.figureIds : [],
+            matchedSectionIds: Array.isArray(message.matchedSectionIds) ? message.matchedSectionIds : []
+          }))
+      }));
+    if (!threads.length) return null;
+    const activeId = threads.some((thread) => thread.id === parsed.activeId) ? parsed.activeId : threads[0].id;
+    return { threads, activeId };
+  } catch {
+    return null;
+  }
+}
+
+function AskBookPanel({
+  entry,
+  current,
+  currentSectionId,
+  library,
+  onMatchChange,
+  onJumpSection,
+  onSaveQuestion,
+  onQuestionToQuiz,
+  onSaveFormula,
+  onSaveFigure,
+  onUseIn,
+  onToast
+}) {
+  const courseKey = textbookCourseKey(entry);
+  const [initialChat] = useState(() => loadChatState(courseKey) || createInitialChatState());
+  const [threads, setThreads] = useState(initialChat.threads);
+  const [activeId, setActiveId] = useState(initialChat.activeId);
+  const [input, setInput] = useState('');
+  const [status, setStatus] = useState('idle'); // idle | thinking
+  const [editingId, setEditingId] = useState(null);
+  const [editText, setEditText] = useState('');
+  const [contextOn, setContextOn] = useState(true);
+  const [copiedId, setCopiedId] = useState(null);
+  const [showLatest, setShowLatest] = useState(false);
+
+  const requestRef = useRef(0);
+  const abortRef = useRef(null);
+  const scrollRef = useRef(null);
+  const textareaRef = useRef(null);
+  const lastSentRef = useRef('');
+  const atBottomRef = useRef(true);
+  const copyTimerRef = useRef(null);
+  const courseRef = useRef(courseKey);
+  const skipPersistRef = useRef(false);
+
+  const activeThread = threads.find((thread) => thread.id === activeId) || threads[0] || null;
+  const mode = activeThread && ASK_MODES.includes(activeThread.mode) ? activeThread.mode : 'chat';
+  const messages = activeThread?.messages || [];
+
+  function stopThinking() {
+    requestRef.current += 1;
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setStatus('idle');
+  }
+
+  function scrollToBottom() {
+    const element = scrollRef.current;
+    if (!element) return;
+    element.scrollTop = element.scrollHeight;
+    atBottomRef.current = true;
+    setShowLatest(false);
+  }
+
+  const handleScroll = () => {
+    const element = scrollRef.current;
+    if (!element) return;
+    const nearBottom = element.scrollHeight - element.scrollTop - element.clientHeight < 40;
+    atBottomRef.current = nearBottom;
+    setShowLatest(!nearBottom);
+  };
+
+  useEffect(() => {
+    if (courseRef.current === courseKey) return;
+    courseRef.current = courseKey;
+    requestRef.current += 1;
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setStatus('idle');
+    setInput('');
+    setEditingId(null);
+    setEditText('');
+    const loaded = loadChatState(courseKey) || createInitialChatState();
+    skipPersistRef.current = true;
+    setThreads(loaded.threads);
+    setActiveId(loaded.activeId);
+    atBottomRef.current = true;
+    setShowLatest(false);
+    onMatchChange?.(null);
+  }, [courseKey, onMatchChange]);
+
+  useEffect(() => {
+    if (!courseKey) return;
+    if (skipPersistRef.current) {
+      skipPersistRef.current = false;
+      return;
+    }
+    try {
+      window.localStorage?.setItem(`${CHAT_STORAGE_PREFIX}${courseKey}`, JSON.stringify({ threads, activeId }));
+    } catch {
+      // storage blocked — session-only threads
+    }
+  }, [courseKey, threads, activeId]);
+
+  useEffect(() => {
+    if (atBottomRef.current) scrollToBottom();
+  }, [messages.length, status, activeId]);
+
+  useEffect(() => () => {
+    requestRef.current += 1;
+    abortRef.current?.abort();
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+  }, []);
+
+  function buildAssistantMessage(result, requestedMode) {
+    const validIds = (Array.isArray(result?.matchedSectionIds) ? result.matchedSectionIds : [])
+      .filter((id) => Boolean(findSectionRef(entry, id)));
+    const primaryRef = result?.sectionId ? findSectionRef(entry, result.sectionId) : null;
+    const questions = (Array.isArray(result?.questions) ? result.questions : [])
+      .map((question) => {
+        const ref = question?.sectionId ? findSectionRef(entry, question.sectionId) : null;
+        return ref ? { ...question, sectionId: ref.section.id } : null;
+      })
+      .filter(Boolean);
+    const formulas = (Array.isArray(result?.formulas) ? result.formulas : [])
+      .map((formula) => {
+        const ref = formula?.sectionId ? findSectionRef(entry, formula.sectionId) : null;
+        const real = ref?.section.formulas?.find((item) => item.id === formula.id);
+        return real ? { ...formula, sectionId: ref.section.id } : null;
+      })
+      .filter(Boolean);
+    const figureIds = (Array.isArray(result?.figureIds) ? result.figureIds : [])
+      .filter((id) => Boolean(entry.figures?.[id]));
+    const planRef = result?.plan?.sectionId ? findSectionRef(entry, result.plan.sectionId) : null;
+    const plan = planRef && Array.isArray(result.plan.steps) && result.plan.steps.length ? result.plan : null;
+
+    let text = String(result?.answer || '').trim();
+    if (!text) {
+      if (questions.length) text = `Made ${questions.length} question${questions.length === 1 ? '' : 's'} from the open section.`;
+      else if (plan) text = 'Lesson plan ready.';
+      else if (formulas.length || figureIds.length) text = 'Here are the matching assets from the open section.';
+      else text = 'I could not read that just now. Please try again in a moment.';
+    }
+
+    return {
+      id: newChatId('m'),
+      role: 'assistant',
+      mode: result?.mode || requestedMode || 'chat',
+      createdAt: nowMs(),
+      text,
+      sectionId: primaryRef?.section.id || null,
+      sectionNumber: primaryRef?.section.sectionNumber || '',
+      sectionTitle: primaryRef?.section.title || '',
+      matchedSectionIds: primaryRef
+        ? [primaryRef.section.id, ...validIds.filter((id) => id !== primaryRef.section.id)]
+        : [],
+      questions,
+      formulas,
+      figureIds,
+      plan
+    };
+  }
+
+  const runPrompt = async (rawText, options = {}) => {
+    const text = String(rawText ?? '').trim();
+    if (!entry || !text) return;
+    const threadId = options.threadId || activeId;
+    const thread = threads.find((item) => item.id === threadId) || activeThread;
+    if (!thread) return;
+    const useMode = ASK_MODES.includes(options.mode)
+      ? options.mode
+      : (ASK_MODES.includes(thread.mode) ? thread.mode : 'chat');
+    const baseMessages = Array.isArray(options.baseMessages) ? options.baseMessages : thread.messages;
+    const history = baseMessages
+      .filter((message) => message.role === 'user' || message.role === 'assistant')
+      .map((message) => ({ role: message.role, content: message.text || '' }))
+      .slice(-6);
+
+    lastSentRef.current = text;
+    setInput('');
+    setEditingId(null);
+    setEditText('');
+    atBottomRef.current = true;
+    setShowLatest(false);
+
+    const userMessage = { id: newChatId('m'), role: 'user', text, mode: useMode, createdAt: nowMs() };
+    const isFirstUser = !baseMessages.some((message) => message.role === 'user');
+    setThreads((previous) => previous.map((item) => (item.id === threadId ? {
+      ...item,
+      mode: useMode,
+      title: isFirstUser ? titleFromPrompt(text) : item.title,
+      messages: [...baseMessages, userMessage]
+    } : item)));
+
+    abortRef.current?.abort();
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    abortRef.current = controller;
+    const requestId = requestRef.current + 1;
+    requestRef.current = requestId;
+    setStatus('thinking');
+
+    let result;
+    try {
+      result = await askTextbook({
+        query: text,
+        textbook: entry.textbook,
+        activeSectionId: contextOn ? currentSectionId : null,
+        subject: entry.subject,
+        mode: useMode,
+        history,
+        signal: controller?.signal || null
+      });
+    } catch {
+      result = null;
+    }
+    if (requestId !== requestRef.current) return;
+    abortRef.current = null;
+    setStatus('idle');
+    if (result?.aborted) return;
+
+    const assistantMessage = buildAssistantMessage(result, useMode);
+    setThreads((previous) => previous.map((item) => (item.id === threadId ? {
+      ...item,
+      messages: [...item.messages, assistantMessage]
+    } : item)));
+    onMatchChange?.({
+      sectionId: assistantMessage.sectionId || null,
+      matchedSectionIds: assistantMessage.matchedSectionIds || []
+    });
+    if (useMode !== 'chat' && assistantMessage.sectionId) onJumpSection?.(assistantMessage.sectionId);
+  };
+
+  const handleSend = () => {
+    if (status === 'thinking') return;
+    runPrompt(input);
+  };
+
+  const handleStop = () => {
+    stopThinking();
+  };
+
+  const handleInputKey = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      if (status !== 'thinking') runPrompt(input);
+      return;
+    }
+    if (event.key === 'ArrowUp' && !input && status !== 'thinking') {
+      const lastUser = [...messages].reverse().find((message) => message.role === 'user');
+      const recalled = lastSentRef.current || lastUser?.text || '';
+      if (recalled) {
+        event.preventDefault();
+        setInput(recalled);
+      }
+    }
+  };
+
+  const setMode = (nextMode) => {
+    if (!activeThread) return;
+    setThreads((previous) => previous.map((item) => (
+      item.id === activeThread.id ? { ...item, mode: nextMode } : item
+    )));
+  };
+
+  const handleNewChat = () => {
+    stopThinking();
+    setInput('');
+    setEditingId(null);
+    setEditText('');
+    if (activeThread && activeThread.messages.length === 0) {
+      setThreads((previous) => previous.map((item) => (
+        item.id === activeThread.id ? { ...item, mode: 'chat', title: 'NEW CHAT' } : item
+      )));
+      onMatchChange?.(null);
+      return;
+    }
+    const fresh = makeEmptyThread();
+    setThreads((previous) => [fresh, ...previous]);
+    setActiveId(fresh.id);
+    onMatchChange?.(null);
+  };
+
+  const switchThread = (nextId) => {
+    if (nextId === activeId) return;
+    stopThinking();
+    setActiveId(nextId);
+    setInput('');
+    setEditingId(null);
+    setEditText('');
+    atBottomRef.current = true;
+    setShowLatest(false);
+    const target = threads.find((thread) => thread.id === nextId);
+    const lastAssistant = target ? [...target.messages].reverse().find((message) => message.role === 'assistant') : null;
+    onMatchChange?.(lastAssistant ? {
+      sectionId: lastAssistant.sectionId || null,
+      matchedSectionIds: lastAssistant.matchedSectionIds || []
+    } : null);
+  };
+
+  const deleteThread = () => {
+    if (!activeThread) return;
+    stopThinking();
+    const remaining = threads.filter((thread) => thread.id !== activeThread.id);
+    const nextThreads = remaining.length ? remaining : [makeEmptyThread()];
+    setThreads(nextThreads);
+    setActiveId(nextThreads[0].id);
+    setInput('');
+    setEditingId(null);
+    setEditText('');
+    onMatchChange?.(null);
+  };
+
+  const startEdit = (message) => {
+    if (status === 'thinking') return;
+    setEditingId(message.id);
+    setEditText(message.text || '');
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setEditText('');
+  };
+
+  const saveEdit = (message) => {
+    const text = editText.trim();
+    if (!text || !activeThread) return;
+    const index = activeThread.messages.findIndex((item) => item.id === message.id);
+    if (index < 0) return;
+    runPrompt(text, {
+      baseMessages: activeThread.messages.slice(0, index),
+      mode: message.mode || activeThread.mode || 'chat',
+      threadId: activeThread.id
+    });
+  };
+
+  const handleRetry = () => {
+    if (status === 'thinking' || !activeThread) return;
+    const list = activeThread.messages;
+    let assistantIndex = -1;
+    for (let i = list.length - 1; i >= 0; i -= 1) {
+      if (list[i].role === 'assistant') {
+        assistantIndex = i;
+        break;
+      }
+    }
+    if (assistantIndex < 0) return;
+    let userIndex = -1;
+    for (let i = assistantIndex - 1; i >= 0; i -= 1) {
+      if (list[i].role === 'user') {
+        userIndex = i;
+        break;
+      }
+    }
+    if (userIndex < 0) return;
+    const userMessage = list[userIndex];
+    runPrompt(userMessage.text, {
+      baseMessages: list.slice(0, userIndex),
+      mode: userMessage.mode || activeThread.mode || 'chat',
+      threadId: activeThread.id
+    });
+  };
+
+  const togglePin = (messageId) => {
+    if (!activeThread) return;
+    setThreads((previous) => previous.map((thread) => (
+      thread.id === activeThread.id
+        ? {
+          ...thread,
+          messages: thread.messages.map((message) => (
+            message.id === messageId ? { ...message, pinned: !message.pinned } : message
+          ))
+        }
+        : thread
+    )));
+  };
+
+  const copyText = (text) => {
+    try {
+      Promise.resolve(navigator.clipboard?.writeText(text)).catch(() => {});
+    } catch {
+      // clipboard blocked — ignore
+    }
+  };
+
+  const copyMessage = (message) => {
+    const lines = [message.text || ''];
+    if (message.plan) {
+      lines.push(`${message.plan.title} (${message.plan.duration} min)`);
+      (message.plan.steps || []).forEach((step) => {
+        lines.push(`${step.name} — ${step.minutes}m: ${step.detail}`);
+      });
+    }
+    (message.questions || []).forEach((question, index) => {
+      lines.push(`Q${index + 1} (${question.type === 'multiple_choice' ? 'Multiple choice' : 'Short answer'}): ${question.prompt}`);
+      (question.choices || []).forEach((choice) => lines.push(choice));
+      lines.push(`Answer: ${question.answer}`);
+    });
+    (message.formulas || []).forEach((formula) => {
+      lines.push(`${formula.name}: ${formula.equation}${formula.variables ? ` (${formula.variables})` : ''}`);
+    });
+    (message.figureIds || []).forEach((figureId) => {
+      const figure = entry.figures?.[figureId];
+      if (figure) lines.push(`Figure: ${figure.title} — ${figure.caption}`);
+    });
+    copyText(lines.filter(Boolean).join('\n'));
+    setCopiedId(message.id);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopiedId((currentId) => (currentId === message.id ? null : currentId)), 1600);
+  };
+
+  const openPlanTool = (toolKey) => {
+    if (onUseIn) onUseIn(toolKey);
+    else onToast?.('TEXTBOOK LINK READY');
+  };
+
+  const pinned = messages.filter((message) => message.pinned);
+  const latestAssistant = [...messages].reverse().find((message) => message.role === 'assistant');
+  const latestAssistantId = latestAssistant?.id || null;
+
+  return (
+    <div style={styles.askPanel} aria-label="Ask the book curriculum assistant">
+      <div style={styles.askHead}>
+        <div style={styles.askHeadTop}>
+          <span style={styles.askTitle}>ASK THE BOOK</span>
+          <span style={styles.askSourceTag}>{status === 'thinking' ? 'THINKING...' : 'READY'}</span>
+        </div>
+        <div style={styles.askThreadBar}>
+          <button type="button" style={styles.askThreadButton} onClick={handleNewChat} title="Start a new chat thread">+ NEW CHAT</button>
+          <label style={styles.askHistoryWrap}>
+            <span style={styles.askHistoryLabel}>HISTORY</span>
+            <select
+              style={styles.askHistorySelect}
+              value={activeId}
+              onChange={(event) => switchThread(event.target.value)}
+              aria-label="Chat history"
+            >
+              {threads.map((thread) => (
+                <option key={thread.id} value={thread.id}>{thread.title}</option>
+              ))}
+            </select>
+          </label>
+          <button type="button" style={styles.askDeleteButton} onClick={deleteThread} title="Delete this chat thread">&times;</button>
+        </div>
+      </div>
+
+      {pinned.length > 0 ? (
+        <div style={styles.askPinned}>
+          <span style={styles.askPinnedLabel}>PINNED</span>
+          {pinned.map((message) => (
+            <div key={message.id} style={styles.askPinnedItem}>
+              <span style={styles.askPinnedText}>
+                {(message.text || message.plan?.title || '').slice(0, 48)}
+              </span>
+              <button type="button" style={styles.askPinnedRemove} onClick={() => togglePin(message.id)} title="Unpin">&times;</button>
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      <div style={styles.askResultsWrap}>
+        <div ref={scrollRef} className="no-scrollbar" style={styles.askResults} onScroll={handleScroll}>
+          {messages.length === 0 && status !== 'thinking' ? (
+            <div style={styles.askEmpty}>
+              <div style={styles.askHint}>
+                ASK A QUESTION, PLAN A LESSON, OR MAKE QUIZ QUESTIONS FROM THE OPEN SECTION.
+              </div>
+              <div style={styles.askChips}>
+                {STARTER_CHIPS.map((chip) => (
+                  <button
+                    key={chip.label}
+                    type="button"
+                    style={styles.askChip}
+                    onClick={() => runPrompt(chip.label, { mode: chip.mode })}
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {messages.map((message) => {
+            if (message.role === 'user') {
+              const isEditing = editingId === message.id;
+              return (
+                <div key={message.id} style={styles.askUserRow}>
+                  {isEditing ? (
+                    <div style={styles.askEditBox}>
+                      <textarea
+                        style={styles.askEditInput}
+                        rows={2}
+                        value={editText}
+                        onChange={(event) => setEditText(event.target.value)}
+                        aria-label="Edit prompt"
+                      />
+                      <div style={styles.askMsgActions}>
+                        <button type="button" style={styles.askSaveButton} onClick={() => saveEdit(message)}>SAVE &amp; RUN</button>
+                        <button type="button" style={styles.askMsgAction} onClick={cancelEdit}>CANCEL</button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div style={styles.askUserBubble}>
+                      <div style={styles.askUserText}>{message.text}</div>
+                      <div style={styles.askMsgActions}>
+                        <button
+                          type="button"
+                          style={styles.askMsgAction}
+                          onClick={() => startEdit(message)}
+                          disabled={status === 'thinking'}
+                          title="Edit this prompt and re-run from here"
+                        >
+                          EDIT
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            const isLatest = message.id === latestAssistantId;
+            const runnerIds = (message.matchedSectionIds || []).filter((id) => id !== message.sectionId);
+            return (
+              <div key={message.id} style={styles.askBotRow}>
+                <div style={styles.askBotHead}>
+                  <span style={styles.askBotLabel}>{`BOOK · ${String(message.mode || 'chat').toUpperCase()}`}</span>
+                  {message.pinned ? <span style={styles.askPinnedTag}>PINNED</span> : null}
+                </div>
+                <div style={styles.askAnswer}>{message.text}</div>
+
+                {message.sectionId ? (
+                  <div style={styles.askJumpRow}>
+                    <button
+                      type="button"
+                      style={styles.askJumpButton}
+                      onClick={() => onJumpSection?.(message.sectionId)}
+                    >
+                      {`OPEN SEC. ${message.sectionNumber}`}
+                    </button>
+                    {runnerIds.length > 0 ? (
+                      <>
+                        <span style={styles.askRunnerLabel}>MORE:</span>
+                        {runnerIds.map((id) => {
+                          const ref = findSectionRef(entry, id);
+                          if (!ref) return null;
+                          return (
+                            <button
+                              key={id}
+                              type="button"
+                              style={styles.askRunnerButton}
+                              onClick={() => onJumpSection?.(id)}
+                              title={`Jump to Sec. ${ref.section.sectionNumber} — ${ref.section.title}`}
+                            >
+                              {`SEC. ${ref.section.sectionNumber}`}
+                            </button>
+                          );
+                        })}
+                      </>
+                    ) : null}
+                  </div>
+                ) : null}
+
+                {message.plan ? (
+                  <div style={styles.askPlanCard}>
+                    <div style={styles.askPlanHead}>
+                      <span style={styles.askPlanTitle}>{message.plan.title}</span>
+                      <span style={styles.askPlanDuration}>{`${message.plan.duration} MIN`}</span>
+                    </div>
+                    <div style={styles.askPlanSteps}>
+                      {message.plan.steps.map((step) => (
+                        <div key={step.name} style={styles.askPlanStep}>
+                          <span style={styles.askPlanStepMinutes}>{`${step.minutes}m`}</span>
+                          <div style={styles.askPlanStepBody}>
+                            <div style={styles.askPlanStepName}>{step.name}</div>
+                            <div style={styles.askPlanStepDetail}>{step.detail}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div style={styles.askQuestionActions}>
+                      <button
+                        type="button"
+                        style={styles.askSaveButton}
+                        onClick={() => openPlanTool('handout')}
+                        title="Open HANDOUT / DOC with this section linked"
+                      >
+                        &rarr; USE IN HANDOUT / DOC
+                      </button>
+                      <button
+                        type="button"
+                        style={styles.askQuizButton}
+                        onClick={() => openPlanTool('slides')}
+                        title="Open SLIDES DECK with this section linked"
+                      >
+                        &rarr; USE IN SLIDES DECK
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
+
+                {(message.questions || []).length > 0 ? (
+                  <div style={styles.askQuestions}>
+                    {message.questions.map((question, index) => {
+                      const qRef = findSectionRef(entry, question.sectionId) || current;
+                      const saved = isQuestionSaved(library, entry, question.id);
+                      return (
+                        <div key={question.id} style={styles.askQuestionCard}>
+                          <div style={styles.askQuestionHead}>
+                            <span style={styles.askQuestionNum}>
+                              {`Q${index + 1} · ${question.type === 'multiple_choice' ? 'MULTIPLE CHOICE' : 'SHORT ANSWER'}`}
+                            </span>
+                            <span style={styles.askQuestionSec}>{`SEC. ${qRef.section.sectionNumber}`}</span>
+                          </div>
+                          <div style={styles.askQuestionPrompt}>{question.prompt}</div>
+                          {Array.isArray(question.choices) && question.choices.length > 0 ? (
+                            <div style={styles.askChoices}>
+                              {question.choices.map((choice) => (
+                                <div key={choice} style={styles.askChoice}>{choice}</div>
+                              ))}
+                            </div>
+                          ) : null}
+                          <div style={styles.askAnswerKey}>{`ANSWER: ${question.answer}`}</div>
+                          <div style={styles.askQuestionActions}>
+                            <button
+                              type="button"
+                              style={{ ...styles.askSaveButton, ...(saved ? styles.askSaveButtonSaved : {}) }}
+                              disabled={saved}
+                              onClick={() => onSaveQuestion?.(question, qRef)}
+                              title="Save this question to Studio's SAVED LIBRARY"
+                            >
+                              {saved ? 'SAVED ✓' : '+ SAVE TO LIBRARY'}
+                            </button>
+                            <button
+                              type="button"
+                              style={styles.askQuizButton}
+                              onClick={() => onQuestionToQuiz?.(question, qRef, saved)}
+                              title="Open Studio's QUIZ / TEST builder with this question and section linked"
+                            >
+                              &rarr; QUIZ / TEST
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : null}
+
+                {(message.formulas || []).length > 0 ? (
+                  <div style={styles.askQuestions}>
+                    {message.formulas.map((formula) => {
+                      const qRef = findSectionRef(entry, formula.sectionId) || current;
+                      const saved = isFormulaSaved(library, entry, formula.id);
+                      return (
+                        <div key={formula.id} style={styles.askQuestionCard}>
+                          <div style={styles.askQuestionHead}>
+                            <span style={styles.askQuestionNum}>FORMULA</span>
+                            <span style={styles.askQuestionSec}>{`SEC. ${qRef.section.sectionNumber}`}</span>
+                          </div>
+                          <div style={styles.askQuestionPrompt}>{formula.name}</div>
+                          <div style={styles.askFormulaEquation}>
+                            <MathFormula latex={formula.latex || formula.equation} displayMode />
+                          </div>
+                          {formula.variables ? <div style={styles.askFormulaVars}>{formula.variables}</div> : null}
+                          <div style={styles.askQuestionActions}>
+                            <button
+                              type="button"
+                              style={{ ...styles.askSaveButton, ...(saved ? styles.askSaveButtonSaved : {}) }}
+                              disabled={saved}
+                              onClick={() => onSaveFormula?.(formula, qRef)}
+                              title="Save this formula to Studio's SAVED LIBRARY"
+                            >
+                              {saved ? 'SAVED ✓' : '+ SAVE TO LIBRARY'}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : null}
+
+                {(message.figureIds || []).length > 0 ? (
+                  <div style={styles.askQuestions}>
+                    {message.figureIds.map((figureId) => {
+                      const figure = entry.figures?.[figureId];
+                      if (!figure) return null;
+                      const qRef = message.sectionId ? findSectionRef(entry, message.sectionId) : current;
+                      const saved = isFigureSaved(library, entry, figure.id);
+                      return (
+                        <div key={figureId} style={styles.askQuestionCard}>
+                          <div style={styles.askQuestionHead}>
+                            <span style={styles.askQuestionNum}>FIGURE</span>
+                            <span style={styles.askQuestionSec}>{`SEC. ${qRef.section.sectionNumber}`}</span>
+                          </div>
+                          <div style={styles.askQuestionPrompt}>{figure.title}</div>
+                          <div
+                            style={styles.askFigureCanvas}
+                            dangerouslySetInnerHTML={{ __html: entry.renderFigure(figure.id) || '' }}
+                          />
+                          <div style={styles.askFigureCaption}>{figure.caption}</div>
+                          <div style={styles.askQuestionActions}>
+                            <button
+                              type="button"
+                              style={{ ...styles.askSaveButton, ...(saved ? styles.askSaveButtonSaved : {}) }}
+                              disabled={saved}
+                              onClick={() => onSaveFigure?.(figure, qRef)}
+                              title="Save this figure to Studio's SAVED LIBRARY"
+                            >
+                              {saved ? 'SAVED ✓' : '+ SAVE TO LIBRARY'}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : null}
+
+                <div style={styles.askMsgActions}>
+                  <button type="button" style={styles.askMsgAction} onClick={() => copyMessage(message)}>
+                    {copiedId === message.id ? 'COPIED ✓' : 'COPY'}
+                  </button>
+                  <button
+                    type="button"
+                    style={{ ...styles.askMsgAction, ...(message.pinned ? styles.askMsgActionOn : {}) }}
+                    onClick={() => togglePin(message.id)}
+                  >
+                    {message.pinned ? 'UNPIN' : 'PIN'}
+                  </button>
+                  {isLatest && status !== 'thinking' ? (
+                    <button type="button" style={styles.askMsgAction} onClick={handleRetry} title="Reroll this reply">
+                      RETRY
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+            );
+          })}
+
+          {status === 'thinking' ? (
+            <div style={styles.askThinking}>THINKING...</div>
+          ) : null}
+        </div>
+        {showLatest ? (
+          <button type="button" style={styles.askLatest} onClick={scrollToBottom}>
+            &darr; LATEST
+          </button>
+        ) : null}
+      </div>
+
+      <div style={styles.askModeRow}>
+        <div style={styles.askModePills}>
+          {ASK_MODES.map((item) => (
+            <button
+              key={item}
+              type="button"
+              style={{ ...styles.askModePill, ...(mode === item ? styles.askModePillActive : {}) }}
+              onClick={() => setMode(item)}
+              disabled={status === 'thinking'}
+              title={`Switch to ${item.toUpperCase()} mode`}
+            >
+              {item.toUpperCase()}
+            </button>
+          ))}
+        </div>
+        {contextOn && current ? (
+          <button
+            type="button"
+            style={styles.askContextPill}
+            onClick={() => setContextOn(false)}
+            title="Assistant uses the open section as context. Click to remove."
+          >
+            {`CTX: SEC. ${current.section.sectionNumber} \u00d7`}
+          </button>
+        ) : (
+          <button
+            type="button"
+            style={styles.askContextPillOff}
+            onClick={() => setContextOn(true)}
+            title="Use the open section as context"
+          >
+            + CTX
+          </button>
+        )}
+      </div>
+
+      <div style={styles.askInputRow}>
+        <textarea
+          ref={textareaRef}
+          rows={2}
+          style={styles.askInput}
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          onKeyDown={handleInputKey}
+          placeholder="Ask, plan, or make... (Shift+Enter = new line)"
+          aria-label="Ask the book"
+        />
+        {status === 'thinking' ? (
+          <button type="button" style={styles.askStopButton} onClick={handleStop} title="Stop this reply">STOP</button>
+        ) : (
+          <button type="button" style={styles.askButton} onClick={handleSend} disabled={!input.trim()}>
+            ASK
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 const styles = {
   root: {
     flex: 1,
@@ -1081,9 +1724,9 @@ const styles = {
     overflow: 'hidden'
   },
   askPanel: {
-    flex: '0 0 44%',
-    minHeight: '240px',
-    maxHeight: '300px',
+    flex: '1 1 54%',
+    minHeight: '260px',
+    maxHeight: '440px',
     display: 'flex',
     flexDirection: 'column',
     backgroundColor: '#0c150c',
@@ -1095,9 +1738,9 @@ const styles = {
   askHead: {
     flexShrink: 0,
     display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '6px',
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    gap: '5px',
     padding: '8px 10px',
     borderBottom: '1px solid #1f3a1f',
     backgroundColor: '#0f1a0f'
@@ -1119,7 +1762,7 @@ const styles = {
     whiteSpace: 'nowrap'
   },
   askResults: {
-    flex: '1 1 auto',
+    height: '100%',
     minHeight: 0,
     overflowY: 'auto',
     padding: '8px 9px',
@@ -1282,24 +1925,26 @@ const styles = {
   askInputRow: {
     flexShrink: 0,
     display: 'flex',
-    alignItems: 'center',
+    alignItems: 'flex-end',
     gap: '5px',
-    padding: '7px 8px',
-    borderTop: '1px solid #1f3a1f',
+    padding: '6px 8px 7px',
     backgroundColor: '#0b120b'
   },
   askInput: {
     flex: '1 1 auto',
     minWidth: 0,
+    minHeight: '34px',
     fontFamily: 'inherit',
     fontSize: '0.58rem',
+    lineHeight: 1.4,
     letterSpacing: '0.3px',
     color: '#f5f1dd',
     backgroundColor: '#0d130d',
     border: '1px solid #2f4a2f',
     borderRadius: '4px',
     padding: '6px 7px',
-    outline: 'none'
+    outline: 'none',
+    resize: 'none'
   },
   askThinkingTag: {
     flexShrink: 0,
@@ -1902,5 +2547,442 @@ const styles = {
     color: '#7f9f7f',
     fontSize: '0.7rem',
     letterSpacing: '1.5px'
+  },
+  askHeadTop: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '6px'
+  },
+  askThreadBar: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '4px',
+    minWidth: 0
+  },
+  askThreadButton: {
+    flexShrink: 0,
+    fontFamily: 'inherit',
+    fontSize: '0.46rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.6px',
+    color: '#39FF14',
+    backgroundColor: '#0a160a',
+    border: '1px solid #2f6f2f',
+    borderRadius: '4px',
+    padding: '4px 6px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  askHistoryWrap: {
+    flex: '1 1 auto',
+    minWidth: 0,
+    display: 'flex',
+    alignItems: 'center',
+    gap: '4px',
+    backgroundColor: '#0d130d',
+    border: '1px solid #2f4a2f',
+    borderRadius: '4px',
+    padding: '0 4px'
+  },
+  askHistoryLabel: {
+    flexShrink: 0,
+    color: '#6f8f6f',
+    fontSize: '0.42rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px'
+  },
+  askHistorySelect: {
+    flex: '1 1 auto',
+    minWidth: 0,
+    width: '100%',
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    letterSpacing: '0.2px',
+    color: '#d6e8d6',
+    backgroundColor: '#0d130d',
+    border: 'none',
+    outline: 'none',
+    padding: '4px 2px',
+    cursor: 'pointer'
+  },
+  askDeleteButton: {
+    flexShrink: 0,
+    fontFamily: 'inherit',
+    fontSize: '0.72rem',
+    fontWeight: 'bold',
+    lineHeight: 1,
+    color: '#ff8080',
+    backgroundColor: '#1a0d0d',
+    border: '1px solid #5a2a2a',
+    borderRadius: '4px',
+    padding: '4px 6px',
+    cursor: 'pointer'
+  },
+  askPinned: {
+    flexShrink: 0,
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '4px',
+    padding: '4px 8px',
+    borderBottom: '1px dashed #2f4a2f',
+    backgroundColor: '#0a120a'
+  },
+  askPinnedLabel: {
+    flexShrink: 0,
+    color: '#f6d365',
+    fontSize: '0.42rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px'
+  },
+  askPinnedItem: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '3px',
+    maxWidth: '100%',
+    backgroundColor: '#121a12',
+    border: '1px solid #4a3d1a',
+    borderRadius: '4px',
+    padding: '2px 4px'
+  },
+  askPinnedText: {
+    color: '#d6e8d6',
+    fontSize: '0.46rem',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+    maxWidth: '150px'
+  },
+  askPinnedRemove: {
+    fontFamily: 'inherit',
+    fontSize: '0.6rem',
+    fontWeight: 'bold',
+    color: '#f6d365',
+    backgroundColor: 'transparent',
+    border: 'none',
+    cursor: 'pointer',
+    padding: '0 2px',
+    lineHeight: 1
+  },
+  askPinnedTag: {
+    color: '#0c0c0c',
+    backgroundColor: '#f6d365',
+    fontSize: '0.4rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.6px',
+    borderRadius: '3px',
+    padding: '1px 4px',
+    whiteSpace: 'nowrap'
+  },
+  askResultsWrap: {
+    flex: '1 1 auto',
+    minHeight: 0,
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'column'
+  },
+  askEmpty: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '7px'
+  },
+  askChips: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '4px'
+  },
+  askChip: {
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.3px',
+    color: '#00FFFF',
+    backgroundColor: '#081414',
+    border: '1px solid #1f5a5a',
+    borderRadius: '999px',
+    padding: '4px 7px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  askUserRow: {
+    display: 'flex',
+    justifyContent: 'flex-end'
+  },
+  askUserBubble: {
+    maxWidth: '92%',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '3px',
+    backgroundColor: '#101c10',
+    border: '1px solid #2f6f2f',
+    borderRadius: '6px',
+    padding: '6px 8px'
+  },
+  askUserText: {
+    color: '#f5f1dd',
+    fontSize: '0.58rem',
+    lineHeight: 1.45,
+    whiteSpace: 'pre-wrap',
+    overflowWrap: 'break-word'
+  },
+  askEditBox: {
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px',
+    backgroundColor: '#0d160d',
+    border: '1px solid #39FF14',
+    borderRadius: '6px',
+    padding: '6px'
+  },
+  askEditInput: {
+    width: '100%',
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.58rem',
+    lineHeight: 1.4,
+    color: '#f5f1dd',
+    backgroundColor: '#0d130d',
+    border: '1px solid #2f4a2f',
+    borderRadius: '4px',
+    padding: '5px 6px',
+    outline: 'none',
+    resize: 'none'
+  },
+  askBotRow: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '5px',
+    backgroundColor: '#0a120a',
+    border: '1px solid #1f3a1f',
+    borderRadius: '6px',
+    padding: '7px 8px'
+  },
+  askBotHead: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '5px'
+  },
+  askBotLabel: {
+    color: '#39FF14',
+    fontSize: '0.44rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px'
+  },
+  askMsgActions: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: '4px'
+  },
+  askMsgAction: {
+    fontFamily: 'inherit',
+    fontSize: '0.44rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.6px',
+    color: '#9acb92',
+    backgroundColor: 'transparent',
+    border: '1px solid #2b3524',
+    borderRadius: '4px',
+    padding: '3px 5px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  askMsgActionOn: {
+    color: '#0c0c0c',
+    backgroundColor: '#f6d365',
+    borderColor: '#f6d365'
+  },
+  askPlanCard: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
+    backgroundColor: '#0b140b',
+    border: '1px solid #39FF14',
+    borderRadius: '6px',
+    padding: '8px'
+  },
+  askPlanHead: {
+    display: 'flex',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: '6px'
+  },
+  askPlanTitle: {
+    color: '#f5f1dd',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    lineHeight: 1.35,
+    overflowWrap: 'break-word'
+  },
+  askPlanDuration: {
+    flexShrink: 0,
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    fontSize: '0.44rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.6px',
+    borderRadius: '3px',
+    padding: '2px 5px',
+    whiteSpace: 'nowrap'
+  },
+  askPlanSteps: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '5px'
+  },
+  askPlanStep: {
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: '6px',
+    borderTop: '1px dashed #1f3a1f',
+    paddingTop: '5px'
+  },
+  askPlanStepMinutes: {
+    flexShrink: 0,
+    minWidth: '28px',
+    color: '#f6d365',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.4px'
+  },
+  askPlanStepBody: {
+    minWidth: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '1px'
+  },
+  askPlanStepName: {
+    color: '#39FF14',
+    fontSize: '0.48rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px'
+  },
+  askPlanStepDetail: {
+    color: '#bfd0c4',
+    fontSize: '0.52rem',
+    lineHeight: 1.4,
+    overflowWrap: 'break-word'
+  },
+  askFormulaEquation: {
+    color: '#f5f1dd',
+    fontSize: '0.6rem',
+    overflowX: 'auto',
+    overflowY: 'hidden'
+  },
+  askFormulaVars: {
+    color: '#9ab09a',
+    fontSize: '0.5rem',
+    lineHeight: 1.4,
+    overflowWrap: 'break-word'
+  },
+  askFigureCanvas: {
+    border: '1px solid #1f3a1f',
+    borderRadius: '4px',
+    backgroundColor: '#050b05',
+    padding: '4px',
+    overflow: 'hidden'
+  },
+  askFigureCaption: {
+    color: '#9ab09a',
+    fontSize: '0.5rem',
+    lineHeight: 1.4
+  },
+  askLatest: {
+    position: 'absolute',
+    right: '10px',
+    bottom: '8px',
+    fontFamily: 'inherit',
+    fontSize: '0.48rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px',
+    color: '#0c0c0c',
+    backgroundColor: '#f6d365',
+    border: 'none',
+    borderRadius: '999px',
+    padding: '4px 8px',
+    cursor: 'pointer',
+    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.6)'
+  },
+  askModeRow: {
+    flexShrink: 0,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '5px',
+    padding: '5px 8px',
+    borderTop: '1px solid #1f3a1f',
+    backgroundColor: '#0b120b'
+  },
+  askModePills: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '3px',
+    backgroundColor: '#0d130d',
+    border: '1px solid #2f4a2f',
+    borderRadius: '999px',
+    padding: '2px'
+  },
+  askModePill: {
+    fontFamily: 'inherit',
+    fontSize: '0.46rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.7px',
+    color: '#7f9f7f',
+    backgroundColor: 'transparent',
+    border: 'none',
+    borderRadius: '999px',
+    padding: '3px 7px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  askModePillActive: {
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14'
+  },
+  askContextPill: {
+    fontFamily: 'inherit',
+    fontSize: '0.44rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.4px',
+    color: '#00FFFF',
+    backgroundColor: '#081414',
+    border: '1px solid #1f5a5a',
+    borderRadius: '999px',
+    padding: '3px 7px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    maxWidth: '55%'
+  },
+  askContextPillOff: {
+    fontFamily: 'inherit',
+    fontSize: '0.44rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.4px',
+    color: '#6f8f6f',
+    backgroundColor: 'transparent',
+    border: '1px dashed #2f4a2f',
+    borderRadius: '999px',
+    padding: '3px 7px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  askStopButton: {
+    flexShrink: 0,
+    fontFamily: 'inherit',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#fff',
+    backgroundColor: '#a32626',
+    border: '1px solid #ff5a5a',
+    borderRadius: '4px',
+    padding: '6px 8px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
   }
 };

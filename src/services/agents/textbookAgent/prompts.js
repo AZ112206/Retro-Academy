@@ -129,3 +129,67 @@ export function buildQuestionsPrompt({ query = '', section = null, count = 2, su
     `{"questions":[{"id":"${idBase}1","type":"multiple_choice","prompt":"...","choices":["A) ...","B) ...","C) ...","D) ..."],"answer":"A) ...","sectionId":"${sectionId}"},{"id":"${idBase}2","type":"short_answer","prompt":"...","answer":"...","sectionId":"${sectionId}"}]}`
   ].join('\n');
 }
+// ---------------------------------------------------------------------------
+// CHAT / PLAN: conversational chat + structured lesson plan prompts
+// ---------------------------------------------------------------------------
+
+const CHAT_RULES = [
+  'You are a warm, expressive assistant inside a retro high-school teacher simulator.',
+  'Talk like a friendly teaching colleague: natural, encouraging, and clear.',
+  'Keep replies to 1-3 short sentences. Use a simple teaching analogy when it helps.',
+  'When a section is provided, use ONLY its facts, formulas, and vocab. Never invent section ids.',
+  'When the teacher asks about class or the textbook, stay grounded in the provided section if one is given.',
+  'When the teacher asks something not about class, answer naturally like a helpful general assistant — chat, small talk, or general knowledge. Do not force a textbook section and do not invent section ids.',
+  'If you are not sure about a fact, say so.',
+  'Respond with strict JSON only, no markdown or commentary.'
+];
+
+export function chatSystemPrompt() {
+  return CHAT_RULES.join(' ');
+}
+
+export function buildChatPrompt({ query = '', section = null, history = [] } = {}) {
+  const turns = (Array.isArray(history) ? history : [])
+    .filter((message) => message && typeof message.content === 'string' && message.content.trim())
+    .slice(-6)
+    .map((message) => `${message.role === 'assistant' ? 'Book' : 'Teacher'}: ${cleanInline(message.content, 400)}`);
+  const lines = [];
+  if (turns.length) lines.push('Conversation so far:', ...turns);
+  lines.push(`Teacher: ${cleanInline(query, 240)}`);
+  if (section) {
+    lines.push('Use ONLY this textbook section for facts:', sectionDetail(section));
+  } else {
+    lines.push('No textbook section was matched. Reply naturally as a helpful, friendly assistant. If the question is not about class, answer it directly and warmly. Do not mention section ids or force a textbook answer.');
+  }
+  lines.push('Respond with strict JSON only:', '{"reply":"1-3 warm, clear sentences"}');
+  return lines.join('\n');
+}
+
+const PLAN_RULES = [
+  'You write short, practical lesson plans for a high-school teacher.',
+  'Use ONLY the provided textbook section. Never invent section ids, facts, or formulas.',
+  'Return exactly 4 timed steps named Warm-Up, Concept & Formulas, Practice, Exit Ticket.',
+  'Step minutes must add up to the lesson duration.',
+  'Respond with strict JSON only, no markdown or commentary.'
+];
+
+export function planSystemPrompt() {
+  return PLAN_RULES.join(' ');
+}
+
+export function buildPlanPrompt({ query = '', section = null, duration = 45 } = {}) {
+  const total = Math.min(120, Math.max(10, Math.round(Number(duration) || 45)));
+  const warm = Math.max(1, Math.round(total * 0.15));
+  const concept = Math.max(1, Math.round(total * 0.35));
+  const practice = Math.max(1, Math.round(total * 0.35));
+  const exit = Math.max(1, total - warm - concept - practice);
+  const title = section ? `Sec. ${section.sectionNumber} — ${section.title}`.replace(/"/g, "'") : 'Lesson Plan';
+  return [
+    `Make a ${total}-minute lesson plan using ONLY the section below.`,
+    `Teacher request: "${cleanInline(query, 240)}"`,
+    sectionDetail(section),
+    `Each step detail must use the section content. Minutes must total ${total}.`,
+    'Respond with strict JSON only:',
+    `{"title":"${title}","duration":${total},"sectionId":"${section?.id || ''}","steps":[{"name":"Warm-Up","minutes":${warm},"detail":"..."},{"name":"Concept & Formulas","minutes":${concept},"detail":"..."},{"name":"Practice","minutes":${practice},"detail":"..."},{"name":"Exit Ticket","minutes":${exit},"detail":"..."}]}`
+  ].join('\n');
+}

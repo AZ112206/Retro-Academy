@@ -116,10 +116,16 @@ function resolveFallback(fallback) {
 /** Granular local-only call. Throws nothing: returns `{ ok, text | reason }` so
  *  callers (e.g. the emailAgent) can tell "Ollama unreachable" from "empty output"
  *  and surface a retryable error instead of silently degrading. */
-async function chatResult({ system, prompt, temperature = 0.7, json = false, timeoutMs = null }) {
+async function chatResult({ system, prompt, temperature = 0.7, json = false, timeoutMs = null, signal = null }) {
   if (mode !== 'local') return { ok: false, reason: 'not_local' };
+  if (signal?.aborted) return { ok: false, reason: 'aborted' };
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), timeoutMs ?? GENERATE_TIMEOUT_MS) : null;
+  const onAbort = () => { if (controller) controller.abort(); };
+  if (signal && controller) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener('abort', onAbort, { once: true });
+  }
   try {
     const response = await fetch(`${baseURL}/api/chat`, {
       method: 'POST',
@@ -143,10 +149,11 @@ async function chatResult({ system, prompt, temperature = 0.7, json = false, tim
     if (!text) return { ok: false, reason: 'empty' };
     return { ok: true, text };
   } catch (error) {
-    if (error && error.name === 'AbortError') return { ok: false, reason: 'timeout' };
+    if (error && error.name === 'AbortError') return { ok: false, reason: signal?.aborted ? 'aborted' : 'timeout' };
     return { ok: false, reason: 'unreachable' };
   } finally {
     if (timer) clearTimeout(timer);
+    if (signal) signal.removeEventListener('abort', onAbort);
   }
 }
 
@@ -161,8 +168,8 @@ async function chat(options) {
  *  where reason ∈ not_local | unreachable | timeout | empty. `timeoutMs` lets a
  *  caller (e.g. the 4B email agent) ask for extra headroom without disturbing the
  *  shared default. */
-export async function generateRaw({ system = '', prompt = '', temperature = 0.7, json = false, timeoutMs = null } = {}) {
-  return chatResult({ system, prompt, temperature, json, timeoutMs });
+export async function generateRaw({ system = '', prompt = '', temperature = 0.7, json = false, timeoutMs = null, signal = null } = {}) {
+  return chatResult({ system, prompt, temperature, json, timeoutMs, signal });
 }
 
 /** Plain text generation. Offline/not-running/timeout → `fallback` immediately. */

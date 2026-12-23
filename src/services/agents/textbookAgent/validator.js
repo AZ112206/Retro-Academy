@@ -6,6 +6,35 @@
 
 export const MAX_MATCHES = 5;
 export const MAX_REASON_LENGTH = 180;
+// A lone prose/formula-word hit (score 1-2) is noise, not a real topic match.
+const MIN_KEYWORD_SCORE = 2.5;
+// Request/filler words never count as a class topic on their own.
+const REQUEST_FILLER = new Set([
+  'quiz', 'quizze', 'quizzes', 'question', 'questions', 'mcq', 'test', 'tests', 'exam', 'exams',
+  'item', 'items', 'diagram', 'diagrams', 'figure', 'figures', 'graph', 'graphs', 'visual', 'visuals',
+  'picture', 'pictures', 'chart', 'charts', 'plan', 'plans', 'recap', 'cheat', 'sheet',
+  'make', 'makes', 'made', 'create', 'generate', 'write', 'explain', 'explanation', 'simply', 'simple',
+  'more', 'detail', 'details', 'show', 'draw', 'key', 'lesson', 'lessons', 'class', 'classes',
+  'period', 'periods', 'session', 'sessions', 'minute', 'minutes', 'student', 'students',
+  'teacher', 'teachers', 'teach', 'teaching', 'handout', 'doc', 'slide', 'slides',
+  'worksheet', 'homework', 'topic', 'topics', 'cover', 'covers', 'give', 'want', 'need',
+  'quick', 'short', 'build', 'add', 'top', 'best', 'important', 'main', 'real', 'based',
+  'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'
+]);
+
+/** True when a token is a request filler or a bare duration/number. */
+function isNoiseToken(token) {
+  return REQUEST_FILLER.has(token) || /^\d+(?:m|min|mins|minute|minutes)?$/.test(token);
+}
+
+/**
+ * Topic-like words in a query that are not request filler. Used to tell
+ * "key formula recap" (no topic -> open section is fine) apart from
+ * "quiz on the cold war" (unknown topic -> never redirect to the open section).
+ */
+export function residualTopicTokens(query) {
+  return tokenize(query).filter((token) => !isNoiseToken(token));
+}
 
 const STOPWORDS = new Set([
   'a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'been', 'being',
@@ -173,7 +202,7 @@ function scoreSection(section, chapter, unit, queryTokens, queryPhrase) {
  */
 export function keywordSectionMatch({ query = '', textbook = null } = {}) {
   const cleanQuery = String(query ?? '').replace(/\s+/g, ' ').trim();
-  const queryTokens = tokenize(cleanQuery);
+  const queryTokens = tokenize(cleanQuery).filter((token) => !REQUEST_FILLER.has(token));
   const queryPhrase = queryTokens.join(' ');
   const shortQuery = cleanQuery.slice(0, 80);
 
@@ -191,13 +220,14 @@ export function keywordSectionMatch({ query = '', textbook = null } = {}) {
     });
   });
 
-  scored.sort((a, b) => b.score - a.score);
-  if (!scored.length) {
+      scored.sort((a, b) => b.score - a.score);
+  const meaningful = scored.filter((entry) => entry.score >= MIN_KEYWORD_SCORE);
+  if (!meaningful.length) {
     return { sectionId: null, matchedSectionIds: [], reason: `No section matched "${shortQuery}".` };
   }
 
-  const topScore = scored[0].score;
-  const winners = scored
+  const topScore = meaningful[0].score;
+  const winners = meaningful
     .filter((entry, index) => index === 0 || entry.score >= topScore * 0.3)
     .slice(0, 3);
   const best = winners[0].section;
@@ -455,3 +485,338 @@ export function offlineQuestions({ section = null, textbook = null, count = 2, s
   });
 }
 
+// ---------------------------------------------------------------------------
+// CHAT / PLAN / ACT: casual replies, lesson plan validation, asset selection
+// ---------------------------------------------------------------------------
+
+const GREETING_RE = /^(hi|hello|hey|hiya|yo|sup|howdy|greetings|good\s+(?:morning|afternoon|evening))\b/i;
+const GREETING_FILLER_RE = /^(there|bot|assistant|friend|teacher|everyone|team|buddy|pal|again)\b[\s,!.?;:-]*/i;
+const HOW_ARE_YOU_RE = /^(how\s+are\s+you(?:\s+doing)?(?:\s+today)?|how\s+is\s+it\s+going|how'?s\s+it\s+going|what'?s\s+up|how\s+do\s+you\s+feel)\b[\s!.,?]*$/i;
+const THANKS_RE = /^(thanks|thank\s+you|thx|ty|cheers|appreciate\s+it)(\s+(so\s+much|very\s+much|a\s+lot|again|for\s+(your|the)\s+help))?[\s!.,?]*$/i;
+const ACK_RE = /^(ok|okay|cool|nice|great|awesome|got\s+it|sounds\s+good|perfect|nice\s+to\s+meet\s+you|good\s+job|well\s+done)(\s+\w+){0,2}[\s!.,?]*$/i;
+const AFFIRM_RE = /^(you'?re|you\s+are)\s+(great|awesome|cool|helpful|amazing|the\s+best|smart|funny)\b[\s!.,?]*$/i;
+const BYE_RE = /^(bye|goodbye|good\s*night|see\s+you(?:\s+later|\s+soon)?|see\s+ya|later|take\s+care|cya)\b[\s!.,?]*$/i;
+const IDENTITY_RE = /^(who\s+are\s+you|what\s+are\s+you|what'?s\s+your\s+name|what\s+is\s+your\s+name|introduce\s+yourself|tell\s+me\s+about\s+yourself)\b[\s!.,?]*$/i;
+const CAPABILITY_RE = /^(what\s+can\s+you\s+do|what\s+do\s+you\s+do|what\s+are\s+you\s+able\s+to\s+do|how\s+can\s+you\s+help(?:\s+me)?|what\s+can\s+i\s+ask(?:\s+you)?|help|help\s+me)[\s!.,?]*$/i;
+const JOKE_RE = /^(tell\s+me\s+a\s+joke|say\s+something\s+funny|make\s+me\s+laugh|know\s+any\s+jokes?)[\s!.,?]*$/i;
+const MOOD_RE = /^(i'?m|i\s+am)\s+(tired|sleepy|bored|stressed|busy|fine|good|great|okay|ok)[\s!.,?]*$/i;
+const TIME_RE = /^(what\s+time\s+is\s+it|what'?s\s+the\s+time|what\s+day\s+is\s+(it|today)|what'?s\s+today'?s\s+date|what\s+is\s+the\s+date|what'?s\s+the\s+date)[\s!.,?]*$/i;
+
+function isGreetingOnly(text) {
+  const match = text.match(GREETING_RE);
+  if (!match) return false;
+  let rest = text.slice(match[0].length).replace(/^[\s,!.?;:-]+/, '');
+  for (let i = 0; i < 3 && rest; i += 1) {
+    const filler = rest.match(GREETING_FILLER_RE);
+    if (!filler) break;
+    rest = rest.slice(filler[0].length).trim();
+  }
+  if (!rest) return true;
+  return HOW_ARE_YOU_RE.test(rest);
+}
+
+/**
+ * Fast local reply for greetings, identity, thanks, and small talk. Returns a
+ * warm, assistant-like string or null when the query is a real question. Never
+ * calls the network and never fabricates section ids.
+ */
+export function casualReply(query) {
+  const text = String(query ?? '').replace(/\s+/g, ' ').trim();
+  if (!text) return null;
+  if (HOW_ARE_YOU_RE.test(text)) {
+    return 'Running at full power and glad to help. What are we teaching today?';
+  }
+  if (THANKS_RE.test(text)) {
+    return 'Anytime! I am happy to help with the next section whenever you need it.';
+  }
+  if (IDENTITY_RE.test(text)) {
+    return 'I am your textbook assistant here in the Retro Academy studio. I help with sections, lesson plans, quiz questions, and formulas. I am also happy to chat about anything else.';
+  }
+  if (CAPABILITY_RE.test(text)) {
+    return 'I can explain a section in simple words, build a timed lesson plan, make quiz questions, and pull real formulas or figures from the book. I can also just chat when you need a hand.';
+  }
+  if (JOKE_RE.test(text)) {
+    return 'Why did the student bring a ladder to physics class? To reach a higher potential! Ask me for another one any time.';
+  }
+  if (TIME_RE.test(text)) {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    return `It is ${hours}:${minutes} right now. What else can I do for you?`;
+  }
+  if (isGreetingOnly(text)) {
+    return 'Hey there, teacher! I am at the textbook desk and ready. Ask me to explain a section, plan a lesson, make quiz questions — or just chat with me.';
+  }
+  if (MOOD_RE.test(text)) {
+    return 'Got it. Take a short breath when you can. I am here if you want to chat or work on a class topic.';
+  }
+  if (BYE_RE.test(text)) {
+    return 'See you next period. Your chat history will be here when you get back.';
+  }
+  if (AFFIRM_RE.test(text)) {
+    return 'Thank you! I am glad to help. What should we do next?';
+  }
+  if (ACK_RE.test(text)) {
+    return 'Great. Tell me the next topic or section you want to dig into, or just say hi for a chat.';
+  }
+  return null;
+}
+
+/** True when the teacher query asks for a lesson plan. */
+export function wantsPlan(query) {
+  const text = String(query ?? '');
+  if (/\blesson\s*plan\b/i.test(text)) return true;
+  return /\bplan\b[^.!?]{0,30}\b(lesson|class|period|session)\b/i.test(text);
+}
+
+/** Requested lesson duration in minutes, clamped to 10..120 (default 45). */
+export function requestedDuration(query, fallback = 45) {
+  const safeFallback = Math.min(120, Math.max(10, Math.round(Number(fallback) || 45)));
+  const match = String(query ?? '').match(/\b(\d{1,3})\s*(?:m|min|mins|minute|minutes)\b/i);
+  if (!match) return safeFallback;
+  const parsed = Number(match[1]);
+  if (!Number.isFinite(parsed) || parsed <= 0) return safeFallback;
+  return Math.min(120, Math.max(10, Math.round(parsed)));
+}
+
+/** True when the ACT query asks for formulas / equation recap. */
+export function wantsFormula(query) {
+  return /\b(formula|formulas|equation|equations|recap|cheat\s*sheet)\b/i.test(String(query ?? ''));
+}
+
+/** True when the ACT query asks for figures / diagrams. */
+export function wantsFigure(query) {
+  return /\b(figure|figures|diagram|diagrams|graph|graphs|visual|visuals|picture|chart)\b/i.test(String(query ?? ''));
+}
+
+/**
+ * Fast deterministic topic-only match for chat routing: only counts tokens
+ * that appear in a section's number, title, vocab terms, or formula names
+ * (never prose). Used to tell "explain momentum simply" (topic: momentum)
+ * apart from "explain it more simply" (follow-up on the active section).
+ */
+const GENERIC_REQUEST_TOKENS = new Set([
+  'quiz', 'quizze', 'quizzes', 'question', 'questions', 'mcq', 'test', 'tests', 'item', 'items',
+  'diagram', 'diagrams', 'figure', 'figures', 'graph', 'graphs', 'visual', 'visuals',
+  'picture', 'pictures', 'chart', 'charts', 'plan', 'plans', 'recap', 'cheat', 'sheet',
+  'make', 'create', 'generate', 'write', 'explain', 'explanation', 'simply', 'simple',
+  'more', 'detail', 'details', 'show', 'draw', 'key'
+]);
+
+export function keywordTopicMatch({ query = '', textbook = null } = {}) {
+  const cleanQuery = String(query ?? '').replace(/\s+/g, ' ').trim();
+  const tokens = tokenize(cleanQuery).filter((token) => !GENERIC_REQUEST_TOKENS.has(token));
+  if (!tokens.length) return { sectionId: null, matchedSectionIds: [], reason: '' };
+  const scored = [];
+  (textbook?.units || []).forEach((unit) => {
+    (unit.chapters || []).forEach((chapter) => {
+      (chapter.sections || []).forEach((section) => {
+        const numberTokens = tokenSet(section.sectionNumber);
+        const titleTokens = tokenSet(section.title);
+        const vocabTokens = tokenSet((section.vocab || []).map((entry) => entry?.term || ''));
+        const formulaTokens = tokenSet((section.formulas || []).map((entry) => entry?.name || ''));
+        let score = 0;
+        let matched = 0;
+        tokens.forEach((token) => {
+          let best = 0;
+          if (numberTokens.has(token)) best = 14;
+          else if (titleTokens.has(token)) best = 10;
+          else if (vocabTokens.has(token)) best = 7;
+          else if (formulaTokens.has(token)) best = 7;
+          if (best) {
+            score += best;
+            matched += 1;
+          }
+        });
+        if (matched) {
+          const coverage = matched / tokens.length;
+          scored.push({ section, score: score * coverage * coverage });
+        }
+      });
+    });
+  });
+  scored.sort((a, b) => b.score - a.score);
+  if (!scored.length) return { sectionId: null, matchedSectionIds: [], reason: '' };
+  const top = scored[0].section;
+  return {
+    sectionId: top.id,
+    matchedSectionIds: [top.id],
+    reason: `Topic match on Sec. ${top.sectionNumber} — ${top.title}.`
+  };
+}
+
+const PLAN_STEPS = [
+  { key: 'warmup', name: 'Warm-Up', share: 0.15 },
+  { key: 'concept', name: 'Concept & Formulas', share: 0.35 },
+  { key: 'practice', name: 'Practice', share: 0.35 },
+  { key: 'exit', name: 'Exit Ticket', share: 0.15 }
+];
+
+function splitMinutes(total, shares) {
+  const raw = shares.map((share) => total * share);
+  const out = raw.map((value) => Math.max(1, Math.floor(value)));
+  let diff = total - out.reduce((sum, value) => sum + value, 0);
+  let index = 0;
+  while (diff !== 0 && out.length) {
+    if (diff > 0) {
+      out[index % out.length] += 1;
+      diff -= 1;
+    } else if (out[index % out.length] > 1) {
+      out[index % out.length] -= 1;
+      diff += 1;
+    }
+    index += 1;
+    if (index > 200) break;
+  }
+  return out;
+}
+
+function scaleMinutes(values, total) {
+  const sum = values.reduce((acc, value) => acc + value, 0);
+  if (!sum) return splitMinutes(total, PLAN_STEPS.map((step) => step.share));
+  const out = values.map((value) => Math.max(1, Math.round((value / sum) * total)));
+  let diff = total - out.reduce((acc, value) => acc + value, 0);
+  let index = 0;
+  while (diff !== 0 && out.length) {
+    if (diff > 0) {
+      out[index % out.length] += 1;
+      diff -= 1;
+    } else if (out[index % out.length] > 1) {
+      out[index % out.length] -= 1;
+      diff += 1;
+    }
+    index += 1;
+    if (index > 200) break;
+  }
+  return out;
+}
+
+function stepKeyFromName(name) {
+  const text = String(name ?? '').toLowerCase();
+  if (/warm|exist|do\s*now|open|hook/.test(text)) return 'warmup';
+  if (/exit|ticket|check|close|wrap|reflect/.test(text)) return 'exit';
+  if (/pract|activ|worksheet|apply|try|problem|group/.test(text)) return 'practice';
+  if (/concept|formula|teach|lecture|note|instruct|mini/.test(text)) return 'concept';
+  return null;
+}
+
+/** Deterministic lesson plan built only from a real section's own content. */
+export function offlinePlan({ section = null, duration = 45 } = {}) {
+  if (!section || !section.id) return null;
+  const total = Math.min(120, Math.max(10, Math.round(Number(duration) || 45)));
+  const minutes = splitMinutes(total, PLAN_STEPS.map((step) => step.share));
+  const firstFact = cleanText((section.keyFacts || [])[0], 160) || `The main idea of ${section.title}.`;
+  const formula = (section.formulas || [])[0];
+  const formulaText = formula ? `${cleanText(formula.name, 60)} (${cleanText(formula.equation, 60)})` : '';
+  const term = cleanText((section.vocab || [])[0]?.term, 60);
+  const details = {
+    warmup: `Ask students to recall the previous idea, then preview Sec. ${section.sectionNumber} — ${section.title}.`,
+    concept: formulaText
+      ? `Teach ${section.title} with ${formulaText}. Anchor it with: ${firstFact}`
+      : `Teach ${section.title}. Anchor the mini-lecture with: ${firstFact}`,
+    practice: term
+      ? `Students apply the idea with a guided task on "${term}", then compare answers in pairs.`
+      : `Students apply the idea with a guided task that uses: ${firstFact}`,
+    exit: `Quick exit ticket: students write one sentence that answers — ${firstFact}`
+  };
+  return {
+    title: `Sec. ${section.sectionNumber} — ${section.title}`.slice(0, 80),
+    duration: total,
+    sectionId: section.id,
+    steps: PLAN_STEPS.map((step, index) => ({
+      name: step.name,
+      minutes: minutes[index],
+      detail: details[step.key]
+    }))
+  };
+}
+
+/**
+ * Validate an LLM lesson plan against the active textbook. Hallucinated or
+ * missing sectionId is stripped and replaced with the real section that was
+ * sent to the model. Always returns 4 canonical timed steps.
+ */
+export function sanitizePlan(raw, {
+  textbook = null,
+  fallbackSectionId = null,
+  duration = 45
+} = {}) {
+  const source = typeof raw === 'string' ? parseJSONReply(raw) : raw;
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return null;
+  const knownIds = new Set(buildSectionIndex(textbook).map((row) => row.id));
+  if (!knownIds.size) return null;
+
+  const rawId = String(source.sectionId ?? '').trim();
+  const fallbackId = fallbackSectionId && knownIds.has(String(fallbackSectionId).trim())
+    ? String(fallbackSectionId).trim()
+    : null;
+  const sectionId = rawId && knownIds.has(rawId) ? rawId : fallbackId;
+  if (!sectionId) return null;
+
+  const section = findTextbookSectionById(textbook, sectionId);
+  if (!section) return null;
+
+  let planDuration = Math.min(120, Math.max(10, Math.round(Number(duration) || 45)));
+  if (Number.isFinite(Number(source.duration))) {
+    planDuration = Math.min(120, Math.max(10, Math.round(Number(source.duration))));
+  } else if (typeof source.duration === 'string' && source.duration.trim()) {
+    const parsed = Number(String(source.duration).match(/\d+/)?.[0]);
+    if (Number.isFinite(parsed) && parsed > 0) planDuration = Math.min(120, Math.max(10, Math.round(parsed)));
+  }
+
+  const base = offlinePlan({ section, duration: planDuration });
+  const rawSteps = Array.isArray(source.steps) ? source.steps : [];
+  const byKey = {};
+  rawSteps.forEach((step) => {
+    if (!step || typeof step !== 'object') return;
+    const key = stepKeyFromName(step.name ?? step.title ?? step.label);
+    if (!key || byKey[key]) return;
+    byKey[key] = {
+      minutes: Number(step.minutes ?? step.duration),
+      detail: cleanText(step.detail ?? step.description ?? step.activity ?? '', 240)
+    };
+  });
+
+  const llmMinutes = PLAN_STEPS.map((step) => byKey[step.key]?.minutes);
+  const allTimed = llmMinutes.every((value) => Number.isFinite(value) && value > 0);
+  const minutes = allTimed
+    ? scaleMinutes(llmMinutes, planDuration)
+    : base.steps.map((step) => step.minutes);
+
+  const title = cleanText(source.title, 80) || base.title;
+  return {
+    title,
+    duration: planDuration,
+    sectionId,
+    steps: PLAN_STEPS.map((step, index) => ({
+      name: step.name,
+      minutes: minutes[index],
+      detail: byKey[step.key]?.detail || base.steps[index].detail
+    }))
+  };
+}
+
+/** Real formulas of a section, normalized for ACT asset cards. 0..4 items. */
+export function sanitizeSectionFormulas(section) {
+  if (!section || !section.id) return [];
+  return (section.formulas || [])
+    .filter((formula) => formula && cleanText(formula.id, 60) && cleanText(formula.name, 80) && cleanText(formula.equation, 120))
+    .slice(0, 4)
+    .map((formula) => ({
+      id: String(formula.id),
+      name: cleanText(formula.name, 80),
+      equation: cleanText(formula.equation, 140),
+      latex: formula.latex || null,
+      variables: cleanText(formula.variables, 200),
+      sectionId: section.id
+    }));
+}
+
+/** Real figure ids assigned to a section, filtered to strings. 0..4 items. */
+export function sanitizeSectionFigureIds(section) {
+  if (!section || !section.id) return [];
+  return (section.figureIds || [])
+    .map((id) => cleanText(id, 60))
+    .filter(Boolean)
+    .slice(0, 4);
+}

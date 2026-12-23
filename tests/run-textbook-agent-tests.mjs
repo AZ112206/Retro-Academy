@@ -6,15 +6,18 @@
 import assert from 'node:assert/strict';
 import physicsTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/physics/textbook.json' with { type: 'json' };
 import {
-  buildSectionIndex, parseJSONReply, sanitizeSectionMatch, keywordSectionMatch, emptyMatch,
+  buildSectionIndex, parseJSONReply, sanitizeSectionMatch, keywordSectionMatch, keywordTopicMatch, emptyMatch,
   wantsQuestions, requestedQuestionCount, sanitizeQuestions, sanitizeAskResult,
-  offlineQuestions, offlineAnswer, findTextbookSectionById
+  offlineQuestions, offlineAnswer, findTextbookSectionById,
+  casualReply, wantsPlan, requestedDuration, wantsFormula, wantsFigure,
+  offlinePlan, sanitizePlan, sanitizeSectionFormulas, sanitizeSectionFigureIds
 } from '../src/services/agents/textbookAgent/validator.js';
 import {
   systemPrompt, buildSearchPrompt, formatSectionLine, askSystemPrompt, questionsSystemPrompt,
-  buildAnswerPrompt, buildQuestionsPrompt
+  buildAnswerPrompt, buildQuestionsPrompt, chatSystemPrompt, buildChatPrompt,
+  planSystemPrompt, buildPlanPrompt
 } from '../src/services/agents/textbookAgent/prompts.js';
-import { findTextbookSection, askTextbook } from '../src/services/agents/textbookAgent/index.js';
+import { findTextbookSection, askTextbook, resolveAskMode } from '../src/services/agents/textbookAgent/index.js';
 import { setAIMode, clearStatusCache, setLocalModel, setBaseURL } from '../src/services/localLLM.js';
 
 let passed = 0;
@@ -452,25 +455,23 @@ await test('index: askTextbook LLM routes first, then generates questions from O
   assert.ok(!result.matchedSectionIds.includes('sec-77-7'));
 });
 
-await test('index: askTextbook LLM lookup routes then answers in 1-2 sentences, no questions', async () => {
+await test('index: askTextbook chat lookup answers from the topic-matched section, no questions', async () => {
   reset();
   const bodies = [];
-  const replies = [
-    JSON.stringify({ sectionId: 'sec-3-2', matchedSectionIds: ['sec-3-2', 'sec-6-1'], reason: 'Newton laws.' }),
-    JSON.stringify({ answer: 'F_net = ma.', questions: [{ prompt: 'Extra', answer: 'x', sectionId: 'sec-3-2' }] })
-  ];
   const lookup = await withFetch(async (url, init) => {
     bodies.push(JSON.parse(init.body));
-    return chatResponse(replies[bodies.length - 1] ?? '{}');
+    return chatResponse(JSON.stringify({ answer: 'F_net = ma.', questions: [{ prompt: 'Extra', answer: 'x', sectionId: 'sec-3-2' }] }));
   }, () => askTextbook({ query: "where do we teach Newton's second law?", textbook: physicsTextbook, subject: 'physics' }));
 
-  assert.equal(bodies.length, 2);
-  assert.ok(bodies[1].messages[1].content.includes('Answer the teacher question'));
-  assert.ok(bodies[1].messages[1].content.includes('Section id: sec-3-2'));
-  assert.ok(!bodies[1].messages[1].content.includes('Section id: sec-6-1'));
+  assert.equal(bodies.length, 1, 'topic match skips routing and makes one focused answer call');
+  assert.ok(bodies[0].messages[1].content.includes('Answer the teacher question'));
+  assert.ok(bodies[0].messages[1].content.includes('Section id: sec-3-2'));
+  assert.ok(!bodies[0].messages[1].content.includes('Section id: sec-6-1'));
+  assert.equal(lookup.mode, 'chat');
   assert.equal(lookup.source, 'llm');
+  assert.equal(lookup.sectionId, 'sec-3-2');
   assert.equal(lookup.answer, 'F_net = ma.');
-  assert.deepEqual(lookup.questions, [], 'lookup intent never returns questions');
+  assert.deepEqual(lookup.questions, [], 'chat never returns questions');
 });
 
 await test('index: askTextbook skips routing for "this section" and invalid JSON falls back', async () => {
@@ -507,7 +508,496 @@ await test('index: askTextbook skips routing for "this section" and invalid JSON
   assert.equal(dead.questions.length, 2);
 
   const empty = await askTextbook({ query: '   ', textbook: physicsTextbook });
-  assert.deepEqual(empty, { sectionId: null, matchedSectionIds: [], reason: '', answer: '', questions: [], questionIntent: false, source: 'fallback' });
+  assert.deepEqual(empty, {
+    mode: 'chat',
+    sectionId: null,
+    matchedSectionIds: [],
+    reason: '',
+    answer: '',
+    questions: [],
+    formulas: [],
+    figureIds: [],
+    plan: null,
+    questionIntent: false,
+    source: 'fallback'
+  });
+});
+
+// --- CHAT / PLAN / ACT modes ------------------------------------------------
+
+await test('validator: casualReply handles greetings and thanks locally and ignores real questions', () => {
+  assert.ok(/Hey there/.test(casualReply('hello')));
+  assert.ok(/Hey there/.test(casualReply('hey there!')));
+  assert.ok(/Anytime/.test(casualReply('thanks')));
+  assert.ok(/Anytime/.test(casualReply('thank you so much')));
+  assert.ok(/full power/.test(casualReply('how are you?')));
+  assert.equal(casualReply('hello, can you explain momentum to my class'), null);
+  assert.equal(casualReply('what is momentum?'), null);
+  assert.equal(casualReply('   '), null);
+});
+
+await test('index: CHAT mode hello and thanks answer with zero fetch, no section, no questions', async () => {
+  reset();
+  let calls = 0;
+  const stub = async () => { calls += 1; return chatResponse('{}'); };
+  const hello = await withFetch(stub, () => askTextbook({ query: 'hello', mode: 'chat', textbook: physicsTextbook, activeSectionId: 'sec-3-2' }));
+  assert.equal(calls, 0, 'greeting is local — zero model calls');
+  assert.equal(hello.mode, 'chat');
+  assert.equal(hello.source, 'local');
+  assert.equal(hello.sectionId, null, 'never forces a section lookup on casual chat');
+  assert.deepEqual(hello.questions, []);
+  assert.equal(hello.plan, null);
+  assert.equal(hello.questionIntent, false);
+  assert.ok(hello.answer.length > 10);
+  assert.ok(!hello.answer.includes('{') && !hello.answer.includes('sectionId'), 'no JSON or ids leak into casual replies');
+
+  const thanks = await withFetch(stub, () => askTextbook({ query: 'thanks', mode: 'chat', textbook: physicsTextbook }));
+  assert.equal(calls, 0);
+  assert.equal(thanks.source, 'local');
+  assert.equal(thanks.sectionId, null);
+  assert.ok(/Anytime/.test(thanks.answer));
+});
+
+await test('validator: keywordTopicMatch separates real topics from follow-ups and asset words', () => {
+  assert.equal(keywordTopicMatch({ query: 'explain momentum simply', textbook: physicsTextbook }).sectionId, 'sec-6-1');
+  assert.equal(keywordTopicMatch({ query: 'make 2 quiz questions on momentum', textbook: physicsTextbook }).sectionId, 'sec-6-1');
+  assert.equal(keywordTopicMatch({ query: 'explain it more simply', textbook: physicsTextbook }).sectionId, null);
+  assert.equal(keywordTopicMatch({ query: 'show me a diagram', textbook: physicsTextbook }).sectionId, null);
+  assert.equal(keywordTopicMatch({ query: 'key formula recap', textbook: physicsTextbook }).sectionId, null);
+  assert.equal(keywordTopicMatch({ query: 'plan a 45m lesson', textbook: physicsTextbook }).sectionId, null);
+  assert.equal(keywordTopicMatch({ query: '   ', textbook: physicsTextbook }).sectionId, null);
+});
+
+await test('index: CHAT follow-up uses the active section and sends the last 6 history turns', async () => {
+  reset();
+  const bodies = [];
+  const history = [
+    { role: 'user', content: 'turn one user' },
+    { role: 'assistant', content: 'turn one reply' },
+    { role: 'user', content: 'turn two user' },
+    { role: 'assistant', content: 'turn two reply' },
+    { role: 'user', content: 'what is Newtons second law?' },
+    { role: 'assistant', content: 'F = ma relates net force, mass, and acceleration.' },
+    { role: 'user', content: 'turn four user' },
+    { role: 'assistant', content: 'turn four reply' }
+  ];
+  const reply = await withFetch(async (url, init) => {
+    bodies.push(JSON.parse(init.body));
+    return chatResponse(JSON.stringify({
+      reply: 'Push harder and the cart speeds up faster — that is F = ma.',
+      sectionId: 'sec-99-9',
+      questions: [{ prompt: 'Hallucinated?', answer: 'x', sectionId: 'sec-99-9' }]
+    }));
+  }, () => askTextbook({
+    query: 'explain it more simply',
+    mode: 'chat',
+    textbook: physicsTextbook,
+    activeSectionId: 'sec-3-2',
+    history,
+    subject: 'physics'
+  }));
+
+  assert.equal(bodies.length, 1);
+  const promptText = bodies[0].messages[1].content;
+  assert.ok(promptText.includes('Conversation so far:'));
+  assert.ok(promptText.includes('turn four user'));
+  assert.ok(promptText.includes('explain it more simply'));
+  assert.ok(promptText.includes('Section id: sec-3-2'));
+  assert.ok(!promptText.includes('turn one user'), 'history is capped to the last 6 turns');
+  assert.equal(bodies[0].messages[0].content.includes('warm'), true);
+  assert.equal(reply.source, 'llm');
+  assert.equal(reply.sectionId, 'sec-3-2', 'hallucinated sectionId from chat reply is ignored');
+  assert.deepEqual(reply.questions, [], 'CHAT never surfaces quiz JSON');
+  assert.deepEqual(reply.formulas, []);
+  assert.ok(reply.answer.includes('F = ma'));
+});
+
+await test('index: CHAT topic beats active section; unknown topic falls back to the active section', async () => {
+  reset();
+  setAIMode('offline');
+  const topic = await askTextbook({ query: 'explain momentum simply', mode: 'chat', textbook: physicsTextbook, activeSectionId: 'sec-1-1', subject: 'physics' });
+  assert.equal(topic.sectionId, 'sec-6-1');
+  assert.deepEqual(topic.questions, []);
+  assert.ok(topic.answer.includes('Impulse & Momentum'));
+
+  const followUp = await askTextbook({ query: 'explain it more simply', mode: 'chat', textbook: physicsTextbook, activeSectionId: 'sec-3-2', subject: 'physics' });
+  assert.equal(followUp.sectionId, 'sec-3-2');
+  assert.ok(followUp.answer.includes("Newton's Three Laws of Motion"));
+});
+
+await test('validator: wantsPlan, requestedDuration, wantsFormula, wantsFigure', () => {
+  assert.equal(wantsPlan('plan a 45m lesson'), true);
+  assert.equal(wantsPlan('make a lesson plan for momentum'), true);
+  assert.equal(wantsPlan('make 2 quiz questions'), false);
+  assert.equal(requestedDuration('plan a 45m lesson'), 45);
+  assert.equal(requestedDuration('plan a 30 minute class'), 30);
+  assert.equal(requestedDuration('plan a 5m lesson'), 10, 'clamped low');
+  assert.equal(requestedDuration('plan a 300m lesson'), 120, 'clamped high');
+  assert.equal(requestedDuration('plan a lesson'), 45, 'default');
+  assert.equal(wantsFormula('key formula recap'), true);
+  assert.equal(wantsFigure('show me a diagram'), true);
+  assert.equal(wantsFigure('make questions'), false);
+});
+
+await test('validator: offlinePlan builds 4 canonical timed steps that sum to the duration', () => {
+  const section = findTextbookSectionById(physicsTextbook, 'sec-6-1');
+  const plan = offlinePlan({ section, duration: 45 });
+  assert.equal(plan.sectionId, 'sec-6-1');
+  assert.equal(plan.duration, 45);
+  assert.ok(plan.title.includes('Sec. 6.1'));
+  assert.deepEqual(plan.steps.map((step) => step.name), ['Warm-Up', 'Concept & Formulas', 'Practice', 'Exit Ticket']);
+  assert.equal(plan.steps.reduce((sum, step) => sum + step.minutes, 0), 45);
+  assert.ok(plan.steps.every((step) => step.minutes > 0 && step.detail.length > 10));
+  const custom = offlinePlan({ section, duration: 30 });
+  assert.equal(custom.steps.reduce((sum, step) => sum + step.minutes, 0), 30);
+  assert.equal(offlinePlan({ section: null }), null);
+});
+
+await test('validator: sanitizePlan validates shape, strips fake sectionId and normalizes steps', () => {
+  const valid = sanitizePlan({
+    title: 'Newton in 30 minutes',
+    duration: 30,
+    sectionId: 'sec-3-2',
+    steps: [
+      { name: 'Warm-Up', minutes: 5, detail: 'Ask about inertia.' },
+      { name: 'Concept & Formulas', minutes: 10, detail: 'Teach F = ma.' },
+      { name: 'Practice', minutes: 10, detail: 'Solve two problems.' },
+      { name: 'Exit Ticket', minutes: 5, detail: 'One question check.' }
+    ]
+  }, { textbook: physicsTextbook, fallbackSectionId: 'sec-6-1', duration: 45 });
+  assert.equal(valid.sectionId, 'sec-3-2');
+  assert.equal(valid.title, 'Newton in 30 minutes');
+  assert.equal(valid.duration, 30);
+  assert.deepEqual(valid.steps.map((step) => step.minutes), [5, 10, 10, 5]);
+  assert.equal(valid.steps[1].detail, 'Teach F = ma.');
+
+  const stripped = sanitizePlan({
+    title: 'Fake',
+    duration: 40,
+    sectionId: 'sec-99-9',
+    steps: [{ name: 'Warm-Up', minutes: 4, detail: 'Real warm up detail.' }]
+  }, { textbook: physicsTextbook, fallbackSectionId: 'sec-3-2', duration: 45 });
+  assert.equal(stripped.sectionId, 'sec-3-2', 'hallucinated sectionId is stripped to the real sent section');
+  assert.equal(stripped.duration, 40);
+  assert.equal(stripped.steps.length, 4, 'missing steps are filled with canonical 4');
+  assert.deepEqual(stripped.steps.map((step) => step.name), ['Warm-Up', 'Concept & Formulas', 'Practice', 'Exit Ticket']);
+  assert.equal(stripped.steps.reduce((sum, step) => sum + step.minutes, 0), 40);
+  assert.equal(stripped.steps[0].detail, 'Real warm up detail.');
+  assert.ok(stripped.steps[1].detail.length > 10, 'missing step details come from the real section');
+
+  const noFallback = sanitizePlan({ sectionId: 'sec-99-9', steps: [] }, { textbook: physicsTextbook, fallbackSectionId: null });
+  assert.equal(noFallback, null, 'no real section survives without a real fallback');
+  assert.equal(sanitizePlan('not json', { textbook: physicsTextbook, fallbackSectionId: 'sec-3-2' }), null);
+});
+
+await test('prompts: chat and plan prompts inject section content, history or duration', () => {
+  const section = findTextbookSectionById(physicsTextbook, 'sec-6-1');
+  assert.ok(chatSystemPrompt().includes('Never invent'));
+  const chatPrompt = buildChatPrompt({
+    query: 'explain it more simply',
+    section,
+    history: [{ role: 'user', content: 'what is impulse?' }, { role: 'assistant', content: 'Force times time.' }]
+  });
+  assert.ok(chatPrompt.includes('Conversation so far:'));
+  assert.ok(chatPrompt.includes('Teacher: what is impulse?'));
+  assert.ok(chatPrompt.includes('Book: Force times time.'));
+  assert.ok(chatPrompt.includes('explain it more simply'));
+  assert.ok(chatPrompt.includes('Section id: sec-6-1'));
+  assert.ok(chatPrompt.includes('"reply"'));
+  const general = buildChatPrompt({ query: 'tell me a joke', section: null, history: [] });
+  assert.ok(general.includes('No textbook section was matched'));
+  assert.ok(!general.includes('Section id:'));
+
+  assert.ok(planSystemPrompt().includes('4 timed steps'));
+  assert.ok(planSystemPrompt().includes('strict JSON only'));
+  const planPrompt = buildPlanPrompt({ query: 'plan a 30m lesson on momentum', section, duration: 30 });
+  assert.ok(planPrompt.includes('Make a 30-minute lesson plan'));
+  assert.ok(planPrompt.includes('plan a 30m lesson on momentum'));
+  assert.ok(planPrompt.includes('Section id: sec-6-1'));
+  assert.ok(planPrompt.includes('Warm-Up') && planPrompt.includes('Concept & Formulas'));
+  assert.ok(planPrompt.includes('Practice') && planPrompt.includes('Exit Ticket'));
+  assert.ok(planPrompt.includes('"duration":30'));
+  assert.ok(planPrompt.includes('"sectionId":"sec-6-1"'));
+});
+
+await test('index: PLAN offline makes a grounded 4-step plan with zero fetch', async () => {
+  reset();
+  setAIMode('offline');
+  let calls = 0;
+  const result = await withFetch(async () => { calls += 1; return chatResponse('{}'); }, () => (
+    askTextbook({ query: 'plan a 45m lesson on momentum', mode: 'plan', textbook: physicsTextbook, subject: 'physics' })
+  ));
+  assert.equal(calls, 0);
+  assert.equal(result.mode, 'plan');
+  assert.equal(result.source, 'fallback');
+  assert.equal(result.sectionId, 'sec-6-1');
+  assert.equal(result.plan.sectionId, 'sec-6-1');
+  assert.equal(result.plan.duration, 45);
+  assert.deepEqual(result.plan.steps.map((step) => step.name), ['Warm-Up', 'Concept & Formulas', 'Practice', 'Exit Ticket']);
+  assert.equal(result.plan.steps.reduce((sum, step) => sum + step.minutes, 0), 45);
+  assert.ok(result.answer.includes('Sec. 6.1'));
+  assert.deepEqual(result.questions, []);
+});
+
+await test('index: PLAN LLM strips hallucinated plan sectionId and keeps canonical steps', async () => {
+  reset();
+  const bodies = [];
+  const replies = [
+    JSON.stringify({ sectionId: 'sec-3-2', matchedSectionIds: ['sec-3-2'], reason: 'Newton laws.' }),
+    '```json\n' + JSON.stringify({
+      title: 'Newton Laws in 30',
+      duration: '30 min',
+      sectionId: 'sec-88-8',
+      steps: [
+        { name: 'Do Now', minutes: 5, detail: 'Recall inertia with a quick demo.' },
+        { name: 'Mini-Lecture', minutes: 10, detail: 'Teach F = ma with a cart.' },
+        { name: 'Pair Practice', minutes: 10, detail: 'Students solve two F = ma tasks.' },
+        { name: 'Wrap-Up Check', minutes: 5, detail: 'One-question exit ticket.' }
+      ]
+    }) + '\n```'
+  ];
+  const result = await withFetch(async (url, init) => {
+    bodies.push(JSON.parse(init.body));
+    return chatResponse(replies[bodies.length - 1] ?? '{}');
+  }, () => askTextbook({ query: 'plan a 30m lesson on newton second law', mode: 'plan', textbook: physicsTextbook, subject: 'physics' }));
+
+  assert.equal(bodies.length, 2, 'one routing call, one plan call');
+  assert.ok(bodies[1].messages[1].content.includes('Make a 30-minute lesson plan'));
+  assert.ok(bodies[1].messages[1].content.includes('Section id: sec-3-2'));
+  assert.ok(!bodies[1].messages[1].content.includes('Section id: sec-6-1'));
+  assert.equal(result.source, 'llm');
+  assert.equal(result.sectionId, 'sec-3-2');
+  assert.equal(result.plan.sectionId, 'sec-3-2', 'fake sec-88-8 is stripped');
+  assert.equal(result.plan.duration, 30);
+  assert.equal(result.plan.title, 'Newton Laws in 30');
+  assert.deepEqual(result.plan.steps.map((step) => step.name), ['Warm-Up', 'Concept & Formulas', 'Practice', 'Exit Ticket']);
+  assert.equal(result.plan.steps.reduce((sum, step) => sum + step.minutes, 0), 30);
+  assert.equal(result.plan.steps[0].detail, 'Recall inertia with a quick demo.');
+  assert.deepEqual(result.questions, []);
+});
+
+await test('index: PLAN invalid JSON falls back to the offline plan', async () => {
+  reset();
+  const result = await withFetch(async () => chatResponse('not json'), () => (
+    askTextbook({ query: 'plan a 45m lesson on momentum', mode: 'plan', textbook: physicsTextbook, subject: 'physics' })
+  ));
+  assert.equal(result.source, 'fallback');
+  assert.equal(result.sectionId, 'sec-6-1');
+  assert.equal(result.plan.duration, 45);
+  assert.equal(result.plan.steps.length, 4);
+});
+
+await test('index: ACT offline formulas and figures come from the active section only', async () => {
+  reset();
+  setAIMode('offline');
+  const formulas = await askTextbook({ query: 'key formula recap', mode: 'act', textbook: physicsTextbook, activeSectionId: 'sec-3-2', subject: 'physics' });
+  assert.equal(formulas.mode, 'act');
+  assert.equal(formulas.sectionId, 'sec-3-2');
+  assert.deepEqual(formulas.questions, [], 'formula request needs no questions');
+  assert.equal(formulas.formulas.length, 3);
+  assert.ok(formulas.formulas.every((formula) => formula.sectionId === 'sec-3-2'));
+  assert.ok(formulas.formulas.every((formula) => formula.name && formula.equation));
+  assert.ok(formulas.answer.includes('Sec. 3.2') && formulas.answer.toLowerCase().includes('formula'));
+
+  const figures = await askTextbook({ query: 'show me a diagram', mode: 'act', textbook: physicsTextbook, activeSectionId: 'sec-2-2', subject: 'physics' });
+  assert.equal(figures.sectionId, 'sec-2-2');
+  assert.deepEqual(figures.figureIds, ['projectile-motion']);
+  assert.deepEqual(figures.formulas, []);
+  assert.deepEqual(figures.questions, [], 'figure request needs no questions');
+
+  const noFigures = await askTextbook({ query: 'show me a diagram', mode: 'act', textbook: physicsTextbook, activeSectionId: 'sec-2-1', subject: 'physics' });
+  assert.equal(noFigures.sectionId, 'sec-2-1');
+  assert.deepEqual(noFigures.figureIds, []);
+  assert.ok(noFigures.questions.length > 0, 'missing assets fall back to quiz questions');
+});
+
+await test('validator: sanitizeSectionFormulas and sanitizeSectionFigureIds clean section assets', () => {
+  const section = findTextbookSectionById(physicsTextbook, 'sec-9-2');
+  const formulas = sanitizeSectionFormulas(section);
+  assert.ok(formulas.length >= 3);
+  assert.ok(formulas.every((formula) => formula.sectionId === 'sec-9-2' && formula.id && formula.name && formula.equation));
+  assert.deepEqual(sanitizeSectionFormulas(null), []);
+  const messy = sanitizeSectionFormulas({ id: 'sec-x', formulas: [{ id: '', name: 'Bad', equation: '' }, { id: 'f1', name: ' Good ', equation: ' y = mx ', latex: 'y=mx', variables: ' m ' }] });
+  assert.deepEqual(messy, [{ id: 'f1', name: 'Good', equation: 'y = mx', latex: 'y=mx', variables: 'm', sectionId: 'sec-x' }]);
+  assert.deepEqual(sanitizeSectionFigureIds({ id: 'sec-x', figureIds: ['fig-a', '', null, 'fig-b'] }), ['fig-a', 'fig-b']);
+  assert.deepEqual(sanitizeSectionFigureIds(null), []);
+});
+
+await test('index: ACT LLM drops hallucinated question sections and falls back when model fails', async () => {
+  reset();
+  const bodies = [];
+  const replies = [
+    JSON.stringify({ sectionId: 'sec-3-2', matchedSectionIds: ['sec-3-2', 'sec-6-1'], reason: 'Newton laws.' }),
+    JSON.stringify({
+      questions: [
+        { id: 'q-phys-sec-3-2-1', type: 'multiple_choice', prompt: 'Which law is F = ma?', choices: ['First', 'Second', 'Third', 'None'], answer: 'B) Second', sectionId: 'sec-3-2' },
+        { type: 'short_answer', prompt: 'State inertia.', answer: 'Objects keep constant velocity.' },
+        { id: 'q-phys-sec-77-7-1', type: 'short_answer', prompt: 'Fake question', answer: 'Fake', sectionId: 'sec-77-7' }
+      ]
+    })
+  ];
+  const result = await withFetch(async (url, init) => {
+    bodies.push(JSON.parse(init.body));
+    return chatResponse(replies[bodies.length - 1] ?? '{}');
+  }, () => askTextbook({ query: 'make 2 quiz questions on newton second law', mode: 'act', textbook: physicsTextbook, subject: 'physics' }));
+
+  assert.equal(bodies.length, 2);
+  assert.equal(result.mode, 'act');
+  assert.equal(result.source, 'llm');
+  assert.equal(result.sectionId, 'sec-3-2');
+  assert.equal(result.questionIntent, true);
+  assert.equal(result.questions.length, 2, 'fake section dropped, missing id filled, capped at 2');
+  assert.ok(result.questions.every((question) => question.sectionId === 'sec-3-2'));
+  assert.deepEqual(result.formulas, [], 'question request needs no formulas');
+  assert.deepEqual(result.figureIds, []);
+  assert.ok(result.answer.includes('Sec. 3.2'));
+
+  const dead = await withFetch(async () => { throw new Error('ECONNREFUSED'); }, () => (
+    askTextbook({ query: 'make 2 quiz questions on momentum', mode: 'act', textbook: physicsTextbook, subject: 'physics' })
+  ));
+  assert.equal(dead.mode, 'act');
+  assert.equal(dead.source, 'fallback');
+  assert.equal(dead.sectionId, 'sec-6-1');
+  assert.equal(dead.questions.length, 2);
+  assert.ok(dead.questions.every((question) => question.sectionId === 'sec-6-1'));
+});
+
+await test('index: resolveAskMode maps explicit modes and infers legacy queries', () => {
+  assert.equal(resolveAskMode('chat', 'make 2 quiz questions'), 'chat');
+  assert.equal(resolveAskMode('plan', 'hello'), 'plan');
+  assert.equal(resolveAskMode('act', 'what is momentum'), 'act');
+  assert.equal(resolveAskMode(null, 'hello'), 'chat');
+  assert.equal(resolveAskMode(null, 'plan a 45m lesson'), 'plan');
+  assert.equal(resolveAskMode(null, 'make 2 quiz questions on momentum'), 'act');
+});
+
+await test('validator: casualReply covers identity, capability, small talk and clock questions locally', () => {
+  assert.ok(/textbook assistant/.test(casualReply('who are you?')));
+  assert.ok(/what can you do/i.test(casualReply('what can you do')) || /can explain a section/.test(casualReply('what can you do')));
+  assert.ok(/Hey there/.test(casualReply('good morning')));
+  assert.ok(/Hey there/.test(casualReply('hello there, how are you?')));
+  assert.ok(/ladder/.test(casualReply('tell me a joke')));
+  assert.ok(/\d{2}:\d{2}/.test(casualReply('what time is it?')));
+  assert.ok(/breath/.test(casualReply("i'm tired")));
+  assert.ok(/Thank you/.test(casualReply('you are great')));
+  assert.equal(casualReply('hello, can you explain momentum to my class'), null);
+  assert.equal(casualReply('what is force?'), null);
+});
+
+await test('index: CHAT non-course question answers conversationally with no section context', async () => {
+  reset();
+  const bodies = [];
+  const result = await withFetch(async (url, init) => {
+    bodies.push(JSON.parse(init.body));
+    return chatResponse(JSON.stringify({ reply: 'Paris is the capital of France.', sectionId: 'sec-3-2' }));
+  }, () => askTextbook({
+    query: 'what is the capital of France?',
+    mode: 'chat',
+    textbook: physicsTextbook,
+    activeSectionId: 'sec-3-2',
+    subject: 'physics'
+  }));
+
+  assert.equal(bodies.length, 1);
+  const promptText = bodies[0].messages[1].content;
+  assert.ok(promptText.includes('No textbook section was matched'), 'general chat sends no section');
+  assert.ok(!promptText.includes('Section id:'), 'no section detail leaks into general chat');
+  assert.equal(result.mode, 'chat');
+  assert.equal(result.sectionId, null, 'non-course question never claims a section');
+  assert.deepEqual(result.matchedSectionIds, []);
+  assert.deepEqual(result.questions, []);
+  assert.ok(result.answer.includes('Paris'));
+  assert.equal(result.source, 'llm');
+});
+
+await test('index: CHAT non-course question with model dead returns a friendly fallback, not a section answer', async () => {
+  reset();
+  const dead = await withFetch(async () => { throw new Error('ECONNREFUSED'); }, () => (
+    askTextbook({ query: 'how do I make a cake?', mode: 'chat', textbook: physicsTextbook, activeSectionId: 'sec-3-2', subject: 'physics' })
+  ));
+  assert.equal(dead.source, 'fallback');
+  assert.equal(dead.sectionId, null);
+  assert.ok(dead.answer.includes('happy to chat'));
+  assert.ok(!dead.answer.includes('Sec.'), 'does not answer with a section');
+});
+
+await test('index: CHAT keeps course questions grounded and hello works in PLAN mode locally', async () => {
+  reset();
+  setAIMode('offline');
+  const course = await askTextbook({ query: 'what is force?', mode: 'chat', textbook: physicsTextbook, activeSectionId: 'sec-6-1', subject: 'physics' });
+  assert.equal(course.sectionId, 'sec-3-1', 'topic match wins over the active section');
+  assert.ok(course.answer.includes('Types of Forces'));
+
+  let calls = 0;
+  const helloPlan = await withFetch(async () => { calls += 1; return chatResponse('{}'); }, () => (
+    askTextbook({ query: 'hello', mode: 'plan', textbook: physicsTextbook, activeSectionId: 'sec-3-2', subject: 'physics' })
+  ));
+  assert.equal(calls, 0);
+  assert.equal(helloPlan.source, 'local');
+  assert.equal(helloPlan.sectionId, null);
+  assert.equal(helloPlan.plan, null);
+  assert.ok(/Hey there/.test(helloPlan.answer));
+});
+
+await test('index: askTextbook respects an aborted signal for STOP', async () => {
+  reset();
+  let calls = 0;
+  const controller = new AbortController();
+  controller.abort();
+  const result = await withFetch(async () => { calls += 1; return chatResponse('{}'); }, () => (
+    askTextbook({ query: 'explain momentum', mode: 'chat', textbook: physicsTextbook, activeSectionId: 'sec-6-1', signal: controller.signal })
+  ));
+  assert.equal(calls, 0);
+  assert.equal(result.aborted, true);
+  assert.equal(result.mode, 'chat');
+});
+
+await test('validator: keyword match ignores request filler and noise-only queries', () => {
+  assert.equal(keywordSectionMatch({ query: 'this makes no sense zzz', textbook: physicsTextbook }).sectionId, null);
+  assert.equal(keywordSectionMatch({ query: 'what is the capital of France?', textbook: physicsTextbook }).sectionId, null);
+  assert.equal(keywordSectionMatch({ query: 'how do I make a cake?', textbook: physicsTextbook }).sectionId, null);
+  assert.equal(keywordSectionMatch({ query: 'who wrote Hamlet?', textbook: physicsTextbook }).sectionId, null);
+  assert.equal(keywordSectionMatch({ query: 'what is momentum?', textbook: physicsTextbook }).sectionId, 'sec-6-1');
+});
+
+await test('index: router skips the model when the query has no course keyword overlap', async () => {
+  reset();
+  let calls = 0;
+  const stub = async () => { calls += 1; return chatResponse('{"sectionId":"sec-9-2"}'); };
+  const result = await withFetch(stub, () => findTextbookSection({ query: 'what is the capital of France?', textbook: physicsTextbook }));
+  assert.equal(calls, 0, 'no model call for a non-course query');
+  assert.equal(result.sectionId, null);
+  assert.equal(result.source, 'fallback');
+});
+
+await test('index: router rejects an LLM section that is not a plausible keyword match', async () => {
+  reset();
+  const result = await withFetch(async () => chatResponse(JSON.stringify({
+    sectionId: 'sec-9-2',
+    matchedSectionIds: ['sec-9-2'],
+    reason: 'Ohm law.'
+  })), () => findTextbookSection({ query: 'what is force?', textbook: physicsTextbook }));
+  assert.equal(result.sectionId, 'sec-3-1', 'hallucinated Ohm\'s Law redirect is rejected');
+  assert.equal(result.source, 'fallback');
+});
+
+await test('index: non-course PLAN and ACT never redirect to the open section', async () => {
+  reset();
+  setAIMode('offline');
+  const plan = await askTextbook({ query: 'plan a lesson on the cold war', mode: 'plan', textbook: physicsTextbook, activeSectionId: 'sec-9-2', subject: 'physics' });
+  assert.equal(plan.sectionId, null);
+  assert.equal(plan.plan, null);
+  assert.ok(plan.answer.includes('Name a topic'));
+  assert.ok(!plan.answer.includes('Ohm'));
+
+  const act = await askTextbook({ query: 'make 2 quiz questions about the french revolution', mode: 'act', textbook: physicsTextbook, activeSectionId: 'sec-9-2', subject: 'physics' });
+  assert.equal(act.sectionId, null);
+  assert.deepEqual(act.questions, []);
+  assert.ok(!act.answer.includes('Ohm'));
+
+  const recaps = await askTextbook({ query: 'key formula recap', mode: 'act', textbook: physicsTextbook, activeSectionId: 'sec-9-2', subject: 'physics' });
+  assert.equal(recaps.sectionId, 'sec-9-2', 'no-topic request still uses the open section');
+  assert.ok(recaps.formulas.length > 0);
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);
