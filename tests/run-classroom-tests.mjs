@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import {
   buildDayTimeline, resolveTimeline, timeLabelFor, tickMsFor, TICK_MS,
+  SIM_SECONDS_PER_TICK, simSecondsPerRealSecond,
   dayNameFor, PERIOD_SLOT_TIMES, LUNCH_SPLIT_BY_WAVE
 } from '../src/Game play/High School game play/Classroom/liveClock.js';
 import {
@@ -149,9 +150,25 @@ test('liveClock: wall-clock labels format like a real morning', () => {
 
 test('liveClock: tick speeds freeze on PAUSE, run 1000ms at 1x and 500ms at 2x', () => {
   assert.equal(tickMsFor('PAUSE'), null);
+  assert.equal(tickMsFor(0), null);
   assert.equal(TICK_MS, 1000);
   assert.equal(tickMsFor(1), TICK_MS, '1x = one tick every real second');
   assert.equal(tickMsFor(2), 500, '2x ticks twice as fast');
+  assert.equal(tickMsFor(3), TICK_MS, 'no 3x speed: an unknown speed falls back to 1x');
+});
+
+test('liveClock: pacing is 10 in-game seconds per real second at 1x and 20 at 2x', () => {
+  assert.equal(SIM_SECONDS_PER_TICK, 10);
+  assert.equal(simSecondsPerRealSecond(1), 10, '1x = 10 in-game seconds per real second');
+  assert.equal(simSecondsPerRealSecond(2), 20, '2x = 20 in-game seconds per real second');
+  assert.equal(simSecondsPerRealSecond('PAUSE'), 0, 'PAUSE freezes the clock');
+  // a full 50-minute class period takes ~5 real minutes at 1x, ~2.5 at 2x
+  assert.equal((50 * 60) / simSecondsPerRealSecond(1), 300);
+  assert.equal((50 * 60) / simSecondsPerRealSecond(2), 150);
+  // 10-second ticks land on every minute boundary without skipping one
+  for (let seconds = 0; seconds <= 50 * 60; seconds += SIM_SECONDS_PER_TICK) {
+    assert.equal(timeLabelFor(seconds / 60).length, 8, 'clean HH:MM AM/PM readout');
+  }
 });
 
 // ---------------------------------------------------------------------------

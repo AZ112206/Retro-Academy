@@ -19,7 +19,7 @@ import {
   buildStudentComments, buildPost, assignmentPostBody, reminderPostBody,
   simulateSubmissions, countUnreadComplaints
 } from './portal/portalData.js';
-import { buildDayTimeline, resolveTimeline, tickMsFor, dayNameFor, legacyTimelineFromSchedule, PERIOD_SLOT_TIMES } from '../Classroom/liveClock.js';
+import { buildDayTimeline, resolveTimeline, tickMsFor, dayNameFor, legacyTimelineFromSchedule, PERIOD_SLOT_TIMES, SIM_SECONDS_PER_TICK } from '../Classroom/liveClock.js';
 import { isAnnounced, blindsidedReaction, announcedReaction, applyMeters } from '../Classroom/perception.js';
 import { handOutPlan } from '../Classroom/handOutPlan.js';
 import { appendDeskQueueEntry, nextDeskVersion, versionKeyForItem } from '../Classroom/deskQueue.js';
@@ -230,11 +230,14 @@ export default function MainConsole({ facultyRoster = null, playerAvatar = null,
   const [stats, setStats] = useState(INITIAL_STATS);
   // Playable clock — advances period by period, day by day.
   const [clock, setClock] = useState(CLOCK);
-  // SHARED LIVE CLOCK: one sim minute per tick (PAUSE freezes; 2x halves the
-  // tick). The block schedule (liveClock.js) maps the minute onto the real
-  // day, so the wall clock, period and bell phases drive RETRO-OS + the BEV
-  // Classroom together — no manual day/period skipping.
-  const [liveMinute, setLiveMinute] = useState(0);
+  // SHARED LIVE CLOCK: each tick advances SIM_SECONDS_PER_TICK in-game seconds
+  // (1x = 10 in-game s per real s; 2x = 20 in-game s per real s). PAUSE freezes
+  // only this clock and room meter drift — attendance, STUDIO, EMAIL and the
+  // whiteboard stay usable. The block schedule (liveClock.js) maps the minute
+  // onto the real day, so wall clock, period and bell phases drive RETRO-OS +
+  // the BEV Classroom together — no manual day/period skipping.
+  const [liveSeconds, setLiveSeconds] = useState(0);
+  const liveMinute = Math.floor(liveSeconds / 60);
   const [speed, setSpeed] = useState(1);
 
   // Full-screen mode: 'console' | 'classroom' (the desk computer toggles back).
@@ -1302,7 +1305,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
     const ms = tickMsFor(speed);
     if (!ms) return undefined;
     const intervalId = window.setInterval(() => {
-      setLiveMinute((current) => current + 1);
+      setLiveSeconds((current) => current + SIM_SECONDS_PER_TICK);
     }, ms);
     return () => window.clearInterval(intervalId);
   }, [speed]);
@@ -1453,7 +1456,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
     const morning = nextClock(clock);
     setClock(morning);
     // the live block schedule rewinds to pre-bell; speed carries over
-    setLiveMinute(0);
+    setLiveSeconds(0);
     lastLivePeriodRef.current = 1;
     dayDoneRef.current = false;
     setDaySummary(null);

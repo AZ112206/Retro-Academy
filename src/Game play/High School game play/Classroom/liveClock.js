@@ -12,7 +12,9 @@ import { DEFAULT_SCHEDULE as FALLBACK_SCHEDULE } from '../Main console/attendanc
 export const SCHOOL_START_MINUTE = 7 * 60 + 35; // 07:35 AM wall-clock = minute 0
 export const HOMEROOM_MINUTES = 15;             // 07:35–07:50 fixed daily block
 export const PASSING_MINUTES = 5;               // passing window between slots
-export const TICK_MS = 1000;                    // 1 sim minute per real second at 1x (500ms at 2x)
+export const TICK_MS = 1000;                    // real ms per tick at 1x (500ms at 2x)
+export const SIM_SECONDS_PER_TICK = 10;         // in-game seconds per tick: 1x = 10s/real s, 2x = 20s/real s
+// Pacing: 1x runs a 50-minute period in ~5 real minutes; 2x runs it in ~2.5 real minutes.
 
 /** The setup's six slot windows (3c. HighSchoolScheduleStep PERIOD_SLOT_TIMES). */
 export const PERIOD_SLOT_TIMES = [
@@ -254,11 +256,18 @@ export function resolveTimeline(timeline, minute) {
   return { period: null, periodLabel: 'FINAL BELL', phase: 'BELL RINGS', timeLabel: timeLabelFor(t.dayLength), dayName: t.dayName, dayDone: true };
 }
 
-/** The tick interval for a speed setting: 'PAUSE' | 1 | 2. */
+/** The tick interval for a speed setting: 'PAUSE' | 1 | 2. Never 3x. */
 export function tickMsFor(speed) {
   if (speed === 'PAUSE' || speed === 0) return null;
   const mult = Number(speed) === 2 ? 0.5 : 1;
   return Math.round(TICK_MS * mult);
+}
+
+/** In-game seconds that pass per real second for a speed: 1x = 10, 2x = 20. */
+export function simSecondsPerRealSecond(speed) {
+  const ms = tickMsFor(speed);
+  if (!ms) return 0;
+  return (SIM_SECONDS_PER_TICK * 1000) / ms;
 }
 
 // Back-compat: the standalone boot still builds from the plain schedule list
