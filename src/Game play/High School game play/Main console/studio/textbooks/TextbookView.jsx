@@ -4,6 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import MathFormula from '../MathFormula.jsx';
+import { findTextbookSection } from '../../../../../services/agents/textbookAgent/index.js';
 import {
   listTextbookCourses,
   textbookCourseKey,
@@ -59,6 +60,9 @@ export default function TextbookView({
   const [expandedUnits, setExpandedUnits] = useState(() => new Set(initialRef ? [initialRef.unit.id] : []));
   const [expandedChapters, setExpandedChapters] = useState(() => new Set(initialRef ? [initialRef.chapter.id] : []));
   const [query, setQuery] = useState('');
+  const [agentStatus, setAgentStatus] = useState('idle');
+  const [agentMatch, setAgentMatch] = useState(null);
+  const agentRequestRef = useRef(0);
   const viewerRef = useRef(null);
 
   const entry = courses.find((course) => textbookCourseKey(course) === courseKey) || initialCourse;
@@ -73,21 +77,31 @@ export default function TextbookView({
     if (viewerRef.current) viewerRef.current.scrollTop = 0;
   }, [currentSectionId]);
 
+  useEffect(() => () => {
+    agentRequestRef.current += 1;
+  }, []);
+
   const linkedPeriod = useMemo(() => (
     entry ? findPeriodForSubject(schedule, entry.subject, activePeriod) : null
   ), [schedule, entry, activePeriod]);
 
   const searchActive = query.trim().length > 0;
+  const localFiltering = searchActive && !agentMatch;
   const searchResults = useMemo(() => (
-    entry && searchActive ? searchTextbook(entry, query) : null
-  ), [entry, query, searchActive]);
+    entry && localFiltering ? searchTextbook(entry, query) : null
+  ), [entry, query, localFiltering]);
   const matchIds = useMemo(
     () => new Set((searchResults || []).map((row) => row.section.id)),
     [searchResults]
   );
+  const agentMatchIds = useMemo(
+    () => new Set(agentMatch?.matchedSectionIds || []),
+    [agentMatch]
+  );
+  const highlightActive = Boolean(agentMatch && agentMatch.sectionId === currentSectionId);
   const visibleUnits = useMemo(() => {
     if (!entry) return [];
-    if (!searchActive) return entry.textbook.units;
+    if (!localFiltering) return entry.textbook.units;
     return entry.textbook.units
       .map((unit) => ({
         ...unit,
@@ -99,7 +113,7 @@ export default function TextbookView({
           .filter((chapter) => chapter.sections.length > 0)
       }))
       .filter((unit) => unit.chapters.length > 0);
-  }, [entry, searchActive, matchIds]);
+  }, [entry, localFiltering, matchIds]);
 
   const savedCount = useMemo(() => {
     if (!entry) return 0;
@@ -131,6 +145,12 @@ export default function TextbookView({
   const sectionFigures = (current.section.figureIds || [])
     .map((figureId) => entry.figures?.[figureId])
     .filter(Boolean);
+  const runnerUps = agentMatch
+    ? agentMatch.matchedSectionIds
+      .filter((id) => id !== agentMatch.sectionId)
+      .map((id) => findSectionRef(entry, id))
+      .filter(Boolean)
+    : [];
 
   const optionLabel = (course) => {
     const period = findPeriodForSubject(schedule, course.subject, activePeriod);
@@ -141,6 +161,7 @@ export default function TextbookView({
     const next = courses.find((course) => textbookCourseKey(course) === nextKey);
     if (!next) return;
     const ref = flattenSections(next)[0] || null;
+    agentRequestRef.current += 1;
     setCourseKey(nextKey);
     setSelection({
       unitId: ref?.unit.id || '',
@@ -150,6 +171,8 @@ export default function TextbookView({
     setExpandedUnits(new Set(ref ? [ref.unit.id] : []));
     setExpandedChapters(new Set(ref ? [ref.chapter.id] : []));
     setQuery('');
+    setAgentStatus('idle');
+    setAgentMatch(null);
   };
 
   const selectSection = (unit, chapter, section) => {
@@ -186,12 +209,82 @@ export default function TextbookView({
     setExpandedChapters(new Set());
   };
 
-  const handleSearchKey = (event) => {
-    if (event.key === 'Enter' && searchResults && searchResults.length > 0) {
-      const first = searchResults[0];
-      selectSection(first.unit, first.chapter, first.section);
+  const handleQueryChange = (event) => {
+    agentRequestRef.current += 1;
+    setQuery(event.target.value);
+    setAgentStatus('idle');
+    setAgentMatch(null);
+  };
+
+  const clearSearch = () => {
+    agentRequestRef.current += 1;
+    setQuery('');
+    setAgentStatus('idle');
+    setAgentMatch(null);
+  };
+
+  const jumpToMatch = (sectionId) => {
+    if (!entry) return;
+    const ref = findSectionRef(entry, sectionId);
+    if (!ref) return;
+    selectSection(ref.unit, ref.chapter, ref.section);
+    setAgentMatch((previous) => {
+      if (!previous) return previous;
+      const ids = [ref.section.id, ...previous.matchedSectionIds.filter((id) => id !== ref.section.id)];
+      return {
+        ...previous,
+        sectionId: ref.section.id,
+        sectionNumber: ref.section.sectionNumber,
+        sectionTitle: ref.section.title,
+        matchedSectionIds: ids
+      };
+    });
+  };
+
+  const runAgentSearch = async (rawQuery = query) => {
+    const text = String(rawQuery ?? '').trim();
+    if (!entry || !text) return;
+    const requestId = agentRequestRef.current + 1;
+    agentRequestRef.current = requestId;
+    setAgentStatus('searching');
+    setAgentMatch(null);
+    let result = null;
+    try {
+      result = await findTextbookSection({ query: text, textbook: entry.textbook });
+    } catch {
+      result = null;
     }
-    if (event.key === 'Escape') setQuery('');
+    if (requestId !== agentRequestRef.current) return;
+    setAgentStatus('idle');
+    const validIds = (Array.isArray(result?.matchedSectionIds) ? result.matchedSectionIds : [])
+      .filter((id) => Boolean(findSectionRef(entry, id)));
+    const primaryId = result?.sectionId && findSectionRef(entry, result.sectionId)
+      ? result.sectionId
+      : validIds[0] || null;
+    const primary = primaryId ? findSectionRef(entry, primaryId) : null;
+    if (!primary) {
+      setAgentMatch(null);
+      return;
+    }
+    const orderedIds = [primary.section.id, ...validIds.filter((id) => id !== primary.section.id)];
+    selectSection(primary.unit, primary.chapter, primary.section);
+    setAgentMatch({
+      sectionId: primary.section.id,
+      sectionNumber: primary.section.sectionNumber,
+      sectionTitle: primary.section.title,
+      matchedSectionIds: orderedIds,
+      reason: result?.reason || '',
+      source: result?.source || 'fallback',
+      query: text
+    });
+  };
+
+  const handleSearchKey = (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      runAgentSearch(query);
+    }
+    if (event.key === 'Escape') clearSearch();
   };
 
   const handleSaveFigure = (figure) => {
@@ -241,25 +334,67 @@ export default function TextbookView({
             <input
               style={styles.searchInput}
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={handleQueryChange}
               onKeyDown={handleSearchKey}
               placeholder="SEARCH SECTIONS, FORMULAS, VOCAB..."
               aria-label="Search sections"
             />
+            {agentStatus === 'searching' ? <span style={styles.searchingTag}>SEARCHING...</span> : null}
             {query ? (
-              <button type="button" style={styles.searchClear} onClick={() => setQuery('')} aria-label="Clear search">&times;</button>
+              <button type="button" style={styles.searchClear} onClick={clearSearch} aria-label="Clear search">&times;</button>
             ) : null}
+            <button
+              type="button"
+              style={styles.searchButton}
+              onClick={() => runAgentSearch(query)}
+              disabled={!query.trim() || agentStatus === 'searching'}
+              title="Find the best matching section with the local textbook agent"
+            >
+              SEARCH
+            </button>
           </span>
         </label>
         <div style={styles.topChips}>
-          <span style={searchActive ? styles.matchChip : styles.infoChip}>
-            {searchActive
+          <span style={localFiltering ? styles.matchChip : styles.infoChip}>
+            {localFiltering
               ? `${(searchResults || []).length} MATCH${(searchResults || []).length === 1 ? '' : 'ES'}`
               : `${entry.textbook.units.length}U · ${countChapters(entry)}CH · ${countSections(entry)}SEC`}
           </span>
           {savedCount > 0 ? <span style={styles.savedChip}>{`${savedCount} SAVED`}</span> : null}
         </div>
       </header>
+
+      {agentMatch ? (
+        <div style={styles.matchStrip}>
+          <span style={styles.matchPrefix}>MATCHED:</span>
+          <span style={styles.matchTitle} title={agentMatch.reason}>
+            {`Sec. ${agentMatch.sectionNumber} — ${agentMatch.sectionTitle}`}
+          </span>
+          {agentMatch.reason ? (
+            <>
+              <span style={styles.matchDot}>·</span>
+              <span style={styles.matchReason} title={agentMatch.reason}>{agentMatch.reason}</span>
+            </>
+          ) : null}
+          {runnerUps.length > 0 ? (
+            <span style={styles.matchRunners}>
+              <span style={styles.matchRunnerLabel}>RUNNER-UPS:</span>
+              {runnerUps.map(({ section }) => (
+                <button
+                  key={section.id}
+                  type="button"
+                  style={styles.matchRunnerButton}
+                  onClick={() => jumpToMatch(section.id)}
+                  title={`Jump to Sec. ${section.sectionNumber} — ${section.title}`}
+                >
+                  {`Sec. ${section.sectionNumber}`}
+                </button>
+              ))}
+            </span>
+          ) : null}
+          <span style={styles.matchSourceTag}>{agentMatch.source === 'llm' ? 'LOCAL AI' : 'KEYWORD'}</span>
+        </div>
+      ) : null}
 
       <div style={styles.columns}>
         <aside style={styles.tree} aria-label="Textbook unit and chapter outline">
@@ -280,7 +415,7 @@ export default function TextbookView({
               </div>
             ) : null}
             {visibleUnits.map((unit) => {
-              const unitOpen = searchActive || expandedUnits.has(unit.id);
+              const unitOpen = localFiltering || expandedUnits.has(unit.id);
               const unitActive = current.unit.id === unit.id;
               return (
                 <div key={unit.id} style={styles.unitBlock}>
@@ -295,7 +430,7 @@ export default function TextbookView({
                     <span style={styles.unitName}>{unit.title}</span>
                   </button>
                   {unitOpen ? unit.chapters.map((chapter) => {
-                    const chapterOpen = searchActive || expandedChapters.has(chapter.id);
+                    const chapterOpen = localFiltering || expandedChapters.has(chapter.id);
                     const chapterActive = current.chapter.id === chapter.id;
                     return (
                       <div key={chapter.id} style={styles.chapterBlock}>
@@ -308,7 +443,7 @@ export default function TextbookView({
                           <span style={styles.caretSmall}>{chapterOpen ? '▾' : '▸'}</span>
                           <span style={styles.chapterTag}>{`CH. ${chapter.chapterNumber}`}</span>
                           <span style={styles.chapterName}>{chapter.title}</span>
-                          {searchActive ? <span style={styles.chapterCount}>{chapter.sections.length}</span> : null}
+                          {localFiltering ? <span style={styles.chapterCount}>{chapter.sections.length}</span> : null}
                         </button>
                         {chapterOpen ? chapter.sections.map((section) => {
                           const active = current.section.id === section.id;
@@ -319,7 +454,8 @@ export default function TextbookView({
                               style={{
                                 ...styles.sectionRow,
                                 ...(active ? styles.sectionRowActive : {}),
-                                ...(searchActive && !active ? styles.sectionRowMatch : {})
+                                ...(localFiltering && !active ? styles.sectionRowMatch : {}),
+                                ...(agentMatchIds.has(section.id) && !active ? styles.sectionRowAgent : {})
                               }}
                               onClick={() => selectSection(unit, chapter, section)}
                             >
@@ -363,10 +499,13 @@ export default function TextbookView({
               {current.unit.summary ? <div style={styles.unitSummary}>{current.unit.summary}</div> : null}
             </div>
 
-            <div style={styles.factPanel}>
+            <div style={{ ...styles.factPanel, ...(highlightActive ? styles.matchPanel : {}) }}>
               <div style={styles.factHead}>
                 <span style={styles.factHeadTitle}>KEY FACTS</span>
-                <span style={styles.factHeadHint}>PLAIN-ENGLISH CONCEPTS — 10 SECOND SCAN</span>
+                <span style={styles.headRight}>
+                  {highlightActive ? <span style={styles.aiHitChip}>AGENT MATCH</span> : null}
+                  <span style={styles.factHeadHint}>PLAIN-ENGLISH CONCEPTS — 10 SECOND SCAN</span>
+                </span>
               </div>
               <ol style={styles.factList}>
                 {(current.section.keyFacts || []).map((fact, index) => (
@@ -379,10 +518,13 @@ export default function TextbookView({
             </div>
 
             {sectionFormulas.length > 0 ? (
-              <div style={styles.formulaPanel}>
+              <div style={{ ...styles.formulaPanel, ...(highlightActive ? styles.matchPanel : {}) }}>
                 <div style={styles.formulaHeadRow}>
                   <span style={styles.formulaHead}>FORMULAS &amp; EQUATIONS</span>
-                  <span style={styles.formulaHint}>SAVE TO LIBRARY → REUSE IN QUIZZES · TESTS · HANDOUTS · SLIDES</span>
+                  <span style={styles.headRight}>
+                    {highlightActive ? <span style={styles.aiHitChip}>AGENT MATCH</span> : null}
+                    <span style={styles.formulaHint}>SAVE TO LIBRARY → REUSE IN QUIZZES · TESTS · HANDOUTS · SLIDES</span>
+                  </span>
                 </div>
                 <div style={styles.formulaGrid}>
                   {sectionFormulas.map((formula) => {
@@ -424,10 +566,13 @@ export default function TextbookView({
               </div>
             </div>
 
-            <div style={styles.figuresBlock}>
+            <div style={{ ...styles.figuresBlock, ...(highlightActive ? styles.matchPanelBlock : {}) }}>
               <div style={styles.figuresHeadRow}>
                 <span style={styles.figuresHead}>VISUAL FIGURES</span>
-                <span style={styles.figuresHint}>SAVE TO LIBRARY → REUSE IN SLIDES · HANDOUTS · HW · QUIZZES</span>
+                <span style={styles.headRight}>
+                  {highlightActive ? <span style={styles.aiHitChip}>AGENT MATCH</span> : null}
+                  <span style={styles.figuresHint}>SAVE TO LIBRARY → REUSE IN SLIDES · HANDOUTS · HW · QUIZZES</span>
+                </span>
               </div>
               {sectionFigures.length === 0 ? (
                 <div style={styles.noFigures}>NO FIGURE ASSIGNED TO THIS SECTION — THE KEY FACTS STAND ALONE.</div>
@@ -600,6 +745,128 @@ const styles = {
     border: 'none',
     cursor: 'pointer',
     padding: '4px 9px'
+  },
+  searchingTag: {
+    flex: '0 0 auto',
+    color: '#f6d365',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    padding: '4px 6px',
+    whiteSpace: 'nowrap',
+    borderLeft: '1px dashed #5a4a1a'
+  },
+  searchButton: {
+    flex: '0 0 auto',
+    fontFamily: 'inherit',
+    fontSize: '0.54rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    border: 'none',
+    borderRadius: '0 4px 4px 0',
+    padding: '7px 9px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  matchStrip: {
+    flexShrink: 0,
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '6px',
+    padding: '5px 12px',
+    backgroundColor: '#0c150c',
+    borderBottom: '1px solid #1f3a1f',
+    fontSize: '0.56rem',
+    letterSpacing: '0.4px',
+    lineHeight: 1.3
+  },
+  matchPrefix: {
+    color: '#39FF14',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    whiteSpace: 'nowrap'
+  },
+  matchTitle: {
+    color: '#f5f1dd',
+    fontWeight: 'bold',
+    whiteSpace: 'nowrap'
+  },
+  matchDot: {
+    color: '#3f5a3f'
+  },
+  matchReason: {
+    flex: '1 1 140px',
+    minWidth: 0,
+    color: '#9ab09a',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap'
+  },
+  matchRunners: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '4px',
+    flexWrap: 'wrap'
+  },
+  matchRunnerLabel: {
+    color: '#6f8f6f',
+    fontSize: '0.5rem',
+    letterSpacing: '0.8px'
+  },
+  matchRunnerButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.4px',
+    color: '#00FFFF',
+    backgroundColor: '#081414',
+    border: '1px solid #1f5a5a',
+    borderRadius: '4px',
+    padding: '3px 6px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  matchSourceTag: {
+    marginLeft: 'auto',
+    color: '#7f9f7f',
+    fontSize: '0.48rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    border: '1px dashed #2f4a2f',
+    borderRadius: '999px',
+    padding: '2px 7px',
+    whiteSpace: 'nowrap'
+  },
+  headRight: {
+    display: 'flex',
+    alignItems: 'baseline',
+    flexWrap: 'wrap',
+    gap: '6px',
+    minWidth: 0
+  },
+  aiHitChip: {
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    fontSize: '0.48rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px',
+    borderRadius: '3px',
+    padding: '2px 5px',
+    whiteSpace: 'nowrap'
+  },
+  matchPanel: {
+    borderColor: '#39FF14',
+    boxShadow: '0 0 0 1px rgba(57, 255, 20, 0.4), inset 0 0 24px rgba(57, 255, 20, 0.09)'
+  },
+  matchPanelBlock: {
+    border: '1px solid #39FF14',
+    borderRadius: '8px',
+    padding: '10px',
+    backgroundColor: '#0a140a',
+    boxShadow: '0 0 0 1px rgba(57, 255, 20, 0.3), inset 0 0 22px rgba(57, 255, 20, 0.06)'
   },
   topChips: {
     display: 'flex',
@@ -835,6 +1102,13 @@ const styles = {
   sectionRowMatch: {
     backgroundColor: '#121a12',
     borderColor: '#2a3f2a'
+  },
+  sectionRowAgent: {
+    backgroundColor: '#101a10',
+    borderColor: '#39FF14',
+    boxShadow: 'inset 2px 0 0 #39FF14',
+    color: '#f5f1dd',
+    fontWeight: 'bold'
   },
   sectionNum: {
     flexShrink: 0,
