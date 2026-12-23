@@ -58,17 +58,18 @@ const text = (topic) => String(topic || '').trim();
 // layered over the layout archetypes, plus density, blanks, diagrams, font.
 // ---------------------------------------------------------------------------
 
+// Neutral scaffolding only — the teacher fills in the real question text.
 const HANDOUT_PROMPTS = {
   practice: [
-    () => `Check-in: apply the core concept to this scenario.`,
-    () => `Practice: solve/respond, then check against the notes.`,
-    () => `Check-in: which everyday example matches the concept? Defend it.`
+    () => `Write the check-in question here (show your thinking).`,
+    () => `Write the practice question here.`,
+    () => `Write the application check-in question here.`
   ],
   prompts: [
-    () => `ANNOTATE: mark the passage — * imagery, ? question, ★ the thesis.`,
-    () => `DISCUSS: defend one claim with evidence in 3 sentences.`,
-    () => `PROMPT: what would change your mind about the claim?`,
-    () => `ANNOTATE: box every repeated word in the text and guess why the author did it.`
+    () => `Write the annotation prompt here.`,
+    () => `Write the discussion prompt here.`,
+    () => `Write the evidence-based prompt here.`,
+    () => `Write the close-reading prompt here.`
   ]
 };
 
@@ -90,7 +91,7 @@ export function buildHandoutDoc({
     return Math.max(1, Math.round(base * stretch * (0.5 + blanks / 100)));
   };
   const given = (promptText) => (
-    blanks === 0 ? `${promptText} — starter answer pre-printed: "see class notes."` : promptText
+    blanks === 0 ? `${promptText} — starter answer pre-printed.` : promptText
   );
 
   const arch = s.archetype;
@@ -245,13 +246,13 @@ export function buildHandoutDoc({
     catSpecDoc: true,
     kindLabel: arch === 'cornell' ? 'CORNELL NOTES' : arch === 'packet' ? 'READING PACKET' : arch === 'lab' ? 'LAB SHEET' : arch === 'dbq' ? 'PRIMARY SOURCE DBQ' : 'GUIDED NOTES',
     topic: t,
-    title: t ? `${arch === 'cornell' ? 'Cornell Notes' : 'Handout'}: ${t}` : (arch === 'cornell' ? 'Cornell Notes' : 'Handout'),
+    title: t ? `${arch === 'cornell' ? 'Cornell Notes' : 'Handout'}: ${t}` : (blankSlate ? '' : (arch === 'cornell' ? 'Cornell Notes' : 'Handout')),
     subject: courseLabel || SUBJECT_TAG[key] || 'GENERAL ACADEMIC',
     subjectKey: key,
     layout,
     archetype: arch,
     fontVibe: s.fontVibe || 'clean',
-    directions: `${densityLine} ${blanks === 0 ? 'Most answers are pre-printed — this is a reading day.' : blanks >= 100 ? 'Almost everything is blank. Good luck, scholars.' : 'Fill the blanks as directed.'}`,
+    directions: blankSlate ? '' : `${densityLine} ${blanks === 0 ? 'Most answers are pre-printed — this is a reading day.' : blanks >= 100 ? 'Almost everything is blank. Good luck, scholars.' : 'Fill the blanks as directed.'}`,
     scratchWork: Boolean(s.scratchWork),
     scratchPages: clampNumber(s.scratchPages, 0, 10),
     sections,

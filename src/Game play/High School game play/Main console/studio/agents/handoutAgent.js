@@ -48,9 +48,11 @@ export const SOURCE_QUOTES = [
   }
 ];
 
+// Neutral fallbacks: no fabricated quotes or fake reading passages. The teacher
+// attaches the real source/excerpt for a topic that misses the keyword banks.
 export const FALLBACK_QUOTE = {
-  quote: '"The past is never dead. It\'s not even past — discuss with evidence from the unit."',
-  source: 'Class discussion prompt'
+  quote: 'No primary source attached. Paste the document excerpt for this topic.',
+  source: ''
 };
 
 export const FORMULA_BOX = {
@@ -90,8 +92,8 @@ export const PASSAGES = [
 ];
 
 export const FALLBACK_PASSAGE = {
-  passage: 'Once upon a time, in a classroom much like this one, a passage waited to be annotated...',
-  source: 'Close-read starter passage'
+  passage: 'No reading passage attached. Paste the excerpt for this topic.',
+  source: ''
 };
 
 const pickBank = (banks, topic, fallback) => {

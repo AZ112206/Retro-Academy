@@ -27,6 +27,7 @@ import { totalPoints as blueprintTotalPoints, countItems } from './blueprint';
 import { rewriteItem, rewriteAllItems } from './agents/itemRewriter';
 import { normalizeRubric } from './rubricModel';
 import PreviewModal from '../PreviewModal.jsx';
+import { RetroStudioIcon } from '../../../../components/RetroIcon.jsx';
 import PaperSheetHeader from './paperSheet.jsx';
 import { paperSheetStyles } from './paperSheetStyles.js';
 import { extraTypesFor, findExtraType } from './subjectTypes';
@@ -36,6 +37,7 @@ import { extraTypesFor, findExtraType } from './subjectTypes';
 const TOOLS = {
   handout: {
     box: '[DOC]',
+    icon: 'doc',
     label: 'HANDOUT / DOC',
     sub: 'Worksheets · Guided Notes · Reading Packets',
     kind: 'handout',
@@ -53,6 +55,7 @@ const TOOLS = {
   },
   quiz: {
     box: '[QUIZ]',
+    icon: 'quiz',
     label: 'QUIZ / TEST',
     sub: 'Pop Quizzes · Unit Tests · Exams',
     kind: 'quiz',
@@ -67,6 +70,7 @@ const TOOLS = {
   },
   hw: {
     box: '[HW]',
+    icon: 'hw',
     label: 'HOMEWORK (HW)',
     sub: 'Practice Sets · Exit Tickets · Problem Sets',
     kind: 'hw',
@@ -83,6 +87,7 @@ const TOOLS = {
   },
   slides: {
     box: '[SLD]',
+    icon: 'slides',
     label: 'SLIDES DECK',
     sub: 'Visual-Only Whiteboard Props · Zero Bullet Points',
     kind: 'slides',
@@ -138,6 +143,7 @@ export default function StudioTab({
 }) {
   const teachingPeriods = schedule.filter((entry) => entry.teaching).map((entry) => entry.period);
   const [view, setView] = useState('hub'); // 'hub' | tool key | 'library'
+  const [hoverCard, setHoverCard] = useState(null); // launcher card hover state
   const [prompts, setPrompts] = useState({}); // { [toolKey]: draft string }
   const [pending, setPending] = useState(null); // tool key mid-generation
   const [banner, setBanner] = useState(null); // { toolKey, rule }
@@ -157,7 +163,11 @@ export default function StudioTab({
   const [spec, setSpec] = useState(SPEC_DEFAULTS);
   const [specCaches, setSpecCaches] = useState({}); // { [toolKey]: { mc:[...], ... } } AI item texts
   // ...while the other categories own their dedicated spec builders.
-  const [handoutSpec, setHandoutSpec] = useState(HANDOUT_SPEC_DEFAULTS);
+  // HANDOUT / DOC starts genuinely blank: no pre-filled counters, no sample paper.
+  const [handoutSpec, setHandoutSpec] = useState({
+    ...HANDOUT_SPEC_DEFAULTS,
+    keyTerms: 0, fillBlanks: 0, practice: 0, prompts: 0, diagramCount: 0
+  });
   const [hwSpec, setHwSpec] = useState(HW_SPEC_DEFAULTS);
   const [slidesSpec, setSlidesSpec] = useState(SLIDES_SPEC_DEFAULTS);
   // The linked course, defaulting to the console's active period.
@@ -571,6 +581,7 @@ export default function StudioTab({
   };
 
   const activeTool = TOOLS[view];
+  const isHandoutView = activeTool?.kind === 'handout';
   const prepItems = toolsIsQuiz(view)
     ? countItems(spec)
     : view === 'hw'
@@ -580,34 +591,95 @@ export default function StudioTab({
         : 0;
 
   return (
-    <div className="no-scrollbar" style={styles.tab}>
+    <div className="no-scrollbar" style={isHandoutView ? styles.tabLocked : styles.tab}>
       {/* Top bar */}
-      <div style={styles.topBar}>
-        {activeTool ? (
+      {isHandoutView ? (
+        <div style={styles.handoutHeader}>
           <button style={styles.backButton} onClick={() => { setPreview(null); setView('hub'); }}>&larr; BACK TO STUDIO</button>
-        ) : (
-          <span style={styles.hubTitle}>STUDIO <span style={styles.hubVersion}>&mdash; MATERIAL FOUNDRY</span></span>
-        )}
-        {view === 'library' && <span style={styles.libCountChip}>{`${library.length} SAVED ITEM${library.length === 1 ? '' : 'S'}`}</span>}
-        <span style={styles.topHint}>ASSIGNMENT APP · BUILD 0.5</span>
-      </div>
+          <div style={styles.handoutHeaderField}>
+            <label style={styles.handoutHeaderLabel} htmlFor="handout-course-link">COURSE LINK</label>
+            <select
+              id="handout-course-link"
+              style={styles.handoutHeaderSelect}
+              value={String(coursePeriod)}
+              onChange={(event) => setCoursePeriod(Number(event.target.value))}
+            >
+              {schedule.map((entry) => (
+                <option key={entry.period} value={String(entry.period)}>
+                  {entry.label.replace('—', '-')}{entry.teaching ? '' : ' (FREE)'}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div style={{ ...styles.handoutHeaderField, flex: '1 1 220px', minWidth: '160px' }}>
+            <label style={styles.handoutHeaderLabel} htmlFor="handout-topic">TOPIC</label>
+            <input
+              id="handout-topic"
+              style={styles.handoutHeaderInput}
+              value={prompts.handout || ''}
+              onChange={(event) => setPrompt('handout', event.target.value)}
+            />
+          </div>
+          <div style={styles.handoutHeaderMeta}>
+            <span style={styles.courseTag}>{SUBJECT_TAG[subjectKey]}</span>
+            <span style={styles.courseLayout}>{`LAYOUT: ${layout.toUpperCase()}`}</span>
+          </div>
+        </div>
+      ) : (
+        <div style={styles.topBar}>
+          {activeTool ? (
+            <button style={styles.backButton} onClick={() => { setPreview(null); setView('hub'); }}>&larr; BACK TO STUDIO</button>
+          ) : (
+            <span style={styles.hubTitle}>STUDIO <span style={styles.hubVersion}>&mdash; MATERIAL FOUNDRY</span></span>
+          )}
+          {view === 'library' && <span style={styles.libCountChip}>{`${library.length} SAVED ITEM${library.length === 1 ? '' : 'S'}`}</span>}
+          <span style={styles.topHint}>ASSIGNMENT APP · BUILD 0.5</span>
+        </div>
+      )}
 
       {view === 'hub' && (
         <div style={styles.hub}>
           <div style={styles.hubGrid}>
-            {TOOL_ORDER.map((key) => (
-              <button key={key} style={styles.hubCard} onClick={() => { setPreview(null); setBanner(null); setView(key); }}>
-                <span style={styles.hubBox}>{TOOLS[key].box}</span>
-                <span style={styles.hubLabel}>{TOOLS[key].label}</span>
-                <span style={styles.hubSub}>{TOOLS[key].sub}</span>
-              </button>
-            ))}
-            <button style={styles.hubCard} onClick={() => { setPreview(null); setView('library'); }}>
-              <span style={styles.hubBox}>[LIB]</span>
-              <span style={styles.hubBadge}>{library.length}</span>
-              <span style={styles.hubLabel}>SAVED LIBRARY</span>
-              <span style={styles.hubSub}>Every material you generated &amp; kept</span>
-            </button>
+            {TOOL_ORDER.map((key) => {
+              const hovered = hoverCard === key;
+              return (
+                <button
+                  key={key}
+                  style={{ ...styles.hubCard, ...(hovered ? styles.hubCardHover : null) }}
+                  onMouseEnter={() => setHoverCard(key)}
+                  onMouseLeave={() => setHoverCard((current) => (current === key ? null : current))}
+                  onFocus={() => setHoverCard(key)}
+                  onBlur={() => setHoverCard((current) => (current === key ? null : current))}
+                  onClick={() => { setPreview(null); setBanner(null); setView(key); }}
+                >
+                  <span style={{ ...styles.hubIcon, ...(hovered ? styles.hubIconHover : null) }}>
+                    <RetroStudioIcon kind={TOOLS[key].icon} size={52} style={hovered ? styles.hubIconSvgHover : null} />
+                  </span>
+                  <span style={styles.hubLabel}>{TOOLS[key].label}</span>
+                  <span style={styles.hubSub}>{TOOLS[key].sub}</span>
+                </button>
+              );
+            })}
+            {(() => {
+              const hovered = hoverCard === 'library';
+              return (
+                <button
+                  style={{ ...styles.hubCard, ...(hovered ? styles.hubCardHover : null) }}
+                  onMouseEnter={() => setHoverCard('library')}
+                  onMouseLeave={() => setHoverCard((current) => (current === 'library' ? null : current))}
+                  onFocus={() => setHoverCard('library')}
+                  onBlur={() => setHoverCard((current) => (current === 'library' ? null : current))}
+                  onClick={() => { setPreview(null); setView('library'); }}
+                >
+                  <span style={{ ...styles.hubIcon, ...(hovered ? styles.hubIconHover : null) }}>
+                    <RetroStudioIcon kind="library" size={52} style={hovered ? styles.hubIconSvgHover : null} />
+                  </span>
+                  <span style={styles.hubBadge}>{library.length}</span>
+                  <span style={styles.hubLabel}>SAVED LIBRARY</span>
+                  <span style={styles.hubSub}>Every material you generated &amp; kept</span>
+                </button>
+              );
+            })()}
           </div>
           <div style={styles.hubFooter}>
             EVERY TOOL: QUICK PRESETS + LIVE COUNTERS &middot; AI DRAFTS PASS THE ADMIN CONTENT FILTER FIRST
@@ -763,7 +835,7 @@ export default function StudioTab({
                 style={styles.planInput}
                 value={planNote}
                 maxLength={120}
-                placeholder="REVISION — e.g. MAKE Q3 MULTIPLE CHOICE AND WORTH 10 PTS"
+                placeholder="REVISION INSTRUCTION"
                 onChange={(event) => setPlanNote(event.target.value)}
                 onKeyDown={(event) => { if (event.key === 'Enter' && !planPending) refinePlanCard(); }}
               />
@@ -893,6 +965,38 @@ function ToolWorkspace({
   // SECTION ORDER (quiz): the paper's parts as a drag list. Reordering
   // patches spec.sectionOrder — the spec builder lays parts out in that order.
   const [sectionDragIndex, setSectionDragIndex] = useState(null);
+
+  if (tool.kind === 'handout') {
+    return (
+      <HandoutWorkspace
+        tool={tool}
+        pending={pending}
+        banner={banner}
+        preview={preview}
+        onPreset={onPreset}
+        onStartBlank={onStartBlank}
+        prepItems={prepItems}
+        notice={notice}
+        onSave={onSave}
+        onPublish={onPublish}
+        onOpenPush={onOpenPush}
+        onBackToHub={onBackToHub}
+        subjectKey={subjectKey}
+        visiblePresets={visiblePresets}
+        handoutSpec={handoutSpec}
+        onPatchCategorySpec={onPatchCategorySpec}
+        docTotal={docTotal}
+        telemetry={telemetry}
+        budget={budget}
+        previewOpen={previewOpen}
+        setPreviewOpen={setPreviewOpen}
+        onPatch={onPatch}
+        onCommitEdit={onCommitEdit}
+        schoolType={schoolType}
+      />
+    );
+  }
+
   const quizSection = (() => {
     if (tool.kind !== 'quiz') return null;
     const SECTION_TYPE_META = {
@@ -970,12 +1074,12 @@ function ToolWorkspace({
             </button>
           </div>
 
-          <div style={styles.quickLabel}>OPTIONAL TOPIC (USED BY PRESETS)</div>
+          <div style={styles.quickLabel}>TOPIC</div>
           <div style={styles.promptRow}>
             <input
               style={styles.promptInput}
               value={prompt}
-              placeholder="OPTIONAL TOPIC"
+              placeholder="TOPIC"
               onChange={(event) => onPrompt(event.target.value)}
             />
           </div>
@@ -1008,7 +1112,7 @@ function ToolWorkspace({
                   style={styles.promptInput}
                   maxLength={28}
                   value={spec.quizName || ''}
-                  placeholder="NAME YOUR OWN KIND — e.g. NOTEBOOK CHECK, Socratic Seminar"
+                  placeholder="NAME YOUR OWN KIND"
                   onChange={(event) => onSetSpecKey('quizName', event.target.value)}
                   onKeyDown={(event) => { if (event.key === 'Enter') event.preventDefault(); }}
                 />
@@ -1311,7 +1415,7 @@ function ToolWorkspace({
                   style={styles.promptInput}
                   maxLength={28}
                   value={hwSpec.workName || ''}
-                  placeholder="NAME YOUR OWN KIND — e.g. NOTEBOOK CHECK, Warm-Up Packet"
+                  placeholder="NAME YOUR OWN KIND"
                   onChange={(event) => onPatchCategorySpec({ workName: event.target.value })}
                   onKeyDown={(event) => { if (event.key === 'Enter') event.preventDefault(); }}
                 />
@@ -1596,6 +1700,539 @@ function ToolWorkspace({
             : <PaperPreview doc={preview.doc} onPatch={onPatch} onCommitEdit={onCommitEdit} schoolType={schoolType} />}
         </PreviewModal>
       )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// HANDOUT / DOC — zero-scroll 2-column desktop workspace.
+// ---------------------------------------------------------------------------
+function HandoutWorkspace({
+  tool,
+  pending,
+  banner,
+  preview,
+  onPreset,
+  onStartBlank,
+  prepItems,
+  notice,
+  onSave,
+  onPublish,
+  onOpenPush,
+  onBackToHub,
+  subjectKey,
+  visiblePresets,
+  handoutSpec,
+  onPatchCategorySpec,
+  docTotal,
+  telemetry,
+  budget,
+  previewOpen,
+  setPreviewOpen,
+  onPatch,
+  onCommitEdit,
+  schoolType,
+  onAiDraftAction = null,
+  aiDraft = null
+}) {
+  const [activeTab, setActiveTab] = useState('setup');
+  const [draftInstruction, setDraftInstruction] = useState('');
+  const [draftStatus, setDraftStatus] = useState('');
+  const isScienceSubject = isInScienceCourse(String(subjectKey));
+  const tabs = [
+    { id: 'setup', label: '1. SETUP' },
+    { id: 'content', label: '2. CONTENT' },
+    { id: 'print', label: '3. PRINT & VIBE' },
+    { id: 'ai', label: '4. AI DRAFT' }
+  ];
+  const hasStatus = Boolean(preview?.specStale || banner || pending || notice);
+  const budgetNow = Number(budget) || 0;
+  const budgetAfter = Number(telemetry.budgetAfter) || 0;
+  const budgetPct = budgetNow > 0 ? Math.max(0, Math.min(100, (budgetAfter / budgetNow) * 100)) : 0;
+  const budgetColor = telemetry.overBudget
+    ? '#ff5a5a'
+    : budgetPct < 10 ? '#ff9f43' : budgetPct < 25 ? '#f6d365' : '#39FF14';
+  const paperWaste = telemetry.paperWaste || 0;
+  const blankPageCount = telemetry.blankPageCount || 0;
+
+  const updateDraftInstruction = (value) => {
+    setDraftInstruction(value);
+    if (draftStatus) setDraftStatus('');
+  };
+  const runDraftAction = (action) => {
+    if (typeof onAiDraftAction === 'function') {
+      onAiDraftAction({ action, instruction: draftInstruction });
+      return;
+    }
+    setDraftStatus('AI DRAFT HELPER — NOT CONNECTED YET');
+  };
+
+  return (
+    <div className="no-scrollbar" style={styles.handoutWorkspace}>
+      <div style={styles.handoutLeft}>
+        {hasStatus && (
+          <div style={styles.handoutStatusStack}>
+            {preview?.specStale && (
+              <div style={styles.specStale}>SPEC CHANGED — THIS DRAFT HOLDS YOUR EDITS. HIT A PRESET TO RE-FORM.</div>
+            )}
+            {banner && <div style={styles.blockBanner}>{FILTER_BLOCKED_BANNER}</div>}
+            {pending && <div style={styles.pendingLine}>PRESSING THE LAMINATOR&hellip;</div>}
+            {notice && !pending && (
+              <div style={{ ...styles.noticeChip, ...(notice.tone === 'bad' ? { color: '#ff5a5a', border: '1px solid #7a2020' } : {}) }}>
+                {notice.text}
+              </div>
+            )}
+          </div>
+        )}
+
+        <div style={styles.handoutTabBar} role="tablist" aria-label="Handout builder sections">
+          {tabs.map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                id={`handout-tab-${tab.id}`}
+                aria-selected={active}
+                aria-controls="handout-tabpanel"
+                style={{ ...styles.handoutTab, ...(active ? styles.handoutTabActive : {}) }}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <section
+          id="handout-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`handout-tab-${activeTab}`}
+          className="no-scrollbar"
+          style={styles.handoutPane}
+        >
+          {activeTab === 'setup' && (
+            <>
+              <div style={styles.handoutPaneHead}>
+                <div>
+                  <div style={styles.panelTitle}>HANDOUT / DOC</div>
+                  <div style={styles.panelSub}>{tool.sub}</div>
+                </div>
+                <div style={{ ...styles.prepTagRow, marginTop: 0 }}>
+                  <span style={styles.prepTag}>{`PREP WINDOW · ${prepItems} ITEM${prepItems === 1 ? '' : 'S'} QUEUED`}</span>
+                  {prepItems === 0 ? <span style={styles.prepTagBlank}>BLANK SLATE — 0 ITEMS</span> : null}
+                </div>
+              </div>
+
+              <div style={styles.quickLabel}>QUICK PRESETS — ONE CLICK, NO TYPING</div>
+              <div style={styles.presetRow}>
+                {visiblePresets.map((preset) => (
+                  <button key={preset.id} type="button" style={styles.presetButton} disabled={pending} onClick={() => onPreset(preset)}>
+                    {pending ? '...' : preset.label}
+                  </button>
+                ))}
+                <button type="button" style={styles.startBlankButton} disabled={pending} onClick={onStartBlank} title="RESET EVERY COUNTER TO 0 — LITERAL BLANK PAPER">
+                  START BLANK
+                </button>
+              </div>
+
+              <div style={styles.handoutDivider} />
+
+              <ChipGroup
+                label="LAYOUT ARCHETYPE"
+                options={[
+                  { id: 'guided', label: 'GUIDED NOTES' }, { id: 'packet', label: 'READING PACKET' },
+                  ...(isScienceSubject ? [{ id: 'lab', label: 'LAB SHEET' }] : []),
+                  { id: 'dbq', label: 'PRIMARY SOURCE DBQ' },
+                  { id: 'cornell', label: 'CORNELL NOTES' }
+                ]}
+                value={handoutSpec.archetype}
+                onChange={(id) => onPatchCategorySpec({ archetype: id })}
+              />
+              {handoutSpec.archetype === 'lab' && !isScienceSubject && (
+                <div style={styles.timeWarn}>LAB SHEET NEEDS A SCIENCE BENCH — PICK THE LAB PERIOD OR ANOTHER ARCHETYPE.</div>
+              )}
+
+              <PointsModeRow
+                label="TOTAL POINTS (1–1000)"
+                total={handoutSpec.totalPoints ?? 10}
+                mode={handoutSpec.distribution || 'custom'}
+                allocated={null}
+                docTotal={docTotal}
+                onTotal={(value) => onPatchCategorySpec({ totalPoints: clampTotalPoints(value, 10) })}
+                onMode={(mode) => onPatchCategorySpec({ distribution: mode })}
+              />
+              <ChipGroup
+                label="READING / WORD DENSITY"
+                options={[
+                  { id: 'skim', label: 'SKIM (100W)' }, { id: 'standard', label: 'STANDARD' },
+                  { id: 'dense', label: 'DENSE WALL (1200W+)' }
+                ]}
+                value={handoutSpec.wordDensity}
+                onChange={(id) => onPatchCategorySpec({ wordDensity: id })}
+              />
+              <SliderRow
+                label="BLANK / FILL-IN RATIO"
+                min={0} max={100} step={10}
+                value={handoutSpec.blankRatio}
+                onChange={(value) => onPatchCategorySpec({ blankRatio: value })}
+                display={`${handoutSpec.blankRatio}%${handoutSpec.blankRatio === 0 ? ' (ALL GIVEN)' : handoutSpec.blankRatio >= 100 ? ' (LITERALLY BLANK)' : ''}`}
+              />
+            </>
+          )}
+
+          {activeTab === 'content' && (
+            <>
+              <div style={styles.handoutPaneHead}>
+                <div>
+                  <div style={styles.panelTitle}>CONTENT</div>
+                  <div style={styles.panelSub}>SET THE WORKLOAD — COUNTERS UPDATE THE PAPER, TELEMETRY AND COST METER LIVE</div>
+                </div>
+              </div>
+              <div style={styles.handoutCounterList}>
+                <Counter label="DIAGRAMS / VISUALS" value={handoutSpec.diagramCount} onChange={(value) => onPatchCategorySpec({ diagramCount: value })} hint={{ min: 0, max: 6 }} />
+                <Counter label="KEY TERMS / VOCAB" value={handoutSpec.keyTerms} onChange={(v) => onPatchCategorySpec({ keyTerms: v })} hint={{ min: 0, max: 60 }} />
+                <Counter label="FILL-IN-THE-BLANK NOTES" value={handoutSpec.fillBlanks} onChange={(v) => onPatchCategorySpec({ fillBlanks: v })} hint={{ min: 0, max: 100 }} />
+                <Counter label="CHECK-IN / PRACTICE QUESTIONS" value={handoutSpec.practice} onChange={(v) => onPatchCategorySpec({ practice: v })} hint={{ min: 0, max: 40 }} />
+                <Counter label="DISCUSSION / ANNOTATION PROMPTS" value={handoutSpec.prompts} onChange={(v) => onPatchCategorySpec({ prompts: v })} hint={{ min: 0, max: 15 }} />
+              </div>
+            </>
+          )}
+
+          {activeTab === 'print' && (
+            <>
+              <div style={styles.handoutPaneHead}>
+                <div>
+                  <div style={styles.panelTitle}>PRINT &amp; VIBE</div>
+                  <div style={styles.panelSub}>PAPER FEEL, EXTRA CREDIT, SCRATCH SPACE AND RUBRIC</div>
+                </div>
+              </div>
+
+              <div style={styles.handoutToggleRow}>
+                <button
+                  type="button"
+                  style={{ ...styles.chip, ...(handoutSpec.extraCredit ? styles.chipActiveShort : {}) }}
+                  onClick={() => onPatchCategorySpec({ extraCredit: !handoutSpec.extraCredit })}
+                >
+                  {`EXTRA CREDIT ${handoutSpec.extraCredit ? 'ON' : 'OFF'}`}
+                </button>
+                <button
+                  type="button"
+                  style={{ ...styles.chip, ...(handoutSpec.ungraded ? styles.chipActiveShort : {}) }}
+                  onClick={() => onPatchCategorySpec({ ungraded: !handoutSpec.ungraded })}
+                >
+                  {`UNGRADED REFERENCE HANDOUT: ${handoutSpec.ungraded ? 'ON (0 PTS)' : 'OFF'}`}
+                </button>
+              </div>
+              {handoutSpec.extraCredit && (
+                <Counter label="EXTRA CREDIT CHALLENGES (SEPARATE PART)" value={handoutSpec.bonus || 0} onChange={(v) => onPatchCategorySpec({ bonus: v })} hint={{ min: 0, max: 20 }} />
+              )}
+
+              <ChipGroup
+                label="FONT / READABILITY VIBE"
+                options={[
+                  { id: 'clean', label: 'CLEAN ACADEMIC' }, { id: 'tiny', label: 'TINY 8PT (SAVES PAPER, TANKS MORALE)' },
+                  { id: 'handwritten', label: 'HANDWRITTEN MESS' }
+                ]}
+                value={handoutSpec.fontVibe}
+                onChange={(id) => onPatchCategorySpec({ fontVibe: id })}
+              />
+
+              <div style={styles.handoutDivider} />
+
+              <div style={styles.scratchRow}>
+                <button type="button" style={{ ...styles.chip, ...(handoutSpec.scratchWork ? styles.chipActiveShort : {}) }} onClick={() => onPatchCategorySpec({ scratchWork: !handoutSpec.scratchWork })}>
+                  {`SCRATCH WORK ${handoutSpec.scratchWork ? 'ON' : 'OFF'}`}
+                </button>
+                <Counter label="EXTRA BLANK PAGES" value={handoutSpec.scratchPages || 0} onChange={(v) => onPatchCategorySpec({ scratchPages: v })} hint={{ min: 0, max: 10 }} />
+              </div>
+              <PageModeRow pageMode={handoutSpec.pageMode} customPages={handoutSpec.customPages ?? 1} onPatch={onPatchCategorySpec} />
+              <div style={styles.scratchRow}>
+                <button type="button" style={{ ...styles.chip, ...((handoutSpec.blankHeader !== false) ? styles.chipActiveShort : {}) }} onClick={() => onPatchCategorySpec({ blankHeader: !(handoutSpec.blankHeader !== false) })}>
+                  {`BLANK HEADER ${handoutSpec.blankHeader !== false ? 'ON' : 'OFF'}`}
+                </button>
+                <button type="button" style={{ ...styles.chip, ...(handoutSpec.blankScratch ? styles.chipActiveShort : {}) }} onClick={() => onPatchCategorySpec({ blankScratch: !handoutSpec.blankScratch })}>
+                  {`BLANK PAGES = SCRATCH PAPER ${handoutSpec.blankScratch ? 'ON' : 'OFF (PURE WASTE)'}`}
+                </button>
+              </div>
+
+              <div style={styles.handoutDivider} />
+
+              <RubricEditor
+                enabled={Boolean(handoutSpec.rubric)}
+                rubricData={handoutSpec.rubricData}
+                onToggle={() => onPatchCategorySpec({ rubric: !handoutSpec.rubric })}
+                onPatchData={(data) => onPatchCategorySpec({ rubricData: data })}
+              />
+            </>
+          )}
+
+          {activeTab === 'ai' && (
+            <HandoutAiDraft
+              instruction={draftInstruction}
+              onInstruction={updateDraftInstruction}
+              onAction={runDraftAction}
+              status={draftStatus}
+              draft={aiDraft}
+            />
+          )}
+        </section>
+      </div>
+
+      <aside style={styles.handoutSidebar} aria-label="Live handout telemetry and actions">
+        <div className="no-scrollbar" style={styles.handoutSidebarScroll}>
+          <div style={styles.handoutSideCard}>
+            <div style={styles.panelTitle}>CATEGORY TELEMETRY</div>
+            <div style={styles.handoutTelemetryGrid}>
+              <TelemetryStat label="ITEMS" value={telemetry.items ?? telemetry.totalItems} color="#f5f1dd" />
+              <TelemetryStat label="EST. PAGES" value={telemetry.pages === null ? '—' : telemetry.pages} color="#fff" />
+              <TelemetryStat
+                label="EXPECTED AVG %"
+                value={telemetry.expectedAvg === null ? '—' : `${telemetry.expectedAvg}%`}
+                color={telemetry.expectedAvg === null ? '#888' : telemetry.expectedAvg >= 75 ? '#39FF14' : telemetry.expectedAvg >= 60 ? '#f6d365' : '#ff5a5a'}
+              />
+              <TelemetryStat label="MORALE" value={`${telemetry.moraleDelta > 0 ? '+' : ''}${telemetry.moraleDelta}`} color={telemetry.moraleDelta >= 0 ? '#39FF14' : '#ff5a5a'} />
+              <TelemetryStat label="GRADING LOAD" value={telemetry.gradingLoad} color={telemetry.gradingLoad > 40 ? '#ff5a5a' : '#00FFFF'} />
+              <TelemetryStat
+                label="STUDENT PANIC"
+                value={telemetry.panic}
+                color={{ LOW: '#39FF14', MOD: '#f6d365', HIGH: '#ff9f43', CRITICAL: '#ff5a5a' }[telemetry.panic]}
+              />
+            </div>
+
+            {(telemetry.warnings || []).length > 0 && (
+              <div style={styles.varianceWarnBox}>
+                {telemetry.warnings.map((warning) => (
+                  <div key={warning} style={styles.varianceWarn}>{warning}</div>
+                ))}
+              </div>
+            )}
+            {telemetry.gradeVolatility && telemetry.gradeVolatility !== 'NORMAL' && (
+              <div style={styles.volatilityRow}>
+                <span style={styles.panicLabel}>GRADE VOLATILITY</span>
+                <span style={{ ...styles.panicChip, color: '#0c0c0c', backgroundColor: telemetry.gradeVolatility === 'COIN-FLIP' ? '#ff5a5a' : '#ff9f43' }}>
+                  {telemetry.gradeVolatility}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div style={{ ...styles.costMeter, marginTop: 0 }}>
+            <div style={styles.costMeterTitle}>COST &amp; WASTE METER</div>
+            <div style={styles.costRow}>
+              <span style={styles.costLabel}>PAPER</span>
+              <span style={styles.costValue}>{dollar(telemetry.paperCost)}</span>
+            </div>
+            <div style={styles.costRow}>
+              <span style={styles.costLabel}>INK / TONER{telemetry.tonerCost > 3 ? ' (SURCHARGE!)' : ''}</span>
+              <span style={{ ...styles.costValue, color: telemetry.tonerCost > 3 ? '#ff9f43' : '#fff' }}>{dollar(telemetry.tonerCost)}</span>
+            </div>
+            <div style={styles.costRow}>
+              <span style={styles.costLabel}>TOTAL</span>
+              <span style={{ ...styles.costValue, color: telemetry.totalCost > 12 ? '#f6d365' : '#fff' }}>{dollar(telemetry.totalCost)}</span>
+            </div>
+            <div style={styles.costRow}>
+              <span style={{ ...styles.costLabel, color: paperWaste > 0 ? '#ff9f43' : '#8a8a6a' }}>
+                {`WASTED PAPER${blankPageCount > 0 ? ` — ${blankPageCount} BLANK PAGE${blankPageCount === 1 ? '' : 'S'}` : ''}`}
+              </span>
+              <span style={{ ...styles.costValue, color: paperWaste > 0 ? '#ff5a5a' : '#39FF14' }}>
+                {paperWaste > 0 ? `${dollar(paperWaste)} = PURE WASTE` : '$0'}
+              </span>
+            </div>
+            <div style={styles.costRow}>
+              <span style={styles.costLabel}>BUDGET ($ {budgetNow.toFixed(2)} NOW)</span>
+              <span style={{ ...styles.costValue, color: telemetry.overBudget ? '#ff5a5a' : telemetry.budgetAfter < 20 ? '#f6d365' : '#39FF14' }}>
+                {telemetry.overBudget ? 'NEGATIVE!' : dollar(telemetry.budgetAfter)}
+              </span>
+            </div>
+            <div
+              style={styles.budgetTrack}
+              role="progressbar"
+              aria-label="Budget remaining"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow={Math.round(budgetPct)}
+            >
+              <div style={{ ...styles.budgetFill, width: `${budgetPct}%`, backgroundColor: budgetColor }} />
+            </div>
+            {telemetry.copyChargeNote && <div style={styles.timeWarn}>{telemetry.copyChargeNote}</div>}
+            <div style={styles.wasteTrack}>
+              <div
+                style={{
+                  ...styles.wasteFill,
+                  width: `${telemetry.waste.pct}%`,
+                  backgroundColor: ['#39FF14', '#9acb92', '#f6d365', '#ff9f43', '#ff5a5a'][telemetry.waste.index]
+                }}
+              />
+            </div>
+            <div style={styles.wasteTicks}>
+              {WASTE_LEVELS.map((level, i) => (
+                <span key={level} style={{
+                  ...styles.wasteTick,
+                  color: i === telemetry.waste.index ? '#fff' : '#4d5d4d',
+                  fontWeight: i === telemetry.waste.index ? 'bold' : 'normal'
+                }}>
+                  {level}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div style={styles.handoutSideCard}>
+          <div style={styles.panelTitle}>ACTIONS</div>
+          <div style={{ ...styles.primaryActionRow, marginTop: '8px' }}>
+            <button
+              type="button"
+              style={{ ...styles.previewActionButton, ...(preview?.doc ? {} : styles.actionDisabled) }}
+              disabled={!preview?.doc}
+              onClick={() => setPreviewOpen(true)}
+            >
+              PREVIEW HANDOUT / DOC
+            </button>
+            <button
+              type="button"
+              style={{ ...styles.publishActionButton, ...(preview?.doc ? {} : styles.publishActionDisabled) }}
+              disabled={!preview?.doc}
+              onClick={() => { setPreviewOpen(false); onPublish?.(); }}
+              title="SAVE TO LIBRARY + APPEND TO THE CLASSROOM DESK QUEUE (REPEAT = UPDATED VERSION TO THE RIGHT)"
+            >
+              PUBLISH
+            </button>
+          </div>
+          <div style={styles.handoutActionRow}>
+            <button
+              type="button"
+              style={{ ...styles.actionButton, ...styles.handoutActionButton, ...(preview?.doc ? {} : styles.actionDisabled) }}
+              disabled={!preview?.doc}
+              onClick={onSave}
+            >
+              {preview?.savedItem ? 'SAVED ✓' : 'SAVE TO LIBRARY'}
+            </button>
+            <button
+              type="button"
+              style={{ ...styles.actionButtonPush, ...styles.handoutActionButton, ...(preview?.doc ? {} : styles.actionDisabled) }}
+              disabled={!preview?.doc}
+              onClick={onOpenPush}
+            >
+              {preview?.doc?.submission === 'digital' ? 'PUSH TO GRADEBOOK + PORTAL' : 'PUSH TO GRADEBOOK (PAPER)'}
+            </button>
+            <button type="button" style={{ ...styles.actionGhost, ...styles.handoutActionGhost }} onClick={onBackToHub}>CLOSE</button>
+          </div>
+        </div>
+      </aside>
+
+      {previewOpen && preview?.doc && (
+        <PreviewModal
+          title={`PREVIEW · ${tool.label.toUpperCase()}`}
+          warn={preview.specStale ? 'SPEC CHANGED — THIS DRAFT HOLDS YOUR EDITS. HIT A PRESET TO RE-FORM.' : null}
+          publishLabel="PUBLISH"
+          publishDisabled={!preview?.doc}
+          onPublish={() => { setPreviewOpen(false); onPublish?.(); }}
+          onClose={() => setPreviewOpen(false)}
+        >
+          <PaperPreview doc={preview.doc} onPatch={onPatch} onCommitEdit={onCommitEdit} schoolType={schoolType} />
+        </PreviewModal>
+      )}
+    </div>
+  );
+}
+
+function HandoutAiDraft({ instruction, onInstruction, onAction, status, draft }) {
+  const actions = [
+    { id: 'generate', label: 'GENERATE FULL HANDOUT', primary: true },
+    { id: 'questions', label: 'ADD QUESTIONS' },
+    { id: 'format', label: 'AUTO-FORMAT LAYOUT' },
+    { id: 'polish', label: 'REWRITE / POLISH' }
+  ];
+  return (
+    <>
+      <div style={styles.handoutPaneHead}>
+        <div>
+          <div style={styles.panelTitle}>AI DRAFT</div>
+          <div style={styles.panelSub}>BUILT-IN DOCUMENT HELPER SLOT</div>
+        </div>
+      </div>
+
+      <div style={styles.controlGroup}>
+        <label htmlFor="handout-ai-instruction" style={styles.controlLabel}>INSTRUCTION</label>
+        <textarea
+          id="handout-ai-instruction"
+          style={styles.aiDraftTextarea}
+          rows={4}
+          value={instruction}
+          onChange={(event) => onInstruction(event.target.value)}
+        />
+      </div>
+
+      <div style={styles.aiDraftActionGrid}>
+        {actions.map((action) => (
+          <button
+            key={action.id}
+            type="button"
+            style={{ ...styles.aiDraftAction, ...(action.primary ? styles.aiDraftActionPrimary : {}) }}
+            onClick={() => onAction(action.id)}
+          >
+            {action.label}
+          </button>
+        ))}
+      </div>
+
+      {status && <div style={styles.aiDraftStatus}>{status}</div>}
+
+      <div style={styles.aiDraftPreview}>
+        <div style={styles.panelTitle}>DRAFT PREVIEW</div>
+        <div className="no-scrollbar" style={styles.aiDraftPreviewBody}>
+          {draft ? <HandoutDraftPreview draft={draft} /> : null}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function HandoutDraftPreview({ draft }) {
+  if (!draft) return null;
+  const sections = Array.isArray(draft.sections) ? draft.sections : [];
+  const hasTitle = Boolean(draft.title);
+  if (!hasTitle && sections.length === 0) return null;
+  return (
+    <div style={styles.aiDraftPreviewInner}>
+      {hasTitle && (
+        <div style={styles.aiDraftPreviewTitleRow}>
+          <span style={styles.aiDraftPreviewTitle}>{draft.title}</span>
+          {draft.totalPoints !== null && draft.totalPoints !== undefined && (
+            <span style={styles.aiDraftPreviewPoints}>{`${draft.totalPoints} PTS`}</span>
+          )}
+        </div>
+      )}
+      {sections.map((section, sectionIndex) => {
+        const items = Array.isArray(section.items) ? section.items : [];
+        return (
+          <div key={`handout-draft-section-${sectionIndex}`} style={styles.aiDraftPreviewSection}>
+            {section.title && <div style={styles.aiDraftPreviewSectionTitle}>{section.title}</div>}
+            {items.map((item, itemIndex) => {
+              const text = typeof item === 'string'
+                ? item
+                : (item.prompt || item.question || item.text || item.title || '');
+              if (!text) return null;
+              const points = typeof item === 'object' && item !== null ? (item.points ?? item.pointsEach) : null;
+              const typeLabel = typeof item === 'object' && item !== null && item.type ? String(item.type).toUpperCase() : null;
+              return (
+                <div key={`handout-draft-item-${sectionIndex}-${itemIndex}`} style={styles.aiDraftPreviewItem}>
+                  <span style={styles.aiDraftPreviewNumber}>{`${itemIndex + 1}.`}</span>
+                  <span style={styles.aiDraftPreviewText}>{text}</span>
+                  {(typeLabel || points !== null) && (
+                    <span style={styles.aiDraftPreviewMeta}>
+                      {[typeLabel, points !== null ? `${points} PTS` : null].filter(Boolean).join(' · ')}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -2242,7 +2879,7 @@ function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
             <input
               style={styles.aiInput}
               value={aiDraft}
-              placeholder="ONE PROMPT FOR EVERY QUESTION — e.g. make everything harder"
+              placeholder="ONE PROMPT FOR EVERY QUESTION"
               onChange={(event) => setAiDraft(event.target.value)}
             />
             <button style={styles.aiApply} disabled={aiPending || !aiDraft.trim()} onClick={() => runAiEdit('ALL')}>
@@ -2376,7 +3013,7 @@ function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
                     <input
                       style={styles.aiInput}
                       value={aiDraft}
-                      placeholder="AI EDIT PROMPT — e.g. make this harder / add a trick choice / rewrite about WWI"
+                      placeholder="AI EDIT PROMPT"
                       onChange={(event) => setAiDraft(event.target.value)}
                       onKeyDown={(event) => { if (event.key === 'Enter' && !aiPending) runAiEdit({ si: item.sectionIndex, ii: item.itemIndex }); }}
                     />
@@ -2956,6 +3593,26 @@ const styles = {
     letterSpacing: '2px',
     textShadow: '0 0 10px rgba(57, 255, 20, 0.4)'
   },
+  hubIcon: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '52px',
+    marginBottom: '2px',
+    opacity: 0.92,
+    transition: 'opacity 120ms ease'
+  },
+  hubIconHover: {
+    opacity: 1
+  },
+  hubIconSvgHover: {
+    filter: 'brightness(1.25) drop-shadow(0 0 6px rgba(57, 255, 20, 0.9)) drop-shadow(0 0 14px rgba(57, 255, 20, 0.45))'
+  },
+  hubCardHover: {
+    borderColor: '#39FF14',
+    backgroundColor: '#171b17',
+    boxShadow: '0 0 14px rgba(57, 255, 20, 0.18)'
+  },
   hubBadge: {
     position: 'absolute',
     top: '12px',
@@ -3196,7 +3853,9 @@ const styles = {
     letterSpacing: '0.5px',
     color: '#888',
     backgroundColor: '#111',
-    border: '1px solid #2b2b2b',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: '#2b2b2b',
     borderRadius: '999px',
     padding: '5px 9px',
     cursor: 'pointer'
@@ -4608,5 +5267,346 @@ const styles = {
     fontWeight: 'bold',
     fontSize: '0.66rem',
     letterSpacing: '2px'
+  },
+
+  // --- HANDOUT / DOC zero-scroll workspace ---
+  tabLocked: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    fontFamily: '"Courier New", Courier, monospace',
+    backgroundColor: '#101010',
+    overflow: 'hidden'
+  },
+  handoutHeader: {
+    flexShrink: 0,
+    zIndex: 3,
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '10px',
+    padding: '10px 14px',
+    backgroundColor: '#131313',
+    borderBottom: '2px solid #39FF14'
+  },
+  handoutHeaderField: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '7px',
+    minWidth: 0
+  },
+  handoutHeaderLabel: {
+    color: '#6f7f6f',
+    fontSize: '0.56rem',
+    letterSpacing: '1.5px',
+    whiteSpace: 'nowrap'
+  },
+  handoutHeaderSelect: {
+    fontFamily: 'inherit',
+    fontSize: '0.68rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    color: '#39FF14',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #2f6f2f',
+    borderRadius: '5px',
+    padding: '7px 8px',
+    outline: 'none',
+    cursor: 'pointer',
+    maxWidth: '260px',
+    minWidth: '150px'
+  },
+  handoutHeaderInput: {
+    flex: '1 1 180px',
+    minWidth: '120px',
+    boxSizing: 'border-box',
+    fontFamily: 'inherit',
+    fontSize: '0.72rem',
+    color: '#f5f1dd',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #39FF14',
+    borderRadius: '5px',
+    padding: '7px 9px',
+    outline: 'none'
+  },
+  handoutHeaderMeta: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '7px',
+    marginLeft: 'auto',
+    minWidth: 0
+  },
+  handoutWorkspace: {
+    flex: 1,
+    minHeight: 0,
+    minWidth: 0,
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 3fr) minmax(320px, 2fr)',
+    gap: '12px',
+    padding: '12px',
+    overflow: 'hidden',
+    alignItems: 'stretch'
+  },
+  handoutLeft: {
+    minWidth: 0,
+    minHeight: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+    overflow: 'hidden'
+  },
+  handoutStatusStack: {
+    flexShrink: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '5px'
+  },
+  handoutTabBar: {
+    flexShrink: 0,
+    display: 'flex',
+    gap: '6px',
+    flexWrap: 'wrap'
+  },
+  handoutTab: {
+    flex: '1 1 120px',
+    fontFamily: 'inherit',
+    fontSize: '0.64rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.2px',
+    color: '#7f8f7f',
+    backgroundColor: '#121212',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: '#2b2b2b',
+    borderRadius: '6px',
+    padding: '9px 10px',
+    cursor: 'pointer',
+    textAlign: 'center',
+    whiteSpace: 'nowrap'
+  },
+  handoutTabActive: {
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    borderColor: '#39FF14',
+    boxShadow: '0 0 10px rgba(57, 255, 20, 0.28)'
+  },
+  handoutPane: {
+    flex: 1,
+    minHeight: 0,
+    overflowY: 'auto',
+    backgroundColor: '#131313',
+    border: '1px solid #252525',
+    borderRadius: '8px',
+    padding: '14px'
+  },
+  handoutPaneHead: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '2px',
+    marginBottom: '2px'
+  },
+  handoutDivider: {
+    height: '1px',
+    backgroundColor: '#252525',
+    margin: '12px 0 2px'
+  },
+  handoutCounterList: {
+    marginTop: '8px'
+  },
+  handoutToggleRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '6px',
+    marginTop: '2px'
+  },
+  handoutSidebar: {
+    minWidth: 0,
+    minHeight: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+    overflow: 'hidden'
+  },
+  handoutSidebarScroll: {
+    flex: '1 1 auto',
+    minHeight: 0,
+    overflowY: 'auto',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px'
+  },
+  handoutSideCard: {
+    flexShrink: 0,
+    backgroundColor: '#131313',
+    border: '1px solid #252525',
+    borderRadius: '8px',
+    padding: '12px'
+  },
+  handoutTelemetryGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+    gap: '5px',
+    marginTop: '8px'
+  },
+  budgetTrack: {
+    marginTop: '6px',
+    height: '6px',
+    borderRadius: '999px',
+    backgroundColor: '#1a1a12',
+    border: '1px solid #3a3a26',
+    overflow: 'hidden'
+  },
+  budgetFill: {
+    height: '100%',
+    transition: 'width 0.25s ease'
+  },
+  aiDraftTextarea: {
+    width: '100%',
+    boxSizing: 'border-box',
+    minHeight: '92px',
+    resize: 'vertical',
+    fontFamily: 'inherit',
+    fontSize: '0.7rem',
+    lineHeight: 1.5,
+    color: '#f5f1dd',
+    backgroundColor: '#0d0d0d',
+    border: '1px solid #2f6f2f',
+    borderRadius: '6px',
+    padding: '9px 10px',
+    outline: 'none'
+  },
+  aiDraftActionGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+    gap: '7px',
+    marginTop: '10px'
+  },
+  aiDraftAction: {
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px',
+    color: '#9acb92',
+    backgroundColor: '#12140f',
+    border: '1px solid #2b3524',
+    borderRadius: '6px',
+    padding: '9px 8px',
+    cursor: 'pointer',
+    textAlign: 'center'
+  },
+  aiDraftActionPrimary: {
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    borderColor: '#39FF14',
+    boxShadow: '0 3px #24a10e'
+  },
+  aiDraftStatus: {
+    marginTop: '8px',
+    color: '#f6d365',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    border: '1px solid #7a5f1d',
+    borderRadius: '5px',
+    padding: '6px 8px',
+    backgroundColor: '#1a1608'
+  },
+  aiDraftPreview: {
+    marginTop: '12px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '7px'
+  },
+  aiDraftPreviewBody: {
+    minHeight: '130px',
+    maxHeight: '300px',
+    overflowY: 'auto',
+    border: '1px dashed #2b2b2b',
+    borderRadius: '6px',
+    backgroundColor: '#0d0d0d',
+    padding: '9px'
+  },
+  aiDraftPreviewInner: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '9px'
+  },
+  aiDraftPreviewTitleRow: {
+    display: 'flex',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: '8px'
+  },
+  aiDraftPreviewTitle: {
+    color: '#f5f1dd',
+    fontSize: '0.74rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px'
+  },
+  aiDraftPreviewPoints: {
+    color: '#39FF14',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    whiteSpace: 'nowrap'
+  },
+  aiDraftPreviewSection: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px'
+  },
+  aiDraftPreviewSectionTitle: {
+    color: '#00FFFF',
+    fontSize: '0.6rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    borderBottom: '1px solid #1f2f2f',
+    paddingBottom: '3px'
+  },
+  aiDraftPreviewItem: {
+    display: 'flex',
+    alignItems: 'baseline',
+    gap: '6px',
+    fontSize: '0.62rem',
+    lineHeight: 1.45,
+    color: '#b8c4b8'
+  },
+  aiDraftPreviewNumber: {
+    color: '#39FF14',
+    flex: '0 0 auto',
+    fontWeight: 'bold'
+  },
+  aiDraftPreviewText: {
+    flex: '1 1 auto',
+    minWidth: 0,
+    overflowWrap: 'break-word'
+  },
+  aiDraftPreviewMeta: {
+    flex: '0 0 auto',
+    color: '#7f8f7f',
+    fontSize: '0.52rem',
+    letterSpacing: '0.5px',
+    whiteSpace: 'nowrap'
+  },
+  handoutActionRow: {
+    display: 'flex',
+    flexWrap: 'nowrap',
+    gap: '5px',
+    marginTop: '8px'
+  },
+  handoutActionButton: {
+    flex: '1 1 auto',
+    fontSize: '0.58rem',
+    letterSpacing: '0.4px',
+    padding: '8px 7px',
+    whiteSpace: 'nowrap'
+  },
+  handoutActionGhost: {
+    flex: '0 0 auto',
+    fontSize: '0.58rem',
+    letterSpacing: '0.4px',
+    padding: '8px 9px',
+    whiteSpace: 'nowrap'
   }
 };

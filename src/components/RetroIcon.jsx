@@ -237,3 +237,111 @@ export default function RetroIcon({ kind, size = 28 }) {
 
   return <PixelCanvas size={size}>{icons[kind] || icons.book}</PixelCanvas>;
 }
+
+// Retro phosphor-line SVG icons for the STUDIO material foundry launcher cards.
+// Neon-green (#39FF14) strokes on black with a soft CRT glow.
+const FOUNDRY_ALIASES = {
+  doc: 'doc', handout: 'doc',
+  quiz: 'quiz', test: 'quiz',
+  hw: 'hw', homework: 'hw',
+  slides: 'slides', slide: 'slides',
+  library: 'library', lib: 'library', saved: 'library'
+};
+
+export function RetroStudioIcon({ kind = 'doc', size = 52, style, title }) {
+  const neon = '#39FF14';
+  const key = FOUNDRY_ALIASES[String(kind || '').toLowerCase()] || 'doc';
+  const glow = 'drop-shadow(0 0 3px rgba(57, 255, 20, 0.75)) drop-shadow(0 0 8px rgba(57, 255, 20, 0.3))';
+  const strokeProps = {
+    fill: 'none',
+    stroke: neon,
+    strokeWidth: 3,
+    strokeLinecap: 'square',
+    strokeLinejoin: 'miter'
+  };
+
+  const art = {
+    // worksheet page with folded top-right corner and crisp text lines
+    doc: (
+      <g {...strokeProps}>
+        <path d="M16 8 H40 L50 18 V56 H16 Z" />
+        <path d="M40 8 V18 H50" />
+        <path d="M23 28 H43" />
+        <path d="M23 35 H43" />
+        <path d="M23 42 H43" />
+        <path d="M23 49 H35" />
+      </g>
+    ),
+    // clipboard test sheet with answer bubbles and an angled pencil
+    quiz: (
+      <g {...strokeProps}>
+        <path d="M16 12 H48 V56 H16 Z" />
+        <path d="M25 8 H39 V16 H25 Z" />
+        <path d="M21 24 H25 V28 H21 Z" />
+        <path d="M32 26 H42" />
+        <circle cx="23" cy="36" r="2.5" />
+        <path d="M32 36 H40" />
+        <circle cx="23" cy="46" r="2.5" />
+        <path d="M32 46 H37" />
+        <path d="M45 56 L47 48 L57 38 L61 42 L51 52 Z" fill="#0A0A0A" />
+      </g>
+    ),
+    // spiral-bound notebook with a bookmark ribbon
+    hw: (
+      <g {...strokeProps}>
+        <path d="M20 10 H48 V56 H20 Z" />
+        <path d="M14 16 H26" />
+        <path d="M14 24 H26" />
+        <path d="M14 32 H26" />
+        <path d="M14 40 H26" />
+        <path d="M14 48 H26" />
+        <path d="M27 22 H42" />
+        <path d="M27 29 H42" />
+        <path d="M27 36 H38" />
+        <path d="M41 10 H47 V24 L44 21 L41 24 Z" fill="#0A0A0A" />
+      </g>
+    ),
+    // classroom projector screen with simple geometric chart shapes
+    slides: (
+      <g {...strokeProps}>
+        <path d="M8 8 H56" />
+        <path d="M12 14 H52 V42 H12 Z" />
+        <path d="M32 42 V54" />
+        <path d="M32 54 L22 60" />
+        <path d="M32 54 L42 60" />
+        <path d="M19 37 V28" />
+        <path d="M26 37 V22" />
+        <path d="M33 37 V31" />
+        <path d="M17 37 H35" />
+        <circle cx="43" cy="25" r="5" />
+        <path d="M43 25 L43 20" />
+        <path d="M43 25 L47 27" />
+      </g>
+    ),
+    // stack of 3.5-inch floppy disks
+    library: (
+      <g {...strokeProps}>
+        <path d="M22 6 H48 L60 18 V44 H22 Z" opacity="0.55" />
+        <path d="M8 18 H38 L50 30 V58 H8 Z" fill="#0A0A0A" />
+        <path d="M16 18 V28 H32 V18" />
+        <path d="M24 22 H28" />
+        <rect x="15" y="37" width="24" height="13" />
+      </g>
+    )
+  };
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      role={title ? 'img' : undefined}
+      aria-label={title || undefined}
+      aria-hidden={title ? undefined : 'true'}
+      style={{ display: 'block', flex: '0 0 auto', filter: glow, ...style }}
+    >
+      {title ? <title>{title}</title> : null}
+      {art[key] || art.doc}
+    </svg>
+  );
+}
