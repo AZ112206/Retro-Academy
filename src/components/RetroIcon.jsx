@@ -245,6 +245,7 @@ const FOUNDRY_ALIASES = {
   quiz: 'quiz', test: 'quiz',
   hw: 'hw', homework: 'hw',
   slides: 'slides', slide: 'slides',
+  textbook: 'textbook', text: 'textbook',
   library: 'library', lib: 'library', saved: 'library'
 };
 
@@ -316,6 +317,23 @@ export function RetroStudioIcon({ kind = 'doc', size = 52, style, title }) {
         <circle cx="43" cy="25" r="5" />
         <path d="M43 25 L43 20" />
         <path d="M43 25 L47 27" />
+      </g>
+    ),
+    // open hardcover textbook: thick spine, angled pages, notes + chart + ribbon
+    textbook: (
+      <g {...strokeProps}>
+        <path d="M8 14 L28 18 V53 L8 48 Z" />
+        <path d="M36 18 L56 14 V48 L36 53 Z" />
+        <path d="M28 15 H36 V56 H28 Z" fill="#0A0A0A" />
+        <path d="M13 26 H24" />
+        <path d="M13 32 H24" />
+        <path d="M13 38 H24" />
+        <path d="M13 44 H20" />
+        <path d="M40 24 H52 V41 H40 Z" />
+        <path d="M43 37 V33" />
+        <path d="M46 37 V28" />
+        <path d="M49 37 V31" />
+        <path d="M32 56 V62 L34 59 L36 62 V56" opacity="0.6" />
       </g>
     ),
     // stack of 3.5-inch floppy disks

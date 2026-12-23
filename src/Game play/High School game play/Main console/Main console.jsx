@@ -1511,21 +1511,28 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
             <VitalBar label="DEPT %" value={stats.deptTrust} color={CB_PALETTE.dept} />
             <div style={{ ...styles.budgetChip, borderColor: CB_PALETTE.warn }}>{`BUDGET ${stats.budget}`}</div>
 
-            {/* LIVE CLOCK SPEED — top-right cluster, beside the vitals */}
+          </div>
+        </div>
+
+        {/* TOP-RIGHT CONTROLS — pinned once in the corner of RETRO-OS so every
+            section shows the same speed order (PAUSE · 1x · 2x) and the same
+            3-dots menu button in the same spot/size. 2x always sits right of 1x. */}
+        <div style={styles.statusMenuDock}>
+          <div style={styles.speedGroup}>
             {[['⏸', 'PAUSE'], ['1x', 1], ['2x', 2]].map(([label, value]) => (
               <button
                 key={label}
+                type="button"
                 style={{ ...styles.speedButton, ...(speed === value ? styles.speedActive : {}) }}
                 onClick={() => setSpeed(value)}
+                aria-pressed={speed === value}
                 title={value === 'PAUSE' ? 'FREEZE THE LIVE CLOCK (READ EMAILS, BUILD IN STUDIO)' : 'LIVE CLOCK SPEED'}
               >
                 {label}
               </button>
             ))}
-
-            {/* 3-DOTS MENU — top right of the class indicator bar */}
-            <GameMenu inline onSave={onSave} onExit={onExit} hasUnsavedChanges={hasUnsavedChanges} />
           </div>
+          <GameMenu inline onSave={onSave} onExit={onExit} hasUnsavedChanges={hasUnsavedChanges} />
         </div>
 
         <div style={styles.body}>
@@ -1911,6 +1918,7 @@ const styles = {
     overflow: 'hidden'
   },
   osFrame: {
+    position: 'relative',
     width: '100%',
     maxWidth: '1280px',
     height: '100%',
@@ -1927,9 +1935,27 @@ const styles = {
     alignItems: 'center',
     gap: '14px',
     flexWrap: 'wrap',
-    padding: '10px 14px',
+    padding: '10px 196px 10px 14px',
     backgroundColor: '#161616',
     borderBottom: '2px solid #39FF14'
+  },
+  statusMenuDock: {
+    position: 'absolute',
+    top: '10px',
+    right: '14px',
+    zIndex: 6,
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    flexWrap: 'nowrap',
+    flexShrink: 0
+  },
+  speedGroup: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '5px',
+    flexWrap: 'nowrap',
+    flexShrink: 0
   },
   statusCluster: {
     display: 'flex',
@@ -2005,15 +2031,22 @@ const styles = {
     letterSpacing: '1px'
   },
   speedButton: {
+    boxSizing: 'border-box',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '36px',
+    height: '32px',
+    padding: 0,
+    flexShrink: 0,
     fontFamily: 'inherit',
-    fontSize: '0.62rem',
+    fontSize: '0.66rem',
     fontWeight: 'bold',
     letterSpacing: '1px',
     color: '#9acb92',
     backgroundColor: '#0f130f',
     border: '1px solid #2b2b2b',
     borderRadius: '5px',
-    padding: '5px 9px',
     cursor: 'pointer'
   },
   speedActive: { color: '#0c0c0c', backgroundColor: '#39FF14', border: 'none' },

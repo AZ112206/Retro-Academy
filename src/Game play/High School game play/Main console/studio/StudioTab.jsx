@@ -98,10 +98,20 @@ const TOOLS = {
       { id: 'clipart', label: 'CLIP-ART OVERLOAD SLIDE', specPatch: { slideCount: 10, propStyle: 'clipart', textAllowed: 'caption', transitionChaos: 'starwipe' } },
       { id: 'chaos', label: 'PURE MEME / CHAOS SLIDES', specPatch: { slideCount: 15, propStyle: 'chaos', textAllowed: 'none', transitionChaos: 'neon', printHandout: true } }
     ]
+  },
+  textbook: {
+    box: '[TXT]',
+    icon: 'textbook',
+    label: 'TEXTBOOK',
+    sub: 'Units · Chapters · Reference Charts',
+    kind: 'textbook',
+    specTool: false,
+    pushDefaultCategory: null, // placeholder shell — not wired to a builder yet
+    presets: []
   }
 };
 
-const TOOL_ORDER = ['handout', 'quiz', 'hw', 'slides'];
+const TOOL_ORDER = ['handout', 'quiz', 'hw', 'slides', 'textbook'];
 
 // Subjects that get a real lab bench (and therefore the LAB SHEET archetype).
 // QUIZ/TEST tool — PAPER KIND selector (coarse level above the presets).
@@ -627,7 +637,7 @@ export default function StudioTab({
         </div>
       ) : (
         <div style={styles.topBar}>
-          {activeTool ? (
+          {activeTool && activeTool.kind !== 'textbook' ? (
             <button style={styles.backButton} onClick={() => { setPreview(null); setView('hub'); }}>&larr; BACK TO STUDIO</button>
           ) : (
             <span style={styles.hubTitle}>STUDIO <span style={styles.hubVersion}>&mdash; MATERIAL FOUNDRY</span></span>
@@ -954,17 +964,35 @@ function ToolWorkspace({
   onCommitEdit,
   schoolType
 }) {
-  // LAB SHEET (preset + archetype) rides only on science courses.
-  const isScienceSubject = isInScienceCourse(String(subjectKey));
-  const visiblePresets = tool.kind === 'handout'
-    ? tool.presets.filter((preset) => preset.id !== 'lab' || isScienceSubject)
-    : tool.presets;
-
   const [previewOpen, setPreviewOpen] = useState(false);
 
   // SECTION ORDER (quiz): the paper's parts as a drag list. Reordering
   // patches spec.sectionOrder — the spec builder lays parts out in that order.
   const [sectionDragIndex, setSectionDragIndex] = useState(null);
+
+  // TEXTBOOK — clean placeholder shell. No builder, curriculum data, or
+  // agent wiring yet; just the launcher entry and a way back to the hub.
+  if (tool.kind === 'textbook') {
+    return (
+      <div style={styles.textbookShell}>
+        <div style={styles.textbookShellCard}>
+          <RetroStudioIcon kind="textbook" size={56} />
+          <div style={styles.textbookShellTitle}>{tool.label}</div>
+          <div style={styles.textbookShellSub}>{tool.sub}</div>
+          <div style={styles.textbookShellNote}>EMPTY SHELL — BUILDER NOT WIRED YET</div>
+          <button type="button" style={styles.backButton} onClick={onBackToHub}>
+            &larr; BACK TO STUDIO
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // LAB SHEET (preset + archetype) rides only on science courses.
+  const isScienceSubject = isInScienceCourse(String(subjectKey));
+  const visiblePresets = tool.kind === 'handout'
+    ? tool.presets.filter((preset) => preset.id !== 'lab' || isScienceSubject)
+    : tool.presets;
 
   if (tool.kind === 'handout') {
     return (
@@ -3568,7 +3596,7 @@ const styles = {
   },
   hubGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(215px, 1fr))',
+    gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
     gap: '12px'
   },
   hubCard: {
@@ -3582,7 +3610,9 @@ const styles = {
     padding: '16px',
     minHeight: '118px',
     borderRadius: '10px',
-    border: '1px solid #2b2b2b',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: '#2b2b2b',
     backgroundColor: '#141414',
     cursor: 'pointer'
   },
@@ -5608,5 +5638,43 @@ const styles = {
     letterSpacing: '0.4px',
     padding: '8px 9px',
     whiteSpace: 'nowrap'
+  },
+
+  // --- TEXTBOOK placeholder shell ---
+  textbookShell: {
+    flex: 1,
+    minHeight: 0,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '28px 16px'
+  },
+  textbookShellCard: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '8px',
+    padding: '30px 34px',
+    borderRadius: '10px',
+    border: '1px dashed #2b2b2b',
+    backgroundColor: '#131313',
+    textAlign: 'center'
+  },
+  textbookShellTitle: {
+    color: '#f5f1dd',
+    fontWeight: 'bold',
+    fontSize: '0.9rem',
+    letterSpacing: '2px'
+  },
+  textbookShellSub: {
+    color: '#5e6e5e',
+    fontSize: '0.62rem',
+    letterSpacing: '0.5px'
+  },
+  textbookShellNote: {
+    marginTop: '4px',
+    color: '#6f7f6f',
+    fontSize: '0.58rem',
+    letterSpacing: '1.5px'
   }
 };

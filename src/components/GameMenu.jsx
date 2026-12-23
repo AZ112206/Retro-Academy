@@ -94,41 +94,36 @@ export default function GameMenu({ onSave, onExit, hasUnsavedChanges = false, in
   );
 }
 
+// Shared button metrics so every 3-dots menu button is the exact same size
+// whether it is docked in the status bar or fixed to a screen corner.
+const dotsButtonBase = {
+  boxSizing: 'border-box',
+  display: 'flex',
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '4px',
+  width: '44px',
+  height: '32px',
+  padding: 0,
+  backgroundColor: '#12140f',
+  border: '1px solid #2b3524',
+  borderRadius: '6px',
+  cursor: 'pointer',
+  flexShrink: 0,
+  boxShadow: '0 0 8px rgba(57, 255, 20, 0.12)'
+};
+
 const styles = {
   dotsButtonInline: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '4px',
-    width: '44px',
-    height: '30px',
-    padding: 0,
-    backgroundColor: '#12140f',
-    border: '1px solid #2b3524',
-    borderRadius: '6px',
-    cursor: 'pointer',
-    flexShrink: 0,
-    boxShadow: '0 0 8px rgba(57, 255, 20, 0.12)'
+    ...dotsButtonBase
   },
   dotsButton: {
+    ...dotsButtonBase,
     position: 'fixed',
     top: '14px',
     right: '14px',
-    zIndex: 180,
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '4px',
-    width: '44px',
-    height: '34px',
-    padding: 0,
-    backgroundColor: '#12140f',
-    border: '1px solid #2b3524',
-    borderRadius: '6px',
-    cursor: 'pointer',
-    boxShadow: '0 0 8px rgba(57, 255, 20, 0.12)'
+    zIndex: 180
   },
   dot: {
     width: '5px',
