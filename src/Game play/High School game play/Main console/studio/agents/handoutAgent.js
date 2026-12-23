@@ -57,19 +57,19 @@ export const FALLBACK_QUOTE = {
 
 export const FORMULA_BOX = {
   math: [
-    'PYTHAGOREAN THEOREM:  a² + b² = c²',
-    'QUADRATIC FORMULA:    x = ( -b ± √(b² - 4ac) ) / 2a',
-    'SLOPE:                m = (y₂ - y₁) / (x₂ - x₁)'
+    'PYTHAGOREAN THEOREM:  $a^2 + b^2 = c^2$',
+    'QUADRATIC FORMULA:    $x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$',
+    'SLOPE:                $m = \\dfrac{y_2 - y_1}{x_2 - x_1}$'
   ],
   chemistry: [
-    'MOLARITY:             M = mol solute / L solution',
-    'DENSITY:              ρ = mass / volume',
-    'AVOGADRO:             1 mol = 6.022 × 10²³ particles'
+    'MOLARITY:             $M = \\dfrac{\\text{mol solute}}{\\text{L solution}}$',
+    'DENSITY:              $\\rho = \\dfrac{m}{V}$',
+    'AVOGADRO:             $1\\ \\text{mol} = 6.022 \\times 10^{23}\\ \\text{particles}$'
   ],
   physics: [
-    'NEWTON Ⅱ LAW:         F = m · a',
-    'KINEMATICS:           v = v₀ + a·t     d = v₀t + ½at²',
-    'WORK & ENERGY:        W = F · d        KE = ½mv²'
+    'NEWTON Ⅱ LAW:         $F_{\\text{net}} = m a$',
+    'KINEMATICS:           $v = v_0 + a t \\qquad d = v_0 t + \\tfrac{1}{2} a t^2$',
+    'WORK & ENERGY:        $W = F d \\qquad KE = \\tfrac{1}{2} m v^2$'
   ]
 };
 

@@ -1,0 +1,1615 @@
+{
+  "id": "physics-honors",
+  "subject": "physics",
+  "title": "Physics [Honors]",
+  "shortTitle": "PHYSICS",
+  "tagline": "Motion, Forces, Energy, Waves, Fields & the Quantum World",
+  "edition": "PILOT EDITION · RETRO-OS TEXTBOOK",
+  "gradeBand": "High School · Honors",
+  "units": [
+    {
+      "id": "unit-1",
+      "unitNumber": 1,
+      "title": "Kinematics & Motion",
+      "summary": "Describe motion with words, graphs, vectors, and equations — from a rolling cart to a projectile in flight.",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "chapterNumber": 1,
+          "title": "1D Motion",
+          "pageRange": "4–25",
+          "sections": [
+            {
+              "id": "sec-1-1",
+              "sectionNumber": "1.1",
+              "title": "Position, Distance, Speed & Velocity",
+              "pages": "4–12",
+              "keyFacts": [
+                "Distance is the total ground covered; displacement is the straight-line change from start to finish with a direction.",
+                "Speed measures how fast distance is covered; velocity measures how fast displacement changes and includes direction.",
+                "Acceleration describes how quickly velocity changes, including speeding up, slowing down, or turning.",
+                "On a position–time graph the slope gives velocity; on a velocity–time graph the slope gives acceleration and the area under the line gives displacement."
+              ],
+              "vocab": [
+                {
+                  "term": "Position",
+                  "definition": "Where an object is located relative to a chosen origin, including direction."
+                },
+                {
+                  "term": "Displacement",
+                  "definition": "The straight-line change in position from start to finish; it has magnitude and direction."
+                },
+                {
+                  "term": "Velocity",
+                  "definition": "Displacement per unit time (v = Δx / Δt); it is a vector, so sign shows direction."
+                },
+                {
+                  "term": "Acceleration",
+                  "definition": "The rate at which velocity changes (a = Δv / Δt), measured in m/s²."
+                }
+              ],
+              "figureIds": [
+                "position-time-graph",
+                "velocity-time-graph"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-1-1-speed",
+                  "name": "Average Speed",
+                  "equation": "v = d ÷ t",
+                  "latex": "v = \\dfrac{d}{t}",
+                  "variables": "v = average speed (m/s), d = total distance traveled (m), t = elapsed time (s)"
+                },
+                {
+                  "id": "form-phys-1-1-velocity",
+                  "name": "Average Velocity",
+                  "equation": "v = Δx ÷ Δt",
+                  "latex": "v = \\dfrac{\\Delta x}{\\Delta t}",
+                  "variables": "v = average velocity (m/s), Δx = displacement (m), Δt = elapsed time (s)"
+                },
+                {
+                  "id": "form-phys-1-1-accel",
+                  "name": "Average Acceleration",
+                  "equation": "a = Δv ÷ Δt",
+                  "latex": "a = \\dfrac{\\Delta v}{\\Delta t}",
+                  "variables": "a = acceleration (m/s²), Δv = change in velocity (m/s), Δt = elapsed time (s)"
+                }
+              ]
+            },
+            {
+              "id": "sec-1-2",
+              "sectionNumber": "1.2",
+              "title": "Kinematic Equations & Free Fall",
+              "pages": "13–25",
+              "keyFacts": [
+                "The kinematic equations apply when acceleration stays constant in both size and direction.",
+                "They connect initial velocity, final velocity, acceleration, time, and displacement so you can solve for whichever quantity is missing.",
+                "An object in free fall moves under gravity alone, accelerating downward at about 9.8 m/s² near Earth’s surface.",
+                "Ignoring air resistance, all objects fall at the same rate regardless of mass."
+              ],
+              "vocab": [
+                {
+                  "term": "Free fall",
+                  "definition": "Motion under gravity alone, with air resistance ignored."
+                },
+                {
+                  "term": "Acceleration due to gravity (g)",
+                  "definition": "About 9.8 m/s² downward near Earth's surface."
+                },
+                {
+                  "term": "Initial velocity (v₀)",
+                  "definition": "The velocity of an object at the moment timing starts (t = 0)."
+                },
+                {
+                  "term": "Constant acceleration",
+                  "definition": "Acceleration that stays the same in size and direction, so the kinematic equations apply."
+                }
+              ],
+              "figureIds": [
+                "velocity-time-graph"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-1-2-vel",
+                  "name": "Velocity–Time",
+                  "equation": "v = v₀ + a × t",
+                  "latex": "v = v_0 + a t",
+                  "variables": "v = final velocity (m/s), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)"
+                },
+                {
+                  "id": "form-phys-1-2-disp",
+                  "name": "Displacement–Time",
+                  "equation": "Δx = v₀ × t + ½ × a × t²",
+                  "latex": "\\Delta x = v_0 t + \\tfrac{1}{2} a t^2",
+                  "variables": "Δx = displacement (m), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)"
+                },
+                {
+                  "id": "form-phys-1-2-shortcut",
+                  "name": "Time-Free Velocity",
+                  "equation": "v² = v₀² + 2 × a × Δx",
+                  "latex": "v^2 = v_0^2 + 2 a \\Delta x",
+                  "variables": "v = final velocity (m/s), v₀ = initial velocity (m/s), a = acceleration (m/s²), Δx = displacement (m)"
+                },
+                {
+                  "id": "form-phys-1-2-freefall",
+                  "name": "Free-Fall Acceleration",
+                  "equation": "g ≈ 9.8 m/s² downward",
+                  "latex": "g \\approx 9.8\\ \\mathrm{m/s^2}\\ \\text{(downward)}",
+                  "variables": "g = acceleration due to gravity (m/s²) — same for all masses near Earth"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-2",
+          "chapterNumber": 2,
+          "title": "2D Motion & Vectors",
+          "pageRange": "26–45",
+          "sections": [
+            {
+              "id": "sec-2-1",
+              "sectionNumber": "2.1",
+              "title": "Vectors & Vector Components",
+              "pages": "26–34",
+              "keyFacts": [
+                "A vector has both magnitude and direction, while a scalar has magnitude only.",
+                "Any vector can be split into perpendicular x- and y-components that act independently.",
+                "Components can be recombined to recover the vector’s magnitude and direction angle.",
+                "Vectors add tip-to-tail; the resultant is the single vector with the same total effect as all the originals combined."
+              ],
+              "vocab": [
+                {
+                  "term": "Vector",
+                  "definition": "A quantity with both magnitude (size) and direction."
+                },
+                {
+                  "term": "Scalar",
+                  "definition": "A quantity with magnitude only, such as time, mass, or temperature."
+                },
+                {
+                  "term": "Component",
+                  "definition": "The part of a vector along one axis (x or y)."
+                },
+                {
+                  "term": "Resultant",
+                  "definition": "The single vector sum of two or more vectors."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-2-1-comp",
+                  "name": "Vector Components",
+                  "equation": "vₓ = v × cos θ   ·   v_y = v × sin θ",
+                  "latex": "v_x = v \\cos\\theta \\qquad v_y = v \\sin\\theta",
+                  "variables": "v = vector magnitude (m/s or m), θ = angle from +x-axis (°), vₓ = x-component, v_y = y-component"
+                },
+                {
+                  "id": "form-phys-2-1-mag",
+                  "name": "Vector Magnitude",
+                  "equation": "v = √(vₓ² + v_y²)",
+                  "latex": "v = \\sqrt{v_x^2 + v_y^2}",
+                  "variables": "v = magnitude (m/s or m), vₓ = x-component, v_y = y-component"
+                },
+                {
+                  "id": "form-phys-2-1-angle",
+                  "name": "Vector Direction",
+                  "equation": "θ = tan⁻¹(v_y ÷ vₓ)",
+                  "latex": "\\theta = \\tan^{-1}\\!\\left(\\dfrac{v_y}{v_x}\\right)",
+                  "variables": "θ = angle from +x-axis (°), v_y = y-component, vₓ = x-component"
+                }
+              ]
+            },
+            {
+              "id": "sec-2-2",
+              "sectionNumber": "2.2",
+              "title": "Projectile Motion & Relative Velocity",
+              "pages": "35–45",
+              "keyFacts": [
+                "Projectile motion separates into independent horizontal and vertical motions: horizontal velocity stays constant while gravity accelerates the vertical motion downward.",
+                "At the highest point of a projectile’s arc, its vertical velocity is zero, but it still moves horizontally.",
+                "The path of a projectile is a parabola when air resistance is ignored.",
+                "Relative velocity depends on the observer’s frame: subtract the observer’s velocity to find what they measure."
+              ],
+              "vocab": [
+                {
+                  "term": "Projectile",
+                  "definition": "An object launched into the air that then moves under gravity alone."
+                },
+                {
+                  "term": "Trajectory",
+                  "definition": "The curved path a projectile follows through space."
+                },
+                {
+                  "term": "Range",
+                  "definition": "The horizontal distance a projectile travels before returning to its launch height."
+                },
+                {
+                  "term": "Relative velocity",
+                  "definition": "The velocity of one object as measured from another moving object's frame of reference."
+                }
+              ],
+              "figureIds": [
+                "projectile-motion"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-2-2-horiz",
+                  "name": "Horizontal Position",
+                  "equation": "x = vₓ × t",
+                  "latex": "x = v_x t",
+                  "variables": "x = horizontal displacement (m), vₓ = horizontal velocity (m/s), t = time in flight (s)"
+                },
+                {
+                  "id": "form-phys-2-2-flight",
+                  "name": "Time of Flight (level ground)",
+                  "equation": "t = 2 × v₀ × sin θ ÷ g",
+                  "latex": "t = \\dfrac{2 v_0 \\sin\\theta}{g}",
+                  "variables": "t = total flight time (s), v₀ = launch speed (m/s), θ = launch angle (°), g = gravitational acceleration (m/s²)"
+                },
+                {
+                  "id": "form-phys-2-2-range",
+                  "name": "Range (level ground)",
+                  "equation": "R = v₀² × sin(2θ) ÷ g",
+                  "latex": "R = \\dfrac{v_0^2 \\sin(2\\theta)}{g}",
+                  "variables": "R = horizontal range (m), v₀ = launch speed (m/s), θ = launch angle (°), g = gravitational acceleration (m/s²)"
+                },
+                {
+                  "id": "form-phys-2-2-rel",
+                  "name": "Relative Velocity",
+                  "equation": "v_A rel B = v_A − v_B",
+                  "latex": "v_{A\\,\\text{rel}\\,B} = v_A - v_B",
+                  "variables": "v_A = velocity of object A (m/s), v_B = velocity of observer B (m/s), result = relative velocity (m/s)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "unitNumber": 2,
+      "title": "Forces & Newton's Laws",
+      "summary": "Explain why motion changes: free-body diagrams, Newton's three laws, friction, inclines, and circular motion.",
+      "chapters": [
+        {
+          "id": "ch-3",
+          "chapterNumber": 3,
+          "title": "Forces & Free-Body Diagrams",
+          "pageRange": "48–69",
+          "sections": [
+            {
+              "id": "sec-3-1",
+              "sectionNumber": "3.1",
+              "title": "Types of Forces & Free-Body Diagrams",
+              "pages": "48–57",
+              "keyFacts": [
+                "A force is a push or pull measured in newtons; one newton accelerates one kilogram at one meter per second squared.",
+                "Weight depends on gravity, but mass is the amount of matter and never changes with location.",
+                "The normal force pushes perpendicular to a surface, and friction always opposes sliding between surfaces in contact.",
+                "A free-body diagram shows every force acting on one object as labeled arrows starting from a single dot."
+              ],
+              "vocab": [
+                {
+                  "term": "Force",
+                  "definition": "A push or pull on an object, measured in newtons (N)."
+                },
+                {
+                  "term": "Net force",
+                  "definition": "The vector sum of all forces acting on an object."
+                },
+                {
+                  "term": "Normal force",
+                  "definition": "The perpendicular support force a surface pushes back with."
+                },
+                {
+                  "term": "Friction",
+                  "definition": "A force opposing sliding between two surfaces in contact."
+                },
+                {
+                  "term": "Free-body diagram",
+                  "definition": "A sketch showing all forces acting on one object as labeled arrows."
+                }
+              ],
+              "figureIds": [
+                "free-body-incline"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-3-1-weight",
+                  "name": "Weight",
+                  "equation": "W = m × g",
+                  "latex": "W = m g",
+                  "variables": "W = weight (N), m = mass (kg), g = acceleration due to gravity (m/s²)"
+                },
+                {
+                  "id": "form-phys-3-1-friction",
+                  "name": "Friction Force",
+                  "equation": "f = μ × N",
+                  "latex": "f = \\mu N",
+                  "variables": "f = friction force (N), μ = coefficient of friction (unitless), N = normal force (N)"
+                },
+                {
+                  "id": "form-phys-3-1-newton",
+                  "name": "One Newton",
+                  "equation": "1 N = 1 kg × m/s²",
+                  "latex": "1\\ \\text{N} = 1\\ \\text{kg}\\cdot\\mathrm{m/s^2}",
+                  "variables": "N = newton of force, kg = mass unit, m/s² = acceleration unit"
+                }
+              ]
+            },
+            {
+              "id": "sec-3-2",
+              "sectionNumber": "3.2",
+              "title": "Newton's Three Laws of Motion",
+              "pages": "58–69",
+              "keyFacts": [
+                "Newton’s first law (inertia): an object keeps constant velocity unless a net external force acts on it.",
+                "Newton’s second law: net force causes acceleration in the same direction as the net force.",
+                "Newton’s third law: every action force has an equal and opposite reaction force acting on a different object.",
+                "Equilibrium means net force is zero, so acceleration is zero and velocity stays constant."
+              ],
+              "vocab": [
+                {
+                  "term": "Inertia",
+                  "definition": "The tendency of an object to resist changes in its motion."
+                },
+                {
+                  "term": "Newton's first law",
+                  "definition": "An object keeps constant velocity unless a net external force acts on it."
+                },
+                {
+                  "term": "Newton's second law",
+                  "definition": "Net force equals mass times acceleration (F_net = ma)."
+                },
+                {
+                  "term": "Newton's third law",
+                  "definition": "For every action force there is an equal and opposite reaction force on another object."
+                },
+                {
+                  "term": "Equilibrium",
+                  "definition": "A state where net force = 0 N and acceleration = 0 m/s²."
+                }
+              ],
+              "figureIds": [
+                "free-body-incline"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-3-2-net",
+                  "name": "Newton’s Second Law",
+                  "equation": "F_net = m × a",
+                  "latex": "F_{\\text{net}} = m a",
+                  "variables": "F_net = net force (N), m = mass (kg), a = acceleration (m/s²)"
+                },
+                {
+                  "id": "form-phys-3-2-action",
+                  "name": "Newton’s Third Law",
+                  "equation": "F_A on B = −F_B on A",
+                  "latex": "F_{A\\text{ on }B} = -F_{B\\text{ on }A}",
+                  "variables": "F_A on B = force of A on B (N), F_B on A = equal opposite force of B on A (N)"
+                },
+                {
+                  "id": "form-phys-3-2-equil",
+                  "name": "Equilibrium Condition",
+                  "equation": "ΣF = 0 → a = 0",
+                  "latex": "\\Sigma F = 0 \\;\\Rightarrow\\; a = 0",
+                  "variables": "ΣF = vector sum of all forces (N), a = acceleration (m/s²)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-4",
+          "chapterNumber": 4,
+          "title": "Applications & Circular Motion",
+          "pageRange": "70–95",
+          "sections": [
+            {
+              "id": "sec-4-1",
+              "sectionNumber": "4.1",
+              "title": "Friction, Inclines & Connected Objects",
+              "pages": "70–81",
+              "keyFacts": [
+                "On an incline, gravity splits into a component along the slope and one perpendicular into the slope.",
+                "The normal force on a frictionless incline depends on the cosine of the incline angle.",
+                "Static friction adjusts up to a maximum before sliding starts; kinetic friction acts once an object is already sliding.",
+                "Objects connected by a taut string share the same acceleration magnitude; treat them as one system first, then isolate one to find tension."
+              ],
+              "vocab": [
+                {
+                  "term": "Inclined plane",
+                  "definition": "A sloped surface that changes how gravity's components act on an object."
+                },
+                {
+                  "term": "Static friction",
+                  "definition": "Friction that keeps a stationary object from starting to slide; it adjusts up to a maximum."
+                },
+                {
+                  "term": "Kinetic friction",
+                  "definition": "Friction acting on surfaces already sliding past each other."
+                },
+                {
+                  "term": "Tension",
+                  "definition": "The pulling force carried along a rope, string, or cable."
+                },
+                {
+                  "term": "Coefficient of friction (μ)",
+                  "definition": "A dimensionless number comparing friction force to normal force for a pair of surfaces."
+                }
+              ],
+              "figureIds": [
+                "free-body-incline"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-4-1-incline",
+                  "name": "Incline Components",
+                  "equation": "F_parallel = m × g × sin θ   ·   N = m × g × cos θ",
+                  "latex": "F_{\\parallel} = m g \\sin\\theta \\qquad N = m g \\cos\\theta",
+                  "variables": "m = mass (kg), g = gravitational acceleration (m/s²), θ = incline angle (°), N = normal force (N)"
+                },
+                {
+                  "id": "form-phys-4-1-static",
+                  "name": "Maximum Static Friction",
+                  "equation": "f_s,max = μ_s × N",
+                  "latex": "f_{s,\\max} = \\mu_s N",
+                  "variables": "f_s,max = maximum static friction (N), μ_s = static coefficient (unitless), N = normal force (N)"
+                },
+                {
+                  "id": "form-phys-4-1-kinetic",
+                  "name": "Kinetic Friction",
+                  "equation": "f_k = μ_k × N",
+                  "latex": "f_k = \\mu_k N",
+                  "variables": "f_k = kinetic friction (N), μ_k = kinetic coefficient (unitless), N = normal force (N)"
+                },
+                {
+                  "id": "form-phys-4-1-system",
+                  "name": "Connected Objects",
+                  "equation": "a = F_net ÷ (m₁ + m₂)",
+                  "latex": "a = \\dfrac{F_{\\text{net}}}{m_1 + m_2}",
+                  "variables": "a = shared acceleration (m/s²), F_net = net external force (N), m₁, m₂ = masses (kg)"
+                }
+              ]
+            },
+            {
+              "id": "sec-4-2",
+              "sectionNumber": "4.2",
+              "title": "Circular Motion & Universal Gravitation",
+              "pages": "82–95",
+              "keyFacts": [
+                "Uniform circular motion keeps a constant speed but changes direction continuously, so velocity is always tangent to the circle.",
+                "Centripetal acceleration always points toward the center and is supplied by the net inward force.",
+                "The centripetal force is not a new kind of force; tension, gravity, friction, or a normal force provides it.",
+                "Newton’s universal gravitation attracts any two masses along the line between their centers, with force weakening by distance squared."
+              ],
+              "vocab": [
+                {
+                  "term": "Uniform circular motion",
+                  "definition": "Motion in a circle at constant speed, with velocity changing direction continuously."
+                },
+                {
+                  "term": "Centripetal acceleration",
+                  "definition": "The inward acceleration a_c = v²/r that changes an object's direction."
+                },
+                {
+                  "term": "Centripetal force",
+                  "definition": "The net inward force required to keep an object moving in a circle."
+                },
+                {
+                  "term": "Period (T)",
+                  "definition": "The time for one complete revolution or cycle, measured in seconds."
+                },
+                {
+                  "term": "Gravitational constant (G)",
+                  "definition": "The universal constant 6.67 × 10⁻¹¹ N·m²/kg² in Newton's gravitation law."
+                }
+              ],
+              "figureIds": [
+                "circular-motion"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-4-2-ac",
+                  "name": "Centripetal Acceleration",
+                  "equation": "a_c = v² ÷ r",
+                  "latex": "a_c = \\dfrac{v^2}{r}",
+                  "variables": "a_c = centripetal acceleration (m/s²), v = speed (m/s), r = radius of circle (m)"
+                },
+                {
+                  "id": "form-phys-4-2-fc",
+                  "name": "Centripetal Force",
+                  "equation": "F_c = m × v² ÷ r",
+                  "latex": "F_c = \\dfrac{m v^2}{r}",
+                  "variables": "F_c = centripetal force (N), m = mass (kg), v = speed (m/s), r = radius (m)"
+                },
+                {
+                  "id": "form-phys-4-2-grav",
+                  "name": "Universal Gravitation",
+                  "equation": "F = G × m₁ × m₂ ÷ r²",
+                  "latex": "F = G \\dfrac{m_1 m_2}{r^2}",
+                  "variables": "F = gravitational force (N), G = 6.67 × 10⁻¹¹ N·m²/kg², m₁, m₂ = masses (kg), r = center-to-center distance (m)"
+                },
+                {
+                  "id": "form-phys-4-2-period",
+                  "name": "Circular Speed & Period",
+                  "equation": "v = 2π × r ÷ T",
+                  "latex": "v = \\dfrac{2\\pi r}{T}",
+                  "variables": "v = circular speed (m/s), r = radius (m), T = period for one revolution (s)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "unitNumber": 3,
+      "title": "Work, Energy & Power",
+      "summary": "Track energy as it transfers between motion, height, and springs — and see how fast work gets done.",
+      "chapters": [
+        {
+          "id": "ch-5",
+          "chapterNumber": 5,
+          "title": "Work, Energy & Power",
+          "pageRange": "98–127",
+          "sections": [
+            {
+              "id": "sec-5-1",
+              "sectionNumber": "5.1",
+              "title": "Work & Kinetic Energy",
+              "pages": "98–107",
+              "keyFacts": [
+                "Work is energy transferred when a force moves an object through a displacement, and only the force component along the motion does work.",
+                "Kinetic energy depends on both mass and speed, so doubling speed quadruples kinetic energy.",
+                "The work–energy theorem says net work on an object equals its change in kinetic energy.",
+                "A force perpendicular to motion does zero work, and holding an object still does zero work on it."
+              ],
+              "vocab": [
+                {
+                  "term": "Work",
+                  "definition": "Energy transferred by a force moving an object through a displacement (W = Fd·cos θ)."
+                },
+                {
+                  "term": "Joule (J)",
+                  "definition": "The SI unit of work and energy; 1 J = 1 N·m = 1 kg·m²/s²."
+                },
+                {
+                  "term": "Kinetic energy",
+                  "definition": "Energy an object has because of its motion, KE = ½mv²."
+                },
+                {
+                  "term": "Work–energy theorem",
+                  "definition": "The net work done on an object equals its change in kinetic energy."
+                }
+              ],
+              "figureIds": [
+                "energy-conservation"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-5-1-work",
+                  "name": "Work",
+                  "equation": "W = F × d × cos θ",
+                  "latex": "W = F d \\cos\\theta",
+                  "variables": "W = work (J), F = applied force (N), d = displacement (m), θ = angle between force and displacement (°)"
+                },
+                {
+                  "id": "form-phys-5-1-ke",
+                  "name": "Kinetic Energy",
+                  "equation": "KE = ½ × m × v²",
+                  "latex": "KE = \\tfrac{1}{2} m v^2",
+                  "variables": "KE = kinetic energy (J), m = mass (kg), v = speed (m/s)"
+                },
+                {
+                  "id": "form-phys-5-1-theorem",
+                  "name": "Work–Energy Theorem",
+                  "equation": "W_net = ΔKE = KE_f − KE_i",
+                  "latex": "W_{\\text{net}} = \\Delta KE = KE_f - KE_i",
+                  "variables": "W_net = net work (J), ΔKE = change in kinetic energy (J), KE_f = final kinetic energy (J), KE_i = initial kinetic energy (J)"
+                }
+              ]
+            },
+            {
+              "id": "sec-5-2",
+              "sectionNumber": "5.2",
+              "title": "Potential Energy & Conservation of Energy",
+              "pages": "108–117",
+              "keyFacts": [
+                "Gravitational potential energy depends on mass, gravity, and height above a chosen reference level.",
+                "Elastic potential energy is stored when a spring is stretched or compressed; stiffer springs store more energy for the same stretch.",
+                "When only gravity and springs do work, total mechanical energy stays constant as kinetic and potential energy trade places.",
+                "The law of conservation of energy says energy is never created or destroyed, only transformed or transferred."
+              ],
+              "vocab": [
+                {
+                  "term": "Potential energy",
+                  "definition": "Stored energy due to position or arrangement, such as height above ground."
+                },
+                {
+                  "term": "Elastic potential energy",
+                  "definition": "Energy stored when a spring or elastic material is stretched or compressed."
+                },
+                {
+                  "term": "Mechanical energy",
+                  "definition": "The sum of an object's kinetic and potential energy."
+                },
+                {
+                  "term": "Conservation of energy",
+                  "definition": "The total energy of an isolated system stays constant; energy only transforms."
+                },
+                {
+                  "term": "Spring constant (k)",
+                  "definition": "A measure of spring stiffness in newtons per meter (N/m); larger k means a stiffer spring."
+                }
+              ],
+              "figureIds": [
+                "energy-conservation"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-5-2-pe",
+                  "name": "Gravitational Potential Energy",
+                  "equation": "PE = m × g × h",
+                  "latex": "PE = m g h",
+                  "variables": "PE = gravitational potential energy (J), m = mass (kg), g = gravitational acceleration (m/s²), h = height above reference (m)"
+                },
+                {
+                  "id": "form-phys-5-2-spring",
+                  "name": "Elastic Potential Energy",
+                  "equation": "PE_s = ½ × k × x²",
+                  "latex": "PE_s = \\tfrac{1}{2} k x^2",
+                  "variables": "PE_s = elastic potential energy (J), k = spring constant (N/m), x = stretch or compression (m)"
+                },
+                {
+                  "id": "form-phys-5-2-cons",
+                  "name": "Conservation of Mechanical Energy",
+                  "equation": "KE_i + PE_i = KE_f + PE_f",
+                  "latex": "KE_i + PE_i = KE_f + PE_f",
+                  "variables": "KE_i, PE_i = initial kinetic and potential energy (J), KE_f, PE_f = final energies (J)"
+                }
+              ]
+            },
+            {
+              "id": "sec-5-3",
+              "sectionNumber": "5.3",
+              "title": "Power & Simple Machines",
+              "pages": "118–127",
+              "keyFacts": [
+                "Power is the rate at which work is done or energy is transferred; one watt equals one joule per second.",
+                "Efficiency compares useful energy output with total energy input, and real machines are always below 100 percent because of friction.",
+                "A simple machine can multiply force or change its direction, but it never multiplies total work.",
+                "Mechanical advantage compares the output force of a machine with the input force."
+              ],
+              "vocab": [
+                {
+                  "term": "Power",
+                  "definition": "The rate at which work is done or energy is transferred (P = W/t)."
+                },
+                {
+                  "term": "Watt (W)",
+                  "definition": "The SI unit of power; 1 W = 1 J/s."
+                },
+                {
+                  "term": "Efficiency",
+                  "definition": "The ratio of useful energy output to total energy input, expressed as a percent."
+                },
+                {
+                  "term": "Simple machine",
+                  "definition": "A device like a lever, pulley, or ramp that changes the size or direction of a force."
+                },
+                {
+                  "term": "Mechanical advantage",
+                  "definition": "The ratio of output force to input force for a machine."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-5-3-power",
+                  "name": "Power",
+                  "equation": "P = W ÷ t",
+                  "latex": "P = \\dfrac{W}{t}",
+                  "variables": "P = power (W), W = work or energy transferred (J), t = time (s)"
+                },
+                {
+                  "id": "form-phys-5-3-fv",
+                  "name": "Power from Force & Speed",
+                  "equation": "P = F × v",
+                  "latex": "P = F v",
+                  "variables": "P = power (W), F = force in direction of motion (N), v = speed (m/s)"
+                },
+                {
+                  "id": "form-phys-5-3-eff",
+                  "name": "Efficiency",
+                  "equation": "Efficiency = (useful output energy ÷ total input energy) × 100%",
+                  "latex": "\\text{Efficiency} = \\dfrac{\\text{useful output energy}}{\\text{total input energy}} \\times 100\\%",
+                  "variables": "useful output energy = work the machine delivers (J), total input energy = energy put in (J), result = efficiency (%)"
+                },
+                {
+                  "id": "form-phys-5-3-ma",
+                  "name": "Mechanical Advantage",
+                  "equation": "MA = output force ÷ input force",
+                  "latex": "MA = \\dfrac{\\text{output force}}{\\text{input force}}",
+                  "variables": "MA = mechanical advantage (unitless), output force = load force (N), input force = effort force (N)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "unitNumber": 4,
+      "title": "Momentum & Collisions",
+      "summary": "Use momentum and impulse to predict what happens when objects collide, stick, or bounce apart.",
+      "chapters": [
+        {
+          "id": "ch-6",
+          "chapterNumber": 6,
+          "title": "Momentum & Collisions",
+          "pageRange": "130–153",
+          "sections": [
+            {
+              "id": "sec-6-1",
+              "sectionNumber": "6.1",
+              "title": "Impulse & Momentum",
+              "pages": "130–141",
+              "keyFacts": [
+                "Momentum is a vector pointing in the direction of motion and depends on both mass and velocity.",
+                "Impulse is force multiplied by contact time and equals the change in momentum.",
+                "For the same required impulse, extending contact time lowers the peak force — the reason airbags and helmets protect us.",
+                "Newton’s second law in momentum form says net force equals the rate of change of momentum."
+              ],
+              "vocab": [
+                {
+                  "term": "Momentum",
+                  "definition": "The product of mass and velocity (p = mv); a vector quantity."
+                },
+                {
+                  "term": "Impulse",
+                  "definition": "Force multiplied by the time it acts (J = FΔt), equal to the change in momentum."
+                },
+                {
+                  "term": "Isolated system",
+                  "definition": "A group of objects with no net external force acting on it."
+                },
+                {
+                  "term": "Conservation of momentum",
+                  "definition": "In an isolated system, the total momentum before an interaction equals the total momentum after."
+                }
+              ],
+              "figureIds": [
+                "momentum-collision"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-6-1-mom",
+                  "name": "Momentum",
+                  "equation": "p = m × v",
+                  "latex": "p = m v",
+                  "variables": "p = momentum (kg·m/s), m = mass (kg), v = velocity (m/s)"
+                },
+                {
+                  "id": "form-phys-6-1-imp",
+                  "name": "Impulse",
+                  "equation": "J = F × Δt",
+                  "latex": "J = F \\Delta t",
+                  "variables": "J = impulse (N·s), F = average force (N), Δt = contact time (s)"
+                },
+                {
+                  "id": "form-phys-6-1-impulse-mom",
+                  "name": "Impulse–Momentum Theorem",
+                  "equation": "J = Δp = m × v_f − m × v_i",
+                  "latex": "J = \\Delta p = m v_f - m v_i",
+                  "variables": "J = impulse (N·s), Δp = change in momentum (kg·m/s), m = mass (kg), v_f = final velocity (m/s), v_i = initial velocity (m/s)"
+                },
+                {
+                  "id": "form-phys-6-1-n2",
+                  "name": "Newton’s Second Law (momentum form)",
+                  "equation": "F_net = Δp ÷ Δt",
+                  "latex": "F_{\\text{net}} = \\dfrac{\\Delta p}{\\Delta t}",
+                  "variables": "F_net = net force (N), Δp = change in momentum (kg·m/s), Δt = time interval (s)"
+                }
+              ]
+            },
+            {
+              "id": "sec-6-2",
+              "sectionNumber": "6.2",
+              "title": "Conservation of Momentum & Collision Types",
+              "pages": "142–153",
+              "keyFacts": [
+                "In an isolated system with no net external force, total momentum before a collision equals total momentum after.",
+                "An elastic collision conserves both momentum and total kinetic energy.",
+                "An inelastic collision conserves momentum but loses kinetic energy to sound, heat, and deformation.",
+                "In a perfectly inelastic collision, objects stick together and move with one common velocity after impact."
+              ],
+              "vocab": [
+                {
+                  "term": "Elastic collision",
+                  "definition": "A collision in which both momentum and kinetic energy are conserved."
+                },
+                {
+                  "term": "Inelastic collision",
+                  "definition": "A collision in which momentum is conserved but kinetic energy is lost."
+                },
+                {
+                  "term": "Perfectly inelastic collision",
+                  "definition": "A collision in which the objects stick together and move with one combined velocity."
+                },
+                {
+                  "term": "Recoil",
+                  "definition": "Backward momentum gained by one object when it pushes another forward, as in a fired cannon."
+                }
+              ],
+              "figureIds": [
+                "momentum-collision"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-6-2-cons",
+                  "name": "Conservation of Momentum",
+                  "equation": "m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′",
+                  "latex": "m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'",
+                  "variables": "m₁, m₂ = masses (kg), v₁, v₂ = velocities before collision (m/s), v₁′, v₂′ = velocities after collision (m/s)"
+                },
+                {
+                  "id": "form-phys-6-2-perfect",
+                  "name": "Perfectly Inelastic Collision",
+                  "equation": "v′ = (m₁v₁ + m₂v₂) ÷ (m₁ + m₂)",
+                  "latex": "v' = \\dfrac{m_1 v_1 + m_2 v_2}{m_1 + m_2}",
+                  "variables": "v′ = common final velocity (m/s), m₁, m₂ = masses (kg), v₁, v₂ = initial velocities (m/s)"
+                },
+                {
+                  "id": "form-phys-6-2-ke",
+                  "name": "Kinetic Energy",
+                  "equation": "KE = ½ × m × v²",
+                  "latex": "KE = \\tfrac{1}{2} m v^2",
+                  "variables": "KE = kinetic energy (J), m = mass (kg), v = speed (m/s)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "unitNumber": 5,
+      "title": "Waves, Sound & Light",
+      "summary": "Understand how waves carry energy, how sound reaches your ears, and how light bends and focuses.",
+      "chapters": [
+        {
+          "id": "ch-7",
+          "chapterNumber": 7,
+          "title": "Mechanical Waves & SHM",
+          "pageRange": "156–183",
+          "sections": [
+            {
+              "id": "sec-7-1",
+              "sectionNumber": "7.1",
+              "title": "Waves & Wave Properties",
+              "pages": "156–169",
+              "keyFacts": [
+                "A wave transfers energy through a medium or space without permanently carrying matter along.",
+                "Frequency is the number of cycles per second, and period is the time for one complete cycle.",
+                "Transverse waves displace the medium perpendicular to travel; longitudinal waves displace it parallel to travel.",
+                "Amplitude measures maximum displacement from equilibrium and is related to the wave’s energy."
+              ],
+              "vocab": [
+                {
+                  "term": "Wave",
+                  "definition": "A disturbance that carries energy from place to place without carrying matter along."
+                },
+                {
+                  "term": "Amplitude",
+                  "definition": "The maximum displacement from the equilibrium position; it sets a wave's energy."
+                },
+                {
+                  "term": "Wavelength (λ)",
+                  "definition": "The distance between two matching points on consecutive cycles, such as crest to crest."
+                },
+                {
+                  "term": "Frequency (f)",
+                  "definition": "The number of complete cycles that pass a point each second, measured in hertz (Hz)."
+                },
+                {
+                  "term": "Period (T)",
+                  "definition": "The time for one complete wave cycle; T = 1/f."
+                }
+              ],
+              "figureIds": [
+                "transverse-wave"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-7-1-speed",
+                  "name": "Wave Speed",
+                  "equation": "v = f × λ",
+                  "latex": "v = f \\lambda",
+                  "variables": "v = wave speed (m/s), f = frequency (Hz), λ = wavelength (m)"
+                },
+                {
+                  "id": "form-phys-7-1-period",
+                  "name": "Period & Frequency",
+                  "equation": "T = 1 ÷ f",
+                  "latex": "T = \\dfrac{1}{f}",
+                  "variables": "T = period (s), f = frequency (Hz)"
+                },
+                {
+                  "id": "form-phys-7-1-distance",
+                  "name": "Wave Speed from Wavelength & Period",
+                  "equation": "v = λ ÷ T",
+                  "latex": "v = \\dfrac{\\lambda}{T}",
+                  "variables": "v = wave speed (m/s), λ = wavelength (m), T = period (s)"
+                }
+              ]
+            },
+            {
+              "id": "sec-7-2",
+              "sectionNumber": "7.2",
+              "title": "Simple Harmonic Motion & Wave Behaviors",
+              "pages": "170–183",
+              "keyFacts": [
+                "Simple harmonic motion occurs when a restoring force pulls an object back toward equilibrium and is proportional to displacement.",
+                "A pendulum’s period depends on its length and gravity, not on its mass or amplitude for small swings.",
+                "A mass on a spring oscillates with a period set by its mass and the spring constant.",
+                "Waves reflect, refract when speed changes, diffract around edges, and interfere constructively or destructively when they overlap."
+              ],
+              "vocab": [
+                {
+                  "term": "Simple harmonic motion",
+                  "definition": "Back-and-forth oscillation driven by a restoring force proportional to displacement."
+                },
+                {
+                  "term": "Restoring force",
+                  "definition": "A force that always pushes a displaced system back toward equilibrium."
+                },
+                {
+                  "term": "Pendulum",
+                  "definition": "A hanging mass that swings back and forth under gravity."
+                },
+                {
+                  "term": "Interference",
+                  "definition": "The combining of two or more waves; in phase adds, out of phase cancels."
+                },
+                {
+                  "term": "Diffraction",
+                  "definition": "The spreading of waves as they pass around obstacles or through openings."
+                }
+              ],
+              "figureIds": [
+                "transverse-wave"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-7-2-pend",
+                  "name": "Pendulum Period",
+                  "equation": "T ≈ 2π × √(L ÷ g)",
+                  "latex": "T \\approx 2\\pi \\sqrt{\\dfrac{L}{g}}",
+                  "variables": "T = period (s), L = pendulum length (m), g = gravitational acceleration (m/s²)"
+                },
+                {
+                  "id": "form-phys-7-2-spring",
+                  "name": "Spring–Mass Period",
+                  "equation": "T = 2π × √(m ÷ k)",
+                  "latex": "T = 2\\pi \\sqrt{\\dfrac{m}{k}}",
+                  "variables": "T = period (s), m = mass (kg), k = spring constant (N/m)"
+                },
+                {
+                  "id": "form-phys-7-2-freq",
+                  "name": "Frequency from Period",
+                  "equation": "f = 1 ÷ T",
+                  "latex": "f = \\dfrac{1}{T}",
+                  "variables": "f = frequency (Hz), T = period (s)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-8",
+          "chapterNumber": 8,
+          "title": "Sound & Optics",
+          "pageRange": "184–211",
+          "sections": [
+            {
+              "id": "sec-8-1",
+              "sectionNumber": "8.1",
+              "title": "Sound Waves & the Doppler Effect",
+              "pages": "184–197",
+              "keyFacts": [
+                "Sound is a longitudinal pressure wave that needs a medium and travels fastest in solids, slower in liquids, and slowest in gases.",
+                "The speed of sound in room-temperature air is about 343 m/s.",
+                "Loudness relates to amplitude, while pitch relates to frequency.",
+                "The Doppler effect raises observed pitch as a source approaches and lowers it as the source moves away."
+              ],
+              "vocab": [
+                {
+                  "term": "Sound wave",
+                  "definition": "A longitudinal wave of compressions and rarefactions traveling through a medium."
+                },
+                {
+                  "term": "Compression",
+                  "definition": "A region where the particles of a medium are crowded together (higher pressure)."
+                },
+                {
+                  "term": "Rarefaction",
+                  "definition": "A region where the particles of a medium are spread apart (lower pressure)."
+                },
+                {
+                  "term": "Doppler effect",
+                  "definition": "The apparent frequency change caused by relative motion between a wave source and an observer."
+                },
+                {
+                  "term": "Decibel (dB)",
+                  "definition": "A logarithmic unit used to measure sound intensity level."
+                }
+              ],
+              "figureIds": [
+                "transverse-wave"
+              ],
+              "formulas": []
+            },
+            {
+              "id": "sec-8-2",
+              "sectionNumber": "8.2",
+              "title": "Light, Reflection, Refraction & Lenses",
+              "pages": "198–211",
+              "keyFacts": [
+                "Light is an electromagnetic wave that travels through a vacuum at about 3.0 × 10⁸ m/s and needs no medium.",
+                "The law of reflection says the angle of incidence equals the angle of reflection, both measured from the normal.",
+                "Refraction occurs when light changes speed entering a new material; it bends toward the normal when slowing down and away when speeding up.",
+                "Convex lenses converge parallel light rays to a focal point, while concave lenses diverge them."
+              ],
+              "vocab": [
+                {
+                  "term": "Electromagnetic wave",
+                  "definition": "An oscillating electric and magnetic field that carries energy through space at the speed of light."
+                },
+                {
+                  "term": "Reflection",
+                  "definition": "The bouncing of light off a surface, with angle of incidence equal to angle of reflection."
+                },
+                {
+                  "term": "Refraction",
+                  "definition": "The bending of light as it passes between materials where its speed changes."
+                },
+                {
+                  "term": "Index of refraction (n)",
+                  "definition": "The ratio n = c/v of light's speed in vacuum to its speed in a material."
+                },
+                {
+                  "term": "Focal point",
+                  "definition": "The point where parallel rays of light converge after passing through a converging lens or mirror."
+                }
+              ],
+              "figureIds": [
+                "refraction-lens"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-8-2-reflect",
+                  "name": "Law of Reflection",
+                  "equation": "θ_i = θ_r",
+                  "latex": "\\theta_i = \\theta_r",
+                  "variables": "θ_i = angle of incidence (°), θ_r = angle of reflection (°), both measured from the normal"
+                },
+                {
+                  "id": "form-phys-8-2-snell",
+                  "name": "Snell’s Law",
+                  "equation": "n₁ × sin θ₁ = n₂ × sin θ₂",
+                  "latex": "n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2",
+                  "variables": "n₁, n₂ = indices of refraction (unitless), θ₁ = incident angle (°), θ₂ = refracted angle (°)"
+                },
+                {
+                  "id": "form-phys-8-2-index",
+                  "name": "Index of Refraction",
+                  "equation": "n = c ÷ v",
+                  "latex": "n = \\dfrac{c}{v}",
+                  "variables": "n = index of refraction (unitless), c = speed of light in vacuum (m/s), v = speed of light in the material (m/s)"
+                },
+                {
+                  "id": "form-phys-8-2-light-speed",
+                  "name": "Wave Speed of Light",
+                  "equation": "c = f × λ",
+                  "latex": "c = f \\lambda",
+                  "variables": "c = speed of light (m/s), f = frequency (Hz), λ = wavelength (m)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "unitNumber": 6,
+      "title": "Electricity & Magnetism",
+      "summary": "Follow charges from static attraction and circuits to magnetic fields, induction, and transformers.",
+      "chapters": [
+        {
+          "id": "ch-9",
+          "chapterNumber": 9,
+          "title": "Electrostatics & Circuits",
+          "pageRange": "214–249",
+          "sections": [
+            {
+              "id": "sec-9-1",
+              "sectionNumber": "9.1",
+              "title": "Electric Charge, Force & Fields",
+              "pages": "214–225",
+              "keyFacts": [
+                "Like charges repel and opposite charges attract; charge is conserved and measured in coulombs.",
+                "Coulomb’s law says electric force grows with both charges and weakens with the square of their separation.",
+                "An electric field points in the direction a positive test charge would be pushed; field lines leave positive charges and enter negative ones.",
+                "Electric potential difference (voltage) is energy transferred per unit charge, measured in volts."
+              ],
+              "vocab": [
+                {
+                  "term": "Electric charge",
+                  "definition": "A property of matter that causes electric forces; measured in coulombs (C)."
+                },
+                {
+                  "term": "Coulomb's law",
+                  "definition": "The electric force between two point charges is proportional to q₁q₂ and inversely proportional to r²."
+                },
+                {
+                  "term": "Electric field",
+                  "definition": "Force per unit positive charge at a point in space (E = F/q), measured in N/C."
+                },
+                {
+                  "term": "Electric potential difference",
+                  "definition": "Voltage — the energy transferred per unit charge (V = W/q), measured in volts (V)."
+                },
+                {
+                  "term": "Elementary charge",
+                  "definition": "The smallest known unit of free charge, e ≈ 1.60 × 10⁻¹⁹ C (electron is -e, proton is +e)."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-9-1-coulomb",
+                  "name": "Coulomb’s Law",
+                  "equation": "F = k × q₁ × q₂ ÷ r²",
+                  "latex": "F = k \\dfrac{q_1 q_2}{r^2}",
+                  "variables": "F = electric force (N), k = 8.99 × 10⁹ N·m²/C², q₁, q₂ = charges (C), r = separation (m)"
+                },
+                {
+                  "id": "form-phys-9-1-field",
+                  "name": "Electric Field",
+                  "equation": "E = F ÷ q",
+                  "latex": "E = \\dfrac{F}{q}",
+                  "variables": "E = electric field (N/C), F = force on test charge (N), q = test charge (C)"
+                },
+                {
+                  "id": "form-phys-9-1-volt",
+                  "name": "Electric Potential Difference",
+                  "equation": "V = W ÷ q",
+                  "latex": "V = \\dfrac{W}{q}",
+                  "variables": "V = voltage (V), W = energy transferred (J), q = charge (C)"
+                },
+                {
+                  "id": "form-phys-9-1-elem",
+                  "name": "Elementary Charge",
+                  "equation": "e ≈ 1.60 × 10⁻¹⁹ C",
+                  "latex": "e \\approx 1.60 \\times 10^{-19}\\ \\text{C}",
+                  "variables": "e = charge magnitude of one electron or proton (C); electron is −e, proton is +e"
+                }
+              ]
+            },
+            {
+              "id": "sec-9-2",
+              "sectionNumber": "9.2",
+              "title": "Current, Resistance & Ohm's Law",
+              "pages": "226–235",
+              "keyFacts": [
+                "Electric current is the rate of charge flow through a conductor, measured in amperes.",
+                "Resistance opposes current flow and depends on material, length, and cross-sectional area.",
+                "Ohm’s law relates voltage, current, and resistance for many materials at constant temperature.",
+                "Electric power is the rate of electrical energy transfer, and resistors dissipate it as heat."
+              ],
+              "vocab": [
+                {
+                  "term": "Electric current",
+                  "definition": "The rate of electric charge flow through a conductor, measured in amperes (A)."
+                },
+                {
+                  "term": "Resistance",
+                  "definition": "Opposition to current flow, measured in ohms (Ω); R = V/I."
+                },
+                {
+                  "term": "Ohm's law",
+                  "definition": "For many materials at constant temperature, voltage equals current times resistance (V = IR)."
+                },
+                {
+                  "term": "Resistor",
+                  "definition": "A circuit component with a fixed or adjustable resistance used to control current."
+                },
+                {
+                  "term": "Electric power",
+                  "definition": "The rate of electrical energy transfer, P = IV, measured in watts (W)."
+                }
+              ],
+              "figureIds": [
+                "circuit-series-parallel"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-9-2-current",
+                  "name": "Electric Current",
+                  "equation": "I = q ÷ t",
+                  "latex": "I = \\dfrac{q}{t}",
+                  "variables": "I = current (A), q = charge passing a point (C), t = time (s)"
+                },
+                {
+                  "id": "form-phys-9-2-ohm",
+                  "name": "Ohm’s Law",
+                  "equation": "V = I × R",
+                  "latex": "V = I R",
+                  "variables": "V = voltage (V), I = current (A), R = resistance (Ω)"
+                },
+                {
+                  "id": "form-phys-9-2-power",
+                  "name": "Electric Power",
+                  "equation": "P = I × V",
+                  "latex": "P = I V",
+                  "variables": "P = power (W), I = current (A), V = voltage (V)"
+                },
+                {
+                  "id": "form-phys-9-2-heat",
+                  "name": "Power Dissipated by a Resistor",
+                  "equation": "P = I² × R",
+                  "latex": "P = I^2 R",
+                  "variables": "P = power (W), I = current (A), R = resistance (Ω)"
+                },
+                {
+                  "id": "form-phys-9-2-wire",
+                  "name": "Resistance of a Wire",
+                  "equation": "R = ρ × L ÷ A",
+                  "latex": "R = \\dfrac{\\rho L}{A}",
+                  "variables": "R = resistance (Ω), ρ = resistivity (Ω·m), L = length (m), A = cross-sectional area (m²)"
+                }
+              ]
+            },
+            {
+              "id": "sec-9-3",
+              "sectionNumber": "9.3",
+              "title": "Series & Parallel Circuits",
+              "pages": "236–249",
+              "keyFacts": [
+                "A series circuit has one path, so the same current flows through every component and voltages add.",
+                "A parallel circuit has multiple branches, so voltage is the same across each branch and branch currents add.",
+                "Adding resistance in series raises total resistance; adding a parallel branch lowers total resistance.",
+                "Kirchhoff’s rules say current into a junction equals current out and voltage gains equal voltage drops around a closed loop."
+              ],
+              "vocab": [
+                {
+                  "term": "Series circuit",
+                  "definition": "A circuit with a single path so the same current passes through every component."
+                },
+                {
+                  "term": "Parallel circuit",
+                  "definition": "A circuit with multiple branches that each receive the same voltage."
+                },
+                {
+                  "term": "Equivalent resistance",
+                  "definition": "The single resistance that would replace a whole resistor network without changing total current."
+                },
+                {
+                  "term": "Kirchhoff's junction rule",
+                  "definition": "The total current entering a junction equals the total current leaving it (charge conservation)."
+                },
+                {
+                  "term": "Voltmeter",
+                  "definition": "An instrument that measures voltage across a component and is connected in parallel."
+                }
+              ],
+              "figureIds": [
+                "circuit-series-parallel"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-9-3-series",
+                  "name": "Series Equivalent Resistance",
+                  "equation": "R_eq = R₁ + R₂ + R₃ + …",
+                  "latex": "R_{\\text{eq}} = R_1 + R_2 + R_3 + \\cdots",
+                  "variables": "R_eq = equivalent resistance (Ω), R₁, R₂, R₃ = individual resistances (Ω)"
+                },
+                {
+                  "id": "form-phys-9-3-parallel",
+                  "name": "Parallel Equivalent Resistance",
+                  "equation": "1 ÷ R_eq = 1 ÷ R₁ + 1 ÷ R₂ + 1 ÷ R₃ + …",
+                  "latex": "\\dfrac{1}{R_{\\text{eq}}} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2} + \\dfrac{1}{R_3} + \\cdots",
+                  "variables": "R_eq = equivalent resistance (Ω), R₁, R₂, R₃ = branch resistances (Ω)"
+                },
+                {
+                  "id": "form-phys-9-3-vser",
+                  "name": "Series Voltage",
+                  "equation": "V_total = V₁ + V₂ + V₃ + …",
+                  "latex": "V_{\\text{total}} = V_1 + V_2 + V_3 + \\cdots",
+                  "variables": "V_total = total voltage (V), V₁, V₂, V₃ = voltage drops across components (V)"
+                },
+                {
+                  "id": "form-phys-9-3-junction",
+                  "name": "Kirchhoff’s Junction Rule",
+                  "equation": "ΣI_in = ΣI_out",
+                  "latex": "\\Sigma I_{\\text{in}} = \\Sigma I_{\\text{out}}",
+                  "variables": "ΣI_in = total current entering a junction (A), ΣI_out = total current leaving (A)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-10",
+          "chapterNumber": 10,
+          "title": "Magnetism & Induction",
+          "pageRange": "250–273",
+          "sections": [
+            {
+              "id": "sec-10-1",
+              "sectionNumber": "10.1",
+              "title": "Magnetism & Magnetic Forces",
+              "pages": "250–261",
+              "keyFacts": [
+                "Moving charges and currents create magnetic fields, and outside a magnet field lines run from north to south.",
+                "A current-carrying wire in an external magnetic field experiences a force perpendicular to both the current and the field.",
+                "The right-hand rule predicts the direction of magnetic force, field, or induced current.",
+                "Earth behaves like a giant bar magnet, so a compass needle aligns with the local magnetic field."
+              ],
+              "vocab": [
+                {
+                  "term": "Magnetic field (B)",
+                  "definition": "A region where magnetic forces act on moving charges and magnets; measured in teslas (T)."
+                },
+                {
+                  "term": "Magnetic force",
+                  "definition": "The force on a moving charge or current-carrying wire in a magnetic field; F = BIL·sin θ for a wire."
+                },
+                {
+                  "term": "Solenoid",
+                  "definition": "A coil of wire that produces a magnetic field like a bar magnet when current flows through it."
+                },
+                {
+                  "term": "Electromagnet",
+                  "definition": "A magnet made from a current-carrying coil, often with an iron core; its magnetism can be switched off."
+                },
+                {
+                  "term": "Right-hand rule",
+                  "definition": "A hand orientation rule that predicts the direction of magnetic force, field, or induced current."
+                }
+              ],
+              "figureIds": [
+                "electromagnetic-induction"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-10-1-wire",
+                  "name": "Force on a Current-Carrying Wire",
+                  "equation": "F = B × I × L × sin θ",
+                  "latex": "F = B I L \\sin\\theta",
+                  "variables": "F = magnetic force (N), B = magnetic field (T), I = current (A), L = length of wire in field (m), θ = angle between current and field (°)"
+                },
+                {
+                  "id": "form-phys-10-1-charge",
+                  "name": "Force on a Moving Charge",
+                  "equation": "F = q × v × B × sin θ",
+                  "latex": "F = q v B \\sin\\theta",
+                  "variables": "F = magnetic force (N), q = charge (C), v = speed (m/s), B = magnetic field (T), θ = angle between velocity and field (°)"
+                }
+              ]
+            },
+            {
+              "id": "sec-10-2",
+              "sectionNumber": "10.2",
+              "title": "Electromagnetic Induction & Transformers",
+              "pages": "262–273",
+              "keyFacts": [
+                "Electromagnetic induction produces a voltage when magnetic flux through a coil changes.",
+                "Faraday’s law says faster flux change or more coil turns produces a larger induced voltage.",
+                "Lenz’s law says induced current creates a field that opposes the change that caused it.",
+                "Transformers use two coils to step AC voltage up or down, and generators convert mechanical energy into electrical energy."
+              ],
+              "vocab": [
+                {
+                  "term": "Electromagnetic induction",
+                  "definition": "Producing a voltage in a conductor by changing the magnetic flux through it."
+                },
+                {
+                  "term": "Magnetic flux",
+                  "definition": "The amount of magnetic field passing through a given area; changing flux induces EMF."
+                },
+                {
+                  "term": "Faraday's law",
+                  "definition": "The induced voltage is proportional to the rate of change of magnetic flux and the number of coil turns."
+                },
+                {
+                  "term": "Lenz's law",
+                  "definition": "An induced current flows in the direction that opposes the change in magnetic flux that produced it."
+                },
+                {
+                  "term": "Transformer",
+                  "definition": "A device with two coils that steps AC voltage up or down using electromagnetic induction."
+                }
+              ],
+              "figureIds": [
+                "electromagnetic-induction"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-10-2-trans",
+                  "name": "Transformer Voltage Ratio",
+                  "equation": "V_s ÷ V_p = N_s ÷ N_p",
+                  "latex": "\\dfrac{V_s}{V_p} = \\dfrac{N_s}{N_p}",
+                  "variables": "V_s = secondary voltage (V), V_p = primary voltage (V), N_s = secondary coil turns, N_p = primary coil turns"
+                },
+                {
+                  "id": "form-phys-10-2-faraday",
+                  "name": "Faraday’s Law",
+                  "equation": "ε = −N × ΔΦ ÷ Δt",
+                  "latex": "\\varepsilon = -N \\dfrac{\\Delta \\Phi}{\\Delta t}",
+                  "variables": "ε = induced voltage (V), N = number of coil turns, ΔΦ = change in magnetic flux (Wb), Δt = time interval (s)"
+                },
+                {
+                  "id": "form-phys-10-2-power",
+                  "name": "Transformer Power (ideal)",
+                  "equation": "V_p × I_p = V_s × I_s",
+                  "latex": "V_p I_p = V_s I_s",
+                  "variables": "V_p, V_s = primary and secondary voltages (V), I_p, I_s = primary and secondary currents (A)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-7",
+      "unitNumber": 7,
+      "title": "Modern Physics",
+      "summary": "Enter the quantum and nuclear world: photons, quantized atoms, radioactive decay, fission, and fusion.",
+      "chapters": [
+        {
+          "id": "ch-11",
+          "chapterNumber": 11,
+          "title": "Quantum & Nuclear Basics",
+          "pageRange": "276–301",
+          "sections": [
+            {
+              "id": "sec-11-1",
+              "sectionNumber": "11.1",
+              "title": "Photons, the Photoelectric Effect & Atomic Models",
+              "pages": "276–287",
+              "keyFacts": [
+                "Light has both wave and particle behavior; a photon is a packet of light energy.",
+                "The photoelectric effect ejects electrons only when light exceeds a threshold frequency; brighter light releases more electrons, not faster ones.",
+                "Atomic energy levels are quantized, so electrons absorb or emit photons only at specific energy gaps.",
+                "Matter also has wave behavior, with a de Broglie wavelength tied to its momentum."
+              ],
+              "vocab": [
+                {
+                  "term": "Photon",
+                  "definition": "A particle-like packet of electromagnetic energy with E = hf."
+                },
+                {
+                  "term": "Photoelectric effect",
+                  "definition": "The ejection of electrons from a metal when light of high enough frequency strikes it."
+                },
+                {
+                  "term": "Quantized energy level",
+                  "definition": "A fixed, discrete allowed energy that an electron can have in an atom."
+                },
+                {
+                  "term": "Planck's constant (h)",
+                  "definition": "The fundamental constant h ≈ 6.63 × 10⁻³⁴ J·s relating photon energy to frequency."
+                },
+                {
+                  "term": "de Broglie wavelength",
+                  "definition": "The wavelength λ = h/(mv) associated with a particle of momentum mv."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-11-1-photon",
+                  "name": "Photon Energy",
+                  "equation": "E = h × f",
+                  "latex": "E = h f",
+                  "variables": "E = photon energy (J), h = Planck’s constant 6.63 × 10⁻³⁴ J·s, f = frequency (Hz)"
+                },
+                {
+                  "id": "form-phys-11-1-photon-lambda",
+                  "name": "Photon Energy from Wavelength",
+                  "equation": "E = h × c ÷ λ",
+                  "latex": "E = \\dfrac{h c}{\\lambda}",
+                  "variables": "E = photon energy (J), h = Planck’s constant (J·s), c = speed of light (m/s), λ = wavelength (m)"
+                },
+                {
+                  "id": "form-phys-11-1-broglie",
+                  "name": "de Broglie Wavelength",
+                  "equation": "λ = h ÷ (m × v)",
+                  "latex": "\\lambda = \\dfrac{h}{m v}",
+                  "variables": "λ = matter wavelength (m), h = Planck’s constant (J·s), m = mass (kg), v = speed (m/s)"
+                },
+                {
+                  "id": "form-phys-11-1-photoelectric",
+                  "name": "Photoelectric Equation",
+                  "equation": "KE_max = h × f − φ",
+                  "latex": "KE_{\\max} = h f - \\phi",
+                  "variables": "KE_max = maximum electron kinetic energy (J), h = Planck’s constant (J·s), f = light frequency (Hz), φ = work function (J)"
+                }
+              ]
+            },
+            {
+              "id": "sec-11-2",
+              "sectionNumber": "11.2",
+              "title": "The Nucleus, Radioactivity & Fission/Fusion",
+              "pages": "288–301",
+              "keyFacts": [
+                "The nucleus contains protons and neutrons held together by the strong nuclear force at very short range.",
+                "Radioactive decay is exponential: after each half-life, half of the remaining nuclei decay.",
+                "Alpha decay emits a helium nucleus, beta decay converts a neutron into a proton and electron, and gamma decay releases a high-energy photon.",
+                "Fission splits heavy nuclei and fusion joins light nuclei; both release energy from lost mass according to mass–energy equivalence."
+              ],
+              "vocab": [
+                {
+                  "term": "Isotope",
+                  "definition": "Atoms of the same element with the same protons but different numbers of neutrons."
+                },
+                {
+                  "term": "Strong nuclear force",
+                  "definition": "The short-range attractive force that holds protons and neutrons together in a nucleus."
+                },
+                {
+                  "term": "Half-life (T½)",
+                  "definition": "The time it takes for half of a radioactive sample to decay."
+                },
+                {
+                  "term": "Fission",
+                  "definition": "The splitting of a heavy nucleus into lighter nuclei, releasing energy and neutrons."
+                },
+                {
+                  "term": "Fusion",
+                  "definition": "The joining of light nuclei into a heavier nucleus, releasing energy — the process powering stars."
+                }
+              ],
+              "figureIds": [
+                "half-life-decay"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-11-2-half",
+                  "name": "Radioactive Decay",
+                  "equation": "N = N₀ × (½)^(t ÷ T½)",
+                  "latex": "N = N_0 \\left(\\tfrac{1}{2}\\right)^{t / T_{1/2}}",
+                  "variables": "N = remaining nuclei, N₀ = initial nuclei, t = elapsed time (s), T½ = half-life (s)"
+                },
+                {
+                  "id": "form-phys-11-2-mass",
+                  "name": "Mass–Energy Equivalence",
+                  "equation": "E = m × c²",
+                  "latex": "E = m c^2",
+                  "variables": "E = energy released (J), m = mass lost or converted (kg), c = speed of light 3.0 × 10⁸ m/s"
+                },
+                {
+                  "id": "form-phys-11-2-half-life",
+                  "name": "Number of Half-Lives",
+                  "equation": "n = t ÷ T½",
+                  "latex": "n = \\dfrac{t}{T_{1/2}}",
+                  "variables": "n = half-lives elapsed (unitless), t = elapsed time, T½ = half-life (same time unit)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

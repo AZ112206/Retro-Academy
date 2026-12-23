@@ -31,6 +31,8 @@ import { RetroStudioIcon } from '../../../../components/RetroIcon.jsx';
 import PaperSheetHeader from './paperSheet.jsx';
 import { paperSheetStyles } from './paperSheetStyles.js';
 import { extraTypesFor, findExtraType } from './subjectTypes';
+import TextbookView from './textbooks/TextbookView.jsx';
+import { MathText } from './MathFormula.jsx';
 
 // Controls only ride along; a preset still owns the shape/kind knobs.
 // specPatch: each preset also reshapes the granular spec to fit its job.
@@ -169,6 +171,7 @@ export default function StudioTab({
   const [notice, setNotice] = useState(null); // { text }
   // Steam-sim tone controls (quiz difficulty / open-note shaping).
   const [controls, setControls] = useState(DEFAULT_CONTROLS);
+  const [textbookTarget, setTextbookTarget] = useState(null); // saved textbook figure → open its section
   // Quiz/Test keeps the shared granular exam spec...
   const [spec, setSpec] = useState(SPEC_DEFAULTS);
   const [specCaches, setSpecCaches] = useState({}); // { [toolKey]: { mc:[...], ... } } AI item texts
@@ -581,7 +584,44 @@ export default function StudioTab({
     setPushTarget(null);
   };
 
+  // TEXTBOOK reference (figure or formula) → SAVED LIBRARY (costs $0, one per item)
+  const saveTextbookItem = (item) => {
+    if (!item) return;
+    if (library.some((entry) => entry.id === item.id)) {
+      onToast?.('ALREADY IN SAVED LIBRARY');
+      return;
+    }
+    onSaveToLibrary?.(item);
+    const ref = item.textbookRef || {};
+    const label = ref.type === 'formula'
+      ? `FORMULA · ${ref.formulaName || item.title}`
+      : `FIGURE · ${ref.figureTitle || item.title}`;
+    onToast?.(`TEXTBOOK ${label.toUpperCase()} SAVED TO LIBRARY`);
+  };
+
+  // TEXTBOOK → USE IN HANDOUT / SLIDES / QUIZ: prefill the target tool's
+  // TOPIC with the active chapter, section, title, and page range, then open it.
+  const useTextbookIn = (toolKey, link) => {
+    const target = TOOLS[toolKey];
+    if (!target || !link) return;
+    setPrompt(toolKey, link.topic);
+    if (link.period != null && schedule.some((entry) => entry.period === link.period)) {
+      setCoursePeriod(link.period);
+    }
+    setPreview(null);
+    setBanner(null);
+    setNotice(null);
+    setView(toolKey);
+    onToast?.(`TEXTBOOK → ${target.label} · ${link.pageRef}`);
+  };
+
   const openLibraryItem = (item) => {
+    if (item?.toolKey === 'textbook') {
+      // Saved textbook figures/formulas reopen the reader on their source section.
+      setTextbookTarget({ ...(item.textbookRef || {}) });
+      setView('textbook');
+      return;
+    }
     if (!TOOLS[item.toolKey]) {
       setView('library');
       return;
@@ -592,6 +632,7 @@ export default function StudioTab({
 
   const activeTool = TOOLS[view];
   const isHandoutView = activeTool?.kind === 'handout';
+  const isTextbookView = activeTool?.kind === 'textbook';
   const prepItems = toolsIsQuiz(view)
     ? countItems(spec)
     : view === 'hw'
@@ -601,7 +642,7 @@ export default function StudioTab({
         : 0;
 
   return (
-    <div className="no-scrollbar" style={isHandoutView ? styles.tabLocked : styles.tab}>
+    <div className="no-scrollbar" style={(isHandoutView || isTextbookView) ? styles.tabLocked : styles.tab}>
       {/* Top bar */}
       {isHandoutView ? (
         <div style={styles.handoutHeader}>
@@ -635,9 +676,9 @@ export default function StudioTab({
             <span style={styles.courseLayout}>{`LAYOUT: ${layout.toUpperCase()}`}</span>
           </div>
         </div>
-      ) : (
+      ) : isTextbookView ? null : (
         <div style={styles.topBar}>
-          {activeTool && activeTool.kind !== 'textbook' ? (
+          {activeTool ? (
             <button style={styles.backButton} onClick={() => { setPreview(null); setView('hub'); }}>&larr; BACK TO STUDIO</button>
           ) : (
             <span style={styles.hubTitle}>STUDIO <span style={styles.hubVersion}>&mdash; MATERIAL FOUNDRY</span></span>
@@ -660,7 +701,7 @@ export default function StudioTab({
                   onMouseLeave={() => setHoverCard((current) => (current === key ? null : current))}
                   onFocus={() => setHoverCard(key)}
                   onBlur={() => setHoverCard((current) => (current === key ? null : current))}
-                  onClick={() => { setPreview(null); setBanner(null); setView(key); }}
+                  onClick={() => { setPreview(null); setBanner(null); if (key === 'textbook') setTextbookTarget(null); setView(key); }}
                 >
                   <span style={{ ...styles.hubIcon, ...(hovered ? styles.hubIconHover : null) }}>
                     <RetroStudioIcon kind={TOOLS[key].icon} size={52} style={hovered ? styles.hubIconSvgHover : null} />
@@ -707,7 +748,7 @@ export default function StudioTab({
               <span style={styles.libKind}>{item.kindLabel}</span>
               <span style={styles.libTitle}>{item.title}</span>
               <span style={styles.libMeta}>
-                {item.points ? `/${item.points} PTS · ` : ''}{item.source === 'ai' ? 'AI' : 'OFFLINE'}
+                {item.points ? `/${item.points} PTS · ` : ''}{item.source === 'textbook' ? 'TEXTBOOK' : item.source === 'ai' ? 'AI' : 'OFFLINE'}
               </span>
               <button style={styles.libOpen} onClick={() => openLibraryItem(item)}>OPEN</button>
               {TOOLS[item.toolKey]?.pushDefaultCategory && (
@@ -737,7 +778,7 @@ export default function StudioTab({
           onSave={saveCurrent}
           onPublish={publishCurrent}
           onOpenPush={openPushModal}
-          onBackToHub={() => { setPreview(null); setView('hub'); }}
+          onBackToHub={() => { setPreview(null); setTextbookTarget(null); setView('hub'); }}
           // course linking
           schedule={schedule}
           coursePeriod={coursePeriod}
@@ -764,6 +805,13 @@ export default function StudioTab({
           // preview editing
           onPatch={patchPreview}
           onCommitEdit={commitEdit}
+          // TEXTBOOK reader wiring
+          library={library}
+          activePeriod={activePeriod}
+          textbookTarget={textbookTarget}
+          onSaveTextbookItem={saveTextbookItem}
+          onUseTextbookIn={useTextbookIn}
+          onToast={onToast}
         />
       )}
 
@@ -962,7 +1010,13 @@ function ToolWorkspace({
   budget,
   onPatch,
   onCommitEdit,
-  schoolType
+  schoolType,
+  library,
+  activePeriod,
+  textbookTarget,
+  onSaveTextbookItem,
+  onUseTextbookIn,
+  onToast
 }) {
   const [previewOpen, setPreviewOpen] = useState(false);
 
@@ -970,21 +1024,20 @@ function ToolWorkspace({
   // patches spec.sectionOrder — the spec builder lays parts out in that order.
   const [sectionDragIndex, setSectionDragIndex] = useState(null);
 
-  // TEXTBOOK — clean placeholder shell. No builder, curriculum data, or
-  // agent wiring yet; just the launcher entry and a way back to the hub.
+  // TEXTBOOK — real zero-scroll 2-column RETRO-OS reader (curriculum data +
+  // CRT figures + reuse hooks), registered per subject/course in textbooks/.
   if (tool.kind === 'textbook') {
     return (
-      <div style={styles.textbookShell}>
-        <div style={styles.textbookShellCard}>
-          <RetroStudioIcon kind="textbook" size={56} />
-          <div style={styles.textbookShellTitle}>{tool.label}</div>
-          <div style={styles.textbookShellSub}>{tool.sub}</div>
-          <div style={styles.textbookShellNote}>EMPTY SHELL — BUILDER NOT WIRED YET</div>
-          <button type="button" style={styles.backButton} onClick={onBackToHub}>
-            &larr; BACK TO STUDIO
-          </button>
-        </div>
-      </div>
+      <TextbookView
+        schedule={schedule}
+        activePeriod={activePeriod}
+        library={library}
+        focus={textbookTarget}
+        onBackToHub={onBackToHub}
+        onSaveToLibrary={onSaveTextbookItem}
+        onUseIn={onUseTextbookIn}
+        onToast={onToast}
+      />
     );
   }
 
@@ -2842,7 +2895,7 @@ function PaperPreview({ doc, onPatch, onCommitEdit, schoolType }) {
           <div style={styles.formulaBox}>
             <div style={styles.formulaBoxTitle}>FORMULA / REFERENCE BOX</div>
             {extras.formulaBox.map((line, i) => (
-              <div key={i} style={styles.formulaLine}>{line}</div>
+              <div key={i} style={styles.formulaLine}><MathText text={line} /></div>
             ))}
           </div>
         )}
@@ -4061,7 +4114,8 @@ const styles = {
   formulaLine: {
     fontSize: '0.68rem',
     fontWeight: 'bold',
-    lineHeight: 1.7
+    lineHeight: 1.9,
+    whiteSpace: 'pre-wrap'
   },
   passageBox: {
     margin: '12px 18px 0',
@@ -5638,43 +5692,5 @@ const styles = {
     letterSpacing: '0.4px',
     padding: '8px 9px',
     whiteSpace: 'nowrap'
-  },
-
-  // --- TEXTBOOK placeholder shell ---
-  textbookShell: {
-    flex: 1,
-    minHeight: 0,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '28px 16px'
-  },
-  textbookShellCard: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '8px',
-    padding: '30px 34px',
-    borderRadius: '10px',
-    border: '1px dashed #2b2b2b',
-    backgroundColor: '#131313',
-    textAlign: 'center'
-  },
-  textbookShellTitle: {
-    color: '#f5f1dd',
-    fontWeight: 'bold',
-    fontSize: '0.9rem',
-    letterSpacing: '2px'
-  },
-  textbookShellSub: {
-    color: '#5e6e5e',
-    fontSize: '0.62rem',
-    letterSpacing: '0.5px'
-  },
-  textbookShellNote: {
-    marginTop: '4px',
-    color: '#6f7f6f',
-    fontSize: '0.58rem',
-    letterSpacing: '1.5px'
   }
 };

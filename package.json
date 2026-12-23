@@ -11,6 +11,7 @@
     "test": "node tests/run-gradebook-tests.mjs && node tests/run-studio-tests.mjs && node tests/run-console-profile-tests.mjs && node tests/run-classroom-tests.mjs && node tests/run-email-agent-tests.mjs"
   },
   "dependencies": {
+    "katex": "^0.19.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },

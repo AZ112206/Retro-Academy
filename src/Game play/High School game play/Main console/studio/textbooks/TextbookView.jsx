@@ -1,0 +1,1234 @@
+// TextbookView.jsx — Zero-scroll 2-column RETRO-OS TEXTBOOK reader for STUDIO.
+// Left: collapsible Unit -> Chapter -> Section tree (+ client-side keyword search).
+// Right: active section facts, vocab, reusable CRT figures, and hand-off actions.
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+import MathFormula from '../MathFormula.jsx';
+import {
+  listTextbookCourses,
+  textbookCourseKey,
+  findActiveTextbookCourse,
+  findPeriodForSubject,
+  flattenSections,
+  findSectionRef,
+  chapterPageRef,
+  searchTextbook,
+  buildTextbookLink,
+  isFigureSaved,
+  makeFigureLibraryItem,
+  isFormulaSaved,
+  makeFormulaLibraryItem,
+  countChapters,
+  countSections
+} from './index.js';
+
+export default function TextbookView({
+  schedule = [],
+  activePeriod = null,
+  library = [],
+  focus = null,
+  onBackToHub,
+  onSaveToLibrary,
+  onUseIn,
+  onToast
+}) {
+  const courses = useMemo(() => listTextbookCourses(), []);
+  const activeMatch = useMemo(() => findActiveTextbookCourse(schedule, activePeriod), [schedule, activePeriod]);
+  const focusCourse = focus
+    ? courses.find((course) => (
+      course.subject === focus.subject
+      && (!focus.courseId || course.courseId === focus.courseId)
+    )) || null
+    : null;
+  const initialCourse = focusCourse
+    || (activeMatch && courses.find((course) => textbookCourseKey(course) === textbookCourseKey(activeMatch.entry)))
+    || courses[0]
+    || null;
+  const initialRef = initialCourse
+    ? (focus ? findSectionRef(initialCourse, focus.sectionId) : null)
+      || flattenSections(initialCourse)[0]
+      || null
+    : null;
+
+  const [courseKey, setCourseKey] = useState(() => (initialCourse ? textbookCourseKey(initialCourse) : ''));
+  const [selection, setSelection] = useState(() => ({
+    unitId: initialRef?.unit.id || '',
+    chapterId: initialRef?.chapter.id || '',
+    sectionId: initialRef?.section.id || ''
+  }));
+  const [expandedUnits, setExpandedUnits] = useState(() => new Set(initialRef ? [initialRef.unit.id] : []));
+  const [expandedChapters, setExpandedChapters] = useState(() => new Set(initialRef ? [initialRef.chapter.id] : []));
+  const [query, setQuery] = useState('');
+  const viewerRef = useRef(null);
+
+  const entry = courses.find((course) => textbookCourseKey(course) === courseKey) || initialCourse;
+
+  const rows = useMemo(() => (entry ? flattenSections(entry) : []), [entry]);
+  const current = useMemo(() => (
+    entry ? (findSectionRef(entry, selection.sectionId) || rows[0] || null) : null
+  ), [entry, rows, selection.sectionId]);
+  const currentSectionId = current?.section.id || '';
+
+  useEffect(() => {
+    if (viewerRef.current) viewerRef.current.scrollTop = 0;
+  }, [currentSectionId]);
+
+  const linkedPeriod = useMemo(() => (
+    entry ? findPeriodForSubject(schedule, entry.subject, activePeriod) : null
+  ), [schedule, entry, activePeriod]);
+
+  const searchActive = query.trim().length > 0;
+  const searchResults = useMemo(() => (
+    entry && searchActive ? searchTextbook(entry, query) : null
+  ), [entry, query, searchActive]);
+  const matchIds = useMemo(
+    () => new Set((searchResults || []).map((row) => row.section.id)),
+    [searchResults]
+  );
+  const visibleUnits = useMemo(() => {
+    if (!entry) return [];
+    if (!searchActive) return entry.textbook.units;
+    return entry.textbook.units
+      .map((unit) => ({
+        ...unit,
+        chapters: unit.chapters
+          .map((chapter) => ({
+            ...chapter,
+            sections: chapter.sections.filter((section) => matchIds.has(section.id))
+          }))
+          .filter((chapter) => chapter.sections.length > 0)
+      }))
+      .filter((unit) => unit.chapters.length > 0);
+  }, [entry, searchActive, matchIds]);
+
+  const savedCount = useMemo(() => {
+    if (!entry) return 0;
+    const ids = new Set();
+    (library || []).forEach((item) => {
+      const ref = item?.textbookRef;
+      if (item?.toolKey === 'textbook' && ref?.subject === entry.subject && ref?.courseId === entry.courseId) {
+        if (ref.figureId) ids.add(`figure:${ref.figureId}`);
+        if (ref.formulaId) ids.add(`formula:${ref.formulaId}`);
+      }
+    });
+    return ids.size;
+  }, [library, entry]);
+
+  if (!entry || !current) {
+    return (
+      <div style={styles.root}>
+        <div style={styles.topBar}>
+          <button type="button" style={styles.backButton} onClick={onBackToHub}>&larr; BACK TO STUDIO</button>
+          <span style={styles.brandTitle}>TEXTBOOK</span>
+        </div>
+        <div style={styles.emptyState}>NO TEXTBOOK REGISTERED YET.</div>
+      </div>
+    );
+  }
+
+  const pageRef = chapterPageRef(current.chapter, current.section);
+  const sectionFormulas = current.section.formulas || [];
+  const sectionFigures = (current.section.figureIds || [])
+    .map((figureId) => entry.figures?.[figureId])
+    .filter(Boolean);
+
+  const optionLabel = (course) => {
+    const period = findPeriodForSubject(schedule, course.subject, activePeriod);
+    return `${course.textbook.title.toUpperCase()}${period ? ` · P${period}` : ''}`;
+  };
+
+  const changeCourse = (nextKey) => {
+    const next = courses.find((course) => textbookCourseKey(course) === nextKey);
+    if (!next) return;
+    const ref = flattenSections(next)[0] || null;
+    setCourseKey(nextKey);
+    setSelection({
+      unitId: ref?.unit.id || '',
+      chapterId: ref?.chapter.id || '',
+      sectionId: ref?.section.id || ''
+    });
+    setExpandedUnits(new Set(ref ? [ref.unit.id] : []));
+    setExpandedChapters(new Set(ref ? [ref.chapter.id] : []));
+    setQuery('');
+  };
+
+  const selectSection = (unit, chapter, section) => {
+    setSelection({ unitId: unit.id, chapterId: chapter.id, sectionId: section.id });
+    setExpandedUnits((existing) => new Set(existing).add(unit.id));
+    setExpandedChapters((existing) => new Set(existing).add(chapter.id));
+  };
+
+  const toggleUnit = (unitId) => {
+    setExpandedUnits((existing) => {
+      const next = new Set(existing);
+      if (next.has(unitId)) next.delete(unitId);
+      else next.add(unitId);
+      return next;
+    });
+  };
+
+  const toggleChapter = (chapterId) => {
+    setExpandedChapters((existing) => {
+      const next = new Set(existing);
+      if (next.has(chapterId)) next.delete(chapterId);
+      else next.add(chapterId);
+      return next;
+    });
+  };
+
+  const expandAll = () => {
+    setExpandedUnits(new Set(entry.textbook.units.map((unit) => unit.id)));
+    setExpandedChapters(new Set(entry.textbook.units.flatMap((unit) => unit.chapters.map((chapter) => chapter.id))));
+  };
+
+  const collapseAll = () => {
+    setExpandedUnits(new Set());
+    setExpandedChapters(new Set());
+  };
+
+  const handleSearchKey = (event) => {
+    if (event.key === 'Enter' && searchResults && searchResults.length > 0) {
+      const first = searchResults[0];
+      selectSection(first.unit, first.chapter, first.section);
+    }
+    if (event.key === 'Escape') setQuery('');
+  };
+
+  const handleSaveFigure = (figure) => {
+    if (isFigureSaved(library, entry, figure.id)) return;
+    const item = makeFigureLibraryItem(entry, current.unit, current.chapter, current.section, figure);
+    onSaveToLibrary?.(item);
+  };
+
+  const handleSaveFormula = (formula) => {
+    if (isFormulaSaved(library, entry, formula.id)) return;
+    const item = makeFormulaLibraryItem(entry, current.unit, current.chapter, current.section, formula);
+    onSaveToLibrary?.(item);
+  };
+
+  const handleUseIn = (toolKey) => {
+    const link = buildTextbookLink(entry, current.unit, current.chapter, current.section, toolKey, linkedPeriod);
+    if (onUseIn) onUseIn(toolKey, link);
+    else onToast?.(`TEXTBOOK LINK READY — ${pageRef}`);
+  };
+
+  return (
+    <div style={styles.root}>
+      <header style={styles.topBar}>
+        <button type="button" style={styles.backButton} onClick={onBackToHub}>&larr; BACK TO STUDIO</button>
+        <div style={styles.brandBlock}>
+          <span style={styles.brandTitle}>TEXTBOOK</span>
+          <span style={styles.brandSub}>{entry.textbook.edition}</span>
+        </div>
+        <label style={styles.topField}>
+          <span style={styles.topLabel}>COURSE</span>
+          <select
+            style={styles.courseSelect}
+            value={textbookCourseKey(entry)}
+            onChange={(event) => changeCourse(event.target.value)}
+            aria-label="Course selector"
+          >
+            {courses.map((course) => (
+              <option key={textbookCourseKey(course)} value={textbookCourseKey(course)}>
+                {optionLabel(course)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label style={{ ...styles.topField, ...styles.searchField }}>
+          <span style={styles.topLabel}>SECTION SEARCH</span>
+          <span style={styles.searchWrap}>
+            <input
+              style={styles.searchInput}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={handleSearchKey}
+              placeholder="SEARCH SECTIONS, FORMULAS, VOCAB..."
+              aria-label="Search sections"
+            />
+            {query ? (
+              <button type="button" style={styles.searchClear} onClick={() => setQuery('')} aria-label="Clear search">&times;</button>
+            ) : null}
+          </span>
+        </label>
+        <div style={styles.topChips}>
+          <span style={searchActive ? styles.matchChip : styles.infoChip}>
+            {searchActive
+              ? `${(searchResults || []).length} MATCH${(searchResults || []).length === 1 ? '' : 'ES'}`
+              : `${entry.textbook.units.length}U · ${countChapters(entry)}CH · ${countSections(entry)}SEC`}
+          </span>
+          {savedCount > 0 ? <span style={styles.savedChip}>{`${savedCount} SAVED`}</span> : null}
+        </div>
+      </header>
+
+      <div style={styles.columns}>
+        <aside style={styles.tree} aria-label="Textbook unit and chapter outline">
+          <div style={styles.treeHead}>
+            <div style={styles.treeHeadText}>
+              <div style={styles.treeTitle}>{`${entry.shortLabel || 'COURSE'} SEQUENCE`}</div>
+              <div style={styles.treeSub}>{entry.textbook.tagline}</div>
+            </div>
+            <div style={styles.treeTools}>
+              <button type="button" style={styles.treeTool} onClick={expandAll} title="Expand every unit and chapter">ALL +</button>
+              <button type="button" style={styles.treeTool} onClick={collapseAll} title="Collapse every unit and chapter">ALL &minus;</button>
+            </div>
+          </div>
+          <div className="no-scrollbar" style={styles.treeScroll}>
+            {visibleUnits.length === 0 ? (
+              <div style={styles.treeEmpty}>
+                {`NO SECTIONS MATCH "${query.trim().toUpperCase()}". TRY A FORMULA, VOCAB TERM, OR CHAPTER NAME.`}
+              </div>
+            ) : null}
+            {visibleUnits.map((unit) => {
+              const unitOpen = searchActive || expandedUnits.has(unit.id);
+              const unitActive = current.unit.id === unit.id;
+              return (
+                <div key={unit.id} style={styles.unitBlock}>
+                  <button
+                    type="button"
+                    style={{ ...styles.unitRow, ...(unitActive ? styles.unitRowActive : {}) }}
+                    onClick={() => toggleUnit(unit.id)}
+                    aria-expanded={unitOpen}
+                  >
+                    <span style={styles.caret}>{unitOpen ? '▾' : '▸'}</span>
+                    <span style={styles.unitTag}>{`UNIT ${unit.unitNumber}`}</span>
+                    <span style={styles.unitName}>{unit.title}</span>
+                  </button>
+                  {unitOpen ? unit.chapters.map((chapter) => {
+                    const chapterOpen = searchActive || expandedChapters.has(chapter.id);
+                    const chapterActive = current.chapter.id === chapter.id;
+                    return (
+                      <div key={chapter.id} style={styles.chapterBlock}>
+                        <button
+                          type="button"
+                          style={{ ...styles.chapterRow, ...(chapterActive ? styles.chapterRowActive : {}) }}
+                          onClick={() => toggleChapter(chapter.id)}
+                          aria-expanded={chapterOpen}
+                        >
+                          <span style={styles.caretSmall}>{chapterOpen ? '▾' : '▸'}</span>
+                          <span style={styles.chapterTag}>{`CH. ${chapter.chapterNumber}`}</span>
+                          <span style={styles.chapterName}>{chapter.title}</span>
+                          {searchActive ? <span style={styles.chapterCount}>{chapter.sections.length}</span> : null}
+                        </button>
+                        {chapterOpen ? chapter.sections.map((section) => {
+                          const active = current.section.id === section.id;
+                          return (
+                            <button
+                              key={section.id}
+                              type="button"
+                              style={{
+                                ...styles.sectionRow,
+                                ...(active ? styles.sectionRowActive : {}),
+                                ...(searchActive && !active ? styles.sectionRowMatch : {})
+                              }}
+                              onClick={() => selectSection(unit, chapter, section)}
+                            >
+                              <span style={styles.sectionNum}>{section.sectionNumber}</span>
+                              <span style={styles.sectionName}>{section.title}</span>
+                            </button>
+                          );
+                        }) : null}
+                      </div>
+                    );
+                  }) : null}
+                </div>
+              );
+            })}
+          </div>
+        </aside>
+
+        <section style={styles.viewer} aria-label="Active textbook section">
+          <div ref={viewerRef} className="no-scrollbar" style={styles.viewerScroll}>
+            <div style={styles.sectionHead}>
+              <div style={styles.badgeRow}>
+                <span style={styles.unitBadge}>{`UNIT ${current.unit.unitNumber} · ${current.unit.title.toUpperCase()}`}</span>
+                <span style={styles.chapterBadge}>{`CH. ${current.chapter.chapterNumber} · ${current.chapter.title.toUpperCase()}`}</span>
+              </div>
+              <h2 style={styles.sectionTitle}>{current.section.title}</h2>
+              <div style={styles.sectionMetaRow}>
+                <span style={styles.pageRef}>{pageRef}</span>
+                <span style={styles.metaDot}>·</span>
+                <span style={styles.metaText}>{`${(current.section.keyFacts || []).length} KEY FACTS`}</span>
+                {sectionFormulas.length > 0 ? (
+                  <>
+                    <span style={styles.metaDot}>·</span>
+                    <span style={styles.metaText}>{`${sectionFormulas.length} FORMULA${sectionFormulas.length === 1 ? '' : 'S'}`}</span>
+                  </>
+                ) : null}
+                <span style={styles.metaDot}>·</span>
+                <span style={styles.metaText}>{`${(current.section.vocab || []).length} TERMS`}</span>
+                <span style={styles.metaDot}>·</span>
+                <span style={styles.metaText}>{`${sectionFigures.length} FIGURE${sectionFigures.length === 1 ? '' : 'S'}`}</span>
+              </div>
+              {current.unit.summary ? <div style={styles.unitSummary}>{current.unit.summary}</div> : null}
+            </div>
+
+            <div style={styles.factPanel}>
+              <div style={styles.factHead}>
+                <span style={styles.factHeadTitle}>KEY FACTS</span>
+                <span style={styles.factHeadHint}>PLAIN-ENGLISH CONCEPTS — 10 SECOND SCAN</span>
+              </div>
+              <ol style={styles.factList}>
+                {(current.section.keyFacts || []).map((fact, index) => (
+                  <li key={index} style={styles.factItem}>
+                    <span style={styles.factIndex}>{String(index + 1).padStart(2, '0')}</span>
+                    <span style={styles.factText}>{fact}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {sectionFormulas.length > 0 ? (
+              <div style={styles.formulaPanel}>
+                <div style={styles.formulaHeadRow}>
+                  <span style={styles.formulaHead}>FORMULAS &amp; EQUATIONS</span>
+                  <span style={styles.formulaHint}>SAVE TO LIBRARY → REUSE IN QUIZZES · TESTS · HANDOUTS · SLIDES</span>
+                </div>
+                <div style={styles.formulaGrid}>
+                  {sectionFormulas.map((formula) => {
+                    const saved = isFormulaSaved(library, entry, formula.id);
+                    return (
+                      <div key={formula.id} style={styles.formulaCard}>
+                        <div style={styles.formulaCardHead}>
+                          <span style={styles.formulaName}>{formula.name.toUpperCase()}</span>
+                          <button
+                            type="button"
+                            style={{ ...styles.saveButton, ...(saved ? styles.saveButtonSaved : {}) }}
+                            disabled={saved}
+                            onClick={() => handleSaveFormula(formula)}
+                            title="Save a reusable formula reference to Studio's SAVED LIBRARY"
+                          >
+                            {saved ? 'SAVED ✓' : '+ SAVE TO LIBRARY'}
+                          </button>
+                        </div>
+                        <div style={styles.formulaEquation}>
+                          <MathFormula latex={formula.latex || formula.equation} displayMode />
+                        </div>
+                        <div style={styles.formulaVariables}>{formula.variables}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+
+            <div style={styles.vocabPanel}>
+              <div style={styles.vocabHead}>KEY TERMS / VOCAB</div>
+              <div style={styles.vocabGrid}>
+                {(current.section.vocab || []).map((item) => (
+                  <div key={item.term} style={styles.vocabItem}>
+                    <div style={styles.vocabTerm}>{item.term.toUpperCase()}</div>
+                    <div style={styles.vocabDef}>{item.definition}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div style={styles.figuresBlock}>
+              <div style={styles.figuresHeadRow}>
+                <span style={styles.figuresHead}>VISUAL FIGURES</span>
+                <span style={styles.figuresHint}>SAVE TO LIBRARY → REUSE IN SLIDES · HANDOUTS · HW · QUIZZES</span>
+              </div>
+              {sectionFigures.length === 0 ? (
+                <div style={styles.noFigures}>NO FIGURE ASSIGNED TO THIS SECTION — THE KEY FACTS STAND ALONE.</div>
+              ) : sectionFigures.map((figure, index) => {
+                const saved = isFigureSaved(library, entry, figure.id);
+                const svg = entry.renderFigure(figure.id);
+                return (
+                  <div key={figure.id} style={styles.figureCard}>
+                    <div style={styles.figureHead}>
+                      <span style={styles.figureTitle}>{`FIG. ${index + 1} · ${figure.title.toUpperCase()}`}</span>
+                      <button
+                        type="button"
+                        style={{ ...styles.saveButton, ...(saved ? styles.saveButtonSaved : {}) }}
+                        disabled={saved}
+                        onClick={() => handleSaveFigure(figure)}
+                        title="Save a reusable reference copy to Studio's SAVED LIBRARY"
+                      >
+                        {saved ? 'SAVED ✓' : '+ SAVE TO LIBRARY'}
+                      </button>
+                    </div>
+                    <div style={styles.figureCanvas} dangerouslySetInnerHTML={{ __html: svg }} />
+                    <div style={styles.figureCaption}>{figure.caption}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div style={styles.actionBar}>
+            <button
+              type="button"
+              style={{ ...styles.actionButton, ...styles.actionButtonPrimary }}
+              onClick={() => handleUseIn('handout')}
+              title="Prefill HANDOUT / DOC with this chapter, section, title and page range"
+            >
+              &rarr; USE IN HANDOUT / DOC
+            </button>
+            <button
+              type="button"
+              style={{ ...styles.actionButton, ...styles.actionButtonSlides }}
+              onClick={() => handleUseIn('slides')}
+              title="Prefill SLIDES DECK with this chapter, section, title and page range"
+            >
+              &rarr; USE IN SLIDES DECK
+            </button>
+            <button
+              type="button"
+              style={{ ...styles.actionButton, ...styles.actionButtonQuiz }}
+              onClick={() => handleUseIn('quiz')}
+              title="Prefill QUIZ / TEST with this chapter, section, title and page range"
+            >
+              &rarr; USE IN QUIZ / TEST
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  root: {
+    flex: 1,
+    minHeight: 0,
+    minWidth: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    fontFamily: '"Courier New", Courier, monospace',
+    backgroundColor: '#101010',
+    overflow: 'hidden'
+  },
+  topBar: {
+    flexShrink: 0,
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '10px',
+    padding: '9px 12px',
+    backgroundColor: '#131313',
+    borderBottom: '2px solid #39FF14'
+  },
+  backButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.66rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#9acb92',
+    backgroundColor: '#12140f',
+    border: '1px solid #2b3524',
+    borderRadius: '6px',
+    padding: '8px 11px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  brandBlock: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '1px',
+    minWidth: 0
+  },
+  brandTitle: {
+    color: '#39FF14',
+    fontSize: '0.85rem',
+    fontWeight: 'bold',
+    letterSpacing: '2.5px',
+    lineHeight: 1.1
+  },
+  brandSub: {
+    color: '#5e7e5e',
+    fontSize: '0.5rem',
+    letterSpacing: '1px',
+    whiteSpace: 'nowrap'
+  },
+  topField: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '3px',
+    minWidth: 0
+  },
+  searchField: {
+    flex: '1 1 220px',
+    minWidth: '180px'
+  },
+  topLabel: {
+    color: '#6f8f6f',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.3px'
+  },
+  courseSelect: {
+    fontFamily: 'inherit',
+    fontSize: '0.64rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    color: '#f6d365',
+    backgroundColor: '#0d130d',
+    border: '1px solid #3a4a2a',
+    borderRadius: '5px',
+    padding: '7px 8px',
+    cursor: 'pointer',
+    maxWidth: '260px'
+  },
+  searchWrap: {
+    display: 'flex',
+    alignItems: 'center',
+    backgroundColor: '#0d130d',
+    border: '1px solid #2f4a2f',
+    borderRadius: '5px',
+    overflow: 'hidden'
+  },
+  searchInput: {
+    flex: '1 1 auto',
+    minWidth: 0,
+    fontFamily: 'inherit',
+    fontSize: '0.64rem',
+    letterSpacing: '0.4px',
+    color: '#f5f1dd',
+    backgroundColor: 'transparent',
+    border: 'none',
+    outline: 'none',
+    padding: '7px 9px'
+  },
+  searchClear: {
+    flex: '0 0 auto',
+    fontFamily: 'inherit',
+    fontSize: '0.8rem',
+    fontWeight: 'bold',
+    color: '#9acb92',
+    backgroundColor: 'transparent',
+    border: 'none',
+    cursor: 'pointer',
+    padding: '4px 9px'
+  },
+  topChips: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '5px',
+    marginLeft: 'auto'
+  },
+  infoChip: {
+    color: '#7f9f7f',
+    fontSize: '0.55rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    border: '1px dashed #2f4a2f',
+    borderRadius: '999px',
+    padding: '4px 9px',
+    whiteSpace: 'nowrap'
+  },
+  matchChip: {
+    color: '#f6d365',
+    fontSize: '0.55rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    border: '1px dashed #7a5f1d',
+    borderRadius: '999px',
+    padding: '4px 9px',
+    backgroundColor: '#1a1608',
+    whiteSpace: 'nowrap'
+  },
+  savedChip: {
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    fontSize: '0.55rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    borderRadius: '999px',
+    padding: '4px 9px',
+    whiteSpace: 'nowrap'
+  },
+  columns: {
+    flex: 1,
+    minHeight: 0,
+    minWidth: 0,
+    display: 'grid',
+    gridTemplateColumns: 'minmax(230px, 32%) minmax(0, 1fr)',
+    gap: '10px',
+    padding: '10px',
+    overflow: 'hidden'
+  },
+  tree: {
+    minHeight: 0,
+    minWidth: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    backgroundColor: '#131313',
+    border: '1px solid #252525',
+    borderRadius: '8px',
+    overflow: 'hidden'
+  },
+  treeHead: {
+    flexShrink: 0,
+    display: 'flex',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: '6px',
+    padding: '9px 10px',
+    borderBottom: '1px solid #252525',
+    backgroundColor: '#0f150f'
+  },
+  treeHeadText: {
+    minWidth: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '2px'
+  },
+  treeTitle: {
+    color: '#39FF14',
+    fontSize: '0.66rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.4px'
+  },
+  treeSub: {
+    color: '#5e7e5e',
+    fontSize: '0.5rem',
+    lineHeight: 1.35
+  },
+  treeTools: {
+    flexShrink: 0,
+    display: 'flex',
+    gap: '4px'
+  },
+  treeTool: {
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    color: '#9acb92',
+    backgroundColor: '#12140f',
+    border: '1px solid #2b3524',
+    borderRadius: '4px',
+    padding: '4px 5px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  treeScroll: {
+    flex: '1 1 auto',
+    minHeight: 0,
+    overflowY: 'auto',
+    padding: '6px'
+  },
+  treeEmpty: {
+    color: '#f6d365',
+    fontSize: '0.6rem',
+    lineHeight: 1.5,
+    letterSpacing: '0.5px',
+    border: '1px dashed #4a3d1a',
+    borderRadius: '6px',
+    padding: '10px',
+    margin: '4px'
+  },
+  unitBlock: {
+    marginBottom: '4px'
+  },
+  unitRow: {
+    width: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    textAlign: 'left',
+    color: '#d6e8d6',
+    backgroundColor: '#101a10',
+    border: '1px solid #223522',
+    borderRadius: '5px',
+    padding: '7px 7px',
+    cursor: 'pointer'
+  },
+  unitRowActive: {
+    borderColor: '#39ff14',
+    boxShadow: 'inset 2px 0 0 #39ff14'
+  },
+  caret: {
+    flexShrink: 0,
+    color: '#39FF14',
+    fontSize: '0.72rem',
+    width: '10px'
+  },
+  unitTag: {
+    flexShrink: 0,
+    color: '#39FF14',
+    fontSize: '0.55rem',
+    letterSpacing: '1px'
+  },
+  unitName: {
+    flex: '1 1 auto',
+    minWidth: 0,
+    overflowWrap: 'break-word'
+  },
+  chapterBlock: {
+    marginLeft: '10px',
+    marginTop: '3px'
+  },
+  chapterRow: {
+    width: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '5px',
+    fontFamily: 'inherit',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.3px',
+    textAlign: 'left',
+    color: '#9acb92',
+    backgroundColor: 'transparent',
+    border: '1px solid transparent',
+    borderRadius: '4px',
+    padding: '5px 6px',
+    cursor: 'pointer'
+  },
+  chapterRowActive: {
+    color: '#f5f1dd',
+    backgroundColor: '#151f15'
+  },
+  caretSmall: {
+    flexShrink: 0,
+    color: '#6f9f6f',
+    fontSize: '0.62rem',
+    width: '9px'
+  },
+  chapterTag: {
+    flexShrink: 0,
+    color: '#00FFFF',
+    fontSize: '0.53rem',
+    letterSpacing: '0.6px'
+  },
+  chapterName: {
+    flex: '1 1 auto',
+    minWidth: 0,
+    overflowWrap: 'break-word'
+  },
+  chapterCount: {
+    flexShrink: 0,
+    color: '#f6d365',
+    fontSize: '0.5rem',
+    border: '1px solid #5a4a1a',
+    borderRadius: '999px',
+    padding: '1px 5px'
+  },
+  sectionRow: {
+    width: '100%',
+    display: 'flex',
+    alignItems: 'baseline',
+    gap: '6px',
+    fontFamily: 'inherit',
+    fontSize: '0.58rem',
+    textAlign: 'left',
+    color: '#a8b8a8',
+    backgroundColor: 'transparent',
+    border: '1px solid transparent',
+    borderRadius: '4px',
+    padding: '5px 6px 5px 14px',
+    cursor: 'pointer',
+    lineHeight: 1.3
+  },
+  sectionRowActive: {
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    borderColor: '#39FF14',
+    fontWeight: 'bold'
+  },
+  sectionRowMatch: {
+    backgroundColor: '#121a12',
+    borderColor: '#2a3f2a'
+  },
+  sectionNum: {
+    flexShrink: 0,
+    fontSize: '0.53rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    opacity: 0.9
+  },
+  sectionName: {
+    flex: '1 1 auto',
+    minWidth: 0,
+    overflowWrap: 'break-word'
+  },
+  viewer: {
+    minHeight: 0,
+    minWidth: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    backgroundColor: '#131313',
+    border: '1px solid #252525',
+    borderRadius: '8px',
+    overflow: 'hidden'
+  },
+  viewerScroll: {
+    flex: '1 1 auto',
+    minHeight: 0,
+    overflowY: 'auto',
+    padding: '14px 16px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '12px'
+  },
+  sectionHead: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '5px',
+    borderBottom: '1px solid #252525',
+    paddingBottom: '10px'
+  },
+  badgeRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '6px'
+  },
+  unitBadge: {
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    fontSize: '0.53rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px',
+    borderRadius: '3px',
+    padding: '3px 6px'
+  },
+  chapterBadge: {
+    color: '#00FFFF',
+    backgroundColor: '#081818',
+    border: '1px solid #1f5a5a',
+    fontSize: '0.53rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px',
+    borderRadius: '3px',
+    padding: '3px 6px'
+  },
+  sectionTitle: {
+    margin: 0,
+    color: '#f5f1dd',
+    fontSize: '1.08rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.6px',
+    lineHeight: 1.25
+  },
+  sectionMetaRow: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '6px'
+  },
+  pageRef: {
+    color: '#39FF14',
+    fontSize: '0.66rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px'
+  },
+  metaDot: {
+    color: '#3f5a3f',
+    fontSize: '0.6rem'
+  },
+  metaText: {
+    color: '#7f9f7f',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px'
+  },
+  unitSummary: {
+    color: '#9ab09a',
+    fontSize: '0.62rem',
+    lineHeight: 1.45,
+    fontStyle: 'italic'
+  },
+  factPanel: {
+    backgroundColor: '#101a10',
+    border: '1px solid #233a23',
+    borderLeft: '3px solid #39FF14',
+    borderRadius: '8px',
+    padding: '11px 13px'
+  },
+  factHead: {
+    display: 'flex',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '4px',
+    marginBottom: '8px'
+  },
+  factHeadTitle: {
+    color: '#39FF14',
+    fontSize: '0.68rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.6px'
+  },
+  factHeadHint: {
+    color: '#5e7e5e',
+    fontSize: '0.5rem',
+    letterSpacing: '0.8px'
+  },
+  factList: {
+    listStyle: 'none',
+    margin: 0,
+    padding: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '7px'
+  },
+  factItem: {
+    display: 'flex',
+    alignItems: 'baseline',
+    gap: '8px'
+  },
+  factIndex: {
+    flexShrink: 0,
+    color: '#39FF14',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px'
+  },
+  factText: {
+    flex: '1 1 auto',
+    minWidth: 0,
+    color: '#e6efe0',
+    fontSize: '0.68rem',
+    lineHeight: 1.5
+  },
+  formulaPanel: {
+    background: 'linear-gradient(180deg, #0d1a0b 0%, #081207 100%)',
+    border: '1px solid #2a5a2a',
+    borderLeft: '3px solid #39FF14',
+    borderRadius: '8px',
+    padding: '11px 13px',
+    boxShadow: 'inset 0 0 22px rgba(57, 255, 20, 0.05)'
+  },
+  formulaHeadRow: {
+    display: 'flex',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '4px',
+    marginBottom: '9px'
+  },
+  formulaHead: {
+    color: '#39FF14',
+    fontSize: '0.68rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.6px'
+  },
+  formulaHint: {
+    color: '#5e7e5e',
+    fontSize: '0.5rem',
+    letterSpacing: '0.8px'
+  },
+  formulaGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(235px, 1fr))',
+    gap: '9px'
+  },
+  formulaCard: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '7px',
+    minWidth: 0,
+    padding: '10px 11px',
+    background: 'linear-gradient(180deg, #0b1d0b 0%, #061006 100%)',
+    border: '1px solid #245624',
+    borderRadius: '7px',
+    boxShadow: 'inset 0 0 18px rgba(57, 255, 20, 0.06), 0 2px 0 #030803'
+  },
+  formulaCardHead: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '5px'
+  },
+  formulaName: {
+    color: '#7f9f7f',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.2px'
+  },
+  formulaEquation: {
+    color: '#39FF14',
+    fontSize: '0.92rem',
+    fontWeight: 'bold',
+    lineHeight: 1.4,
+    minHeight: '2.2em',
+    display: 'flex',
+    alignItems: 'center',
+    overflowX: 'auto',
+    overflowY: 'hidden',
+    padding: '1px 0',
+    textShadow: '0 0 10px rgba(57, 255, 20, 0.28)'
+  },
+  formulaVariables: {
+    color: '#9ab09a',
+    fontSize: '0.56rem',
+    lineHeight: 1.5,
+    overflowWrap: 'break-word'
+  },
+  vocabPanel: {
+    backgroundColor: '#0d1616',
+    border: '1px solid #1f3a3a',
+    borderLeft: '3px solid #00FFFF',
+    borderRadius: '8px',
+    padding: '11px 13px'
+  },
+  vocabHead: {
+    color: '#00FFFF',
+    fontSize: '0.68rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.6px',
+    marginBottom: '8px'
+  },
+  vocabGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+    gap: '8px'
+  },
+  vocabItem: {
+    backgroundColor: '#0a1212',
+    border: '1px solid #1a2f2f',
+    borderRadius: '5px',
+    padding: '7px 8px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '3px'
+  },
+  vocabTerm: {
+    color: '#f6d365',
+    fontSize: '0.6rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px'
+  },
+  vocabDef: {
+    color: '#bfd0c4',
+    fontSize: '0.58rem',
+    lineHeight: 1.45
+  },
+  figuresBlock: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '9px'
+  },
+  figuresHeadRow: {
+    display: 'flex',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '4px'
+  },
+  figuresHead: {
+    color: '#39FF14',
+    fontSize: '0.68rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.6px'
+  },
+  figuresHint: {
+    color: '#5e7e5e',
+    fontSize: '0.5rem',
+    letterSpacing: '0.8px'
+  },
+  noFigures: {
+    color: '#5e7e5e',
+    fontSize: '0.58rem',
+    letterSpacing: '0.6px',
+    border: '1px dashed #2b2b2b',
+    borderRadius: '6px',
+    padding: '10px'
+  },
+  figureCard: {
+    backgroundColor: '#0d130d',
+    border: '1px solid #263326',
+    borderRadius: '8px',
+    padding: '10px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px'
+  },
+  figureHead: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '6px'
+  },
+  figureTitle: {
+    color: '#f5f1dd',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px'
+  },
+  saveButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.55rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px',
+    color: '#39FF14',
+    backgroundColor: '#0a160a',
+    border: '1px solid #2f6f2f',
+    borderRadius: '5px',
+    padding: '6px 9px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  saveButtonSaved: {
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    borderColor: '#39FF14',
+    cursor: 'default'
+  },
+  figureCanvas: {
+    border: '1px solid #1d2a1d',
+    borderRadius: '6px',
+    backgroundColor: '#050b05',
+    overflow: 'hidden',
+    padding: '2px'
+  },
+  figureCaption: {
+    color: '#9ab09a',
+    fontSize: '0.58rem',
+    lineHeight: 1.45
+  },
+  actionBar: {
+    flexShrink: 0,
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '8px',
+    padding: '10px 12px',
+    borderTop: '1px solid #2b3a2b',
+    backgroundColor: '#0f150f'
+  },
+  actionButton: {
+    flex: '1 1 165px',
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.6px',
+    borderRadius: '6px',
+    padding: '10px 8px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap',
+    textAlign: 'center'
+  },
+  actionButtonPrimary: {
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    border: '1px solid #39FF14',
+    boxShadow: '0 3px #1f7a0c'
+  },
+  actionButtonSlides: {
+    color: '#00FFFF',
+    backgroundColor: '#081414',
+    border: '1px solid #1f6f6f'
+  },
+  actionButtonQuiz: {
+    color: '#f6d365',
+    backgroundColor: '#161207',
+    border: '1px solid #6f5a1f'
+  },
+  emptyState: {
+    flex: 1,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: '#7f9f7f',
+    fontSize: '0.7rem',
+    letterSpacing: '1.5px'
+  }
+};
