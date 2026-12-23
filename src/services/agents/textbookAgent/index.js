@@ -1,14 +1,14 @@
 // index.js — public entry point for the textbookAgent. Resolves natural teacher
 // queries against the active textbook through the shared Ollama client
 // (localLLM.js) with three explicit modes:
-//   CHAT — open conversation, warm replies, last ~6 turns of history, casual
-//          greetings answered locally with no network call.
+//   CHAT — open conversation, warm replies, last ~6 turns of history, small
+//          talk answered by the model when it is reachable.
 //   PLAN — timed 4-step lesson plan card grounded in one real section.
 //   ACT  — grounded quiz questions, formulas, or figure ids from one section.
 // Every mode validates against the real textbook.json and falls back cleanly to
 // deterministic offline builders. Never throws; never invents section ids.
 
-import { getAIMode, generateRaw } from '../../localLLM.js';
+import { getAIMode, generateRaw, TEXTBOOK_AGENT_MODEL } from '../../localLLM.js';
 import {
   systemPrompt,
   buildSearchPrompt,
@@ -33,8 +33,7 @@ import {
   wantsPlan,
   wantsFormula,
   wantsFigure,
-  casualReply,
-  requestedQuestionCount,
+  extractQuestionCount,
   requestedDuration,
   sanitizeQuestions,
   sanitizePlan,
@@ -46,10 +45,14 @@ import {
   findTextbookSectionById
 } from './validator.js';
 
-const SEARCH_TIMEOUT_MS = 6000;
-const ANSWER_TIMEOUT_MS = 10000;
-const QUESTION_TIMEOUT_MS = 15000;
-const CHAT_TIMEOUT_MS = 12000;
+// ASK THE BOOK always uses its own fast model and skips hidden thinking tokens.
+const MODEL = TEXTBOOK_AGENT_MODEL;
+const THINK = false;
+const MODEL_DOWN_REPLY = 'I could not reach the local model. Check that Ollama is running, then try again.';
+const SEARCH_TIMEOUT_MS = 10000;
+const ANSWER_TIMEOUT_MS = 15000;
+const QUESTION_TIMEOUT_MS = 30000;
+const CHAT_TIMEOUT_MS = 20000;
 const ACTIVE_REF_RE = /\b(this|current|active|open)\s+(section|chapter|page|topic)\b/i;
 // Strong school-structure words: these mean the query is about class content.
 const COURSE_HINT_RE = /\b(section|sections|chapter|chapters|unit|units|lesson|lessons|curriculum|syllabus|textbook|worksheet|homework|quiz|quizzes|test|tests|exam|exams|mcq|formula|formulas|equation|equations|diagram|diagrams|figure|figures|graph|graphs|recap|vocab|vocabulary|concept|concepts|student|students|classroom|class|period|grade|slide|slides|handout|doc)\b/i;
@@ -113,7 +116,9 @@ export async function findTextbookSection({ query = '', textbook = null, signal 
       temperature: 0.1,
       json: true,
       timeoutMs: SEARCH_TIMEOUT_MS,
-      signal
+      signal,
+      model: MODEL,
+      think: THINK
     });
   } catch {
     // fall back to keyword match when the local model is unreachable
@@ -160,7 +165,9 @@ async function generateLlmAnswer({ query, section, signal }) {
       temperature: 0.1,
       json: true,
       timeoutMs: ANSWER_TIMEOUT_MS,
-      signal
+      signal,
+      model: MODEL,
+      think: THINK
     });
   } catch {
     // unreachable model -> offline answer
@@ -180,7 +187,9 @@ async function generateLlmChat({ query, section, history, signal }) {
       temperature: 0.5,
       json: true,
       timeoutMs: CHAT_TIMEOUT_MS,
-      signal
+      signal,
+      model: MODEL,
+      think: THINK
     });
   } catch {
     // unreachable model -> offline chat reply
@@ -200,7 +209,9 @@ async function generateLlmQuestions({ query, section, count, subject, textbook, 
       temperature: 0.3,
       json: true,
       timeoutMs: QUESTION_TIMEOUT_MS,
-      signal
+      signal,
+      model: MODEL,
+      think: THINK
     });
   } catch {
     // unreachable model -> offline questions
@@ -219,6 +230,25 @@ async function generateLlmQuestions({ query, section, count, subject, textbook, 
   return clean.length ? clean : null;
 }
 
+/** If the model returns fewer questions than asked, top up with deterministic
+ *  fallback questions built from the same real section's keyFacts, formulas,
+ *  and vocab so "5 quiz questions" always returns 5 (when content allows). */
+function topUpQuestions(questions, { section, textbook, count, subject }) {
+  const out = Array.isArray(questions) ? [...questions] : [];
+  if (out.length >= count) return out.slice(0, count);
+  const prompts = new Set(out.map((question) => cleanInline(question.prompt, 300).toLowerCase()));
+  const fallback = offlineQuestions({ section, textbook, count, subject });
+  for (const question of fallback) {
+    if (out.length >= count) break;
+    const key = cleanInline(question.prompt, 300).toLowerCase();
+    if (!key || prompts.has(key)) continue;
+    prompts.add(key);
+    const safeSection = String(section.id).replace(/[^a-z0-9-]/gi, '');
+    out.push({ ...question, id: `q-${String(subject || 'phys').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4) || 'phys'}-${safeSection}-f${out.length + 1}` });
+  }
+  return out.slice(0, count);
+}
+
 async function generateLlmPlan({ query, section, duration, textbook, signal }) {
   if (getAIMode() !== 'local' || !section) return null;
   let raw = null;
@@ -229,7 +259,9 @@ async function generateLlmPlan({ query, section, duration, textbook, signal }) {
       temperature: 0.3,
       json: true,
       timeoutMs: QUESTION_TIMEOUT_MS,
-      signal
+      signal,
+      model: MODEL,
+      think: THINK
     });
   } catch {
     // unreachable model -> offline plan
@@ -283,13 +315,6 @@ export async function askTextbook({
   if (signal?.aborted) return { ...empty(), aborted: true };
   if (!index.length || !cleanQuery) return empty();
 
-  // Greetings, thanks, identity, and small talk always answer locally in any
-  // mode — no model call and no forced section lookup.
-  const casual = casualReply(cleanQuery);
-  if (casual) {
-    return { ...empty(), answer: casual, source: 'local' };
-  }
-
   // --- CHAT ----------------------------------------------------------------
   if (resolvedMode === 'chat') {
     const refersActive = ACTIVE_REF_RE.test(cleanQuery);
@@ -299,15 +324,11 @@ export async function askTextbook({
     // Pick a real section only when the query is about class content or follows
     // up on the open section. Anything else gets a normal conversational reply.
     let primary = null;
-    let courseIntent = false;
     if (refersActive) {
       primary = activeSection;
-      courseIntent = true;
     } else if (topicMatch.sectionId) {
       primary = findTextbookSectionById(textbook, topicMatch.sectionId);
-      courseIntent = true;
     } else if (courseHint && !unknownTopic) {
-      courseIntent = true;
       if (activeSection) {
         primary = activeSection;
       } else {
@@ -316,7 +337,6 @@ export async function askTextbook({
       }
     } else if (continuation && activeSection) {
       primary = activeSection;
-      courseIntent = true;
     }
 
     const turns = buildTranscript(history);
@@ -336,13 +356,7 @@ export async function askTextbook({
     }
     if (signal?.aborted) return { ...empty(), aborted: true };
     if (!answer) {
-      if (primary) {
-        answer = offlineAnswer(primary);
-      } else if (courseIntent) {
-        answer = 'I could not match that to a section yet. Open a section or name a topic, and I can help with it.';
-      } else {
-        answer = 'I am here and happy to chat. If you want help with class, name a topic or open a section and I will jump in.';
-      }
+      answer = primary ? offlineAnswer(primary) : MODEL_DOWN_REPLY;
     }
     return {
       ...empty(),
@@ -366,12 +380,20 @@ export async function askTextbook({
   const primary = match.sectionId ? findTextbookSectionById(textbook, match.sectionId) : null;
 
   if (!primary) {
+    // No real section matched: let the model reply as a general assistant so
+    // the teacher gets a natural answer instead of a fixed placeholder line.
+    const reply = await generateLlmChat({
+      query: cleanQuery,
+      section: null,
+      history: buildTranscript(history),
+      signal
+    });
+    if (signal?.aborted) return { ...empty(), aborted: true };
     return {
       ...empty(),
       reason: match.reason || '',
-      answer: resolvedMode === 'plan'
-        ? 'Name a topic or open a section, and I can build a timed lesson plan for it.'
-        : 'Name a topic or open a section, and I can make quiz questions or surface its formulas and figures.'
+      answer: reply || MODEL_DOWN_REPLY,
+      source: reply ? 'llm' : 'fallback'
     };
   }
 
@@ -406,7 +428,7 @@ export async function askTextbook({
 
   let questions = [];
   if (wantQuestions) {
-    const count = requestedQuestionCount(cleanQuery, 2);
+    const count = extractQuestionCount(cleanQuery);
     const llmQuestions = await generateLlmQuestions({
       query: cleanQuery,
       section: primary,
@@ -417,7 +439,7 @@ export async function askTextbook({
     });
     if (signal?.aborted) return { ...empty(), aborted: true };
     if (llmQuestions) {
-      questions = llmQuestions;
+      questions = topUpQuestions(llmQuestions, { section: primary, textbook, count, subject });
       usedLlm = true;
     } else {
       questions = offlineQuestions({ section: primary, textbook, count, subject });

@@ -8,6 +8,8 @@ const AI_MODE_KEY = 'retro-console:aimode';
 export const AI_MODES = ['local', 'offline'];
 export const DEFAULT_OLLAMA_BASE = 'http://localhost:11434';
 export const DEFAULT_LOCAL_MODEL = 'qwen2.5:3b';
+// Dedicated model for ASK THE BOOK (textbookAgent) only. Other agents keep DEFAULT_LOCAL_MODEL.
+export const TEXTBOOK_AGENT_MODEL = 'qwen3.5:4b-q4_K_M';
 const STATUS_TIMEOUT_MS = 1500;
 let GENERATE_TIMEOUT_MS = 180000; // full quiz generation on a local 4B model breathes here
 
@@ -116,7 +118,7 @@ function resolveFallback(fallback) {
 /** Granular local-only call. Throws nothing: returns `{ ok, text | reason }` so
  *  callers (e.g. the emailAgent) can tell "Ollama unreachable" from "empty output"
  *  and surface a retryable error instead of silently degrading. */
-async function chatResult({ system, prompt, temperature = 0.7, json = false, timeoutMs = null, signal = null }) {
+async function chatResult({ system, prompt, temperature = 0.7, json = false, timeoutMs = null, signal = null, model: overrideModel = null, think = undefined }) {
   if (mode !== 'local') return { ok: false, reason: 'not_local' };
   if (signal?.aborted) return { ok: false, reason: 'aborted' };
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -132,10 +134,11 @@ async function chatResult({ system, prompt, temperature = 0.7, json = false, tim
       headers: { 'Content-Type': 'application/json' },
       signal: controller?.signal,
       body: JSON.stringify({
-        model,
+        model: String(overrideModel || model).trim() || model,
         stream: false,
         keep_alive: '1h',
         format: json ? 'json' : undefined,
+        ...(think !== undefined ? { think: Boolean(think) } : {}),
         options: { temperature, think: false },
         messages: [
           ...(system ? [{ role: 'system', content: system }] : []),
@@ -168,8 +171,8 @@ async function chat(options) {
  *  where reason ∈ not_local | unreachable | timeout | empty. `timeoutMs` lets a
  *  caller (e.g. the 4B email agent) ask for extra headroom without disturbing the
  *  shared default. */
-export async function generateRaw({ system = '', prompt = '', temperature = 0.7, json = false, timeoutMs = null, signal = null } = {}) {
-  return chatResult({ system, prompt, temperature, json, timeoutMs, signal });
+export async function generateRaw({ system = '', prompt = '', temperature = 0.7, json = false, timeoutMs = null, signal = null, model = null, think = undefined } = {}) {
+  return chatResult({ system, prompt, temperature, json, timeoutMs, signal, model, think });
 }
 
 /** Plain text generation. Offline/not-running/timeout → `fallback` immediately. */

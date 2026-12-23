@@ -248,25 +248,39 @@ export function emptyMatch(reason = '') {
 // ASK THE BOOK: intent detection, grounded answers, quiz question generation
 // ---------------------------------------------------------------------------
 
-export const MAX_QUESTIONS = 3;
+export const MAX_QUESTIONS = 10;
 export const QUESTION_TYPES = ['multiple_choice', 'short_answer'];
 
 const QUESTION_INTENT_RE = /\b(quiz|quizzes|questions?|mcq|multiple[\s-]?choice|short[\s-]?answer|exit\s+ticket|pop\s+quiz|test\s+items?|practice\s+problems?)\b/i;
-const QUESTION_COUNT_RE = /\b(\d+|one|two|three|four|five)\s+(?:[\w-]+\s+){0,2}(?:questions?|mcqs?|items?)\b/i;
-const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+const QUESTION_COUNT_RE = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:[\w-]+\s+){0,3}(?:questions?|mcqs?|items?)\b/i;
+const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 
 /** True when the teacher query asks for quiz/test questions. */
 export function wantsQuestions(query) {
   return QUESTION_INTENT_RE.test(String(query ?? ''));
 }
 
-/** Requested question count, clamped to 1..MAX_QUESTIONS (default 2). */
-export function requestedQuestionCount(query, fallback = 2) {
+/**
+ * Exact requested question count from the teacher query (digits or number
+ * words, e.g. "5 questions" or "five quiz questions"). Defaults to 3 and is
+ * clamped between 1 and MAX_QUESTIONS (10).
+ */
+export function extractQuestionCount(query) {
   const match = String(query ?? '').match(QUESTION_COUNT_RE);
-  if (!match) return Math.min(MAX_QUESTIONS, Math.max(1, Number(fallback) || 2));
+  if (!match) return 3;
   const token = match[1].toLowerCase();
   const parsed = /^\d+$/.test(token) ? Number(token) : NUMBER_WORDS[token];
-  if (!parsed) return Math.min(MAX_QUESTIONS, Math.max(1, Number(fallback) || 2));
+  if (!parsed) return 3;
+  return Math.min(MAX_QUESTIONS, Math.max(1, parsed));
+}
+
+/** Backwards-compatible alias for extractQuestionCount (default 3, max 10). */
+export function requestedQuestionCount(query, fallback = 3) {
+  const match = String(query ?? '').match(QUESTION_COUNT_RE);
+  if (!match) return Math.min(MAX_QUESTIONS, Math.max(1, Number(fallback) || 3));
+  const token = match[1].toLowerCase();
+  const parsed = /^\d+$/.test(token) ? Number(token) : NUMBER_WORDS[token];
+  if (!parsed) return Math.min(MAX_QUESTIONS, Math.max(1, Number(fallback) || 3));
   return Math.min(MAX_QUESTIONS, Math.max(1, parsed));
 }
 
@@ -300,7 +314,8 @@ export function findTextbookSectionById(textbook, sectionId) {
  * Validate a list of LLM question objects against the active textbook.
  * Keeps only strict, complete questions: real sectionId, non-empty prompt and
  * answer, multiple_choice with 2-4 lettered choices (short_answer otherwise).
- * Invalid or hallucinated questions are dropped; capped at MAX_QUESTIONS.
+ * Invalid or hallucinated questions are dropped; capped at the requested count
+ * (up to MAX_QUESTIONS = 10).
  */
 export function sanitizeQuestions(rawList, {
   textbook = null,
@@ -428,9 +443,9 @@ function buildChoices(correct, distractors, slot) {
  * Deterministic offline quiz questions from a real section's keyFacts,
  * formulas, and vocab. Never touches the network. Returns 0..count questions.
  */
-export function offlineQuestions({ section = null, textbook = null, count = 2, subject = 'phys' } = {}) {
+export function offlineQuestions({ section = null, textbook = null, count = 3, subject = 'phys' } = {}) {
   if (!section || !section.id) return [];
-  const limit = Math.min(MAX_QUESTIONS, Math.max(1, Number(count) || 2));
+  const limit = Math.min(MAX_QUESTIONS, Math.max(1, Number(count) || 3));
   const prefix = questionPrefix(subject);
   const siblings = allSections(textbook);
   const vocab = (section.vocab || []).filter((entry) => cleanText(entry?.term, 80) && cleanText(entry?.definition, 160));
@@ -477,6 +492,43 @@ export function offlineQuestions({ section = null, textbook = null, count = 2, s
     }
   });
 
+  // Top up with short-answer forms of real facts, formulas, and vocab when the
+  // multiple-choice pool is smaller than the requested count (up to 10).
+  if (pool.length < limit) {
+    const seen = new Set(pool.map((question) => cleanText(question.prompt, 200).toLowerCase()));
+    const add = (question) => {
+      if (pool.length >= limit) return;
+      const key = cleanText(question.prompt, 200).toLowerCase();
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      pool.push(question);
+    };
+    facts.forEach((fact) => {
+      add({
+        type: 'short_answer',
+        prompt: `State one key fact about Sec. ${section.sectionNumber} — ${section.title}.`,
+        answer: fact,
+        choices: []
+      });
+    });
+    vocab.forEach((entry) => {
+      add({
+        type: 'short_answer',
+        prompt: `Define "${cleanText(entry.term, 80)}".`,
+        answer: cleanText(entry.definition, 160),
+        choices: []
+      });
+    });
+    formulas.forEach((formula) => {
+      add({
+        type: 'short_answer',
+        prompt: `State the formula for ${cleanText(formula.name, 80)}.`,
+        answer: cleanText(formula.equation, 160),
+        choices: []
+      });
+    });
+  }
+
   return pool.slice(0, limit).map((question, index) => {
     const id = `q-${prefix}-${String(section.id).replace(/[^a-z0-9-]/gi, '')}-${index + 1}`;
     const out = { id, type: question.type, prompt: question.prompt, answer: question.answer, sectionId: section.id };
@@ -486,81 +538,8 @@ export function offlineQuestions({ section = null, textbook = null, count = 2, s
 }
 
 // ---------------------------------------------------------------------------
-// CHAT / PLAN / ACT: casual replies, lesson plan validation, asset selection
+// CHAT / PLAN / ACT: lesson plan validation, asset selection
 // ---------------------------------------------------------------------------
-
-const GREETING_RE = /^(hi|hello|hey|hiya|yo|sup|howdy|greetings|good\s+(?:morning|afternoon|evening))\b/i;
-const GREETING_FILLER_RE = /^(there|bot|assistant|friend|teacher|everyone|team|buddy|pal|again)\b[\s,!.?;:-]*/i;
-const HOW_ARE_YOU_RE = /^(how\s+are\s+you(?:\s+doing)?(?:\s+today)?|how\s+is\s+it\s+going|how'?s\s+it\s+going|what'?s\s+up|how\s+do\s+you\s+feel)\b[\s!.,?]*$/i;
-const THANKS_RE = /^(thanks|thank\s+you|thx|ty|cheers|appreciate\s+it)(\s+(so\s+much|very\s+much|a\s+lot|again|for\s+(your|the)\s+help))?[\s!.,?]*$/i;
-const ACK_RE = /^(ok|okay|cool|nice|great|awesome|got\s+it|sounds\s+good|perfect|nice\s+to\s+meet\s+you|good\s+job|well\s+done)(\s+\w+){0,2}[\s!.,?]*$/i;
-const AFFIRM_RE = /^(you'?re|you\s+are)\s+(great|awesome|cool|helpful|amazing|the\s+best|smart|funny)\b[\s!.,?]*$/i;
-const BYE_RE = /^(bye|goodbye|good\s*night|see\s+you(?:\s+later|\s+soon)?|see\s+ya|later|take\s+care|cya)\b[\s!.,?]*$/i;
-const IDENTITY_RE = /^(who\s+are\s+you|what\s+are\s+you|what'?s\s+your\s+name|what\s+is\s+your\s+name|introduce\s+yourself|tell\s+me\s+about\s+yourself)\b[\s!.,?]*$/i;
-const CAPABILITY_RE = /^(what\s+can\s+you\s+do|what\s+do\s+you\s+do|what\s+are\s+you\s+able\s+to\s+do|how\s+can\s+you\s+help(?:\s+me)?|what\s+can\s+i\s+ask(?:\s+you)?|help|help\s+me)[\s!.,?]*$/i;
-const JOKE_RE = /^(tell\s+me\s+a\s+joke|say\s+something\s+funny|make\s+me\s+laugh|know\s+any\s+jokes?)[\s!.,?]*$/i;
-const MOOD_RE = /^(i'?m|i\s+am)\s+(tired|sleepy|bored|stressed|busy|fine|good|great|okay|ok)[\s!.,?]*$/i;
-const TIME_RE = /^(what\s+time\s+is\s+it|what'?s\s+the\s+time|what\s+day\s+is\s+(it|today)|what'?s\s+today'?s\s+date|what\s+is\s+the\s+date|what'?s\s+the\s+date)[\s!.,?]*$/i;
-
-function isGreetingOnly(text) {
-  const match = text.match(GREETING_RE);
-  if (!match) return false;
-  let rest = text.slice(match[0].length).replace(/^[\s,!.?;:-]+/, '');
-  for (let i = 0; i < 3 && rest; i += 1) {
-    const filler = rest.match(GREETING_FILLER_RE);
-    if (!filler) break;
-    rest = rest.slice(filler[0].length).trim();
-  }
-  if (!rest) return true;
-  return HOW_ARE_YOU_RE.test(rest);
-}
-
-/**
- * Fast local reply for greetings, identity, thanks, and small talk. Returns a
- * warm, assistant-like string or null when the query is a real question. Never
- * calls the network and never fabricates section ids.
- */
-export function casualReply(query) {
-  const text = String(query ?? '').replace(/\s+/g, ' ').trim();
-  if (!text) return null;
-  if (HOW_ARE_YOU_RE.test(text)) {
-    return 'Running at full power and glad to help. What are we teaching today?';
-  }
-  if (THANKS_RE.test(text)) {
-    return 'Anytime! I am happy to help with the next section whenever you need it.';
-  }
-  if (IDENTITY_RE.test(text)) {
-    return 'I am your textbook assistant here in the Retro Academy studio. I help with sections, lesson plans, quiz questions, and formulas. I am also happy to chat about anything else.';
-  }
-  if (CAPABILITY_RE.test(text)) {
-    return 'I can explain a section in simple words, build a timed lesson plan, make quiz questions, and pull real formulas or figures from the book. I can also just chat when you need a hand.';
-  }
-  if (JOKE_RE.test(text)) {
-    return 'Why did the student bring a ladder to physics class? To reach a higher potential! Ask me for another one any time.';
-  }
-  if (TIME_RE.test(text)) {
-    const now = new Date();
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    return `It is ${hours}:${minutes} right now. What else can I do for you?`;
-  }
-  if (isGreetingOnly(text)) {
-    return 'Hey there, teacher! I am at the textbook desk and ready. Ask me to explain a section, plan a lesson, make quiz questions — or just chat with me.';
-  }
-  if (MOOD_RE.test(text)) {
-    return 'Got it. Take a short breath when you can. I am here if you want to chat or work on a class topic.';
-  }
-  if (BYE_RE.test(text)) {
-    return 'See you next period. Your chat history will be here when you get back.';
-  }
-  if (AFFIRM_RE.test(text)) {
-    return 'Thank you! I am glad to help. What should we do next?';
-  }
-  if (ACK_RE.test(text)) {
-    return 'Great. Tell me the next topic or section you want to dig into, or just say hi for a chat.';
-  }
-  return null;
-}
 
 /** True when the teacher query asks for a lesson plan. */
 export function wantsPlan(query) {
