@@ -13,7 +13,8 @@ export const SHARED_CORE_CATEGORIES = [
   'Bell Ringers / Exit Tickets',
   'Projects / Presentations',
   'Group Work / Discussions',
-  'Participation / Binder Checks'
+  'Participation / Binder Checks',
+  'Attendance'
 ];
 
 // SUBJECT-EXCLUSIVE categories — never show Labs in History or English!
@@ -54,4 +55,56 @@ export const CUSTOM_CHOICE = '__custom__';
 
 export function isNewCategoryPreset(value) {
   return NEW_CATEGORY_PRESETS.includes(value) || value === CUSTOM_CHOICE;
+}
+
+// Every dropdown preset across all subjects. A typed custom name that matches
+// one of these (ignoring case, spacing and punctuation) behaves exactly like
+// choosing that preset from the dropdown.
+export const ALL_CATEGORY_PRESETS = [...new Set([
+  ...SHARED_CORE_CATEGORIES,
+  ...Object.values(SUBJECT_SYLLABUS_CATEGORIES).flat(),
+  ...NEW_CATEGORY_PRESETS
+])];
+
+export function normalizeCategoryText(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/\band\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const PRESET_BY_NORMALIZED = Object.fromEntries(
+  ALL_CATEGORY_PRESETS.map((preset) => [normalizeCategoryText(preset), preset])
+);
+
+// Common names that map onto an existing preset.
+const PRESET_ALIASES = {
+  attendance: 'Attendance',
+  participation: 'Participation / Binder Checks',
+  homework: 'Homework',
+  classwork: 'Classwork / Handouts',
+  handouts: 'Classwork / Handouts',
+  'extra credit': 'Extra Credit',
+  exams: 'Exams / Tests',
+  tests: 'Exams / Tests',
+  quiz: 'Quizzes',
+  projects: 'Projects / Presentations',
+  'group work': 'Group Work / Discussions'
+};
+
+/** The preset that matches typed text, or null when it is a truly custom name. */
+export function matchCategoryPreset(value) {
+  const normalized = normalizeCategoryText(value);
+  if (!normalized) return null;
+  return PRESET_BY_NORMALIZED[normalized] || PRESET_ALIASES[normalized] || null;
+}
+
+/** Typed names equal to a preset resolve to that preset's canonical label. */
+export function resolveCustomCategoryLabel(value) {
+  const trimmed = String(value || '').trim();
+  if (!trimmed) return '';
+  return matchCategoryPreset(trimmed) || trimmed;
 }

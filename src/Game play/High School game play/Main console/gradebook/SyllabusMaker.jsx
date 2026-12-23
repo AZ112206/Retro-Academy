@@ -8,7 +8,7 @@ import {
   letterColor, setLabelClassOverride, totalWeight, weightFor
 } from './gradeCalculations';
 import { classifyCategoryLabel } from './classificationService';
-import { CUSTOM_CHOICE, NEW_CATEGORY_PRESETS, presetsForSubject } from './categoryOptions';
+import { CUSTOM_CHOICE, NEW_CATEGORY_PRESETS, presetsForSubject, resolveCustomCategoryLabel } from './categoryOptions';
 import SyllabusPreview from './SyllabusPreview';
 
 const PRESETS = {
@@ -141,8 +141,10 @@ export default function SyllabusMaker({
   };
 
   const addCategoryFromPicker = () => {
-    const label = newCategoryChoice === CUSTOM_CHOICE ? newCategoryText.trim() : newCategoryChoice;
-    if (!label) return;
+    const rawLabel = newCategoryChoice === CUSTOM_CHOICE ? newCategoryText.trim() : newCategoryChoice;
+    if (!rawLabel) return;
+    // Typed text equal to a preset (ignoring case/punctuation) acts as that preset.
+    const label = newCategoryChoice === CUSTOM_CHOICE ? resolveCustomCategoryLabel(rawLabel) : rawLabel;
     setCategories((cats) => [
       ...cats,
       { id: makeCategoryId(), label, weights: { 1: 0, 2: 0, 3: 0, 4: 0 } }
@@ -410,7 +412,7 @@ export default function SyllabusMaker({
                 </span>
               ))}
             </div>
-            <div style={styles.cutoffHint}>EVERY WEIGHT, CUSTOM CATEGORY, CUTOFF AND POLICY EDIT MOVES THESE METERS</div>
+            <div style={styles.cutoffHint}>EACH CATEGORY TYPE MOVES THESE METERS BY ITS WEIGHT — EXTRA CREDIT LOWERS RIGOR; ATTENDANCE AND PARTICIPATION RAISE MORALE</div>
           </div>
 
           <div style={styles.actionRow}>

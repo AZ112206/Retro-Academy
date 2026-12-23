@@ -270,58 +270,112 @@ export function getLabelClassOverride(label) {
   return labelClassOverrides.get(String(label || '').toLowerCase()) || null;
 }
 
-// High-stakes wording tiers: what a category is called sets how much it raises rigor.
-// Finals/midterms count the most, then exams/tests, then quizzes, then ordinary
-// graded work; bonus/remake-style work barely counts; effort categories relieve.
-const STAKES_TIERS = [
-  { match: /final|midterm|benchmark|regents|state assessment/i, factor: 1 },
-  { match: /exam|exams|\btests?\b|assessment|assessments/i, factor: 0.9 },
-  { match: /quiz|quizzes|quizes|checkpoint/i, factor: 0.7 },
-  { match: /extra credit|extracredit|xtra credit|\bec\b|bonus|retake|redo/i, factor: 0.2 }
-];
-const STANDARD_STAKES = 0.5;
+// Per-category impact profiles. Each coefficient is the effect of 1 weight point
+// in that category type on rigor, student morale, failure risk and parent risk.
+// The effect only depends on the category type and its weight — never on the
+// quarter or day, so difficulty does not creep upward over time.
+// Negative rigor = the category relaxes rigor; positive = it raises rigor.
+const CATEGORY_PROFILES = {
+  extraCredit:  { rigor: -0.65, morale: 0.60, failure: -0.45, parent: -0.25 },
+  attendance:   { rigor: -0.50, morale: 0.35, failure: -0.35, parent: -0.10 },
+  participation:{ rigor: -0.45, morale: 0.55, failure: -0.30, parent: -0.10 },
+  softDefault:  { rigor: -0.45, morale: 0.45, failure: -0.30, parent: -0.10 },
+  highStakes:   { rigor: 0.95,  morale: 0.00, failure: 0.35,  parent: 0.30 },
+  exam:         { rigor: 0.855, morale: 0.00, failure: 0.315, parent: 0.27 },
+  quiz:         { rigor: 0.665, morale: 0.00, failure: 0.245, parent: 0.21 },
+  proof:        { rigor: 0.60,  morale: -0.05, failure: 0.22, parent: 0.18 },
+  drill:        { rigor: 0.60,  morale: -0.15, failure: 0.22, parent: 0.18 },
+  essay:        { rigor: 0.55,  morale: -0.05, failure: 0.20, parent: 0.18 },
+  dbq:          { rigor: 0.50,  morale: -0.05, failure: 0.18, parent: 0.15 },
+  labReport:    { rigor: 0.45,  morale: 0.00, failure: 0.16, parent: 0.13 },
+  project:      { rigor: 0.45,  morale: 0.10, failure: 0.16, parent: 0.12 },
+  lab:          { rigor: 0.30,  morale: 0.15, failure: 0.12, parent: 0.08 },
+  homework:     { rigor: 0.38,  morale: 0.03, failure: 0.15, parent: 0.12 },
+  classwork:    { rigor: 0.28,  morale: 0.02, failure: 0.11, parent: 0.09 },
+  bellRinger:   { rigor: 0.22,  morale: -0.08, failure: 0.08, parent: 0.05 },
+  vocab:        { rigor: 0.18,  morale: 0.05, failure: 0.06, parent: 0.04 },
+  groupWork:    { rigor: 0.16,  morale: 0.22, failure: 0.05, parent: 0.03 },
+  speaking:     { rigor: 0.18,  morale: 0.16, failure: 0.06, parent: 0.04 },
+  performance:  { rigor: 0.15,  morale: 0.20, failure: 0.05, parent: 0.03 },
+  readingLog:   { rigor: 0.15,  morale: 0.06, failure: 0.05, parent: 0.03 },
+  lowStakes:    { rigor: 0.12,  morale: 0.08, failure: 0.04, parent: 0.02 },
+  standard:     { rigor: 0.475, morale: 0.00, failure: 0.175, parent: 0.15 }
+};
 
-// Returns a 0..1 stakes factor, or the string 'soft' when the category relieves rigor.
-export function stakesFactorForCategory(cat) {
-  const override = getLabelClassOverride(cat.label);
-  if (override === 'hard') return 0.85;
-  if (override === 'soft') return 'soft';
-  const label = String(cat.label || '').toLowerCase();
-  for (const tier of STAKES_TIERS) {
-    if (tier.match.test(label)) return tier.factor;
+// Ordered keyword rules: earlier rules win. Covers every subject's presets.
+const CATEGORY_PROFILE_RULES = [
+  { match: /extra\s*credit|xtra\s*credit|\bec\b|bonus|retake|redo/, profile: 'extraCredit' },
+  { match: /attendance|attendence|atendence/, profile: 'attendance' },
+  { match: /participat|binder\s*check|effort|behav|citizenship|conduct|engagement/, profile: 'participation' },
+  { match: /final|midterm|benchmark|regents|state\s*assessment/, profile: 'highStakes' },
+  { match: /\bexam|\btest|assessment/, profile: 'exam' },
+  { match: /quiz|checkpoint/, profile: 'quiz' },
+  { match: /proof/, profile: 'proof' },
+  { match: /\bdrill|conjugation/, profile: 'drill' },
+  { match: /dbq|primary\s*source/, profile: 'dbq' },
+  { match: /essay|\bpaper|research|writing/, profile: 'essay' },
+  { match: /lab\s*report/, profile: 'labReport' },
+  { match: /\blabs?\b|practical/, profile: 'lab' },
+  { match: /project|presentation/, profile: 'project' },
+  { match: /homework|homewrk|homewrok|hwork|\bhw\b|problem\s*set/, profile: 'homework' },
+  { match: /bell\s*ringer|exit\s*ticket/, profile: 'bellRinger' },
+  { match: /vocab|term/, profile: 'vocab' },
+  { match: /group\s*work|discussion|socratic|seminar|field\s*observation/, profile: 'groupWork' },
+  { match: /speaking|oral|listening/, profile: 'speaking' },
+  { match: /performance|demo|rehearsal|practice\s*log|studio\s*critique/, profile: 'performance' },
+  { match: /reading|annotation|draft|translation|grammar|mechanics/, profile: 'readingLog' },
+  { match: /map|timeline|current\s*event|error\s*analysis|safety\s*check|study\s*skills|check\s*in|portfolio|note/, profile: 'lowStakes' },
+  { match: /classwork|class\s*wrk|clswrk|handout|worksheet|assignment|activity|practicum|report|notebook/, profile: 'classwork' }
+];
+
+// Resolve the impact profile for any category label (preset, alias, typo, or custom).
+export function categoryImpactProfile(label) {
+  const override = getLabelClassOverride(label);
+  if (override === 'soft') return CATEGORY_PROFILES.softDefault;
+  if (override === 'hard') return CATEGORY_PROFILES.exam;
+  if (override === 'mid') return CATEGORY_PROFILES.standard;
+  const text = ` ${String(label || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  if (text.trim() === '') return CATEGORY_PROFILES.standard;
+  for (const rule of CATEGORY_PROFILE_RULES) {
+    if (rule.match.test(text)) return CATEGORY_PROFILES[rule.profile];
   }
-  if (SOFT_CATEGORY_RE.test(label)) return 'soft';
-  return STANDARD_STAKES;
+  const cls = fuzzyCategoryClass(label);
+  if (cls === 'hard') return CATEGORY_PROFILES.exam;
+  if (cls === 'soft') return CATEGORY_PROFILES.softDefault;
+  return CATEGORY_PROFILES.standard;
 }
 
-function classifyCategory(label) {
-  const override = getLabelClassOverride(label);
-  if (override) return override;
-  if (HARD_CATEGORY_RE.test(String(label || ''))) return 'hard';
-  if (SOFT_CATEGORY_RE.test(String(label || ''))) return 'soft';
-  return fuzzyCategoryClass(label);
+// Compatibility helper: returns the positive rigor load, or 'soft' when the
+// category relieves rigor.
+export function stakesFactorForCategory(cat) {
+  const profile = categoryImpactProfile(cat?.label ?? cat);
+  if (profile.rigor < 0) return 'soft';
+  return clamp(profile.rigor, 0, 1);
 }
 
 export function evaluateSyllabusImpact(syllabus) {
   const categories = syllabus?.categories || [];
-  const weightOfClass = (cls) => QUARTERS.reduce(
-    (sum, q) => sum + categories.reduce(
-      (catSum, cat) => catSum + ((classifyCategory(cat.label) || 'mid') === cls ? weightFor(cat, q) : 0),
-      0
-    ), 0
-  ) / QUARTERS.length;
   const scale = normalizeCutoffs(syllabus?.cutoffs);
   const policies = syllabus?.policies || { lateWork: 'none', dropLowest: 0 };
 
-  const softWeight = weightOfClass('soft');
-  // Stakes-scaled load: finals count 1.0, exams 0.9, quizzes 0.7, standard 0.5,
-  // bonus-style 0.2 — so high-stakes wording genuinely drives rigor upward.
-  const stakesLoad = QUARTERS.reduce(
-    (sum, q) => sum + categories.reduce((catSum, cat) => {
-      const factor = stakesFactorForCategory(cat);
-      return catSum + (factor === 'soft' ? 0 : weightFor(cat, q) * factor);
-    }, 0), 0
-  ) / QUARTERS.length;
+  // Average each category's weight across the four quarters. The impact only
+  // depends on the category type and its weight — no time-based escalation.
+  let rigorLoad = 0;
+  let moraleExtra = 0;
+  let failureLoad = 0;
+  let parentLoad = 0;
+  let hardLoad = 0;
+  categories.forEach((cat) => {
+    const weight = QUARTERS.reduce((sum, q) => sum + weightFor(cat, q), 0) / QUARTERS.length;
+    if (weight <= 0) return;
+    const profile = categoryImpactProfile(cat.label);
+    rigorLoad += weight * profile.rigor;
+    moraleExtra += weight * profile.morale;
+    failureLoad += weight * profile.failure;
+    parentLoad += weight * profile.parent;
+    hardLoad += weight * Math.max(0, profile.rigor);
+  });
+
   // Average drift of the letter ladder from the traditional 97/93/90..60 scale.
   const scoreRows = LETTER_ROWS.filter((row) => row.letter !== 'F');
   const ladderShift = scoreRows.reduce(
@@ -334,34 +388,33 @@ export function evaluateSyllabusImpact(syllabus) {
 
   const rigor = clamp(
     15
-    + stakesLoad * 0.95
+    + rigorLoad
     + ladderShift * 8
     + lateSeverity * 5
-    - drops * 2
-    - softWeight * 0.4,
+    - drops * 2,
     0, 100
   );
   const morale = clamp(
-    100 - rigor * 0.6 - lateSeverity * 6 - drops * 3 + softWeight * 0.45,
+    100 - rigor * 0.6 - lateSeverity * 6 - drops * 3 + moraleExtra,
     0, 100
   );
   const parentRisk = clamp(
-    Math.max(0, ladderShift) * 10 + lateSeverity * 5 + stakesLoad * 0.3 - drops * 6,
+    Math.max(0, ladderShift) * 10 + lateSeverity * 5 + parentLoad - drops * 6,
     0, 100
   );
-  // Failure risk reacts to the stakes wording too: heavy exams/finals with a strict
-  // ladder and harsh late policy fail students fast; soft categories and drops soften it.
+  // Failure risk reacts to each category's own failure coefficient: heavy
+  // exams/finals with a strict ladder and harsh late policy fail students fast;
+  // attendance, participation and extra credit soften it.
   const failureRisk = clamp(
     20
     + Math.max(0, ladderShift) * 9
-    + stakesLoad * 0.35
+    + failureLoad
     + lateSeverity * 7
-    - drops * 5
-    - softWeight * 0.3,
+    - drops * 5,
     0, 100
   );
   const adminScrutiny = clamp(
-    Math.max(0, -ladderShift) * 10 + (100 - rigor) * 0.45 + Math.max(0, stakesLoad - 70) * 0.3,
+    Math.max(0, -ladderShift) * 10 + (100 - rigor) * 0.45 + Math.max(0, hardLoad - 70) * 0.3,
     0, 100
   );
 
