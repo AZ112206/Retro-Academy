@@ -4,7 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import MathFormula from '../MathFormula.jsx';
-import { findTextbookSection } from '../../../../../services/agents/textbookAgent/index.js';
+import { askTextbook } from '../../../../../services/agents/textbookAgent/index.js';
 import {
   listTextbookCourses,
   textbookCourseKey,
@@ -19,6 +19,8 @@ import {
   makeFigureLibraryItem,
   isFormulaSaved,
   makeFormulaLibraryItem,
+  isQuestionSaved,
+  makeQuestionLibraryItem,
   countChapters,
   countSections
 } from './index.js';
@@ -60,7 +62,8 @@ export default function TextbookView({
   const [expandedUnits, setExpandedUnits] = useState(() => new Set(initialRef ? [initialRef.unit.id] : []));
   const [expandedChapters, setExpandedChapters] = useState(() => new Set(initialRef ? [initialRef.chapter.id] : []));
   const [query, setQuery] = useState('');
-  const [agentStatus, setAgentStatus] = useState('idle');
+  const [askQuery, setAskQuery] = useState('');
+  const [agentStatus, setAgentStatus] = useState('idle'); // idle | thinking
   const [agentMatch, setAgentMatch] = useState(null);
   const agentRequestRef = useRef(0);
   const viewerRef = useRef(null);
@@ -123,6 +126,7 @@ export default function TextbookView({
       if (item?.toolKey === 'textbook' && ref?.subject === entry.subject && ref?.courseId === entry.courseId) {
         if (ref.figureId) ids.add(`figure:${ref.figureId}`);
         if (ref.formulaId) ids.add(`formula:${ref.formulaId}`);
+        if (ref.type === 'question' && ref.questionId) ids.add(`question:${ref.questionId}`);
       }
     });
     return ids.size;
@@ -145,7 +149,7 @@ export default function TextbookView({
   const sectionFigures = (current.section.figureIds || [])
     .map((figureId) => entry.figures?.[figureId])
     .filter(Boolean);
-  const runnerUps = agentMatch
+  const askRunnerUps = agentMatch
     ? agentMatch.matchedSectionIds
       .filter((id) => id !== agentMatch.sectionId)
       .map((id) => findSectionRef(entry, id))
@@ -171,6 +175,7 @@ export default function TextbookView({
     setExpandedUnits(new Set(ref ? [ref.unit.id] : []));
     setExpandedChapters(new Set(ref ? [ref.chapter.id] : []));
     setQuery('');
+    setAskQuery('');
     setAgentStatus('idle');
     setAgentMatch(null);
   };
@@ -241,18 +246,24 @@ export default function TextbookView({
     });
   };
 
-  const runAgentSearch = async (rawQuery = query) => {
+  const runAsk = async (rawQuery = askQuery) => {
     const text = String(rawQuery ?? '').trim();
     if (!entry || !text) return;
     const requestId = agentRequestRef.current + 1;
     agentRequestRef.current = requestId;
-    setAgentStatus('searching');
+    setAskQuery(text);
+    setAgentStatus('thinking');
     setAgentMatch(null);
     let result = null;
     try {
-      result = await findTextbookSection({ query: text, textbook: entry.textbook });
+      result = await askTextbook({
+        query: text,
+        textbook: entry.textbook,
+        activeSectionId: currentSectionId,
+        subject: entry.subject
+      });
     } catch {
-      result = null;
+      // keep result = null when the local model is unreachable
     }
     if (requestId !== agentRequestRef.current) return;
     setAgentStatus('idle');
@@ -262,18 +273,38 @@ export default function TextbookView({
       ? result.sectionId
       : validIds[0] || null;
     const primary = primaryId ? findSectionRef(entry, primaryId) : null;
-    if (!primary) {
-      setAgentMatch(null);
+    const questions = (Array.isArray(result?.questions) ? result.questions : [])
+      .map((question) => {
+        const ref = question?.sectionId ? findSectionRef(entry, question.sectionId) : null;
+        return ref ? { ...question, sectionId: ref.section.id } : null;
+      })
+      .filter(Boolean);
+    if (!primary && !questions.length) {
+      setAgentMatch({
+        sectionId: null,
+        sectionNumber: '',
+        sectionTitle: '',
+        matchedSectionIds: [],
+        reason: result?.reason || '',
+        answer: result?.answer || '',
+        questions: [],
+        source: result?.source || 'fallback',
+        query: text
+      });
       return;
     }
-    const orderedIds = [primary.section.id, ...validIds.filter((id) => id !== primary.section.id)];
-    selectSection(primary.unit, primary.chapter, primary.section);
+    const orderedIds = primary
+      ? [primary.section.id, ...validIds.filter((id) => id !== primary.section.id)]
+      : [];
+    if (primary) selectSection(primary.unit, primary.chapter, primary.section);
     setAgentMatch({
-      sectionId: primary.section.id,
-      sectionNumber: primary.section.sectionNumber,
-      sectionTitle: primary.section.title,
+      sectionId: primary?.section.id || questions[0]?.sectionId || null,
+      sectionNumber: primary?.section.sectionNumber || '',
+      sectionTitle: primary?.section.title || '',
       matchedSectionIds: orderedIds,
       reason: result?.reason || '',
+      answer: result?.answer || '',
+      questions,
       source: result?.source || 'fallback',
       query: text
     });
@@ -282,9 +313,26 @@ export default function TextbookView({
   const handleSearchKey = (event) => {
     if (event.key === 'Enter') {
       event.preventDefault();
-      runAgentSearch(query);
+      runAsk(query);
     }
     if (event.key === 'Escape') clearSearch();
+  };
+
+  const handleSaveQuestion = (question, ref) => {
+    if (!ref || isQuestionSaved(library, entry, question.id)) return;
+    const item = makeQuestionLibraryItem(entry, ref.unit, ref.chapter, ref.section, question);
+    onSaveToLibrary?.(item);
+  };
+
+  const handleQuestionToQuiz = (question, ref, saved) => {
+    if (!entry || !ref) return;
+    if (!saved) {
+      const item = makeQuestionLibraryItem(entry, ref.unit, ref.chapter, ref.section, question);
+      onSaveToLibrary?.(item);
+    }
+    const link = buildTextbookLink(entry, ref.unit, ref.chapter, ref.section, 'quiz', linkedPeriod);
+    if (onUseIn) onUseIn('quiz', { ...link, question });
+    else onToast?.(`QUIZ LINK READY — ${link.pageRef}`);
   };
 
   const handleSaveFigure = (figure) => {
@@ -336,21 +384,21 @@ export default function TextbookView({
               value={query}
               onChange={handleQueryChange}
               onKeyDown={handleSearchKey}
-              placeholder="SEARCH SECTIONS, FORMULAS, VOCAB..."
+              placeholder="ASK THE TEXTBOOK OR REQUEST QUIZ QUESTIONS... (ENTER)"
               aria-label="Search sections"
             />
-            {agentStatus === 'searching' ? <span style={styles.searchingTag}>SEARCHING...</span> : null}
+            {agentStatus === 'thinking' ? <span style={styles.searchingTag}>THINKING...</span> : null}
             {query ? (
               <button type="button" style={styles.searchClear} onClick={clearSearch} aria-label="Clear search">&times;</button>
             ) : null}
             <button
               type="button"
               style={styles.searchButton}
-              onClick={() => runAgentSearch(query)}
-              disabled={!query.trim() || agentStatus === 'searching'}
-              title="Find the best matching section with the local textbook agent"
+              onClick={() => runAsk(query)}
+              disabled={!query.trim() || agentStatus === 'thinking'}
+              title="Ask the textbook agent in the ASK THE BOOK panel"
             >
-              SEARCH
+              ASK
             </button>
           </span>
         </label>
@@ -364,40 +412,9 @@ export default function TextbookView({
         </div>
       </header>
 
-      {agentMatch ? (
-        <div style={styles.matchStrip}>
-          <span style={styles.matchPrefix}>MATCHED:</span>
-          <span style={styles.matchTitle} title={agentMatch.reason}>
-            {`Sec. ${agentMatch.sectionNumber} — ${agentMatch.sectionTitle}`}
-          </span>
-          {agentMatch.reason ? (
-            <>
-              <span style={styles.matchDot}>·</span>
-              <span style={styles.matchReason} title={agentMatch.reason}>{agentMatch.reason}</span>
-            </>
-          ) : null}
-          {runnerUps.length > 0 ? (
-            <span style={styles.matchRunners}>
-              <span style={styles.matchRunnerLabel}>RUNNER-UPS:</span>
-              {runnerUps.map(({ section }) => (
-                <button
-                  key={section.id}
-                  type="button"
-                  style={styles.matchRunnerButton}
-                  onClick={() => jumpToMatch(section.id)}
-                  title={`Jump to Sec. ${section.sectionNumber} — ${section.title}`}
-                >
-                  {`Sec. ${section.sectionNumber}`}
-                </button>
-              ))}
-            </span>
-          ) : null}
-          <span style={styles.matchSourceTag}>{agentMatch.source === 'llm' ? 'LOCAL AI' : 'KEYWORD'}</span>
-        </div>
-      ) : null}
-
       <div style={styles.columns}>
-        <aside style={styles.tree} aria-label="Textbook unit and chapter outline">
+        <aside style={styles.leftColumn} aria-label="Textbook unit and chapter outline">
+          <div style={styles.tree}>
           <div style={styles.treeHead}>
             <div style={styles.treeHeadText}>
               <div style={styles.treeTitle}>{`${entry.shortLabel || 'COURSE'} SEQUENCE`}</div>
@@ -470,6 +487,135 @@ export default function TextbookView({
                 </div>
               );
             })}
+          </div>
+          </div>
+
+          <div style={styles.askPanel} aria-label="Ask the book curriculum assistant">
+            <div style={styles.askHead}>
+              <span style={styles.askTitle}>ASK THE BOOK</span>
+              <span style={styles.askSourceTag}>
+                {agentMatch ? (agentMatch.source === 'llm' ? 'AI ANSWER' : 'BOOK MATCH') : 'READY'}
+              </span>
+            </div>
+            <div className="no-scrollbar" style={styles.askResults}>
+              {agentStatus === 'thinking' ? (
+                <div style={styles.askThinking}>THINKING...</div>
+              ) : null}
+              {!agentMatch && agentStatus !== 'thinking' ? (
+                <div style={styles.askHint}>
+                  ASK A QUESTION OR SAY &quot;MAKE 2 QUIZ QUESTIONS ON MOMENTUM&quot;.
+                </div>
+              ) : null}
+              {agentMatch ? (
+                <div style={styles.askBody}>
+                  {agentMatch.sectionId ? (
+                    <div style={styles.askAnswer}>{agentMatch.answer || agentMatch.reason}</div>
+                  ) : (
+                    <div style={styles.askHint}>
+                      {agentMatch.reason || 'NO SECTION MATCHED — TRY A FORMULA, VOCAB TERM, OR CHAPTER NAME.'}
+                    </div>
+                  )}
+                  {agentMatch.sectionId ? (
+                    <div style={styles.askJumpRow}>
+                      <button
+                        type="button"
+                        style={styles.askJumpButton}
+                        onClick={() => jumpToMatch(agentMatch.sectionId)}
+                        title={agentMatch.reason || agentMatch.sectionTitle}
+                      >
+                        {`OPEN SEC. ${agentMatch.sectionNumber}`}
+                      </button>
+                      {askRunnerUps.length > 0 ? (
+                        <>
+                          <span style={styles.askRunnerLabel}>MORE:</span>
+                          {askRunnerUps.map(({ section }) => (
+                            <button
+                              key={section.id}
+                              type="button"
+                              style={styles.askRunnerButton}
+                              onClick={() => jumpToMatch(section.id)}
+                              title={`Jump to Sec. ${section.sectionNumber} — ${section.title}`}
+                            >
+                              {`SEC. ${section.sectionNumber}`}
+                            </button>
+                          ))}
+                        </>
+                      ) : null}
+                    </div>
+                  ) : null}
+                  {agentMatch.questions.length > 0 ? (
+                    <div style={styles.askQuestions}>
+                      {agentMatch.questions.map((question, index) => {
+                        const qRef = findSectionRef(entry, question.sectionId) || current;
+                        const saved = isQuestionSaved(library, entry, question.id);
+                        return (
+                          <div key={question.id} style={styles.askQuestionCard}>
+                            <div style={styles.askQuestionHead}>
+                              <span style={styles.askQuestionNum}>
+                                {`Q${index + 1} · ${question.type === 'multiple_choice' ? 'MULTIPLE CHOICE' : 'SHORT ANSWER'}`}
+                              </span>
+                              <span style={styles.askQuestionSec}>{`SEC. ${qRef.section.sectionNumber}`}</span>
+                            </div>
+                            <div style={styles.askQuestionPrompt}>{question.prompt}</div>
+                            {Array.isArray(question.choices) && question.choices.length > 0 ? (
+                              <div style={styles.askChoices}>
+                                {question.choices.map((choice) => (
+                                  <div key={choice} style={styles.askChoice}>{choice}</div>
+                                ))}
+                              </div>
+                            ) : null}
+                            <div style={styles.askAnswerKey}>{`ANSWER: ${question.answer}`}</div>
+                            <div style={styles.askQuestionActions}>
+                              <button
+                                type="button"
+                                style={{ ...styles.askSaveButton, ...(saved ? styles.askSaveButtonSaved : {}) }}
+                                disabled={saved}
+                                onClick={() => handleSaveQuestion(question, qRef)}
+                                title="Save this question to Studio's SAVED LIBRARY"
+                              >
+                                {saved ? 'SAVED ✓' : '+ SAVE TO LIBRARY'}
+                              </button>
+                              <button
+                                type="button"
+                                style={styles.askQuizButton}
+                                onClick={() => handleQuestionToQuiz(question, qRef, saved)}
+                                title="Open Studio's QUIZ / TEST builder with this question and section linked"
+                              >
+                                &rarr; QUIZ / TEST
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+            <div style={styles.askInputRow}>
+              <input
+                style={styles.askInput}
+                value={askQuery}
+                onChange={(event) => setAskQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault();
+                    runAsk(askQuery);
+                  }
+                }}
+                placeholder="Ask or make quiz questions..."
+                aria-label="Ask the book"
+              />
+              {agentStatus === 'thinking' ? <span style={styles.askThinkingTag}>THINKING...</span> : null}
+              <button
+                type="button"
+                style={styles.askButton}
+                onClick={() => runAsk(askQuery)}
+                disabled={!askQuery.trim() || agentStatus === 'thinking'}
+              >
+                ASK
+              </button>
+            </div>
           </div>
         </aside>
 
@@ -915,7 +1061,16 @@ const styles = {
     padding: '10px',
     overflow: 'hidden'
   },
+  leftColumn: {
+    minHeight: 0,
+    minWidth: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '10px',
+    overflow: 'hidden'
+  },
   tree: {
+    flex: '1 1 auto',
     minHeight: 0,
     minWidth: 0,
     display: 'flex',
@@ -924,6 +1079,249 @@ const styles = {
     border: '1px solid #252525',
     borderRadius: '8px',
     overflow: 'hidden'
+  },
+  askPanel: {
+    flex: '0 0 44%',
+    minHeight: '240px',
+    maxHeight: '300px',
+    display: 'flex',
+    flexDirection: 'column',
+    backgroundColor: '#0c150c',
+    border: '1px solid #39FF14',
+    borderRadius: '8px',
+    boxShadow: '0 0 0 1px rgba(57, 255, 20, 0.25), inset 0 0 22px rgba(57, 255, 20, 0.06)',
+    overflow: 'hidden'
+  },
+  askHead: {
+    flexShrink: 0,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '6px',
+    padding: '8px 10px',
+    borderBottom: '1px solid #1f3a1f',
+    backgroundColor: '#0f1a0f'
+  },
+  askTitle: {
+    color: '#39FF14',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.4px'
+  },
+  askSourceTag: {
+    color: '#7f9f7f',
+    fontSize: '0.46rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    border: '1px dashed #2f4a2f',
+    borderRadius: '999px',
+    padding: '2px 6px',
+    whiteSpace: 'nowrap'
+  },
+  askResults: {
+    flex: '1 1 auto',
+    minHeight: 0,
+    overflowY: 'auto',
+    padding: '8px 9px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '7px'
+  },
+  askBody: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '7px'
+  },
+  askHint: {
+    color: '#7f9f7f',
+    fontSize: '0.54rem',
+    lineHeight: 1.5,
+    letterSpacing: '0.5px'
+  },
+  askThinking: {
+    color: '#f6d365',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px'
+  },
+  askAnswer: {
+    color: '#e6efe0',
+    fontSize: '0.6rem',
+    lineHeight: 1.5
+  },
+  askJumpRow: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '5px'
+  },
+  askJumpButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    color: '#00FFFF',
+    backgroundColor: '#081414',
+    border: '1px solid #1f5a5a',
+    borderRadius: '4px',
+    padding: '3px 7px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  askRunnerLabel: {
+    color: '#6f8f6f',
+    fontSize: '0.48rem',
+    letterSpacing: '0.8px'
+  },
+  askRunnerButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.4px',
+    color: '#9acb92',
+    backgroundColor: '#101a10',
+    border: '1px solid #2b3524',
+    borderRadius: '4px',
+    padding: '3px 6px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  askQuestions: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '7px'
+  },
+  askQuestionCard: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '5px',
+    backgroundColor: '#0a120a',
+    border: '1px solid #245624',
+    borderRadius: '6px',
+    padding: '8px'
+  },
+  askQuestionHead: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '5px'
+  },
+  askQuestionNum: {
+    color: '#39FF14',
+    fontSize: '0.48rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.8px'
+  },
+  askQuestionSec: {
+    color: '#6f8f6f',
+    fontSize: '0.46rem',
+    letterSpacing: '0.6px',
+    whiteSpace: 'nowrap'
+  },
+  askQuestionPrompt: {
+    color: '#f5f1dd',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    lineHeight: 1.4
+  },
+  askChoices: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '2px'
+  },
+  askChoice: {
+    color: '#bfd0c4',
+    fontSize: '0.52rem',
+    lineHeight: 1.35
+  },
+  askAnswerKey: {
+    color: '#f6d365',
+    fontSize: '0.5rem',
+    lineHeight: 1.4,
+    borderTop: '1px dashed #2f4a2f',
+    paddingTop: '4px',
+    overflowWrap: 'break-word'
+  },
+  askQuestionActions: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '5px'
+  },
+  askSaveButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.6px',
+    color: '#39FF14',
+    backgroundColor: '#0a160a',
+    border: '1px solid #2f6f2f',
+    borderRadius: '4px',
+    padding: '5px 7px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  askSaveButtonSaved: {
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    borderColor: '#39FF14',
+    cursor: 'default'
+  },
+  askQuizButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.6px',
+    color: '#f6d365',
+    backgroundColor: '#161207',
+    border: '1px solid #6f5a1f',
+    borderRadius: '4px',
+    padding: '5px 7px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  askInputRow: {
+    flexShrink: 0,
+    display: 'flex',
+    alignItems: 'center',
+    gap: '5px',
+    padding: '7px 8px',
+    borderTop: '1px solid #1f3a1f',
+    backgroundColor: '#0b120b'
+  },
+  askInput: {
+    flex: '1 1 auto',
+    minWidth: 0,
+    fontFamily: 'inherit',
+    fontSize: '0.58rem',
+    letterSpacing: '0.3px',
+    color: '#f5f1dd',
+    backgroundColor: '#0d130d',
+    border: '1px solid #2f4a2f',
+    borderRadius: '4px',
+    padding: '6px 7px',
+    outline: 'none'
+  },
+  askThinkingTag: {
+    flexShrink: 0,
+    color: '#f6d365',
+    fontSize: '0.46rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    whiteSpace: 'nowrap'
+  },
+  askButton: {
+    flexShrink: 0,
+    fontFamily: 'inherit',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    border: 'none',
+    borderRadius: '4px',
+    padding: '6px 8px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
   },
   treeHead: {
     flexShrink: 0,

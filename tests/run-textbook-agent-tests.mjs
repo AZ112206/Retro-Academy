@@ -6,10 +6,15 @@
 import assert from 'node:assert/strict';
 import physicsTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/physics/textbook.json' with { type: 'json' };
 import {
-  buildSectionIndex, parseJSONReply, sanitizeSectionMatch, keywordSectionMatch, emptyMatch
+  buildSectionIndex, parseJSONReply, sanitizeSectionMatch, keywordSectionMatch, emptyMatch,
+  wantsQuestions, requestedQuestionCount, sanitizeQuestions, sanitizeAskResult,
+  offlineQuestions, offlineAnswer, findTextbookSectionById
 } from '../src/services/agents/textbookAgent/validator.js';
-import { systemPrompt, buildSearchPrompt, formatSectionLine } from '../src/services/agents/textbookAgent/prompts.js';
-import { findTextbookSection } from '../src/services/agents/textbookAgent/index.js';
+import {
+  systemPrompt, buildSearchPrompt, formatSectionLine, askSystemPrompt, questionsSystemPrompt,
+  buildAnswerPrompt, buildQuestionsPrompt
+} from '../src/services/agents/textbookAgent/prompts.js';
+import { findTextbookSection, askTextbook } from '../src/services/agents/textbookAgent/index.js';
 import { setAIMode, clearStatusCache, setLocalModel, setBaseURL } from '../src/services/localLLM.js';
 
 let passed = 0;
@@ -232,6 +237,277 @@ await test('index: empty query or missing textbook returns an empty fallback wit
   const noBook = await findTextbookSection({ query: 'newton', textbook: null });
   assert.equal(noBook.sectionId, null);
   assert.equal(noBook.source, 'fallback');
+});
+
+// --- ASK THE BOOK: question generation + askTextbook --------------------
+
+await test('validator: wantsQuestions detects quiz intent and requestedQuestionCount clamps', () => {
+  assert.equal(wantsQuestions('make 2 quiz questions on momentum'), true);
+  assert.equal(wantsQuestions('give me test questions for this section'), true);
+  assert.equal(wantsQuestions("where do we teach Newton's second law?"), false);
+  assert.equal(wantsQuestions(''), false);
+  assert.equal(requestedQuestionCount('make 2 quiz questions on momentum'), 2);
+  assert.equal(requestedQuestionCount('give me three test questions'), 3);
+  assert.equal(requestedQuestionCount('make 9 quiz questions on momentum'), 3, 'capped at 3');
+  assert.equal(requestedQuestionCount('make a quiz question'), 2, 'default count');
+  assert.equal(requestedQuestionCount('pop quiz on waves', 1), 1);
+});
+
+await test('validator: sanitizeQuestions keeps valid questions, drops hallucinated and caps at 3', () => {
+  const raw = [
+    { id: 'q-phys-sec-3-2-1', type: 'multiple_choice', prompt: 'Which law is F = ma?', choices: ['First', 'Second', 'Third', 'Zeroth'], answer: 'B) Second', sectionId: 'sec-3-2' },
+    { type: 'multiple_choice', prompt: 'Which law is inertia?', choices: ['A) First', 'B) Second', 'C) Third'], answer: 'First', sectionId: 'sec-3-2' },
+    { type: 'multiple_choice', prompt: 'No choices here', choices: ['only one'], answer: 'x', sectionId: 'sec-3-2' },
+    { type: 'short_answer', prompt: 'State Newton 2', answer: 'F = ma', sectionId: 'sec-99-9' },
+    { type: 'short_answer', prompt: '', answer: 'F = ma', sectionId: 'sec-3-2' },
+    { type: 'short_answer', prompt: 'Extra question', answer: 'F = ma', sectionId: 'sec-3-2', id: 'bad id!' }
+  ];
+  const clean = sanitizeQuestions(raw, { textbook: physicsTextbook, subject: 'physics' });
+  assert.equal(clean.length, 3, 'capped at MAX_QUESTIONS, hallucinations dropped');
+  assert.equal(clean[0].id, 'q-phys-sec-3-2-1');
+  assert.equal(clean[0].type, 'multiple_choice');
+  assert.equal(clean[0].choices.length, 4);
+  assert.ok(clean[0].choices.every((choice) => /^[A-D]\) /.test(choice)), 'choices get letter prefixes');
+  assert.equal(clean[0].answer, 'B) Second');
+  assert.equal(clean[1].answer, 'A) First', 'plain answer maps to its lettered choice');
+  assert.equal(clean[2].type, 'short_answer', 'MC with <2 choices becomes short_answer');
+  assert.equal(clean[2].choices, undefined);
+  assert.ok(clean.every((question) => question.sectionId === 'sec-3-2'));
+  assert.deepEqual(sanitizeQuestions('nope', { textbook: physicsTextbook }), []);
+});
+
+await test('validator: sanitizeAskResult requires a real section and keeps clean questions', () => {
+  const ok = sanitizeAskResult({
+    sectionId: 'sec-3-2',
+    matchedSectionIds: ['sec-3-2', 'sec-6-1'],
+    reason: 'Newton laws',
+    answer: 'F = ma.',
+    questions: [{ type: 'short_answer', prompt: 'State the second law.', answer: 'F = ma', sectionId: 'sec-3-2' }]
+  }, { textbook: physicsTextbook, subject: 'physics' });
+  assert.equal(ok.sectionId, 'sec-3-2');
+  assert.equal(ok.answer, 'F = ma.');
+  assert.equal(ok.questions.length, 1);
+  const noSection = sanitizeAskResult({
+    sectionId: 'sec-99-9',
+    questions: [{ type: 'short_answer', prompt: 'Q?', answer: 'A', sectionId: 'sec-3-2' }]
+  }, { textbook: physicsTextbook });
+  assert.equal(noSection, null, 'hallucinated primary section rejects the reply');
+  assert.equal(sanitizeAskResult({ sectionId: 'sec-3-2' }, { textbook: null }), null);
+});
+
+await test('validator: offlineQuestions builds grounded questions from real section content', () => {
+  const section = findTextbookSectionById(physicsTextbook, 'sec-6-1');
+  assert.ok(section);
+  const questions = offlineQuestions({ section, textbook: physicsTextbook, count: 2, subject: 'physics' });
+  assert.equal(questions.length, 2);
+  questions.forEach((question) => {
+    assert.ok(/^q-phys-sec-6-1-\d+$/.test(question.id));
+    assert.equal(question.sectionId, 'sec-6-1');
+    assert.ok(question.prompt.length > 5);
+    assert.ok(question.answer.length > 0);
+    if (question.type === 'multiple_choice') {
+      assert.equal(question.choices.length, 4);
+      assert.ok(question.choices.includes(question.answer));
+    }
+  });
+  assert.equal(findTextbookSectionById(physicsTextbook, 'ghost'), null);
+  assert.deepEqual(offlineQuestions({ section: null, textbook: physicsTextbook }), []);
+  assert.ok(offlineAnswer(section).includes('Sec. 6.1'));
+  assert.ok(offlineQuestions({ section, textbook: physicsTextbook, count: 9 }).length <= 3, 'capped at 3');
+});
+
+await test('prompts: answer + question prompts stay focused on ONE real section', () => {
+  const section = findTextbookSectionById(physicsTextbook, 'sec-6-1');
+  const answerPrompt = buildAnswerPrompt({ query: 'what is momentum?', section });
+  assert.ok(answerPrompt.includes('what is momentum?'));
+  assert.ok(answerPrompt.includes('Section id: sec-6-1'));
+  assert.ok(answerPrompt.includes('Key facts:'));
+  assert.ok(answerPrompt.includes('Vocab:'));
+  assert.ok(answerPrompt.includes('Formulas:'));
+  assert.ok(answerPrompt.includes('"answer"'));
+  assert.ok(!answerPrompt.includes('Section id: sec-3-2'), 'only the one section is injected');
+
+  const qPrompt = buildQuestionsPrompt({ query: 'make 2 quiz questions on momentum', section, count: 2, subject: 'physics' });
+  assert.ok(qPrompt.includes('Write 2 concise quiz questions'));
+  assert.ok(qPrompt.includes('Section id: sec-6-1'));
+  assert.ok(qPrompt.includes('"sectionId":"sec-6-1"'));
+  assert.ok(qPrompt.includes('q-phys-sec-6-1-'));
+  assert.ok(qPrompt.includes('"choices"'));
+  assert.ok(qPrompt.includes('short_answer'));
+  assert.ok(!qPrompt.includes('Section id: sec-3-2'));
+  assert.ok(buildQuestionsPrompt({ query: 'x', section, count: 9 }).includes('Write 3 concise'));
+  const ask = askSystemPrompt();
+  assert.ok(ask.includes('strict JSON only'));
+  assert.ok(ask.includes('Never invent'));
+  assert.ok(questionsSystemPrompt().includes('Never invent'));
+});
+
+await test('validator: sanitizeQuestions fills a missing sectionId from the single sent section and honors limit', () => {
+  const attached = sanitizeQuestions(
+    [{ type: 'short_answer', prompt: 'Define impulse.', answer: 'Force x time' }],
+    { textbook: physicsTextbook, subject: 'physics', defaultSectionId: 'sec-6-1' }
+  );
+  assert.equal(attached.length, 1);
+  assert.equal(attached[0].sectionId, 'sec-6-1');
+
+  const hallucinated = sanitizeQuestions(
+    [{ type: 'short_answer', prompt: 'Fake.', answer: 'x', sectionId: 'sec-99-9' }],
+    { textbook: physicsTextbook, subject: 'physics', defaultSectionId: 'sec-6-1' }
+  );
+  assert.deepEqual(hallucinated, [], 'an explicit fake id is still dropped');
+
+  const four = [1, 2, 3, 4].map((n) => ({ type: 'short_answer', prompt: `Question ${n}?`, answer: 'x', sectionId: 'sec-6-1' }));
+  assert.equal(sanitizeQuestions(four, { textbook: physicsTextbook, limit: 1 }).length, 1);
+});
+
+await test('index: askTextbook offline lookup answers from the real section without fetch', async () => {
+  reset();
+  setAIMode('offline');
+  let calls = 0;
+  const result = await withFetch(async () => { calls += 1; return chatResponse('{}'); }, () => (
+    askTextbook({ query: "where do we teach Newton's second law?", textbook: physicsTextbook, subject: 'physics' })
+  ));
+  assert.equal(calls, 0);
+  assert.equal(result.sectionId, 'sec-3-2');
+  assert.equal(result.source, 'fallback');
+  assert.equal(result.questionIntent, false);
+  assert.deepEqual(result.questions, []);
+  assert.ok(result.answer.includes("Newton's Three Laws of Motion"));
+});
+
+await test('index: askTextbook offline generates quiz questions from the matched section', async () => {
+  reset();
+  setAIMode('offline');
+  let calls = 0;
+  const result = await withFetch(async () => { calls += 1; return chatResponse('{}'); }, () => (
+    askTextbook({ query: 'make 2 quiz questions on momentum', textbook: physicsTextbook, subject: 'physics' })
+  ));
+  assert.equal(calls, 0);
+  assert.equal(result.sectionId, 'sec-6-1');
+  assert.equal(result.source, 'fallback');
+  assert.equal(result.questionIntent, true);
+  assert.equal(result.questions.length, 2);
+  assert.ok(result.questions.every((question) => question.sectionId === 'sec-6-1'));
+  assert.ok(result.questions.every((question) => /^q-phys-sec-6-1-/.test(question.id)));
+  assert.ok(result.answer.includes('Sec. 6.1'));
+});
+
+await test('index: askTextbook offline prefers the active section for "this section" requests', async () => {
+  reset();
+  setAIMode('offline');
+  const result = await askTextbook({
+    query: 'give me test questions for this section',
+    textbook: physicsTextbook,
+    activeSectionId: 'sec-3-2',
+    subject: 'physics'
+  });
+  assert.equal(result.sectionId, 'sec-3-2');
+  assert.equal(result.questions.length, 2);
+  assert.ok(result.questions.every((question) => question.sectionId === 'sec-3-2'));
+});
+
+await test('index: askTextbook LLM routes first, then generates questions from ONLY that section', async () => {
+  reset();
+  const bodies = [];
+  const replies = [
+    JSON.stringify({
+      sectionId: 'sec-3-2',
+      matchedSectionIds: ['sec-3-2', 'sec-6-1', 'sec-77-7'],
+      reason: "Sec. 3.2 defines Newton's second law."
+    }),
+    '```json\n' + JSON.stringify({
+      questions: [
+        { id: 'q-phys-sec-3-2-1', type: 'multiple_choice', prompt: 'Which law is F = ma?', choices: ['A) First', 'B) Second', 'C) Third', 'D) None'], answer: 'B) Second', sectionId: 'sec-3-2' },
+        { type: 'short_answer', prompt: 'State Newton 2', answer: 'F = ma' },
+        { id: 'q-phys-sec-77-7-1', type: 'short_answer', prompt: 'Fake question', answer: 'Fake', sectionId: 'sec-77-7' }
+      ]
+    }) + '\n```'
+  ];
+  const result = await withFetch(async (url, init) => {
+    bodies.push(JSON.parse(init.body));
+    return chatResponse(replies[bodies.length - 1] ?? '{}');
+  }, () => askTextbook({
+    query: 'make 2 quiz questions on newton second law',
+    textbook: physicsTextbook,
+    subject: 'physics'
+  }));
+
+  assert.equal(bodies.length, 2, 'one routing call, one focused question call');
+  assert.ok(bodies[0].messages[1].content.includes('[id: sec-3-2]'), 'route uses the compact section index');
+  assert.ok(bodies[0].messages[1].content.length < 8000, 'routing prompt stays compact');
+  assert.ok(bodies[1].messages[1].content.length < 3000, 'question prompt carries only the one section');
+  assert.ok(bodies[1].messages[1].content.includes('Section id: sec-3-2'));
+  assert.ok(!bodies[1].messages[1].content.includes('Section id: sec-6-1'), 'questions see only the matched section');
+  [0, 1].forEach((index) => {
+    assert.equal(bodies[index].model, 'qwen2.5:3b');
+    assert.equal(bodies[index].format, 'json');
+    assert.equal(bodies[index].options.think, false);
+  });
+  assert.equal(result.source, 'llm');
+  assert.equal(result.sectionId, 'sec-3-2');
+  assert.equal(result.questionIntent, true);
+  assert.equal(result.questions.length, 2, 'missing id filled from the sent section, fake id dropped, capped at 2');
+  assert.ok(result.questions.every((question) => question.sectionId === 'sec-3-2'));
+  assert.ok(result.answer.includes('Sec. 3.2'));
+  assert.ok(!result.matchedSectionIds.includes('sec-77-7'));
+});
+
+await test('index: askTextbook LLM lookup routes then answers in 1-2 sentences, no questions', async () => {
+  reset();
+  const bodies = [];
+  const replies = [
+    JSON.stringify({ sectionId: 'sec-3-2', matchedSectionIds: ['sec-3-2', 'sec-6-1'], reason: 'Newton laws.' }),
+    JSON.stringify({ answer: 'F_net = ma.', questions: [{ prompt: 'Extra', answer: 'x', sectionId: 'sec-3-2' }] })
+  ];
+  const lookup = await withFetch(async (url, init) => {
+    bodies.push(JSON.parse(init.body));
+    return chatResponse(replies[bodies.length - 1] ?? '{}');
+  }, () => askTextbook({ query: "where do we teach Newton's second law?", textbook: physicsTextbook, subject: 'physics' }));
+
+  assert.equal(bodies.length, 2);
+  assert.ok(bodies[1].messages[1].content.includes('Answer the teacher question'));
+  assert.ok(bodies[1].messages[1].content.includes('Section id: sec-3-2'));
+  assert.ok(!bodies[1].messages[1].content.includes('Section id: sec-6-1'));
+  assert.equal(lookup.source, 'llm');
+  assert.equal(lookup.answer, 'F_net = ma.');
+  assert.deepEqual(lookup.questions, [], 'lookup intent never returns questions');
+});
+
+await test('index: askTextbook skips routing for "this section" and invalid JSON falls back', async () => {
+  reset();
+  const bodies = [];
+  const thisSection = await withFetch(async (url, init) => {
+    bodies.push(JSON.parse(init.body));
+    return chatResponse(JSON.stringify({
+      questions: [{ id: 'q-phys-sec-3-2-1', type: 'short_answer', prompt: 'State inertia.', answer: 'Objects keep constant velocity.', sectionId: 'sec-3-2' }]
+    }));
+  }, () => askTextbook({
+    query: 'make quiz questions for this section',
+    textbook: physicsTextbook,
+    activeSectionId: 'sec-3-2',
+    subject: 'physics'
+  }));
+  assert.equal(bodies.length, 1, 'active section needs no routing call');
+  assert.ok(bodies[0].messages[1].content.includes('Section id: sec-3-2'));
+  assert.equal(thisSection.sectionId, 'sec-3-2');
+  assert.equal(thisSection.questions.length, 1);
+  assert.equal(thisSection.source, 'llm');
+
+  const invalid = await withFetch(async () => chatResponse('not json at all'), () => (
+    askTextbook({ query: 'make 2 quiz questions on momentum', textbook: physicsTextbook, subject: 'physics' })
+  ));
+  assert.equal(invalid.source, 'fallback');
+  assert.equal(invalid.sectionId, 'sec-6-1');
+  assert.equal(invalid.questions.length, 2);
+
+  const dead = await withFetch(async () => { throw new Error('ECONNREFUSED'); }, () => (
+    askTextbook({ query: 'make 2 quiz questions on momentum', textbook: physicsTextbook, subject: 'physics' })
+  ));
+  assert.equal(dead.source, 'fallback');
+  assert.equal(dead.questions.length, 2);
+
+  const empty = await askTextbook({ query: '   ', textbook: physicsTextbook });
+  assert.deepEqual(empty, { sectionId: null, matchedSectionIds: [], reason: '', answer: '', questions: [], questionIntent: false, source: 'fallback' });
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

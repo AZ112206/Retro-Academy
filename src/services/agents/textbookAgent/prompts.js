@@ -44,3 +44,88 @@ export function buildSearchPrompt({ query = '', textbook = null, sections = null
     '{"sectionId":"exact section id","matchedSectionIds":["exact best id","runner up id"],"reason":"one crisp sentence why it matched"}'
   ].join('\n');
 }
+
+// ---------------------------------------------------------------------------
+// ASK THE BOOK: focused answer + question prompts. Each one receives ONLY ONE
+// real section so the small local model stays grounded and fast.
+// ---------------------------------------------------------------------------
+
+const ANSWER_RULES = [
+  'You are a curriculum assistant. Use ONLY the provided textbook section. Never invent facts, formulas, or definitions.',
+  'Start the answer with "Sec. <number> — <title>." Then 1 short sentence using a key fact or vocab from the section.',
+  'Do not talk about teaching methods.',
+  'Respond with strict JSON only, no markdown or commentary.'
+];
+
+const QUESTION_RULES = [
+  'You write accurate high-school quiz questions from ONE provided textbook section.',
+  'Use ONLY the facts, formulas, and vocab in the section. Never invent content.',
+  'Keep questions and choices short. For multiple_choice give 4 choices and set "answer" to the correct lettered choice.',
+  'Respond with strict JSON only, no markdown or commentary.'
+];
+
+export function askSystemPrompt() {
+  return ANSWER_RULES.join(' ');
+}
+
+export function questionsSystemPrompt() {
+  return QUESTION_RULES.join(' ');
+}
+
+function cleanInline(value, max) {
+  return String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+}
+
+function sectionDetail(section) {
+  if (!section) return 'Section: (none)';
+  const facts = (section.keyFacts || []).map((fact) => cleanInline(fact, 180)).filter(Boolean);
+  const vocab = (section.vocab || [])
+    .map((entry) => `${cleanInline(entry?.term, 60)}: ${cleanInline(entry?.definition, 120)}`)
+    .filter((line) => !line.startsWith(':'));
+  const formulas = (section.formulas || [])
+    .map((formula) => `${cleanInline(formula?.name, 60)} (${cleanInline(formula?.equation, 60)})`)
+    .filter((line) => !line.startsWith(' ('));
+  const lines = [
+    `Section id: ${section.id}`,
+    `Section: Sec. ${section.sectionNumber} — ${section.title}`
+  ];
+  if (facts.length) lines.push(`Key facts: ${facts.join(' | ')}`);
+  if (vocab.length) lines.push(`Vocab: ${vocab.join(' | ')}`);
+  if (formulas.length) lines.push(`Formulas: ${formulas.join(' | ')}`);
+  return lines.join('\n');
+}
+
+/** Focused lookup-answer prompt built from ONE real section. */
+export function buildAnswerPrompt({ query = '', section = null } = {}) {
+  const question = cleanInline(query, 240);
+  const header = section ? `Sec. ${section.sectionNumber} — ${section.title}.` : '';
+  const sampleFact = section
+    ? (cleanInline((section.keyFacts || [])[0], 160) || `Uses the key facts from ${section.title}.`)
+    : 'Uses the section key facts.';
+  const exampleAnswer = `${header} ${sampleFact}`.replace(/\s+/g, ' ').trim().replace(/"/g, "'");
+  return [
+    'Answer the teacher question with facts from the section below.',
+    `Teacher question: "${question}"`,
+    'Rules: Start with "Sec. <number> — <title>." Then 1 sentence using a Key fact or Vocab from the section. Do not talk about teaching methods.',
+    sectionDetail(section),
+    'Respond with strict JSON only:',
+    `{"answer":"${exampleAnswer}"}`
+  ].join('\n');
+}
+
+/** Focused quiz-question prompt built from ONE real section. */
+export function buildQuestionsPrompt({ query = '', section = null, count = 2, subject = 'phys', prefix = 'phys' } = {}) {
+  const limit = Math.min(3, Math.max(1, Number(count) || 2));
+  const sectionId = section?.id || '';
+  const idBase = `q-${String(prefix || subject || 'phys').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4) || 'phys'}-${String(sectionId).replace(/[^a-z0-9-]/gi, '')}-`;
+  const request = cleanInline(query, 240);
+  return [
+    `Write ${limit} concise quiz question${limit === 1 ? '' : 's'} using ONLY the section below.`,
+    `Teacher request: "${request}"`,
+    sectionDetail(section),
+    `Give each question a unique id starting with "${idBase}" and set "sectionId":"${sectionId}".`,
+    'Use a mix of multiple_choice and short_answer when it fits. Keep prompts under 20 words and choices under 10 words.',
+    'Respond with strict JSON only:',
+    `{"questions":[{"id":"${idBase}1","type":"multiple_choice","prompt":"...","choices":["A) ...","B) ...","C) ...","D) ..."],"answer":"A) ...","sectionId":"${sectionId}"},{"id":"${idBase}2","type":"short_answer","prompt":"...","answer":"...","sectionId":"${sectionId}"}]}`
+  ].join('\n');
+}

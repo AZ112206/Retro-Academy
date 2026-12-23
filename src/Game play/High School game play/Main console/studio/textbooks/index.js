@@ -200,6 +200,17 @@ export function isFormulaSaved(library, course, formulaId) {
   ));
 }
 
+export function isQuestionSaved(library, course, questionId) {
+  if (!Array.isArray(library)) return false;
+  return library.some((item) => (
+    item?.toolKey === 'textbook'
+    && item.textbookRef?.type === 'question'
+    && item.textbookRef?.questionId === questionId
+    && item.textbookRef?.courseId === course.courseId
+    && item.textbookRef?.subject === course.subject
+  ));
+}
+
 function buildSectionCitation(course, unit, chapter, section) {
   return {
     subject: course.subject,
@@ -294,6 +305,50 @@ export function makeFormulaLibraryItem(course, unit, chapter, section, formula) 
       variables: formula.variables,
       textbookRef,
       totalItems: 0
+    }
+  };
+}
+
+/**
+ * Build the reusable SAVED LIBRARY item for a generated textbook quiz question.
+ * Tagged `type: 'question'` and carries the section citation plus the question
+ * payload (prompt, choices, answer) so QUIZ / TEST can reuse it.
+ */
+export function makeQuestionLibraryItem(course, unit, chapter, section, question) {
+  const textbookRef = {
+    ...buildSectionCitation(course, unit, chapter, section),
+    type: 'question',
+    questionId: question.id,
+    questionType: question.type,
+    questionPrompt: question.prompt,
+    questionChoices: question.choices || [],
+    questionAnswer: question.answer,
+    sectionId: question.sectionId || section.id
+  };
+  const title = `TEXTBOOK QUESTION · ${question.prompt.slice(0, 60)}`;
+  return {
+    id: `textbook_${course.subject}_${course.courseId}_question_${question.id}`,
+    versionKey: `textbook:${course.subject}:${course.courseId}:question:${question.id}`,
+    toolKey: 'textbook',
+    kindLabel: 'TEXTBOOK QUESTION',
+    type: 'question',
+    title,
+    points: null,
+    source: 'textbook',
+    cost: 0,
+    textbookRef,
+    doc: {
+      kindLabel: 'TEXTBOOK QUESTION',
+      type: 'question',
+      title,
+      questionId: question.id,
+      questionType: question.type,
+      prompt: question.prompt,
+      choices: question.choices || [],
+      answer: question.answer,
+      sectionId: question.sectionId || section.id,
+      textbookRef,
+      totalItems: 1
     }
   };
 }

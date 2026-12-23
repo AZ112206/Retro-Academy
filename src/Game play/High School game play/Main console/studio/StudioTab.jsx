@@ -595,7 +595,9 @@ export default function StudioTab({
     const ref = item.textbookRef || {};
     const label = ref.type === 'formula'
       ? `FORMULA · ${ref.formulaName || item.title}`
-      : `FIGURE · ${ref.figureTitle || item.title}`;
+      : ref.type === 'question'
+        ? `QUESTION · ${String(ref.questionPrompt || item.title).slice(0, 40)}`
+        : `FIGURE · ${ref.figureTitle || item.title}`;
     onToast?.(`TEXTBOOK ${label.toUpperCase()} SAVED TO LIBRARY`);
   };
 
@@ -604,7 +606,10 @@ export default function StudioTab({
   const useTextbookIn = (toolKey, link) => {
     const target = TOOLS[toolKey];
     if (!target || !link) return;
-    setPrompt(toolKey, link.topic);
+    const questionRef = link.question?.prompt
+      ? ` | Question: ${link.question.prompt}${Array.isArray(link.question.choices) && link.question.choices.length ? ` [${link.question.choices.join(' ')}]` : ''} | Answer: ${link.question.answer}`
+      : '';
+    setPrompt(toolKey, `${link.topic}${questionRef}`.slice(0, 400));
     if (link.period != null && schedule.some((entry) => entry.period === link.period)) {
       setCoursePeriod(link.period);
     }
