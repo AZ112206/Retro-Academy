@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
+import { FULLSCREEN_SCREEN, FULLSCREEN_PANEL } from '../../fullscreenLayout';
 
 // Subject pools mapped by grade level
 const SUBJECT_POOL = {
@@ -143,28 +144,21 @@ export default StudentDashboard;
 
 const styles = {
   container: {
-    width: '100%',
-    minHeight: 'calc(100vh - 48px)',
+    ...FULLSCREEN_SCREEN,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: '20px',
   },
   panel: {
-    width: '100%',
-    maxWidth: '1150px',
-    minHeight: 'calc(100vh - 88px)',
+    ...FULLSCREEN_PANEL,
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: '18px',
     backgroundColor: '#121212',
-    border: '2px solid #39FF14',
-    borderRadius: '10px',
     color: '#39FF14',
     textAlign: 'center',
-    padding: '30px',
     boxShadow: '0 0 20px rgba(57, 255, 20, 0.2)',
   },
   heading: {

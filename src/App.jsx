@@ -2,16 +2,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import MainMenu from './components/MainMenu';
 import TeacherDashboard from './components/Teacher Set Up/TeacherDashboard';
-import StudentDashboard from './components/Student Mode/StudentDashboard'; // Placeholder for next step
-import GameMenu from './components/GameMenu';
 
 const SAVE_STORAGE_KEY = 'retro_academy_save_slots_v1';
 const ACTIVE_SESSION_KEY = 'retro_academy_active_session_v1';
 
 function createEmptySaveSlots() {
   return {
-    Teacher: Array(4).fill(null),
-    Student: Array(4).fill(null)
+    Teacher: Array(4).fill(null)
   };
 }
 
@@ -24,8 +21,7 @@ function normalizeSaveSlots(rawValue) {
   if (!rawValue || typeof rawValue !== 'object') return fallback;
 
   return {
-    Teacher: isValidSlotArray(rawValue.Teacher) ? rawValue.Teacher : fallback.Teacher,
-    Student: isValidSlotArray(rawValue.Student) ? rawValue.Student : fallback.Student
+    Teacher: isValidSlotArray(rawValue.Teacher) ? rawValue.Teacher : fallback.Teacher
   };
 }
 
@@ -45,12 +41,6 @@ function getDefaultSessionSnapshot(role) {
       highScheduleContract: null,
       teacherProfile: null,
       schoolDirectoryData: null
-    };
-  }
-
-  if (role === 'Student') {
-    return {
-      step: 'STUDENT_DASHBOARD'
     };
   }
 
@@ -224,18 +214,19 @@ function App() {
     activeSlot && currentRole && JSON.stringify(sessionSnapshot) !== JSON.stringify(savedSnapshot)
   );
 
-  // Cross-platform styling overlay wrapper ensuring clean centering on windows + touch devices
+  // Full-screen wrapper: every screen fills the viewport edge to edge.
   const appWrapperStyle = {
     minHeight: '100vh',
     width: '100%',
     backgroundColor: '#0a0a0a',
     display: 'flex',
     flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: 'stretch',
+    justifyContent: 'flex-start',
     overflowX: 'hidden',
     boxSizing: 'border-box',
-    padding: '24px'
+    padding: 0,
+    margin: 0
   };
 
   return (
@@ -246,9 +237,6 @@ function App() {
       ) : currentRole === 'Teacher' ? (
         /* 2. Show the Teacher Setup / Dashboard / 2D Moving Engine Overworld */
         <TeacherDashboard onExit={handleExitGame} initialData={sessionSnapshot} onStateChange={setSessionSnapshot} onSaveGame={handleSaveGame} activeSlotLabel={currentSlotLabel} saveMessage={saveMessage} hasUnsavedChanges={hasUnsavedChanges} />
-      ) : currentRole === 'Student' ? (
-        /* 3. Show Student Gameplay Loop */
-        <StudentDashboard onExit={handleExitGame} initialData={sessionSnapshot} onStateChange={setSessionSnapshot} onSaveGame={handleSaveGame} activeSlotLabel={currentSlotLabel} saveMessage={saveMessage} />
       ) : (
         /* Fallback safety net */
         <div style={{ color: '#FF3333', fontFamily: 'monospace', textAlign: 'center' }}>
@@ -261,14 +249,6 @@ function App() {
             Return to Menu
           </button>
         </div>
-      )}
-
-      {currentRole === 'Student' && (
-        <GameMenu
-          onSave={handleSaveGame}
-          onExit={handleExitGame}
-          hasUnsavedChanges={hasUnsavedChanges}
-        />
       )}
 
       {showSavePopup && (

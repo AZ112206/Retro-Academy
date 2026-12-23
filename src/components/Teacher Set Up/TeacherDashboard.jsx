@@ -9,23 +9,17 @@ import ClassSelectionStep from './4. ClassSelectionStep.jsx';
 import TeacherAvatarCustomizer from './TeacherAvatarCustomizer.jsx';
 import SchoolDirectoryStep from '../SchoolDirectoryStep.jsx';
 import RetroIcon, { RetroArrow } from '../RetroIcon';
+import { FULLSCREEN_SCREEN, FULLSCREEN_PANEL } from '../../fullscreenLayout';
 
 // Global Retro Styles Shared Matrix
 const retroStyles = {
   setupBox: {
+    ...FULLSCREEN_PANEL,
     backgroundColor: '#121212',
-    border: '2px solid #39FF14',
     boxShadow: '0 0 20px rgba(57, 255, 20, 0.2)',
-    borderRadius: '8px',
-    padding: '30px',
     textAlign: 'center',
     fontFamily: '"Courier New", Courier, monospace',
     color: '#fff',
-    width: '100%',
-    maxWidth: '1100px',
-    minHeight: 'calc(100vh - 48px)',
-    margin: '0 auto',
-    boxSizing: 'border-box',
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center'
@@ -485,7 +479,7 @@ export default function TeacherDashboard({ onExit, initialData = null, onStateCh
     }
 
     return (
-      <div style={{ ...retroStyles.setupBox, maxWidth: '920px', minHeight: '680px', justifyContent: 'center', gap: '18px' }}>
+      <div style={{ ...retroStyles.setupBox, justifyContent: 'center', gap: '18px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
           <h2 style={{ ...retroStyles.heading, marginBottom: 0 }}>WORLD LOADING</h2>
           <p style={{ ...retroStyles.subtitle, marginBottom: 0 }}>Booting your retro campus runtime and syncing live school data.</p>

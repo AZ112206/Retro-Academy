@@ -1,23 +1,17 @@
 import { useMemo, useState } from 'react';
 import RetroIcon from './RetroIcon';
+import { FULLSCREEN_SCREEN, FULLSCREEN_PANEL } from '../fullscreenLayout';
+
+const GAME_ROLE = 'Teacher';
 
 export default function MainMenu({ onStartSlot, onDeleteSlot, saveSlots }) {
-  const [gameState, setGameState] = useState('TITLE'); // TITLE or SELECT_ROLE or SLOT_SELECT
-  const [selectedRole, setSelectedRole] = useState(null);
+  const [gameState, setGameState] = useState('TITLE'); // TITLE or SLOT_SELECT
   const [slotPrompt, setSlotPrompt] = useState(null);
   const [slotNameDraft, setSlotNameDraft] = useState('');
   const [deletePrompt, setDeletePrompt] = useState(null);
   const [resumePrompt, setResumePrompt] = useState(null);
 
-  const currentRoleSlots = useMemo(() => {
-    if (!selectedRole) return [];
-    return saveSlots?.[selectedRole] || [];
-  }, [saveSlots, selectedRole]);
-
-  const handleChooseRole = (role) => {
-    setSelectedRole(role);
-    setGameState('SLOT_SELECT');
-  };
+  const currentRoleSlots = useMemo(() => saveSlots?.[GAME_ROLE] || [], [saveSlots]);
 
   const handleSlotClick = (slotIndex) => {
     const slotEntry = currentRoleSlots[slotIndex];
@@ -32,7 +26,7 @@ export default function MainMenu({ onStartSlot, onDeleteSlot, saveSlots }) {
       }
 
       onStartSlot({
-        role: selectedRole,
+        role: GAME_ROLE,
         slotIndex,
         slotName: slotEntry.slotName,
         saveData: slotEntry.saveData || null
@@ -49,7 +43,7 @@ export default function MainMenu({ onStartSlot, onDeleteSlot, saveSlots }) {
     if (!trimmedName || !slotPrompt) return;
 
     onStartSlot({
-      role: selectedRole,
+      role: GAME_ROLE,
       slotIndex: slotPrompt.slotIndex,
       slotName: trimmedName,
       saveData: null
@@ -60,14 +54,14 @@ export default function MainMenu({ onStartSlot, onDeleteSlot, saveSlots }) {
 
   const handleDeleteConfirm = () => {
     if (!deletePrompt) return;
-    onDeleteSlot(selectedRole, deletePrompt.slotIndex);
+    onDeleteSlot(GAME_ROLE, deletePrompt.slotIndex);
     setDeletePrompt(null);
   };
 
   const handleResumeConfirm = () => {
     if (!resumePrompt) return;
     onStartSlot({
-      role: selectedRole,
+      role: GAME_ROLE,
       slotIndex: resumePrompt.slotIndex,
       slotName: resumePrompt.slotName,
       saveData: resumePrompt.saveData,
@@ -79,7 +73,7 @@ export default function MainMenu({ onStartSlot, onDeleteSlot, saveSlots }) {
   const handleRestartConfirm = () => {
     if (!resumePrompt) return;
     onStartSlot({
-      role: selectedRole,
+      role: GAME_ROLE,
       slotIndex: resumePrompt.slotIndex,
       slotName: resumePrompt.slotName,
       saveData: null,
@@ -101,31 +95,13 @@ export default function MainMenu({ onStartSlot, onDeleteSlot, saveSlots }) {
         <div style={styles.menuBox}>
           <h1 style={styles.title}>RETRO ACADEMY</h1>
           <p style={styles.subtitle}>Select Your Path. Rule the Campus.</p>
-          <button style={styles.button} onClick={() => setGameState('SELECT_ROLE')}>
-            START GAME
-          </button>
-        </div>
-      ) : gameState === 'SELECT_ROLE' ? (
-        <div style={styles.menuBox}>
-          <h2 style={styles.heading}>CHOOSE YOUR ROLE</h2>
-          <div style={styles.roleContainer}>
-            <button style={styles.roleButton} onClick={() => handleChooseRole('Student')}>
-              <h3 style={styles.roleTitle}><RetroIcon kind="student" /> STUDENT</h3>
-              <p>Survive exams, manage your social life, and graduate without going broke.</p>
-            </button>
-            
-            <button style={styles.roleButton} onClick={() => handleChooseRole('Teacher')}>
-              <h3 style={styles.roleTitle}><RetroIcon kind="teacher" /> TEACHER</h3>
-              <p>Manage classroom chaos, grade papers, and keep your sanity intact.</p>
-            </button>
-          </div>
-          <button style={styles.backButton} onClick={() => setGameState('TITLE')}>
-            BACK TO MAIN MENU
+          <button style={styles.button} onClick={() => setGameState('SLOT_SELECT')}>
+            PLAY
           </button>
         </div>
       ) : (
         <div style={styles.menuBox}>
-          <h2 style={styles.heading}>{selectedRole?.toUpperCase()} GAME SLOTS</h2>
+          <h2 style={styles.heading}>{GAME_ROLE.toUpperCase()} GAME SLOTS</h2>
           <p style={styles.subtitle}>Choose one of four save slots. Saved games now reopen on the same screen where you last saved.</p>
 
           <div style={styles.slotGrid}>
@@ -166,8 +142,8 @@ export default function MainMenu({ onStartSlot, onDeleteSlot, saveSlots }) {
             })}
           </div>
 
-          <button style={styles.backButton} onClick={() => setGameState('SELECT_ROLE')}>
-            BACK TO ROLE SELECT
+          <button style={styles.backButton} onClick={() => setGameState('TITLE')}>
+            BACK TO MAIN MENU
           </button>
 
           {slotPrompt && (
@@ -229,26 +205,18 @@ export default function MainMenu({ onStartSlot, onDeleteSlot, saveSlots }) {
 // Simple retro terminal-style styling
 const styles = {
   container: {
+    ...FULLSCREEN_SCREEN,
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    minHeight: 'calc(100vh - 48px)',
-    width: '100%',
     backgroundColor: '#121212',
     color: '#39FF14', // Retro green neon
     fontFamily: '"Courier New", Courier, monospace',
-    padding: '20px',
-    boxSizing: 'border-box',
   },
   menuBox: {
+    ...FULLSCREEN_PANEL,
     textAlign: 'center',
-    border: '3px solid #39FF14',
-    padding: '40px',
-    borderRadius: '10px',
     backgroundColor: '#1a1a1a',
-    width: '100%',
-    maxWidth: '1100px',
-    minHeight: 'calc(100vh - 88px)',
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
@@ -279,12 +247,6 @@ const styles = {
     fontFamily: 'inherit',
     borderRadius: '5px',
     boxShadow: '0 4px #24a10e',
-  },
-  roleContainer: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '15px',
-    marginBottom: '30px',
   },
   slotGrid: {
     display: 'grid',
@@ -349,23 +311,6 @@ const styles = {
     color: '#9acb92',
     fontSize: '0.82rem',
     lineHeight: 1.5
-  },
-  roleButton: {
-    backgroundColor: '#222',
-    color: '#39FF14',
-    border: '2px solid #39FF14',
-    padding: '15px',
-    textAlign: 'center',
-    cursor: 'pointer',
-    fontFamily: 'inherit',
-    borderRadius: '5px',
-    transition: 'background-color 0.2s',
-  },
-  roleTitle: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '10px',
-    margin: '0 0 10px 0'
   },
   backButton: {
     backgroundColor: 'transparent',

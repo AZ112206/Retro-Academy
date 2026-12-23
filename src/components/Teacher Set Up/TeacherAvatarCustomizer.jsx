@@ -592,7 +592,7 @@ export default function TeacherAvatarCustomizer({ initialData = null, onStateCha
   };
 
   return (
-    <div style={{ ...styles.setupBox, maxWidth: '1080px' }}>
+    <div style={styles.setupBox}>
       <h2 style={styles.heading}>ISSUE FACULTY IDENTIFICATION BADGE</h2>
       <p style={styles.subtitle}>Build a pixel-styled teacher avatar, then lock in the faculty signature and appearance profile.</p>
 

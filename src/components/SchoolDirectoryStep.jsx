@@ -2587,7 +2587,7 @@ export default function SchoolDirectoryStep({ schoolType, playerAvatar, playerDe
   };
 
   return (
-    <div style={{ ...styles.setupBox, maxWidth: '1000px' }}>
+    <div style={styles.setupBox}>
       <h2 style={{ ...styles.heading, display: 'inline-flex', alignItems: 'center', gap: '10px', justifyContent: 'center' }}>
         <RetroIcon kind="contract" /> {schoolType.toUpperCase()} {viewMode === 'staff' ? 'STAFF DIRECTORY' : 'STUDENT ROSTER'}
       </h2>

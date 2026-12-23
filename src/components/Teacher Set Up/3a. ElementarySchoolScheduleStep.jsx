@@ -72,7 +72,7 @@ export default function ElementarySchoolScheduleStep({ elementaryGrade, selected
   };
 
   return (
-    <div style={{ ...styles.setupBox, maxWidth: '850px' }}>
+    <div style={styles.setupBox}>
       <h2 style={{ ...styles.heading, display: 'inline-flex', alignItems: 'center', gap: '10px', justifyContent: 'center' }}><RetroIcon kind="grid" /> ELEMENTARY SCHEDULE CONFIG</h2>
       <p style={styles.subtitle}>{displayGradeName} ({isLowerElem ? 'Self-Contained K-2 Schedule' : `Selected Subject: ${selectedUpperSubject}`}) | Day Window: 8:00 AM - 2:30 PM</p>
 

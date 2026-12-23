@@ -1158,7 +1158,7 @@ export default function HighSchoolScheduleStep({ highGrade, highLetterRange, onL
   if (reviewMode) {
     return (
       <>
-      <div style={{ ...styles.setupBox, maxWidth: '950px' }}>
+      <div style={styles.setupBox}>
         <h2 style={{ ...styles.heading, display: 'inline-flex', alignItems: 'center', gap: '10px', justifyContent: 'center' }}><RetroIcon kind="contract" /> CONTRACT SCHEDULE PREVIEW</h2>
         <p style={styles.subtitle}>Review your locked 7-day high school matrix before avatar customization. Every 4th block is the long block and follows your assigned lunch wave split.</p>
         
@@ -1309,7 +1309,7 @@ export default function HighSchoolScheduleStep({ highGrade, highLetterRange, onL
   // ----------------------------------------------------------------
   return (
     <>
-    <div style={{ ...styles.setupBox, maxWidth: '950px' }}>
+    <div style={styles.setupBox}>
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', flexWrap: 'wrap', borderBottom: '1px solid #39FF14', paddingBottom: '10px', marginBottom: '15px' }}>
         <h2 style={{ ...styles.heading, margin: 0, display: 'inline-flex', alignItems: 'center', gap: '10px' }}><RetroIcon kind="grid" /> MATRIX SCHEDULER</h2>
         <button 

@@ -150,7 +150,7 @@ export default function MiddleSchoolScheduleStep({ middleGrade, middleLunchWave,
   const actualWaveOutput = middleLunchWave || waveConfig.label;
 
   return (
-    <div style={{ ...styles.setupBox, maxWidth: '950px' }}>
+    <div style={styles.setupBox}>
       <h2 style={{ ...styles.heading, display: 'inline-flex', alignItems: 'center', gap: '10px', justifyContent: 'center' }}>
         <RetroIcon kind="grid" /> GRADE {resolvedGrade} TEACHER MASTER SCHEDULE
       </h2>
