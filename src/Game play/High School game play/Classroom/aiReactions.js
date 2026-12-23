@@ -6,6 +6,18 @@
 
 import { generateJSON } from '../../../services/localLLM.js';
 
+// The modular classroomAgent now drives live classroom reactions (whiteboard,
+// class prompts, student messages, hand-outs). Re-exported here so ClassroomLive
+// and other callers keep one classroom AI entry point.
+export {
+  reactToWhiteboard,
+  reactToClassPrompt,
+  reactToStudentMessage,
+  reactToHandOut,
+  reactToRoomDrift,
+  errorLabel as classroomAIErrorLabel
+} from '../../../services/agents/classroomAgent/index.js';
+
 const clamp100 = (value) => Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
 
 /** Clamp an AI meter delta to the spec'd safe range (-8..+8). */

@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { PixelAvatar } from '../../../components/Teacher Set Up/TeacherAvatarCustomizer.jsx';
 import { buildDayTimeline, resolveTimeline } from './liveClock.js';
 import { isAnnounced, blindsidedReaction, announcedReaction, driftRoom, applyMeters } from './perception.js';
-import { aiStudentReply, aiRoomFlavor } from './aiReactions.js';
+import { reactToWhiteboard, reactToClassPrompt, reactToStudentMessage, reactToHandOut, reactToRoomDrift, classroomAIErrorLabel } from './aiReactions.js';
 import { getAIMode } from '../../../services/localLLM.js';
 import { handOutPlan } from './handOutPlan.js';
 import { sanitizeBoardHtml, plainTextFromHtml, BOARD_COLORS } from './richBoard.js';
@@ -26,10 +26,6 @@ const STATUS_GLYPHS = {
   offtask: { glyph: '■', color: '#D55E00', label: 'OFF-TASK' },
   panic: { glyph: '!', color: '#CC79C7', label: 'PANICKING' }
 };
-
-const PRAISE_QUIPS = ['*sits up straighter*', '“Oh! I know this one!”', '“Best class of my day.”'];
-const PRAISE_THOUGHTS = ['“…yes! I know this one.”', '“Called on at LAST.”', '“...the respect is earned.”'];
-const OFFTASK_THOUGHTS = ['“...it was a calculator, I swear.”', '“The phone was OFF, mostly.”', '“...the wall is interesting, OK?”'];
 
 const seed = (text, minute = 0) => {
   let hash = 2166136261;
@@ -120,18 +116,236 @@ export default function ClassroomLive({
     return mark || 'POSTED';
   };
 
+  // ---- CLASSROOM AGENT: real Ollama reactions (async, never blocks the clock) ----
+  const feelings = classroom.feelings || {};
+  const [thinkingIds, setThinkingIds] = useState({}); // studentId -> true while waiting on a reply
+  const [aiNotice, setAiNotice] = useState(null);
+  const aiNoticeTimerRef = useRef(null);
+  const showAiNotice = (message) => {
+    if (!message) return;
+    setAiNotice(message);
+    if (aiNoticeTimerRef.current) clearTimeout(aiNoticeTimerRef.current);
+    aiNoticeTimerRef.current = setTimeout(() => {
+      setAiNotice(null);
+      aiNoticeTimerRef.current = null;
+    }, 6000);
+  };
+  useEffect(() => () => {
+    if (aiNoticeTimerRef.current) clearTimeout(aiNoticeTimerRef.current);
+  }, []);
+  const FEELING_TO_STATUS = {
+    focused: 'focused',
+    hyped: 'focused',
+    confused: 'raised',
+    skeptical: 'raised',
+    nervous: 'raised',
+    annoyed: 'offtask',
+    bored: 'offtask'
+  };
+  const studentProfilesForAgent = () => roster.map((student, index) => ({
+    id: student.id,
+    name: student.name,
+    trait: student.trait,
+    behavior: student.behavior,
+    attendance: student.attendance,
+    attendanceStatus: attendanceFor(student.id),
+    seat: index + 1,
+    status: statuses[student.id] || 'focused',
+    feeling: feelings[student.id] || statuses[student.id] || 'focused',
+    thought: thoughts[student.id] || ''
+  }));
+  const periodInfoForAgent = () => ({
+    period: live.period,
+    label: live.periodLabel,
+    name: live.periodLabel,
+    phase: live.phase
+  });
+  const reportAgentFailure = (result) => {
+    if (!result || result.ok) return;
+    if (result.error === 'busy' || result.error === 'not_local') return;
+    showAiNotice(classroomAIErrorLabel(result.error));
+  };
+  const applyAgentReactions = (reactions, meterDelta, max = 4) => {
+    const valid = (reactions || [])
+      .filter((entry) => entry && entry.studentId && roster.some((student) => student.id === entry.studentId))
+      .slice(0, max);
+    if (!valid.length) return;
+    onClassroomPatch?.((current) => {
+      const nextStatuses = { ...(current.statuses || {}) };
+      const nextThoughts = { ...(current.thoughts || {}) };
+      const nextFeelings = { ...(current.feelings || {}) };
+      valid.forEach((entry) => {
+        nextStatuses[entry.studentId] = FEELING_TO_STATUS[entry.feeling] || 'focused';
+        nextThoughts[entry.studentId] = entry.bubble;
+        nextFeelings[entry.studentId] = entry.feeling;
+      });
+      return {
+        ...current,
+        statuses: nextStatuses,
+        thoughts: nextThoughts,
+        feelings: nextFeelings,
+        meters: applyMeters(current.meters || meters, meterDelta || {})
+      };
+    });
+  };
+  const triggerWhiteboardReact = async (boardText, previousBoardText) => {
+    if (getAIMode() !== 'local' || !roster.length) return;
+    try {
+      const result = await reactToWhiteboard({
+        boardText,
+        previousBoardText,
+        students: studentProfilesForAgent(),
+        periodInfo: periodInfoForAgent(),
+        meters: currentMetersRef.current
+      });
+      if (!result.ok) { reportAgentFailure(result); return; }
+      applyAgentReactions(result.reactions, result.meterDelta, 3);
+    } catch {
+      showAiNotice(classroomAIErrorLabel('unreachable'));
+    }
+  };
+  const triggerClassPromptReact = async (promptText) => {
+    const text = String(promptText || '').trim();
+    if (!text || getAIMode() !== 'local' || !roster.length) return;
+    try {
+      const result = await reactToClassPrompt({
+        promptText: text,
+        boardText: boardPlain,
+        students: studentProfilesForAgent(),
+        periodInfo: periodInfoForAgent(),
+        meters: currentMetersRef.current
+      });
+      if (!result.ok) { reportAgentFailure(result); return; }
+      applyAgentReactions(result.reactions, result.meterDelta, 4);
+    } catch {
+      showAiNotice(classroomAIErrorLabel('unreachable'));
+    }
+  };
+  const triggerHandOutReact = async (item, announced) => {
+    if (!item || getAIMode() !== 'local' || !roster.length) return;
+    try {
+      const result = await reactToHandOut({
+        assignment: {
+          title: item.title || '',
+          kind: item.kindLabel || item.toolKey || 'HANDOUT',
+          points: item.points ?? null,
+          announced
+        },
+        boardText: boardPlain,
+        students: studentProfilesForAgent(),
+        periodInfo: periodInfoForAgent(),
+        meters: currentMetersRef.current
+      });
+      if (!result.ok) { reportAgentFailure(result); return; }
+      applyAgentReactions(result.reactions, result.meterDelta, 4);
+    } catch {
+      showAiNotice(classroomAIErrorLabel('unreachable'));
+    }
+  };
+
+  // One student turn through classroomAgent: thinking dots first, then the AI
+  // reply + feeling + clamped meters. No hardcoded reply on failure.
+  const agentStudentTurn = async (student, text) => {
+    const messageText = String(text || '').trim();
+    if (!student || !messageText || getAIMode() !== 'local') return;
+    setThinkingIds((current) => ({ ...current, [student.id]: true }));
+    try {
+      const seatIndex = roster.findIndex((entry) => entry.id === student.id);
+      const result = await reactToStudentMessage({
+        student: {
+          ...student,
+          seat: seatIndex >= 0 ? seatIndex + 1 : 1,
+          attendanceStatus: attendanceFor(student.id),
+          status: statuses[student.id] || 'focused',
+          feeling: feelings[student.id] || statuses[student.id] || 'focused',
+          thought: thoughts[student.id] || ''
+        },
+        messageText,
+        boardText: boardPlain,
+        periodInfo: periodInfoForAgent(),
+        meters: currentMetersRef.current
+      });
+      if (!result.ok) {
+        reportAgentFailure(result);
+        return;
+      }
+      onClassroomPatch?.((current) => ({
+        ...current,
+        statuses: { ...(current.statuses || {}), [student.id]: FEELING_TO_STATUS[result.feeling] || 'focused' },
+        thoughts: { ...(current.thoughts || {}), [student.id]: result.reply },
+        feelings: { ...(current.feelings || {}), [student.id]: result.feeling },
+        meters: applyMeters(current.meters || meters, result.meterDelta || {})
+      }));
+      onToast?.(`${student.name.toUpperCase().split(' ')[0]} REPLIED: “${result.reply.slice(0, 40)}”`);
+    } catch {
+      showAiNotice(classroomAIErrorLabel('unreachable'));
+    } finally {
+      setThinkingIds((current) => {
+        const next = { ...current };
+        delete next[student.id];
+        return next;
+      });
+    }
+  };
+
+  // Live room drift → classroomAgent writes the thought bubbles from the
+  // whiteboard (throttled: one AI drift call every few sim minutes). No
+  // hardcoded student lines are ever stamped on a desk.
+  const DRIFT_AI_EVERY_MINUTES = 5;
+  const lastDriftAiRef = useRef(-DRIFT_AI_EVERY_MINUTES);
+  const triggerDriftReact = async (driftStatuses) => {
+    if (getAIMode() !== 'local' || !roster.length) return;
+    const drifted = Object.entries(driftStatuses || {})
+      .filter(([, status]) => status && status !== 'focused')
+      .map(([id, status]) => {
+        const student = roster.find((entry) => entry.id === id);
+        return student ? { id, name: student.name, status } : null;
+      })
+      .filter(Boolean)
+      .slice(0, 2);
+    if (!drifted.length) return;
+    if (live.minute - lastDriftAiRef.current < DRIFT_AI_EVERY_MINUTES) return;
+    lastDriftAiRef.current = live.minute;
+    try {
+      const result = await reactToRoomDrift({
+        boardText: boardPlain,
+        students: studentProfilesForAgent(),
+        drifted,
+        periodInfo: periodInfoForAgent(),
+        meters: currentMetersRef.current
+      });
+      if (!result.ok) { reportAgentFailure(result); return; }
+      const valid = (result.reactions || []).filter((entry) => entry && drifted.some((d) => d.id === entry.studentId));
+      if (!valid.length) return;
+      onClassroomPatch?.((current) => {
+        const nextThoughts = { ...(current.thoughts || {}) };
+        const nextFeelings = { ...(current.feelings || {}) };
+        valid.forEach((entry) => {
+          nextThoughts[entry.studentId] = entry.bubble;
+          nextFeelings[entry.studentId] = entry.feeling;
+        });
+        return {
+          ...current,
+          thoughts: nextThoughts,
+          feelings: nextFeelings,
+          meters: applyMeters(current.meters || meters, result.meterDelta || {})
+        };
+      });
+    } catch {
+      showAiNotice(classroomAIErrorLabel('unreachable'));
+    }
+  };
+
   // ---- LIVE SIM: statuses drift while class is in session ----
   useEffect(() => {
     if (!inClass || speed === 'PAUSE' || !roster.length) return undefined;
-    onClassroomPatch?.((current) => {
-      const drift = driftRoom(roster, live.minute, current.meters || meters, current.statuses || {});
-      return {
-        ...current,
-        statuses: { ...(current.statuses || {}), ...drift.statuses },
-        thoughts: { ...(current.thoughts || {}), ...drift.thoughts },
-        meters: applyMeters(current.meters || meters, drift.meterDeltas)
-      };
-    });
+    const drift = driftRoom(roster, live.minute, currentMetersRef.current, statuses);
+    onClassroomPatch?.((current) => ({
+      ...current,
+      statuses: { ...(current.statuses || {}), ...drift.statuses },
+      meters: applyMeters(current.meters || meters, drift.meterDeltas)
+    }));
+    triggerDriftReact(drift.statuses);
     return undefined;
     // one drift step per live clock minute
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -156,28 +370,35 @@ export default function ClassroomLive({
     confiscate: 'CONFISCATE PHONE'
   };
 
+  // Teacher line sent to classroomAgent when a quick action runs. The student
+  // reply is AI-generated from the whiteboard (no sample student lines).
+  const QUICK_ACTION_PROMPTS = {
+    callOn: 'I am calling on you — answer the question.',
+    praise: 'Great work — keep it up!',
+    warn: 'That is a warning — get back on task.',
+    confiscate: 'Phone away — I am confiscating it for now.'
+  };
+
   const runQuickAction = (action) => {
     if (!selected) return;
+    const student = selected;
+    setStudent(student.id, 'focused', '');
     if (action === 'callOn') {
-      setStudent(selected.id, 'focused', PRAISE_THOUGHTS[seed(selected.id, 1) % PRAISE_THOUGHTS.length]);
       patchMeters({ focus: 3, noise: -1 });
-      onToast?.(`CALLED ON ${selected.name.toUpperCase().split(' ')[0]} — SEATS SETTLE`);
+      onToast?.(`CALLED ON ${student.name.toUpperCase().split(' ')[0]} — SEATS SETTLE`);
     } else if (action === 'praise') {
-      setStudent(selected.id, 'focused', PRAISE_QUIPS[seed(selected.id, 2) % PRAISE_QUIPS.length]);
       patchMeters({ morale: 4, focus: 2 });
       onStatEffects?.({ sanity: 1 });
-      onToast?.(`PRAISED ${selected.name.toUpperCase().split(' ')[0]} — MORALE RISES, SANITY +1`);
+      onToast?.(`PRAISED ${student.name.toUpperCase().split(' ')[0]} — MORALE RISES, SANITY +1`);
     } else if (action === 'warn') {
-      setStudent(selected.id, 'focused', '“…fine. Fine. I was totally on-task.”');
       patchMeters({ noise: -4, trust: -1 });
-      onToast?.(`WARNED ${selected.name.toUpperCase().split(' ')[0]} — QUIET(-4 NOISE), TRUST DIPS`);
+      onToast?.(`WARNED ${student.name.toUpperCase().split(' ')[0]} — QUIET(-4 NOISE), TRUST DIPS`);
     } else if (action === 'confiscate') {
-      setStudent(selected.id, 'focused', OFFTASK_THOUGHTS[seed(selected.id, 3) % OFFTASK_THOUGHTS.length]);
       patchMeters({ noise: -6, morale: -3 });
-      applyAiFlavor('confiscate-phone');
-      onToast?.(`PHONE CONFISCATED (${selected.name.split(' ')[0].toUpperCase()}) — SILENCE, SULKING`);
+      onToast?.(`PHONE CONFISCATED (${student.name.split(' ')[0].toUpperCase()}) — SILENCE, SULKING`);
     }
     setSelectedId(null);
+    agentStudentTurn(student, QUICK_ACTION_PROMPTS[action] || '');
   };
 
   // ---- PROMPT actions (class-wide) — PAUSE queues them, RESUME fires them ----
@@ -202,7 +423,6 @@ export default function ClassroomLive({
         meters: applyMeters(current.meters || meters, { focus: 12, noise: -8, panic: -5 })
       }));
       onToast?.('[LECTURE STARTED · FOCUS +12 · NOISE -8]');
-      applyAiFlavor("lecture");
     } else if (action === 'quiet') {
       const nextStatuses = {};
       roster.forEach((student) => {
@@ -232,7 +452,6 @@ export default function ClassroomLive({
         meters: applyMeters(current.meters || meters, { noise: 4, focus: -3, panic: -2 })
       }));
       onToast?.('[FLOOR OPEN · HANDS ▲ WENT UP]');
-      applyAiFlavor("floor");
     } else if (action === 'improvise') {
       const patch = {};
       roster.forEach((student, index) => {
@@ -245,7 +464,6 @@ export default function ClassroomLive({
       }));
       onStatEffects?.({ sanity: -1 });
       onToast?.('[IMPROV LESSON · MORALE +8 · YOU IMPROVISED, SANITY -1]');
-      applyAiFlavor("improvise");
     }
     setHotbar(null);
   };
@@ -262,51 +480,52 @@ export default function ClassroomLive({
   };
 
   const quickAction = (action) => execute(QUICK_ACTION_NAMES[action] || action.toUpperCase(), () => runQuickAction(action));
-  const prompt = (action) => execute(PROMPT_NAMES[action] || action.toUpperCase(), () => runPromptAction(action));
+  const PROMPT_COMMANDS = {
+    lecture: 'Start the lecture.',
+    quiet: 'Quiet down, please.',
+    floor: 'Open floor — questions welcome.',
+    improvise: 'Surprise improv lesson.'
+  };
+  const prompt = (action) => execute(PROMPT_NAMES[action] || action.toUpperCase(), () => {
+    runPromptAction(action);
+    if (PROMPT_COMMANDS[action]) triggerClassPromptReact(PROMPT_COMMANDS[action]);
+  });
 
   // ---- CUSTOM TYPED PROMPT (desk card): SAY / TYPE TO STUDENT... ----
-  // Deterministic baseline; LOCAL AI mode upgrades it via Ollama (clamped).
+  // AI: LOCAL → classroomAgent replies (thinking dot first, real reply after).
+  // AI: OFFLINE → deterministic baseline quip only. No fake filler in LOCAL mode.
   const [sayDraft, setSayDraft] = useState('');
   const runSayToStudent = async () => {
     const text = String(sayDraft || '').trim();
-    if (!text || !selected) return;
-    let thought = `${selected.name.split(' ')[0]}: “Ok... got it, ${String(playerAvatar?.firstName || 'Mr. T').toUpperCase()}.”`;
-    onToast?.(`SAID TO ${selected.name.toUpperCase().split(' ')[0]} — “${text.slice(0, 30)}”`);
-    setStudent(selected.id, 'focused', thought);
-    patchMeters({ focus: 2, noise: -1 });
+    const student = selected;
+    if (!text || !student) return;
     setSayDraft('');
     setSelectedId(null);
-    if (getAIMode() === 'local') {
-      const ai = await aiStudentReply({ text, student: selected, meters: currentMetersRef.current, boardText: boardPlain });
-      if (ai) {
-        if (ai.thought) {
-          onClassroomPatch?.((current) => ({
-            ...current,
-            statuses: { ...(current.statuses || {}), [selected.id]: 'focused' },
-            thoughts: { ...(current.thoughts || {}), [selected.id]: ai.thought }
-          }));
-        }
-        if (ai.reply) onToast?.(`${selected.name.toUpperCase().split(' ')[0]} REPLIED: “${ai.reply.slice(0, 40)}”`);
-        patchMeters(ai.delta || {});
-      }
+    if (getAIMode() !== 'local') {
+      // OFFLINE: status/meters only — never stamp a sample student line.
+      onToast?.(`SAID TO ${student.name.toUpperCase().split(' ')[0]} — “${text.slice(0, 30)}”`);
+      setStudent(student.id, 'focused', '');
+      patchMeters({ focus: 2, noise: -1 });
+      return;
     }
+    await agentStudentTurn(student, text);
   };
-  const sayToStudent = () => execute('SAY / TYPE TO STUDENT', runSayToStudent);
+  // Typed messages run immediately (also in PAUSED — PLANNING MODE).
+  const sayToStudent = () => { runSayToStudent(); };
 
-  // LOCAL AI: best-effort flavor lines for key room moments — never blocking,
-  // the deterministic quips stay whenever Ollama is off.
-  const applyAiFlavor = (kind, event = '') => {
-    if (getAIMode() !== 'local' || !roster.length) return;
-    aiRoomFlavor(kind, roster.slice(0, 6), { meters: currentMetersRef.current, boardText: boardPlain, event })
-      .then((flavor) => {
-        if (!flavor) return;
-        onClassroomPatch?.((current) => ({
-          ...current,
-          thoughts: { ...(current.thoughts || {}), ...flavor.thoughts },
-          meters: applyMeters(current.meters || meters, flavor.delta)
-        }));
-      })
-      .catch(() => { /* AI is always optional */ });
+  // ---- CLASS PROMPT (hotbar): SAY TO THE CLASS... ----
+  const [classDraft, setClassDraft] = useState('');
+  const submitClassPrompt = () => {
+    const text = String(classDraft || '').trim();
+    if (!text) return;
+    setClassDraft('');
+    setHotbar(null);
+    if (!roster.length) { onToast?.('NO ROSTER SEATED — LINK A TEACHING PERIOD'); return; }
+    if (getAIMode() !== 'local') {
+      onToast?.(`SAID TO CLASS — “${text.slice(0, 30)}”`);
+      return;
+    }
+    triggerClassPromptReact(text);
   };
 
   // RESUME: fire every queued action in order with fresh state.
@@ -325,6 +544,50 @@ export default function ClassroomLive({
   const boardPlain = plainTextFromHtml(boardHtml);
   const boardBlank = boardPlain.length === 0;
   const boardAnnounced = !boardBlank && isAnnounced(whiteboard, {});
+
+  // WHITEBOARD SAVE/UPDATE → debounced reaction once the write settles. A blank
+  // board, a tiny 1-2 char tweak or no change does not fire a model call.
+  const boardCommittedRef = useRef(boardPlain);
+  const boardTimerRef = useRef(null);
+  useEffect(() => {
+    if (boardCommittedRef.current === boardPlain) return undefined;
+    if (getAIMode() !== 'local' || !roster.length) {
+      boardCommittedRef.current = boardPlain;
+      return undefined;
+    }
+    if (boardTimerRef.current) clearTimeout(boardTimerRef.current);
+    boardTimerRef.current = setTimeout(() => {
+      boardTimerRef.current = null;
+      const previous = boardCommittedRef.current;
+      boardCommittedRef.current = boardPlain;
+      if (getAIMode() !== 'local' || !roster.length) return;
+      const a = String(previous || '').trim().toLowerCase();
+      const b = String(boardPlain || '').trim().toLowerCase();
+      const noticeable = a !== b && (
+        a.length === 0 || b.length === 0 ||
+        Math.abs(a.length - b.length) >= 3 ||
+        !(a.includes(b) || b.includes(a))
+      );
+      if (!noticeable) return;
+      triggerWhiteboardReact(b, a);
+    }, 1400);
+    return () => {
+      if (boardTimerRef.current) {
+        clearTimeout(boardTimerRef.current);
+        boardTimerRef.current = null;
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [boardPlain, roster.length]);
+
+  // HAND OUT: deterministic perception just checks the board; LOCAL AI reacts
+  // with real student dialogue from classroomAgent.
+  const handOutToClass = (item, queueUid = null) => {
+    const announced = isAnnounced(whiteboard, item);
+    const ok = onHandOut?.(item, queueUid);
+    if (ok === false) return;
+    triggerHandOutReact(item, announced);
+  };
   const scheduleRows = useMemo(
     () => scheduleBlockRows(timeline || buildDayTimeline(null, { dayName: 'Day 1', lunchWave: 'Wave 1' }), live),
     [timeline, live]
@@ -365,6 +628,7 @@ export default function ClassroomLive({
               {`QUEUED: ${entry.name} — RESUME TO EXECUTE`}
             </span>
           ))}
+          {aiNotice && <span style={styles.aiNotice} title="LOCAL CLASSROOM AI NOTICE">{aiNotice}</span>}
         </div>
       </div>
       {/* ---------- ROOM ---------- */}
@@ -453,7 +717,7 @@ export default function ClassroomLive({
               </span>
               <button
                 style={styles.stackPopAction}
-                onClick={() => { onHandOut?.(deskPopoverEntry.item, deskPopoverEntry.uid); setDeskPopover(null); }}
+                onClick={() => { handOutToClass(deskPopoverEntry.item, deskPopoverEntry.uid); setDeskPopover(null); }}
               >
                 {paused ? 'HAND OUT NOW (QUEUES — PAUSED)' : 'HAND OUT NOW'}
               </button>
@@ -497,8 +761,8 @@ export default function ClassroomLive({
                   <span style={{ ...styles.deskGlyph, color: glyph.color }}>{glyph.glyph}</span>
                 </span>
                 <DeskBust appearance={student.appearance} />
-                <span style={styles.deskThought} title={thoughts[student.id] || '...'}>
-                  {thoughts[student.id] || '...'}
+                <span style={styles.deskThought} title={thinkingIds[student.id] ? 'thinking…' : (thoughts[student.id] || '...')}>
+                  {thinkingIds[student.id] ? '● ● ●' : (thoughts[student.id] || '...')}
                 </span>
               </button>
             );
@@ -520,7 +784,10 @@ export default function ClassroomLive({
             <span style={styles.cardStandingSub}>{standingFor(selected.id).noWork ? ' · NO WORK YET' : ` · ${classAssignments.length} GRADED ITEMS`}</span>
           </div>
           <div style={styles.cardLine}>{`ATTENDANCE (P${live.period ?? '—'}): ${attendanceFor(selected.id)}`}</div>
-          <div style={styles.cardThought}>{thoughts[selected.id] ? `💭 “${thoughts[selected.id]}”` : '💭 “...”'}</div>
+          <div style={styles.cardLine}>{`FEELING: ${String(feelings[selected.id] || statuses[selected.id] || 'focused').toUpperCase()}`}</div>
+          <div style={styles.cardThought}>{thinkingIds[selected.id]
+            ? '💭 ● ● ●'
+            : (thoughts[selected.id] ? `💭 “${thoughts[selected.id]}”` : '💭 “...”')}</div>
           <div style={styles.cardActions}>
             <button style={styles.cardAction} onClick={() => quickAction('callOn')}>CALL ON / HELP</button>
             <button style={styles.cardAction} onClick={() => quickAction('praise')}>PRAISE</button>
@@ -558,7 +825,7 @@ export default function ClassroomLive({
                   <button style={styles.libQueueButton} onClick={() => { onQueueOnDesk?.(item, live.period); setHotbar(null); }} title="QUEUE ON THE TEACHER DESK FOR HAND-OUT">
                     PLACE ON DESK
                   </button>
-                  <button style={styles.handOutButton} onClick={() => { onHandOut?.(item, null); setHotbar(null); }}>
+                  <button style={styles.handOutButton} onClick={() => { handOutToClass(item, null); setHotbar(null); }}>
                     HAND OUT
                   </button>
                 </div>
@@ -581,6 +848,17 @@ export default function ClassroomLive({
                 <button style={styles.promptButton} disabled={!roster.length} onClick={() => prompt('roll')}>TAKE ROLL</button>
                 <button style={styles.promptButton} onClick={() => prompt('floor')}>OPEN FLOOR</button>
                 <button style={styles.promptButton} onClick={() => prompt('improvise')}>IMPROVISE LESSON</button>
+              </div>
+              <div style={styles.sayRow}>
+                <input
+                  style={styles.sayInput}
+                  value={classDraft}
+                  maxLength={160}
+                  placeholder="SAY TO THE CLASS..."
+                  onChange={(event) => setClassDraft(event.target.value)}
+                  onKeyDown={(event) => { if (event.key === 'Enter' && classDraft.trim()) submitClassPrompt(); }}
+                />
+                <button style={styles.saySend} disabled={!classDraft.trim()} onClick={submitClassPrompt}>SEND</button>
               </div>
             </div>
           )}
@@ -944,6 +1222,16 @@ const styles = {
     borderRadius: '999px',
     fontSize: '0.58rem',
     fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    padding: '4px 10px',
+    whiteSpace: 'nowrap'
+  },
+  aiNotice: {
+    color: '#f0e442',
+    backgroundColor: 'rgba(240,228,66,0.08)',
+    border: '1px solid #8a8432',
+    borderRadius: '999px',
+    fontSize: '0.56rem',
     letterSpacing: '0.5px',
     padding: '4px 10px',
     whiteSpace: 'nowrap'

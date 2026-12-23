@@ -13,7 +13,8 @@ export const SHARED_CORE_CATEGORIES = [
   'Bell Ringers / Exit Tickets',
   'Projects / Presentations',
   'Group Work / Discussions',
-  'Participation / Binder Checks',
+  'Participation',
+  'Binder Checks',
   'Attendance'
 ];
 
@@ -83,7 +84,9 @@ const PRESET_BY_NORMALIZED = Object.fromEntries(
 // Common names that map onto an existing preset.
 const PRESET_ALIASES = {
   attendance: 'Attendance',
-  participation: 'Participation / Binder Checks',
+  participation: 'Participation',
+  'binder check': 'Binder Checks',
+  binder: 'Binder Checks',
   homework: 'Homework',
   classwork: 'Classwork / Handouts',
   handouts: 'Classwork / Handouts',

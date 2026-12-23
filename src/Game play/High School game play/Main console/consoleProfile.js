@@ -146,7 +146,8 @@ export function buildInitialSyllabusFor(entry) {
 
   const pick = (label) => presets.includes(label);
   const rows = [
-    { id: 'cat_att', label: pick('Participation / Binder Checks') ? 'Participation / Binder Checks' : 'Participation', w: 10 },
+    { id: 'cat_part', label: 'Participation', w: 5 },
+    { id: 'cat_binder', label: 'Binder Checks', w: 5 },
     // subject-exclusive category replaces the generic Classwork slot
     { id: 'cat_ex', label: exclusive ? exclusive[0] : (pick('Classwork / Handouts') ? 'Classwork / Handouts' : 'Classwork'), w: 15 },
     { id: 'cat_hw', label: 'Homework', w: 20 },

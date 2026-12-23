@@ -1,48 +1,15 @@
 // perception.js — the WHITEBOARD PERCEPTION AI. Every hand-out or class-wide
 // activity checks the Interactive Whiteboard text first: an announced paper
 // lands on a prepared room; a blank board triggers the BLINDSIDED reaction
-// (! badges, confused thought bubbles, panic/noise spikes). Pure + testable.
-// The board may be the docs-style rich HTML ({ html }) or the legacy fields.
+// (! badges, panic/noise spikes). Pure + testable. There is NO hardcoded
+// student dialogue here: thought bubbles are written by classroomAgent from
+// the whiteboard content (LOCAL AI), so this module only sets desk statuses
+// and meter deltas. The board may be the docs-style rich HTML ({ html }) or
+// the legacy fields.
 
 import { plainTextFromHtml } from './richBoard.js';
 
 const ANNOUNCE_KEYWORDS = /quiz|test|exam|assessment|assignment|hw|homework|lab|essay|reading|project|due|packet|vocab|paper|worksheet/i;
-
-const WAIT_QUIPS = [
-  'Wait — there\'s a quiz today?!',
-  'A test?? Nobody said ANYTHING!',
-  'Was this on the board? The board is EMPTY.',
-  'I didn\'t even bring a pencil…',
-  'Is this graded?! Please say it isn\'t.',
-  'Why do you have a stack of papers…'
-];
-
-const CALM_QUIPS = [
-  'Oh good, this is the thing from the board.',
-  'I actually read the agenda today. Injustice avenged.',
-  'Called it. It\'s the reading check.',
-  'Ready. Pencil out. Do your worst.'
-];
-
-const OFFTASK_QUIPS = [
-  '…this slideshow is basically a screensaver.',
-  'If I stare at the clock hard enough, class ends.',
-  'One quick phone check. A quick one.',
-  'Daydreaming about lunch. Loudly.'
-];
-
-const RAISED_QUIPS = [
-  'Wait, will this be on the test?',
-  'Can you re-explain step 3?',
-  'Is there extra credit for asking?',
-  'Can I go to the nurse? It\'s a long hallway.'
-];
-
-const PANIC_QUIPS = [
-  'THE DUE DATE IS TODAY?!',
-  'I know NOTHING on this page.',
-  'My grade… my beautiful grade…'
-];
 
 const wordList = (text) => String(text || '')
   .toLowerCase()
@@ -111,45 +78,39 @@ function seededPick(seedText, minute, salt = 0) {
   return ((hash ^ (minute * 7919) ^ salt) >>> 0);
 }
 
-const quipFor = (list, seed) => list[seed % list.length];
-
 /**
  * BLINDSIDED — a blank board meets a surprise stack of ~1/3 of the room.
- * Returns statuses + thought bubbles + meter deltas. rng injectable for tests.
+ * Returns statuses + (empty) thoughts + meter deltas. rng injectable for tests.
  */
 export function blindsidedReaction(roster = [], meters = {}, rng = Math.random) {
   const students = (roster || []).filter(Boolean);
   const count = Math.max(1, Math.round(students.length / 3));
   const shuffled = students.slice().sort(() => rng() - 0.5).slice(0, count);
   const statuses = {};
-  const thoughts = {};
   shuffled.forEach((student) => {
     const seed = seededPick(student.id, 0);
     statuses[student.id] = seed % 5 === 0 ? 'raised' : 'panic';
-    thoughts[student.id] = quipFor(WAIT_QUIPS, seed);
   });
   return {
     statuses,
-    thoughts,
+    thoughts: {},
     meterDeltas: { focus: -10, noise: 18, morale: -8, trust: -6, panic: 20 }
   };
 }
 
-/** ANNOUNCED — a prepared room: mild focus gain, noise settle, calm quips. */
+/** ANNOUNCED — a prepared room: mild focus gain, noise settle. */
 export function announcedReaction(roster = [], meters = {}, rng = Math.random) {
   const students = (roster || []).filter(Boolean);
   const count = Math.max(1, Math.round(students.length / 4));
   const shuffled = [...students].sort(() => rng() - 0.5).slice(0, count);
   const statuses = {};
-  const thoughts = {};
   shuffled.forEach((student) => {
     const seed = seededPick(student.id, 1);
     statuses[student.id] = 'focused';
-    thoughts[student.id] = quipFor(CALM_QUIPS, seed);
   });
   return {
     statuses,
-    thoughts,
+    thoughts: {},
     meterDeltas: { focus: 6, noise: -4, morale: 2, trust: 2, panic: -4 }
   };
 }
@@ -161,7 +122,6 @@ export function driftRoom(roster = [], minute = 0, meters = {}, statuses = {}) {
   if (!n) return { statuses: {}, thoughts: {}, meterDeltas: { noise: 1, focus: -1 } };
   const deltas = { focus: 0, noise: 0, morale: 0, trust: 0, panic: 0 };
   const nextStatuses = {};
-  const nextThoughts = {};
   for (let k = 0; k < 2; k += 1) {
     const student = students[((minute * 3 + k * 7) % n + n) % n];
     if (!student) continue;
@@ -169,19 +129,16 @@ export function driftRoom(roster = [], minute = 0, meters = {}, statuses = {}) {
     const chaos = roll - (meters.focus - 50) * 0.5 - (student.behavior - 50) * 0.3;
     if (chaos > 62 && meters.panic > 55) {
       nextStatuses[student.id] = 'panic';
-      nextThoughts[student.id] = quipFor(PANIC_QUIPS, roll);
       deltas.noise += 2;
     } else if (chaos > 44) {
       nextStatuses[student.id] = 'offtask';
-      nextThoughts[student.id] = quipFor(OFFTASK_QUIPS, roll);
       deltas.noise += 1;
     } else if (chaos > 30) {
       nextStatuses[student.id] = 'raised';
-      nextThoughts[student.id] = quipFor(RAISED_QUIPS, roll);
       deltas.noise += 1;
     } else {
       nextStatuses[student.id] = 'focused';
     }
   }
-  return { statuses: nextStatuses, thoughts: nextThoughts, meterDeltas: deltas };
+  return { statuses: nextStatuses, thoughts: {}, meterDeltas: deltas };
 }

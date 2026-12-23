@@ -1395,17 +1395,20 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
     const plan = handOutPlan(item, roster.length);
     if (!plan.handout) {
       setToast(`[HAND-OUT BLOCKED · ${(plan.reason || 'NOT HAND-OUT-ABLE')} · ${(item?.kindLabel || 'ITEM').toUpperCase()}]`);
-      return;
+      return false;
     }
     if (plan.extraCost > stats.budget) {
       setToast('[NOT ENOUGH COPIES — RUN TO THE COPIER · BUDGET IS SHORT]');
-      return;
+      return false;
     }
     if (plan.extraCost > 0) {
       setStats((statCurrent) => ({ ...statCurrent, budget: Math.max(0, statCurrent.budget - plan.extraCost) }));
     }
 
     const applyPerception = (announced) => {
+      // LOCAL AI: classroomAgent writes the real reactions — never inject the
+      // deterministic quips while AI is active. Deterministic only on OFFLINE.
+      if (getAIMode() === 'local') return;
       const reaction = announced ? announcedReaction(roster) : blindsidedReaction(roster);
       patchClassroom((current) => ({
         ...current,
@@ -1419,7 +1422,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
       applyPerception(isAnnounced(whiteboard, item));
       setToast(`[DIGITAL TASK PASSED OUT · ${(item?.title || '').slice(0, 24).toUpperCase()} · $0.00 COPIES]`);
       if (queueUid) setDeskQueue((current) => current.filter((entry) => entry.uid !== queueUid));
-      return;
+      return true;
     }
     const announced = isAnnounced(whiteboard, item);
     applyPerception(announced);
@@ -1427,6 +1430,7 @@ Respond with strict JSON only: {"comments": ["line", "line", ...]} (2-4 lines).`
     setToast(`[HAND OUT: ${(item?.title || 'PAPER').slice(0, 24).toUpperCase()}`
       + ` · +${plan.extraCopies} EXTRA COPY${plan.extraCopies === 1 ? '' : 'S'} · -$${plan.extraCost.toFixed(2)}`
       + (announced ? ' · ANNOUNCED — READY AND SEATED]' : ' · UNANNOUNCED — CLASS BLINDSIDED!]'));
+    return true;
   }, [periodStudents, clock.period, stats.budget, whiteboard, patchClassroom]);
 
 

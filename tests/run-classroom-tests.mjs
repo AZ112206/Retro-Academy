@@ -194,11 +194,10 @@ test('perception: blindsided blank-board hand-out panics about 1/3 of the room',
   const flagged = Object.keys(reaction.statuses).length;
   assert.ok(flagged >= 3 && flagged <= 6, `~1/3 of 12 desks flagged, got ${flagged}`);
   assert.ok(Object.values(reaction.statuses).every((status) => status === 'panic' || status === 'raised'));
-  assert.ok(Object.keys(reaction.thoughts).length === flagged);
+  assert.equal(Object.keys(reaction.thoughts).length, 0, 'no hardcoded sample dialogue — AI writes bubbles');
   assert.ok(reaction.meterDeltas.panic > 0);
   assert.ok(reaction.meterDeltas.noise > 0);
   assert.ok(reaction.meterDeltas.morale < 0 && reaction.meterDeltas.trust < 0);
-  assert.ok(Object.values(reaction.thoughts).some((quip) => /quiz|test|graded|board|pencil/i.test(quip)));
 });
 
 test('perception: an announced hand-out keeps the room calm', () => {
@@ -207,6 +206,7 @@ test('perception: an announced hand-out keeps the room calm', () => {
   assert.ok(reaction.meterDeltas.focus > 0);
   assert.ok(reaction.meterDeltas.noise < 0);
   assert.ok(reaction.meterDeltas.panic <= 0);
+  assert.equal(Object.keys(reaction.thoughts).length, 0, 'no hardcoded sample dialogue — AI writes bubbles');
 });
 
 // ---------------------------------------------------------------------------
