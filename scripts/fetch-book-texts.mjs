@@ -558,8 +558,10 @@ async function processHamlet() {
   const markers = [];
   for (let i = 0; i < lines.length; i++) {
     const t = lines[i].trim();
-    if (actRegex.test(t)) {
-      const num = markers.length + 1;
+    const m = t.match(actRegex);
+    if (m) {
+      const roman = t.replace(/^ACT\s+/i, '');
+      const num = romanToNum(roman);
       markers.push({ index: i, num });
     }
   }
