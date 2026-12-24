@@ -23,11 +23,14 @@ import {
   normalizeLetterRange,
   applyWordEdits,
   buildVocabPages,
+  clampExtraBlankPages,
+  MAX_EXTRA_BLANK_PAGES,
   partLabel,
   trackFromCourseLabel,
   rigorBadge,
   handoutInstructions,
   evenSplitCounts,
+  fillSectionCounts,
   clampSectionCounts,
   allocatedQuestions,
   setSectionCount as setSectionCountValue
@@ -80,9 +83,13 @@ export default function VocabListsStudio({
   const [handoutStyle, setHandoutStyle] = useState('study'); // study | blank
   const [formats, setFormats] = useState(['matching']);
   const [sectionCounts, setSectionCounts] = useState({});
+  const [stackSections, setStackSections] = useState(false);
+  const [handoutBelow, setHandoutBelow] = useState(true);
   const [wordBank, setWordBank] = useState(false);
   const [scrapPaper, setScrapPaper] = useState(false);
+  const [extraBlankPages, setExtraBlankPages] = useState(0);
   const [teacherKey, setTeacherKey] = useState(false);
+  const [doubleSided, setDoubleSided] = useState(false);
   const [rosterSize, setRosterSize] = useState(22);
   const [customOpen, setCustomOpen] = useState(false);
   const [customDraft, setCustomDraft] = useState({ term: '', partOfSpeech: 'noun', definition: '', sampleSentence: '' });
@@ -118,9 +125,13 @@ export default function VocabListsStudio({
     setHandoutStyle(saved.handoutStyle || 'study');
     setFormats(Array.isArray(saved.formats) && saved.formats.length ? saved.formats : ['matching']);
     setSectionCounts(saved.sectionCounts && typeof saved.sectionCounts === 'object' ? saved.sectionCounts : {});
+    setStackSections(Boolean(saved.stackSections));
+    setHandoutBelow(saved.handoutBelow !== undefined ? Boolean(saved.handoutBelow) : true);
     setWordBank(Boolean(saved.wordBank));
     setScrapPaper(Boolean(saved.scrapPaper));
+    setExtraBlankPages(clampExtraBlankPages(saved.extraBlankPages));
     setTeacherKey(Boolean(saved.teacherKey));
+    setDoubleSided(Boolean(saved.doubleSided));
     setRosterSize(Number(saved.rosterSize) || 22);
     setCustomWords(Array.isArray(saved.customWords) ? saved.customWords : []);
     setEdits(saved.edits || {});
@@ -155,15 +166,15 @@ export default function VocabListsStudio({
     [track, edits]
   );
 
-  // Per-section question counts apply when QUIZ / TEST is MIXED (2+ formats).
-  const isMixed = mode === 'quiz' && formats.length > 1;
+  // Per-section question counts apply to every QUIZ / TEST. Each section is
+  // independent and capped at the total active word count.
+  const isQuiz = mode === 'quiz';
   const activeSectionCounts = useMemo(
-    () => (isMixed ? clampSectionCounts(sectionCounts, formats, words.length) : null),
-    [isMixed, sectionCounts, formats, words.length]
+    () => (isQuiz ? clampSectionCounts(sectionCounts, formats, words.length) : null),
+    [isQuiz, sectionCounts, formats, words.length]
   );
-  const allocatedCount = isMixed ? allocatedQuestions(activeSectionCounts || {}, formats) : 0;
-  const unassignedCount = isMixed ? Math.max(0, words.length - allocatedCount) : 0;
-  const questionCount = mode === 'handout' ? words.length : isMixed ? allocatedCount : words.length;
+  const allocatedCount = isQuiz ? allocatedQuestions(activeSectionCounts || {}, formats) : 0;
+  const questionCount = mode === 'handout' ? words.length : allocatedCount;
 
   const rangeSeed = selectionMode === 'alpha'
     ? `alpha|${letterRange[0]}|${letterRange[1]}`
@@ -176,10 +187,13 @@ export default function VocabListsStudio({
     formats,
     wordBank,
     scrapPaper,
+    extraBlankPages,
+    stackSections,
+    handoutBelow,
     seed: pageSeed,
     pool: distractorPool,
     sectionCounts: activeSectionCounts
-  }), [words, mode, handoutStyle, formats, wordBank, scrapPaper, pageSeed, distractorPool, activeSectionCounts]);
+  }), [words, mode, handoutStyle, formats, wordBank, scrapPaper, extraBlankPages, stackSections, handoutBelow, pageSeed, distractorPool, activeSectionCounts]);
 
   const safeIndex = Math.min(Math.max(0, pageIndex), Math.max(0, pages.length - 1));
 
@@ -189,8 +203,10 @@ export default function VocabListsStudio({
     : 'no-sections';
   const controlsKey = [
     track, selectionMode, fromLetter, toLetter, randomSeed, count, mode, handoutStyle,
-    formats.join(','), sectionKey,
-    wordBank ? 'wb' : 'no-wb', scrapPaper ? 'sp' : 'no-sp', teacherKey ? 'key' : 'student',
+    formats.join(','), sectionKey, stackSections ? 'stack' : 'pages',
+    handoutBelow ? 'hbelow' : 'hpages',
+    wordBank ? 'wb' : 'no-wb', scrapPaper ? `sp${extraBlankPages}` : 'no-sp', teacherKey ? 'key' : 'student',
+    doubleSided ? '2s' : '1s',
     customWords.length
   ].join('|');
   useEffect(() => {
@@ -231,6 +247,8 @@ export default function VocabListsStudio({
     students: rosterSize,
     teacherKey,
     scrapPaper,
+    extraBlankPages,
+    doubleSided,
     items: questionCount,
     budget
   });
@@ -246,10 +264,18 @@ export default function VocabListsStudio({
     resetDocCopy();
   };
 
-  // Any change to the format set re-splits the active words evenly.
+  // Any change to the format set keeps existing section counts (clamped to the
+  // word count) and gives new sections the full word count by default.
   const applyFormats = (nextFormats) => {
     setFormats(nextFormats);
-    setSectionCounts(evenSplitCounts(nextFormats, words.length));
+    setSectionCounts((current) => {
+      const clamped = clampSectionCounts(current, nextFormats, words.length);
+      const next = {};
+      nextFormats.forEach((id) => {
+        next[id] = current && current[id] !== undefined ? clamped[id] : words.length;
+      });
+      return next;
+    });
     setCustomInstructions(null);
   };
 
@@ -273,6 +299,11 @@ export default function VocabListsStudio({
 
   const evenSplit = () => {
     setSectionCounts(evenSplitCounts(formats, words.length));
+    setSavedItem(null);
+  };
+
+  const fillAllSections = () => {
+    setSectionCounts(fillSectionCounts(formats, words.length));
     setSavedItem(null);
   };
 
@@ -420,9 +451,13 @@ export default function VocabListsStudio({
         handoutStyle,
         formats,
         sectionCounts: activeSectionCounts || {},
+        stackSections,
+        handoutBelow,
         wordBank,
         scrapPaper,
+        extraBlankPages,
         teacherKey,
+        doubleSided,
         rosterSize,
         customWords,
         edits,
@@ -464,9 +499,13 @@ export default function VocabListsStudio({
     setHandoutStyle('study');
     setFormats(['matching']);
     setSectionCounts({});
+    setStackSections(false);
+    setHandoutBelow(true);
     setWordBank(false);
     setScrapPaper(false);
+    setExtraBlankPages(0);
     setTeacherKey(false);
+    setDoubleSided(false);
     setRosterSize(22);
     setCustomOpen(false);
     setCustomDraft({ term: '', partOfSpeech: 'noun', definition: '', sampleSentence: '' });
@@ -765,6 +804,20 @@ export default function VocabListsStudio({
                   STUDY SHEET: TERM + PART OF SPEECH + DEFINITION + SAMPLE SENTENCE ·
                   BLANK FILL-IN: TERM + BLANK LINES FOR DEFINITION &amp; SENTENCE
                 </div>
+                <div style={styles.subLabel}>SECTION LAYOUT</div>
+                <div style={styles.chipRow}>
+                  <Chip
+                    active={handoutBelow}
+                    onClick={() => { setHandoutBelow((on) => !on); setSavedItem(null); }}
+                  >
+                    {`NEXT SECTION: ${handoutBelow ? 'BELOW (SAME PAGE)' : 'NEW PAGE'}`}
+                  </Chip>
+                </div>
+                <div style={styles.panelSub}>
+                  {handoutBelow
+                    ? `SECTIONS PRINT BELOW EACH OTHER — ${handoutStyle === 'blank' ? '6' : '8'} PER PAGE.`
+                    : 'EACH SECTION STARTS ON ITS OWN PAGE.'}
+                </div>
               </>
             ) : (
               <>
@@ -782,12 +835,10 @@ export default function VocabListsStudio({
                   ))}
                 </div>
 
-                {isMixed && (
-                  <div style={styles.orderBlock}>
-                    <div style={styles.orderTitle}>{'⇅ SECTION ORDER & COUNTS — DRAG TO REARRANGE PARTS'}</div>
+                <div style={styles.orderBlock}>
+                    <div style={styles.orderTitle}>{'⇅ SECTION ORDER & QUESTION COUNTS — DRAG TO REARRANGE PARTS'}</div>
                     {formats.map((formatId, index) => {
                       const value = activeSectionCounts?.[formatId] || 0;
-                      const atCap = allocatedCount >= words.length;
                       const partName = partLabelAt(index);
                       return (
                         <div
@@ -835,8 +886,8 @@ export default function VocabListsStudio({
                             />
                             <button
                               type="button"
-                              style={{ ...styles.stepperBtn, ...((atCap || value >= words.length) ? styles.stepperBtnDisabled : {}) }}
-                              disabled={atCap || value >= words.length}
+                              style={{ ...styles.stepperBtn, ...(value >= words.length ? styles.stepperBtnDisabled : {}) }}
+                              disabled={value >= words.length}
                               onClick={() => updateSectionCount(formatId, value + 1)}
                             >
                               +
@@ -846,31 +897,37 @@ export default function VocabListsStudio({
                       );
                     })}
                     <div style={styles.allocRow}>
-                      <span
-                        style={{
-                          ...styles.allocChip,
-                          ...(allocatedCount > words.length ? styles.allocOver : {})
-                        }}
-                      >
-                        {`ALLOCATED: ${allocatedCount} / ${words.length} WORDS${allocatedCount > words.length ? ' — OVER!' : ''}`}
+                      <span style={styles.allocChip}>
+                        {`TOTAL: ${allocatedCount} QUESTION${allocatedCount === 1 ? '' : 'S'}`}
                       </span>
-                      {unassignedCount > 0 && (
-                        <span style={styles.unassignedChip}>{`${unassignedCount} UNASSIGNED`}</span>
-                      )}
+                      <span style={styles.availableChip}>
+                        {`MAX ${words.length} PER SECTION`}
+                      </span>
+                      <button type="button" style={styles.tinyButton} onClick={fillAllSections}>FILL ALL</button>
                       <button type="button" style={styles.tinyButton} onClick={evenSplit}>EVEN SPLIT</button>
                       {isCustomOrder && (
                         <button type="button" style={styles.tinyButton} onClick={resetOrder}>RESET ORDER</button>
                       )}
                     </div>
                     <div style={styles.allocNote}>
-                      0-COUNT SECTIONS ARE SKIPPED ON THE PAPER — PARTS RENUMBER AUTOMATICALLY.
+                      {`EACH SECTION CAN USE UP TO ${words.length} WORD${words.length === 1 ? '' : 'S'} — 0-COUNT SECTIONS ARE SKIPPED ON THE PAPER, AND PARTS RENUMBER AUTOMATICALLY.`}
                     </div>
                   </div>
-                )}
+                <div style={styles.chipRow}>
+                  <Chip
+                    active={stackSections}
+                    onClick={() => { setStackSections((on) => !on); setSavedItem(null); }}
+                  >
+                    {`NEXT SECTION: ${stackSections ? 'BELOW (SAME PAGE)' : 'NEW PAGE'}`}
+                  </Chip>
+                </div>
                 <div style={styles.panelSub}>
-                  {isMixed
-                    ? `PARTS RENUMBER AUTOMATICALLY: ${formats.map((_, index) => partLabelAt(index)).join(' · ')}`
-                    : `PARTS RENUMBER AUTOMATICALLY: ${formats.map((_, index) => partLabel(index)).join(' · ')}`}
+                  {stackSections
+                    ? 'SECTIONS PRINT ONE BELOW THE OTHER ON THE SAME PAGE WHEN SPACE ALLOWS.'
+                    : 'EACH SECTION STARTS ON ITS OWN PAGE.'}
+                </div>
+                <div style={styles.panelSub}>
+                  {`PARTS RENUMBER AUTOMATICALLY: ${formats.map((_, index) => partLabelAt(index)).join(' · ')}`}
                 </div>
               </>
             )}
@@ -885,11 +942,51 @@ export default function VocabListsStudio({
               <Chip active={scrapPaper} onClick={() => setScrapPaper((on) => !on)}>
                 {`SCRAP PAPER: ${scrapPaper ? 'ON' : 'OFF'}`}
               </Chip>
+              {scrapPaper && (
+                <div style={styles.extraBlankRow}>
+                  <span style={styles.smallLabel}>EXTRA BLANK PAGES</span>
+                  <div style={styles.sectionStepper}>
+                    <button
+                      type="button"
+                      style={{ ...styles.stepperBtn, ...(extraBlankPages <= 0 ? styles.stepperBtnDisabled : {}) }}
+                      disabled={extraBlankPages <= 0}
+                      onClick={() => setExtraBlankPages((value) => clampExtraBlankPages(value - 1))}
+                    >
+                      −
+                    </button>
+                    <input
+                      type="number"
+                      min="0"
+                      max={MAX_EXTRA_BLANK_PAGES}
+                      aria-label="Extra blank pages"
+                      style={styles.stepperInput}
+                      value={extraBlankPages}
+                      onFocus={(event) => event.target.select()}
+                      onChange={(event) => setExtraBlankPages(clampExtraBlankPages(event.target.value))}
+                    />
+                    <button
+                      type="button"
+                      style={{ ...styles.stepperBtn, ...(extraBlankPages >= MAX_EXTRA_BLANK_PAGES ? styles.stepperBtnDisabled : {}) }}
+                      disabled={extraBlankPages >= MAX_EXTRA_BLANK_PAGES}
+                      onClick={() => setExtraBlankPages((value) => clampExtraBlankPages(value + 1))}
+                    >
+                      +
+                    </button>
+                  </div>
+                  <span style={styles.pullNote}>{`0–${MAX_EXTRA_BLANK_PAGES} PAGES`}</span>
+                </div>
+              )}
               <Chip
                 active={teacherKey}
                 onClick={() => { setTeacherKey((on) => !on); setSavedItem(null); }}
               >
                 {teacherKey ? 'TEACHER KEY: ON — ANSWER KEY' : 'TEACHER KEY: OFF — STUDENT COPY'}
+              </Chip>
+              <Chip
+                active={doubleSided}
+                onClick={() => { setDoubleSided((on) => !on); setSavedItem(null); }}
+              >
+                {`2-SIDED: ${doubleSided ? 'ON' : 'OFF'}`}
               </Chip>
             </div>
           </div>
@@ -956,7 +1053,7 @@ export default function VocabListsStudio({
                 onChange={(event) => setRosterSize(Math.max(1, Math.min(60, Math.round(Number(event.target.value) || 1))))}
               />
               <span style={styles.rosterNote}>
-                {`COPIES = ${pages.length} PAGE${pages.length === 1 ? '' : 'S'} × ${telemetry.rosterCopies} STUDENT${telemetry.rosterCopies === 1 ? '' : 'S'}${teacherKey ? ' + 1 TEACHER KEY' : ''}`}
+                {`COPIES = ${pages.length} PAGE${pages.length === 1 ? '' : 'S'}${doubleSided ? ` (${telemetry.sheetsPerCopy} SHEET${telemetry.sheetsPerCopy === 1 ? '' : 'S'} 2-SIDED)` : ''} × ${telemetry.rosterCopies} STUDENT${telemetry.rosterCopies === 1 ? '' : 'S'}${teacherKey ? ' + 1 TEACHER KEY' : ''}`}
               </span>
             </div>
             <div style={styles.costRow}>
@@ -979,14 +1076,22 @@ export default function VocabListsStudio({
             </div>
             {scrapPaper && (
               <div style={styles.costRow}>
-                <span style={{ ...styles.costLabel, color: '#ff9f43' }}>SCRAP PAPER EXTRA SHEET</span>
-                <span style={styles.costValue}>{`+1 PAGE × ${telemetry.copies} COPIES`}</span>
+                <span style={{ ...styles.costLabel, color: '#ff9f43' }}>SCRAP PAPER EXTRA SHEETS</span>
+                <span style={styles.costValue}>
+                  {`+${telemetry.scrapPages} PAGE${telemetry.scrapPages === 1 ? '' : 'S'} × ${telemetry.copies} COPIES`}
+                </span>
               </div>
             )}
             {teacherKey && (
               <div style={styles.costRow}>
                 <span style={{ ...styles.costLabel, color: '#ff9f43' }}>TEACHER KEY COPY</span>
                 <span style={styles.costValue}>{'+1 FULL COPY'}</span>
+              </div>
+            )}
+            {doubleSided && (
+              <div style={styles.costRow}>
+                <span style={{ ...styles.costLabel, color: '#39FF14' }}>DOUBLE-SIDED PRINTING</span>
+                <span style={styles.costValue}>{`${telemetry.sheetsPerCopy} SHEET${telemetry.sheetsPerCopy === 1 ? '' : 'S'} / COPY`}</span>
               </div>
             )}
             <div style={styles.costRow}>
@@ -1076,9 +1181,12 @@ function VocabPaperView({
     teacherKey ? 'ANSWER KEY' : 'STUDENT COPY'
   ].join(' · ');
 
+  // Every page sheet keeps the same portrait paper ratio. Questions keep one
+  // font size on every page; pagination moves overflow items to the next page
+  // instead of shrinking the text.
   return (
     <div>
-      <div style={paperSheetStyles.paper}>
+      <div style={{ ...paperSheetStyles.paper, ...styles.paperSheetFixed }}>
         <PaperSheetHeader
           course={courseLabel || 'ENGLISH / LITERATURE'}
           chips={[
@@ -1179,6 +1287,10 @@ function VocabPaperView({
         {page.kind === 'content' && page.mode === 'quiz' && (
           <div>
             {page.wordBank && <WordBankBox terms={page.wordBankTerms || []} />}
+            {(page.blocks && page.blocks.length ? page.blocks : [page]).map((blockPage, blockIndex) => {
+              const page = blockPage;
+              return (
+                <div key={`${page.format}-${page.part}-${blockIndex}`}>
             <div style={styles.paperSectionHead}>
               <span style={styles.paperSectionTitle}>
                 {`${page.partLabel} — ${page.formatLabel}${page.continued ? " (CONT'D)" : ''}`}
@@ -1365,6 +1477,9 @@ function VocabPaperView({
                       </span>
                     </div>
                   )}
+                </div>
+              );
+            })}
                 </div>
               );
             })}
@@ -1723,6 +1838,14 @@ const styles = {
     fontSize: '0.5rem',
     letterSpacing: '0.8px',
     whiteSpace: 'nowrap'
+  },
+  extraBlankRow: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '8px',
+    width: '100%',
+    marginTop: '6px'
   },
   generateRow: {
     display: 'flex',
@@ -2230,6 +2353,15 @@ const styles = {
     whiteSpace: 'nowrap'
   },
   // --- printed paper interior (colors live on the cream sheet) ---
+  paperSheetFixed: {
+    width: '100%',
+    maxWidth: '820px',
+    aspectRatio: '8.5 / 11',
+    height: 'auto',
+    overflow: 'hidden',
+    position: 'relative',
+    flexShrink: 0
+  },
   paperEmpty: {
     textAlign: 'center',
     fontSize: '0.7rem',

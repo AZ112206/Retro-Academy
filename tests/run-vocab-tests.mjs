@@ -22,6 +22,8 @@ import {
   rigorBadge,
   QUIZ_FORMATS,
   evenSplitCounts,
+  fillSectionCounts,
+  clampExtraBlankPages,
   clampSectionCounts,
   allocatedQuestions,
   setSectionCount
@@ -214,6 +216,33 @@ test('pagination: WRITE SENTENCES uses more pages than any other single format',
   assert.ok(writePages.every((page) => page.items.every((item) => (item.lines || 0) >= 3)), 'lined writing space per item');
 });
 
+test('pagination: overflow moves to the next page at one uniform font size', () => {
+  const mc = QUIZ_FORMATS.find((format) => format.id === 'multipleChoice');
+  const sd = QUIZ_FORMATS.find((format) => format.id === 'shortDefinition');
+  assert.ok(mc.capacity <= 6, 'multiple choice capacity fits a fixed page at full size');
+  assert.ok(sd.capacity <= 10, 'short definition capacity fits a fixed page at full size');
+  const twelve = words100.slice(0, 12);
+  const mcPages = buildVocabPages({
+    words: twelve,
+    mode: 'quiz',
+    formats: ['multipleChoice'],
+    sectionCounts: { multipleChoice: 12 }
+  });
+  assert.deepEqual(mcPages.map((page) => page.items.length), [6, 6], '12 MC -> 6 + 6 moved to the next page');
+  assert.equal(mcPages[1].continued, true);
+  assert.deepEqual(
+    mcPages.flatMap((page) => page.items).map((item) => item.number),
+    Array.from({ length: 12 }, (_, index) => index + 1)
+  );
+  const sdPages = buildVocabPages({
+    words: words100.slice(0, 11),
+    mode: 'quiz',
+    formats: ['shortDefinition'],
+    sectionCounts: { shortDefinition: 11 }
+  });
+  assert.deepEqual(sdPages.map((page) => page.items.length), [10, 1], '11 short definition -> 10 + 1');
+});
+
 test('pagination: SCRAP PAPER: ON adds exactly one extra sheet', () => {
   for (const config of [
     { words: words20, mode: 'handout', handoutStyle: 'study' },
@@ -225,6 +254,22 @@ test('pagination: SCRAP PAPER: ON adds exactly one extra sheet', () => {
     assert.equal(withScrap.length, base.length + 1, 'scrap paper adds exactly one page');
     assert.equal(withScrap[withScrap.length - 1].kind, 'scrap');
   }
+});
+
+test('scrap paper: extra blank pages add sheets only while scrap paper is ON', () => {
+  const base = buildVocabPages({ words: words20, mode: 'handout', handoutStyle: 'study' });
+  assert.equal(buildVocabPages({ words: words20, mode: 'handout', extraBlankPages: 3 }).length, base.length, 'OFF ignores extra blank pages');
+  const withTwo = buildVocabPages({ words: words20, mode: 'handout', scrapPaper: true, extraBlankPages: 2 });
+  assert.equal(withTwo.length, base.length + 3, '1 scrap sheet + 2 extra blank pages');
+  assert.deepEqual(withTwo.slice(base.length).map((page) => page.kind), ['scrap', 'blank', 'blank']);
+  const capped = buildVocabPages({ words: words20, mode: 'handout', scrapPaper: true, extraBlankPages: 99 });
+  assert.equal(capped.length, base.length + 11, 'extra blank pages cap at 10');
+  assert.equal(clampExtraBlankPages(-4), 0);
+  assert.equal(clampExtraBlankPages(4), 4);
+  assert.equal(clampExtraBlankPages(42), 10);
+  const quizPages = buildVocabPages({ words: words20, mode: 'quiz', formats: ['matching'], scrapPaper: true, extraBlankPages: 1 });
+  assert.equal(quizPages[quizPages.length - 1].kind, 'blank');
+  assert.equal(quizPages[quizPages.length - 2].kind, 'scrap');
 });
 
 test('pagination: HANDOUT BLANK FILL-IN packs fewer words per page than STUDY SHEET', () => {
@@ -282,6 +327,104 @@ test('pagination: format order drives PART labels and renumbers on reorder', () 
   assert.ok(matchingOnly.definitions.length > 0, 'matching page carries lettered definitions');
   assert.equal(matchingOnly.definitions[0].letter, 'A');
   assert.ok(matchingOnly.definitions.every((definition) => definition.wordId && definition.definition));
+});
+
+test('handout layout: NEXT SECTION can pack below or start a new page per word', () => {
+  const eight = words20.slice(0, 8);
+  const packed = buildVocabPages({ words: eight, mode: 'handout', handoutStyle: 'study', handoutBelow: true });
+  assert.equal(packed.length, 1, 'study sheet packs 8 words on one page');
+  assert.equal(packed[0].items.length, 8);
+  assert.equal(
+    buildVocabPages({ words: eight, mode: 'handout', handoutStyle: 'study' }).length,
+    1,
+    'default handout layout keeps words below each other'
+  );
+  const single = buildVocabPages({ words: eight, mode: 'handout', handoutStyle: 'study', handoutBelow: false });
+  assert.equal(single.length, 8, 'NEW PAGE: 8 words -> 8 pages');
+  assert.equal(single.every((page) => page.items.length === 1), true, 'one word block per page');
+  assert.deepEqual(single.map((page) => page.items[0].number), [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.equal(single.flatMap((page) => page.items).length, 8, 'every word prints exactly once');
+  assert.equal(single[0].handoutStyle, 'study');
+  assert.deepEqual(
+    buildVocabPages({ words: eight, mode: 'handout', handoutStyle: 'blank', handoutBelow: true }).length,
+    2,
+    'blank fill-in packs 6 words per page'
+  );
+  assert.equal(
+    buildVocabPages({ words: eight, mode: 'handout', handoutStyle: 'blank', handoutBelow: false }).length,
+    8
+  );
+  const withScrap = buildVocabPages({ words: eight, mode: 'handout', handoutBelow: false, scrapPaper: true, extraBlankPages: 1 });
+  assert.equal(withScrap.length, 10, '8 word pages + scrap sheet + 1 extra blank page');
+  assert.equal(withScrap[8].kind, 'scrap');
+  assert.equal(withScrap[9].kind, 'blank');
+});
+
+test('section layout: NEXT SECTION can start a new page or stack below the first part', () => {
+  const formats = ['fillBlank', 'multipleChoice'];
+  const words = words20.slice(0, 4);
+  const counts = { fillBlank: 4, multipleChoice: 3 };
+  const separate = buildVocabPages({ words, mode: 'quiz', formats, sectionCounts: counts, seed: 'stack' });
+  const separatePages = separate.filter((entry) => entry.kind === 'content');
+  assert.equal(separatePages.length, 2, 'separate pages: one section per page');
+  assert.notEqual(separatePages[0].format, separatePages[1].format);
+
+  const stacked = buildVocabPages({ words, mode: 'quiz', formats, sectionCounts: counts, stackSections: true, seed: 'stack' });
+  const stackedPages = stacked.filter((entry) => entry.kind === 'content');
+  assert.equal(stackedPages.length, 1, 'short sections stack on one page');
+  assert.equal(stackedPages[0].blocks.length, 2, 'both sections are blocks on the same page');
+  assert.deepEqual(stackedPages[0].blocks.map((block) => block.format), formats);
+  assert.equal(stackedPages[0].blocks[0].items.length, 4);
+  assert.equal(stackedPages[0].blocks[1].items.length, 3);
+  assert.equal(stackedPages[0].blocks[1].partLabel, 'PART II');
+  assert.equal(stackedPages[0].format, 'fillBlank', 'top-level fields mirror the first block');
+  assert.equal(stackedPages[0].items.length, 4);
+  // Continuation keeps the section part label when a section spans pages.
+  const longFormats = ['matching', 'writeSentences'];
+  const longStack = buildVocabPages({
+    words: words20,
+    mode: 'quiz',
+    formats: longFormats,
+    sectionCounts: { matching: 20, writeSentences: 20 },
+    stackSections: true,
+    seed: 'long'
+  });
+  const longPages = longStack.filter((entry) => entry.kind === 'content');
+  assert.ok(longPages.some((entry) => entry.blocks.length > 1), 'the next section stacks below when room remains');
+  const smallFormats = ['matching', 'writeSentences'];
+  const smallWords = words20.slice(0, 4);
+  const smallSeparate = buildVocabPages({
+    words: smallWords,
+    mode: 'quiz',
+    formats: smallFormats,
+    sectionCounts: { matching: 4, writeSentences: 2 },
+    seed: 'small'
+  }).filter((entry) => entry.kind === 'content');
+  const smallStack = buildVocabPages({
+    words: smallWords,
+    mode: 'quiz',
+    formats: smallFormats,
+    sectionCounts: { matching: 4, writeSentences: 2 },
+    stackSections: true,
+    seed: 'small'
+  }).filter((entry) => entry.kind === 'content');
+  assert.equal(smallSeparate.length, 2, 'separate: 2 sections = 2 pages');
+  assert.equal(smallStack.length, 1, 'stacked: 2 short sections share 1 page');
+  assert.equal(smallStack[0].blocks.length, 2);
+  const stackedMatching = longPages.flatMap((entry) => entry.blocks).filter((block) => block.format === 'matching');
+  assert.equal(stackedMatching.reduce((sum, block) => sum + block.items.length, 0), 20, 'all matching questions print');
+  assert.equal(stackedMatching[0].items[0].number, 1);
+  const stackedSentences = longPages.flatMap((entry) => entry.blocks).filter((block) => block.format === 'writeSentences');
+  assert.equal(stackedSentences.reduce((sum, block) => sum + block.items.length, 0), 20, 'all sentence questions print');
+  assert.equal(stackedSentences.every((block) => block.partLabel === 'PART II'), true, 'continuation keeps PART II');
+  const everyPageFits = longPages.every((entry) => {
+    const used = entry.blocks.reduce((sum, block, blockIndex) => {
+      const cap = QUIZ_FORMATS.find((format) => format.id === block.format).capacity;
+      return sum + block.items.length / cap + (blockIndex > 0 ? 1 / cap : 0);
+    }, 0);
+    return used <= 1 + 1e-9;
+  });
+  assert.equal(everyPageFits, true, 'every stacked page stays inside its page budget');
 });
 
 test('pagination: matching definitions are deterministic for the same seed', () => {
@@ -366,24 +509,71 @@ test('allocation: even split distributes total across enabled sections exactly',
   assert.equal(two.matching + two.fillBlank, 15);
 });
 
-test('allocation: per-section counts never exceed the total word count', () => {
-  const formats = ['matching', 'multipleChoice', 'fillBlank'];
-  const total = 20;
-  // Over-allocated input is hard-clamped to the total.
-  const clamped = clampSectionCounts({ matching: 15, multipleChoice: 10, fillBlank: 5 }, formats, total);
-  assert.ok(allocatedQuestions(clamped, formats) <= total, 'clamped allocation <= total');
-  assert.equal(allocatedQuestions(clamped, formats), total);
-  // One section cannot eat words already given to another section.
-  const base = evenSplitCounts(formats, total); // 7 / 7 / 6
-  const bumped = setSectionCount(base, formats, 'matching', 500, total);
-  assert.equal(bumped.matching, 7, 'matching caps at total minus the other sections');
-  assert.ok(allocatedQuestions(bumped, formats) <= total);
-  const lowered = setSectionCount(base, formats, 'matching', -5, total);
+test('allocation: each section is independent and capped by the total word count', () => {
+  const formats = ['matching', 'multipleChoice', 'fillBlank', 'writeSentences'];
+  const total = 10;
+  // Missing entries default to the full word count.
+  assert.deepEqual(clampSectionCounts({}, formats, total), {
+    matching: 10,
+    multipleChoice: 10,
+    fillBlank: 10,
+    writeSentences: 10
+  });
+  // 10 words -> 10 multiple choice AND 10 sentences at the same time.
+  assert.deepEqual(fillSectionCounts(formats, total), {
+    matching: 10,
+    multipleChoice: 10,
+    fillBlank: 10,
+    writeSentences: 10
+  });
+  assert.equal(allocatedQuestions(fillSectionCounts(formats, total), formats), 40);
+  // Over-cap input clamps per section, not against a shared total.
+  const clamped = clampSectionCounts(
+    { matching: 15, multipleChoice: 10, fillBlank: 4, writeSentences: 500 },
+    formats,
+    total
+  );
+  assert.deepEqual(clamped, { matching: 10, multipleChoice: 10, fillBlank: 4, writeSentences: 10 });
+  // Raising one section never takes questions away from another section.
+  const base = { matching: 10, multipleChoice: 10, fillBlank: 0 };
+  const three = ['matching', 'multipleChoice', 'fillBlank'];
+  const bumped = setSectionCount(base, three, 'fillBlank', 8, total);
+  assert.deepEqual(bumped, { matching: 10, multipleChoice: 10, fillBlank: 8 });
+  const lowered = setSectionCount(base, three, 'matching', -5, total);
   assert.equal(lowered.matching, 0, 'negative counts clamp to zero');
-  // A section with no remaining budget cannot be raised.
-  const full = { matching: 10, multipleChoice: 5, fillBlank: 5 };
-  const blocked = setSectionCount(full, formats, 'multipleChoice', 99, total);
-  assert.equal(allocatedQuestions(blocked, formats), total, 'total stays at the cap');
+  assert.equal(lowered.multipleChoice, 10, 'other sections keep their counts');
+  // A single-section quiz works the same way, capped at the full word count.
+  assert.equal(clampSectionCounts({}, ['matching'], total).matching, 10);
+});
+
+test('allocation: every section can ask for up to the full word count on the paper', () => {
+  const formats = ['multipleChoice', 'writeSentences'];
+  const ten = words20.slice(0, 10);
+  const pages = buildVocabPages({
+    words: ten,
+    mode: 'quiz',
+    formats,
+    sectionCounts: fillSectionCounts(formats, 10),
+    seed: 'independent'
+  });
+  const quizPages = pages.filter((page) => page.kind === 'content');
+  const byFormat = (id) => quizPages
+    .filter((page) => page.format === id)
+    .reduce((sum, page) => sum + page.items.length, 0);
+  assert.equal(byFormat('multipleChoice'), 10, '10 words -> 10 multiple choice questions');
+  assert.equal(byFormat('writeSentences'), 10, '10 words -> 10 sentence questions');
+  assert.equal(quizPages.reduce((sum, page) => sum + page.items.length, 0), 20, 'both sections print in full');
+  // The original 10 words are still capped at 10 per section.
+  const capped = buildVocabPages({
+    words: ten,
+    mode: 'quiz',
+    formats,
+    sectionCounts: { multipleChoice: 99, writeSentences: 99 }
+  });
+  const cappedTotal = capped
+    .filter((page) => page.kind === 'content')
+    .reduce((sum, page) => sum + page.items.length, 0);
+  assert.equal(cappedTotal, 20, 'each section clamps to the 10-word list');
 });
 
 test('allocation: pages reflect exact per-section counts and renumber printed parts', () => {
@@ -437,6 +627,24 @@ test('paper meter: estimateVocabPrint scales with pages, roster, teacher key and
   const scrap = estimateVocabPrint({ pages: 20, students: 22, scrapPaper: true, items: 100 });
   assert.equal(scrap.scrapPages, 1);
   assert.equal(scrap.paperWaste, 0, 'vocab scrap sheet is tracked, not blank-paper waste');
+  const scrapPlus = estimateVocabPrint({ pages: 23, students: 22, scrapPaper: true, extraBlankPages: 2, items: 100 });
+  assert.equal(scrapPlus.scrapPages, 3, 'scrap sheet + 2 extra blank pages');
+  assert.equal(scrapPlus.extraBlankPages, 2);
+  assert.equal(scrapPlus.totalSheets, 23 * 22, 'extra blank pages are counted as printed pages');
+  const scrapOff = estimateVocabPrint({ pages: 20, students: 22, scrapPaper: false, extraBlankPages: 4, items: 100 });
+  assert.equal(scrapOff.scrapPages, 0, 'extra blank pages do nothing when scrap paper is OFF');
+  assert.equal(scrapOff.extraBlankPages, 0);
+
+  const duplex = estimateVocabPrint({ pages: 20, students: 22, doubleSided: true, items: 100 });
+  assert.equal(duplex.doubleSided, true);
+  assert.equal(duplex.sheetsPerCopy, 10, '20 pages double-sided = 10 sheets per copy');
+  assert.equal(duplex.totalSheets, 10 * 22, 'double-sided halves the paper sheets');
+  assert.equal(duplex.paperCost, Math.round(10 * 22 * 0.07 * 100) / 100);
+  assert.equal(duplex.tonerCost, large.tonerCost, 'toner is per printed side, so it stays the same');
+  assert.ok(duplex.totalCost < large.totalCost, 'double-sided costs less than single-sided');
+  const oddDuplex = estimateVocabPrint({ pages: 5, students: 1, doubleSided: true, items: 10 });
+  assert.equal(oddDuplex.sheetsPerCopy, 3, 'an odd page count rounds up to a whole sheet');
+  assert.equal(large.doubleSided, false, 'single-sided default is unchanged');
 
   const busted = estimateVocabPrint({ pages: 20, students: 22, budget: 5, items: 100 });
   assert.equal(busted.overBudget, true);

@@ -377,17 +377,27 @@ export function estimateVocabPrint({
   students = STUDENTS_DEFAULT,
   teacherKey = false,
   scrapPaper = false,
+  extraBlankPages = 0,
+  doubleSided = false,
   items = 0,
   budget = 500
 } = {}) {
   const safePages = Math.max(1, Math.ceil(Number(pages) || 1));
+  const extraBlank = Math.max(0, Math.min(10, Math.round(Number(extraBlankPages) || 0)));
+  const scrapPages = scrapPaper ? 1 + extraBlank : 0;
   const rosterCopies = Math.max(1, Math.round(Number(students) || STUDENTS_DEFAULT));
   const teacherKeyCopy = teacherKey ? 1 : 0;
   const copies = rosterCopies + teacherKeyCopy;
-  const totalSheets = safePages * copies;
+  const sides = Boolean(doubleSided) ? 2 : 1;
+  const sheetsPerCopy = Math.ceil(safePages / sides);
+  const totalSheets = sheetsPerCopy * copies;
+  const pageCopies = safePages * copies;
   const paperCost = roundCents(totalSheets * SHEET);
-  const tonerCost = roundCents(totalSheets * TONER_PER_PAGE_COPY);
+  const tonerCost = roundCents(pageCopies * TONER_PER_PAGE_COPY);
   const totalCost = roundCents(paperCost + tonerCost);
+  const notes = [];
+  if (teacherKeyCopy) notes.push('TEACHER KEY = +1 FULL COPY');
+  if (doubleSided) notes.push(`2-SIDED = ${sheetsPerCopy} SHEET${sheetsPerCopy === 1 ? '' : 'S'} PER COPY`);
   return {
     toolKey: 'vocab',
     items: Math.max(0, Number(items) || 0),
@@ -395,8 +405,12 @@ export function estimateVocabPrint({
     copies,
     rosterCopies,
     teacherKeyCopy,
+    doubleSided: Boolean(doubleSided),
+    sides,
+    sheetsPerCopy,
     scrapPaper: Boolean(scrapPaper),
-    scrapPages: scrapPaper ? 1 : 0,
+    scrapPages,
+    extraBlankPages: scrapPaper ? extraBlank : 0,
     totalSheets,
     paperCost,
     tonerCost,
@@ -406,7 +420,7 @@ export function estimateVocabPrint({
     overBudget: budget - totalCost < 0,
     paperWaste: 0,
     blankPageCount: 0,
-    copyChargeNote: teacherKeyCopy ? 'TEACHER KEY = +1 FULL COPY' : null
+    copyChargeNote: notes.length ? notes.join(' · ') : null
   };
 }
 

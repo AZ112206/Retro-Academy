@@ -209,33 +209,46 @@ export function allocatedQuestions(counts = {}, formats = []) {
 }
 
 /**
- * Hard cap: every section is a whole number >= 0 and the total allocated
- * across enabled sections NEVER exceeds `total` (the active list's word count).
+ * Per-section cap: every section is a whole number between 0 and `total` (the
+ * active list's word count). Each section is independent, so a 10-word list can
+ * ask for 10 matching AND 10 sentence items when both sections are enabled.
+ * A missing entry defaults to the full word count.
  */
 export function clampSectionCounts(counts = {}, formats = [], total = 0) {
   const ids = normalizeFormatIds(formats);
   const cap = Math.max(0, Math.floor(Number(total) || 0));
   const out = {};
-  let used = 0;
   ids.forEach((id) => {
-    const raw = Math.max(0, Math.round(Number(counts?.[id]) || 0));
-    const value = Math.min(raw, Math.max(0, cap - used));
-    out[id] = value;
-    used += value;
+    const raw = counts?.[id];
+    if (raw === undefined || raw === null || raw === '') {
+      out[id] = cap;
+      return;
+    }
+    const value = Math.max(0, Math.round(Number(raw) || 0));
+    out[id] = Math.min(value, cap);
   });
   return out;
 }
 
-/** Set one section's count without letting the total pass `total`. */
+/** Set one section's count; other sections keep their own counts. */
 export function setSectionCount(counts = {}, formats = [], formatId, nextValue, total = 0) {
   const ids = normalizeFormatIds(formats);
-  if (!ids.includes(formatId)) return clampSectionCounts(counts, ids, total);
   const base = clampSectionCounts(counts, ids, total);
+  if (!ids.includes(formatId)) return base;
   const cap = Math.max(0, Math.floor(Number(total) || 0));
-  const others = ids.filter((id) => id !== formatId).reduce((sum, id) => sum + (base[id] || 0), 0);
-  const max = Math.max(0, cap - others);
-  const value = Math.max(0, Math.min(max, Math.round(Number(nextValue) || 0)));
+  const value = Math.max(0, Math.min(cap, Math.round(Number(nextValue) || 0)));
   return { ...base, [formatId]: value };
+}
+
+/** Fill every enabled section with the full word count. */
+export function fillSectionCounts(formats = [], total = 0) {
+  const ids = normalizeFormatIds(formats);
+  const cap = Math.max(0, Math.floor(Number(total) || 0));
+  const out = {};
+  ids.forEach((id) => {
+    out[id] = cap;
+  });
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -304,7 +317,8 @@ export const QUIZ_FORMATS = [
   {
     id: 'multipleChoice',
     label: 'MULTIPLE CHOICE',
-    capacity: 10,
+    // Full-size prompt + 4 options fit 6 per fixed page; item 7 moves to the next page.
+    capacity: 6,
     instructions: 'Circle the letter of the best definition for each term.'
   },
   {
@@ -316,7 +330,8 @@ export const QUIZ_FORMATS = [
   {
     id: 'shortDefinition',
     label: 'SHORT DEFINITION',
-    capacity: 12,
+    // Prompt + 2 answer lines fit 10 per fixed page at the same font size.
+    capacity: 10,
     instructions: 'Write a short definition for each term in your own words.'
   },
   {
@@ -453,10 +468,20 @@ export function buildFormatItems(formatId, words = [], { seed = '', pool = [] } 
  * Build the physical page stack for a vocab handout or quiz.
  * - Handout STUDY SHEET packs 8 words/page; BLANK FILL-IN packs 6 words/page.
  * - Quiz formats each paginate by their own capacity (WRITE SENTENCES is the
- *   heaviest because it prints lined writing space).
+ *   heaviest because it prints lined writing space). Capacities are sized so
+ *   every question keeps the same font size on the fixed page; overflow goes
+ *   to the next page instead of shrinking.
  * - WORD BANK > 40 words takes its own front page; otherwise it rides page 1.
  * - SCRAP PAPER adds one extra sheet at the end.
  */
+export const MAX_EXTRA_BLANK_PAGES = 10;
+
+export function clampExtraBlankPages(raw) {
+  const n = Math.round(Number(raw));
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(0, Math.min(MAX_EXTRA_BLANK_PAGES, n));
+}
+
 export function buildVocabPages({
   words = [],
   mode = 'handout',
@@ -464,6 +489,9 @@ export function buildVocabPages({
   formats = ['matching'],
   wordBank = false,
   scrapPaper = false,
+  extraBlankPages = 0,
+  stackSections = false,
+  handoutBelow = true,
   seed = 'vocab',
   pool = [],
   sectionCounts = null
@@ -472,10 +500,23 @@ export function buildVocabPages({
   const pages = [];
   if (!list.length) return [{ kind: 'empty', items: [], part: null, continued: false }];
 
+  // SCRAP PAPER adds one lined scratch sheet, then any EXTRA BLANK PAGES after it.
+  const pushScratch = () => {
+    if (!scrapPaper) return;
+    pages.push({ kind: 'scrap', items: [], part: null, continued: false });
+    const extra = clampExtraBlankPages(extraBlankPages);
+    for (let i = 0; i < extra; i += 1) {
+      pages.push({ kind: 'blank', items: [], part: null, continued: false });
+    }
+  };
+
   if (mode === 'handout') {
     const style = handoutStyle === 'blank' ? 'blank' : 'study';
     const capacity = HANDOUT_CAPACITY[style];
-    for (let start = 0; start < list.length; start += capacity) {
+    // BELOW = pack words one under another up to the page capacity.
+    // NEW PAGE = every single word starts its own page.
+    const perPage = handoutBelow === false ? 1 : capacity;
+    for (let start = 0; start < list.length; start += perPage) {
       pages.push({
         kind: 'content',
         mode: 'handout',
@@ -484,7 +525,7 @@ export function buildVocabPages({
         partLabel: null,
         continued: start > 0,
         itemOffset: start,
-        items: list.slice(start, start + capacity).map((word, index) => ({
+        items: list.slice(start, start + perPage).map((word, index) => ({
           format: 'handout',
           wordId: word.id,
           word,
@@ -492,14 +533,15 @@ export function buildVocabPages({
         }))
       });
     }
-    if (scrapPaper) pages.push({ kind: 'scrap', items: [], part: null, continued: false });
+    pushScratch();
     return pages;
   }
 
   const requested = normalizeFormatIds(formats);
   const activeFormats = requested.length ? requested : ['matching'];
-  // Per-section counts (mixed mode): sections capped at 0 do not print, and
-  // the printed parts renumber Part I, II... from the first printed section.
+  // Per-section counts (quiz / test): each section can request up to the
+  // active word count. Sections capped at 0 do not print, and the printed
+  // parts renumber Part I, II... from the first printed section.
   const sectionCaps = sectionCounts && typeof sectionCounts === 'object' ? sectionCounts : null;
   const sectionLimit = (formatId) => {
     if (!sectionCaps) return null;
@@ -519,48 +561,109 @@ export function buildVocabPages({
     });
   }
 
+  // Each page can hold one or more stacked section blocks. `stackSections`
+  // OFF = every section starts a fresh page (existing layout).
+  // ON = the next section prints below the previous one when the page still
+  // has room (page budget = 1, measured in fractions of each format capacity).
+  const stackMode = Boolean(stackSections);
+  const formatUnit = (id) => 1 / ((QUIZ_FORMAT_BY_ID[id] && QUIZ_FORMAT_BY_ID[id].capacity) || 1);
+  const pageUsed = (page) => (page.blocks || []).reduce((sum, block, blockIndex) => {
+    const unit = formatUnit(block.format);
+    return sum + block.items.length * unit + (blockIndex > 0 ? unit : 0);
+  }, 0);
+
+  const buildBlock = (formatId, meta, formatIndex, chunk, start) => {
+    const block = {
+      format: formatId,
+      formatLabel: meta.label,
+      part: formatIndex + 1,
+      partLabel: partLabel(formatIndex),
+      instructions: meta.instructions,
+      continued: start > 0,
+      itemOffset: start,
+      items: chunk.map((item, index) => ({ ...item, number: start + index + 1 }))
+    };
+    if (formatId === 'matching') {
+      const shuffled = shuffleWithSeed(
+        chunk.map((item) => ({
+          wordId: item.wordId,
+          term: item.term,
+          definition: item.definition
+        })),
+        `${seed}|matching|${start}`
+      );
+      block.definitions = shuffled.map((entry, index) => ({
+        ...entry,
+        letter: String.fromCharCode(65 + index)
+      }));
+    }
+    return block;
+  };
+
+  const makeQuizPage = (block) => {
+    const page = {
+      kind: 'content',
+      mode: 'quiz',
+      format: block.format,
+      formatLabel: block.formatLabel,
+      part: block.part,
+      partLabel: block.partLabel,
+      instructions: block.instructions,
+      continued: block.continued,
+      itemOffset: block.itemOffset,
+      items: block.items,
+      blocks: [block],
+      wordBank: !bankOnOwnPage && Boolean(wordBank) && pages.length === 0,
+      wordBankTerms: (!bankOnOwnPage && Boolean(wordBank) && pages.length === 0)
+        ? list.map((word) => word.term)
+        : []
+    };
+    if (block.definitions) page.definitions = block.definitions;
+    return page;
+  };
+
+  let openPage = null;
   printedFormats.forEach((formatId, formatIndex) => {
     const meta = QUIZ_FORMAT_BY_ID[formatId];
     let allItems = buildFormatItems(formatId, list, { seed: `${seed}|${formatId}`, pool });
     const limit = sectionLimit(formatId);
     if (limit !== null) allItems = allItems.slice(0, limit);
-    for (let start = 0; start < allItems.length; start += meta.capacity) {
-      const chunk = allItems.slice(start, start + meta.capacity);
-      const page = {
-        kind: 'content',
-        mode: 'quiz',
-        format: formatId,
-        formatLabel: meta.label,
-        part: formatIndex + 1,
-        partLabel: partLabel(formatIndex),
-        instructions: meta.instructions,
-        continued: start > 0,
-        itemOffset: start,
-        items: chunk.map((item, index) => ({ ...item, number: start + index + 1 })),
-        wordBank: !bankOnOwnPage && Boolean(wordBank) && pages.length === 0,
-        wordBankTerms: (!bankOnOwnPage && Boolean(wordBank) && pages.length === 0)
-          ? list.map((word) => word.term)
-          : []
-      };
-      if (formatId === 'matching') {
-        const shuffled = shuffleWithSeed(
-          chunk.map((item) => ({
-            wordId: item.wordId,
-            term: item.term,
-            definition: item.definition
-          })),
-          `${seed}|matching|${start}`
-        );
-        page.definitions = shuffled.map((entry, index) => ({
-          ...entry,
-          letter: String.fromCharCode(65 + index)
-        }));
+    if (!allItems.length) return;
+    const unit = formatUnit(formatId);
+    let start = 0;
+    while (start < allItems.length) {
+      let targetPage = stackMode ? openPage : null;
+      if (stackMode && targetPage) {
+        const remaining = 1 - pageUsed(targetPage);
+        // Need room for the section header + at least one item.
+        if (remaining < 2 * unit) targetPage = null;
       }
-      pages.push(page);
+      let maxItems;
+      if (!targetPage) {
+        maxItems = meta.capacity;
+      } else {
+        const remaining = 1 - pageUsed(targetPage) - unit;
+        maxItems = Math.max(1, Math.floor((remaining + 1e-9) / unit));
+      }
+      maxItems = Math.min(maxItems, allItems.length - start);
+      if (maxItems < 1) {
+        openPage = null;
+        continue;
+      }
+      const chunk = allItems.slice(start, start + maxItems);
+      const block = buildBlock(formatId, meta, formatIndex, chunk, start);
+      if (!targetPage) {
+        const page = makeQuizPage(block);
+        pages.push(page);
+        if (stackMode) openPage = page;
+      } else {
+        targetPage.blocks.push(block);
+      }
+      start += chunk.length;
     }
   });
 
-  if (scrapPaper) pages.push({ kind: 'scrap', items: [], part: null, continued: false });
+  pushScratch();
   return pages;
 }
 
