@@ -1,0 +1,180 @@
+{
+  "id": "edgar_allan_poe_stories",
+  "title": "Edgar Allan Poe: Short Story Collection",
+  "author": "Edgar Allan Poe",
+  "year": 1840,
+  "grade": 9,
+  "type": "anthology",
+  "weight": "light",
+  "totalCopies": 30,
+  "publicDomainNote": "U.S. Public Domain — all works published 1839–1849, well before 1930",
+  "overview": "A teacher's desk copy of three of Poe's most taught works — The Tell-Tale Heart, The Cask of Amontillado, and The Raven.",
+  "units": [
+    {
+      "unitId": "tell-tale-heart",
+      "label": "The Tell-Tale Heart",
+      "pacing": "light",
+      "summary": "An unreliable narrator obsesses over the sound of a dead man's heart beating under the floorboards, driving him to confess his murder to the police.",
+      "keyCharacters": [
+        "Narrator",
+        "Old Man (victim)"
+      ],
+      "keyQuotes": [
+        {
+          "text": "TRUE! — nervous — very, very nervous I had been and am! but why will you say that I am mad?",
+          "speaker": "Narrator"
+        },
+        {
+          "text": "I think it was his eye! yes, it was this!",
+          "speaker": "Narrator"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "obsess",
+          "definition": "to fill the mind continually so that one can think of nothing else"
+        },
+        {
+          "word": "betray",
+          "definition": "to be unfaithful to a person who trusts you; to reveal by unintentional action"
+        },
+        {
+          "word": "cadaver",
+          "definition": "a dead body; a corpse"
+        },
+        {
+          "word": "dissemble",
+          "definition": "to conceal facts or feelings; to disguise one's true nature"
+        },
+        {
+          "word": "piteous",
+          "definition": "worthy of or evoking pity"
+        },
+        {
+          "word": "transfix",
+          "definition": "to make motionless with astonishment or fear; to pierce through with a pointed weapon"
+        },
+        {
+          "word": "torment",
+          "definition": "extreme mental or physical suffering"
+        },
+        {
+          "word": "wretch",
+          "definition": "an unlucky or unhappy person"
+        }
+      ],
+      "suggestedHomework": "Read aloud with a partner; identify the narrator's shifting moods.",
+      "textFile": "/book_closet/texts/edgar_allan_poe_stories/tell-tale-heart.txt"
+    },
+    {
+      "unitId": "cask-amontillado",
+      "label": "The Cask of Amontillado",
+      "pacing": "light",
+      "summary": "A bitter nobleman lures his rival into catacombs and walls him alive to exact a murderous revenge for an unacknowledged insult.",
+      "keyCharacters": [
+        "Montresor",
+        "Fortunato"
+      ],
+      "keyQuotes": [
+        {
+          "text": "THE thousand injuries of Fortunato I had borne as best I could; but when he ventured upon insult I vowed revenge.",
+          "speaker": "Montresor"
+        },
+        {
+          "text": "My dear Fortunato, you are luckily met. How remarkably well you look to-day!",
+          "speaker": "Montresor"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "impunity",
+          "definition": "exemption from punishment or loss"
+        },
+        {
+          "word": "vitriol",
+          "definition": "bitter, caustic language; satire"
+        },
+        {
+          "word": "mason",
+          "definition": "one who builds with stone or brick"
+        },
+        {
+          "word": "cask",
+          "definition": "a sealed container for liquid; a barrel"
+        },
+        {
+          "word": "amber",
+          "definition": "a hard, translucent fossil resin"
+        },
+        {
+          "word": "catafalque",
+          "definition": "a movable bier or platform on which a coffin may be placed"
+        },
+        {
+          "word": "freemasonry",
+          "definition": "a secret society of craftsmen and merchants"
+        },
+        {
+          "word": "deign",
+          "definition": "to do something considered below one's dignity"
+        }
+      ],
+      "suggestedHomework": "Discuss dramatic irony — what does the reader know that Fortunato does not?",
+      "textFile": "/book_closet/texts/edgar_allan_poe_stories/cask-amontillado.txt"
+    },
+    {
+      "unitId": "the-raven",
+      "label": "The Raven",
+      "pacing": "medium",
+      "summary": "A grieving student speaks with a mysterious raven that enters his chamber; the bird's single word — \"Nevermore\" — fuels his descent into madness over lost love Lenore.",
+      "keyCharacters": [
+        "Student",
+        "The Raven"
+      ],
+      "keyQuotes": [
+        {
+          "text": "Once upon a midnight dreary, while I pondered, weak and weary,"
+        },
+        {
+          "text": "And the lamp-light o'er him streaming throws his shadow on the floor;"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "quaint",
+          "definition": "attractively unusual or old-fashioned"
+        },
+        {
+          "word": "durst",
+          "definition": "dared (archaic)"
+        },
+        {
+          "word": "napping",
+          "definition": "sleeping lightly; dozing"
+        },
+        {
+          "word": "plutonian",
+          "definition": "relating to Hades or the underworld"
+        },
+        {
+          "word": "tempest",
+          "definition": "a violent windy rainstorm"
+        },
+        {
+          "word": "luxuriant",
+          "definition": "luxuriantly abundant in growth"
+        },
+        {
+          "word": "beguile",
+          "definition": "to mislead or deceive, especially by enticing"
+        },
+        {
+          "word": "afeard",
+          "definition": "afraid (archaic/dialect)"
+        }
+      ],
+      "suggestedHomework": "Identify the poem's meter (trochaic octameter) and rhyme scheme (ABCBBB).",
+      "textFile": "/book_closet/texts/edgar_allan_poe_stories/the-raven.txt"
+    }
+  ]
+}

@@ -72,11 +72,13 @@ export default function VocabListsStudio({
   onSaveToLibrary,
   onToast,
   onBackToHub,
-  openDoc = null
+  openDoc = null,
+  bookVocab = null
 }) {
   const [period, setPeriod] = useState(() => initialPeriodFor(schedule, activePeriod, coursePeriod));
   const [selectionMode, setSelectionMode] = useState('random'); // random | alpha (book is a visible hook)
   const [sourceMode, setSourceMode] = useState('words'); // words | roots
+  const [bookContext, setBookContext] = useState(null); // { bookId, unitId, vocab: [{word, definition}] }
   const [fromLetter, setFromLetter] = useState('A');
   const [toLetter, setToLetter] = useState('Z');
   const [randomSeed, setRandomSeed] = useState(1);
@@ -146,17 +148,37 @@ export default function VocabListsStudio({
     setPageIndex(0);
   }, [openDoc?.id]);
 
+  // ---- hydrate Book Closet BY THE BOOK payload ----
+  useEffect(() => {
+    if (!bookVocab || !Array.isArray(bookVocab.vocab)) return;
+    setBookContext(bookVocab);
+    setSelectionMode('book');
+    setSavedItem(null);
+    resetDocCopy();
+  }, [bookVocab]);
+
   // ---- bank pull + inline edits ----
   const letterRange = useMemo(() => normalizeLetterRange(fromLetter, toLetter), [fromLetter, toLetter]);
   const bankWords = useMemo(() => {
     if (sourceMode === 'roots') {
       return getRootsAsWords(count, randomSeed);
     }
+    if (selectionMode === 'book' && bookContext?.vocab) {
+      return bookContext.vocab.map((entry, index) => ({
+        id: `book-${bookContext.bookId}-${bookContext.unitId || 'unit'}-${index}`,
+        term: entry.word || entry.term || '',
+        partOfSpeech: entry.partOfSpeech || 'noun',
+        definition: entry.definition || '',
+        sampleSentence: entry.sampleSentence || '',
+        difficulty: track,
+        bookTag: bookContext.bookId
+      }));
+    }
     if (selectionMode === 'alpha') {
       return getWordsByLetterRange(track, letterRange[0], letterRange[1], count, randomSeed);
     }
     return getWordsRandom(track, count, randomSeed);
-  }, [sourceMode, selectionMode, track, count, randomSeed, letterRange]);
+  }, [sourceMode, selectionMode, track, count, randomSeed, letterRange, bookContext]);
   const rangeAvailable = useMemo(
     () => sourceMode === 'roots'
       ? getAllRoots().length
@@ -604,7 +626,14 @@ export default function VocabListsStudio({
             <div style={styles.chipRow}>
               <Chip active={selectionMode === 'random'} onClick={() => chooseSelection('random')}>RANDOM</Chip>
               <Chip active={selectionMode === 'alpha'} onClick={() => chooseSelection('alpha')}>ALPHABETICAL (A–Z)</Chip>
-              <Chip disabled title="BY THE BOOK — Book Closet integration hook (coming soon)">BY THE BOOK (COMING SOON)</Chip>
+              <Chip
+                active={selectionMode === 'book'}
+                disabled={!bookContext}
+                title={bookContext ? 'BY THE BOOK — Book Closet vocab' : 'BY THE BOOK — send terms from Book Closet first'}
+                onClick={() => { if (bookContext) chooseSelection('book'); }}
+              >
+                BY THE BOOK{bookContext ? '' : ' (COMING SOON)'}
+              </Chip>
             </div>
 
             <div style={styles.generateRow}>

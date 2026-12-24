@@ -33,6 +33,7 @@ import { paperSheetStyles } from './paperSheetStyles.js';
 import { extraTypesFor, findExtraType } from './subjectTypes';
 import TextbookView from './textbooks/TextbookView.jsx';
 import VocabListsStudio from './VocabListsStudio.jsx';
+import BookClosetStudio from './book_closet/BookClosetStudio.jsx';
 import { MathText } from './MathFormula.jsx';
 
 // Controls only ride along; a preset still owns the shape/kind knobs.
@@ -116,6 +117,16 @@ const TOOLS = {
     pushDefaultCategory: null,
     presets: []
   },
+  book_closet: {
+    box: '[BC]',
+    icon: 'library',
+    label: 'BOOK CLOSET',
+    sub: 'ENGLISH EXCLUSIVE · Public-Domain Classics · Desk Copies',
+    kind: 'book_closet',
+    specTool: false,
+    pushDefaultCategory: null,
+    presets: []
+  },
   textbook: {
     box: '[TXT]',
     icon: 'textbook',
@@ -128,7 +139,7 @@ const TOOLS = {
   }
 };
 
-const TOOL_ORDER = ['handout', 'quiz', 'hw', 'slides', 'vocab', 'textbook'];
+const TOOL_ORDER = ['handout', 'quiz', 'hw', 'slides', 'vocab', 'book_closet', 'textbook'];
 
 // Subjects that get a real lab bench (and therefore the LAB SHEET archetype).
 // QUIZ/TEST tool — PAPER KIND selector (coarse level above the presets).
@@ -188,6 +199,7 @@ export default function StudioTab({
   const [controls, setControls] = useState(DEFAULT_CONTROLS);
   const [textbookTarget, setTextbookTarget] = useState(null); // saved textbook figure → open its section
   const [vocabOpenDoc, setVocabOpenDoc] = useState(null); // saved vocab list opened from the library
+  const [vocabBookPayload, setVocabBookPayload] = useState(null); // Book Closet → Vocab BY THE BOOK payload
   // Quiz/Test keeps the shared granular exam spec...
   const [spec, setSpec] = useState(SPEC_DEFAULTS);
   const [specCaches, setSpecCaches] = useState({}); // { [toolKey]: { mc:[...], ... } } AI item texts
@@ -660,6 +672,7 @@ export default function StudioTab({
   const isHandoutView = activeTool?.kind === 'handout';
   const isTextbookView = activeTool?.kind === 'textbook';
   const isVocabView = activeTool?.kind === 'vocab';
+  const isBookClosetView = activeTool?.kind === 'book_closet';
   const prepItems = toolsIsQuiz(view)
     ? countItems(spec)
     : view === 'hw'
@@ -669,7 +682,7 @@ export default function StudioTab({
         : 0;
 
   return (
-    <div className="no-scrollbar" style={(isHandoutView || isTextbookView || isVocabView) ? styles.tabLocked : styles.tab}>
+    <div className="no-scrollbar" style={(isHandoutView || isTextbookView || isVocabView || isBookClosetView) ? styles.tabLocked : styles.tab}>
       {/* Top bar */}
       {isHandoutView ? (
         <div style={styles.handoutHeader}>
@@ -703,7 +716,7 @@ export default function StudioTab({
             <span style={styles.courseLayout}>{`LAYOUT: ${layout.toUpperCase()}`}</span>
           </div>
         </div>
-      ) : (isTextbookView || isVocabView) ? null : (
+      ) : (isTextbookView || isVocabView || isBookClosetView) ? null : (
         <div style={styles.topBar}>
           {activeTool ? (
             <button style={styles.backButton} onClick={() => { setPreview(null); setView('hub'); }}>&larr; BACK TO STUDIO</button>
@@ -718,7 +731,7 @@ export default function StudioTab({
       {view === 'hub' && (
         <div style={styles.hub}>
           <div style={styles.hubGrid}>
-            {TOOL_ORDER.filter((key) => !TOOLS[key].hiddenInHub && !(key === 'vocab' && subjectKey !== 'english')).map((key) => {
+            {TOOL_ORDER.filter((key) => !TOOLS[key].hiddenInHub && !(key === 'vocab' && subjectKey !== 'english') && !(key === 'book_closet' && subjectKey !== 'english')).map((key) => {
               const hovered = hoverCard === key;
               return (
                 <button
@@ -733,6 +746,7 @@ export default function StudioTab({
                     setBanner(null);
                     if (key === 'textbook') setTextbookTarget(null);
                     if (key === 'vocab') setVocabOpenDoc(null);
+                    if (key === 'book_closet') setVocabOpenDoc(null);
                     setView(key);
                   }}
                 >
@@ -806,10 +820,29 @@ export default function StudioTab({
           onToast={onToast}
           onBackToHub={() => { setPreview(null); setVocabOpenDoc(null); setView('hub'); }}
           openDoc={vocabOpenDoc}
+          bookVocab={vocabBookPayload}
         />
       )}
 
-      {activeTool && view !== 'vocab' && (
+      {view === 'book_closet' && subjectKey === 'english' && (
+        <BookClosetStudio
+          schedule={schedule}
+          activePeriod={activePeriod}
+          coursePeriod={coursePeriod}
+          budget={budget}
+          schoolType={schoolType}
+          onSaveToLibrary={onSaveToLibrary}
+          onToast={onToast}
+          onBackToHub={() => { setPreview(null); setView('hub'); }}
+          onSendToVocabLists={(bookId, unitId, vocab) => {
+            setVocabBookPayload({ bookId, unitId, vocab });
+            setView('vocab');
+            onToast?.(`SENT ${vocab?.length || 0} TERMS FROM ${bookId} → VOCAB LISTS`);
+          }}
+        />
+      )}
+
+      {activeTool && view !== 'vocab' && view !== 'book_closet' && (
         <ToolWorkspace
           tool={activeTool}
           schoolType={schoolType}
