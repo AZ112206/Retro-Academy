@@ -10,6 +10,7 @@
 import standard from './standard.json' with { type: 'json' };
 import honors from './honors.json' with { type: 'json' };
 import advanced from './advanced.json' with { type: 'json' };
+import roots from './roots.json' with { type: 'json' };
 
 export const TRACK_ORDER = ['standard', 'honors', 'advanced'];
 
@@ -22,6 +23,46 @@ export const TRACK_LABELS = {
 export const TRACK_RIGOR = { standard: 0, honors: 1, advanced: 2 };
 
 export const VOCAB_TRACKS = { standard, honors, advanced };
+export const ROOTS_BANK = roots;
+
+/** All root entries in the roots bank. */
+export function getAllRoots() {
+  return Array.isArray(roots?.roots) ? roots.roots : [];
+}
+
+/** Convert a root entry into a word-like object for quiz generation. */
+export function rootToWord(root) {
+  if (!root) return null;
+  return {
+    id: root.id,
+    term: root.root,
+    partOfSpeech: 'root',
+    definition: root.meaning,
+    sampleSentence: (root.examples || []).join(', '),
+    difficulty: 'standard',
+    bookTag: 'root'
+  };
+}
+
+/** Get roots as word-like objects. */
+export function getRootsAsWords(count = 20, seed = null) {
+  const roots = getAllRoots();
+  const want = Math.max(0, Math.min(Math.floor(Number(count) || 0), roots.length));
+  if (want === 0) return [];
+  if (seed === null || seed === undefined) {
+    return roots.slice(0, want).map(rootToWord).filter(Boolean);
+  }
+  const shuffled = shuffleWithSeed(roots, `roots|${seed}`);
+  const picked = [];
+  const seen = new Set();
+  for (const root of shuffled) {
+    if (seen.has(root.id)) continue;
+    seen.add(root.id);
+    picked.push(rootToWord(root));
+    if (picked.length >= want) break;
+  }
+  return picked;
+}
 
 const resolveTrack = (track) => {
   if (track && typeof track === 'object' && Array.isArray(track.weeks)) return track;
@@ -339,6 +380,24 @@ export const QUIZ_FORMATS = [
     label: 'WRITE SENTENCES',
     capacity: 5,
     instructions: 'Write an original sentence that uses each term correctly.'
+  },
+  {
+    id: 'synonymAntonym',
+    label: 'SYNONYM / ANTONYM',
+    capacity: 10,
+    instructions: 'For each term, write a synonym and an antonym.'
+  },
+  {
+    id: 'contextClues',
+    label: 'CONTEXT CLUES',
+    capacity: 8,
+    instructions: 'Read each sentence and write the vocabulary word that fits.'
+  },
+  {
+    id: 'wordRoots',
+    label: 'WORD ROOTS',
+    capacity: 10,
+    instructions: 'Identify the root, prefix, or suffix in each term and explain its meaning.'
   }
 ];
 
@@ -455,6 +514,36 @@ export function buildFormatItems(formatId, words = [], { seed = '', pool = [] } 
       prompt: word.term,
       answer: word.sampleSentence,
       lines: 3
+    }));
+  }
+  if (formatId === 'synonymAntonym') {
+    return list.map((word) => ({
+      format: 'synonymAntonym',
+      wordId: word.id,
+      term: word.term,
+      definition: word.definition,
+      prompt: word.term,
+      answer: ''
+    }));
+  }
+  if (formatId === 'contextClues') {
+    return list.map((word) => ({
+      format: 'contextClues',
+      wordId: word.id,
+      term: word.term,
+      definition: word.definition,
+      prompt: word.sampleSentence,
+      answer: word.term
+    }));
+  }
+  if (formatId === 'wordRoots') {
+    return list.map((word) => ({
+      format: 'wordRoots',
+      wordId: word.id,
+      term: word.term,
+      definition: word.definition,
+      prompt: word.term,
+      answer: ''
     }));
   }
   return [];
@@ -673,7 +762,6 @@ export function countVocabPages(config = {}) {
 
 /** Default instructions for the handout packet modes. */
 export function handoutInstructions(style = 'study') {
-  return style === 'blank'
-    ? 'For each term, write the definition and an original sentence on the lines provided.'
-    : 'Study each term, its part of speech, its definition, and the sample sentence.';
+  if (style === 'blank') return 'For each term, write the definition and an original sentence on the lines provided.';
+  return 'Study each term, its part of speech, its definition, and the sample sentence.';
 }

@@ -20,6 +20,9 @@ import {
   getWordsRandom,
   getWordsByLetterRange,
   wordsInLetterRange,
+  getAllRoots,
+  getRootsAsWords,
+  rootToWord,
   normalizeLetterRange,
   applyWordEdits,
   buildVocabPages,
@@ -73,6 +76,7 @@ export default function VocabListsStudio({
 }) {
   const [period, setPeriod] = useState(() => initialPeriodFor(schedule, activePeriod, coursePeriod));
   const [selectionMode, setSelectionMode] = useState('random'); // random | alpha (book is a visible hook)
+  const [sourceMode, setSourceMode] = useState('words'); // words | roots
   const [fromLetter, setFromLetter] = useState('A');
   const [toLetter, setToLetter] = useState('Z');
   const [randomSeed, setRandomSeed] = useState(1);
@@ -83,8 +87,8 @@ export default function VocabListsStudio({
   const [handoutStyle, setHandoutStyle] = useState('study'); // study | blank
   const [formats, setFormats] = useState(['matching']);
   const [sectionCounts, setSectionCounts] = useState({});
-  const [stackSections, setStackSections] = useState(false);
-  const [handoutBelow, setHandoutBelow] = useState(true);
+  const [stackSections, setStackSections] = useState(false); // SECTION ORDER: false = each section on new page, true = sections below on same page
+  const [handoutBelow, setHandoutBelow] = useState(true); // false = next section on new page
   const [wordBank, setWordBank] = useState(false);
   const [scrapPaper, setScrapPaper] = useState(false);
   const [extraBlankPages, setExtraBlankPages] = useState(0);
@@ -145,14 +149,19 @@ export default function VocabListsStudio({
   // ---- bank pull + inline edits ----
   const letterRange = useMemo(() => normalizeLetterRange(fromLetter, toLetter), [fromLetter, toLetter]);
   const bankWords = useMemo(() => {
+    if (sourceMode === 'roots') {
+      return getRootsAsWords(count, randomSeed);
+    }
     if (selectionMode === 'alpha') {
       return getWordsByLetterRange(track, letterRange[0], letterRange[1], count, randomSeed);
     }
     return getWordsRandom(track, count, randomSeed);
-  }, [selectionMode, track, count, randomSeed, letterRange]);
+  }, [sourceMode, selectionMode, track, count, randomSeed, letterRange]);
   const rangeAvailable = useMemo(
-    () => (selectionMode === 'alpha' ? wordsInLetterRange(track, letterRange[0], letterRange[1]).length : 0),
-    [selectionMode, track, letterRange]
+    () => sourceMode === 'roots'
+      ? getAllRoots().length
+      : (selectionMode === 'alpha' ? wordsInLetterRange(track, letterRange[0], letterRange[1]).length : 0),
+    [sourceMode, selectionMode, track, letterRange]
   );
   const effectiveBank = useMemo(() => bankWords.map((word) => applyWordEdits(word, edits)), [bankWords, edits]);
   const effectiveCustom = useMemo(() => customWords.map((word) => applyWordEdits(word, edits)), [customWords, edits]);
@@ -162,8 +171,10 @@ export default function VocabListsStudio({
     [words]
   );
   const distractorPool = useMemo(
-    () => getAllWords(track).map((word) => applyWordEdits(word, edits)),
-    [track, edits]
+    () => sourceMode === 'roots'
+      ? getAllRoots().map(rootToWord).map((word) => applyWordEdits(word, edits))
+      : getAllWords(track).map((word) => applyWordEdits(word, edits)),
+    [sourceMode, track, edits]
   );
 
   // Per-section question counts apply to every QUIZ / TEST. Each section is
@@ -587,6 +598,10 @@ export default function VocabListsStudio({
           <div style={styles.panel}>
             <div style={styles.panelTitle}>1 · WORD SELECTION</div>
             <div style={styles.chipRow}>
+              <Chip active={sourceMode === 'words'} onClick={() => { setSourceMode('words'); setSavedItem(null); resetDocCopy(); }}>WORDS</Chip>
+              <Chip active={sourceMode === 'roots'} onClick={() => { setSourceMode('roots'); setSavedItem(null); resetDocCopy(); }}>ROOTS</Chip>
+            </div>
+            <div style={styles.chipRow}>
               <Chip active={selectionMode === 'random'} onClick={() => chooseSelection('random')}>RANDOM</Chip>
               <Chip active={selectionMode === 'alpha'} onClick={() => chooseSelection('alpha')}>ALPHABETICAL (A–Z)</Chip>
               <Chip disabled title="BY THE BOOK — Book Closet integration hook (coming soon)">BY THE BOOK (COMING SOON)</Chip>
@@ -603,10 +618,14 @@ export default function VocabListsStudio({
 
             {selectionMode === 'random' ? (
               <>
-                <div style={styles.subLabel}>{`RANDOM PULL — ${TRACK_LABELS[track]} BOOK`}</div>
+                <div style={styles.subLabel}>{sourceMode === 'roots' ? 'ROOT PULL — ROOT BANK' : `RANDOM PULL — ${TRACK_LABELS[track]} BOOK`}</div>
                 <div style={styles.pullLine}>
                   <span style={styles.pullHint}>
-                    {`${bankWords.length} WORDS PULLED · ${getAllWords(track).length} IN TRACK POOL`}
+                    {sourceMode === 'roots'
+                      ? `${bankWords.length} ROOTS PULLED · ${getAllRoots().length} IN ROOT POOL`
+                      : selectionMode === 'random'
+                        ? `${bankWords.length} WORDS PULLED · ${getAllWords(track).length} IN TRACK POOL`
+                        : `${rangeAvailable} AVAILABLE FROM ${letterRange[0]}–${letterRange[1]}`}
                   </span>
                   <span style={styles.pullNote}>PRESS GENERATE TO RE-ROLL</span>
                 </div>
@@ -637,10 +656,15 @@ export default function VocabListsStudio({
                       <option key={letter} value={letter}>{letter}</option>
                     ))}
                   </select>
-                  <span style={styles.availableChip}>{`${rangeAvailable} AVAILABLE`}</span>
+                  <span style={styles.availableChip}>{sourceMode === 'roots' ? `${getAllRoots().length} AVAILABLE` : `${rangeAvailable} AVAILABLE`}</span>
                 </div>
                 <div style={styles.panelSub}>
-                  {`PULLS UP TO ${count} RANDOM WORD${count === 1 ? '' : 'S'} FROM ${letterRange[0]}–${letterRange[1]}, SORTED A–Z · PRESS GENERATE TO RE-ROLL`}
+                  {sourceMode === 'roots'
+                    ? `PULLS UP TO ${count} ROOTS FROM ROOT BANK · ROOT WORDS ARE SORTED BY ORIGIN LATIN/ GREEK`
+                    : selectionMode === 'alpha'
+                      ? `ALPHABETICAL ${letterRange[0]}–${letterRange[1]}: PULLS ${Math.min(count, rangeAvailable)} OF ${rangeAvailable} AVAILABLE WORDS`
+                      : `RANDOM PULL: ${bankWords.length} UNIQUE WORDS FROM ${TRACK_LABELS[track]}`}
+                  {customWords.length ? ` · +${customWords.length} CUSTOM` : ''}
                 </div>
               </>
             )}
@@ -801,7 +825,7 @@ export default function VocabListsStudio({
                   </Chip>
                 </div>
                 <div style={styles.panelSub}>
-                  STUDY SHEET: TERM + PART OF SPEECH + DEFINITION + SAMPLE SENTENCE ·
+                  STUDY SHEET: TERM + PART OF SPEECH + DEFINITION + SAMPLE SENTENCE · BLANK FILL-IN: TERM + BLANK LINES FOR DEFINITION & SENTENCE
                   BLANK FILL-IN: TERM + BLANK LINES FOR DEFINITION &amp; SENTENCE
                 </div>
                 <div style={styles.subLabel}>SECTION LAYOUT</div>
@@ -1472,6 +1496,108 @@ function VocabPaperView({
                         <EditableText
                           value={word ? word.sampleSentence : item.answer}
                           onCommit={(next) => onWordEdit(item.wordId, 'sampleSentence', next)}
+                          multiline
+                        />
+                      </span>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {page.format === 'synonymAntonym' && (page.items || []).map((item) => {
+              const word = wordsById[item.wordId];
+              return (
+                <div key={item.wordId} style={styles.quizItem}>
+                  <div style={styles.quizPromptRow}>
+                    <span style={styles.itemNo}>{`${item.number}.`}</span>
+                    <span style={styles.quizPrompt}>
+                      <EditableText
+                        value={word ? word.term : item.term}
+                        onCommit={(next) => onWordEdit(item.wordId, 'term', next)}
+                      />
+                    </span>
+                  </div>
+                  <div style={styles.blankRow}>
+                    <span style={styles.wordField}>SYNONYM:</span>
+                    <span style={styles.blankLine} />
+                  </div>
+                  <div style={styles.blankRow}>
+                    <span style={styles.wordField}>ANTONYM:</span>
+                    <span style={styles.blankLine} />
+                  </div>
+                  {teacherKey && (
+                    <div style={styles.keyAnswer}>
+                      <span style={styles.keyTag}>DEFINITION</span>
+                      <span style={styles.keyAnswerText}>
+                        <EditableText
+                          value={word ? word.definition : item.definition}
+                          onCommit={(next) => onWordEdit(item.wordId, 'definition', next)}
+                          multiline
+                        />
+                      </span>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {page.format === 'contextClues' && (page.items || []).map((item) => {
+              const promptKey = `contextClues:${item.wordId}`;
+              return (
+                <div key={item.wordId} style={styles.quizItem}>
+                  <div style={styles.quizPromptRow}>
+                    <span style={styles.itemNo}>{`${item.number}.`}</span>
+                    <span style={styles.quizPrompt}>
+                      <EditableText
+                        value={promptEdits[promptKey] ?? item.prompt}
+                        onCommit={(next) => onPromptEdit(promptKey, next)}
+                        multiline
+                      />
+                    </span>
+                  </div>
+                  <div style={styles.blankRow}>
+                    <span style={styles.wordField}>WORD:</span>
+                    <span style={styles.blankLine} />
+                  </div>
+                  {teacherKey && (
+                    <div style={styles.keyAnswer}>
+                      <span style={styles.keyTag}>ANSWER</span>
+                      <span style={styles.keyAnswerText}>{item.answer}</span>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {page.format === 'wordRoots' && (page.items || []).map((item) => {
+              const word = wordsById[item.wordId];
+              return (
+                <div key={item.wordId} style={styles.quizItem}>
+                  <div style={styles.quizPromptRow}>
+                    <span style={styles.itemNo}>{`${item.number}.`}</span>
+                    <span style={styles.quizPrompt}>
+                      <EditableText
+                        value={word ? word.term : item.term}
+                        onCommit={(next) => onWordEdit(item.wordId, 'term', next)}
+                      />
+                    </span>
+                  </div>
+                  <div style={styles.blankRow}>
+                    <span style={styles.wordField}>ROOT / PREFIX / SUFFIX:</span>
+                    <span style={styles.blankLine} />
+                  </div>
+                  <div style={styles.blankRow}>
+                    <span style={styles.wordField}>MEANING:</span>
+                    <span style={styles.blankLine} />
+                  </div>
+                  {teacherKey && (
+                    <div style={styles.keyAnswer}>
+                      <span style={styles.keyTag}>DEFINITION</span>
+                      <span style={styles.keyAnswerText}>
+                        <EditableText
+                          value={word ? word.definition : item.definition}
+                          onCommit={(next) => onWordEdit(item.wordId, 'definition', next)}
                           multiline
                         />
                       </span>

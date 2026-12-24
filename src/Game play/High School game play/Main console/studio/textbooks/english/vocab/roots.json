@@ -1,0 +1,16 @@
+{
+  "track": "standard",
+  "title": "English Vocab Roots — Common Greek/Latin Roots",
+  "roots": [
+    { "id": "root-01", "root": "aud", "language": "Latin", "meaning": "to hear", "examples": ["audible", "audience", "audit"] },
+    { "id": "root-02", "root": "bene", "language": "Latin", "meaning": "good", "examples": ["benefit", "benefit", "benefactor"] },
+    { "id": "root-03", "root": "dict", "language": "Latin", "meaning": "to say/speak", "examples": ["dictate", "dictionary", "predict"] },
+    { "id": "root-04", "root": "port", "language": "Latin", "meaning": "to carry", "examples": ["portable", "transport", "export"] },
+    { "id": "root-05", "root": "scrib", "language": "Latin", "meaning": "to write", "examples": ["scribe", "script", "inscribe"] },
+    { "id": "root-06", "root": "struct", "language": "Latin", "meaning": "to build", "examples": ["structure", "construct", "destruct"] },
+    { "id": "root-07", "root": "ject", "language": "Latin", "meaning": "to throw", "examples": ["ject", "eject", "project"] },
+    { "id": "root-08", "root": "mit", "language": "Latin", "meaning": "to send", "examples": ["mit", "emit", "omit"] },
+    { "id": "root-09", "root": "spect", "language": "Latin", "meaning": "to look", "examples": ["spectacle", "inspect", "respect"] },
+    { "id": "root-10", "root": "tract", "language": "Latin", "meaning": "to pull/drag", "examples": ["extract", "tract", "retract"] }
+  ]
+}

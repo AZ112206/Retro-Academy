@@ -44,6 +44,7 @@ const TOOLS = {
     label: 'HANDOUT / DOC',
     sub: 'Worksheets · Guided Notes · Reading Packets',
     kind: 'handout',
+    hiddenInHub: true,
     specTool: true,
     pushDefaultCategory: 'Homework',
     presets: [
@@ -62,6 +63,7 @@ const TOOLS = {
     label: 'QUIZ / TEST',
     sub: 'Pop Quizzes · Unit Tests · Exams',
     kind: 'quiz',
+    hiddenInHub: true,
     specTool: true,
     pushDefaultCategory: 'Quizzes',
     presets: [
@@ -77,6 +79,7 @@ const TOOLS = {
     label: 'HOMEWORK (HW)',
     sub: 'Practice Sets · Exit Tickets · Problem Sets',
     kind: 'hw',
+    hiddenInHub: true,
     specTool: true,
     pushDefaultCategory: 'Homework',
     presets: [
@@ -94,6 +97,7 @@ const TOOLS = {
     label: 'SLIDES DECK',
     sub: 'Visual-Only Whiteboard Props · Zero Bullet Points',
     kind: 'slides',
+    hiddenInHub: true,
     pushDefaultCategory: null, // slides never push — chalkboard work costs nothing per se
     presets: [
       { id: 'minimal', label: 'BARELY USEFUL MINIMAL SLIDE', specPatch: { slideCount: 3, propStyle: 'minimal', textAllowed: 'title', printHandout: false } },
@@ -714,7 +718,7 @@ export default function StudioTab({
       {view === 'hub' && (
         <div style={styles.hub}>
           <div style={styles.hubGrid}>
-            {TOOL_ORDER.map((key) => {
+            {TOOL_ORDER.filter((key) => !TOOLS[key].hiddenInHub && !(key === 'vocab' && subjectKey !== 'english')).map((key) => {
               const hovered = hoverCard === key;
               return (
                 <button
@@ -791,7 +795,7 @@ export default function StudioTab({
         </div>
       )}
 
-      {view === 'vocab' && (
+      {view === 'vocab' && subjectKey === 'english' && (
         <VocabListsStudio
           schedule={schedule}
           activePeriod={activePeriod}
