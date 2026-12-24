@@ -1,0 +1,47 @@
+{
+  "id": "the_importance_of_being_earnest",
+  "title": "The Importance of Being Earnest",
+  "author": "Oscar Wilde",
+  "year": 1895,
+  "grade": 12,
+  "type": "play",
+  "weight": "light",
+  "totalCopies": 30,
+  "publicDomainNote": "U.S. Public Domain — 1895, well before 1930",
+  "overview": "A trivial comedy for serious people. Two friends, Jack and Algernon, each lead double lives using the fictional name 'Ernest' to escape social obligations. Their deceptions unravel when they both fall in love with women who claim to love only a man named Ernest, leading to a humorous resolution of mistaken identities.",
+  "units": [
+    {
+      "unitId": "act-1",
+      "label": "Act I",
+      "pacing": "light",
+      "summary": "Jack arrives at Algernon's London flat. Algernon reveals he knows Jack's secret: Jack uses the name 'Ernest' in the country while his real name is Jack. Algernon admits he has also been using the name 'Ernest' to visit a ward in the country. Both men's deceptions are exposed when their fiancées arrive.",
+      "keyCharacters": ["Jack Worthing", "Algernon Moncrieff", "Gwendolen Fairfax", "Cecily Cardew"],
+      "keyQuotes": [{"text": "The truth is rarely pure and never simple.", "speaker": "Jack"}, {"text": "To lose one parent, Mr. Worthing, may be regarded as a misfortune; to lose both looks like carelessness.", "speaker": "Algernon"}],
+      "vocab": ["trivial", "deception", "fictional", "unravel", "social obligations", "bunburying"],
+      "suggestedHomework": "Analyze the theme of double lives and honesty in the play.",
+      "textFile": "/book_closet/texts/the_importance_of_being_earnest/act-1.txt"
+    },
+    {
+      "unitId": "act-2",
+      "label": "Act II",
+      "pacing": "light",
+      "summary": "Set in the country manor. Jack and Algernon (disguised as Ernest) meet with their fiancées. Gwendolen and Cecily both confess they are only willing to marry a man named Ernest. The men's deceptions are further complicated when Lady Bracknell arrives and questions Jack's parentage.",
+      "keyCharacters": ["Jack Worthing", "Algernon Moncrieff", "Gwendolen Fairfax", "Cecily Cardew", "Lady Bracknell"],
+      "keyQuotes": [{"text": "I never travel without my diary. One depends on it entirely.", "speaker": "Algernon"}, {"text": "I am far more than my enemies expect.", "speaker": "Jack"}],
+      "vocab": ["depends", "questionable", "parentage", "ignorance", "provincial", "impertinent"],
+      "suggestedHomework": "Track how the motif of 'Ernest' drives the plot and character relationships.",
+      "textFile": "/book_closet/texts/the_importance_of_being_earnest/act-2.txt"
+    },
+    {
+      "unitId": "act-3",
+      "label": "Act III",
+      "pacing": "light",
+      "summary": "The final act at the manor. Jack confesses his real name is Jack, not Ernest. Gwendolen and Cecily are initially upset but eventually forgive the men. Lady Bracknell reveals that Jack is actually Algernon's older brother, making the engagements socially acceptable. All couples are united in marriage.",
+      "keyCharacters": ["Jack Worthing", "Algernon Moncrieff", "Gwendolen Fairfax", "Cecily Cardew", "Lady Bracknell", "Miss Prism"],
+      "keyQuotes": [{"text": "Good-bye! ... Oh! That is clearly a very different thing.", "speaker": "Cecily"}, {"text": "In matters of grave importance, the style, not the sincerity, is the vital thing.", "speaker": "Algernon"}],
+      "vocab": ["sincerity", "vital", "reveal", "united", "betrothal", "socially acceptable"],
+      "suggestedHomework": "Write a character analysis of Jack Worthing's transformation throughout the play.",
+      "textFile": "/book_closet/texts/the_importance_of_being_earnest/act-3.txt"
+    }
+  ]
+}

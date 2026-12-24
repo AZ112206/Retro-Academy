@@ -1,0 +1,69 @@
+{
+  "id": "hamlet",
+  "title": "Hamlet",
+  "author": "William Shakespeare",
+  "year": 1600,
+  "grade": 12,
+  "type": "play",
+  "weight": "medium-heavy",
+  "totalCopies": 30,
+  "publicDomainNote": "U.S. Public Domain — ~1601, well before 1930",
+  "overview": "A tragedy of revenge and madness. Prince Hamlet discovers his father was murdered by his uncle Claudius, who has taken the throne and married Hamlet's mother. Hamlet feigns madness to investigate, contemplates existential doubt, and eventually exacts revenge, but at great cost to himself and those around him.",
+  "units": [
+    {
+      "unitId": "act-1",
+      "label": "Act I",
+      "pacing": "medium-heavy",
+      "summary": "The play opens on the castle battlements where guards witness a ghost resembling the late King Hamlet. The ghost reveals to Hamlet that Claudius murdered him by pouring poison in his ear. Hamlet swears revenge but decides to feign madness. The act introduces the court's corruption and Hamlet's first soliloquy on existence.",
+      "keyCharacters": ["Hamlet", "Ghost of King Hamlet", "Claudius", "Gertrude", "Horatio"],
+      "keyQuotes": [{"text": "The play's the thing wherein I'll catch the conscience of the king.", "speaker": "Hamlet"}, {"text": "To be, or not to be, that is the question:", "speaker": "Hamlet"}],
+      "vocab": ["revenger", "murder", "poison", "espionage", "soliloquy", "avenger"],
+      "suggestedHomework": "Track Hamlet's feigned madness and how it affects his interactions.",
+      "textFile": "/book_closet/texts/hamlet/act-1.txt"
+    },
+    {
+      "unitId": "act-2",
+      "label": "Act II",
+      "pacing": "medium-heavy",
+      "summary": "Polonius believes Hamlet's madness stems from Ophelia's rejection. Hamlet stages a play, 'The Mousetrap,' to catch Claudius's guilt. When Claudius reacts emotionally during the performance, Hamlet confirms his uncle's crime. Polonius eavesdrops and is killed by Hamlet, who mistakes him for Claudius behind the arras.",
+      "keyCharacters": ["Hamlet", "Ophelia", "Polonius", "Claudius", "Gertrude", "Rosencrantz and Guildenstern"],
+      "keyQuotes": [{"text": "The play's the thing wherein I'll catch the conscience of the king.", "speaker": "Hamlet"}, {"text": "O, what a rogue and peasant slave am I!", "speaker": "Hamlet"}],
+      "vocab": ["eavesdrop", "mousetrap", "peasant", "conscience", "murther", "arras"],
+      "suggestedHomework": "Analyze the effectiveness of 'The Mousetrap' in revealing Claudius's guilt.",
+      "textFile": "/book_closet/texts/hamlet/act-2.txt"
+    },
+    {
+      "unitId": "act-3",
+      "label": "Act III",
+      "pacing": "medium-heavy",
+      "summary": "Hamlet's famous 'To be, or not to be' soliloquy contemplates life and death. He confronts Gertrude about Claudius's crime. Polonius hides behind the arras and is stabbed by Hamlet. Claudius, convinced Hamlet is truly mad, decides to send him to England. The act ends with Hamlet's resolve to be brutal, but not damned.",
+      "keyCharacters": ["Hamlet", "Gertrude", "Claudius", "Polonius", "Ophelia"],
+      "keyQuotes": [{"text": "To be, or not to be, that is the question:", "speaker": "Hamlet"}, {"text": "Get thee to a nunnery, wouldst thou get a wife.", "speaker": "Hamlet"}],
+      "vocab": ["soliloquy", "contemplate", "nunnery", "existence", "bresent", "damned"],
+      "suggestedHomework": "Discuss the meaning of Hamlet's existential soliloquy and its relevance today.",
+      "textFile": "/book_closet/texts/hamlet/act-3.txt"
+    },
+    {
+      "unitId": "act-4",
+      "label": "Act IV",
+      "pacing": "medium-heavy",
+      "summary": "Believing Hamlet mad, Claudius sends him to England with Rosencrantz and Guildenstern. At Ophelia's funeral, Hamlet and Laertes fight over who loved her more. Hamlet learns from a pirate ship that his friends have been killed. He resolves to return to Denmark and exact final revenge on Claudius.",
+      "keyCharacters": ["Hamlet", "Laertes", "Ophelia", "Claudius", "Gertrude", "Fortinbras"],
+      "keyQuotes": [{"text": "Forty thousand brothers, / If you added all their worth, / Could not with all that amount of love / Make up my sum.", "speaker": "Laertes"}, {"text": "The rest is silence.", "speaker": "Hamlet"}],
+      "vocab": ["funeral", "duel", "pirate", "resolution", "vengeance", "finality"],
+      "suggestedHomework": "Analyze the duel scene and its revelation of the play's central conflicts.",
+      "textFile": "/book_closet/texts/hamlet/act-4.txt"
+    },
+    {
+      "unitId": "act-5",
+      "label": "Act V",
+      "pacing": "medium-heavy",
+      "summary": "The final act opens with two gravediggers digging Ophelia's grave. Hamlet arrives with Horatio and contemplates Yorick's skull. A duel is arranged between Hamlet and Laertes, with Claudius plotting Hamlet's death. Both are mortally wounded by the poisoned sword. Gertrude drinks from the poisoned cup meant for Hamlet. Hamlet kills Claudius with the same sword, then dies naming Fortinbras as his successor.",
+      "keyCharacters": ["Hamlet", "Laertes", "Gertrude", "Claudius", "Horatio", "Fortinbras", "Yorick"],
+      "keyQuotes": [{"text": "Alas, poor Yorick! I knew him, Horatio, a fellow of infinite jest.", "speaker": "Hamlet"}, {"text": "The point envenomed too.", "speaker": "Laertes"}],
+      "vocab": ["gravedigger", "skull", "successor", "mortally", "enemy", "duel"],
+      "suggestedHomework": "Discuss the theme of death and mortality throughout the play's five acts.",
+      "textFile": "/book_closet/texts/hamlet/act-5.txt"
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "id": "the_scarlet_letter",
+  "title": "The Scarlet Letter",
+  "author": "Nathaniel Hawthorne",
+  "year": 1850,
+  "grade": 11,
+  "type": "novel",
+  "weight": "heavy",
+  "totalCopies": 30,
+  "publicDomainNote": "U.S. Public Domain — 1850, well before 1930",
+  "overview": "A novel set in Puritan New England about Hester Prynne, who bears a child out of wedlock.",
+  "units": [
+    {
+      "unitId": "custom-house",
+      "label": "The Custom-House",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/custom-house.txt"
+    },
+    {
+      "unitId": "chapter-1",
+      "label": "Chapter 1",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-1.txt"
+    },
+    {
+      "unitId": "chapter-2",
+      "label": "Chapter 2",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-2.txt"
+    },
+    {
+      "unitId": "chapter-3",
+      "label": "Chapter 3",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-3.txt"
+    },
+    {
+      "unitId": "chapter-4",
+      "label": "Chapter 4",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-4.txt"
+    },
+    {
+      "unitId": "chapter-5",
+      "label": "Chapter 5",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-5.txt"
+    },
+    {
+      "unitId": "chapter-6",
+      "label": "Chapter 6",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-6.txt"
+    },
+    {
+      "unitId": "chapter-7",
+      "label": "Chapter 7",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-7.txt"
+    },
+    {
+      "unitId": "chapter-8",
+      "label": "Chapter 8",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-8.txt"
+    },
+    {
+      "unitId": "chapter-9",
+      "label": "Chapter 9",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-9.txt"
+    },
+    {
+      "unitId": "chapter-10",
+      "label": "Chapter 10",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-10.txt"
+    },
+    {
+      "unitId": "chapter-11",
+      "label": "Chapter 11",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-11.txt"
+    },
+    {
+      "unitId": "chapter-12",
+      "label": "Chapter 12",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-12.txt"
+    },
+    {
+      "unitId": "chapter-13",
+      "label": "Chapter 13",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-13.txt"
+    },
+    {
+      "unitId": "chapter-14",
+      "label": "Chapter 14",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-14.txt"
+    },
+    {
+      "unitId": "chapter-15",
+      "label": "Chapter 15",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-15.txt"
+    },
+    {
+      "unitId": "chapter-16",
+      "label": "Chapter 16",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-16.txt"
+    },
+    {
+      "unitId": "chapter-17",
+      "label": "Chapter 17",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-17.txt"
+    },
+    {
+      "unitId": "chapter-18",
+      "label": "Chapter 18",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-18.txt"
+    },
+    {
+      "unitId": "chapter-19",
+      "label": "Chapter 19",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-19.txt"
+    },
+    {
+      "unitId": "chapter-20",
+      "label": "Chapter 20",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-20.txt"
+    },
+    {
+      "unitId": "chapter-21",
+      "label": "Chapter 21",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-21.txt"
+    },
+    {
+      "unitId": "chapter-22",
+      "label": "Chapter 22",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-22.txt"
+    },
+    {
+      "unitId": "chapter-23",
+      "label": "Chapter 23",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-23.txt"
+    },
+    {
+      "unitId": "chapter-24",
+      "label": "Chapter 24",
+      "pacing": "heavy",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_scarlet_letter/chapter-24.txt"
+    }
+  ]
+}

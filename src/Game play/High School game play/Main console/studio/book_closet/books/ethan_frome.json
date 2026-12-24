@@ -1,0 +1,194 @@
+{
+  "id": "ethan_frome",
+  "title": "Ethan Frome",
+  "author": "Edith Wharton",
+  "year": 1911,
+  "grade": 11,
+  "type": "novel",
+  "weight": "medium-light",
+  "totalCopies": 30,
+  "publicDomainNote": "U.S. Public Domain — 1911, well before 1930",
+  "overview": "A frame narrative set in rural New England. An unnamed narrator learns the tragic story of Ethan Frome.",
+  "units": [
+    {
+      "unitId": "intro",
+      "label": "Introduction",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/ethan_frome/intro.txt"
+    },
+    {
+      "unitId": "chapter-1",
+      "label": "Chapter 1",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/ethan_frome/chapter-1.txt"
+    },
+    {
+      "unitId": "chapter-2",
+      "label": "Chapter 2",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/ethan_frome/chapter-2.txt"
+    },
+    {
+      "unitId": "chapter-3",
+      "label": "Chapter 3",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/ethan_frome/chapter-3.txt"
+    },
+    {
+      "unitId": "chapter-4",
+      "label": "Chapter 4",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/ethan_frome/chapter-4.txt"
+    },
+    {
+      "unitId": "chapter-5",
+      "label": "Chapter 5",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/ethan_frome/chapter-5.txt"
+    },
+    {
+      "unitId": "chapter-6",
+      "label": "Chapter 6",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/ethan_frome/chapter-6.txt"
+    },
+    {
+      "unitId": "chapter-7",
+      "label": "Chapter 7",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/ethan_frome/chapter-7.txt"
+    },
+    {
+      "unitId": "chapter-8",
+      "label": "Chapter 8",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/ethan_frome/chapter-8.txt"
+    },
+    {
+      "unitId": "chapter-9",
+      "label": "Chapter 9",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/ethan_frome/chapter-9.txt"
+    }
+  ]
+}

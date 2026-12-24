@@ -8,6 +8,14 @@ import antigone from './books/antigone.json' with { type: 'json' };
 import macbeth from './books/macbeth.json' with { type: 'json' };
 import frankenstein from './books/frankenstein.json' with { type: 'json' };
 import greatExpectations from './books/great_expectations.json' with { type: 'json' };
+import frederickDouglass from './books/frederick_douglass.json' with { type: 'json' };
+import ethanFrome from './books/ethan_frome.json' with { type: 'json' };
+import theGreatGatsby from './books/the_great_gatsby.json' with { type: 'json' };
+import theScarletLetter from './books/the_scarlet_letter.json' with { type: 'json' };
+import theImportanceOfBeingEarnest from './books/the_importance_of_being_earnest.json' with { type: 'json' };
+import prideAndPrejudice from './books/pride_and_prejudice.json' with { type: 'json' };
+import hamlet from './books/hamlet.json' with { type: 'json' };
+import asILayDying from './books/as_i_lay_dying.json' with { type: 'json' };
 
 const BOOKS_BY_ID = {
   edgar_allan_poe_stories: poe,
@@ -17,7 +25,15 @@ const BOOKS_BY_ID = {
   antigone,
   macbeth,
   frankenstein,
-  great_expectations: greatExpectations
+  great_expectations: greatExpectations,
+  frederick_douglass: frederickDouglass,
+  ethan_frome: ethanFrome,
+  the_great_gatsby: theGreatGatsby,
+  the_scarlet_letter: theScarletLetter,
+  the_importance_of_being_earnest: theImportanceOfBeingEarnest,
+  pride_and_prejudice: prideAndPrejudice,
+  hamlet,
+  as_i_lay_dying: asILayDying
 };
 
 const GRADE_TABS = ['ALL', '9TH', '10TH', '11TH', '12TH'];
@@ -35,6 +51,77 @@ function weightLabel(w) {
     'heavy': 'HEAVY'
   };
   return map[w] || String(w).toUpperCase();
+}
+
+// Group units into collapsible act/chapter groups (like science textbooks)
+function getUnitGroups(units, bookId) {
+  if (!units || !units.length) return [];
+  const groups = new Map();
+  for (const u of units) {
+    let groupKey = 'default';
+    let groupLabel = 'ALL UNITS';
+    const id = u.unitId || '';
+    // Plays: act-N-scene-M
+    const actMatch = id.match(/^act-(\d+)-scene-(\d+)$/);
+    if (actMatch) {
+      const actNum = parseInt(actMatch[1], 10);
+      const roman = ['', 'I', 'II', 'III', 'IV', 'V'][actNum] || actNum;
+      groupKey = `act-${actNum}`;
+      groupLabel = `ACT ${roman}`;
+    }
+    // Plays: act-N (no scenes)
+    else if (id.match(/^act-(\d+)$/)) {
+      const actNum = parseInt(id.match(/^act-(\d+)$/)[1], 10);
+      const roman = ['', 'I', 'II', 'III', 'IV', 'V'][actNum] || actNum;
+      groupKey = `act-${actNum}`;
+      groupLabel = `ACT ${roman}`;
+    }
+    // Odyssey: book-N
+    else if (id.match(/^book-(\d+)$/)) {
+      const bookNum = parseInt(id.match(/^book-(\d+)$/)[1], 10);
+      groupKey = `book-${bookNum}`;
+      groupLabel = `BOOK ${bookNum}`;
+    }
+    // Frankenstein: letter-N
+    else if (id.match(/^letter-(\d+)$/)) {
+      const letterNum = parseInt(id.match(/^letter-(\d+)$/)[1], 10);
+      groupKey = `letter-${letterNum}`;
+      groupLabel = `LETTER ${letterNum}`;
+    }
+    // As I Lay Dying: section-N (group into sets of 10)
+    else if (id.match(/^section-(\d+)$/)) {
+      const secNum = parseInt(id.match(/^section-(\d+)$/)[1], 10);
+      const groupStart = Math.floor((secNum - 1) / 10) * 10 + 1;
+      const groupEnd = groupStart + 9;
+      groupKey = `sections-${groupStart}-${groupEnd}`;
+      groupLabel = `SECTIONS ${groupStart}–${groupEnd}`;
+    }
+    // Frankenstein / novels: chapter-N
+    else if (id.match(/^chapter-(\d+)$/)) {
+      const chNum = parseInt(id.match(/^chapter-(\d+)$/)[1], 10);
+      const groupStart = Math.floor((chNum - 1) / 10) * 10 + 1;
+      const groupEnd = groupStart + 9;
+      groupKey = `chapters-${groupStart}-${groupEnd}`;
+      groupLabel = `CHAPTERS ${groupStart}–${groupEnd}`;
+    }
+    // Antigone: all scenes under one group
+    const antigoneIds = ['prologue-parodos', 'scene-1-2', 'scene-3-4', 'scene-5-exodos'];
+    if (antigoneIds.includes(id)) {
+      groupKey = 'antigone-scenes';
+      groupLabel = 'SCENES';
+    }
+    // Poe stories: all under one group
+    const poeIds = ['tell-tale-heart', 'cask-amontillado', 'the-raven'];
+    if (poeIds.includes(id)) {
+      groupKey = 'poe-stories';
+      groupLabel = 'STORIES';
+    }
+    if (!groups.has(groupKey)) {
+      groups.set(groupKey, { key: groupKey, label: groupLabel, units: [] });
+    }
+    groups.get(groupKey).units.push(u);
+  }
+  return Array.from(groups.values());
 }
 
 function Chip({ active = false, disabled = false, onClick, children, title }) {
@@ -77,6 +164,8 @@ export default function BookClosetStudio({
 
   // Desk-view UI state
   const [sideMode, setSideMode] = useState('chapters'); // 'chapters' | 'agent'
+  const [expandedGroups, setExpandedGroups] = useState(() => new Set());
+  const [groupsInitialized, setGroupsInitialized] = useState(false);
   const [rightTab, setRightTab] = useState('fulltext'); // 'fulltext' | 'notes'
   const [loadedText, setLoadedText] = useState(null); // string | null
   const [textLoading, setTextLoading] = useState(false);
@@ -145,6 +234,8 @@ export default function BookClosetStudio({
     setCheckedOut(0);
     setMode('in-class');
     setDrawerOpen(false);
+    setExpandedGroups(new Set());
+    setGroupsInitialized(false);
     setView('desk');
   };
 
@@ -188,17 +279,17 @@ export default function BookClosetStudio({
             ))}
           </div>
           <div style={{marginBottom: '12px'}}>
-            <label style={{color: '#6f7f6f', fontSize: '0.5rem', letterSpacing: '1px', display: 'block', marginBottom: '4px'}}>QUICK SELECT BOOK</label>
+            <label style={styles.selectLabel}>QUICK SELECT BOOK</label>
             <select
-              style={{fontSize: '0.62rem', backgroundColor: '#0d130d', color: '#f6d365', border: '1px solid #3a4a2a', borderRadius: '5px', padding: '7px 8px', width: '100%'}}
+              style={styles.selectField}
               value=""
               onChange={(e) => {
                 if (e.target.value) handleOpenBook(e.target.value);
               }}
             >
-              <option value="">SELECT A BOOK TO OPEN</option>
+              <option value="" style={{color: '#6f7f6f'}}>SELECT A BOOK TO OPEN</option>
               {allBooks.filter(b => b.status === 'ready').map((b) => (
-                <option key={b.id} value={b.id}>{b.title} ({b.grade}th Grade)</option>
+                <option key={b.id} value={b.id} style={{color: '#f6d365'}}>{b.title} ({b.grade}th Grade)</option>
               ))}
             </select>
           </div>
@@ -233,6 +324,13 @@ export default function BookClosetStudio({
   if (view === 'desk' && selectedBook) {
     const book = selectedBook;
     const units = book.units || [];
+  const groups = getUnitGroups(units, book.id);
+
+  // Auto-expand first group on first render only
+  if (!groupsInitialized && groups.length > 0 && expandedGroups.size === 0) {
+    setExpandedGroups(new Set([groups[0].key]));
+    setGroupsInitialized(true);
+  }
 
     return (
       <div className="no-scrollbar" style={styles.root}>
@@ -250,7 +348,7 @@ export default function BookClosetStudio({
           </span>
           <span style={styles.topHint}>{`${availableCopies} OF ${book.totalCopies} AVAILABLE`}</span>
           <select
-            style={{fontSize: '0.56rem', backgroundColor: '#0d130d', color: '#f6d365', border: '1px solid #3a4a2a', borderRadius: '5px', padding: '6px 8px'}}
+            style={styles.selectField}
             value={selectedBookId ?? ''}
             onChange={(e) => {
               if (e.target.value) {
@@ -258,9 +356,9 @@ export default function BookClosetStudio({
               }
             }}
           >
-            <option value="">SWITCH BOOK</option>
+            <option value="" style={{color: '#6f7f6f'}}>SWITCH BOOK</option>
             {allBooks.filter(b => b.status === 'ready').map((b) => (
-              <option key={b.id} value={b.id}>{b.title}</option>
+              <option key={b.id} value={b.id} style={{color: '#f6d365'}}>{b.title}</option>
             ))}
           </select>
           <button type="button" style={styles.checkoutBtn} onClick={() => setDrawerOpen((o) => !o)}>
@@ -325,18 +423,43 @@ export default function BookClosetStudio({
               <div style={styles.sideContent}>
                 <div style={styles.sideLabel}>UNITS · STORIES · ACTS</div>
                 <div style={styles.unitList}>
-                  {units.map((u) => (
-                    <button
-                      key={u.unitId}
-                      type="button"
-                      style={{
-                        ...styles.unitTab,
-                        ...(selectedUnitId === u.unitId ? styles.unitTabActive : {})
-                      }}
-                      onClick={() => setSelectedUnitId(u.unitId)}
-                    >
-                      {u.label}
-                    </button>
+                  {groups.map((g) => (
+                    <div key={g.key} style={{marginBottom: '4px'}}>
+                      <button
+                        type="button"
+                        style={{
+                          ...styles.unitTab,
+                          ...(expandedGroups.has(g.key) ? styles.unitTabActive : {})
+                        }}
+                        onClick={() => setExpandedGroups((existing) => {
+                          const next = new Set(existing);
+                          if (next.has(g.key)) next.delete(g.key);
+                          else next.add(g.key);
+                          return next;
+                        })}
+                      >
+                        <span style={{marginRight: '6px'}}>{expandedGroups.has(g.key) ? '▾' : '▸'}</span>
+                        {g.label} ({g.units.length})
+                      </button>
+                      {expandedGroups.has(g.key) && (
+                        <div style={{marginLeft: '16px', marginTop: '4px', display: 'flex', flexDirection: 'column', gap: '4px'}}>
+                          {g.units.map((u) => (
+                            <button
+                              key={u.unitId}
+                              type="button"
+                              style={{
+                                ...styles.unitTab,
+                                ...(selectedUnitId === u.unitId ? styles.unitTabActive : {}),
+                                fontSize: '0.56rem'
+                              }}
+                              onClick={() => setSelectedUnitId(u.unitId)}
+                            >
+                              {u.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   ))}
                 </div>
                 {units.length === 0 && (
@@ -394,19 +517,6 @@ export default function BookClosetStudio({
 
             {rightTab === 'fulltext' && (
               <div style={styles.textPane}>
-                <div style={{marginBottom: '12px'}}>
-                  <label style={{color: '#6f7f6f', fontSize: '0.5rem', letterSpacing: '1px', display: 'block', marginBottom: '4px'}}>JUMP TO UNIT</label>
-                  <select
-                    style={{fontSize: '0.62rem', backgroundColor: '#0d130d', color: '#f6d365', border: '1px solid #3a4a2a', borderRadius: '5px', padding: '7px 8px', width: '100%'}}
-                    value={selectedUnitId ?? ''}
-                    onChange={(e) => setSelectedUnitId(e.target.value === '' ? null : e.target.value)}
-                  >
-                    <option value="">SELECT A UNIT</option>
-                    {units.map((u) => (
-                      <option key={u.unitId} value={u.unitId}>{u.label}</option>
-                    ))}
-                  </select>
-                </div>
                 {textLoading && <div style={styles.loadingHint}>LOADING FULL TEXT...</div>}
                 {textError && <div style={styles.errorHint}>{textError}</div>}
                 {!textLoading && !textError && loadedText && (
@@ -429,19 +539,6 @@ export default function BookClosetStudio({
                 <div style={styles.notesTitle}>{selectedUnit.label}</div>
                 <div style={styles.pacingBadge}>PACING: {selectedUnit.pacing?.toUpperCase() || '—'}</div>
                 <div style={styles.unitSummary}>{selectedUnit.summary}</div>
-
-                {/* Unit selector dropdown */}
-                <div style={{marginBottom: '8px'}}><label style={{color: '#6f7f6f', fontSize: '0.5rem', letterSpacing: '1px'}}>UNIT</label>
-                  <select
-                    style={{fontSize: '0.56rem', backgroundColor: '#0d130d', color: '#f6d365', border: '1px solid #3a4a2a', borderRadius: '5px', padding: '6px 8px', width: '100%', marginTop: '4px'}}
-                    onChange={(e) => setSelectedUnitId(e.target.value)}
-                  >
-                    <option value="">SELECT UNIT</option>
-                    {units.map((u) => (
-                      <option key={u.unitId} value={u.unitId}>{u.label}</option>
-                    ))}
-                  </select>
-                </div>
 
                 <div style={styles.sectionBlock}>
                   <div style={styles.sectionLabel}>KEY CHARACTERS</div>
@@ -636,6 +733,30 @@ const styles = {
     cursor: 'pointer',
     width: '100%',
     boxSizing: 'border-box'
+  },
+  selectLabel: {
+    color: '#6f7f6f',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.2px',
+    display: 'block',
+    marginBottom: '4px',
+    textTransform: 'uppercase'
+  },
+  selectField: {
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    color: '#f6d365',
+    backgroundColor: '#0d130d',
+    border: '1px solid #3a4a2a',
+    borderRadius: '5px',
+    padding: '8px 10px',
+    cursor: 'pointer',
+    maxWidth: '260px',
+    boxSizing: 'border-box',
+    outline: 'none',
+    textAlign: 'left'
   },
   submitBtn: {
     fontFamily: 'inherit',

@@ -1,0 +1,1112 @@
+{
+  "id": "pride_and_prejudice",
+  "title": "Pride and Prejudice",
+  "author": "Jane Austen",
+  "year": 1813,
+  "grade": 12,
+  "type": "novel",
+  "weight": "medium-light",
+  "totalCopies": 30,
+  "publicDomainNote": "U.S. Public Domain — 1813, well before 1930",
+  "overview": "A romantic novel of manners following Elizabeth Bennet.",
+  "units": [
+    {
+      "unitId": "chapter-1",
+      "label": "Chapter 1",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-1.txt"
+    },
+    {
+      "unitId": "chapter-2",
+      "label": "Chapter 2",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-2.txt"
+    },
+    {
+      "unitId": "chapter-3",
+      "label": "Chapter 3",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-3.txt"
+    },
+    {
+      "unitId": "chapter-4",
+      "label": "Chapter 4",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-4.txt"
+    },
+    {
+      "unitId": "chapter-5",
+      "label": "Chapter 5",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-5.txt"
+    },
+    {
+      "unitId": "chapter-6",
+      "label": "Chapter 6",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-6.txt"
+    },
+    {
+      "unitId": "chapter-7",
+      "label": "Chapter 7",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-7.txt"
+    },
+    {
+      "unitId": "chapter-8",
+      "label": "Chapter 8",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-8.txt"
+    },
+    {
+      "unitId": "chapter-9",
+      "label": "Chapter 9",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-9.txt"
+    },
+    {
+      "unitId": "chapter-10",
+      "label": "Chapter 10",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-10.txt"
+    },
+    {
+      "unitId": "chapter-11",
+      "label": "Chapter 11",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-11.txt"
+    },
+    {
+      "unitId": "chapter-12",
+      "label": "Chapter 12",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-12.txt"
+    },
+    {
+      "unitId": "chapter-13",
+      "label": "Chapter 13",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-13.txt"
+    },
+    {
+      "unitId": "chapter-14",
+      "label": "Chapter 14",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-14.txt"
+    },
+    {
+      "unitId": "chapter-15",
+      "label": "Chapter 15",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-15.txt"
+    },
+    {
+      "unitId": "chapter-16",
+      "label": "Chapter 16",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-16.txt"
+    },
+    {
+      "unitId": "chapter-17",
+      "label": "Chapter 17",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-17.txt"
+    },
+    {
+      "unitId": "chapter-18",
+      "label": "Chapter 18",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-18.txt"
+    },
+    {
+      "unitId": "chapter-19",
+      "label": "Chapter 19",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-19.txt"
+    },
+    {
+      "unitId": "chapter-20",
+      "label": "Chapter 20",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-20.txt"
+    },
+    {
+      "unitId": "chapter-21",
+      "label": "Chapter 21",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-21.txt"
+    },
+    {
+      "unitId": "chapter-22",
+      "label": "Chapter 22",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-22.txt"
+    },
+    {
+      "unitId": "chapter-23",
+      "label": "Chapter 23",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-23.txt"
+    },
+    {
+      "unitId": "chapter-24",
+      "label": "Chapter 24",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-24.txt"
+    },
+    {
+      "unitId": "chapter-25",
+      "label": "Chapter 25",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-25.txt"
+    },
+    {
+      "unitId": "chapter-26",
+      "label": "Chapter 26",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-26.txt"
+    },
+    {
+      "unitId": "chapter-27",
+      "label": "Chapter 27",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-27.txt"
+    },
+    {
+      "unitId": "chapter-28",
+      "label": "Chapter 28",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-28.txt"
+    },
+    {
+      "unitId": "chapter-29",
+      "label": "Chapter 29",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-29.txt"
+    },
+    {
+      "unitId": "chapter-30",
+      "label": "Chapter 30",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-30.txt"
+    },
+    {
+      "unitId": "chapter-31",
+      "label": "Chapter 31",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-31.txt"
+    },
+    {
+      "unitId": "chapter-32",
+      "label": "Chapter 32",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-32.txt"
+    },
+    {
+      "unitId": "chapter-33",
+      "label": "Chapter 33",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-33.txt"
+    },
+    {
+      "unitId": "chapter-34",
+      "label": "Chapter 34",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-34.txt"
+    },
+    {
+      "unitId": "chapter-35",
+      "label": "Chapter 35",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-35.txt"
+    },
+    {
+      "unitId": "chapter-36",
+      "label": "Chapter 36",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-36.txt"
+    },
+    {
+      "unitId": "chapter-37",
+      "label": "Chapter 37",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-37.txt"
+    },
+    {
+      "unitId": "chapter-38",
+      "label": "Chapter 38",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-38.txt"
+    },
+    {
+      "unitId": "chapter-39",
+      "label": "Chapter 39",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-39.txt"
+    },
+    {
+      "unitId": "chapter-40",
+      "label": "Chapter 40",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-40.txt"
+    },
+    {
+      "unitId": "chapter-41",
+      "label": "Chapter 41",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-41.txt"
+    },
+    {
+      "unitId": "chapter-42",
+      "label": "Chapter 42",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-42.txt"
+    },
+    {
+      "unitId": "chapter-43",
+      "label": "Chapter 43",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-43.txt"
+    },
+    {
+      "unitId": "chapter-44",
+      "label": "Chapter 44",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-44.txt"
+    },
+    {
+      "unitId": "chapter-45",
+      "label": "Chapter 45",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-45.txt"
+    },
+    {
+      "unitId": "chapter-46",
+      "label": "Chapter 46",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-46.txt"
+    },
+    {
+      "unitId": "chapter-47",
+      "label": "Chapter 47",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-47.txt"
+    },
+    {
+      "unitId": "chapter-48",
+      "label": "Chapter 48",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-48.txt"
+    },
+    {
+      "unitId": "chapter-49",
+      "label": "Chapter 49",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-49.txt"
+    },
+    {
+      "unitId": "chapter-50",
+      "label": "Chapter 50",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-50.txt"
+    },
+    {
+      "unitId": "chapter-51",
+      "label": "Chapter 51",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-51.txt"
+    },
+    {
+      "unitId": "chapter-52",
+      "label": "Chapter 52",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-52.txt"
+    },
+    {
+      "unitId": "chapter-53",
+      "label": "Chapter 53",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-53.txt"
+    },
+    {
+      "unitId": "chapter-54",
+      "label": "Chapter 54",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-54.txt"
+    },
+    {
+      "unitId": "chapter-55",
+      "label": "Chapter 55",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-55.txt"
+    },
+    {
+      "unitId": "chapter-56",
+      "label": "Chapter 56",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-56.txt"
+    },
+    {
+      "unitId": "chapter-57",
+      "label": "Chapter 57",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-57.txt"
+    },
+    {
+      "unitId": "chapter-58",
+      "label": "Chapter 58",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-58.txt"
+    },
+    {
+      "unitId": "chapter-59",
+      "label": "Chapter 59",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-59.txt"
+    },
+    {
+      "unitId": "chapter-60",
+      "label": "Chapter 60",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-60.txt"
+    },
+    {
+      "unitId": "chapter-61",
+      "label": "Chapter 61",
+      "pacing": "medium-light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/pride_and_prejudice/chapter-61.txt"
+    }
+  ]
+}

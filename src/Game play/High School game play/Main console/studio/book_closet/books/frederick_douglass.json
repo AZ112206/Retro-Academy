@@ -1,0 +1,212 @@
+{
+  "id": "frederick_douglass",
+  "title": "Narrative of the Life of Frederick Douglass",
+  "author": "Frederick Douglass",
+  "year": 1845,
+  "grade": 11,
+  "type": "nonfiction",
+  "weight": "light",
+  "totalCopies": 30,
+  "publicDomainNote": "U.S. Public Domain — 1845, well before 1930",
+  "overview": "The autobiography of Frederick Douglass, detailing his life as a slave and his journey to freedom.",
+  "units": [
+    {
+      "unitId": "chapter-1",
+      "label": "Chapter 1",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/frederick_douglass/chapter-1.txt"
+    },
+    {
+      "unitId": "chapter-2",
+      "label": "Chapter 2",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/frederick_douglass/chapter-2.txt"
+    },
+    {
+      "unitId": "chapter-3",
+      "label": "Chapter 3",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/frederick_douglass/chapter-3.txt"
+    },
+    {
+      "unitId": "chapter-4",
+      "label": "Chapter 4",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/frederick_douglass/chapter-4.txt"
+    },
+    {
+      "unitId": "chapter-5",
+      "label": "Chapter 5",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/frederick_douglass/chapter-5.txt"
+    },
+    {
+      "unitId": "chapter-6",
+      "label": "Chapter 6",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/frederick_douglass/chapter-6.txt"
+    },
+    {
+      "unitId": "chapter-7",
+      "label": "Chapter 7",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/frederick_douglass/chapter-7.txt"
+    },
+    {
+      "unitId": "chapter-8",
+      "label": "Chapter 8",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/frederick_douglass/chapter-8.txt"
+    },
+    {
+      "unitId": "chapter-9",
+      "label": "Chapter 9",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/frederick_douglass/chapter-9.txt"
+    },
+    {
+      "unitId": "chapter-10",
+      "label": "Chapter 10",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/frederick_douglass/chapter-10.txt"
+    },
+    {
+      "unitId": "chapter-11",
+      "label": "Chapter 11",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [
+        "literature",
+        "analysis",
+        "theme",
+        "character",
+        "narrative",
+        "context"
+      ],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/frederick_douglass/chapter-11.txt"
+    }
+  ]
+}
