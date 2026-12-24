@@ -290,6 +290,8 @@ function cleanText(value, max = 240) {
 
 function questionPrefix(subject) {
   const clean = String(subject || 'phys').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (clean.startsWith('bio')) return 'bio';
+  if (clean.startsWith('phys')) return 'phys';
   return clean.slice(0, 4) || 'phys';
 }
 

@@ -8,6 +8,9 @@ import physicsTextbook from '../src/Game play/High School game play/Main console
 import standardTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/physics/standard/textbook.json' with { type: 'json' };
 import advancedTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/physics/advanced/textbook.json' with { type: 'json' };
 import legacyHonorsTextbook from '../scripts/physics-books/legacy-honors.json' with { type: 'json' };
+import bioStandardTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/biology/standard/textbook.json' with { type: 'json' };
+import bioHonorsTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/biology/honors/textbook.json' with { type: 'json' };
+import bioAdvancedTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/biology/advanced/textbook.json' with { type: 'json' };
 import {
   listTextbookCourses, getTextbookCourse, flattenSections, countChapters
 } from '../src/Game play/High School game play/Main console/studio/textbooks/index.js';
@@ -1090,7 +1093,7 @@ await test('prompts: CHAT, PLAN, and ACT keep the teacher-prep persona and ban t
 });
 
 await test('physics tracks: registry registers Standard, Honors, and Advanced with shared figures', () => {
-  const courses = listTextbookCourses();
+  const courses = listTextbookCourses().filter((course) => course.subject === 'physics');
   assert.deepEqual(courses.map((course) => course.courseId), ['physics-standard', 'physics-honors', 'physics-advanced']);
   assert.deepEqual(courses.map((course) => course.label), ['Physics [Standard]', 'Physics [Honors]', 'Physics [Advanced]']);
   assert.equal(courses[0].textbook, standardTextbook);
@@ -1124,7 +1127,7 @@ await test('physics tracks: every section meets its workedExamples and practiceP
     honors: { track: 'honors', facts: [4, 4], formulas: [2, 3], vocab: [4, 4], examples: [1, 2], problems: [3, 4], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
     advanced: { track: 'advanced', facts: [4, 5], formulas: [3, 3], vocab: [4, 5], examples: [2, 2], problems: [4, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'frq'] }
   };
-  const courses = Object.fromEntries(listTextbookCourses().map((course) => [course.courseId.replace('physics-', ''), course]));
+  const courses = Object.fromEntries(listTextbookCourses().filter((course) => course.subject === 'physics').map((course) => [course.courseId.replace('physics-', ''), course]));
   const frqCategories = new Set();
   for (const [track, spec] of Object.entries(specs)) {
     const rows = flattenSections(courses[track]);
@@ -1201,6 +1204,101 @@ await test('prompts: ACT passes 2–3 real section practice problems as track st
   assert.ok(advancedPrompt.includes('Track: advanced'));
   assert.ok(advancedPrompt.includes('frq'));
   assert.ok(advancedPrompt.split('\n').filter((line) => line.startsWith('- [')).length <= 3);
+});
+
+await test('biology tracks: registry registers Standard, Honors, and Advanced with shared figures', () => {
+  const courses = listTextbookCourses().filter((course) => course.subject === 'biology');
+  assert.deepEqual(courses.map((course) => course.courseId), ['biology-standard', 'biology-honors', 'biology-advanced']);
+  assert.deepEqual(courses.map((course) => course.label), ['Biology [Standard]', 'Biology [Honors]', 'Biology [Advanced]']);
+  assert.equal(courses[0].textbook, bioStandardTextbook);
+  assert.equal(courses[1].textbook, bioHonorsTextbook);
+  assert.equal(courses[2].textbook, bioAdvancedTextbook);
+  assert.equal(courses[0].figures, courses[1].figures, 'all tracks share science/biology/figures.js');
+  assert.equal(courses[1].figures, courses[2].figures);
+  assert.equal(typeof courses[0].renderFigure, 'function');
+  assert.equal(courses[0].renderFigure('dna-double-helix'), courses[2].renderFigure('dna-double-helix'));
+  assert.deepEqual(courses.map((course) => course.textbook.track), ['standard', 'honors', 'advanced']);
+  assert.deepEqual(courses.map((course) => countChapters(course)), [14, 20, 18]);
+  assert.equal(getTextbookCourse('biology', 'biology-honors').textbook, bioHonorsTextbook);
+  assert.deepEqual(Object.keys(courses[0].figures), ['plant-vs-animal-cell', 'cell-membrane-bilayer', 'mitosis-stages', 'dna-double-helix', 'punnett-square-monohybrid', 'energy-pyramid', 'enzyme-activation-energy', 'cladogram-basic']);
+});
+
+await test('biology tracks: every chapter title matches the required list', () => {
+  const expected = {
+    standard: ['What Is Biology? & The Scientific Method', 'Chemistry of Life (Water, Carbs, Lipids, Proteins, Nucleic Acids)', 'Cell Structure & Organelles', 'Cell Transport (Diffusion, Osmosis, Active Transport)', 'Photosynthesis & Cellular Respiration (Basics)', 'Cell Division (Mitosis)', 'Meiosis & Reproduction', 'DNA, RNA & Making Proteins (Overview)', 'Mendelian Genetics & Punnett Squares', 'Evolution & Natural Selection', 'Classification & The Diversity of Life', 'Ecology, Food Webs & Energy Flow', 'Ecosystems, Biomes & Human Impact', 'Human Body Systems Overview (Homeostasis)'],
+    honors: ['Nature of Science, Lab Design & Characteristics of Life', 'Water, pH & Macromolecules', 'Enzymes & Biochemical Reactions', 'Cell Theory, Prokaryotes & Eukaryotes', 'Plasma Membrane & Cellular Transport', 'Photosynthesis (Light Reactions & Calvin Cycle)', 'Cellular Respiration & Fermentation', 'Cell Cycle, Mitosis & Cancer Regulation', 'Meiosis & Genetic Variation', 'DNA Structure, Replication & Chromosomes', 'Transcription, Translation & Mutations', 'Mendelian & Non-Mendelian Genetics (Dihybrid, Codominance, Sex-Linked)', 'Biotechnology, PCR & Genetic Engineering', 'Evidence for Evolution & Natural Selection', 'Speciation, Genetic Drift & Classification (Cladograms)', 'Populations, Carrying Capacity & Symbiosis', 'Energy Flow, Biogeochemical Cycles & Ecosystems', 'Biodiversity, Biomes & Conservation', 'Microorganisms, Viruses & Immunology', 'Human Body Systems & Feedback Loops (Homeostasis)'],
+    advanced: ['Experimental Design, Controls & Chi-Square Analysis', 'Chemistry of Life & Properties of Water', 'Macromolecules & Enzyme Kinetics', 'Cell Structure, Compartmentalization & Surface-Area-to-Volume Ratio', 'Membrane Transport & Water Potential', 'Cell Communication & Signal Transduction Pathways', 'Cellular Energetics: Photosynthesis & Chemiosmosis', 'Cellular Energetics: Cellular Respiration & Metabolic Regulation', 'Cell Cycle Checkpoints, Mitosis & Apoptosis', 'Meiosis, Crossing Over & Chromosomal Inheritance', 'Molecular Genetics: DNA Replication & Proofreading', 'Gene Expression, Operons & Epigenetics', 'Biotechnology, Gel Electrophoresis & CRISPR', 'Natural Selection, Speciation & Evolutionary Mechanisms', 'Population Genetics & Hardy-Weinberg Equilibrium', 'Phylogeny, Cladistics & Origins of Life', 'Ecology, Trophic Dynamics & Population Growth Models', 'Immunity, Homeostasis & Complex Biological Systems']
+  };
+  const textbooks = { standard: bioStandardTextbook, honors: bioHonorsTextbook, advanced: bioAdvancedTextbook };
+  for (const [track, textbook] of Object.entries(textbooks)) {
+    const titles = textbook.units.flatMap((unit) => unit.chapters.map((chapter) => chapter.title));
+    assert.deepEqual(titles, expected[track], `${track} chapter list must match exactly`);
+  }
+  assert.equal(bioHonorsTextbook.units.length, 6, 'honors has 6 units');
+});
+
+await test('biology tracks: every section meets its workedExamples and practiceProblems quotas', () => {
+  const specs = {
+    standard: { facts: [3, 4], formulas: [1, 2], vocab: [3, 4], examples: [1, 1], problems: [2, 3], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
+    honors: { facts: [4, 4], formulas: [2, 2], vocab: [4, 4], examples: [1, 2], problems: [3, 4], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
+    advanced: { facts: [4, 5], formulas: [2, 3], vocab: [4, 5], examples: [2, 2], problems: [4, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'frq'] }
+  };
+  const courses = Object.fromEntries(listTextbookCourses().filter((course) => course.subject === 'biology').map((course) => [course.courseId.replace('biology-', ''), course]));
+  const frqCategories = new Set();
+  for (const [track, spec] of Object.entries(specs)) {
+    const rows = flattenSections(courses[track]);
+    assert.equal(rows.length, { standard: 28, honors: 40, advanced: 36 }[track]);
+    for (const { section } of rows) {
+      const where = `${track} ${section.id}`;
+      const checkRange = (value, [min, max], label) => {
+        assert.ok(value >= min && value <= max, `${where} ${label} ${value} not in ${min}..${max}`);
+      };
+      checkRange(section.keyFacts.length, spec.facts, 'keyFacts');
+      checkRange(section.formulas.length, spec.formulas, 'formulas');
+      checkRange(section.vocab.length, spec.vocab, 'vocab');
+      checkRange((section.workedExamples || []).length, spec.examples, 'workedExamples');
+      checkRange((section.practiceProblems || []).length, spec.problems, 'practiceProblems');
+      for (const example of section.workedExamples || []) {
+        assert.match(example.id, new RegExp(`^ex-bio-${track}-\\d+-\\d+-\\d+$`), `${where} example id`);
+        assert.ok(example.title && example.prompt && example.answer, `${where} example fields`);
+        assert.ok(Array.isArray(example.steps) && example.steps.length >= 2, `${where} example steps`);
+      }
+      const types = new Set();
+      for (const problem of section.practiceProblems || []) {
+        assert.match(problem.id, new RegExp(`^pp-bio-${track}-\\d+-\\d+-\\d+$`), `${where} practice id`);
+        assert.ok(spec.allowedTypes.includes(problem.type), `${where} type ${problem.type}`);
+        assert.ok(spec.allowedDiff.includes(problem.difficulty), `${where} difficulty ${problem.difficulty}`);
+        assert.ok(problem.prompt && problem.answer && problem.solution, `${where} problem fields`);
+        types.add(problem.type);
+        if (problem.type === 'multiple_choice') {
+          assert.equal(problem.choices.length, 4, `${where} MC choices`);
+          assert.match(problem.answer, /^[A-D]\)/, `${where} MC answer`);
+          assert.ok(problem.choices.includes(problem.answer), `${where} MC answer in choices`);
+        } else {
+          assert.equal('choices' in problem, false, `${where} non-MC omits choices`);
+        }
+        if (problem.type === 'frq') {
+          const match = problem.prompt.match(/FRQ — ([^:]+):/);
+          assert.ok(match, `${where} FRQ label`);
+          frqCategories.add(match[1]);
+        }
+      }
+      for (const required of spec.requiredTypes) {
+        assert.ok(types.has(required), `${where} missing problem type ${required}`);
+      }
+    }
+  }
+  assert.deepEqual([...frqCategories].sort(), ['Conceptual Analysis', 'Data Analysis', 'Experimental Design']);
+});
+
+await test('biology tracks: ACT prompt uses biology rigor and real practice problems', () => {
+  const section = findTextbookSectionById(bioHonorsTextbook, 'sec-6-1');
+  const prompt = buildQuestionsPrompt({ query: 'make 2 quiz questions', section, count: 2, subject: 'biology', textbook: bioHonorsTextbook });
+  assert.ok(prompt.includes('Subject: biology'));
+  assert.ok(prompt.includes('Track: honors'));
+  assert.ok(prompt.includes('Real practice problems from this section'));
+  assert.ok(prompt.includes('AP Biology'));
+  assert.ok(prompt.includes('q-bio-sec-6-1-'));
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

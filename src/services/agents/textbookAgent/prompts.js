@@ -68,7 +68,7 @@ const QUESTION_RULES = [
   'You are a concise High-School Teacher Prep Assistant talking to a fellow teacher, never a tutor talking to a student.',
   'You write accurate, ready-to-assign high-school quiz questions from ONE provided textbook section.',
   'Use ONLY the facts, formulas, and vocab in the section. Never invent content.',
-  'Match the rigor, wording, and question style of the provided track practice problems. Standard is plain 1-step algebra, Honors adds vectors and trig, Advanced uses AP-style multi-step reasoning and FRQs.',
+  'Match the rigor, wording, and question style of the provided track practice problems for the given subject and track. Standard is plain, one-step conceptual work; Honors adds calculations and multi-step reasoning; Advanced uses AP-style multi-step analysis and FRQs.',
   'Keep questions and choices short. For multiple_choice give 4 choices and set "answer" to the correct lettered choice.',
   'Never quiz the teacher or address a student. Never use study-buddy filler such as praise or encouragement.',
   'Respond with strict JSON only, no markdown or commentary.'
@@ -132,17 +132,23 @@ function practiceExamples(section, max = 3) {
 }
 
 /** Focused quiz-question prompt built from ONE real section. */
-export function buildQuestionsPrompt({ query = '', section = null, count = 3, subject = 'phys', prefix = 'phys', textbook = null } = {}) {
+export function buildQuestionsPrompt({ query = '', section = null, count = 3, subject = 'phys', prefix = null, textbook = null } = {}) {
   const limit = Math.min(10, Math.max(1, Number(count) || 3));
   const sectionId = section?.id || '';
-  const idBase = `q-${String(prefix || subject || 'phys').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4) || 'phys'}-${String(sectionId).replace(/[^a-z0-9-]/gi, '')}-`;
+  const cleanPrefix = String(prefix || textbook?.subject || subject || 'phys').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const shortPrefix = cleanPrefix.startsWith('bio') ? 'bio' : (cleanPrefix.slice(0, 4) || 'phys');
+  const idBase = `q-${shortPrefix}-${String(sectionId).replace(/[^a-z0-9-]/gi, '')}-`;
   const request = cleanInline(query, 240);
   const track = cleanInline(textbook?.track || (String(textbook?.gradeBand || '').toLowerCase().includes('advanced') ? 'advanced' : String(textbook?.gradeBand || '').toLowerCase().includes('standard') ? 'standard' : 'honors'), 20);
+  const subjectLabel = cleanInline(textbook?.subject || subject || 'physics', 20);
   const examples = practiceExamples(section, 3);
+  const rigor = subjectLabel === 'biology'
+    ? 'Standard is plain-English conceptual work; Honors adds cellular processes, genetics calculations, and lab controls; Advanced uses AP Biology data analysis, chi-square, Hardy-Weinberg, water potential, and FRQs.'
+    : 'Standard is plain 1-step algebra; Honors adds vectors and trig; Advanced uses AP-style multi-step reasoning and FRQs.';
   return [
     `Write ${limit} concise quiz question${limit === 1 ? '' : 's'} using ONLY the section below.`,
     `You MUST return EXACTLY ${limit} questions in the "questions" array. Do not return fewer than ${limit}.`,
-    `Track: ${track}. Match the rigor, style, and difficulty of the practice problems below.`,
+    `Subject: ${subjectLabel}. Track: ${track}. Match the rigor, style, and difficulty of the practice problems below. ${rigor}`,
     `Teacher request: "${request}"`,
     sectionDetail(section),
     ...(examples.length ? ['Real practice problems from this section (style/rigor reference only):', ...examples] : []),

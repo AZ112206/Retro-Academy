@@ -244,7 +244,7 @@ function topUpQuestions(questions, { section, textbook, count, subject }) {
     if (!key || prompts.has(key)) continue;
     prompts.add(key);
     const safeSection = String(section.id).replace(/[^a-z0-9-]/gi, '');
-    out.push({ ...question, id: `q-${String(subject || 'phys').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4) || 'phys'}-${safeSection}-f${out.length + 1}` });
+    out.push({ ...question, id: `q-${String(subject || 'phys').toLowerCase().replace(/[^a-z0-9]/g, '').startsWith('bio') ? 'bio' : String(subject || 'phys').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4) || 'phys'}-${safeSection}-f${out.length + 1}` });
   }
   return out.slice(0, count);
 }
