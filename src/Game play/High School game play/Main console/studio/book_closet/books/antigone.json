@@ -1,0 +1,98 @@
+{
+  "id": "antigone",
+  "title": "Antigone",
+  "author": "Sophocles",
+  "year": 441,
+  "grade": 10,
+  "type": "play",
+  "weight": "light",
+  "totalCopies": 30,
+  "publicDomainNote": "U.S. Public Domain — Greek tragedy, well before 1930",
+  "overview": "The tragedy of Antigone, who defies the state's edict to give her brother a proper burial, exploring conflicts between individual conscience and state law.",
+  "units": [
+    {
+      "unitId": "prologue-parodos",
+      "label": "Prologue & Parodos",
+      "pacing": "light",
+      "summary": "Antigone and her sister Ismene learn of their brother's death and Creon's edict forbidding burial. The Chorus (Theban elders) enters singing the parodos.",
+      "keyCharacters": ["Antigone", "Ismene", "Creon", "Chorus"],
+      "keyQuotes": [
+        {"text": "But I who have no share in this kind of transgression — am I to rule that share? No, surely not.", "speaker": "Antigone"},
+        {"text": "Zeus many things has made, and there are wonders beyond number; but nothing more wonderful than man.", "speaker": "Chorus"}
+      ],
+      "vocab": [
+        {"word": "transgression", "definition": "an act that violates moral or divine law"},
+        {"word": "edict", "definition": "an official command or proclamation issued by a sovereign or public authority"},
+        {"word": "defy", "definition": "to resist or disobey openly"},
+        {"word": "solemn", "definition": "formal, serious, and dignified"},
+        {"word": "lament", "definition": "to express grief or sorrow"},
+        {"word": "scribe", "definition": "a person who writes or copies documents"}
+      ],
+      "suggestedHomework": "Write a short paragraph arguing whether Antigone or Creon has the stronger moral position.",
+      "textFile": "/book_closet/texts/antigone/prologue-parodos.txt"
+    },
+    {
+      "unitId": "scene-1-2",
+      "label": "Scene 1–2",
+      "pacing": "light",
+      "summary": "Antigone buries her brother secretly. Creon discovers the burial and sentences the guard who reported it to death, then orders Antigone entombed alive.",
+      "keyCharacters": ["Antigone", "Creon", "Guard", "Ismene"],
+      "keyQuotes": [
+        {"text": "I had not thought that your edict had force enough that it overrides the unwritten and unfailing laws of God.", "speaker": "Antigone"},
+        {"text": "Who knows if the gods from on high look with favour on these rites or whether in their eyes such things are a sin.", "speaker": "Guard"}
+      ],
+      "vocab": [
+        {"word": "entombed", "definition": "placed in a tomb, especially while still alive"},
+        {"word": "disobey", "definition": "to act contrary to what one has been instructed not to do"},
+        {"word": "sentence", "definition": "to declare the punishment for a crime or offense"},
+        {"word": "secretly", "definition": "done in secret; not openly"},
+        {"word": "power", "definition": "the ability to influence or control people, events, or outcomes"},
+        {"word": "guilt", "definition": "the state of having committed an offense"}
+      ],
+      "suggestedHomework": "Create a character map showing Antigone's motivations and Creon's fears.",
+      "textFile": "/book_closet/texts/antigone/scene-1-2.txt"
+    },
+    {
+      "unitId": "scene-3-4",
+      "label": "Scene 3–4",
+      "pacing": "light",
+      "summary": "Ismene tries to share Antigone's fate but is refused. Antigone is led away to be entombed. Haemon (Creon's son) pleads for her life but is rejected.",
+      "keyCharacters": ["Antigone", "Ismene", "Haemon", "Creon"],
+      "keyQuotes": [
+        {"text": "I have been rash; I have lived only for myself.", "speaker": "Haemon"},
+        {"text": "She shall not die so — her wedding shall be her funeral.", "speaker": "Creon"}
+      ],
+      "vocab": [
+        {"word": "rash", "definition": "done without thinking carefully of the consequences"},
+        {"word": "motivation", "definition": "the reason or motive for acting or behaving in a certain way"},
+        {"word": "plead", "definition": "to ask for something earnestly or urgently"},
+        {"word": "rejected", "definition": "denied; refused to accept"},
+        {"word": "entombment", "definition": "the act of placing someone in a tomb"},
+        {"word": "fate", "definition": "the development of events beyond a person's control"}
+      ],
+      "suggestedHomework": "Role-play a dialogue between Haemon and Creon arguing about Antigone's punishment.",
+      "textFile": "/book_closet/texts/antigone/scene-3-4.txt"
+    },
+    {
+      "unitId": "scene-5-exodos",
+      "label": "Scene 5 & Exodos",
+      "pacing": "light",
+      "summary": "The Chorus sings of the tragedy's lessons. Antigone dies entombed. Eurydice (Creon's wife) takes her own life. Creon realizes his hubris has destroyed his family.",
+      "keyCharacters": ["Antigone", "Creon", "Chorus", "Eurydice", "Haemon"],
+      "keyQuotes": [
+        {"text": "The inflexible heart breaks first, the toughest iron first goes cold.", "speaker": "Chorus"},
+        {"text": "I am punished beyond any other.", "speaker": "Creon"}
+      ],
+      "vocab": [
+        {"word": "hubris", "definition": "excessive pride or self-confidence"},
+        {"word": "inflexible", "definition": "impossible to bend or change"},
+        {"word": "cold", "definition": "without warmth or feeling"},
+        {"word": "punished", "definition": "suffered penalty for an offense"},
+        {"word": "family", "definition": "a group related by blood or marriage"},
+        {"word": "lesson", "definition": "something learned from experience"}
+      ],
+      "suggestedHomework": "Reflect: What does the play teach about the relationship between individual and state?",
+      "textFile": "/book_closet/texts/antigone/scene-5-exodos.txt"
+    }
+  ]
+}

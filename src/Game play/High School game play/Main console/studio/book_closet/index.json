@@ -57,7 +57,7 @@
       "type": "play",
       "weight": "light",
       "totalCopies": 30,
-      "status": "stub",
+      "status": "ready",
       "file": "book_closet/books/antigone.json"
     },
     {
@@ -69,7 +69,7 @@
       "type": "play",
       "weight": "medium-light",
       "totalCopies": 30,
-      "status": "stub",
+      "status": "ready",
       "file": "book_closet/books/macbeth.json"
     },
     {
@@ -81,7 +81,7 @@
       "type": "novel",
       "weight": "medium-heavy",
       "totalCopies": 30,
-      "status": "stub",
+      "status": "ready",
       "file": "book_closet/books/frankenstein.json"
     },
     {
@@ -93,7 +93,7 @@
       "type": "novel",
       "weight": "heavy",
       "totalCopies": 30,
-      "status": "stub",
+      "status": "ready",
       "file": "book_closet/books/great_expectations.json"
     },
     {

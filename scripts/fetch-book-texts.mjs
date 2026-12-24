@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // scripts/fetch-book-texts.mjs
-// Fetches verified Project Gutenberg plain-text editions for the 4 Grade 9
-// Book Closet books, strips the Gutenberg license header/footer, splits each
-// into unit-level text files matching book_closet/books/<book_id>.json, and
-// writes clean .txt files to public/book_closet/texts/<book_id>/<unit_id>.txt.
+// Fetches verified Project Gutenberg plain-text editions for the Book Closet
+// books (Grade 9 + Grade 10), strips the Gutenberg license header/footer,
+// splits each into unit-level text files matching book_closet/books/<book_id>.json,
+// and writes clean .txt files to public/book_closet/texts/<book_id>/<unit_id>.txt.
 //
 // Usage: node scripts/fetch-book-texts.mjs
 
@@ -23,7 +23,11 @@ const SOURCES = {
   poe_raven: 'https://www.gutenberg.org/cache/epub/1065/pg1065.txt',
   odyssey: 'https://www.gutenberg.org/cache/epub/1727/pg1727.txt',
   romeo_juliet: 'https://www.gutenberg.org/cache/epub/1513/pg1513.txt',
-  jekyll_hyde: 'https://www.gutenberg.org/cache/epub/43/pg43.txt'
+  jekyll_hyde: 'https://www.gutenberg.org/cache/epub/43/pg43.txt',
+  sophocles: 'https://www.gutenberg.org/cache/epub/31/pg31.txt',
+  macbeth: 'https://www.gutenberg.org/cache/epub/1533/pg1533.txt',
+  frankenstein: 'https://www.gutenberg.org/cache/epub/84/pg84.txt',
+  great_expectations: 'https://www.gutenberg.org/cache/epub/1400/pg1400.txt'
 };
 
 async function fetchText(url) {
@@ -42,29 +46,6 @@ function stripGutenberg(raw) {
   if (startMatch) text = text.slice(startMatch.index + startMatch[0].length);
   if (endMatch) text = text.slice(0, text.indexOf(endMatch[0]));
   return text.trim() + '\n';
-}
-
-function splitByMarker(text, markerRegex) {
-  const lines = text.split('\n');
-  const sections = [];
-  let currentKey = null;
-  let currentBody = [];
-  for (const line of lines) {
-    const m = line.match(markerRegex);
-    if (m) {
-      if (currentKey !== null) {
-        sections.push({ key: currentKey, body: currentBody.join('\n').trim() });
-      }
-      currentKey = (m[1] || m[0]).trim();
-      currentBody = [];
-    } else if (currentKey !== null) {
-      currentBody.push(line);
-    }
-  }
-  if (currentKey !== null) {
-    sections.push({ key: currentKey, body: currentBody.join('\n').trim() });
-  }
-  return sections;
 }
 
 function norm(s) {
@@ -88,20 +69,15 @@ async function processPoe() {
   console.log('\n=== Poe ===');
   const bookId = 'edgar_allan_poe_stories';
 
-  // Cask of Amontillado
   const caskRaw = await fetchText(SOURCES.poe_cask);
   await writeUnit(bookId, 'cask-amontillado', stripGutenberg(caskRaw));
 
-  // The Raven
   const ravenRaw = await fetchText(SOURCES.poe_raven);
   await writeUnit(bookId, 'the-raven', stripGutenberg(ravenRaw));
 
-  // Tell-Tale Heart: extract from Volume 2 (stripped text)
   const vol2Raw = await fetchText(SOURCES.poe_volume2);
   const vol2Text = stripGutenberg(vol2Raw);
   const vol2Lines = vol2Text.split('\n');
-  // Find start line "THE TELL-TALE HEART." and end at "BERENICE"
-  // Find the LAST occurrence (body, not TOC)
   let startIdx = -1;
   for (let i = 0; i < vol2Lines.length; i++) {
     if (norm(vol2Lines[i]) === "THE TELL-TALE HEART.") startIdx = i;
@@ -118,55 +94,122 @@ async function processPoe() {
   await writeUnit(bookId, 'tell-tale-heart', slice + '\n');
 }
 
-// ---------- Odyssey ----------
+// ---------- Odyssey (individual books) ----------
 async function processOdyssey() {
   console.log('\n=== Odyssey ===');
   const bookId = 'the_odyssey';
   const raw = await fetchText(SOURCES.odyssey);
   const text = stripGutenberg(raw);
+  const lines = text.split('\n');
 
-  const sections = splitByMarker(text, /^BOOK ([IVXLCDM]+)\s*$/m);
-  const byRoman = new Map(sections.map((s) => [s.key.trim(), s.body]));
+  // Find "BOOK [Roman]" markers (last occurrence to skip TOC)
+  const markers = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].trim().match(/^BOOK ([IVXLCDM]+)$/);
+    if (m) markers.push({ index: i, roman: m[1] });
+  }
+  // Keep last occurrence of each book number
+  const lastByRoman = new Map();
+  for (const m of markers) {
+    lastByRoman.set(m.roman, m);
+  }
+  const uniqueBooks = Array.from(lastByRoman.values()).sort((a, b) => a.index - b.index);
 
-  const groups = [
-    { unitId: 'telemachy', romans: ['I','II','III','IV'] },
-    { unitId: 'lotus-cyclops', romans: ['V','VI','VII','VIII','IX','X'] },
-    { unitId: 'circe-underworld', romans: ['X','XI','XII'] },
-    { unitId: 'sirens-scylla', romans: ['XII','XIII','XIV','XV','XVI'] },
-    { unitId: 'return-ithaca', romans: ['XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV'] }
-  ];
+  // Convert roman to number
+  function romanToNum(r) {
+    const map = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+    let total = 0, prev = 0;
+    for (let i = r.length - 1; i >= 0; i--) {
+      const v = map[r[i]] || 0;
+      if (v < prev) total -= v; else total += v;
+      prev = v;
+    }
+    return total;
+  }
 
-  for (const g of groups) {
-    const bodies = g.romans
-      .map((r) => byRoman.get(r))
-      .filter(Boolean)
-      .map((b, i) => `BOOK ${g.romans[i]}\n\n${b}`);
-    await writeUnit(bookId, g.unitId, bodies.join('\n\n\n') + '\n');
+  for (let i = 0; i < uniqueBooks.length; i++) {
+    const cur = uniqueBooks[i];
+    const next = uniqueBooks[i + 1];
+    const endIdx = next ? next.index : lines.length;
+    const body = lines.slice(cur.index, endIdx).join('\n').trim();
+    const num = romanToNum(cur.roman);
+    await writeUnit(bookId, `book-${num}`, body + '\n');
   }
 }
 
-// ---------- Romeo and Juliet ----------
+// ---------- Romeo and Juliet (individual scenes) ----------
 async function processRomeoJuliet() {
   console.log('\n=== Romeo and Juliet ===');
   const bookId = 'romeo_and_juliet';
   const raw = await fetchText(SOURCES.romeo_juliet);
   const text = stripGutenberg(raw);
+  const lines = text.split('\n');
 
-  const sections = splitByMarker(text, /^ACT (I{1,3}V?I{0,3}|V|X{0,2}I{0,3})\s*$/m);
-  const byAct = new Map(sections.map((s) => [s.key.trim(), s.body]));
+  // Find ACT and SCENE markers (last occurrence to skip TOC)
+  const actMarkers = [];
+  const sceneMarkers = [];
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].trim();
+    const actM = t.match(/^ACT ([IVXLCDM]+)$/);
+    if (actM) { actMarkers.push({ index: i, roman: actM[1] }); continue; }
+    const sceneM = t.match(/^SCENE ([IVXLCDM]+)\./);
+    if (sceneM) { sceneMarkers.push({ index: i, roman: sceneM[1] }); }
+  }
 
-  const actMap = { 'act-1': 'I', 'act-2': 'II', 'act-3': 'III', 'act-4': 'IV', 'act-5': 'V' };
-  for (const [unitId, roman] of Object.entries(actMap)) {
-    const body = byAct.get(roman);
-    if (body) {
-      await writeUnit(bookId, unitId, `ACT ${roman}\n\n${body}\n`);
-    } else {
-      console.warn(`  Act ${roman} not found`);
+  // Keep last occurrence of each scene marker (body, not TOC)
+  // We need to track which act each scene belongs to
+  // First, determine act boundaries
+  const lastActMarkers = new Map();
+  for (const m of actMarkers) lastActMarkers.set(m.roman, m);
+  const uniqueActs = Array.from(lastActMarkers.values()).sort((a, b) => a.index - b.index);
+
+  // For scenes, keep last occurrence of each (index, act) combo
+  // Actually, scenes repeat roman numerals across acts (Scene I in each act)
+  // So we need to track by (act, scene) position
+  // Strategy: iterate through lines, track current act, collect scene positions
+  let currentAct = null;
+  const scenes = []; // { actNum, sceneNum, index }
+  const actNumMap = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
+  const romanToNum = (r) => {
+    const map = { I: 1, V: 5, X: 10, L: 50 };
+    let total = 0, prev = 0;
+    for (let i = r.length - 1; i >= 0; i--) {
+      const v = map[r[i]] || 0;
+      if (v < prev) total -= v; else total += v;
+      prev = v;
     }
+    return total;
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].trim();
+    const actM = t.match(/^ACT ([IVXLCDM]+)$/);
+    if (actM) { currentAct = romanToNum(actM[1]); continue; }
+    const sceneM = t.match(/^SCENE ([IVXLCDM]+)\./);
+    if (sceneM && currentAct !== null) {
+      // Only take body occurrences (after TOC). We'll filter later.
+      scenes.push({ actNum: currentAct, sceneNum: romanToNum(sceneM[1]), index: i, line: t });
+    }
+  }
+
+  // Remove TOC duplicates: keep last occurrence of each (act, scene) combo
+  const lastByScene = new Map();
+  for (const s of scenes) {
+    lastByScene.set(`${s.actNum}-${s.sceneNum}`, s);
+  }
+  const uniqueScenes = Array.from(lastByScene.values()).sort((a, b) => a.index - b.index);
+
+  for (let i = 0; i < uniqueScenes.length; i++) {
+    const cur = uniqueScenes[i];
+    const next = uniqueScenes[i + 1];
+    const endIdx = next ? next.index : lines.length;
+    const body = lines.slice(cur.index, endIdx).join('\n').trim();
+    const unitId = `act-${cur.actNum}-scene-${cur.sceneNum}`;
+    await writeUnit(bookId, unitId, body + '\n');
   }
 }
 
-// ---------- Jekyll and Hyde ----------
+// ---------- Jekyll and Hyde (individual chapters) ----------
 async function processJekyllHyde() {
   console.log('\n=== Jekyll and Hyde ===');
   const bookId = 'jekyll_and_hyde';
@@ -188,8 +231,6 @@ async function processJekyllHyde() {
   ];
   const normTitles = chapterTitles.map(norm);
 
-  // Find positions of each chapter title in the body.
-  // The TOC at the top lists all titles, so we take the LAST occurrence of each.
   const positions = [];
   for (let i = 0; i < lines.length; i++) {
     const t = norm(lines[i]);
@@ -198,31 +239,193 @@ async function processJekyllHyde() {
       positions.push({ index: i, title: chapterTitles[idx] });
     }
   }
-  // Keep the last occurrence of each title (body, not TOC)
   const lastByTitle = new Map();
   for (const p of positions) {
     lastByTitle.set(p.title, p);
   }
   const uniquePositions = Array.from(lastByTitle.values()).sort((a, b) => a.index - b.index);
 
-  const units = [
-    { unitId: 'ch-1-3', chapters: ['STORY OF THE DOOR', 'SEARCH FOR MR. HYDE', "DR. JEKYLL WAS QUITE AT EASE"] },
-    { unitId: 'ch-4-5', chapters: ['THE CAREW MURDER CASE', 'INCIDENT OF THE LETTER'] },
-    { unitId: 'ch-6-8', chapters: ['INCIDENT OF DR. LANYON', 'INCIDENT AT THE WINDOW', 'THE LAST NIGHT'] },
-    { unitId: 'ch-9-10', chapters: ["DR. LANYON'S NARRATIVE", 'HENRY JEKYLL\u2019S FULL STATEMENT OF THE CASE'] }
-  ];
+  for (let i = 0; i < uniquePositions.length; i++) {
+    const cur = uniquePositions[i];
+    const next = uniquePositions[i + 1];
+    const endIdx = next ? next.index : lines.length;
+    const body = lines.slice(cur.index, endIdx).join('\n').trim();
+    const chapterNum = i + 1;
+    await writeUnit(bookId, `chapter-${chapterNum}`, body + '\n');
+  }
+}
 
-  for (const u of units) {
-    const chapterBodies = [];
-    for (const chTitle of u.chapters) {
-      const pos = uniquePositions.find((p) => norm(p.title) === norm(chTitle));
-      if (!pos) { console.warn(`  Chapter not found: ${chTitle}`); continue; }
-      const nextPos = uniquePositions.find((p) => p.index > pos.index);
-      const endIdx = nextPos ? nextPos.index : lines.length;
-      const body = lines.slice(pos.index, endIdx).join('\n').trim();
-      chapterBodies.push(body);
+// ---------- Antigone (keep as scenes) ----------
+async function processAntigone() {
+  console.log('\n=== Antigone ===');
+  const bookId = 'antigone';
+  const raw = await fetchText(SOURCES.sophocles);
+  const text = stripGutenberg(raw);
+  const lines = text.split('\n');
+
+  let dramatisCount = 0;
+  let antigoneStart = -1;
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].trim() === 'DRAMATIS PERSONAE') {
+      dramatisCount++;
+      if (dramatisCount === 3) {
+        for (let j = i + 1; j < lines.length; j++) {
+          if (lines[j].trim() === 'ANTIGONE') { antigoneStart = j; break; }
+        }
+        break;
+      }
     }
-    await writeUnit(bookId, u.unitId, chapterBodies.join('\n\n\n') + '\n');
+  }
+  if (antigoneStart === -1) {
+    console.warn('  Antigone play start not found');
+    return;
+  }
+  const playLines = lines.slice(antigoneStart);
+
+  const enterCreonIdx = playLines.findIndex((l) => l.trim() === '[Enter CREON]');
+  const enterIsmeneIdx = playLines.findIndex((l) => l.trim() === '[Enter ISMENE]');
+  const exitAntigoneIdx = playLines.findIndex((l) => l.trim() === '[Exit ANTIGONE]');
+
+  const prologue = playLines.slice(0, enterCreonIdx >= 0 ? enterCreonIdx : playLines.length).join('\n').trim();
+  const scene12 = (enterCreonIdx >= 0 && enterIsmeneIdx >= 0)
+    ? playLines.slice(enterCreonIdx, enterIsmeneIdx).join('\n').trim()
+    : '';
+  const scene34 = (enterIsmeneIdx >= 0 && exitAntigoneIdx >= 0)
+    ? playLines.slice(enterIsmeneIdx, exitAntigoneIdx).join('\n').trim()
+    : '';
+  const scene5Exodos = (exitAntigoneIdx >= 0)
+    ? playLines.slice(exitAntigoneIdx).join('\n').trim()
+    : '';
+
+  if (prologue) await writeUnit(bookId, 'prologue-parodos', prologue + '\n');
+  if (scene12) await writeUnit(bookId, 'scene-1-2', scene12 + '\n');
+  if (scene34) await writeUnit(bookId, 'scene-3-4', scene34 + '\n');
+  if (scene5Exodos) await writeUnit(bookId, 'scene-5-exodos', scene5Exodos + '\n');
+}
+
+// ---------- Macbeth (individual scenes) ----------
+async function processMacbeth() {
+  console.log('\n=== Macbeth ===');
+  const bookId = 'macbeth';
+  const raw = await fetchText(SOURCES.macbeth);
+  const text = stripGutenberg(raw);
+  const lines = text.split('\n');
+
+  const romanToNum = (r) => {
+    const map = { I: 1, V: 5, X: 10, L: 50 };
+    let total = 0, prev = 0;
+    for (let i = r.length - 1; i >= 0; i--) {
+      const v = map[r[i]] || 0;
+      if (v < prev) total -= v; else total += v;
+      prev = v;
+    }
+    return total;
+  };
+
+  // Track current act, collect scene positions (last occurrence = body)
+  let currentAct = null;
+  const scenes = [];
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].trim();
+    const actM = t.match(/^ACT ([IVXLCDM]+)$/);
+    if (actM) { currentAct = romanToNum(actM[1]); continue; }
+    const sceneM = t.match(/^SCENE ([IVXLCDM]+)\./);
+    if (sceneM && currentAct !== null) {
+      scenes.push({ actNum: currentAct, sceneNum: romanToNum(sceneM[1]), index: i });
+    }
+  }
+
+  // Keep last occurrence of each (act, scene) combo
+  const lastByScene = new Map();
+  for (const s of scenes) {
+    lastByScene.set(`${s.actNum}-${s.sceneNum}`, s);
+  }
+  const uniqueScenes = Array.from(lastByScene.values()).sort((a, b) => a.index - b.index);
+
+  for (let i = 0; i < uniqueScenes.length; i++) {
+    const cur = uniqueScenes[i];
+    const next = uniqueScenes[i + 1];
+    const endIdx = next ? next.index : lines.length;
+    const body = lines.slice(cur.index, endIdx).join('\n').trim();
+    const unitId = `act-${cur.actNum}-scene-${cur.sceneNum}`;
+    await writeUnit(bookId, unitId, body + '\n');
+  }
+}
+
+// ---------- Frankenstein (individual letters + chapters) ----------
+async function processFrankenstein() {
+  console.log('\n=== Frankenstein ===');
+  const bookId = 'frankenstein';
+  const raw = await fetchText(SOURCES.frankenstein);
+  const text = stripGutenberg(raw);
+  const lines = text.split('\n');
+
+  const markerRegex = /^(Letter|Chapter) (\d+)$/;
+  const markers = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].trim().match(markerRegex);
+    if (m) {
+      markers.push({ index: i, kind: m[1], num: parseInt(m[2], 10) });
+    }
+  }
+  // Keep last occurrence of each marker
+  const lastByKey = new Map();
+  for (const m of markers) {
+    lastByKey.set(`${m.kind} ${m.num}`, m);
+  }
+  const uniqueMarkers = Array.from(lastByKey.values()).sort((a, b) => a.index - b.index);
+
+  for (let i = 0; i < uniqueMarkers.length; i++) {
+    const cur = uniqueMarkers[i];
+    const next = uniqueMarkers[i + 1];
+    const endIdx = next ? next.index : lines.length;
+    const body = lines.slice(cur.index, endIdx).join('\n').trim();
+    const kind = cur.kind.toLowerCase();
+    const unitId = `${kind}-${cur.num}`;
+    await writeUnit(bookId, unitId, body + '\n');
+  }
+}
+
+// ---------- Great Expectations (individual chapters) ----------
+function romanToNumber(roman) {
+  const map = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+  let total = 0, prev = 0;
+  for (let i = roman.length - 1; i >= 0; i--) {
+    const val = map[roman[i]] || 0;
+    if (val < prev) total -= val; else total += val;
+    prev = val;
+  }
+  return total;
+}
+
+async function processGreatExpectations() {
+  console.log('\n=== Great Expectations ===');
+  const bookId = 'great_expectations';
+  const raw = await fetchText(SOURCES.great_expectations);
+  const text = stripGutenberg(raw);
+  const lines = text.split('\n');
+
+  const markerRegex = /^Chapter ([IVXLC]+)\.$/;
+  const markers = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].trim().match(markerRegex);
+    if (m) {
+      markers.push({ index: i, roman: m[1], num: romanToNumber(m[1]) });
+    }
+  }
+  // Keep last occurrence of each chapter
+  const lastByChap = new Map();
+  for (const m of markers) {
+    lastByChap.set(m.num, m);
+  }
+  const uniqueChapters = Array.from(lastByChap.values()).sort((a, b) => a.num - b.num);
+
+  for (let i = 0; i < uniqueChapters.length; i++) {
+    const cur = uniqueChapters[i];
+    const next = uniqueChapters[i + 1];
+    const endIdx = next ? next.index : lines.length;
+    const body = lines.slice(cur.index, endIdx).join('\n').trim();
+    await writeUnit(bookId, `chapter-${cur.num}`, body + '\n');
   }
 }
 
@@ -233,6 +436,10 @@ async function main() {
   await processOdyssey();
   await processRomeoJuliet();
   await processJekyllHyde();
+  await processAntigone();
+  await processMacbeth();
+  await processFrankenstein();
+  await processGreatExpectations();
   console.log('\nDone. Text files written to public/book_closet/texts/');
 }
 

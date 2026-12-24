@@ -4,12 +4,20 @@ import poe from './books/edgar_allan_poe_stories.json' with { type: 'json' };
 import odyssey from './books/the_odyssey.json' with { type: 'json' };
 import rj from './books/romeo_and_juliet.json' with { type: 'json' };
 import jh from './books/jekyll_and_hyde.json' with { type: 'json' };
+import antigone from './books/antigone.json' with { type: 'json' };
+import macbeth from './books/macbeth.json' with { type: 'json' };
+import frankenstein from './books/frankenstein.json' with { type: 'json' };
+import greatExpectations from './books/great_expectations.json' with { type: 'json' };
 
 const BOOKS_BY_ID = {
   edgar_allan_poe_stories: poe,
   the_odyssey: odyssey,
   romeo_and_juliet: rj,
-  jekyll_and_hyde: jh
+  jekyll_and_hyde: jh,
+  antigone,
+  macbeth,
+  frankenstein,
+  great_expectations: greatExpectations
 };
 
 const GRADE_TABS = ['ALL', '9TH', '10TH', '11TH', '12TH'];
@@ -179,6 +187,21 @@ export default function BookClosetStudio({
               </Chip>
             ))}
           </div>
+          <div style={{marginBottom: '12px'}}>
+            <label style={{color: '#6f7f6f', fontSize: '0.5rem', letterSpacing: '1px', display: 'block', marginBottom: '4px'}}>QUICK SELECT BOOK</label>
+            <select
+              style={{fontSize: '0.62rem', backgroundColor: '#0d130d', color: '#f6d365', border: '1px solid #3a4a2a', borderRadius: '5px', padding: '7px 8px', width: '100%'}}
+              value=""
+              onChange={(e) => {
+                if (e.target.value) handleOpenBook(e.target.value);
+              }}
+            >
+              <option value="">SELECT A BOOK TO OPEN</option>
+              {allBooks.filter(b => b.status === 'ready').map((b) => (
+                <option key={b.id} value={b.id}>{b.title} ({b.grade}th Grade)</option>
+              ))}
+            </select>
+          </div>
 
           <div style={styles.shelfGrid}>
             {filteredBooks.map((book) => (
@@ -226,6 +249,20 @@ export default function BookClosetStudio({
             {weightLabel(book.weight)}
           </span>
           <span style={styles.topHint}>{`${availableCopies} OF ${book.totalCopies} AVAILABLE`}</span>
+          <select
+            style={{fontSize: '0.56rem', backgroundColor: '#0d130d', color: '#f6d365', border: '1px solid #3a4a2a', borderRadius: '5px', padding: '6px 8px'}}
+            value={selectedBookId ?? ''}
+            onChange={(e) => {
+              if (e.target.value) {
+                handleOpenBook(e.target.value);
+              }
+            }}
+          >
+            <option value="">SWITCH BOOK</option>
+            {allBooks.filter(b => b.status === 'ready').map((b) => (
+              <option key={b.id} value={b.id}>{b.title}</option>
+            ))}
+          </select>
           <button type="button" style={styles.checkoutBtn} onClick={() => setDrawerOpen((o) => !o)}>
             {drawerOpen ? 'CLOSE CHECK OUT' : 'CHECK OUT'}
           </button>
@@ -357,6 +394,19 @@ export default function BookClosetStudio({
 
             {rightTab === 'fulltext' && (
               <div style={styles.textPane}>
+                <div style={{marginBottom: '12px'}}>
+                  <label style={{color: '#6f7f6f', fontSize: '0.5rem', letterSpacing: '1px', display: 'block', marginBottom: '4px'}}>JUMP TO UNIT</label>
+                  <select
+                    style={{fontSize: '0.62rem', backgroundColor: '#0d130d', color: '#f6d365', border: '1px solid #3a4a2a', borderRadius: '5px', padding: '7px 8px', width: '100%'}}
+                    value={selectedUnitId ?? ''}
+                    onChange={(e) => setSelectedUnitId(e.target.value === '' ? null : e.target.value)}
+                  >
+                    <option value="">SELECT A UNIT</option>
+                    {units.map((u) => (
+                      <option key={u.unitId} value={u.unitId}>{u.label}</option>
+                    ))}
+                  </select>
+                </div>
                 {textLoading && <div style={styles.loadingHint}>LOADING FULL TEXT...</div>}
                 {textError && <div style={styles.errorHint}>{textError}</div>}
                 {!textLoading && !textError && loadedText && (
@@ -379,6 +429,19 @@ export default function BookClosetStudio({
                 <div style={styles.notesTitle}>{selectedUnit.label}</div>
                 <div style={styles.pacingBadge}>PACING: {selectedUnit.pacing?.toUpperCase() || '—'}</div>
                 <div style={styles.unitSummary}>{selectedUnit.summary}</div>
+
+                {/* Unit selector dropdown */}
+                <div style={{marginBottom: '8px'}}><label style={{color: '#6f7f6f', fontSize: '0.5rem', letterSpacing: '1px'}}>UNIT</label>
+                  <select
+                    style={{fontSize: '0.56rem', backgroundColor: '#0d130d', color: '#f6d365', border: '1px solid #3a4a2a', borderRadius: '5px', padding: '6px 8px', width: '100%', marginTop: '4px'}}
+                    onChange={(e) => setSelectedUnitId(e.target.value)}
+                  >
+                    <option value="">SELECT UNIT</option>
+                    {units.map((u) => (
+                      <option key={u.unitId} value={u.unitId}>{u.label}</option>
+                    ))}
+                  </select>
+                </div>
 
                 <div style={styles.sectionBlock}>
                   <div style={styles.sectionLabel}>KEY CHARACTERS</div>

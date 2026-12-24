@@ -7,239 +7,208 @@
   "type": "novel",
   "weight": "light",
   "totalCopies": 30,
-  "publicDomainNote": "U.S. Public Domain — published 1886",
-  "overview": "A London lawyer investigates the link between his respectable friend Dr. Jekyll and the sinister Mr. Hyde, leading to a shocking revelation about the divided human self.",
+  "publicDomainNote": "U.S. Public Domain — 1886, well before 1930",
+  "overview": "A London lawyer investigates the strange connection between his friend Dr. Jekyll and the brutal Mr. Hyde.",
   "units": [
     {
-      "unitId": "ch-1-3",
-      "label": "Chapters 1–3: The Door & The Search",
+      "unitId": "chapter-1",
+      "label": "Chapter 1: Story of the Door",
       "pacing": "light",
-      "summary": "Utterson the lawyer hears of the brutal Mr. Hyde and learns that Jekyll has left him everything in his will; he begins to investigate the mysterious door.",
-      "keyCharacters": [
-        "Mr. Utterson",
-        "Dr. Jekyll",
-        "Mr. Hyde",
-        "Mr. Enfield"
-      ],
+      "summary": "Mr. Utterson and Mr. Enfield walk past a mysterious door; Enfield recounts seeing a man named Hyde trample a child and pay damages with a cheque signed by Dr. Jekyll.",
+      "keyCharacters": ["Mr. Utterson", "Mr. Enfield", "Mr. Hyde", "Dr. Jekyll"],
       "keyQuotes": [
-        {
-          "text": "Man is not truly one, but truly two.",
-          "speaker": "Dr. Jekyll"
-        },
-        {
-          "text": "All human beings, as we meet them, are commingled out of good and evil.",
-          "speaker": "Mr. Utterson"
-        }
+        {"text": "I had taken a loathing to my gentleman at first sight.", "speaker": "Mr. Enfield"}
       ],
       "vocab": [
-        {
-          "word": "reputable",
-          "definition": "having a good reputation; respectable"
-        },
-        {
-          "word": "deformity",
-          "definition": "a physical abnormality or distortion"
-        },
-        {
-          "word": "impenetrable",
-          "definition": "impossible to pass through or understand"
-        },
-        {
-          "word": "testament",
-          "definition": "a will; a legal document disposing of property"
-        },
-        {
-          "word": "taciturn",
-          "definition": "reserved or uncommunicative in speech"
-        },
-        {
-          "word": "malice",
-          "definition": "the intention or desire to do evil or cause harm"
-        },
-        {
-          "word": "sordid",
-          "definition": "dirty, squalid, or morally base"
-        },
-        {
-          "word": "disreputable",
-          "definition": "not respectable in appearance or character"
-        }
+        {"word": "loathing", "definition": "intense dislike or disgust"},
+        {"word": "trample", "definition": "to tread on and crush"},
+        {"word": "mysterious", "definition": "difficult or impossible to understand or explain"},
+        {"word": "door", "definition": "a movable barrier at the entrance to a building"},
+        {"word": "cheque", "definition": "a written order to a bank to pay money"},
+        {"word": "damages", "definition": "money claimed or awarded in compensation"}
       ],
-      "suggestedHomework": "Track the imagery of doors, windows, and thresholds.",
-      "textFile": "/book_closet/texts/jekyll_and_hyde/ch-1-3.txt"
+      "suggestedHomework": "Discuss how Stevenson builds suspense through the door as a symbol.",
+      "textFile": "/book_closet/texts/jekyll_and_hyde/chapter-1.txt"
     },
     {
-      "unitId": "ch-4-5",
-      "label": "Chapters 4–5: The Murder & The Letter",
-      "pacing": "medium",
-      "summary": "Hyde murders Sir Danvers Carew in the street; a letter in Hyde's hand leads Utterson to believe Jekyll forged it, deepening the mystery.",
-      "keyCharacters": [
-        "Mr. Utterson",
-        "Mr. Hyde",
-        "Sir Danvers Carew",
-        "Dr. Jekyll"
-      ],
+      "unitId": "chapter-2",
+      "label": "Chapter 2: Search for Mr. Hyde",
+      "pacing": "light",
+      "summary": "Utterson searches for Hyde, visits his address, and learns of Hyde's unsettling appearance and reputation.",
+      "keyCharacters": ["Mr. Utterson", "Mr. Hyde", "Dr. Jekyll"],
       "keyQuotes": [
-        {
-          "text": "If I am the chief of sinners, I am the chief of sufferers also.",
-          "speaker": "Dr. Jekyll"
-        },
-        {
-          "text": "I have been made to learn that the doom and burden of our life is bound forever on man's shoulders.",
-          "speaker": "Dr. Jekyll"
-        }
+        {"text": "There is something wrong with his appearance; something displeasing, something downright detestable.", "speaker": "Mr. Utterson"}
       ],
       "vocab": [
-        {
-          "word": "bludgeon",
-          "definition": "a heavy stick used as a weapon"
-        },
-        {
-          "word": "atrocity",
-          "definition": "an extremely wicked or cruel act"
-        },
-        {
-          "word": "forgery",
-          "definition": "the crime of falsely making or altering a document"
-        },
-        {
-          "word": "trepidation",
-          "definition": "a feeling of fear or agitation about something that may happen"
-        },
-        {
-          "word": "scandal",
-          "definition": "an action or event regarded as morally or legally wrong"
-        },
-        {
-          "word": "austere",
-          "definition": "severe or strict in manner or appearance"
-        },
-        {
-          "word": "profligate",
-          "definition": "recklessly extravagant or wasteful"
-        },
-        {
-          "word": "malevolence",
-          "definition": "the state of having or showing a wish to do evil to others"
-        }
+        {"word": "search", "definition": "to try to find something"},
+        {"word": "appearance", "definition": "the way someone or something looks"},
+        {"word": "displeasing", "definition": "causing annoyance or dissatisfaction"},
+        {"word": "detestable", "definition": "deserving intense dislike"},
+        {"word": "reputation", "definition": "the beliefs or opinions generally held about someone"},
+        {"word": "unsettling", "definition": "causing anxiety or uneasiness"}
       ],
-      "suggestedHomework": "Compare the public reaction to Carew's murder with Hyde's earlier trampling incident.",
-      "textFile": "/book_closet/texts/jekyll_and_hyde/ch-4-5.txt"
+      "suggestedHomework": "Write a paragraph describing Hyde from Utterson's perspective.",
+      "textFile": "/book_closet/texts/jekyll_and_hyde/chapter-2.txt"
     },
     {
-      "unitId": "ch-6-8",
-      "label": "Chapters 6–8: Lanyon, The Window, The Last Night",
-      "pacing": "heavy",
-      "summary": "Dr. Lanyon dies after witnessing Hyde transform into Jekyll; Jekyll barricades himself in his lab; Utterson and Poole break in to find Hyde dead and Jekyll vanished.",
-      "keyCharacters": [
-        "Mr. Utterson",
-        "Dr. Lanyon",
-        "Dr. Jekyll",
-        "Poole"
-      ],
+      "unitId": "chapter-3",
+      "label": "Chapter 3: Dr. Jekyll Was Quite at Ease",
+      "pacing": "light",
+      "summary": "Utterson visits Jekyll, who dismisses concerns about Hyde and shows him a will leaving everything to Hyde.",
+      "keyCharacters": ["Mr. Utterson", "Dr. Jekyll", "Mr. Hyde"],
       "keyQuotes": [
-        {
-          "text": "The moment I choose, I can be rid of Mr. Hyde.",
-          "speaker": "Dr. Jekyll"
-        },
-        {
-          "text": "I bring you a request from Dr. Jekyll.",
-          "speaker": "Mr. Utterson"
-        }
+        {"text": "I have very serious reasons for not interfering between him and Hyde.", "speaker": "Dr. Jekyll"}
       ],
       "vocab": [
-        {
-          "word": "transformation",
-          "definition": "a thorough or dramatic change in form or appearance"
-        },
-        {
-          "word": "barricade",
-          "definition": "to block or defend with a barrier"
-        },
-        {
-          "word": "seclusion",
-          "definition": "the state of being private and apart from others"
-        },
-        {
-          "word": "pallor",
-          "definition": "an unhealthy pale appearance"
-        },
-        {
-          "word": "demeanor",
-          "definition": "outward behavior or bearing"
-        },
-        {
-          "word": "morbid",
-          "definition": "characterized by an abnormal and unhealthy interest in disturbing subjects"
-        },
-        {
-          "word": "recluse",
-          "definition": "a person who lives in seclusion and avoids others"
-        },
-        {
-          "word": "catastrophe",
-          "definition": "a sudden and widespread disaster"
-        }
+        {"word": "ease", "definition": "absence of difficulty or effort"},
+        {"word": "interfere", "definition": "to take part in a situation without right"},
+        {"word": "will", "definition": "a legal document expressing wishes for after death"},
+        {"word": "dismiss", "definition": "to decide that something is not important"},
+        {"word": "concern", "definition": "a matter of interest or importance"},
+        {"word": "reasons", "definition": "causes or explanations"}
       ],
-      "suggestedHomework": "Analyze the narrative structure — why tell the story through Utterson's eyes?",
-      "textFile": "/book_closet/texts/jekyll_and_hyde/ch-6-8.txt"
+      "suggestedHomework": "Discuss why Jekyll might protect Hyde despite the danger.",
+      "textFile": "/book_closet/texts/jekyll_and_hyde/chapter-3.txt"
     },
     {
-      "unitId": "ch-9-10",
-      "label": "Chapters 9–10: Lanyon's Narrative & Jekyll's Statement",
-      "pacing": "heavy",
-      "summary": "Lanyon's posthumous letter reveals witnessing Hyde drink a potion and become Jekyll; Jekyll's own final statement confesses his experiment and his loss of control.",
-      "keyCharacters": [
-        "Dr. Jekyll",
-        "Dr. Lanyon",
-        "Mr. Hyde"
-      ],
+      "unitId": "chapter-4",
+      "label": "Chapter 4: The Carew Murder Case",
+      "pacing": "light",
+      "summary": "Hyde murders Sir Danvers Carew in the street; a maid witnesses the attack and identifies Hyde.",
+      "keyCharacters": ["Mr. Hyde", "Sir Danvers Carew", "Maid"],
       "keyQuotes": [
-        {
-          "text": "I have lost the power of transformation.",
-          "speaker": "Dr. Jekyll"
-        },
-        {
-          "text": "The doom and burden of our life is bound forever on man's shoulders.",
-          "speaker": "Dr. Jekyll"
-        }
+        {"text": "He had in his hand a heavy cane, with which he was striking at his victim.", "speaker": "Narrator"}
       ],
       "vocab": [
-        {
-          "word": "duality",
-          "definition": "the quality or condition of being twofold; double nature"
-        },
-        {
-          "word": "concoction",
-          "definition": "a mixture of ingredients; a preparation"
-        },
-        {
-          "word": "degradation",
-          "definition": "the condition or process of being degraded or debased"
-        },
-        {
-          "word": "repression",
-          "definition": "the action of subduing or restraining an impulse"
-        },
-        {
-          "word": "hypocrisy",
-          "definition": "the practice of claiming to have moral standards one does not really follow"
-        },
-        {
-          "word": "penitent",
-          "definition": "feeling or showing sorrow and regret for having done wrong"
-        },
-        {
-          "word": "transcend",
-          "definition": "to go beyond the range or limits of"
-        },
-        {
-          "word": "vile",
-          "definition": "extremely unpleasant or morally bad"
-        }
+        {"word": "murder", "definition": "the unlawful killing of another person"},
+        {"word": "victim", "definition": "a person harmed by a crime or accident"},
+        {"word": "witness", "definition": "a person who sees an event take place"},
+        {"word": "cane", "definition": "a stick used for walking or as a weapon"},
+        {"word": "identify", "definition": "to recognize or establish who someone is"},
+        {"word": "attack", "definition": "an act of violence or aggression"}
       ],
-      "suggestedHomework": "Write a short essay: is Jekyll responsible for Hyde's crimes?",
-      "textFile": "/book_closet/texts/jekyll_and_hyde/ch-9-10.txt"
+      "suggestedHomework": "Write a newspaper report of the Carew murder.",
+      "textFile": "/book_closet/texts/jekyll_and_hyde/chapter-4.txt"
+    },
+    {
+      "unitId": "chapter-5",
+      "label": "Chapter 5: Incident of the Letter",
+      "pacing": "light",
+      "summary": "Hyde sends a letter to Utterson; Utterson compares the handwriting to Jekyll's and notices similarities.",
+      "keyCharacters": ["Mr. Utterson", "Dr. Jekyll", "Mr. Hyde"],
+      "keyQuotes": [
+        {"text": "The note was written in a hand I did not recognize.", "speaker": "Mr. Utterson"}
+      ],
+      "vocab": [
+        {"word": "incident", "definition": "an event or occurrence"},
+        {"word": "letter", "definition": "a written message"},
+        {"word": "handwriting", "definition": "writing done by hand"},
+        {"word": "recognize", "definition": "to identify from previous experience"},
+        {"word": "similarities", "definition": "qualities of being alike"},
+        {"word": "compare", "definition": "to examine the differences and similarities"}
+      ],
+      "suggestedHomework": "Discuss what the letter suggests about the Jekyll-Hyde relationship.",
+      "textFile": "/book_closet/texts/jekyll_and_hyde/chapter-5.txt"
+    },
+    {
+      "unitId": "chapter-6",
+      "label": "Chapter 6: Incident of Dr. Lanyon",
+      "pacing": "light",
+      "summary": "Dr. Lanyon dies after witnessing something terrible; he leaves Utterson a sealed document to be opened after Jekyll's death or disappearance.",
+      "keyCharacters": ["Dr. Lanyon", "Mr. Utterson", "Dr. Jekyll"],
+      "keyQuotes": [
+        {"text": "I have had a shock, and I shall never recover.", "speaker": "Dr. Lanyon"}
+      ],
+      "vocab": [
+        {"word": "shock", "definition": "a sudden upsetting event"},
+        {"word": "recover", "definition": "to return to a normal state"},
+        {"word": "sealed", "definition": "closed with a seal"},
+        {"word": "document", "definition": "a written or printed paper"},
+        {"word": "disappearance", "definition": "the act of vanishing"},
+        {"word": "witness", "definition": "to see something happen"}
+      ],
+      "suggestedHomework": "Predict what Lanyon witnessed and why it was so damaging.",
+      "textFile": "/book_closet/texts/jekyll_and_hyde/chapter-6.txt"
+    },
+    {
+      "unitId": "chapter-7",
+      "label": "Chapter 7: Incident at the Window",
+      "pacing": "light",
+      "summary": "Utterson and Enfield see Jekyll at a window, looking deeply unhappy; Jekyll begs them to leave and then closes the window.",
+      "keyCharacters": ["Mr. Utterson", "Mr. Enfield", "Dr. Jekyll"],
+      "keyQuotes": [
+        {"text": "The smile was struck out of his face and succeeded by an expression of such abject terror and despair.", "speaker": "Narrator"}
+      ],
+      "vocab": [
+        {"word": "window", "definition": "an opening in a wall for light and air"},
+        {"word": "unhappy", "definition": "not happy or content"},
+        {"word": "beg", "definition": "to ask earnestly or humbly"},
+        {"word": "terror", "definition": "extreme fear"},
+        {"word": "despair", "definition": "the complete loss of hope"},
+        {"word": "abject", "definition": "experienced to the maximum degree"}
+      ],
+      "suggestedHomework": "Analyze the window scene as a turning point in the narrative.",
+      "textFile": "/book_closet/texts/jekyll_and_hyde/chapter-7.txt"
+    },
+    {
+      "unitId": "chapter-8",
+      "label": "Chapter 8: The Last Night",
+      "pacing": "light",
+      "summary": "Poole and Utterson break into Jekyll's cabinet and find Hyde dead, wearing Jekyll's clothes, with a vial of poison.",
+      "keyCharacters": ["Mr. Utterson", "Poole", "Dr. Jekyll", "Mr. Hyde"],
+      "keyQuotes": [
+        {"text": "There lay the body of a man sorely contorted and still twitching.", "speaker": "Narrator"}
+      ],
+      "vocab": [
+        {"word": "cabinet", "definition": "a small private room"},
+        {"word": "poison", "definition": "a substance that causes death or injury"},
+        {"word": "contorted", "definition": "twisted or bent out of shape"},
+        {"word": "twitching", "definition": "making small involuntary movements"},
+        {"word": "vial", "definition": "a small container for liquid"},
+        {"word": "break", "definition": "to force open"}
+      ],
+      "suggestedHomework": "Write a short scene of the discovery from Poole's perspective.",
+      "textFile": "/book_closet/texts/jekyll_and_hyde/chapter-8.txt"
+    },
+    {
+      "unitId": "chapter-9",
+      "label": "Chapter 9: Dr. Lanyon's Narrative",
+      "pacing": "light",
+      "summary": "Lanyon's sealed account reveals he witnessed Hyde transform into Jekyll using a potion.",
+      "keyCharacters": ["Dr. Lanyon", "Mr. Hyde", "Dr. Jekyll"],
+      "keyQuotes": [
+        {"text": "The creature who had been known as Hyde was now Jekyll.", "speaker": "Dr. Lanyon"}
+      ],
+      "vocab": [
+        {"word": "narrative", "definition": "a spoken or written account of events"},
+        {"word": "transform", "definition": "to change in form or appearance"},
+        {"word": "potion", "definition": "a liquid with magical or medicinal properties"},
+        {"word": "witness", "definition": "to see an event take place"},
+        {"word": "account", "definition": "a report or description of an event"},
+        {"word": "sealed", "definition": "closed with a seal"}
+      ],
+      "suggestedHomework": "Discuss the significance of Lanyon's death after witnessing the transformation.",
+      "textFile": "/book_closet/texts/jekyll_and_hyde/chapter-9.txt"
+    },
+    {
+      "unitId": "chapter-10",
+      "label": "Chapter 10: Henry Jekyll's Full Statement",
+      "pacing": "light",
+      "summary": "Jekyll's confession explains his experiments, the creation of Hyde, and his eventual loss of control over the transformation.",
+      "keyCharacters": ["Dr. Jekyll", "Mr. Hyde"],
+      "keyQuotes": [
+        {"text": "I was the first that could plod in the public eye with a load of genial respectability.", "speaker": "Dr. Jekyll"}
+      ],
+      "vocab": [
+        {"word": "confession", "definition": "a formal statement admitting guilt"},
+        {"word": "experiment", "definition": "a scientific procedure to test a hypothesis"},
+        {"word": "control", "definition": "the power to influence or direct behavior"},
+        {"word": "genial", "definition": "friendly and cheerful"},
+        {"word": "respectability", "definition": "the state of being proper and correct"},
+        {"word": "plod", "definition": "to walk doggedly and slowly"}
+      ],
+      "suggestedHomework": "Write an essay on the theme of duality in human nature.",
+      "textFile": "/book_closet/texts/jekyll_and_hyde/chapter-10.txt"
     }
   ]
 }

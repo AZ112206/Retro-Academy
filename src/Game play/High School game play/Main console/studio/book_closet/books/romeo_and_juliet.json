@@ -3,308 +3,276 @@
   "title": "Romeo and Juliet",
   "author": "William Shakespeare",
   "year": 1597,
-  "grade": 9,
+  "grade": 10,
   "type": "play",
-  "weight": "medium-light",
+  "weight": "light",
   "totalCopies": 30,
-  "publicDomainNote": "U.S. Public Domain — published ~1597",
-  "overview": "Shakespeare's tragedy of two star-crossed lovers whose families' feud destroys them both; ideal for teaching dramatic irony, poetic form, and theme.",
+  "publicDomainNote": "U.S. Public Domain — 1597, well before 1930",
+  "overview": "The tragic love story of Romeo Montague and Juliet Capulet.",
   "units": [
     {
-      "unitId": "act-1",
-      "label": "Act I",
-      "pacing": "medium",
-      "summary": "The feud between the Montagues and Capulets erupts in a street brawl; Romeo, lovesick for Rosaline, crashes the Capulet ball and meets Juliet, and the two instantly fall in love.",
-      "keyCharacters": [
-        "Romeo",
-        "Juliet",
-        "Mercutio",
-        "Tybalt",
-        "Benvolio"
-      ],
-      "keyQuotes": [
-        {
-          "text": "Two households, both alike in dignity, / In fair Verona, where we lay our scene,",
-          "speaker": "Chorus"
-        },
-        {
-          "text": "But, soft! what light through yonder window breaks? / It is the east, and Juliet is the sun.",
-          "speaker": "Romeo"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "verona",
-          "definition": "the Italian city where the play is set"
-        },
-        {
-          "word": "feud",
-          "definition": "a long-standing, bitter quarrel between families or groups"
-        },
-        {
-          "word": "brawl",
-          "definition": "a noisy, rough fight"
-        },
-        {
-          "word": "melancholy",
-          "definition": "a deep, pensive sadness"
-        },
-        {
-          "word": "infatuation",
-          "definition": "intense but short-lived passion or admiration"
-        },
-        {
-          "word": "gallant",
-          "definition": "brave, noble, or chivalrous"
-        },
-        {
-          "word": "witty",
-          "definition": "cleverly humorous; showing quick intelligence"
-        },
-        {
-          "word": "lament",
-          "definition": "to mourn or express sorrow for"
-        }
-      ],
-      "suggestedHomework": "Track the imagery of light and darkness in Act I.",
-      "textFile": "/book_closet/texts/romeo_and_juliet/act-1.txt"
+      "unitId": "act-1-scene-1",
+      "label": "Act I Scene 1",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-1-scene-1.txt"
     },
     {
-      "unitId": "act-2",
-      "label": "Act II",
-      "pacing": "medium",
-      "summary": "Romeo and Juliet secretly marry with Friar Laurence's help; Mercutio and Tybalt trade insults that foreshadow the coming violence.",
-      "keyCharacters": [
-        "Romeo",
-        "Juliet",
-        "Friar Laurence",
-        "Mercutio",
-        "Nurse"
-      ],
-      "keyQuotes": [
-        {
-          "text": "Romeo, Romeo! wherefore art thou Romeo?",
-          "speaker": "Juliet"
-        },
-        {
-          "text": "Parting is such sweet sorrow, / That I shall say good night till it be morrow.",
-          "speaker": "Juliet"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "wherefore",
-          "definition": "for what reason; why"
-        },
-        {
-          "word": "oath",
-          "definition": "a solemn promise or vow"
-        },
-        {
-          "word": "haste",
-          "definition": "excessive speed or urgency"
-        },
-        {
-          "word": "clandestine",
-          "definition": "kept secret or done secretively"
-        },
-        {
-          "word": "confessor",
-          "definition": "a priest who hears confessions"
-        },
-        {
-          "word": "abjure",
-          "definition": "to solemnly renounce or reject (a belief or claim)"
-        },
-        {
-          "word": "consummate",
-          "definition": "to complete or make perfect; to bring to fulfillment"
-        },
-        {
-          "word": "soliloquy",
-          "definition": "a speech in which a character reveals thoughts aloud while alone"
-        }
-      ],
-      "suggestedHomework": "Analyze the balcony scene's use of religious imagery.",
-      "textFile": "/book_closet/texts/romeo_and_juliet/act-2.txt"
+      "unitId": "act-1-scene-2",
+      "label": "Act I Scene 2",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-1-scene-2.txt"
     },
     {
-      "unitId": "act-3",
-      "label": "Act III",
-      "pacing": "heavy",
-      "summary": "Tybalt kills Mercutio; Romeo avenges him and is banished. Juliet learns of the banishment and is forced by her father to marry Paris.",
-      "keyCharacters": [
-        "Romeo",
-        "Tybalt",
-        "Mercutio",
-        "Juliet",
-        "Capulet",
-        "Friar Laurence"
-      ],
-      "keyQuotes": [
-        {
-          "text": "A plague o' both your houses!",
-          "speaker": "Mercutio"
-        },
-        {
-          "text": "O, I am fortune's fool!",
-          "speaker": "Romeo"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "banish",
-          "definition": "to send someone away from a country or place as punishment"
-        },
-        {
-          "word": "vengeance",
-          "definition": "punishment inflicted in return for an injury or wrong"
-        },
-        {
-          "word": "rash",
-          "definition": "acting or done without careful consideration"
-        },
-        {
-          "word": "exile",
-          "definition": "the state of being barred from one's native country"
-        },
-        {
-          "word": "wretched",
-          "definition": "in a very unhappy or unfortunate state"
-        },
-        {
-          "word": "mantua",
-          "definition": "a loose outer garment or cloak"
-        },
-        {
-          "word": "fiend",
-          "definition": "an evil spirit; a cruel or wicked person"
-        },
-        {
-          "word": "paradise",
-          "definition": "a place of extreme beauty or happiness"
-        }
-      ],
-      "suggestedHomework": "Discuss how Act III is the turning point of the tragedy.",
-      "textFile": "/book_closet/texts/romeo_and_juliet/act-3.txt"
+      "unitId": "act-1-scene-3",
+      "label": "Act I Scene 3",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-1-scene-3.txt"
     },
     {
-      "unitId": "act-4",
-      "label": "Act IV",
-      "pacing": "medium",
-      "summary": "Juliet takes Friar Laurence's sleeping potion to fake her death; her family mourns and places her in the Capulet tomb.",
-      "keyCharacters": [
-        "Juliet",
-        "Friar Laurence",
-        "Capulet",
-        "Lady Capulet",
-        "Paris"
-      ],
-      "keyQuotes": [
-        {
-          "text": "Give me some potion, give me no comfort.",
-          "speaker": "Juliet"
-        },
-        {
-          "text": "I do remember an apothecary,— / And hereabouts he dwells.",
-          "speaker": "Romeo"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "apothecary",
-          "definition": "a person who prepared and sold medicines"
-        },
-        {
-          "word": "potion",
-          "definition": "a liquid with healing or magical powers"
-        },
-        {
-          "word": "tomb",
-          "definition": "a large vault or chamber for the dead"
-        },
-        {
-          "word": "sepulcher",
-          "definition": "a tomb or burial place"
-        },
-        {
-          "word": "lamentation",
-          "definition": "the passionate expression of grief or sorrow"
-        },
-        {
-          "word": "ominous",
-          "definition": "giving the impression that something bad is about to happen"
-        },
-        {
-          "word": "phial",
-          "definition": "a small bottle for liquids; a vial"
-        },
-        {
-          "word": "conjure",
-          "definition": "to call upon a spirit or power; to bring about as if by magic"
-        }
-      ],
-      "suggestedHomework": "Analyze Friar Laurence's plan — is it wise or reckless?",
-      "textFile": "/book_closet/texts/romeo_and_juliet/act-4.txt"
+      "unitId": "act-1-scene-4",
+      "label": "Act I Scene 4",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-1-scene-4.txt"
     },
     {
-      "unitId": "act-5",
-      "label": "Act V",
-      "pacing": "heavy",
-      "summary": "Romeo, believing Juliet dead, buys poison and kills himself in the tomb; Juliet awakens, finds Romeo dead, and stabs herself. The families reconcile over their children's bodies.",
-      "keyCharacters": [
-        "Romeo",
-        "Juliet",
-        "Paris",
-        "Friar Laurence",
-        "Balthasar"
-      ],
-      "keyQuotes": [
-        {
-          "text": "For never was a story of more woe / Than this of Juliet and her Romeo.",
-          "speaker": "Prince"
-        },
-        {
-          "text": "Death, that hath sucked the honey of thy breath, / Hath had no power yet upon thy beauty.",
-          "speaker": "Romeo"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "tragedy",
-          "definition": "a serious play with a sad or disastrous ending"
-        },
-        {
-          "word": "reconciliation",
-          "definition": "the restoration of friendly relations"
-        },
-        {
-          "word": "desolate",
-          "definition": "feeling or showing great unhappiness or loneliness"
-        },
-        {
-          "word": "befall",
-          "definition": "to happen to; to occur"
-        },
-        {
-          "word": "mourn",
-          "definition": "to feel or express deep sorrow for a death"
-        },
-        {
-          "word": "sepulchre",
-          "definition": "a tomb or burial vault"
-        },
-        {
-          "word": "fate",
-          "definition": "the development of events beyond a person's control"
-        },
-        {
-          "word": "star-crossed",
-          "definition": "doomed by the stars; destined for misfortune"
-        }
-      ],
-      "suggestedHomework": "Write a short essay: is the tragedy caused by fate or by human choice?",
-      "textFile": "/book_closet/texts/romeo_and_juliet/act-5.txt"
+      "unitId": "act-1-scene-5",
+      "label": "Act I Scene 5",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-1-scene-5.txt"
+    },
+    {
+      "unitId": "act-2-scene-1",
+      "label": "Act II Scene 1",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-2-scene-1.txt"
+    },
+    {
+      "unitId": "act-2-scene-2",
+      "label": "Act II Scene 2",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-2-scene-2.txt"
+    },
+    {
+      "unitId": "act-2-scene-3",
+      "label": "Act II Scene 3",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-2-scene-3.txt"
+    },
+    {
+      "unitId": "act-2-scene-4",
+      "label": "Act II Scene 4",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-2-scene-4.txt"
+    },
+    {
+      "unitId": "act-2-scene-5",
+      "label": "Act II Scene 5",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-2-scene-5.txt"
+    },
+    {
+      "unitId": "act-2-scene-6",
+      "label": "Act II Scene 6",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-2-scene-6.txt"
+    },
+    {
+      "unitId": "act-3-scene-1",
+      "label": "Act III Scene 1",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-3-scene-1.txt"
+    },
+    {
+      "unitId": "act-3-scene-2",
+      "label": "Act III Scene 2",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-3-scene-2.txt"
+    },
+    {
+      "unitId": "act-3-scene-3",
+      "label": "Act III Scene 3",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-3-scene-3.txt"
+    },
+    {
+      "unitId": "act-3-scene-4",
+      "label": "Act III Scene 4",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-3-scene-4.txt"
+    },
+    {
+      "unitId": "act-3-scene-5",
+      "label": "Act III Scene 5",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-3-scene-5.txt"
+    },
+    {
+      "unitId": "act-4-scene-1",
+      "label": "Act IV Scene 1",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-4-scene-1.txt"
+    },
+    {
+      "unitId": "act-4-scene-2",
+      "label": "Act IV Scene 2",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-4-scene-2.txt"
+    },
+    {
+      "unitId": "act-4-scene-3",
+      "label": "Act IV Scene 3",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-4-scene-3.txt"
+    },
+    {
+      "unitId": "act-4-scene-4",
+      "label": "Act IV Scene 4",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-4-scene-4.txt"
+    },
+    {
+      "unitId": "act-4-scene-5",
+      "label": "Act IV Scene 5",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-4-scene-5.txt"
+    },
+    {
+      "unitId": "act-5-scene-1",
+      "label": "Act V Scene 1",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-5-scene-1.txt"
+    },
+    {
+      "unitId": "act-5-scene-2",
+      "label": "Act V Scene 2",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-5-scene-2.txt"
+    },
+    {
+      "unitId": "act-5-scene-3",
+      "label": "Act V Scene 3",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/romeo_and_juliet/act-5-scene-3.txt"
     }
   ]
 }

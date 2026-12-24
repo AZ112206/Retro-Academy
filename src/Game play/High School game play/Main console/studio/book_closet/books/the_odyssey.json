@@ -7,303 +7,272 @@
   "type": "epic",
   "weight": "medium-heavy",
   "totalCopies": 30,
-  "publicDomainNote": "U.S. Public Domain — Samuel Butler 1900 translation",
-  "overview": "Homer's epic follows Odysseus's ten-year journey home after the Trojan War, weaving together monsters, gods, and a faithful wife waiting at home.",
+  "publicDomainNote": "U.S. Public Domain — well before 1930",
+  "overview": "Odysseus's long journey home after the Trojan War.",
   "units": [
     {
-      "unitId": "telemachy",
-      "label": "Books 1–4: The Telemachy",
-      "pacing": "medium",
-      "summary": "Telemachus, son of Odysseus, leaves Ithaca to seek news of his missing father; we meet Penelope besieged by suitors and learn of Odysseus's captivity on Calypso's island.",
-      "keyCharacters": [
-        "Telemachus",
-        "Penelope",
-        "Odysseus",
-        "Athena",
-        "Calypso"
-      ],
-      "keyQuotes": [
-        {
-          "text": "Tell me, O muse, of that ingenious hero who travelled far and wide after he had sacked the famous town of Troy.",
-          "speaker": "Narrator"
-        },
-        {
-          "text": "Few sons are like their fathers; most are worse, and a few are better than their fathers.",
-          "speaker": "Telemachus"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "telemachy",
-          "definition": "the portion of the epic devoted to Telemachus's coming of age"
-        },
-        {
-          "word": "suitor",
-          "definition": "a man seeking to marry a woman; a wooer"
-        },
-        {
-          "word": "banquet",
-          "definition": "an elaborate feast or meal"
-        },
-        {
-          "word": "supplicant",
-          "definition": "a person who makes a humble request; a petitioner"
-        },
-        {
-          "word": "omen",
-          "definition": "a sign of future events; a portent"
-        },
-        {
-          "word": "libation",
-          "definition": "a drink poured as an offering to a deity"
-        },
-        {
-          "word": "valor",
-          "definition": "great courage, especially in battle"
-        },
-        {
-          "word": "perseverance",
-          "definition": "steady persistence in a course of action despite difficulty"
-        }
-      ],
-      "suggestedHomework": "Map the geography of Telemachus's travels; identify Athena's interventions.",
-      "textFile": "/book_closet/texts/the_odyssey/telemachy.txt"
+      "unitId": "book-1",
+      "label": "BOOK I",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-1.txt"
     },
     {
-      "unitId": "lotus-cyclops",
-      "label": "Books 5–10: Lotus-Eaters & the Cyclops",
-      "pacing": "heavy",
-      "summary": "Odysseus escapes Calypso, then encounters the Lotus-Eaters and the Cyclops Polyphemus, blinding the monster and earning Poseidon's curse.",
-      "keyCharacters": [
-        "Odysseus",
-        "Polyphemus",
-        "Poseidon",
-        "Calypso",
-        "Hermes"
-      ],
-      "keyQuotes": [
-        {
-          "text": "There is nothing better than when a man makes merry with a good heart in his own house.",
-          "speaker": "Odysseus"
-        },
-        {
-          "text": "No man has ever yet been able to cure his own madness, and I could not cure mine either.",
-          "speaker": "Odysseus"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "cyclops",
-          "definition": "a giant in Greek myth with a single eye in the middle of its forehead"
-        },
-        {
-          "word": "raiment",
-          "definition": "clothing or garments"
-        },
-        {
-          "word": "mariner",
-          "definition": "a sailor; a seafarer"
-        },
-        {
-          "word": "ravenous",
-          "definition": "extremely hungry; devouring"
-        },
-        {
-          "word": "impale",
-          "definition": "to pierce or fix on a sharp stake"
-        },
-        {
-          "word": "blight",
-          "definition": "a destructive influence or disease"
-        },
-        {
-          "word": "guile",
-          "definition": "sly or cunning intelligence"
-        },
-        {
-          "word": "scourge",
-          "definition": "a cause of great suffering or destruction"
-        }
-      ],
-      "suggestedHomework": "Analyze Odysseus's use of metis (cunning) versus bie (force) with Polyphemus.",
-      "textFile": "/book_closet/texts/the_odyssey/lotus-cyclops.txt"
+      "unitId": "book-2",
+      "label": "BOOK II",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-2.txt"
     },
     {
-      "unitId": "circe-underworld",
-      "label": "Books 10–12: Circe & the Underworld",
-      "pacing": "heavy",
-      "summary": "Circe turns Odysseus's men into swine; warned by Hermes, Odysseus resists, then journeys to the underworld to consult the prophet Tiresias.",
-      "keyCharacters": [
-        "Odysseus",
-        "Circe",
-        "Tiresias",
-        "Hermes",
-        "Elpenor"
-      ],
-      "keyQuotes": [
-        {
-          "text": "Be strong, saith my heart; I am a soldier; I have seen worse sights than this.",
-          "speaker": "Odysseus"
-        },
-        {
-          "text": "There is no greater glory for a man than that which he wins with his own hands and feet.",
-          "speaker": "Odysseus"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "enchantress",
-          "definition": "a woman who uses magic to influence or control others"
-        },
-        {
-          "word": "prophecy",
-          "definition": "a prediction of the future, often from a divine source"
-        },
-        {
-          "word": "libation",
-          "definition": "a ritual pouring of liquid as an offering"
-        },
-        {
-          "word": "phantom",
-          "definition": "a ghost or apparition"
-        },
-        {
-          "word": "sepulcher",
-          "definition": "a tomb or burial vault"
-        },
-        {
-          "word": "wail",
-          "definition": "to cry out in grief or pain"
-        },
-        {
-          "word": "lament",
-          "definition": "to express deep sorrow or regret"
-        },
-        {
-          "word": "baleful",
-          "definition": "deadly; ominous; threatening harm"
-        }
-      ],
-      "suggestedHomework": "Compare Odysseus's underworld visit with other epic descents (e.g., Aeneid, Divine Comedy).",
-      "textFile": "/book_closet/texts/the_odyssey/circe-underworld.txt"
+      "unitId": "book-3",
+      "label": "BOOK III",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-3.txt"
     },
     {
-      "unitId": "sirens-scylla",
-      "label": "Books 12–16: Sirens, Scylla & Return",
-      "pacing": "medium",
-      "summary": "Odysseus resists the Sirens by having himself tied to the mast; he loses men to Scylla and Charybdis, then arrives back in Ithaca in disguise.",
-      "keyCharacters": [
-        "Odysseus",
-        "Sirens",
-        "Scylla",
-        "Charybdis",
-        "Eumaeus"
-      ],
-      "keyQuotes": [
-        {
-          "text": "I am a part of all that I have met.",
-          "speaker": "Odysseus"
-        },
-        {
-          "text": "The journey is the thing.",
-          "speaker": "Odysseus"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "siren",
-          "definition": "a dangerous creature whose singing lured sailors to destruction"
-        },
-        {
-          "word": "lashing",
-          "definition": "a rope or cord used to bind or fasten"
-        },
-        {
-          "word": "maelstrom",
-          "definition": "a powerful whirlpool; a state of confused turmoil"
-        },
-        {
-          "word": "swineherd",
-          "definition": "a person who tends pigs"
-        },
-        {
-          "word": "cunning",
-          "definition": "marked by skill in deception; sly"
-        },
-        {
-          "word": "fidelity",
-          "definition": "faithfulness to a person, cause, or belief"
-        },
-        {
-          "word": "guise",
-          "definition": "an external appearance; a pretense"
-        },
-        {
-          "word": "restitution",
-          "definition": "the act of restoring something lost or stolen"
-        }
-      ],
-      "suggestedHomework": "Discuss the moral choices Odysseus makes — when is cunning heroic, and when is it cowardly?",
-      "textFile": "/book_closet/texts/the_odyssey/sirens-scylla.txt"
+      "unitId": "book-4",
+      "label": "BOOK IV",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-4.txt"
     },
     {
-      "unitId": "return-ithaca",
-      "label": "Books 17–24: Return to Ithaca",
-      "pacing": "medium",
-      "summary": "Odysseus, disguised as a beggar, tests Penelope and his son, then slaughters the suitors and reclaims his household and throne.",
-      "keyCharacters": [
-        "Odysseus",
-        "Penelope",
-        "Telemachus",
-        "Suitors",
-        "Eurycleia"
-      ],
-      "keyQuotes": [
-        {
-          "text": "There is nothing more dreadful than a woman who conceals her real feelings.",
-          "speaker": "Odysseus"
-        },
-        {
-          "text": "I have endured everything and am still alive.",
-          "speaker": "Odysseus"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "retribution",
-          "definition": "punishment inflicted in return for a wrong"
-        },
-        {
-          "word": "fealty",
-          "definition": "a feudal tenant's loyalty to a lord"
-        },
-        {
-          "word": "archery",
-          "definition": "the sport or practice of using a bow and arrows"
-        },
-        {
-          "word": "threshold",
-          "definition": "the strip of wood, stone, or metal beneath a door; the point of entry"
-        },
-        {
-          "word": "hearth",
-          "definition": "the floor of a fireplace; the center of home life"
-        },
-        {
-          "word": "reunion",
-          "definition": "an instance of two or more people coming together again"
-        },
-        {
-          "word": "restoration",
-          "definition": "the act of returning something to its original condition"
-        },
-        {
-          "word": "tranquility",
-          "definition": "the quality or state of being calm and peaceful"
-        }
-      ],
-      "suggestedHomework": "Analyze the bow contest as a test of identity; discuss Penelope's delayed recognition.",
-      "textFile": "/book_closet/texts/the_odyssey/return-ithaca.txt"
+      "unitId": "book-5",
+      "label": "BOOK V",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-5.txt"
+    },
+    {
+      "unitId": "book-6",
+      "label": "BOOK VI",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-6.txt"
+    },
+    {
+      "unitId": "book-7",
+      "label": "BOOK VII",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-7.txt"
+    },
+    {
+      "unitId": "book-8",
+      "label": "BOOK VIII",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-8.txt"
+    },
+    {
+      "unitId": "book-9",
+      "label": "BOOK IX",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-9.txt"
+    },
+    {
+      "unitId": "book-10",
+      "label": "BOOK X",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-10.txt"
+    },
+    {
+      "unitId": "book-11",
+      "label": "BOOK XI",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-11.txt"
+    },
+    {
+      "unitId": "book-12",
+      "label": "BOOK XII",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-12.txt"
+    },
+    {
+      "unitId": "book-13",
+      "label": "BOOK XIII",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-13.txt"
+    },
+    {
+      "unitId": "book-14",
+      "label": "BOOK XIV",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-14.txt"
+    },
+    {
+      "unitId": "book-15",
+      "label": "BOOK XV",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-15.txt"
+    },
+    {
+      "unitId": "book-16",
+      "label": "BOOK XVI",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-16.txt"
+    },
+    {
+      "unitId": "book-17",
+      "label": "BOOK XVII",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-17.txt"
+    },
+    {
+      "unitId": "book-18",
+      "label": "BOOK XVIII",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-18.txt"
+    },
+    {
+      "unitId": "book-19",
+      "label": "BOOK XIX",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-19.txt"
+    },
+    {
+      "unitId": "book-20",
+      "label": "BOOK XX",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-20.txt"
+    },
+    {
+      "unitId": "book-21",
+      "label": "BOOK XXI",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-21.txt"
+    },
+    {
+      "unitId": "book-22",
+      "label": "BOOK XXII",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-22.txt"
+    },
+    {
+      "unitId": "book-23",
+      "label": "BOOK XXIII",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-23.txt"
+    },
+    {
+      "unitId": "book-24",
+      "label": "BOOK XXIV",
+      "pacing": "light",
+      "summary": "Summary placeholder – teachers should review and customise as needed.",
+      "keyCharacters": [],
+      "keyQuotes": [],
+      "vocab": [],
+      "suggestedHomework": "Homework placeholder – assign a short written or discussion task related to this unit.",
+      "textFile": "/book_closet/texts/the_odyssey/book-24.txt"
     }
   ]
 }
