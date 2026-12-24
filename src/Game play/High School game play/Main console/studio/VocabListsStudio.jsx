@@ -89,6 +89,9 @@ export default function VocabListsStudio({
   const [handoutStyle, setHandoutStyle] = useState('study'); // study | blank
   const [formats, setFormats] = useState(['matching']);
   const [sectionCounts, setSectionCounts] = useState({});
+  const [sectionPoints, setSectionPoints] = useState({});
+  const [formMode, setFormMode] = useState(null);
+  const [shuffleSeed, setShuffleSeed] = useState(0);
   const [stackSections, setStackSections] = useState(false); // SECTION ORDER: false = each section on new page, true = sections below on same page
   const [handoutBelow, setHandoutBelow] = useState(true); // false = next section on new page
   const [wordBank, setWordBank] = useState(false);
@@ -131,6 +134,8 @@ export default function VocabListsStudio({
     setHandoutStyle(saved.handoutStyle || 'study');
     setFormats(Array.isArray(saved.formats) && saved.formats.length ? saved.formats : ['matching']);
     setSectionCounts(saved.sectionCounts && typeof saved.sectionCounts === 'object' ? saved.sectionCounts : {});
+    setSectionPoints(saved.sectionPoints && typeof saved.sectionPoints === 'object' ? saved.sectionPoints : {});
+    setFormMode(saved.formMode || null);
     setStackSections(Boolean(saved.stackSections));
     setHandoutBelow(saved.handoutBelow !== undefined ? Boolean(saved.handoutBelow) : true);
     setWordBank(Boolean(saved.wordBank));
@@ -207,6 +212,15 @@ export default function VocabListsStudio({
     [isQuiz, sectionCounts, formats, words.length]
   );
   const allocatedCount = isQuiz ? allocatedQuestions(activeSectionCounts || {}, formats) : 0;
+  const totalPoints = useMemo(() => {
+    if (!isQuiz || !activeSectionCounts) return 0;
+    return formats.reduce((sum, fid) => {
+      const cnt = activeSectionCounts[fid] || 0;
+      const pts = sectionPoints[fid] || 1;
+      return sum + cnt * pts;
+    }, 0);
+  }, [isQuiz, activeSectionCounts, formats, sectionPoints]);
+  const sectionPointsReduce = () => totalPoints;
   const questionCount = mode === 'handout' ? words.length : allocatedCount;
 
   const rangeSeed = selectionMode === 'alpha'
@@ -484,6 +498,9 @@ export default function VocabListsStudio({
         handoutStyle,
         formats,
         sectionCounts: activeSectionCounts || {},
+        sectionPoints,
+        formMode,
+        totalPoints,
         stackSections,
         handoutBelow,
         wordBank,
@@ -509,7 +526,7 @@ export default function VocabListsStudio({
       toolKey: 'vocab',
       kindLabel: 'VOCAB LIST',
       title: docTitle,
-      points: null,
+      points: totalPoints,
       source: 'offline',
       cost: 0,
       doc
@@ -532,6 +549,8 @@ export default function VocabListsStudio({
     setHandoutStyle('study');
     setFormats(['matching']);
     setSectionCounts({});
+    setSectionPoints({});
+    setFormMode(null);
     setStackSections(false);
     setHandoutBelow(true);
     setWordBank(false);
@@ -577,6 +596,8 @@ export default function VocabListsStudio({
       handoutStyle={handoutStyle}
       schoolType={schoolType}
       teacherKey={teacherKey}
+      formMode={formMode}
+      totalPoints={totalPoints}
       wordsById={wordsById}
       promptEdits={promptEdits}
       onWordEdit={editWord}
@@ -639,6 +660,15 @@ export default function VocabListsStudio({
             <div style={styles.generateRow}>
               <button type="button" style={styles.generateBtn} onClick={generateWords}>
                 ⚡ GENERATE WORDS
+              </button>
+              <button type="button" style={styles.tinyButton} onClick={() => setShuffleSeed((s) => s + 1)}>
+                SHUFFLE ORDER
+              </button>
+              <button type="button" style={styles.tinyButton} onClick={() => setShuffleSeed((s) => s + 1)}>
+                SHUFFLE CHOICES
+              </button>
+              <button type="button" style={styles.tinyButton} onClick={() => setFormMode((f) => (f === 'A' ? 'B' : 'A'))}>
+                {formMode ? `FORM ${formMode}` : 'FORM A / FORM B'}
               </button>
               <span style={styles.generateMeta}>
                 {`${TRACK_LABELS[track]} · ${count} WORD${count === 1 ? '' : 'S'} · ${selectionMode === 'alpha' ? `A–Z ${letterRange[0]}–${letterRange[1]}` : 'RANDOM'}`}
@@ -946,12 +976,62 @@ export default function VocabListsStudio({
                               +
                             </button>
                           </div>
+                          <div style={{ ...styles.sectionStepper, marginLeft: '6px' }}>
+                            <span style={{ fontSize: '0.5rem', color: '#7ca37f', marginRight: '2px' }}>PTS</span>
+                            <button
+                              type="button"
+                              style={{ ...styles.stepperBtn, ...((sectionPoints[formatId] || 1) <= 1 ? styles.stepperBtnDisabled : {}) }}
+                              disabled={(sectionPoints[formatId] || 1) <= 1}
+                              onClick={() => {
+                                const cur = sectionPoints[formatId] || 1;
+                                setSectionPoints((p) => ({ ...p, [formatId]: Math.max(1, cur - 1) }));
+                                setSavedItem(null);
+                              }}
+                            >
+                              −
+                            </button>
+                            <input
+                              type="number"
+                              min="1"
+                              max="10"
+                              aria-label={`${QUIZ_FORMAT_BY_ID[formatId].label} points each`}
+                              style={styles.stepperInput}
+                              value={sectionPoints[formatId] || 1}
+                              onFocus={(event) => event.target.select()}
+                              onChange={(event) => {
+                                const v = Math.max(1, Math.min(10, Math.round(Number(event.target.value) || 1)));
+                                setSectionPoints((p) => ({ ...p, [formatId]: v }));
+                                setSavedItem(null);
+                              }}
+                            />
+                            <button
+                              type="button"
+                              style={{ ...styles.stepperBtn, ...((sectionPoints[formatId] || 1) >= 10 ? styles.stepperBtnDisabled : {}) }}
+                              disabled={(sectionPoints[formatId] || 1) >= 10}
+                              onClick={() => {
+                                const cur = sectionPoints[formatId] || 1;
+                                // check total cap
+                                const otherTotal = formats.reduce((sum, fid) => {
+                                  if (fid === formatId) return sum;
+                                  const cnt = activeSectionCounts?.[fid] || 0;
+                                  const pts = sectionPoints[fid] || 1;
+                                  return sum + cnt * pts;
+                                }, 0);
+                                const thisCount = activeSectionCounts?.[formatId] || 0;
+                                if (otherTotal + thisCount * (cur + 1) > 200) return;
+                                setSectionPoints((p) => ({ ...p, [formatId]: Math.min(10, cur + 1) }));
+                                setSavedItem(null);
+                              }}
+                            >
+                              +
+                            </button>
+                          </div>
                         </div>
                       );
                     })}
                     <div style={styles.allocRow}>
                       <span style={styles.allocChip}>
-                        {`TOTAL: ${allocatedCount} QUESTION${allocatedCount === 1 ? '' : 'S'}`}
+                        {`TOTAL: ${allocatedCount} QUESTION${allocatedCount === 1 ? '' : 'S'} · ${totalPoints} / 200 PTS`}
                       </span>
                       <span style={styles.availableChip}>
                         {`MAX ${words.length} PER SECTION`}
@@ -963,7 +1043,7 @@ export default function VocabListsStudio({
                       )}
                     </div>
                     <div style={styles.allocNote}>
-                      {`EACH SECTION CAN USE UP TO ${words.length} WORD${words.length === 1 ? '' : 'S'} — 0-COUNT SECTIONS ARE SKIPPED ON THE PAPER, AND PARTS RENUMBER AUTOMATICALLY.`}
+                      {`EACH SECTION CAN USE UP TO ${words.length} WORD${words.length === 1 ? '' : 'S'} — 0-COUNT SECTIONS ARE SKIPPED ON THE PAPER, AND PARTS RENUMBER AUTOMATICALLY. PTS EACH ARE 1–10; TOTAL QUIZ CAP: 200 PTS.`}
                     </div>
                   </div>
                 <div style={styles.chipRow}>
@@ -1216,6 +1296,8 @@ function VocabPaperView({
   handoutStyle,
   schoolType,
   teacherKey,
+  formMode,
+  totalPoints,
   wordsById,
   promptEdits,
   onWordEdit,
@@ -1231,7 +1313,8 @@ function VocabPaperView({
       : 'VOCAB QUIZ / TEST',
     `${wordCount} WORDS`,
     `PAGE ${index + 1} OF ${Math.max(1, pages.length)}`,
-    teacherKey ? 'ANSWER KEY' : 'STUDENT COPY'
+    teacherKey ? 'ANSWER KEY' : 'STUDENT COPY',
+    ...(formMode ? [`FORM ${formMode}`] : [])
   ].join(' · ');
 
   // Every page sheet keeps the same portrait paper ratio. Questions keep one
@@ -1244,6 +1327,7 @@ function VocabPaperView({
           course={courseLabel || 'ENGLISH / LITERATURE'}
           chips={[
             { label: `RIGOR: ${trackLabel}` },
+            ...(formMode ? [{ label: `FORM ${formMode}` }] : []),
             ...(teacherKey ? [{ label: 'ANSWER KEY', danger: true }] : [{ label: 'STUDENT COPY' }])
           ]}
           showPageHead
@@ -1255,6 +1339,11 @@ function VocabPaperView({
           kindChip={kindChip}
           directions={<EditableText value={docInstructions} onCommit={onInstructionsCommit} multiline />}
         />
+        {mode === 'quiz' && totalPoints > 0 && (
+          <div style={{ fontSize: '0.62rem', fontWeight: 'bold', letterSpacing: '1px', marginTop: '6px', color: '#1c1c1c' }}>
+            {`SCORE: ____ / ${totalPoints} PTS`}
+          </div>
+        )}
 
         {page.kind === 'empty' && (
           <div style={styles.paperEmpty}>NO WORDS SELECTED — CHANGE THE SELECTION RANGE OR ADD A CUSTOM WORD.</div>

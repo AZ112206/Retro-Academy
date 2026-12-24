@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import BookAssessmentStudio from './BookAssessmentStudio.jsx';
 import indexData from './index.json' with { type: 'json' };
 import poe from './books/edgar_allan_poe_stories.json' with { type: 'json' };
 import odyssey from './books/the_odyssey.json' with { type: 'json' };
@@ -171,6 +172,7 @@ export default function BookClosetStudio({
   const [textLoading, setTextLoading] = useState(false);
   const [textError, setTextError] = useState(null);
   const [agentInput, setAgentInput] = useState('');
+  const [showAssessment, setShowAssessment] = useState(false);
 
   const allBooks = indexData.books || [];
 
@@ -320,6 +322,22 @@ export default function BookClosetStudio({
     );
   }
 
+  // ---- Book Assessment Studio view ----
+  if (showAssessment && selectedBook) {
+    return (
+      <BookAssessmentStudio
+        bookId={selectedBookId}
+        selectedUnitId={selectedUnitId}
+        units={selectedBook.units || []}
+        onClose={() => setShowAssessment(false)}
+        schedule={schedule}
+        coursePeriod={coursePeriod}
+        budget={budget}
+        schoolType={schoolType}
+      />
+    );
+  }
+
   // ---- Desk copy view ----
   if (view === 'desk' && selectedBook) {
     const book = selectedBook;
@@ -363,6 +381,9 @@ export default function BookClosetStudio({
           </select>
           <button type="button" style={styles.checkoutBtn} onClick={() => setDrawerOpen((o) => !o)}>
             {drawerOpen ? 'CLOSE CHECK OUT' : 'CHECK OUT'}
+          </button>
+          <button type="button" style={{...styles.checkoutBtn, backgroundColor: '#39FF14', color: '#0c0c0c'}} onClick={() => setShowAssessment(true)}>
+            MAKE QUIZ / TEST / HW
           </button>
         </header>
 
@@ -416,6 +437,9 @@ export default function BookClosetStudio({
           <aside className="no-scrollbar" style={styles.sidebar}>
             <div style={styles.sideToggle}>
               <Chip active={sideMode === 'chapters'} onClick={() => setSideMode('chapters')}>CHAPTERS</Chip>
+              <button type="button" style={{...styles.chip, color: '#f6d365', backgroundColor: '#1a1608', border: '1px dashed #7a5f1d', fontWeight: 'bold'}} onClick={() => setShowAssessment(true)}>
+                MAKE QUIZ / TEST / HW
+              </button>
               <Chip active={sideMode === 'agent'} onClick={() => setSideMode('agent')}>AI AGENT</Chip>
             </div>
 
