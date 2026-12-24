@@ -144,7 +144,9 @@ export function buildQuestionsPrompt({ query = '', section = null, count = 3, su
   const examples = practiceExamples(section, 3);
   const rigor = subjectLabel === 'biology'
     ? 'Standard is plain-English conceptual work; Honors adds cellular processes, genetics calculations, and lab controls; Advanced uses AP Biology data analysis, chi-square, Hardy-Weinberg, water potential, and FRQs.'
-    : 'Standard is plain 1-step algebra; Honors adds vectors and trig; Advanced uses AP-style multi-step reasoning and FRQs.';
+    : subjectLabel === 'chemistry'
+      ? 'Standard is plain-English conceptual chemistry with simple ratios; Honors adds stoichiometry, gas laws, molarity, pH calculations, and equilibrium; Advanced uses AP Chemistry quantitative analysis, experimental design, particle representations, Ksp, buffers, thermodynamics, and electrochemistry.'
+      : 'Standard is plain 1-step algebra; Honors adds vectors and trig; Advanced uses AP-style multi-step reasoning and FRQs.';
   return [
     `Write ${limit} concise quiz question${limit === 1 ? '' : 's'} using ONLY the section below.`,
     `You MUST return EXACTLY ${limit} questions in the "questions" array. Do not return fewer than ${limit}.`,

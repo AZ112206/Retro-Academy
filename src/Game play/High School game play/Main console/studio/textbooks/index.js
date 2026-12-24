@@ -17,6 +17,13 @@ import {
   FIGURES as biologyFigures,
   renderFigure as renderBiologyFigure
 } from './science/biology/figures.js';
+import chemistryStandard from './science/chemistry/standard/textbook.json' with { type: 'json' };
+import chemistryHonors from './science/chemistry/honors/textbook.json' with { type: 'json' };
+import chemistryAdvanced from './science/chemistry/advanced/textbook.json' with { type: 'json' };
+import {
+  FIGURES as chemistryFigures,
+  renderFigure as renderChemistryFigure
+} from './science/chemistry/figures.js';
 import { subjectKeyFromCourse } from '../courseModel.js';
 
 const physicsCourse = (courseId, textbook) => ({
@@ -39,6 +46,16 @@ const biologyCourse = (courseId, textbook) => ({
   renderFigure: renderBiologyFigure
 });
 
+const chemistryCourse = (courseId, textbook) => ({
+  subject: 'chemistry',
+  courseId,
+  label: textbook.title,
+  shortLabel: textbook.shortTitle,
+  textbook,
+  figures: chemistryFigures,
+  renderFigure: renderChemistryFigure
+});
+
 // subject -> courseId -> course entry
 export const TEXTBOOK_REGISTRY = {
   physics: {
@@ -50,6 +67,11 @@ export const TEXTBOOK_REGISTRY = {
     'biology-standard': biologyCourse('biology-standard', biologyStandard),
     'biology-honors': biologyCourse('biology-honors', biologyHonors),
     'biology-advanced': biologyCourse('biology-advanced', biologyAdvanced)
+  },
+  chemistry: {
+    'chemistry-standard': chemistryCourse('chemistry-standard', chemistryStandard),
+    'chemistry-honors': chemistryCourse('chemistry-honors', chemistryHonors),
+    'chemistry-advanced': chemistryCourse('chemistry-advanced', chemistryAdvanced)
   }
 };
 

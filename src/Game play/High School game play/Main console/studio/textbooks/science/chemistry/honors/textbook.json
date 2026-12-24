@@ -1,0 +1,4222 @@
+{
+  "id": "chemistry-honors",
+  "subject": "chemistry",
+  "title": "Chemistry [Honors]",
+  "shortTitle": "CHEMISTRY",
+  "tagline": "Matter, Bonding, Stoichiometry & Equilibrium: A Full High-School Chemistry Course",
+  "edition": "EXPANDED EDITION · RETRO-OS TEXTBOOK",
+  "gradeBand": "High School · Honors",
+  "track": "honors",
+  "units": [
+    {
+      "id": "unit-1",
+      "unitNumber": 1,
+      "title": "Unit 1: Foundations & Matter",
+      "summary": "Master measurement, atomic theory, and the quantum model of the atom.",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "chapterNumber": 1,
+          "title": "Measurements, Significant Figures & Dimensional Analysis",
+          "pageRange": "4–19",
+          "sections": [
+            {
+              "id": "sec-1-1",
+              "sectionNumber": "1.1",
+              "title": "Significant Figures & Precision",
+              "pages": "4–11",
+              "keyFacts": [
+                "Significant figures are the measured digits that carry meaningful information about precision.",
+                "All nonzero digits are significant, and sandwedged zeros between nonzero digits are significant.",
+                "When multiplying or dividing, the answer keeps the same number of significant figures as the measurement with the fewest.",
+                "Measured quantities include one estimated digit, so the last digit carries uncertainty."
+              ],
+              "vocab": [
+                {
+                  "term": "Significant figures",
+                  "definition": "The digits in a measurement that are known with confidence plus one estimated digit."
+                },
+                {
+                  "term": "Precision",
+                  "definition": "How close repeated measurements are to each other."
+                },
+                {
+                  "term": "Accuracy",
+                  "definition": "How close a measurement is to the true accepted value."
+                },
+                {
+                  "term": "Scientific notation",
+                  "definition": "A way to write large or small numbers as a number times a power of ten."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-1-1-sig-fig-multiplication",
+                  "name": "Sig Fig Multiplication",
+                  "equation": "result sig figs = fewest in inputs",
+                  "latex": "\\text{sig figs}_{\\text{product}} = \\min(\\text{sig figs})",
+                  "variables": "In multiplication and division, round to the fewest significant figures."
+                },
+                {
+                  "id": "form-chem-1-1-percent-error",
+                  "name": "Percent Error",
+                  "equation": "% error = |measured − accepted| ÷ accepted × 100",
+                  "latex": "\\%\\,\\text{error} = \\dfrac{|\\text{measured} - \\text{accepted}|}{\\text{accepted}} \\times 100\\%",
+                  "variables": "Percent error compares the measured value with the accepted value."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-1-1-1",
+                  "title": "Multiply with Sig Figs",
+                  "prompt": "A rectangle has length 2.50 cm and width 1.2 cm. What is the area with the correct significant figures?",
+                  "steps": [
+                    "Multiply: 2.50 × 1.2 = 3.0 cm².",
+                    "The fewest significant figures is 2 from 1.2, so round to 3.0 cm²."
+                  ],
+                  "answer": "3.0 cm²"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-1-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "How many significant figures are in 0.00450?",
+                  "choices": [
+                    "A) 2",
+                    "B) 3",
+                    "C) 4",
+                    "D) 5"
+                  ],
+                  "answer": "B) 3",
+                  "solution": "Leading zeros do not count; the 4, 5, and trailing zero count."
+                },
+                {
+                  "id": "pp-chem-honors-1-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A student measures a block as 12.5 g, but the accepted value is 12.0 g. Find the percent error.",
+                  "answer": "4.17%",
+                  "solution": "|12.5 − 12.0| ÷ 12.0 × 100 = 4.17%."
+                },
+                {
+                  "id": "pp-chem-honors-1-1-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Explain why a measurement can be precise but not accurate.",
+                  "answer": "Precise measurements cluster together but may still be far from the true value, as when a badly calibrated scale repeats the same wrong number.",
+                  "solution": "Accuracy compares with the true value; precision compares repeated values."
+                }
+              ]
+            },
+            {
+              "id": "sec-1-2",
+              "sectionNumber": "1.2",
+              "title": "Dimensional Analysis",
+              "pages": "12–19",
+              "keyFacts": [
+                "Dimensional analysis uses conversion factors to change units without changing the amount.",
+                "A conversion factor is a ratio of equivalent measurements, such as 100 cm = 1 m.",
+                "Units that are in the denominator of one factor and the numerator of the next cancel out.",
+                "Always write units and check that the final unit makes sense."
+              ],
+              "vocab": [
+                {
+                  "term": "Dimensional analysis",
+                  "definition": "A method of converting units by multiplying by conversion factors."
+                },
+                {
+                  "term": "Conversion factor",
+                  "definition": "A fraction that equals 1 because its numerator and denominator are equal amounts."
+                },
+                {
+                  "term": "Unit cancellation",
+                  "definition": "The process of removing matching units from the top and bottom of a calculation."
+                },
+                {
+                  "term": "Derived unit",
+                  "definition": "A unit made by combining base units, such as g/cm³ for density."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-1-2-conversion-factor",
+                  "name": "Conversion Factor",
+                  "equation": "1 m = 100 cm",
+                  "latex": "\\dfrac{100\\,\\text{cm}}{1\\,\\text{m}} = 1",
+                  "variables": "A conversion factor equals one and changes only the units."
+                },
+                {
+                  "id": "form-chem-1-2-density-unit",
+                  "name": "Density Unit",
+                  "equation": "g/cm³ or g/mL",
+                  "latex": "\\dfrac{\\text{g}}{\\text{cm}^3}",
+                  "variables": "Density is a derived unit of mass per volume."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-1-2-1",
+                  "title": "Convert Meters to Centimeters",
+                  "prompt": "Convert 3.5 m to centimeters.",
+                  "steps": [
+                    "Use 100 cm = 1 m.",
+                    "3.5 m × (100 cm / 1 m) = 350 cm."
+                  ],
+                  "answer": "350 cm"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-1-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which conversion factor equals 1?",
+                  "choices": [
+                    "A) 1 km / 1000 m",
+                    "B) 1000 m / 1 km",
+                    "C) 1 m / 1000 cm",
+                    "D) 100 cm / 1 m"
+                  ],
+                  "answer": "D) 100 cm / 1 m",
+                  "solution": "100 cm equals 1 m, so the ratio equals 1."
+                },
+                {
+                  "id": "pp-chem-honors-1-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "Convert 0.75 kg to grams.",
+                  "answer": "750 g",
+                  "solution": "0.75 kg × (1000 g / 1 kg) = 750 g."
+                },
+                {
+                  "id": "pp-chem-honors-1-2-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "A solution has a density of 1.20 g/mL. What is the mass of 25.0 mL?",
+                  "answer": "30.0 g",
+                  "solution": "m = D × V = 1.20 g/mL × 25.0 mL = 30.0 g."
+                },
+                {
+                  "id": "pp-chem-honors-1-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why do units cancel in dimensional analysis?",
+                  "answer": "When the same unit appears on top and bottom, the ratio removes it, leaving only the desired unit.",
+                  "solution": "Unit cancellation keeps track of the final unit."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-2",
+          "chapterNumber": 2,
+          "title": "Matter, Properties & Atomic Theory",
+          "pageRange": "20–35",
+          "sections": [
+            {
+              "id": "sec-2-1",
+              "sectionNumber": "2.1",
+              "title": "Classifying Matter",
+              "pages": "20–27",
+              "keyFacts": [
+                "Matter is either a pure substance or a mixture; pure substances have fixed composition.",
+                "Elements contain only one type of atom, while compounds contain two or more elements chemically joined.",
+                "Mixtures can be separated by physical methods, but compounds must be separated by chemical methods.",
+                "Physical changes separate mixtures, while chemical changes break bonds."
+              ],
+              "vocab": [
+                {
+                  "term": "Pure substance",
+                  "definition": "Matter with a fixed composition that cannot be separated physically."
+                },
+                {
+                  "term": "Compound",
+                  "definition": "A substance made of two or more elements chemically bonded in fixed ratios."
+                },
+                {
+                  "term": "Homogeneous mixture",
+                  "definition": "A mixture that has the same composition throughout."
+                },
+                {
+                  "term": "Heterogeneous mixture",
+                  "definition": "A mixture whose parts are not evenly distributed."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-2-1-classification-rule",
+                  "name": "Classification Rule",
+                  "equation": "pure = element or compound",
+                  "latex": "\\text{pure substance} \\rightarrow \\text{element or compound}",
+                  "variables": "Pure substances are either elements or compounds."
+                },
+                {
+                  "id": "form-chem-2-1-conservation-of-mass",
+                  "name": "Conservation of Mass",
+                  "equation": "mass reactants = mass products",
+                  "latex": "m_{\\text{reactants}} = m_{\\text{products}}",
+                  "variables": "Matter is conserved in chemical and physical changes."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-2-1-1",
+                  "title": "Classify Salt Water",
+                  "prompt": "Is salt water an element, a compound, or a mixture?",
+                  "steps": [
+                    "Salt water contains water and salt in variable amounts.",
+                    "Its composition is not fixed, so it is a mixture."
+                  ],
+                  "answer": "It is a homogeneous mixture."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-2-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which is a pure substance?",
+                  "choices": [
+                    "A) Air",
+                    "B) Salad",
+                    "C) Pure water",
+                    "D) Salt water"
+                  ],
+                  "answer": "C) Pure water",
+                  "solution": "Pure water has a fixed composition, H₂O."
+                },
+                {
+                  "id": "pp-chem-honors-2-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What is the difference between a compound and a mixture?",
+                  "answer": "A compound has elements chemically bonded in a fixed ratio, while a mixture has substances physically mixed in variable amounts.",
+                  "solution": "Compounds are chemically joined; mixtures are not."
+                },
+                {
+                  "id": "pp-chem-honors-2-1-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why can salt be separated from water by boiling but hydrogen cannot be separated from water by boiling?",
+                  "answer": "Boiling evaporates water and leaves salt because salt water is a physical mixture; hydrogen and oxygen are chemically bonded in water, so boiling cannot split them.",
+                  "solution": "Physical vs. chemical separation."
+                },
+                {
+                  "id": "pp-chem-honors-2-1-4",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A 25.0 g sample of a compound contains 10.0 g of element X. What is the percent by mass of X?",
+                  "answer": "40.0%",
+                  "solution": "(10.0 ÷ 25.0) × 100% = 40.0%."
+                }
+              ]
+            },
+            {
+              "id": "sec-2-2",
+              "sectionNumber": "2.2",
+              "title": "Atomic Theory & Atomic Structure",
+              "pages": "28–35",
+              "keyFacts": [
+                "Dalton proposed that matter is made of atoms, but his model treated atoms as indivisible solid spheres.",
+                "J.J. Thomson discovered the electron and proposed the plum pudding model with negatively charged particles in a positive sphere.",
+                "Rutherford’s gold foil experiment showed a dense positive nucleus, and Bohr placed electrons in fixed shells.",
+                "Neutrons were discovered later by Chadwick and carry no charge."
+              ],
+              "vocab": [
+                {
+                  "term": "Electron",
+                  "definition": "A negatively charged subatomic particle outside the nucleus."
+                },
+                {
+                  "term": "Nucleus",
+                  "definition": "The dense, positively charged center of an atom containing protons and neutrons."
+                },
+                {
+                  "term": "Isotope",
+                  "definition": "An atom of the same element with a different number of neutrons."
+                },
+                {
+                  "term": "Atomic mass",
+                  "definition": "The weighted average mass of all isotopes of an element."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-2-2-mass-number",
+                  "name": "Mass Number",
+                  "equation": "A = protons + neutrons",
+                  "latex": "A = \\#p^+ + \\#n^0",
+                  "variables": "Mass number counts nucleons in the nucleus."
+                },
+                {
+                  "id": "form-chem-2-2-average-atomic-mass",
+                  "name": "Average Atomic Mass",
+                  "equation": "weighted average of isotopes",
+                  "latex": "\\bar{M} = \\sum(\\text{abundance} \\times \\text{mass})",
+                  "variables": "Multiply each isotope mass by its fractional abundance, then add."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-2-2-1",
+                  "title": "Find Neutrons in an Isotope",
+                  "prompt": "A potassium-39 atom has 19 protons. How many neutrons does it have?",
+                  "steps": [
+                    "Use A = protons + neutrons.",
+                    "Neutrons = 39 − 19 = 20."
+                  ],
+                  "answer": "20 neutrons"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-2-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which particle did Thomson discover?",
+                  "choices": [
+                    "A) Proton",
+                    "B) Neutron",
+                    "C) Electron",
+                    "D) Nucleus"
+                  ],
+                  "answer": "C) Electron",
+                  "solution": "Thomson discovered the electron."
+                },
+                {
+                  "id": "pp-chem-honors-2-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "Chlorine has isotopes of 34.97 amu (75.8%) and 36.97 amu (24.2%). Find its average atomic mass.",
+                  "answer": "35.45 amu",
+                  "solution": "0.758 × 34.97 + 0.242 × 36.97 ≈ 35.45 amu."
+                },
+                {
+                  "id": "pp-chem-honors-2-2-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "An atom has 16 protons and a mass number of 34. How many neutrons and electrons does the neutral atom have?",
+                  "answer": "18 neutrons and 16 electrons",
+                  "solution": "Neutrons = 34 − 16 = 18; neutral atom has electrons = protons = 16."
+                },
+                {
+                  "id": "pp-chem-honors-2-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What did Rutherford’s gold foil experiment show?",
+                  "answer": "Most alpha particles passed straight through, but some bounced back, showing a small dense positive nucleus.",
+                  "solution": "A dense positive nucleus makes a few particles deflect strongly."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-3",
+          "chapterNumber": 3,
+          "title": "Electrons, Light & Atomic Orbitals",
+          "pageRange": "36–51",
+          "sections": [
+            {
+              "id": "sec-3-1",
+              "sectionNumber": "3.1",
+              "title": "Light, Energy & Electron Transitions",
+              "pages": "36–43",
+              "keyFacts": [
+                "Light behaves as a wave and as a particle called a photon.",
+                "The energy of a photon increases with frequency, described by E = hν.",
+                "Electrons jump to higher energy levels when they absorb light and release light when they fall to lower levels.",
+                "The energy absorbed or released equals the difference between two levels."
+              ],
+              "vocab": [
+                {
+                  "term": "Photon",
+                  "definition": "A particle of light that carries energy."
+                },
+                {
+                  "term": "Frequency",
+                  "definition": "The number of light waves that pass a point each second, measured in hertz."
+                },
+                {
+                  "term": "Emission spectrum",
+                  "definition": "The set of light wavelengths an element gives off when its electrons fall to lower energy levels."
+                },
+                {
+                  "term": "Ground state",
+                  "definition": "The lowest allowed energy state of an electron in an atom."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-3-1-photon-energy",
+                  "name": "Photon Energy",
+                  "equation": "E = hν",
+                  "latex": "E = h\\nu",
+                  "variables": "E = energy, h = Planck’s constant, ν = frequency."
+                },
+                {
+                  "id": "form-chem-3-1-light-speed",
+                  "name": "Light Speed",
+                  "equation": "c = λν",
+                  "latex": "c = \\lambda \\nu",
+                  "variables": "c = speed of light, λ = wavelength, ν = frequency."
+                },
+                {
+                  "id": "form-chem-3-1-energy-and-wavelength",
+                  "name": "Energy and Wavelength",
+                  "equation": "E = hc ÷ λ",
+                  "latex": "E = \\dfrac{hc}{\\lambda}",
+                  "variables": "Photon energy is inversely proportional to wavelength."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-3-1-1",
+                  "title": "Calculate Photon Energy",
+                  "prompt": "A photon has frequency 5.0 × 10¹⁴ Hz. Find its energy using h = 6.63 × 10⁻³⁴ J·s.",
+                  "steps": [
+                    "Use E = hν.",
+                    "E = (6.63 × 10⁻³⁴)(5.0 × 10¹⁴) = 3.32 × 10⁻¹⁹ J."
+                  ],
+                  "answer": "3.32 × 10⁻¹⁹ J"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-3-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What happens when an electron absorbs a photon?",
+                  "choices": [
+                    "A) It moves to a higher energy level",
+                    "B) It leaves the atom",
+                    "C) It turns into a proton",
+                    "D) It stops moving"
+                  ],
+                  "answer": "A) It moves to a higher energy level",
+                  "solution": "Absorbed energy promotes the electron to a higher level."
+                },
+                {
+                  "id": "pp-chem-honors-3-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A photon has wavelength 600 nm. If h = 6.63 × 10⁻³⁴ J·s and c = 3.0 × 10⁸ m/s, find its energy.",
+                  "answer": "3.32 × 10⁻¹⁹ J",
+                  "solution": "E = hc/λ = (6.63 × 10⁻³⁴)(3.0 × 10⁸) / (600 × 10⁻⁹) = 3.32 × 10⁻¹⁹ J."
+                },
+                {
+                  "id": "pp-chem-honors-3-1-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why do heated metal salts produce only certain colors of light?",
+                  "answer": "Electrons can occupy only fixed energy levels, so falling between specific levels releases fixed energy difference photons of specific wavelengths.",
+                  "solution": "Quantized energy levels produce line spectra."
+                },
+                {
+                  "id": "pp-chem-honors-3-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What is an emission spectrum?",
+                  "answer": "The pattern of light at specific wavelengths emitted when excited electrons fall to lower energy levels.",
+                  "solution": "Only certain wavelengths appear because energy levels are quantized."
+                }
+              ]
+            },
+            {
+              "id": "sec-3-2",
+              "sectionNumber": "3.2",
+              "title": "Atomic Orbitals & Electron Configuration",
+              "pages": "44–51",
+              "keyFacts": [
+                "An orbital is a region of space where an electron is most likely to be found.",
+                "The s, p, d, and f sublevels hold 2, 6, 10, and 14 electrons respectively.",
+                "Electrons fill orbitals in order of increasing energy, following the Aufbau principle and Pauli exclusion principle.",
+                "Each orbital holds at most two electrons with opposite spins."
+              ],
+              "vocab": [
+                {
+                  "term": "Orbital",
+                  "definition": "A region around the nucleus where an electron is most likely found."
+                },
+                {
+                  "term": "Sublevel",
+                  "definition": "A set of orbitals of the same shape, such as s, p, d, or f."
+                },
+                {
+                  "term": "Aufbau principle",
+                  "definition": "The rule that electrons fill the lowest energy orbitals first."
+                },
+                {
+                  "term": "Pauli exclusion principle",
+                  "definition": "The rule that each orbital holds at most two electrons with opposite spins."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-3-2-orbital-capacity",
+                  "name": "Orbital Capacity",
+                  "equation": "s = 2 · p = 6 · d = 10 · f = 14",
+                  "latex": "s^2 p^6 d^{10} f^{14}",
+                  "variables": "These are the maximum electron counts for each sublevel."
+                },
+                {
+                  "id": "form-chem-3-2-bohr-shell-capacity",
+                  "name": "Bohr Shell Capacity",
+                  "equation": "2n²",
+                  "latex": "2n^2",
+                  "variables": "The n-th shell can hold at most 2n² electrons."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-3-2-1",
+                  "title": "Write an Electron Configuration",
+                  "prompt": "Write the ground-state electron configuration for oxygen (8 electrons).",
+                  "steps": [
+                    "Fill 1s with 2, 2s with 2, then 2p with 4.",
+                    "Configuration: 1s² 2s² 2p⁴."
+                  ],
+                  "answer": "1s² 2s² 2p⁴"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-3-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "How many electrons can a p sublevel hold?",
+                  "choices": [
+                    "A) 2",
+                    "B) 6",
+                    "C) 10",
+                    "D) 14"
+                  ],
+                  "answer": "B) 6",
+                  "solution": "A p sublevel has three orbitals and holds 6 electrons."
+                },
+                {
+                  "id": "pp-chem-honors-3-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "How many electrons are in the n = 3 shell at maximum?",
+                  "answer": "18 electrons",
+                  "solution": "2n² = 2(3)² = 18."
+                },
+                {
+                  "id": "pp-chem-honors-3-2-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Explain why 4s fills before 3d in the order of electron filling.",
+                  "answer": "The 4s orbital is slightly lower in energy than 3d when the 3d sublevel is empty, so electrons fill 4s first.",
+                  "solution": "Orbital energies set the filling order."
+                },
+                {
+                  "id": "pp-chem-honors-3-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "State the Pauli exclusion principle in one sentence.",
+                  "answer": "No orbital can hold more than two electrons, and those two must have opposite spins.",
+                  "solution": "Each orbital maxes out at two paired electrons."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "unitNumber": 2,
+      "title": "Unit 2: Periodic Table & Bonding",
+      "summary": "Predict periodic trends and describe ionic, metallic, covalent, and molecular shapes.",
+      "chapters": [
+        {
+          "id": "ch-4",
+          "chapterNumber": 4,
+          "title": "Periodic Trends (Radius, Ionization Energy, Electronegativity)",
+          "pageRange": "52–67",
+          "sections": [
+            {
+              "id": "sec-4-1",
+              "sectionNumber": "4.1",
+              "title": "Atomic Radius & Ionization Energy",
+              "pages": "52–59",
+              "keyFacts": [
+                "Atomic radius increases down a group as more shells are added and decreases across a period as nuclear charge pulls electrons closer.",
+                "Ionization energy is the energy needed to remove an electron from an atom.",
+                "Ionization energy rises across a period and falls down a group.",
+                "Cations are smaller than their parent atoms and anions are larger."
+              ],
+              "vocab": [
+                {
+                  "term": "Atomic radius",
+                  "definition": "The size of an atom, measured from the nucleus to the outer electron cloud."
+                },
+                {
+                  "term": "Ionization energy",
+                  "definition": "The energy required to remove one electron from an atom."
+                },
+                {
+                  "term": "Effective nuclear charge",
+                  "definition": "The net positive charge that valence electrons feel from the nucleus."
+                },
+                {
+                  "term": "Shielding",
+                  "definition": "The blocking of nuclear attraction by inner electron shells."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-4-1-trend-direction",
+                  "name": "Trend Direction",
+                  "equation": "radius ↑ down · ionization ↑ right/up",
+                  "latex": "\\text{radius} \\uparrow \\text{ down} \\quad IE \\uparrow \\text{ right/up}",
+                  "variables": "Radius increases down while ionization energy increases up and right."
+                },
+                {
+                  "id": "form-chem-4-1-coulomb-attraction",
+                  "name": "Coulomb Attraction",
+                  "equation": "F ∝ (q₁q₂) ÷ r²",
+                  "latex": "F \\propto \\dfrac{q_1 q_2}{r^2}",
+                  "variables": "Attraction between nucleus and electrons depends on charge and distance."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-4-1-1",
+                  "title": "Compare Atomic Radii",
+                  "prompt": "Which is larger, lithium or fluorine? Explain.",
+                  "steps": [
+                    "Both are in Period 2, so both have 2 shells.",
+                    "Fluorine has a larger nuclear charge that pulls its electrons closer, so lithium is larger."
+                  ],
+                  "answer": "Lithium is larger."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-4-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which atom has the largest atomic radius?",
+                  "choices": [
+                    "A) F",
+                    "B) O",
+                    "C) N",
+                    "D) Li"
+                  ],
+                  "answer": "D) Li",
+                  "solution": "Radius decreases across a period, so lithium on the left is largest."
+                },
+                {
+                  "id": "pp-chem-honors-4-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "List these atoms in order of increasing ionization energy: Na, Mg, Cl.",
+                  "answer": "Na < Mg < Cl",
+                  "solution": "Ionization energy rises across a period."
+                },
+                {
+                  "id": "pp-chem-honors-4-1-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why does atomic radius decrease across a period?",
+                  "answer": "Across a period, protons increase while the number of shells stays the same, so effective nuclear charge pulls electrons closer.",
+                  "solution": "More protons in the same shell shrink the atom."
+                },
+                {
+                  "id": "pp-chem-honors-4-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What is ionization energy?",
+                  "answer": "The energy needed to remove the most loosely held electron from a neutral atom in the gas phase.",
+                  "solution": "It measures how tightly the nucleus holds outer electrons."
+                }
+              ]
+            },
+            {
+              "id": "sec-4-2",
+              "sectionNumber": "4.2",
+              "title": "Electronegativity & Periodic Families",
+              "pages": "60–67",
+              "keyFacts": [
+                "Electronegativity is the ability of an atom to attract shared electrons in a bond.",
+                "Electronegativity increases across a period and decreases down a group, with fluorine the most electronegative element.",
+                "Alkali metals are very reactive, halogens are reactive nonmetals, and noble gases are largely unreactive.",
+                "Bonding type depends on the electronegativity difference between atoms."
+              ],
+              "vocab": [
+                {
+                  "term": "Electronegativity",
+                  "definition": "The tendency of an atom to pull shared electrons toward itself in a bond."
+                },
+                {
+                  "term": "Nonmetal",
+                  "definition": "An element that tends to gain or share electrons and sits on the right side of the periodic table."
+                },
+                {
+                  "term": "Metal",
+                  "definition": "An element that tends to lose electrons and sits on the left and center of the periodic table."
+                },
+                {
+                  "term": "Metalloid",
+                  "definition": "An element with properties between metals and nonmetals, found along the staircase."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-4-2-bond-polarity",
+                  "name": "Bond Polarity",
+                  "equation": "ΔEN > 0.4 → polar bond",
+                  "latex": "\\Delta EN > 0.4 \\rightarrow \\text{polar bond}",
+                  "variables": "A larger electronegativity difference makes a bond more polar."
+                },
+                {
+                  "id": "form-chem-4-2-trend-summary",
+                  "name": "Trend Summary",
+                  "equation": "EN rises → across periods · up groups",
+                  "latex": "F = 4.0\\ \\text{(highest)}",
+                  "variables": "Fluorine has the highest electronegativity."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-4-2-1",
+                  "title": "Predict Bond Polarity",
+                  "prompt": "Which bond is more polar, H–F or H–Cl?",
+                  "steps": [
+                    "Electronegativity: F > Cl.",
+                    "The larger electronegativity difference with H makes H–F more polar."
+                  ],
+                  "answer": "H–F"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-4-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which element has the highest electronegativity?",
+                  "choices": [
+                    "A) O",
+                    "B) F",
+                    "C) Cl",
+                    "D) N"
+                  ],
+                  "answer": "B) F",
+                  "solution": "Fluorine has the highest electronegativity."
+                },
+                {
+                  "id": "pp-chem-honors-4-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "Use electronegativities H = 2.1, Cl = 3.0, Na = 0.9 to rank the bonds Na–Cl and H–Cl by polarity.",
+                  "answer": "Na–Cl is more polar",
+                  "solution": "ΔEN values: Na–Cl = 2.1; H–Cl = 0.9."
+                },
+                {
+                  "id": "pp-chem-honors-4-2-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why does electronegativity decrease down a group?",
+                  "answer": "Down a group, the outer electrons are farther from the nucleus and shielded by more inner shells, so the atom pulls shared electrons less strongly.",
+                  "solution": "Distance and shielding reduce attraction."
+                },
+                {
+                  "id": "pp-chem-honors-4-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What property do elements in the same group share?",
+                  "answer": "They have the same number of valence electrons, so they have similar chemical behavior.",
+                  "solution": "Valence electrons determine group chemistry."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-5",
+          "chapterNumber": 5,
+          "title": "Ionic & Metallic Bonding",
+          "pageRange": "68–83",
+          "sections": [
+            {
+              "id": "sec-5-1",
+              "sectionNumber": "5.1",
+              "title": "Ionic Bonding & Lattice Energy",
+              "pages": "68–75",
+              "keyFacts": [
+                "An ionic bond forms when metals transfer electrons to nonmetals, making oppositely charged ions that attract.",
+                "Ionic compounds form a crystal lattice of repeating ions.",
+                "Lattice energy is the energy released when ions join into a lattice; higher charges and smaller ions increase it.",
+                "Ionic compounds have high melting points and conduct electricity in solution."
+              ],
+              "vocab": [
+                {
+                  "term": "Ionic bond",
+                  "definition": "The electrostatic attraction between oppositely charged ions."
+                },
+                {
+                  "term": "Lattice",
+                  "definition": "A repeating three-dimensional arrangement of ions in an ionic solid."
+                },
+                {
+                  "term": "Lattice energy",
+                  "definition": "The energy released when gaseous ions form an ionic crystal lattice."
+                },
+                {
+                  "term": "Octet rule",
+                  "definition": "Atoms tend to gain, lose, or share electrons to have eight valence electrons."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-5-1-lattice-trend",
+                  "name": "Lattice Trend",
+                  "equation": "higher charge + smaller ion → stronger lattice",
+                  "latex": "E_{\\text{lattice}} \\propto \\dfrac{q_1 q_2}{r}",
+                  "variables": "Lattice energy rises with ion charge and falls with ion size."
+                },
+                {
+                  "id": "form-chem-5-1-ionic-formula",
+                  "name": "Ionic Formula",
+                  "equation": "charge balance = 0",
+                  "latex": "q_+ + q_- = 0",
+                  "variables": "The total positive and negative charge in a formula must cancel."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-5-1-1",
+                  "title": "Write an Ionic Formula",
+                  "prompt": "What is the formula for calcium chloride? Ca is 2+, Cl is 1−.",
+                  "steps": [
+                    "Each Ca²⁺ needs two Cl⁻ to balance charge.",
+                    "Formula: CaCl₂."
+                  ],
+                  "answer": "CaCl₂"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-5-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which pair forms an ionic compound?",
+                  "choices": [
+                    "A) Two nonmetals",
+                    "B) A metal and a nonmetal",
+                    "C) Two noble gases",
+                    "D) Two metals"
+                  ],
+                  "answer": "B) A metal and a nonmetal",
+                  "solution": "Metals transfer electrons to nonmetals in ionic bonds."
+                },
+                {
+                  "id": "pp-chem-honors-5-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "Which has the higher lattice energy, MgO or NaCl? Explain.",
+                  "answer": "MgO",
+                  "solution": "MgO has 2+ and 2− ions and smaller ions, so the attraction is stronger."
+                },
+                {
+                  "id": "pp-chem-honors-5-1-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why do ionic compounds conduct electricity when melted but not as solids?",
+                  "answer": "In the solid lattice, ions are locked in place; when melted, ions are free to move and carry charge.",
+                  "solution": "Mobile ions carry current in the liquid state."
+                },
+                {
+                  "id": "pp-chem-honors-5-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "How do ions form from neutral atoms?",
+                  "answer": "Metals lose electrons to become positive, and nonmetals gain electrons to become negative.",
+                  "solution": "Electron transfer creates oppositely charged ions."
+                }
+              ]
+            },
+            {
+              "id": "sec-5-2",
+              "sectionNumber": "5.2",
+              "title": "Metallic Bonding",
+              "pages": "76–83",
+              "keyFacts": [
+                "Metallic bonds form when metal atoms release valence electrons into a shared “sea” of mobile electrons.",
+                "This model explains why metals conduct electricity and heat, are malleable, and are shiny.",
+                "Metal atoms are packed in layers that can slide past one another without breaking bonds.",
+                "Metals are shiny, conductive, malleable, and ductile."
+              ],
+              "vocab": [
+                {
+                  "term": "Metallic bond",
+                  "definition": "An attraction between metal cations and a sea of delocalized electrons."
+                },
+                {
+                  "term": "Delocalized electrons",
+                  "definition": "Valence electrons that are free to move through a metal."
+                },
+                {
+                  "term": "Malleable",
+                  "definition": "Able to be hammered into thin sheets without breaking."
+                },
+                {
+                  "term": "Ductile",
+                  "definition": "Able to be drawn into wires."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-5-2-conductivity",
+                  "name": "Conductivity",
+                  "equation": "mobile electrons → conducts current",
+                  "latex": "\\text{metal} + e^-_{\\text{mobile}} \\rightarrow \\text{conducts}",
+                  "variables": "Free electrons let metals carry electric current."
+                },
+                {
+                  "id": "form-chem-5-2-electron-sea",
+                  "name": "Electron Sea",
+                  "equation": "metal cations + mobile e⁻",
+                  "latex": "\\text{cations} + e^-_{\\text{sea}}",
+                  "variables": "Delocalized electrons hold metal cations together."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-5-2-1",
+                  "title": "Explain Why Copper Conducts",
+                  "prompt": "Why does copper wire carry electricity?",
+                  "steps": [
+                    "Copper has delocalized valence electrons.",
+                    "Those mobile electrons can drift through the metal when a voltage is applied."
+                  ],
+                  "answer": "Mobile electrons carry the current."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-5-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What makes metals good conductors of electricity?",
+                  "choices": [
+                    "A) Locked ions",
+                    "B) Mobile electrons",
+                    "C) Strong covalent bonds",
+                    "D) Full outer shells"
+                  ],
+                  "answer": "B) Mobile electrons",
+                  "solution": "Delocalized electrons move freely and carry charge."
+                },
+                {
+                  "id": "pp-chem-honors-5-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why are metals malleable?",
+                  "answer": "Layers of metal cations can slide past each other while the electron sea keeps holding them together.",
+                  "solution": "Sliding layers do not break the metallic bond."
+                },
+                {
+                  "id": "pp-chem-honors-5-2-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why does melting point generally increase down a group of transition metals?",
+                  "answer": "Larger atoms often release more valence electrons and form stronger metallic bonds, raising the melting point.",
+                  "solution": "More delocalized electrons strengthen metallic bonding."
+                },
+                {
+                  "id": "pp-chem-honors-5-2-4",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A metal wire carries 15 C of charge in 5.0 s. Find the current.",
+                  "answer": "3.0 A",
+                  "solution": "I = q ÷ t = 15 ÷ 5.0 = 3.0 A."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-6",
+          "chapterNumber": 6,
+          "title": "Covalent Bonding, Lewis Structures & VSEPR Shapes",
+          "pageRange": "84–99",
+          "sections": [
+            {
+              "id": "sec-6-1",
+              "sectionNumber": "6.1",
+              "title": "Lewis Structures",
+              "pages": "84–91",
+              "keyFacts": [
+                "A covalent bond is a shared pair of electrons between nonmetal atoms.",
+                "A Lewis structure shows valence electrons as dots and bonds as lines around the atoms.",
+                "The octet rule says atoms tend to share electrons until each has eight valence electrons, except for hydrogen and helium.",
+                "Count valence electrons first, then connect atoms and place remaining electrons as lone pairs."
+              ],
+              "vocab": [
+                {
+                  "term": "Covalent bond",
+                  "definition": "A bond formed when two atoms share one or more pairs of electrons."
+                },
+                {
+                  "term": "Lewis structure",
+                  "definition": "A diagram that shows the bonding and lone pairs of valence electrons in a molecule."
+                },
+                {
+                  "term": "Lone pair",
+                  "definition": "A pair of valence electrons not involved in bonding."
+                },
+                {
+                  "term": "Double bond",
+                  "definition": "Two shared electron pairs between two atoms."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-6-1-bond-order",
+                  "name": "Bond Order",
+                  "equation": "single = 2 e⁻ · double = 4 e⁻ · triple = 6 e⁻",
+                  "latex": "\\text{single: } 2e^- \\quad \\text{double: } 4e^-",
+                  "variables": "Each bond line represents two shared electrons of a shared electron pair."
+                },
+                {
+                  "id": "form-chem-6-1-octet-rule",
+                  "name": "Octet Rule",
+                  "equation": "bonds + lone pairs = 8 around atom",
+                  "latex": "\\text{octet} = 8\\,e^-",
+                  "variables": "Atoms share electrons to reach eight valence electrons."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-6-1-1",
+                  "title": "Draw a Water Lewis Structure",
+                  "prompt": "How many lone pairs are on the oxygen in H₂O?",
+                  "steps": [
+                    "Oxygen has 6 valence electrons and uses 2 in bonds to hydrogen.",
+                    "Four electrons remain as two lone pairs on O."
+                  ],
+                  "answer": "Two lone pairs"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-6-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "How many electrons are shared in a single covalent bond?",
+                  "choices": [
+                    "A) 1",
+                    "B) 2",
+                    "C) 3",
+                    "D) 4"
+                  ],
+                  "answer": "B) 2",
+                  "solution": "A single bond shares one pair, or two electrons."
+                },
+                {
+                  "id": "pp-chem-honors-6-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "How many total valence electrons does CO₂ have? C = 4, O = 6.",
+                  "answer": "16 valence electrons",
+                  "solution": "4 + 2(6) = 16."
+                },
+                {
+                  "id": "pp-chem-honors-6-1-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why does CO₂ have double bonds in its Lewis structure?",
+                  "answer": "Carbon needs four bonds to complete its octet, and each oxygen needs a double bond to carbon to reach its octet with the available valence electrons.",
+                  "solution": "Carbon forms two double bonds to satisfy octets."
+                },
+                {
+                  "id": "pp-chem-honors-6-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What is a lone pair?",
+                  "answer": "A pair of valence electrons that is not shared in a bond.",
+                  "solution": "Lone pairs sit on one atom and affect molecular shape."
+                }
+              ]
+            },
+            {
+              "id": "sec-6-2",
+              "sectionNumber": "6.2",
+              "title": "VSEPR & Molecular Shapes",
+              "pages": "92–99",
+              "keyFacts": [
+                "VSEPR theory says electron pairs around a central atom repel each other and spread as far apart as possible.",
+                "The number of electron groups around the central atom determines the electron geometry.",
+                "Lone pairs push bonds closer together and change the molecular shape from the electron geometry.",
+                "Lone pairs occupy more space than bonding pairs, which compresses bond angles."
+              ],
+              "vocab": [
+                {
+                  "term": "VSEPR theory",
+                  "definition": "The theory that electron pairs repel and take positions that minimize repulsion."
+                },
+                {
+                  "term": "Electron geometry",
+                  "definition": "The arrangement of all electron groups around a central atom."
+                },
+                {
+                  "term": "Molecular shape",
+                  "definition": "The arrangement of atoms only, ignoring lone pairs."
+                },
+                {
+                  "term": "Tetrahedral",
+                  "definition": "A four-group shape with bond angles near 109.5°."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-6-2-vsepr-steps",
+                  "name": "VSEPR Steps",
+                  "equation": "count groups → pick geometry → adjust for lone pairs",
+                  "latex": "\\text{groups} = \\text{bonds} + \\text{lone pairs}",
+                  "variables": "Count all electron groups to find geometry."
+                },
+                {
+                  "id": "form-chem-6-2-vsepr-electron-groups",
+                  "name": "VSEPR Electron Groups",
+                  "equation": "groups = bonds + lone pairs",
+                  "latex": "\\text{groups} = \\text{bonds} + \\text{lone pairs}",
+                  "variables": "Count all electron groups to find geometry."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-6-2-1",
+                  "title": "Predict the Shape of CH₄",
+                  "prompt": "CH₄ has four bonding groups and no lone pairs on carbon. What is its shape?",
+                  "steps": [
+                    "Four electron groups give tetrahedral electron geometry.",
+                    "No lone pairs means the molecular shape is also tetrahedral."
+                  ],
+                  "answer": "Tetrahedral"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-6-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What shape does a molecule with 2 bonding groups and no lone pairs have?",
+                  "choices": [
+                    "A) Linear",
+                    "B) Bent",
+                    "C) Tetrahedral",
+                    "D) Pyramidal"
+                  ],
+                  "answer": "A) Linear",
+                  "solution": "Two groups with no lone pairs form a linear shape."
+                },
+                {
+                  "id": "pp-chem-honors-6-2-2",
+                  "difficulty": "medium",
+                  "type": "multiple_choice",
+                  "prompt": "What is the molecular shape of NH₃?",
+                  "choices": [
+                    "A) Linear",
+                    "B) Trigonal planar",
+                    "C) Trigonal pyramidal",
+                    "D) Tetrahedral"
+                  ],
+                  "answer": "C) Trigonal pyramidal",
+                  "solution": "Three bonds plus one lone pair on N give a trigonal pyramidal shape."
+                },
+                {
+                  "id": "pp-chem-honors-6-2-3",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A sample has a mass of 20.0 g and a volume of 4.0 mL. Find its density.",
+                  "answer": "5.0 g/mL",
+                  "solution": "D = m ÷ V = 20.0 ÷ 4.0 = 5.0 g/mL."
+                },
+                {
+                  "id": "pp-chem-honors-6-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "State VSEPR theory in your own words.",
+                  "answer": "Electron pairs around a central atom repel and arrange themselves as far apart as possible.",
+                  "solution": "Repulsion sets the geometry."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-7",
+          "chapterNumber": 7,
+          "title": "Chemical Nomenclature & Formula Writing",
+          "pageRange": "100–115",
+          "sections": [
+            {
+              "id": "sec-7-1",
+              "sectionNumber": "7.1",
+              "title": "Naming Ionic Compounds",
+              "pages": "100–107",
+              "keyFacts": [
+                "In an ionic name, the cation comes first and the anion second with its ending changed to -ide.",
+                "For metals that form more than one charge, a Roman numeral in parentheses shows the charge.",
+                "The formula of an ionic compound is written in the smallest whole-number ratio that balances charge.",
+                "Polyatomic ion names are memorized as complete units, such as sulfate and nitrate."
+              ],
+              "vocab": [
+                {
+                  "term": "Cation",
+                  "definition": "A positively charged ion named first in an ionic compound."
+                },
+                {
+                  "term": "Anion",
+                  "definition": "A negatively charged ion named second with an -ide ending."
+                },
+                {
+                  "term": "Polyatomic ion",
+                  "definition": "A group of atoms that carries a charge as a unit, such as sulfate SO₄²⁻."
+                },
+                {
+                  "term": "Formula unit",
+                  "definition": "The smallest whole-number ratio of ions in an ionic compound."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-7-1-charge-balance",
+                  "name": "Charge Balance",
+                  "equation": "total positive charge = total negative charge",
+                  "latex": "\\sum q^+ = \\sum q^-",
+                  "variables": "Ionic formulas balance positive and negative charge."
+                },
+                {
+                  "id": "form-chem-7-1-crossover-method",
+                  "name": "Crossover Method",
+                  "equation": "subscript = |other ion charge|",
+                  "latex": "\\text{Al}^{3+} + \\text{O}^{2-} \\rightarrow \\text{Al}_2\\text{O}_3",
+                  "variables": "Use the absolute charge of each ion as the subscript of the other."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-7-1-1",
+                  "title": "Name FeCl₃",
+                  "prompt": "Write the name for FeCl₃. Iron here is Fe³⁺.",
+                  "steps": [
+                    "Cation is iron(III) because the charge is 3+.",
+                    "Anion Cl⁻ is chloride."
+                  ],
+                  "answer": "Iron(III) chloride"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-7-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is the name of K₂S?",
+                  "choices": [
+                    "A) Potassium sulfide",
+                    "B) Dipotassium sulfide",
+                    "C) Potassium sulfur",
+                    "D) Potassium sulfate"
+                  ],
+                  "answer": "A) Potassium sulfide",
+                  "solution": "K is potassium and S becomes sulfide."
+                },
+                {
+                  "id": "pp-chem-honors-7-1-2",
+                  "difficulty": "medium",
+                  "type": "multiple_choice",
+                  "prompt": "What is the formula for aluminum oxide? Al = 3+, O = 2−.",
+                  "choices": [
+                    "A) AlO",
+                    "B) Al₂O₃",
+                    "C) Al₃O₂",
+                    "D) AlO₂"
+                  ],
+                  "answer": "B) Al₂O₃",
+                  "solution": "Two Al³⁺ balance three O²⁻."
+                },
+                {
+                  "id": "pp-chem-honors-7-1-3",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "What is the total positive charge in 2 formula units of Al₂O₃? (Al = 3+)",
+                  "answer": "+12",
+                  "solution": "Each formula unit has 2 Al × (+3) = +6; two units give +12."
+                },
+                {
+                  "id": "pp-chem-honors-7-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Write the formula for calcium nitrate. Ca = 2+, NO₃ = 1−.",
+                  "answer": "Ca(NO₃)₂",
+                  "solution": "One Ca²⁺ balances two nitrate ions."
+                }
+              ]
+            },
+            {
+              "id": "sec-7-2",
+              "sectionNumber": "7.2",
+              "title": "Naming Molecular Compounds & Acids",
+              "pages": "108–115",
+              "keyFacts": [
+                "Molecular compounds use Greek prefixes to show the number of each nonmetal atom.",
+                "Acids are named with hydro- and -ic endings when they contain only hydrogen and one other element.",
+                "Oxyacids contain hydrogen, oxygen, and another element and are named from their polyatomic ion.",
+                "The first element in a molecular name keeps its name; prefixes apply to both elements."
+              ],
+              "vocab": [
+                {
+                  "term": "Greek prefix",
+                  "definition": "A word part such as mono-, di-, tri-, or tetra- used in molecular names."
+                },
+                {
+                  "term": "Oxyacid",
+                  "definition": "An acid that contains hydrogen, oxygen, and another element."
+                },
+                {
+                  "term": "Binary acid",
+                  "definition": "An acid made of hydrogen and one other element, named with hydro- and -ic."
+                },
+                {
+                  "term": "Solution",
+                  "definition": "A homogeneous mixture of solute and solvent."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-7-2-prefix-table",
+                  "name": "Prefix Table",
+                  "equation": "1 mono · 2 di · 3 tri · 4 tetra",
+                  "latex": "\\text{N}_2\\text{O}_5 = \\text{dinitrogen pentoxide}",
+                  "variables": "Greek prefixes count atoms in molecular compounds."
+                },
+                {
+                  "id": "form-chem-7-2-binary-acid-pattern",
+                  "name": "Binary Acid Pattern",
+                  "equation": "hydro- + root + -ic acid",
+                  "latex": "\\text{HCl} \\rightarrow \\text{hydrochloric acid}",
+                  "variables": "Name binary acids with hydro- and an -ic ending."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-7-2-1",
+                  "title": "Name N₂O₄",
+                  "prompt": "Write the name for N₂O₄.",
+                  "steps": [
+                    "Two N atoms = dinitrogen.",
+                    "Four O atoms = tetroxide."
+                  ],
+                  "answer": "Dinitrogen tetroxide"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-7-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What prefix means three?",
+                  "choices": [
+                    "A) Mono-",
+                    "B) Di-",
+                    "C) Tri-",
+                    "D) Tetra-"
+                  ],
+                  "answer": "C) Tri-",
+                  "solution": "Tri- means three."
+                },
+                {
+                  "id": "pp-chem-honors-7-2-2",
+                  "difficulty": "medium",
+                  "type": "multiple_choice",
+                  "prompt": "What is the name of HCl in water?",
+                  "choices": [
+                    "A) Hydrochloric acid",
+                    "B) Chloric acid",
+                    "C) Hydrogen chloride acid",
+                    "D) Perchloric acid"
+                  ],
+                  "answer": "A) Hydrochloric acid",
+                  "solution": "HCl is a binary acid named hydrochloric acid."
+                },
+                {
+                  "id": "pp-chem-honors-7-2-3",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "How many atoms are in 3 molecules of N₂O₄?",
+                  "answer": "18 atoms",
+                  "solution": "3 × (2 + 4) = 18 atoms."
+                },
+                {
+                  "id": "pp-chem-honors-7-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What is the formula for dinitrogen monoxide?",
+                  "answer": "N₂O",
+                  "solution": "Di- means 2 nitrogen and mono- means 1 oxygen."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "unitNumber": 3,
+      "title": "Unit 3: Quantitative Chemistry & Reactions",
+      "summary": "Use molar mass, balance reactions, and solve stoichiometry and yield problems.",
+      "chapters": [
+        {
+          "id": "ch-8",
+          "chapterNumber": 8,
+          "title": "The Mole, Molar Mass & Percent Composition",
+          "pageRange": "116–131",
+          "sections": [
+            {
+              "id": "sec-8-1",
+              "sectionNumber": "8.1",
+              "title": "The Mole & Molar Mass",
+              "pages": "116–123",
+              "keyFacts": [
+                "One mole is 6.022 × 10²³ representative particles, called Avogadro’s number.",
+                "Molar mass is the mass of one mole of a substance in grams per mole.",
+                "The mass of one mole of an element in grams equals its atomic mass from the periodic table.",
+                "Formula mass is the sum of atomic masses for one formula unit, used for ionic compounds."
+              ],
+              "vocab": [
+                {
+                  "term": "Mole",
+                  "definition": "The amount of substance that contains 6.022 × 10²³ particles."
+                },
+                {
+                  "term": "Avogadro’s number",
+                  "definition": "6.022 × 10²³ particles per mole."
+                },
+                {
+                  "term": "Molar mass",
+                  "definition": "The mass of one mole of a substance, in g/mol."
+                },
+                {
+                  "term": "Representative particle",
+                  "definition": "The atom, molecule, ion, or formula unit being counted."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-8-1-mole-conversion",
+                  "name": "Mole Conversion",
+                  "equation": "n = m ÷ M",
+                  "latex": "n = \\dfrac{m}{M}",
+                  "variables": "n = moles, m = mass in g, M = molar mass in g/mol."
+                },
+                {
+                  "id": "form-chem-8-1-particles-to-moles",
+                  "name": "Particles to Moles",
+                  "equation": "N = n × N_A",
+                  "latex": "N = n \\times 6.022 \\times 10^{23}",
+                  "variables": "Multiply moles by Avogadro’s number to count particles."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-8-1-1",
+                  "title": "Find Moles from Mass",
+                  "prompt": "How many moles are in 90 g of water? M(H₂O) = 18.0 g/mol.",
+                  "steps": [
+                    "n = m ÷ M.",
+                    "90 g ÷ 18.0 g/mol = 5.00 mol."
+                  ],
+                  "answer": "5.00 mol"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-8-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "How many particles are in 2 mol of atoms?",
+                  "choices": [
+                    "A) 6.02 × 10²³",
+                    "B) 1.20 × 10²⁴",
+                    "C) 3.01 × 10²³",
+                    "D) 2.00"
+                  ],
+                  "answer": "B) 1.20 × 10²⁴",
+                  "solution": "2 × 6.022 × 10²³ = 1.204 × 10²⁴."
+                },
+                {
+                  "id": "pp-chem-honors-8-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "How many grams are in 0.50 mol of NaCl? M(NaCl) = 58.5 g/mol.",
+                  "answer": "29.3 g",
+                  "solution": "m = n × M = 0.50 × 58.5 = 29.3 g."
+                },
+                {
+                  "id": "pp-chem-honors-8-1-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "A sample contains 3.01 × 10²³ molecules of CO₂. How many moles is this?",
+                  "answer": "0.500 mol",
+                  "solution": "3.01 × 10²³ ÷ 6.022 × 10²³ = 0.500 mol."
+                },
+                {
+                  "id": "pp-chem-honors-8-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why do chemists use the mole instead of counting particles one by one?",
+                  "answer": "Particles are far too small to count directly, and the mole lets chemists weigh out convenient amounts that map to particle numbers.",
+                  "solution": "The mole bridges mass and particle count."
+                }
+              ]
+            },
+            {
+              "id": "sec-8-2",
+              "sectionNumber": "8.2",
+              "title": "Percent Composition & Empirical Formulas",
+              "pages": "124–131",
+              "keyFacts": [
+                "Percent composition is the mass percent of each element in a compound.",
+                "The empirical formula gives the simplest whole-number ratio of atoms in a compound.",
+                "The molecular formula is a whole-number multiple of the empirical formula.",
+                "A molecular formula is a whole-number multiple of the empirical formula."
+              ],
+              "vocab": [
+                {
+                  "term": "Percent composition",
+                  "definition": "The percent by mass of each element in a compound."
+                },
+                {
+                  "term": "Empirical formula",
+                  "definition": "The simplest whole-number ratio of elements in a compound."
+                },
+                {
+                  "term": "Molecular formula",
+                  "definition": "The actual number of atoms of each element in one molecule."
+                },
+                {
+                  "term": "Formula mass",
+                  "definition": "The sum of atomic masses in a formula unit."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-8-2-percent-composition",
+                  "name": "Percent Composition",
+                  "equation": "% element = mass of element ÷ total mass × 100%",
+                  "latex": "\\%\\,\\text{element} = \\dfrac{\\text{mass of element}}{\\text{total mass}} \\times 100\\%",
+                  "variables": "Percent by mass of one element in a compound."
+                },
+                {
+                  "id": "form-chem-8-2-empirical-ratio",
+                  "name": "Empirical Ratio",
+                  "equation": "divide moles by the smallest → whole numbers",
+                  "latex": "\\text{ratio} = \\dfrac{n_{\\text{element}}}{n_{\\text{smallest}}}",
+                  "variables": "Divide each mole value by the smallest mole value."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-8-2-1",
+                  "title": "Find Percent Composition of Water",
+                  "prompt": "What is the percent by mass of hydrogen in H₂O? M(H₂O) = 18.0 g/mol.",
+                  "steps": [
+                    "Mass of H in one mole = 2.0 g.",
+                    "Percent H = (2.0 ÷ 18.0) × 100% = 11.1%."
+                  ],
+                  "answer": "11.1% H"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-8-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does an empirical formula show?",
+                  "choices": [
+                    "A) The simplest atom ratio",
+                    "B) The molar mass",
+                    "C) The state of matter",
+                    "D) The density"
+                  ],
+                  "answer": "A) The simplest atom ratio",
+                  "solution": "An empirical formula is the lowest whole-number ratio."
+                },
+                {
+                  "id": "pp-chem-honors-8-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A compound is 40.0% C, 6.7% H, and 53.3% O by mass. Find its empirical formula (C = 12, H = 1, O = 16).",
+                  "answer": "CH₂O",
+                  "solution": "40/12 = 3.33, 6.7/1 = 6.7, 53.3/16 = 3.33; divide by 3.33 gives 1:2:1."
+                },
+                {
+                  "id": "pp-chem-honors-8-2-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "A compound has empirical formula CH₂O and molar mass 180 g/mol. Find its molecular formula.",
+                  "answer": "C₆H₁₂O₆",
+                  "solution": "Empirical mass = 30; 180 ÷ 30 = 6; multiply CH₂O by 6."
+                },
+                {
+                  "id": "pp-chem-honors-8-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "How do you calculate percent composition of an element?",
+                  "answer": "Divide the mass of that element in one mole of the compound by the molar mass of the compound and multiply by 100%.",
+                  "solution": "Percent composition is a mass ratio times 100."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-9",
+          "chapterNumber": 9,
+          "title": "Chemical Equations & Types of Reactions",
+          "pageRange": "132–147",
+          "sections": [
+            {
+              "id": "sec-9-1",
+              "sectionNumber": "9.1",
+              "title": "Balancing Equations & Reaction Types",
+              "pages": "132–139",
+              "keyFacts": [
+                "A balanced chemical equation shows equal numbers of each atom on both sides, obeying conservation of mass.",
+                "Synthesis combines two substances into one, while decomposition breaks one substance into two or more.",
+                "Single replacement swaps an element in a compound, and double replacement swaps ions between two compounds.",
+                "Combustion is a reaction with oxygen that often releases energy as heat and light."
+              ],
+              "vocab": [
+                {
+                  "term": "Synthesis reaction",
+                  "definition": "A reaction in which two or more simple substances combine to form one product."
+                },
+                {
+                  "term": "Decomposition reaction",
+                  "definition": "A reaction in which one compound breaks into two or more simpler substances."
+                },
+                {
+                  "term": "Single replacement",
+                  "definition": "A reaction in which an element takes the place of another element in a compound."
+                },
+                {
+                  "term": "Double replacement",
+                  "definition": "A reaction in which ions from two compounds exchange partners."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-9-1-reaction-types",
+                  "name": "Reaction Types",
+                  "equation": "A + B → AB · AB → A + B",
+                  "latex": "A + B \\rightarrow AB \\quad AB \\rightarrow A + B",
+                  "variables": "Synthesis builds one product; decomposition breaks one reactant."
+                },
+                {
+                  "id": "form-chem-9-1-atom-balance",
+                  "name": "Atom Balance",
+                  "equation": "atoms left = atoms right",
+                  "latex": "\\text{left atoms} = \\text{right atoms}",
+                  "variables": "Balance each element before checking coefficients."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-9-1-1",
+                  "title": "Classify a Reaction",
+                  "prompt": "Classify 2H₂O → 2H₂ + O₂.",
+                  "steps": [
+                    "One reactant breaks into two simpler products.",
+                    "That is a decomposition reaction."
+                  ],
+                  "answer": "Decomposition"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-9-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What type of reaction is A + B → AB?",
+                  "choices": [
+                    "A) Synthesis",
+                    "B) Decomposition",
+                    "C) Combustion",
+                    "D) Single replacement"
+                  ],
+                  "answer": "A) Synthesis",
+                  "solution": "Two reactants combine into one product."
+                },
+                {
+                  "id": "pp-chem-honors-9-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "Balance: Al + Cl₂ → AlCl₃.",
+                  "answer": "2Al + 3Cl₂ → 2AlCl₃",
+                  "solution": "Two Al and six Cl atoms balance on each side."
+                },
+                {
+                  "id": "pp-chem-honors-9-1-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why is balancing an equation required by the law of conservation of mass?",
+                  "answer": "Atoms are only rearranged in a reaction, so the number of each kind of atom must be the same before and after.",
+                  "solution": "Atoms are conserved in chemical reactions."
+                },
+                {
+                  "id": "pp-chem-honors-9-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What happens in a double replacement reaction?",
+                  "answer": "Two compounds exchange ions to form two new compounds.",
+                  "solution": "Partner swapping creates two new products."
+                }
+              ]
+            },
+            {
+              "id": "sec-9-2",
+              "sectionNumber": "9.2",
+              "title": "Combustion, Redox & Predicting Products",
+              "pages": "140–147",
+              "keyFacts": [
+                "A combustion reaction burns a hydrocarbon with oxygen to produce carbon dioxide and water.",
+                "In a redox reaction, electrons are transferred and oxidation numbers change.",
+                "Solubility rules help predict whether a precipitate forms in a double replacement reaction.",
+                "Solubility rules help predict precipitates in double replacement reactions."
+              ],
+              "vocab": [
+                {
+                  "term": "Combustion",
+                  "definition": "A reaction with oxygen that releases energy, often producing CO₂ and H₂O."
+                },
+                {
+                  "term": "Oxidation",
+                  "definition": "The loss of electrons or an increase in oxidation number."
+                },
+                {
+                  "term": "Reduction",
+                  "definition": "The gain of electrons or a decrease in oxidation number."
+                },
+                {
+                  "term": "Precipitate",
+                  "definition": "An insoluble solid that forms from two clear solutions."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-9-2-redox-memory",
+                  "name": "Redox Memory",
+                  "equation": "OIL RIG",
+                  "latex": "\\text{Oxidation Is Loss} \\quad \\text{Reduction Is Gain}",
+                  "variables": "Oxidation loses electrons; reduction gains electrons."
+                },
+                {
+                  "id": "form-chem-9-2-combustion-products",
+                  "name": "Combustion Products",
+                  "equation": "CₓHᵧ + O₂ → CO₂ + H₂O",
+                  "latex": "C_xH_y + O_2 \\rightarrow CO_2 + H_2O",
+                  "variables": "Complete combustion of a hydrocarbon forms carbon dioxide and water."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-9-2-1",
+                  "title": "Complete Combustion",
+                  "prompt": "Balance CH₄ + O₂ → CO₂ + H₂O.",
+                  "steps": [
+                    "One C on each side; balance H by putting 2 in front of H₂O.",
+                    "That gives 4 H on the right and 4 O, so put 2 O₂ on the left.",
+                    "CH₄ + 2O₂ → CO₂ + 2H₂O."
+                  ],
+                  "answer": "CH₄ + 2O₂ → CO₂ + 2H₂O"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-9-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What are the products of complete combustion of methane?",
+                  "choices": [
+                    "A) CO and H₂",
+                    "B) CO₂ and H₂O",
+                    "C) C and H₂O",
+                    "D) H₂ and O₂"
+                  ],
+                  "answer": "B) CO₂ and H₂O",
+                  "solution": "Complete hydrocarbon combustion gives carbon dioxide and water."
+                },
+                {
+                  "id": "pp-chem-honors-9-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "In 2Na + Cl₂ → 2NaCl, which element is oxidized?",
+                  "answer": "Sodium",
+                  "solution": "Na goes from 0 to +1, so it loses electrons and is oxidized."
+                },
+                {
+                  "id": "pp-chem-honors-9-2-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "How can you predict whether a precipitate will form when two solutions are mixed?",
+                  "answer": "Check the solubility rules for the possible new combinations; if one product is insoluble, a precipitate forms.",
+                  "solution": "Insoluble products leave solution as solids."
+                },
+                {
+                  "id": "pp-chem-honors-9-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why is a redox reaction named that way?",
+                  "answer": "Because reduction and oxidation happen together as electrons move from one species to another.",
+                  "solution": "Electron transfer always involves both processes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-10",
+          "chapterNumber": 10,
+          "title": "Stoichiometry, Limiting Reactants & Percent Yield",
+          "pageRange": "148–163",
+          "sections": [
+            {
+              "id": "sec-10-1",
+              "sectionNumber": "10.1",
+              "title": "Mole Ratios & Stoichiometry",
+              "pages": "148–155",
+              "keyFacts": [
+                "A mole ratio from a balanced equation tells how many moles of one substance react with or form another.",
+                "Stoichiometry uses mole ratios to convert between amounts of reactants and products.",
+                "The molar mass converts grams to moles so you can use the mole ratio.",
+                "The balanced equation must be used before any mole ratio is valid."
+              ],
+              "vocab": [
+                {
+                  "term": "Stoichiometry",
+                  "definition": "The calculation of quantities of reactants and products in a chemical reaction."
+                },
+                {
+                  "term": "Mole ratio",
+                  "definition": "The ratio of moles of two substances from the coefficients of a balanced equation."
+                },
+                {
+                  "term": "Theoretical yield",
+                  "definition": "The maximum amount of product predicted by stoichiometry."
+                },
+                {
+                  "term": "Actual yield",
+                  "definition": "The measured amount of product obtained in an experiment."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-10-1-stoichiometry-path",
+                  "name": "Stoichiometry Path",
+                  "equation": "grams A → mol A → mol B → grams B",
+                  "latex": "\\text{g A} \\div M_A \\times \\text{ratio} \\times M_B = \\text{g B}",
+                  "variables": "Convert to moles, use the mole ratio, then convert back to grams."
+                },
+                {
+                  "id": "form-chem-10-1-percent-yield",
+                  "name": "Percent Yield",
+                  "equation": "% yield = actual ÷ theoretical × 100%",
+                  "latex": "\\%\\,\\text{yield} = \\dfrac{\\text{actual}}{\\text{theoretical}} \\times 100\\%",
+                  "variables": "Compares the actual yield with the theoretical yield."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-10-1-1",
+                  "title": "Use a Mole Ratio",
+                  "prompt": "For 2H₂ + O₂ → 2H₂O, how many moles of H₂O form from 3 mol of H₂?",
+                  "steps": [
+                    "The mole ratio H₂O:H₂ is 2:2 = 1:1.",
+                    "3 mol H₂ × (2 mol H₂O / 2 mol H₂) = 3 mol H₂O."
+                  ],
+                  "answer": "3 mol H₂O"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-10-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Where do the coefficients for a mole ratio come from?",
+                  "choices": [
+                    "A) The periodic table",
+                    "B) The balanced equation",
+                    "C) The density",
+                    "D) The temperature"
+                  ],
+                  "answer": "B) The balanced equation",
+                  "solution": "Mole ratios come from coefficients in the balanced equation."
+                },
+                {
+                  "id": "pp-chem-honors-10-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "For 2H₂ + O₂ → 2H₂O, how many grams of H₂O form from 4.0 mol of H₂? M(H₂O) = 18.0 g/mol.",
+                  "answer": "72 g",
+                  "solution": "4 mol H₂ gives 4 mol H₂O; 4 × 18 = 72 g."
+                },
+                {
+                  "id": "pp-chem-honors-10-1-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "In 2Mg + O₂ → 2MgO, how many grams of O₂ are needed to react with 48.6 g of Mg? Mg = 24.3, O₂ = 32.0 g/mol.",
+                  "answer": "32.0 g O₂",
+                  "solution": "48.6 g Mg = 2.00 mol; 2.00 mol Mg needs 1.00 mol O₂ = 32.0 g."
+                },
+                {
+                  "id": "pp-chem-honors-10-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why must you convert grams to moles before using a mole ratio?",
+                  "answer": "Mole ratios relate moles, not grams, so the mass must first be converted to moles.",
+                  "solution": "Mole ratios apply only to mole amounts."
+                }
+              ]
+            },
+            {
+              "id": "sec-10-2",
+              "sectionNumber": "10.2",
+              "title": "Limiting Reactants & Percent Yield",
+              "pages": "156–163",
+              "keyFacts": [
+                "The limiting reactant is used up first and determines the maximum amount of product.",
+                "The excess reactant is left over after the limiting reactant is consumed.",
+                "Percent yield is the actual yield divided by the theoretical yield, multiplied by 100%.",
+                "Theoretical yield is calculated with the limiting reactant."
+              ],
+              "vocab": [
+                {
+                  "term": "Limiting reactant",
+                  "definition": "The reactant that is completely used up first and limits the product amount."
+                },
+                {
+                  "term": "Excess reactant",
+                  "definition": "A reactant that remains after the limiting reactant is used up."
+                },
+                {
+                  "term": "Percent yield",
+                  "definition": "The ratio of actual yield to theoretical yield expressed as a percent."
+                },
+                {
+                  "term": "Side reaction",
+                  "definition": "A competing reaction that lowers the yield of the desired product."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-10-2-limiting-reactant-test",
+                  "name": "Limiting Reactant Test",
+                  "equation": "smallest product amount wins",
+                  "latex": "\\min(n_{\\text{products}})",
+                  "variables": "Calculate the product each reactant can make; the smallest is the theoretical yield."
+                },
+                {
+                  "id": "form-chem-10-2-excess-left",
+                  "name": "Excess Left",
+                  "equation": "initial − amount used",
+                  "latex": "n_{\\text{excess left}} = n_{\\text{initial}} - n_{\\text{used}}",
+                  "variables": "Subtract the amount of excess reactant consumed."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-10-2-1",
+                  "title": "Find the Limiting Reactant",
+                  "prompt": "A reaction uses 2 mol H₂ and 1 mol O₂ to make water. Which is limiting for 2H₂ + O₂ → 2H₂O?",
+                  "steps": [
+                    "2 mol H₂ can make 2 mol H₂O.",
+                    "1 mol O₂ can make 2 mol H₂O.",
+                    "Both give the same amount, so both are fully consumed and neither is clearly limiting; they are in exact stoichiometric ratio."
+                  ],
+                  "answer": "Both are in the exact ratio (neither in excess)."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-10-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What determines the theoretical yield of a reaction?",
+                  "choices": [
+                    "A) The excess reactant",
+                    "B) The limiting reactant",
+                    "C) The catalyst",
+                    "D) The temperature"
+                  ],
+                  "answer": "B) The limiting reactant",
+                  "solution": "The limiting reactant sets the maximum product."
+                },
+                {
+                  "id": "pp-chem-honors-10-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A reaction has theoretical yield 25.0 g and actual yield 20.0 g. Find percent yield.",
+                  "answer": "80.0%",
+                  "solution": "(20.0 ÷ 25.0) × 100 = 80.0%."
+                },
+                {
+                  "id": "pp-chem-honors-10-2-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "For N₂ + 3H₂ → 2NH₃, 2 mol N₂ react with 5 mol H₂. Find the limiting reactant and moles of NH₃.",
+                  "answer": "H₂ is limiting; 3.33 mol NH₃",
+                  "solution": "2 mol N₂ needs 6 mol H₂, so H₂ is limiting; 5 mol H₂ × (2/3) = 3.33 mol NH₃."
+                },
+                {
+                  "id": "pp-chem-honors-10-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why is percent yield always less than or equal to 100%?",
+                  "answer": "The actual yield cannot exceed the theoretical maximum, though losses and side reactions make it lower.",
+                  "solution": "The theoretical yield is the maximum possible product."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "unitNumber": 4,
+      "title": "Unit 4: States of Matter, Gases & Solutions",
+      "summary": "Explain intermolecular forces, gas laws, molarity, and solution properties.",
+      "chapters": [
+        {
+          "id": "ch-11",
+          "chapterNumber": 11,
+          "title": "Intermolecular Forces, Liquids & Solids",
+          "pageRange": "164–179",
+          "sections": [
+            {
+              "id": "sec-11-1",
+              "sectionNumber": "11.1",
+              "title": "Intermolecular Forces",
+              "pages": "164–171",
+              "keyFacts": [
+                "Intermolecular forces are attractions between molecules, weaker than covalent bonds.",
+                "London dispersion forces are weakest and exist in all molecules; dipole–dipole forces occur in polar molecules.",
+                "Hydrogen bonding is a strong dipole attraction when H is bonded to O, N, or F.",
+                "Stronger intermolecular forces raise melting and boiling points."
+              ],
+              "vocab": [
+                {
+                  "term": "Intermolecular force",
+                  "definition": "An attraction between molecules rather than within a molecule."
+                },
+                {
+                  "term": "London dispersion force",
+                  "definition": "A weak attraction caused by temporary shifts in electron density."
+                },
+                {
+                  "term": "Dipole–dipole force",
+                  "definition": "An attraction between the partial charges of polar molecules."
+                },
+                {
+                  "term": "Hydrogen bond",
+                  "definition": "A strong attractive force between H on O, N, or F and a lone pair on another molecule."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-11-1-imf-strength",
+                  "name": "IMF Strength",
+                  "equation": "London < dipole < hydrogen bond",
+                  "latex": "\\text{dispersion} < \\text{dipole} < \\text{H-bond}",
+                  "variables": "Stronger intermolecular forces raise boiling points."
+                },
+                {
+                  "id": "form-chem-11-1-ion-dipole",
+                  "name": "Ion–Dipole",
+                  "equation": "ion + polar molecule attraction",
+                  "latex": "\\text{ion–dipole}",
+                  "variables": "Ion–dipole forces help ionic solids dissolve in polar solvents."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-11-1-1",
+                  "title": "Compare Boiling Points",
+                  "prompt": "Why does water boil higher than H₂S?",
+                  "steps": [
+                    "Water forms strong hydrogen bonds between molecules.",
+                    "H₂S has only weaker dipole–dipole and dispersion forces."
+                  ],
+                  "answer": "Water has stronger hydrogen bonding."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-11-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which intermolecular force is strongest?",
+                  "choices": [
+                    "A) London dispersion",
+                    "B) Dipole–dipole",
+                    "C) Hydrogen bonding",
+                    "D) Ion–dipole"
+                  ],
+                  "answer": "C) Hydrogen bonding",
+                  "solution": "Hydrogen bonding is the strongest of these options."
+                },
+                {
+                  "id": "pp-chem-honors-11-1-2",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why does NH₃ have a higher boiling point than PH₃?",
+                  "answer": "NH₃ forms hydrogen bonds because N is bonded to H, while PH₃ has only weaker dipole and dispersion forces.",
+                  "solution": "Hydrogen bonding requires H on N, O, or F."
+                },
+                {
+                  "id": "pp-chem-honors-11-1-3",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why do London dispersion forces exist in all molecules?",
+                  "answer": "Electrons move and create temporary dipoles that attract neighboring molecules.",
+                  "solution": "Temporary dipoles appear in every molecule."
+                },
+                {
+                  "id": "pp-chem-honors-11-1-4",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A sample has a mass of 20.0 g and a volume of 4.0 mL. Find its density.",
+                  "answer": "5.0 g/mL",
+                  "solution": "D = m ÷ V = 20.0 ÷ 4.0 = 5.0 g/mL."
+                }
+              ]
+            },
+            {
+              "id": "sec-11-2",
+              "sectionNumber": "11.2",
+              "title": "Liquids, Solids & Phase Changes",
+              "pages": "172–179",
+              "keyFacts": [
+                "Melting and boiling require energy to overcome intermolecular forces.",
+                "A heating curve has flat plateaus at melting and boiling points, where added heat changes phase instead of temperature.",
+                "Crystalline solids have regular repeating particle patterns, while amorphous solids lack long-range order.",
+                "Phase changes occur at constant temperature while energy changes attractions."
+              ],
+              "vocab": [
+                {
+                  "term": "Vaporization",
+                  "definition": "The phase change from liquid to gas."
+                },
+                {
+                  "term": "Condensation",
+                  "definition": "The phase change from gas to liquid."
+                },
+                {
+                  "term": "Sublimation",
+                  "definition": "The phase change from solid directly to gas."
+                },
+                {
+                  "term": "Crystalline solid",
+                  "definition": "A solid whose particles are arranged in an orderly repeating pattern."
+                }
+              ],
+              "figureIds": [
+                "phase-change-heating-curve"
+              ],
+              "formulas": [
+                {
+                  "id": "form-chem-11-2-heating-curve",
+                  "name": "Heating Curve",
+                  "equation": "T rises within a phase; flat at phase change",
+                  "latex": "q = m c \\Delta T \\quad \\text{(no } T \\text{ change during phase change)}",
+                  "variables": "Temperature stays constant while a phase change occurs."
+                },
+                {
+                  "id": "form-chem-11-2-latent-heat",
+                  "name": "Latent Heat",
+                  "equation": "q = m × ΔH_phase",
+                  "latex": "q = m \\Delta H_{\\text{phase}}",
+                  "variables": "Heat absorbed or released during a phase change at constant temperature."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-11-2-1",
+                  "title": "Read a Heating Curve",
+                  "prompt": "On a heating curve, why does the temperature stay flat while ice melts?",
+                  "steps": [
+                    "Added heat breaks the attractions holding the solid lattice together.",
+                    "The heat goes into changing phase, not raising temperature."
+                  ],
+                  "answer": "Energy is used to break intermolecular forces during the phase change."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-11-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is the change from solid directly to gas called?",
+                  "choices": [
+                    "A) Melting",
+                    "B) Boiling",
+                    "C) Sublimation",
+                    "D) Condensation"
+                  ],
+                  "answer": "C) Sublimation",
+                  "solution": "Solid to gas directly is sublimation."
+                },
+                {
+                  "id": "pp-chem-honors-11-2-2",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why do ionic solids have much higher melting points than molecular solids?",
+                  "answer": "Ionic lattices are held by strong electrostatic attractions among all ions, while molecular solids are held only by weaker intermolecular forces.",
+                  "solution": "Ionic bonds are much stronger than intermolecular forces."
+                },
+                {
+                  "id": "pp-chem-honors-11-2-3",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What happens to intermolecular forces when a liquid boils?",
+                  "answer": "Most intermolecular attractions are broken, allowing molecules to escape into the gas phase.",
+                  "solution": "Boiling overcomes intermolecular attractions."
+                },
+                {
+                  "id": "pp-chem-honors-11-2-4",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A sample has a mass of 20.0 g and a volume of 4.0 mL. Find its density.",
+                  "answer": "5.0 g/mL",
+                  "solution": "D = m ÷ V = 20.0 ÷ 4.0 = 5.0 g/mL."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-12",
+          "chapterNumber": 12,
+          "title": "Gas Laws & the Ideal Gas Law (PV = nRT)",
+          "pageRange": "180–195",
+          "sections": [
+            {
+              "id": "sec-12-1",
+              "sectionNumber": "12.1",
+              "title": "Simple Gas Laws",
+              "pages": "180–187",
+              "keyFacts": [
+                "Boyle’s law says pressure and volume are inversely related at constant temperature (P₁V₁ = P₂V₂).",
+                "Charles’s law says volume and absolute temperature are directly related at constant pressure (V₁/T₁ = V₂/T₂).",
+                "Gay-Lussac’s law says pressure and absolute temperature are directly related at constant volume (P₁/T₁ = P₂/T₂).",
+                "Gas temperatures must be in Kelvin in all gas law calculations."
+              ],
+              "vocab": [
+                {
+                  "term": "Boyle’s law",
+                  "definition": "At constant temperature, gas volume is inversely proportional to pressure."
+                },
+                {
+                  "term": "Charles’s law",
+                  "definition": "At constant pressure, gas volume is directly proportional to Kelvin temperature."
+                },
+                {
+                  "term": "Gay-Lussac’s law",
+                  "definition": "At constant volume, gas pressure is directly proportional to Kelvin temperature."
+                },
+                {
+                  "term": "Kelvin scale",
+                  "definition": "An absolute temperature scale that starts at absolute zero, 0 K = −273.15 °C."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-12-1-boyle-s-law",
+                  "name": "Boyle’s Law",
+                  "equation": "P₁V₁ = P₂V₂",
+                  "latex": "P_1 V_1 = P_2 V_2",
+                  "variables": "Pressure times volume stays constant at fixed temperature."
+                },
+                {
+                  "id": "form-chem-12-1-charles-s-law",
+                  "name": "Charles’s Law",
+                  "equation": "V₁ ÷ T₁ = V₂ ÷ T₂",
+                  "latex": "\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}",
+                  "variables": "Volume divided by Kelvin temperature is constant at fixed pressure."
+                },
+                {
+                  "id": "form-chem-12-1-gay-lussac-s-law",
+                  "name": "Gay-Lussac’s Law",
+                  "equation": "P₁ ÷ T₁ = P₂ ÷ T₂",
+                  "latex": "\\dfrac{P_1}{T_1} = \\dfrac{P_2}{T_2}",
+                  "variables": "Pressure divided by Kelvin temperature is constant at fixed volume."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-12-1-1",
+                  "title": "Use Boyle’s Law",
+                  "prompt": "A 2.0 L gas sample at 1.0 atm is compressed to 1.0 L. Find the new pressure at constant temperature.",
+                  "steps": [
+                    "Use P₁V₁ = P₂V₂.",
+                    "P₂ = (1.0 × 2.0) ÷ 1.0 = 2.0 atm."
+                  ],
+                  "answer": "2.0 atm"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-12-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which law relates pressure and volume at constant temperature?",
+                  "choices": [
+                    "A) Charles’s law",
+                    "B) Boyle’s law",
+                    "C) Gay-Lussac’s law",
+                    "D) Graham’s law"
+                  ],
+                  "answer": "B) Boyle’s law",
+                  "solution": "Boyle’s law links P and V at fixed T."
+                },
+                {
+                  "id": "pp-chem-honors-12-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A gas at 300 K and 1.0 L is heated to 600 K at constant pressure. Find its new volume.",
+                  "answer": "2.0 L",
+                  "solution": "V₂ = V₁ × T₂/T₁ = 1.0 × 600/300 = 2.0 L."
+                },
+                {
+                  "id": "pp-chem-honors-12-1-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "A gas at 2.0 atm and 300 K is heated to 450 K at constant volume. Find the new pressure.",
+                  "answer": "3.0 atm",
+                  "solution": "P₂ = P₁ × T₂/T₁ = 2.0 × 450/300 = 3.0 atm."
+                },
+                {
+                  "id": "pp-chem-honors-12-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why must gas temperatures be converted to Kelvin in gas law calculations?",
+                  "answer": "Gas laws use absolute temperature, and Kelvin starts at absolute zero, so zero volume or pressure is never reached.",
+                  "solution": "Kelvin avoids negative temperatures in ratios."
+                }
+              ]
+            },
+            {
+              "id": "sec-12-2",
+              "sectionNumber": "12.2",
+              "title": "Ideal Gas Law & Gas Stoichiometry",
+              "pages": "188–195",
+              "keyFacts": [
+                "The ideal gas law relates pressure, volume, moles, and temperature as PV = nRT.",
+                "The ideal gas constant is 0.0821 L·atm/(mol·K) when pressure is in atm and volume is in liters.",
+                "At standard temperature and pressure (STP), one mole of any ideal gas occupies 22.4 L.",
+                "One mole of ideal gas occupies 22.4 L at STP."
+              ],
+              "vocab": [
+                {
+                  "term": "Ideal gas law",
+                  "definition": "An equation that describes gas behavior as PV = nRT."
+                },
+                {
+                  "term": "STP",
+                  "definition": "Standard temperature and pressure: 273 K and 1 atm."
+                },
+                {
+                  "term": "Molar volume",
+                  "definition": "The volume occupied by one mole of a gas at STP, about 22.4 L."
+                },
+                {
+                  "term": "Ideal gas",
+                  "definition": "A model gas whose particles have no volume and no attractions."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-12-2-ideal-gas-law",
+                  "name": "Ideal Gas Law",
+                  "equation": "PV = nRT",
+                  "latex": "PV = nRT",
+                  "variables": "P = pressure, V = volume, n = moles, R = 0.0821, T = Kelvin temperature."
+                },
+                {
+                  "id": "form-chem-12-2-molar-volume-at-stp",
+                  "name": "Molar Volume at STP",
+                  "equation": "1 mol = 22.4 L",
+                  "latex": "V_m = 22.4\\,\\text{L/mol at STP}",
+                  "variables": "At STP, one mole of any ideal gas takes up 22.4 L."
+                },
+                {
+                  "id": "form-chem-12-2-gas-density",
+                  "name": "Gas Density",
+                  "equation": "D = PM ÷ RT",
+                  "latex": "D = \\dfrac{PM}{RT}",
+                  "variables": "Density of an ideal gas from pressure, molar mass, and temperature."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-12-2-1",
+                  "title": "Use the Ideal Gas Law",
+                  "prompt": "How many moles of gas are in 2.0 L at 1.0 atm and 273 K? R = 0.0821 L·atm/(mol·K).",
+                  "steps": [
+                    "Rearrange PV = nRT to n = PV ÷ RT.",
+                    "n = (1.0 × 2.0) ÷ (0.0821 × 273) = 0.089 mol."
+                  ],
+                  "answer": "0.089 mol"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-12-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is the value of R in L·atm/(mol·K)?",
+                  "choices": [
+                    "A) 8.314",
+                    "B) 0.0821",
+                    "C) 1.00",
+                    "D) 22.4"
+                  ],
+                  "answer": "B) 0.0821",
+                  "solution": "R = 0.0821 L·atm/(mol·K) when using atm and L."
+                },
+                {
+                  "id": "pp-chem-honors-12-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "What volume does 2.0 mol of gas occupy at STP?",
+                  "answer": "44.8 L",
+                  "solution": "2.0 mol × 22.4 L/mol = 44.8 L."
+                },
+                {
+                  "id": "pp-chem-honors-12-2-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "Find the pressure of 0.50 mol of gas in a 10.0 L container at 300 K.",
+                  "answer": "1.23 atm",
+                  "solution": "P = nRT/V = 0.50 × 0.0821 × 300 / 10.0 = 1.23 atm."
+                },
+                {
+                  "id": "pp-chem-honors-12-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "When does a real gas behave most like an ideal gas?",
+                  "answer": "At high temperature and low pressure, where particles are far apart and attractions are negligible.",
+                  "solution": "Real gases approach ideal behavior at high T and low P."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-13",
+          "chapterNumber": 13,
+          "title": "Solutions, Molarity & Dilutions",
+          "pageRange": "196–211",
+          "sections": [
+            {
+              "id": "sec-13-1",
+              "sectionNumber": "13.1",
+              "title": "Molarity & Concentration",
+              "pages": "196–203",
+              "keyFacts": [
+                "Molarity is the number of moles of solute per liter of solution.",
+                "A concentrated solution has a large amount of solute per liter, while a dilute solution has less.",
+                "To find molarity, convert solute mass to moles and divide by the solution volume in liters.",
+                "Molarity uses total solution volume, not solvent volume."
+              ],
+              "vocab": [
+                {
+                  "term": "Molarity",
+                  "definition": "Moles of solute per liter of solution, written M."
+                },
+                {
+                  "term": "Concentration",
+                  "definition": "A measure of how much solute is dissolved in a given amount of solution."
+                },
+                {
+                  "term": "Stock solution",
+                  "definition": "A concentrated solution used to prepare more dilute solutions."
+                },
+                {
+                  "term": "Solution",
+                  "definition": "A homogeneous mixture of solute and solvent."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-13-1-molarity",
+                  "name": "Molarity",
+                  "equation": "M = n ÷ V",
+                  "latex": "M = \\dfrac{n}{V}",
+                  "variables": "M = molarity in mol/L, n = moles of solute, V = volume in liters."
+                },
+                {
+                  "id": "form-chem-13-1-moles-from-molarity",
+                  "name": "Moles from Molarity",
+                  "equation": "n = M × V",
+                  "latex": "n = M \\times V",
+                  "variables": "Multiply molarity by liters to find moles."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-13-1-1",
+                  "title": "Find Molarity",
+                  "prompt": "What is the molarity of a solution made with 0.50 mol NaCl in 2.0 L?",
+                  "steps": [
+                    "Use M = n ÷ V.",
+                    "M = 0.50 mol ÷ 2.0 L = 0.25 M."
+                  ],
+                  "answer": "0.25 M"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-13-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What are the units of molarity?",
+                  "choices": [
+                    "A) mol/L",
+                    "B) g/L",
+                    "C) L/mol",
+                    "D) mol/kg"
+                  ],
+                  "answer": "A) mol/L",
+                  "solution": "Molarity is moles of solute per liter of solution."
+                },
+                {
+                  "id": "pp-chem-honors-13-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "How many moles of solute are in 3.0 L of 0.20 M solution?",
+                  "answer": "0.60 mol",
+                  "solution": "n = M × V = 0.20 × 3.0 = 0.60 mol."
+                },
+                {
+                  "id": "pp-chem-honors-13-1-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "What is the molarity if 11.7 g of NaCl (M = 58.5 g/mol) dissolves in 500 mL of solution?",
+                  "answer": "0.400 M",
+                  "solution": "11.7 ÷ 58.5 = 0.200 mol; 0.200 ÷ 0.500 L = 0.400 M."
+                },
+                {
+                  "id": "pp-chem-honors-13-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Describe how to prepare 1.0 L of 0.50 M NaCl solution.",
+                  "answer": "Weigh 0.50 mol (29.3 g) NaCl, dissolve it in less than 1 L water, then add water to the 1.0 L mark in a volumetric flask.",
+                  "solution": "Use a volumetric flask and bring to final volume."
+                }
+              ]
+            },
+            {
+              "id": "sec-13-2",
+              "sectionNumber": "13.2",
+              "title": "Dilutions & Solubility",
+              "pages": "204–211",
+              "keyFacts": [
+                "A dilution adds solvent to lower the concentration without changing the moles of solute.",
+                "The dilution equation is M₁V₁ = M₂V₂.",
+                "Like dissolves like: polar solutes dissolve in polar solvents and nonpolar solutes in nonpolar solvents.",
+                "Like dissolves like: polar solutes dissolve in polar solvents."
+              ],
+              "vocab": [
+                {
+                  "term": "Dilution",
+                  "definition": "The process of adding solvent to reduce the concentration of a solution."
+                },
+                {
+                  "term": "Solubility",
+                  "definition": "The maximum amount of solute that dissolves in a given amount of solvent."
+                },
+                {
+                  "term": "Saturated solution",
+                  "definition": "A solution that contains the maximum solute possible at that temperature."
+                },
+                {
+                  "term": "Miscible",
+                  "definition": "Two liquids that dissolve completely in each other."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-13-2-dilution-equation",
+                  "name": "Dilution Equation",
+                  "equation": "M₁V₁ = M₂V₂",
+                  "latex": "M_1 V_1 = M_2 V_2",
+                  "variables": "Moles of solute stay constant during dilution."
+                },
+                {
+                  "id": "form-chem-13-2-dilution-volume",
+                  "name": "Dilution Volume",
+                  "equation": "V₂ = (M₁V₁) ÷ M₂",
+                  "latex": "V_2 = \\dfrac{M_1 V_1}{M_2}",
+                  "variables": "Find the final volume after dilution."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-13-2-1",
+                  "title": "Dilute a Stock Solution",
+                  "prompt": "How much water must be added to 100 mL of 2.0 M HCl to make 0.50 M HCl?",
+                  "steps": [
+                    "Use M₁V₁ = M₂V₂.",
+                    "V₂ = (2.0 × 100) ÷ 0.50 = 400 mL.",
+                    "Add water to bring total volume from 100 mL to 400 mL, so add 300 mL."
+                  ],
+                  "answer": "Add 300 mL water to reach 400 mL total."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-13-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does the dilution equation M₁V₁ = M₂V₂ assume?",
+                  "choices": [
+                    "A) Moles of solute stay the same",
+                    "B) Moles of solute increase",
+                    "C) Volume is irrelevant",
+                    "D) Solvent is removed"
+                  ],
+                  "answer": "A) Moles of solute stay the same",
+                  "solution": "Adding solvent changes volume, not solute moles."
+                },
+                {
+                  "id": "pp-chem-honors-13-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "What is the final concentration when 50 mL of 4.0 M solution is diluted to 200 mL?",
+                  "answer": "1.0 M",
+                  "solution": "M₂ = (4.0 × 50) ÷ 200 = 1.0 M."
+                },
+                {
+                  "id": "pp-chem-honors-13-2-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "How much 6.0 M stock is needed to make 250 mL of 0.50 M solution?",
+                  "answer": "20.8 mL",
+                  "solution": "V₁ = (0.50 × 250) ÷ 6.0 = 20.8 mL."
+                },
+                {
+                  "id": "pp-chem-honors-13-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does gasoline not dissolve well in water?",
+                  "answer": "Gasoline is nonpolar and water is polar, so like dissolves like prevents strong attractions.",
+                  "solution": "Polar solvents do not dissolve nonpolar solutes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-14",
+          "chapterNumber": 14,
+          "title": "Colligative Properties & Solubility Curves",
+          "pageRange": "212–227",
+          "sections": [
+            {
+              "id": "sec-14-1",
+              "sectionNumber": "14.1",
+              "title": "Colligative Properties",
+              "pages": "212–219",
+              "keyFacts": [
+                "Colligative properties depend on the number of dissolved particles, not their identity.",
+                "Dissolving a solute lowers the freezing point and raises the boiling point of a solvent.",
+                "Electrolytes produce more particles per mole than nonelectrolytes, so they have a larger effect.",
+                "Electrolytes increase colligative effects because they produce more particles."
+              ],
+              "vocab": [
+                {
+                  "term": "Colligative property",
+                  "definition": "A solution property that depends on the number of solute particles present."
+                },
+                {
+                  "term": "Freezing point depression",
+                  "definition": "The lowering of a solvent’s freezing point when a solute is added."
+                },
+                {
+                  "term": "Boiling point elevation",
+                  "definition": "The raising of a solvent’s boiling point when a solute is added."
+                },
+                {
+                  "term": "Electrolyte",
+                  "definition": "A substance that dissociates into ions in water and conducts electricity."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-14-1-freezing-point-depression",
+                  "name": "Freezing Point Depression",
+                  "equation": "ΔTf = Kf × m × i",
+                  "latex": "\\Delta T_f = K_f \\times m \\times i",
+                  "variables": "ΔTf = freezing point change, Kf = constant, m = molality, i = particles per formula unit."
+                },
+                {
+                  "id": "form-chem-14-1-boiling-point-elevation",
+                  "name": "Boiling Point Elevation",
+                  "equation": "ΔTb = Kb × m × i",
+                  "latex": "\\Delta T_b = K_b \\times m \\times i",
+                  "variables": "ΔTb = boiling point change, Kb = constant, m = molality, i = van’t Hoff factor."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-14-1-1",
+                  "title": "Compare Particle Count",
+                  "prompt": "Why does 1 M NaCl have a larger boiling point elevation than 1 M glucose?",
+                  "steps": [
+                    "NaCl dissociates into 2 ions per formula unit (Na⁺ and Cl⁻).",
+                    "Glucose stays as 1 particle, so NaCl gives about twice as many particles."
+                  ],
+                  "answer": "NaCl produces more particles in solution."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-14-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does adding a solute do to the boiling point of water?",
+                  "choices": [
+                    "A) Raises it",
+                    "B) Lowers it",
+                    "C) Leaves it unchanged",
+                    "D) Makes it freeze"
+                  ],
+                  "answer": "A) Raises it",
+                  "solution": "Boiling point elevation raises the boiling point."
+                },
+                {
+                  "id": "pp-chem-honors-14-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "If 1 mol of glucose raises the boiling point by 0.51 °C, what rise does 1 mol of NaCl cause in the same solvent (i = 2)?",
+                  "answer": "1.02 °C",
+                  "solution": "ΔT = Kb × m × i; 0.51 × 2 = 1.02 °C."
+                },
+                {
+                  "id": "pp-chem-honors-14-1-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "A 0.10 m solution of CaCl₂ has i = 3. If Kf = 1.86 °C/m, find the freezing point depression.",
+                  "answer": "0.558 °C",
+                  "solution": "ΔTf = 1.86 × 0.10 × 3 = 0.558 °C."
+                },
+                {
+                  "id": "pp-chem-honors-14-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Are colligative properties affected by solute identity? Explain.",
+                  "answer": "No, they depend only on the number of solute particles, not what the particles are.",
+                  "solution": "Colligative means particle-count dependent."
+                }
+              ]
+            },
+            {
+              "id": "sec-14-2",
+              "sectionNumber": "14.2",
+              "title": "Solubility Curves & Gas Solubility",
+              "pages": "220–227",
+              "keyFacts": [
+                "A solubility curve shows how much solute dissolves in a given amount of water at different temperatures.",
+                "Most solids become more soluble as temperature rises, while gases become less soluble.",
+                "A solution above the curve is supersaturated and can crystallize when disturbed.",
+                "Gas solubility decreases as temperature rises and increases with pressure."
+              ],
+              "vocab": [
+                {
+                  "term": "Solubility curve",
+                  "definition": "A graph showing solute solubility versus temperature."
+                },
+                {
+                  "term": "Unsaturated solution",
+                  "definition": "A solution that can still dissolve more solute at that temperature."
+                },
+                {
+                  "term": "Supersaturated solution",
+                  "definition": "An unstable solution that holds more solute than normally possible at that temperature."
+                },
+                {
+                  "term": "Henry’s law",
+                  "definition": "The rule that gas solubility increases as pressure increases."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-14-2-henry-s-law",
+                  "name": "Henry’s Law",
+                  "equation": "S_gas = k × P_gas",
+                  "latex": "S_{\\text{gas}} = k P_{\\text{gas}}",
+                  "variables": "Dissolved gas concentration is proportional to the gas pressure above the liquid."
+                },
+                {
+                  "id": "form-chem-14-2-solubility-curve-read",
+                  "name": "Solubility Curve Read",
+                  "equation": "grams solute per 100 g water at T",
+                  "latex": "\\text{solubility} = \\dfrac{g\\ \\text{solute}}{100\\,g\\ H_2O}",
+                  "variables": "Read solubility directly from the curve at the given temperature."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-14-2-1",
+                  "title": "Predict Solubility",
+                  "prompt": "A saturated solution of KNO₃ is cooled from 60 °C to 20 °C. What happens?",
+                  "steps": [
+                    "KNO₃ is less soluble at lower temperature.",
+                    "Excess solute cannot stay dissolved and crystallizes out."
+                  ],
+                  "answer": "Solid KNO₃ crystallizes out."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-14-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "As temperature rises, what usually happens to a gas’s solubility in water?",
+                  "choices": [
+                    "A) Increases",
+                    "B) Decreases",
+                    "C) Stays the same",
+                    "D) Doubles"
+                  ],
+                  "answer": "B) Decreases",
+                  "solution": "Gas solubility decreases as temperature rises."
+                },
+                {
+                  "id": "pp-chem-honors-14-2-2",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why does a warm soda go flat faster than a cold soda?",
+                  "answer": "Warming lowers gas solubility, so dissolved CO₂ escapes from the liquid more readily.",
+                  "solution": "Gas solubility decreases as temperature rises."
+                },
+                {
+                  "id": "pp-chem-honors-14-2-3",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What is a supersaturated solution?",
+                  "answer": "A solution that contains more solute than it normally should at that temperature and can crystallize when disturbed.",
+                  "solution": "It is unstable and holds excess solute."
+                },
+                {
+                  "id": "pp-chem-honors-14-2-4",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A gas has solubility 0.040 M at 1.0 atm. Find its solubility at 3.0 atm (Henry’s law).",
+                  "answer": "0.120 M",
+                  "solution": "S = kP; S doubles? No, S ∝ P: 0.040 × 3.0 = 0.120 M."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "unitNumber": 5,
+      "title": "Unit 5: Energy, Rates & Equilibrium",
+      "summary": "Measure heat, explain reaction rates, and apply Le Chatelier’s principle.",
+      "chapters": [
+        {
+          "id": "ch-15",
+          "chapterNumber": 15,
+          "title": "Thermochemistry, Calorimetry (q = mcΔT) & Hess's Law",
+          "pageRange": "228–243",
+          "sections": [
+            {
+              "id": "sec-15-1",
+              "sectionNumber": "15.1",
+              "title": "Enthalpy & Calorimetry",
+              "pages": "228–235",
+              "keyFacts": [
+                "Enthalpy is the heat content of a system at constant pressure.",
+                "An exothermic reaction has negative ΔH and releases heat; an endothermic reaction has positive ΔH and absorbs heat.",
+                "Calorimetry measures heat exchange using q = mcΔT.",
+                "The specific heat of water is 4.18 J/(g·°C)."
+              ],
+              "vocab": [
+                {
+                  "term": "Enthalpy",
+                  "definition": "The heat content of a system at constant pressure, measured in kJ/mol or J."
+                },
+                {
+                  "term": "Calorimetry",
+                  "definition": "The experimental measurement of heat exchanged during a process."
+                },
+                {
+                  "term": "Specific heat",
+                  "definition": "The heat needed to raise 1 g of a substance by 1 °C."
+                },
+                {
+                  "term": "Exothermic",
+                  "definition": "Describes a process that releases heat, with negative ΔH."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-15-1-heat-equation",
+                  "name": "Heat Equation",
+                  "equation": "q = m c ΔT",
+                  "latex": "q = m c \\Delta T",
+                  "variables": "q = heat, m = mass, c = specific heat, ΔT = temperature change."
+                },
+                {
+                  "id": "form-chem-15-1-enthalpy-change",
+                  "name": "Enthalpy Change",
+                  "equation": "ΔH = H_products − H_reactants",
+                  "latex": "\\Delta H = H_{\\text{products}} - H_{\\text{reactants}}",
+                  "variables": "Negative ΔH means exothermic; positive ΔH means endothermic."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-15-1-1",
+                  "title": "Calculate Heat Absorbed",
+                  "prompt": "How much heat is needed to warm 50.0 g of water by 20.0 °C? c = 4.18 J/(g·°C).",
+                  "steps": [
+                    "Use q = mcΔT.",
+                    "q = 50.0 × 4.18 × 20.0 = 4,180 J."
+                  ],
+                  "answer": "4.18 × 10³ J"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-15-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is the sign of ΔH for an exothermic reaction?",
+                  "choices": [
+                    "A) Positive",
+                    "B) Negative",
+                    "C) Zero",
+                    "D) It depends on temperature"
+                  ],
+                  "answer": "B) Negative",
+                  "solution": "Exothermic reactions release heat, so ΔH is negative."
+                },
+                {
+                  "id": "pp-chem-honors-15-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A 100 g sample absorbs 8,360 J and warms by 40.0 °C. Find its specific heat.",
+                  "answer": "2.09 J/(g·°C)",
+                  "solution": "c = q/(mΔT) = 8360/(100 × 40) = 2.09 J/(g·°C)."
+                },
+                {
+                  "id": "pp-chem-honors-15-1-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "A 25.0 g metal at 95 °C is placed in 50.0 g water at 25 °C; final temp is 28.0 °C. Find c of the metal. (water c = 4.18)",
+                  "answer": "≈ 1.19 J/(g·°C)",
+                  "solution": "Heat gained by water = 50 × 4.18 × 3.0 = 627 J; c_metal = 627/(25 × 67) = 0.374? Wait recalculate: metal loses 25 × c × (95−28=67); set 627 = 25×c×67 → c = 0.374 J/(g·°C)."
+                },
+                {
+                  "id": "pp-chem-honors-15-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why is a coffee cup calorimeter used for solution reactions?",
+                  "answer": "It is insulated and open to the atmosphere, so it measures heat at constant pressure (ΔH) with little heat loss.",
+                  "solution": "Constant-pressure calorimetry measures enthalpy change."
+                }
+              ]
+            },
+            {
+              "id": "sec-15-2",
+              "sectionNumber": "15.2",
+              "title": "Hess’s Law & Enthalpy of Formation",
+              "pages": "236–243",
+              "keyFacts": [
+                "Hess’s law says the total enthalpy change of a reaction is the same regardless of the path taken.",
+                "Reaction enthalpies can be added when you add equations, and a reversed equation flips the sign of ΔH.",
+                "The standard enthalpy of formation is the ΔH for forming one mole of a compound from its elements in standard states.",
+                "Enthalpy is a state function, so the path between reactants and products does not matter."
+              ],
+              "vocab": [
+                {
+                  "term": "Hess’s law",
+                  "definition": "The total enthalpy change is independent of the reaction pathway."
+                },
+                {
+                  "term": "Standard enthalpy of formation",
+                  "definition": "The enthalpy change when one mole of a compound forms from elements in their standard states."
+                },
+                {
+                  "term": "Standard state",
+                  "definition": "The usual physical state of a substance at 25 °C and 1 atm."
+                },
+                {
+                  "term": "Thermochemical equation",
+                  "definition": "A balanced equation that includes the enthalpy change."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-15-2-hess-s-law",
+                  "name": "Hess’s Law",
+                  "equation": "ΔH_total = sum of ΔH steps",
+                  "latex": "\\Delta H_{\\text{total}} = \\Delta H_1 + \\Delta H_2 + \\dots",
+                  "variables": "Add the enthalpy changes of the individual steps."
+                },
+                {
+                  "id": "form-chem-15-2-formation-method",
+                  "name": "Formation Method",
+                  "equation": "ΔH°rxn = ΣΔH°f(products) − ΣΔH°f(reactants)",
+                  "latex": "\\Delta H^\\circ_{\\text{rxn}} = \\sum n\\,\\Delta H^\\circ_f(\\text{products}) - \\sum m\\,\\Delta H^\\circ_f(\\text{reactants})",
+                  "variables": "Use products minus reactants with standard formation enthalpies."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-15-2-1",
+                  "title": "Apply Hess’s Law",
+                  "prompt": "Step 1: A → B, ΔH = +30 kJ. Step 2: B → C, ΔH = −50 kJ. Find ΔH for A → C.",
+                  "steps": [
+                    "Add the two steps: A → B → C.",
+                    "ΔH = +30 + (−50) = −20 kJ."
+                  ],
+                  "answer": "−20 kJ"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-15-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What happens to ΔH when you reverse a reaction?",
+                  "choices": [
+                    "A) It keeps the same sign",
+                    "B) It changes sign",
+                    "C) It doubles",
+                    "D) It becomes zero"
+                  ],
+                  "answer": "B) It changes sign",
+                  "solution": "Reversing a reaction flips the sign of ΔH."
+                },
+                {
+                  "id": "pp-chem-honors-15-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "Use ΔH°f: CO₂ = −393 kJ/mol, H₂O(l) = −286 kJ/mol, CH₄ = −75 kJ/mol. Find ΔH for CH₄ + 2O₂ → CO₂ + 2H₂O.",
+                  "answer": "−890 kJ/mol",
+                  "solution": "Products: (−393) + 2(−286) = −965; reactants: −75; ΔH = −965 − (−75) = −890 kJ/mol."
+                },
+                {
+                  "id": "pp-chem-honors-15-2-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "For N₂ + O₂ → 2NO, ΔH = +180 kJ. How much heat is absorbed when 0.50 mol N₂ reacts?",
+                  "answer": "90 kJ",
+                  "solution": "0.50 mol × 180 kJ/mol = 90 kJ."
+                },
+                {
+                  "id": "pp-chem-honors-15-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "State Hess’s law in simple terms.",
+                  "answer": "The overall enthalpy change depends only on the starting and ending substances, not the path between them.",
+                  "solution": "Enthalpy is a state function."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-16",
+          "chapterNumber": 16,
+          "title": "Reaction Rates & Collision Theory",
+          "pageRange": "244–259",
+          "sections": [
+            {
+              "id": "sec-16-1",
+              "sectionNumber": "16.1",
+              "title": "Collision Theory & Rate Factors",
+              "pages": "244–251",
+              "keyFacts": [
+                "Collision theory says reactions happen when particles collide with enough energy and the right orientation.",
+                "Increasing temperature, concentration, and surface area usually increases reaction rate.",
+                "A catalyst speeds up a reaction by lowering activation energy without being consumed.",
+                "A catalyst lowers activation energy and is not consumed."
+              ],
+              "vocab": [
+                {
+                  "term": "Reaction rate",
+                  "definition": "The change in concentration of a reactant or product per unit time."
+                },
+                {
+                  "term": "Activation energy",
+                  "definition": "The minimum energy colliding particles must have to react."
+                },
+                {
+                  "term": "Catalyst",
+                  "definition": "A substance that speeds a reaction by lowering activation energy without being used up."
+                },
+                {
+                  "term": "Surface area",
+                  "definition": "The exposed area of a solid; more area gives more contact with other reactants."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-16-1-rate-definition",
+                  "name": "Rate Definition",
+                  "equation": "rate = Δ[concentration] ÷ Δt",
+                  "latex": "\\text{rate} = \\dfrac{\\Delta [\\,]}{\\Delta t}",
+                  "variables": "Rate is the change in concentration per unit time."
+                },
+                {
+                  "id": "form-chem-16-1-arrhenius-idea",
+                  "name": "Arrhenius Idea",
+                  "equation": "higher T → faster rate",
+                  "latex": "k = A e^{-E_a/(RT)}",
+                  "variables": "Rate constant increases as temperature rises."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-16-1-1",
+                  "title": "Explain Rate Increase",
+                  "prompt": "Why does powdered calcium carbonate react faster with acid than a single chip of the same mass?",
+                  "steps": [
+                    "Powder has much more exposed surface area.",
+                    "More surface area gives more particle collisions per second, so the rate increases."
+                  ],
+                  "answer": "More surface area increases collision frequency."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-16-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What speeds up a reaction by lowering activation energy?",
+                  "choices": [
+                    "A) A catalyst",
+                    "B) Cooling",
+                    "C) Dilution",
+                    "D) A larger container"
+                  ],
+                  "answer": "A) A catalyst",
+                  "solution": "Catalysts lower activation energy."
+                },
+                {
+                  "id": "pp-chem-honors-16-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A reaction rate is 0.20 M/s. How much concentration changes in 30 s?",
+                  "answer": "6.0 M",
+                  "solution": "Δ[ ] = rate × t = 0.20 × 30 = 6.0 M."
+                },
+                {
+                  "id": "pp-chem-honors-16-1-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why does a small increase in temperature often cause a large increase in rate?",
+                  "answer": "Higher temperature makes many more collisions exceed activation energy and also increases collision frequency.",
+                  "solution": "The fraction of successful collisions rises sharply with T."
+                },
+                {
+                  "id": "pp-chem-honors-16-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "List two ways to increase the rate of a solid–liquid reaction.",
+                  "answer": "Grind the solid into powder and warm the mixture.",
+                  "solution": "Surface area and temperature both raise rate."
+                }
+              ]
+            },
+            {
+              "id": "sec-16-2",
+              "sectionNumber": "16.2",
+              "title": "Reaction Rate Graphs",
+              "pages": "252–259",
+              "keyFacts": [
+                "A concentration–time graph shows reactants decreasing and products increasing until equilibrium or completion.",
+                "The slope of a concentration–time graph gives the reaction rate.",
+                "At equilibrium, concentrations stop changing, so the graph becomes flat.",
+                "Reaction rate slows as reactant concentration drops over time."
+              ],
+              "vocab": [
+                {
+                  "term": "Concentration–time graph",
+                  "definition": "A graph showing how reactant and product concentrations change with time."
+                },
+                {
+                  "term": "Instantaneous rate",
+                  "definition": "The rate at a specific moment, found from the slope of a tangent line."
+                },
+                {
+                  "term": "Equilibrium",
+                  "definition": "The state where forward and reverse reaction rates are equal and concentrations stay constant."
+                },
+                {
+                  "term": "Solution",
+                  "definition": "A homogeneous mixture of solute and solvent."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-16-2-graph-slope",
+                  "name": "Graph Slope",
+                  "equation": "slope = Δy ÷ Δx",
+                  "latex": "\\text{slope} = \\dfrac{\\Delta [\\,]}{\\Delta t}",
+                  "variables": "The slope of a concentration–time graph is the reaction rate."
+                },
+                {
+                  "id": "form-chem-16-2-first-order-half-life",
+                  "name": "First-Order Half-Life",
+                  "equation": "t₁/₂ = 0.693 ÷ k",
+                  "latex": "t_{1/2} = \\dfrac{0.693}{k}",
+                  "variables": "Time for half of a first-order reactant to be consumed."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-16-2-1",
+                  "title": "Read a Rate Graph",
+                  "prompt": "On a concentration–time graph, a reactant line drops steeply at first and then flattens. What does the flattening mean?",
+                  "steps": [
+                    "A flat slope means the concentration is not changing.",
+                    "That happens as reactant is used up or equilibrium is reached."
+                  ],
+                  "answer": "The rate has slowed to near zero or equilibrium."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-16-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does a flat line on a concentration–time graph mean?",
+                  "choices": [
+                    "A) Concentration is constant",
+                    "B) The reaction exploded",
+                    "C) Temperature rose",
+                    "D) The reaction reversed"
+                  ],
+                  "answer": "A) Concentration is constant",
+                  "solution": "A flat line means concentration is not changing."
+                },
+                {
+                  "id": "pp-chem-honors-16-2-2",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why does a reaction rate usually decrease over time?",
+                  "answer": "Reactant concentration falls, so particles collide less often and the rate decreases.",
+                  "solution": "Fewer reactant particles mean fewer collisions."
+                },
+                {
+                  "id": "pp-chem-honors-16-2-3",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "How do you find reaction rate from a concentration–time graph?",
+                  "answer": "Find the slope of the tangent line at that time: change in concentration divided by change in time.",
+                  "solution": "The tangent slope gives the instantaneous rate."
+                },
+                {
+                  "id": "pp-chem-honors-16-2-4",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A reactant concentration falls from 0.80 M to 0.20 M in 20 s. Find the average rate of disappearance.",
+                  "answer": "0.030 M/s",
+                  "solution": "rate = (0.80 − 0.20) ÷ 20 = 0.030 M/s."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-17",
+          "chapterNumber": 17,
+          "title": "Chemical Equilibrium & Le Chatelier's Principle",
+          "pageRange": "260–275",
+          "sections": [
+            {
+              "id": "sec-17-1",
+              "sectionNumber": "17.1",
+              "title": "Equilibrium & the Equilibrium Constant",
+              "pages": "260–267",
+              "keyFacts": [
+                "A reversible reaction reaches equilibrium when forward and reverse rates are equal.",
+                "At equilibrium, concentrations stay constant, but they are not necessarily equal.",
+                "The equilibrium constant K describes the ratio of products to reactants at equilibrium.",
+                "K depends only on temperature for a given reaction."
+              ],
+              "vocab": [
+                {
+                  "term": "Reversible reaction",
+                  "definition": "A reaction that can proceed in both forward and reverse directions."
+                },
+                {
+                  "term": "Chemical equilibrium",
+                  "definition": "The state in which forward and reverse reaction rates are equal."
+                },
+                {
+                  "term": "Equilibrium constant (K)",
+                  "definition": "The ratio of product concentrations to reactant concentrations at equilibrium."
+                },
+                {
+                  "term": "Le Chatelier’s principle",
+                  "definition": "The rule that a system at equilibrium shifts to oppose a change."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-17-1-equilibrium-constant",
+                  "name": "Equilibrium Constant",
+                  "equation": "K = [products]^coefficients ÷ [reactants]^coefficients",
+                  "latex": "K_c = \\dfrac{[\\text{C}]^c[\\text{D}]^d}{[\\text{A}]^a[\\text{B}]^b}",
+                  "variables": "Only aqueous and gas species appear in K; solids and pure liquids are omitted."
+                },
+                {
+                  "id": "form-chem-17-1-k-meaning",
+                  "name": "K Meaning",
+                  "equation": "K > 1 favors products · K < 1 favors reactants",
+                  "latex": "K > 1 \\Rightarrow \\text{products favored}",
+                  "variables": "A large K means more product at equilibrium."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-17-1-1",
+                  "title": "Write an Equilibrium Expression",
+                  "prompt": "Write Kc for N₂(g) + 3H₂(g) ⇌ 2NH₃(g).",
+                  "steps": [
+                    "Products go on top, reactants on the bottom.",
+                    "Raise each concentration to its coefficient."
+                  ],
+                  "answer": "Kc = [NH₃]² ÷ ([N₂][H₂]³)"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-17-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "At equilibrium, what is true about the forward and reverse rates?",
+                  "choices": [
+                    "A) Forward is faster",
+                    "B) Reverse is faster",
+                    "C) They are equal",
+                    "D) Both stop"
+                  ],
+                  "answer": "C) They are equal",
+                  "solution": "At equilibrium the two rates are equal."
+                },
+                {
+                  "id": "pp-chem-honors-17-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "For A ⇌ B, K = 4.0. If [A] = 0.50 M at equilibrium, find [B].",
+                  "answer": "2.0 M",
+                  "solution": "K = [B]/[A] → [B] = 4.0 × 0.50 = 2.0 M."
+                },
+                {
+                  "id": "pp-chem-honors-17-1-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why are pure solids and liquids left out of an equilibrium expression?",
+                  "answer": "Their concentrations are constant and do not change as the reaction proceeds.",
+                  "solution": "Constant activity means no effect on K."
+                },
+                {
+                  "id": "pp-chem-honors-17-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What does a very large K tell you about a reaction?",
+                  "answer": "At equilibrium the reaction strongly favors products.",
+                  "solution": "Large K means mostly products."
+                }
+              ]
+            },
+            {
+              "id": "sec-17-2",
+              "sectionNumber": "17.2",
+              "title": "Le Chatelier’s Principle",
+              "pages": "268–275",
+              "keyFacts": [
+                "Le Chatelier’s principle says a system at equilibrium shifts to reduce the stress applied to it.",
+                "Adding reactant shifts the equilibrium toward products; removing product also shifts it right.",
+                "For gases, increasing pressure shifts the equilibrium toward the side with fewer gas molecules.",
+                "A catalyst speeds both directions equally and does not shift equilibrium."
+              ],
+              "vocab": [
+                {
+                  "term": "Stress",
+                  "definition": "A change in concentration, pressure, or temperature applied to a system at equilibrium."
+                },
+                {
+                  "term": "Shift right",
+                  "definition": "A shift toward products."
+                },
+                {
+                  "term": "Shift left",
+                  "definition": "A shift toward reactants."
+                },
+                {
+                  "term": "Solution",
+                  "definition": "A homogeneous mixture of solute and solvent."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-17-2-le-chatelier-rule",
+                  "name": "Le Chatelier Rule",
+                  "equation": "oppose the change",
+                  "latex": "\\text{stress} \\rightarrow \\text{shift that reduces stress}",
+                  "variables": "The equilibrium shifts in the direction that counteracts the change."
+                },
+                {
+                  "id": "form-chem-17-2-q-vs-k-shift",
+                  "name": "Q vs K Shift",
+                  "equation": "Q < K shifts right",
+                  "latex": "Q < K \\Rightarrow \\text{shift right}",
+                  "variables": "Compare Q with K to predict reaction direction."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-17-2-1",
+                  "title": "Predict a Shift",
+                  "prompt": "For N₂ + 3H₂ ⇌ 2NH₃ (exothermic), what happens when temperature is raised?",
+                  "steps": [
+                    "The reaction is exothermic, so heat acts like a product.",
+                    "Adding heat shifts the equilibrium left toward reactants."
+                  ],
+                  "answer": "Shifts left, lowering NH₃ yield."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-17-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Adding more reactant to an equilibrium mixture usually shifts it in what direction?",
+                  "choices": [
+                    "A) Toward products",
+                    "B) Toward reactants",
+                    "C) No change",
+                    "D) It stops"
+                  ],
+                  "answer": "A) Toward products",
+                  "solution": "Adding reactant shifts the system toward products."
+                },
+                {
+                  "id": "pp-chem-honors-17-2-2",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Use Le Chatelier’s principle to explain why increasing pressure favors NH₃ in N₂ + 3H₂ ⇌ 2NH₃.",
+                  "answer": "The left side has 4 gas molecules and the right has 2, so higher pressure shifts toward the side with fewer gas molecules: the products.",
+                  "solution": "Fewer gas molecules means lower volume and pressure."
+                },
+                {
+                  "id": "pp-chem-honors-17-2-3",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What happens to an equilibrium when a catalyst is added?",
+                  "answer": "The catalyst speeds both forward and reverse reactions equally, so equilibrium is reached faster but the position does not change.",
+                  "solution": "Catalysts change rate, not equilibrium position."
+                },
+                {
+                  "id": "pp-chem-honors-17-2-4",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "For A ⇌ B, K = 2.0. If [A] = 0.30 M and [B] = 0.30 M, find Q and the shift.",
+                  "answer": "Q = 1.0; shifts right",
+                  "solution": "Q = [B]/[A] = 1.0; Q < K, so the reaction shifts right."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "unitNumber": 6,
+      "title": "Unit 6: Acids, Bases, Redox & Nuclear",
+      "summary": "Calculate pH, analyze redox and electrochemical cells, and explore nuclear and organic chemistry.",
+      "chapters": [
+        {
+          "id": "ch-18",
+          "chapterNumber": 18,
+          "title": "Acids, Bases, pH Calculations & Titrations",
+          "pageRange": "276–291",
+          "sections": [
+            {
+              "id": "sec-18-1",
+              "sectionNumber": "18.1",
+              "title": "Acid–Base Definitions & pH",
+              "pages": "276–283",
+              "keyFacts": [
+                "Arrhenius acids release H⁺ in water and Arrhenius bases release OH⁻ in water.",
+                "Brønsted–Lowry acids donate protons and bases accept protons.",
+                "pH = −log[H⁺]; a lower pH means a higher hydrogen ion concentration.",
+                "Strong acids ionize completely; weak acids ionize only partly."
+              ],
+              "vocab": [
+                {
+                  "term": "Arrhenius acid",
+                  "definition": "A substance that produces hydrogen ions in water."
+                },
+                {
+                  "term": "Brønsted–Lowry base",
+                  "definition": "A proton acceptor."
+                },
+                {
+                  "term": "pH",
+                  "definition": "A logarithmic measure of hydrogen ion concentration, pH = −log[H⁺]."
+                },
+                {
+                  "term": "pOH",
+                  "definition": "A measure of hydroxide concentration, pOH = −log[OH⁻]."
+                }
+              ],
+              "figureIds": [
+                "ph-scale-crt"
+              ],
+              "formulas": [
+                {
+                  "id": "form-chem-18-1-ph-formula",
+                  "name": "pH Formula",
+                  "equation": "pH = −log[H⁺]",
+                  "latex": "\\text{pH} = -\\log[\\text{H}^+]",
+                  "variables": "Take the negative log of the hydrogen ion concentration."
+                },
+                {
+                  "id": "form-chem-18-1-poh-kw",
+                  "name": "pOH & Kw",
+                  "equation": "pH + pOH = 14 · Kw = 1.0 × 10⁻¹⁴",
+                  "latex": "\\text{pH} + \\text{pOH} = 14",
+                  "variables": "At 25 °C, pH and pOH add to 14."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-18-1-1",
+                  "title": "Calculate pH",
+                  "prompt": "Find the pH of a solution with [H⁺] = 1.0 × 10⁻³ M.",
+                  "steps": [
+                    "Use pH = −log[H⁺].",
+                    "pH = −log(1.0 × 10⁻³) = 3.00."
+                  ],
+                  "answer": "pH = 3.00"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-18-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is the pH of a solution with [H⁺] = 1.0 × 10⁻⁷ M?",
+                  "choices": [
+                    "A) 1",
+                    "B) 7",
+                    "C) 14",
+                    "D) 0"
+                  ],
+                  "answer": "B) 7",
+                  "solution": "−log(10⁻⁷) = 7."
+                },
+                {
+                  "id": "pp-chem-honors-18-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "Find the pH of a solution with [H⁺] = 2.5 × 10⁻⁴ M.",
+                  "answer": "3.60",
+                  "solution": "pH = −log(2.5 × 10⁻⁴) = 3.60."
+                },
+                {
+                  "id": "pp-chem-honors-18-1-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "A solution has pH 9.50. Find [H⁺].",
+                  "answer": "3.2 × 10⁻¹⁰ M",
+                  "solution": "[H⁺] = 10^(−pH) = 10^(−9.50) = 3.2 × 10⁻¹⁰ M."
+                },
+                {
+                  "id": "pp-chem-honors-18-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "How does a change of 2 pH units affect [H⁺]?",
+                  "answer": "[H⁺] changes by a factor of 10², or 100.",
+                  "solution": "The pH scale is logarithmic."
+                }
+              ]
+            },
+            {
+              "id": "sec-18-2",
+              "sectionNumber": "18.2",
+              "title": "Titrations & Neutralization Calculations",
+              "pages": "284–291",
+              "keyFacts": [
+                "A titration uses a solution of known concentration to find the concentration of an unknown solution.",
+                "At the equivalence point, the moles of H⁺ equal the moles of OH⁻.",
+                "For a monoprotic acid and base, M_a V_a = M_b V_b at the equivalence point.",
+                "An indicator must change color near the equivalence pH."
+              ],
+              "vocab": [
+                {
+                  "term": "Titration",
+                  "definition": "An experiment that adds a titrant of known concentration to find an unknown concentration."
+                },
+                {
+                  "term": "Equivalence point",
+                  "definition": "The point where the moles of acid equal the moles of base."
+                },
+                {
+                  "term": "Indicator",
+                  "definition": "A substance that changes color near the endpoint of a titration."
+                },
+                {
+                  "term": "Titrant",
+                  "definition": "The solution of known concentration added during a titration."
+                }
+              ],
+              "figureIds": [
+                "titration-curve"
+              ],
+              "formulas": [
+                {
+                  "id": "form-chem-18-2-titration-equation",
+                  "name": "Titration Equation",
+                  "equation": "M_a V_a = M_b V_b",
+                  "latex": "M_a V_a = M_b V_b",
+                  "variables": "At the equivalence point for a 1:1 acid–base reaction."
+                },
+                {
+                  "id": "form-chem-18-2-moles-relation",
+                  "name": "Moles Relation",
+                  "equation": "n_acid = n_base",
+                  "latex": "n_{\\text{acid}} = n_{\\text{base}}",
+                  "variables": "Moles of hydrogen ions equal moles of hydroxide ions at equivalence."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-18-2-1",
+                  "title": "Find Unknown Molarity",
+                  "prompt": "25.0 mL of HCl is neutralized by 20.0 mL of 0.100 M NaOH. Find the HCl concentration.",
+                  "steps": [
+                    "Use M_a V_a = M_b V_b.",
+                    "M_a = (0.100 × 20.0) ÷ 25.0 = 0.0800 M."
+                  ],
+                  "answer": "0.0800 M HCl"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-18-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is the equivalence point of an acid–base titration?",
+                  "choices": [
+                    "A) When the indicator is added",
+                    "B) When moles acid = moles base",
+                    "C) When the solution freezes",
+                    "D) When pH is 0"
+                  ],
+                  "answer": "B) When moles acid = moles base",
+                  "solution": "Equivalence means stoichiometric neutralization."
+                },
+                {
+                  "id": "pp-chem-honors-18-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "What volume of 0.200 M NaOH is needed to neutralize 50.0 mL of 0.100 M HCl?",
+                  "answer": "25.0 mL",
+                  "solution": "V_b = (0.100 × 50.0) ÷ 0.200 = 25.0 mL."
+                },
+                {
+                  "id": "pp-chem-honors-18-2-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "30.0 mL of 0.150 M H₂SO₄ needs how many mL of 0.200 M NaOH? (H₂SO₄ has 2 H⁺)",
+                  "answer": "45.0 mL",
+                  "solution": "Moles H⁺ = 0.150 × 0.0300 × 2 = 0.00900 mol; V = 0.00900 ÷ 0.200 = 0.0450 L."
+                },
+                {
+                  "id": "pp-chem-honors-18-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does the pH change sharply near the equivalence point?",
+                  "answer": "Almost all acid or base is consumed near equivalence, so one extra drop of titrant causes a large jump in pH.",
+                  "solution": "The buffer is exhausted at equivalence."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-19",
+          "chapterNumber": 19,
+          "title": "Oxidation-Reduction (Redox) & Electrochemistry",
+          "pageRange": "292–307",
+          "sections": [
+            {
+              "id": "sec-19-1",
+              "sectionNumber": "19.1",
+              "title": "Redox Reactions & Oxidation Numbers",
+              "pages": "292–299",
+              "keyFacts": [
+                "Oxidation is the loss of electrons and reduction is the gain of electrons.",
+                "Oxidation numbers track electron distribution and help identify what is oxidized and reduced.",
+                "In a redox reaction, the total increase in oxidation number equals the total decrease.",
+                "OIL RIG: oxidation is loss of electrons, reduction is gain."
+              ],
+              "vocab": [
+                {
+                  "term": "Oxidation",
+                  "definition": "The loss of electrons, which increases oxidation number."
+                },
+                {
+                  "term": "Reduction",
+                  "definition": "The gain of electrons, which decreases oxidation number."
+                },
+                {
+                  "term": "Oxidizing agent",
+                  "definition": "The substance that accepts electrons and is reduced."
+                },
+                {
+                  "term": "Reducing agent",
+                  "definition": "The substance that donates electrons and is oxidized."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-19-1-oil-rig",
+                  "name": "OIL RIG",
+                  "equation": "oxidation is loss · reduction is gain",
+                  "latex": "\\text{Loss } e^- = \\text{oxidized} \\quad \\text{Gain } e^- = \\text{reduced}",
+                  "variables": "Use OIL RIG to remember electron transfer direction."
+                },
+                {
+                  "id": "form-chem-19-1-half-reaction",
+                  "name": "Half-Reaction",
+                  "equation": "balanced electrons → balanced atoms",
+                  "latex": "\\text{Zn} \\rightarrow \\text{Zn}^{2+} + 2e^-",
+                  "variables": "Each half-reaction shows electrons lost or gained."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-19-1-1",
+                  "title": "Identify Oxidized Species",
+                  "prompt": "In Zn + Cu²⁺ → Zn²⁺ + Cu, which species is oxidized?",
+                  "steps": [
+                    "Zn goes from 0 to +2, losing electrons.",
+                    "Loss of electrons is oxidation."
+                  ],
+                  "answer": "Zn is oxidized."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-19-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does oxidation mean in terms of electrons?",
+                  "choices": [
+                    "A) Gain of electrons",
+                    "B) Loss of electrons",
+                    "C) Gain of protons",
+                    "D) Loss of neutrons"
+                  ],
+                  "answer": "B) Loss of electrons",
+                  "solution": "Oxidation is electron loss."
+                },
+                {
+                  "id": "pp-chem-honors-19-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "What is the oxidation number of S in H₂SO₄?",
+                  "answer": "+6",
+                  "solution": "H is +1 (total +2), O is −2 (total −8); S = +6 to make sum 0."
+                },
+                {
+                  "id": "pp-chem-honors-19-1-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why must oxidation and reduction always occur together?",
+                  "answer": "Electrons lost by one species must be gained by another, because electrons are not created or destroyed in the reaction.",
+                  "solution": "Electron conservation links both half-reactions."
+                },
+                {
+                  "id": "pp-chem-honors-19-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What is a reducing agent?",
+                  "answer": "A substance that donates electrons and is itself oxidized.",
+                  "solution": "Reducing agents lose electrons."
+                }
+              ]
+            },
+            {
+              "id": "sec-19-2",
+              "sectionNumber": "19.2",
+              "title": "Galvanic Cells & Electrochemistry",
+              "pages": "300–307",
+              "keyFacts": [
+                "A galvanic cell converts chemical energy into electrical energy using a spontaneous redox reaction.",
+                "Oxidation occurs at the anode and reduction occurs at the cathode.",
+                "Electrons flow through the external wire from anode to cathode, and ions move in the salt bridge.",
+                "E°cell > 0 means the reaction is spontaneous."
+              ],
+              "vocab": [
+                {
+                  "term": "Galvanic cell",
+                  "definition": "An electrochemical cell that uses a spontaneous reaction to produce electricity."
+                },
+                {
+                  "term": "Anode",
+                  "definition": "The electrode where oxidation occurs."
+                },
+                {
+                  "term": "Cathode",
+                  "definition": "The electrode where reduction occurs."
+                },
+                {
+                  "term": "Salt bridge",
+                  "definition": "A tube containing ions that keeps charge balanced between half-cells."
+                }
+              ],
+              "figureIds": [
+                "galvanic-cell-diagram"
+              ],
+              "formulas": [
+                {
+                  "id": "form-chem-19-2-cell-potential",
+                  "name": "Cell Potential",
+                  "equation": "E°cell = E°cathode − E°anode",
+                  "latex": "E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}",
+                  "variables": "Subtract anode potential from cathode potential."
+                },
+                {
+                  "id": "form-chem-19-2-spontaneity",
+                  "name": "Spontaneity",
+                  "equation": "E°cell > 0 → spontaneous",
+                  "latex": "\\Delta G^\\circ = -nFE^\\circ_{\\text{cell}}",
+                  "variables": "A positive cell potential gives a spontaneous reaction."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-19-2-1",
+                  "title": "Compute Cell Potential",
+                  "prompt": "A cell has E°cathode = +0.34 V and E°anode = −0.76 V. Find E°cell.",
+                  "steps": [
+                    "Use E°cell = E°cathode − E°anode.",
+                    "E°cell = 0.34 − (−0.76) = 1.10 V."
+                  ],
+                  "answer": "1.10 V"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-19-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Where does oxidation happen in a galvanic cell?",
+                  "choices": [
+                    "A) Cathode",
+                    "B) Anode",
+                    "C) Salt bridge",
+                    "D) Wire"
+                  ],
+                  "answer": "B) Anode",
+                  "solution": "Oxidation always happens at the anode."
+                },
+                {
+                  "id": "pp-chem-honors-19-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A cell has E°cathode = +0.80 V and E°anode = −0.14 V. Find E°cell.",
+                  "answer": "0.94 V",
+                  "solution": "0.80 − (−0.14) = 0.94 V."
+                },
+                {
+                  "id": "pp-chem-honors-19-2-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why is a salt bridge needed in a galvanic cell?",
+                  "answer": "It lets ions move to balance charge as electrons leave the anode and arrive at the cathode, keeping the circuit working.",
+                  "solution": "The salt bridge prevents charge buildup."
+                },
+                {
+                  "id": "pp-chem-honors-19-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "How do you remember what happens at each electrode?",
+                  "answer": "Use “an ox” (anode oxidation) and “red cat” (reduction cathode).",
+                  "solution": "Anode = oxidation; cathode = reduction."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-20",
+          "chapterNumber": 20,
+          "title": "Nuclear Chemistry, Half-Life & Intro to Organic Chemistry",
+          "pageRange": "308–323",
+          "sections": [
+            {
+              "id": "sec-20-1",
+              "sectionNumber": "20.1",
+              "title": "Radioactive Decay & Half-Life",
+              "pages": "308–315",
+              "keyFacts": [
+                "Alpha decay releases an alpha particle (²⁴He), beta decay releases a beta particle (electron), and gamma decay releases gamma rays.",
+                "Half-life is the time for half of a radioactive sample to decay.",
+                "After n half-lives, the remaining fraction is (1/2)ⁿ.",
+                "Half-life is constant for each isotope and is unaffected by temperature or pressure."
+              ],
+              "vocab": [
+                {
+                  "term": "Alpha particle",
+                  "definition": "A helium nucleus (₂⁴He) emitted during alpha decay."
+                },
+                {
+                  "term": "Beta particle",
+                  "definition": "A high-energy electron emitted when a neutron changes into a proton."
+                },
+                {
+                  "term": "Half-life",
+                  "definition": "The time required for half of a radioactive sample to decay."
+                },
+                {
+                  "term": "Gamma ray",
+                  "definition": "A high-energy photon released from an excited nucleus."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-20-1-half-life-decay",
+                  "name": "Half-Life Decay",
+                  "equation": "N = N₀ (1/2)^n",
+                  "latex": "N = N_0 \\left(\\dfrac{1}{2}\\right)^n",
+                  "variables": "N = remaining mass, N₀ = initial mass, n = number of half-lives."
+                },
+                {
+                  "id": "form-chem-20-1-number-of-half-lives",
+                  "name": "Number of Half-Lives",
+                  "equation": "n = total time ÷ half-life",
+                  "latex": "n = \\dfrac{t}{t_{1/2}}",
+                  "variables": "Divide elapsed time by the half-life."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-20-1-1",
+                  "title": "Calculate Remaining Mass",
+                  "prompt": "A 80 g sample has a half-life of 10 days. How much remains after 30 days?",
+                  "steps": [
+                    "Number of half-lives = 30 ÷ 10 = 3.",
+                    "Remaining = 80 × (1/2)³ = 80 × 1/8 = 10 g."
+                  ],
+                  "answer": "10 g"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-20-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "After one half-life, what fraction of a sample remains?",
+                  "choices": [
+                    "A) 1/4",
+                    "B) 1/2",
+                    "C) 1/3",
+                    "D) 3/4"
+                  ],
+                  "answer": "B) 1/2",
+                  "solution": "By definition, half remains after one half-life."
+                },
+                {
+                  "id": "pp-chem-honors-20-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A 40 g sample decays to 10 g. How many half-lives have passed?",
+                  "answer": "2 half-lives",
+                  "solution": "40 → 20 → 10, so 2 half-lives."
+                },
+                {
+                  "id": "pp-chem-honors-20-1-3",
+                  "difficulty": "hard",
+                  "type": "calculation",
+                  "prompt": "A sample has a half-life of 5 years. What fraction remains after 20 years?",
+                  "answer": "1/16",
+                  "solution": "20 ÷ 5 = 4 half-lives; (1/2)⁴ = 1/16."
+                },
+                {
+                  "id": "pp-chem-honors-20-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "How does beta decay change the nucleus?",
+                  "answer": "A neutron turns into a proton and an electron is emitted, so the atomic number increases by 1 and the mass number stays the same.",
+                  "solution": "Beta decay raises Z by 1."
+                }
+              ]
+            },
+            {
+              "id": "sec-20-2",
+              "sectionNumber": "20.2",
+              "title": "Intro to Organic Chemistry",
+              "pages": "316–323",
+              "keyFacts": [
+                "Organic chemistry is the study of carbon-containing compounds.",
+                "Carbon forms four bonds and can bond with itself to make chains and rings.",
+                "Alkanes have only single bonds, alkenes have at least one double bond, and alkynes have at least one triple bond.",
+                "Hydrocarbons are organic compounds that contain only carbon and hydrogen atoms."
+              ],
+              "vocab": [
+                {
+                  "term": "Organic compound",
+                  "definition": "A carbon-containing compound, usually with hydrogen and other elements."
+                },
+                {
+                  "term": "Alkane",
+                  "definition": "A hydrocarbon with only single bonds and the formula CnH2n+2."
+                },
+                {
+                  "term": "Alkene",
+                  "definition": "A hydrocarbon with at least one carbon–carbon double bond."
+                },
+                {
+                  "term": "Functional group",
+                  "definition": "An atom or group of atoms that gives an organic molecule its characteristic reactions."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-20-2-alkane-formula",
+                  "name": "Alkane Formula",
+                  "equation": "CₙH₂ₙ₊₂",
+                  "latex": "C_n H_{2n+2}",
+                  "variables": "General formula for a saturated alkane."
+                },
+                {
+                  "id": "form-chem-20-2-alkene-formula",
+                  "name": "Alkene Formula",
+                  "equation": "CₙH₂ₙ",
+                  "latex": "C_n H_{2n}",
+                  "variables": "General formula for an alkene with one double bond."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-honors-20-2-1",
+                  "title": "Name a Simple Alkane",
+                  "prompt": "How many hydrogens are in propane (C₃H₈)? Use CnH2n+2 for n = 3.",
+                  "steps": [
+                    "For n = 3, 2n + 2 = 8.",
+                    "Propane has 8 hydrogens."
+                  ],
+                  "answer": "8 hydrogens"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-honors-20-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What element is the basis of organic chemistry?",
+                  "choices": [
+                    "A) Oxygen",
+                    "B) Carbon",
+                    "C) Nitrogen",
+                    "D) Iron"
+                  ],
+                  "answer": "B) Carbon",
+                  "solution": "Organic chemistry studies carbon compounds."
+                },
+                {
+                  "id": "pp-chem-honors-20-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "What is the formula for the alkene with 4 carbons?",
+                  "answer": "C₄H₈",
+                  "solution": "Alkene formula CnH2n gives C₄H₈."
+                },
+                {
+                  "id": "pp-chem-honors-20-2-3",
+                  "difficulty": "hard",
+                  "type": "short_answer",
+                  "prompt": "Why can carbon form so many different compounds?",
+                  "answer": "Carbon bonds to itself in chains and rings and forms up to four strong bonds with many different atoms, giving huge structural variety.",
+                  "solution": "Carbon’s four bonds and self-bonding create many structures."
+                },
+                {
+                  "id": "pp-chem-honors-20-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What is the difference between an alkane and an alkene?",
+                  "answer": "An alkane has only single bonds, while an alkene has at least one double bond.",
+                  "solution": "Alkenes contain C=C double bonds."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

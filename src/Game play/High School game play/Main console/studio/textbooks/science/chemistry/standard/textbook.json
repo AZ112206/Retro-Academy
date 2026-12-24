@@ -1,0 +1,2174 @@
+{
+  "id": "chemistry-standard",
+  "subject": "chemistry",
+  "title": "Chemistry [Standard]",
+  "shortTitle": "CHEMISTRY",
+  "tagline": "Everyday Chemistry: Matter, Atoms, Reactions & the World Around You",
+  "edition": "CONCEPTUAL EDITION · RETRO-OS TEXTBOOK",
+  "gradeBand": "High School · Standard / Conceptual",
+  "track": "standard",
+  "units": [
+    {
+      "id": "unit-1",
+      "unitNumber": 1,
+      "title": "Introduction to Matter",
+      "summary": "Learn how chemists work safely, classify matter, and measure density.",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "chapterNumber": 1,
+          "title": "Introduction to Chemistry, Lab Safety & Scientific Method",
+          "pageRange": "4–19",
+          "sections": [
+            {
+              "id": "sec-1-1",
+              "sectionNumber": "1.1",
+              "title": "What Chemistry Is & Lab Safety",
+              "pages": "4–11",
+              "keyFacts": [
+                "Chemistry is the study of matter, its properties, and how matter changes.",
+                "Lab safety starts with goggles, closed-toe shoes, and reading every procedure before you begin.",
+                "Never taste chemicals, never return unused chemicals to stock bottles, and report spills right away."
+              ],
+              "vocab": [
+                {
+                  "term": "Chemistry",
+                  "definition": "The study of matter and the changes matter undergoes."
+                },
+                {
+                  "term": "Matter",
+                  "definition": "Anything that has mass and takes up space."
+                },
+                {
+                  "term": "Safety goggles",
+                  "definition": "Eye protection worn whenever chemicals or glassware are used."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-1-1-matter-definition",
+                  "name": "Matter Definition",
+                  "equation": "matter = has mass + volume",
+                  "latex": "\\text{matter} = \\text{mass} + \\text{volume}",
+                  "variables": "Matter is anything with mass that takes up space."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-1-1-1",
+                  "title": "Pick the Safe Action",
+                  "prompt": "A student notices an unlabeled bottle on the lab bench. What should the student do?",
+                  "steps": [
+                    "Unlabeled chemicals cannot be identified safely.",
+                    "The student should not use the bottle and should tell the teacher right away."
+                  ],
+                  "answer": "Do not use it; tell the teacher."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-1-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which item is basic lab safety equipment for chemistry?",
+                  "choices": [
+                    "A) Sandals",
+                    "B) Safety goggles",
+                    "C) Loose sleeves",
+                    "D) Snack"
+                  ],
+                  "answer": "B) Safety goggles",
+                  "solution": "Safety goggles protect the eyes from splashes and fumes."
+                },
+                {
+                  "id": "pp-chem-standard-1-1-2",
+                  "difficulty": "easy",
+                  "type": "short_answer",
+                  "prompt": "Why should you never taste a chemical in the lab?",
+                  "answer": "Many chemicals are toxic even in small amounts, so tasting can cause serious harm.",
+                  "solution": "Lab chemicals are not food and may be poisonous or corrosive."
+                }
+              ]
+            },
+            {
+              "id": "sec-1-2",
+              "sectionNumber": "1.2",
+              "title": "Scientific Method in Chemistry",
+              "pages": "12–19",
+              "keyFacts": [
+                "The scientific method is a repeated process: observe, ask a question, form a hypothesis, test it, and draw a conclusion.",
+                "A hypothesis is a testable prediction, not a guess that cannot be checked.",
+                "In an experiment, the independent variable is changed, the dependent variable is measured, and control variables stay the same."
+              ],
+              "vocab": [
+                {
+                  "term": "Hypothesis",
+                  "definition": "A testable prediction about the outcome of an experiment."
+                },
+                {
+                  "term": "Independent variable",
+                  "definition": "The one factor the experimenter changes on purpose."
+                },
+                {
+                  "term": "Control variable",
+                  "definition": "A factor kept constant so it does not affect the result."
+                },
+                {
+                  "term": "Conclusion",
+                  "definition": "A statement that says whether the data support the hypothesis."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-1-2-scientific-method",
+                  "name": "Scientific Method",
+                  "equation": "observe → question → hypothesis → test → conclude",
+                  "latex": "\\text{observe} \\rightarrow \\text{question} \\rightarrow \\text{hypothesis} \\rightarrow \\text{test} \\rightarrow \\text{conclude}",
+                  "variables": "A repeated set of steps used to investigate a question."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-1-2-1",
+                  "title": "Spot the Variables",
+                  "prompt": "A student measures how temperature changes the time for sugar to dissolve. What are the independent and dependent variables?",
+                  "steps": [
+                    "The factor changed on purpose is temperature, so it is the independent variable.",
+                    "The result measured is dissolving time, so it is the dependent variable."
+                  ],
+                  "answer": "Independent: temperature; dependent: dissolving time"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-1-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which statement is a testable hypothesis?",
+                  "choices": [
+                    "A) Sugar tastes good",
+                    "B) Warmer water dissolves sugar faster",
+                    "C) Chemistry is fun",
+                    "D) Everyone likes sugar"
+                  ],
+                  "answer": "B) Warmer water dissolves sugar faster",
+                  "solution": "A hypothesis must be testable by measurement."
+                },
+                {
+                  "id": "pp-chem-standard-1-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why must an experiment change only one independent variable at a time?",
+                  "answer": "Changing one variable at a time shows which factor caused the result.",
+                  "solution": "If two factors change, you cannot tell which one caused the effect."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-2",
+          "chapterNumber": 2,
+          "title": "Matter, States & Physical vs. Chemical Changes",
+          "pageRange": "20–35",
+          "sections": [
+            {
+              "id": "sec-2-1",
+              "sectionNumber": "2.1",
+              "title": "Matter & Its States",
+              "pages": "20–27",
+              "keyFacts": [
+                "Matter exists as a solid, liquid, gas, or plasma.",
+                "Solids have a fixed shape and volume; liquids have a fixed volume but take the shape of their container.",
+                "Gas particles move freely, spread out to fill their container, and are easy to compress."
+              ],
+              "vocab": [
+                {
+                  "term": "Solid",
+                  "definition": "A state of matter with a fixed shape and a fixed volume."
+                },
+                {
+                  "term": "Liquid",
+                  "definition": "A state of matter with a fixed volume that takes the shape of its container."
+                },
+                {
+                  "term": "Gas",
+                  "definition": "A state of matter that fills its container and can be compressed."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-2-1-particle-spacing",
+                  "name": "Particle Spacing",
+                  "equation": "solid < liquid < gas",
+                  "latex": "\\text{solid} < \\text{liquid} < \\text{gas}",
+                  "variables": "Particles are closest in solids and farthest apart in gases."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-2-1-1",
+                  "title": "Describe a Gas",
+                  "prompt": "A balloon is squeezed and gets smaller. What does this show about gas particles?",
+                  "steps": [
+                    "Gas particles have large spaces between them.",
+                    "When squeezed, the spaces shrink, so the volume decreases."
+                  ],
+                  "answer": "Gas particles are far apart and can be compressed."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-2-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which state of matter has a fixed volume but no fixed shape?",
+                  "choices": [
+                    "A) Solid",
+                    "B) Liquid",
+                    "C) Gas",
+                    "D) Plasma"
+                  ],
+                  "answer": "B) Liquid",
+                  "solution": "A liquid keeps its volume but flows to match its container."
+                },
+                {
+                  "id": "pp-chem-standard-2-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why is a gas easier to compress than a solid?",
+                  "answer": "Gas particles have large empty spaces between them, so pushing them closer is easy.",
+                  "solution": "Solids already have tightly packed particles with little empty space."
+                }
+              ]
+            },
+            {
+              "id": "sec-2-2",
+              "sectionNumber": "2.2",
+              "title": "Physical vs. Chemical Changes",
+              "pages": "28–35",
+              "keyFacts": [
+                "A physical change changes the form or appearance of matter without making a new substance.",
+                "A chemical change produces a new substance, often shown by color change, gas bubbles, heat, light, or a new smell.",
+                "Melting ice and dissolving salt are physical changes; rusting iron and burning wood are chemical changes."
+              ],
+              "vocab": [
+                {
+                  "term": "Physical change",
+                  "definition": "A change in appearance or state that does not make a new substance."
+                },
+                {
+                  "term": "Chemical change",
+                  "definition": "A change that makes one or more new substances."
+                },
+                {
+                  "term": "Precipitate",
+                  "definition": "A solid that forms and settles out of a liquid mixture during a chemical reaction."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-2-2-conservation-of-mass",
+                  "name": "Conservation of Mass",
+                  "equation": "mass reactants = mass products",
+                  "latex": "m_{\\text{reactants}} = m_{\\text{products}}",
+                  "variables": "Matter is not created or destroyed in a chemical change."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-2-2-1",
+                  "title": "Classify Rusting",
+                  "prompt": "Iron nails turn reddish-brown after rain. Is this a physical or chemical change?",
+                  "steps": [
+                    "Rust is a new substance called iron oxide.",
+                    "Forming a new substance means a chemical change."
+                  ],
+                  "answer": "Chemical change"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-2-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which is a chemical change?",
+                  "choices": [
+                    "A) Ice melting",
+                    "B) Sugar dissolving in water",
+                    "C) Wood burning",
+                    "D) Glass breaking"
+                  ],
+                  "answer": "C) Wood burning",
+                  "solution": "Burning forms new substances such as ash and gases."
+                },
+                {
+                  "id": "pp-chem-standard-2-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Name two signs that a chemical change has happened.",
+                  "answer": "A color change, gas bubbles, heat or light, or a new smell can signal a chemical change.",
+                  "solution": "These signs often mean a new substance has formed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-3",
+          "chapterNumber": 3,
+          "title": "Measurements, Units & Density",
+          "pageRange": "36–51",
+          "sections": [
+            {
+              "id": "sec-3-1",
+              "sectionNumber": "3.1",
+              "title": "SI Units & Measuring",
+              "pages": "36–43",
+              "keyFacts": [
+                "Scientists use SI units: meters for length, kilograms for mass, seconds for time, and liters for volume.",
+                "The volume of a liquid is often measured in milliliters (mL) or liters (L), where 1 L = 1000 mL.",
+                "Matter has both mass and weight: mass is the amount of matter, while weight depends on gravity."
+              ],
+              "vocab": [
+                {
+                  "term": "Mass",
+                  "definition": "The amount of matter in an object."
+                },
+                {
+                  "term": "Volume",
+                  "definition": "The amount of space an object takes up."
+                },
+                {
+                  "term": "SI unit",
+                  "definition": "The standard measurement unit used by scientists."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-3-1-liter-to-milliliter",
+                  "name": "Liter to Milliliter",
+                  "equation": "1 L = 1000 mL",
+                  "latex": "1\\,\\text{L} = 1000\\,\\text{mL}",
+                  "variables": "A liter is 1000 times larger than a milliliter."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-3-1-1",
+                  "title": "Convert Liters",
+                  "prompt": "A bottle holds 2.5 L of water. How many milliliters is this?",
+                  "steps": [
+                    "Use 1 L = 1000 mL.",
+                    "2.5 × 1000 = 2500 mL."
+                  ],
+                  "answer": "2500 mL"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-3-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which unit measures mass?",
+                  "choices": [
+                    "A) Liter",
+                    "B) Meter",
+                    "C) Kilogram",
+                    "D) Second"
+                  ],
+                  "answer": "C) Kilogram",
+                  "solution": "The kilogram is the SI unit of mass."
+                },
+                {
+                  "id": "pp-chem-standard-3-1-2",
+                  "difficulty": "easy",
+                  "type": "short_answer",
+                  "prompt": "How many milliliters are in 0.75 L?",
+                  "answer": "750 mL",
+                  "solution": "0.75 × 1000 = 750."
+                }
+              ]
+            },
+            {
+              "id": "sec-3-2",
+              "sectionNumber": "3.2",
+              "title": "Density & Its Uses",
+              "pages": "44–51",
+              "keyFacts": [
+                "Density is the amount of mass in a given volume of matter.",
+                "Density equals mass divided by volume: D = m/V.",
+                "An object floats in water if its density is less than the density of water, about 1 g/mL."
+              ],
+              "vocab": [
+                {
+                  "term": "Density",
+                  "definition": "The mass of a substance per unit of volume."
+                },
+                {
+                  "term": "Dense",
+                  "definition": "Having a large mass for a given volume."
+                },
+                {
+                  "term": "Float",
+                  "definition": "To stay on the surface of a liquid because the object is less dense than the liquid."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-3-2-density-formula",
+                  "name": "Density Formula",
+                  "equation": "D = m ÷ V",
+                  "latex": "D = \\dfrac{m}{V}",
+                  "variables": "D = density, m = mass, V = volume."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-3-2-1",
+                  "title": "Find Density",
+                  "prompt": "A block has a mass of 45 g and a volume of 15 cm³. Find its density.",
+                  "steps": [
+                    "Use D = m/V.",
+                    "D = 45 g ÷ 15 cm³ = 3 g/cm³."
+                  ],
+                  "answer": "3 g/cm³"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-3-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is the density of a sample with mass 20 g and volume 10 mL?",
+                  "choices": [
+                    "A) 2 g/mL",
+                    "B) 10 g/mL",
+                    "C) 200 g/mL",
+                    "D) 0.5 g/mL"
+                  ],
+                  "answer": "A) 2 g/mL",
+                  "solution": "D = 20 ÷ 10 = 2 g/mL."
+                },
+                {
+                  "id": "pp-chem-standard-3-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A cork has a density of 0.24 g/mL. Will it float in water that has a density of 1.0 g/mL? Explain.",
+                  "answer": "Yes, because 0.24 g/mL is less than 1.0 g/mL.",
+                  "solution": "Less dense objects float on more dense liquids."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "unitNumber": 2,
+      "title": "Atoms, Periodic Table & Bonding",
+      "summary": "Explore what atoms are made of, how the periodic table is organized, and how atoms bond.",
+      "chapters": [
+        {
+          "id": "ch-4",
+          "chapterNumber": 4,
+          "title": "Atoms, Subatomic Particles & Isotopes",
+          "pageRange": "52–67",
+          "sections": [
+            {
+              "id": "sec-4-1",
+              "sectionNumber": "4.1",
+              "title": "Inside the Atom",
+              "pages": "52–59",
+              "keyFacts": [
+                "An atom is the smallest building block of matter that keeps the properties of an element.",
+                "Protons have a positive charge, neutrons have no charge, and electrons have a negative charge.",
+                "Protons and neutrons sit in the nucleus, while electrons move around it in shells."
+              ],
+              "vocab": [
+                {
+                  "term": "Atom",
+                  "definition": "The smallest particle of an element that still has its properties."
+                },
+                {
+                  "term": "Proton",
+                  "definition": "A positive particle found in the nucleus of an atom."
+                },
+                {
+                  "term": "Electron",
+                  "definition": "A negative particle that moves around the nucleus."
+                },
+                {
+                  "term": "Nucleus",
+                  "definition": "The dense center of an atom that holds protons and neutrons."
+                }
+              ],
+              "figureIds": [
+                "bohr-atom-model"
+              ],
+              "formulas": [
+                {
+                  "id": "form-chem-4-1-atomic-number",
+                  "name": "Atomic Number",
+                  "equation": "Z = number of protons",
+                  "latex": "Z = \\#p^+",
+                  "variables": "The atomic number tells the number of protons in an atom."
+                },
+                {
+                  "id": "form-chem-4-1-atom-charge",
+                  "name": "Atom Charge",
+                  "equation": "charge = protons − electrons",
+                  "latex": "\\text{charge} = p^+ - e^-",
+                  "variables": "An atom is neutral when protons equal electrons."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-4-1-1",
+                  "title": "Count Protons and Neutrons",
+                  "prompt": "A carbon atom has 6 protons and 6 neutrons. What is its mass number?",
+                  "steps": [
+                    "Mass number = protons + neutrons.",
+                    "6 + 6 = 12."
+                  ],
+                  "answer": "12"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-4-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which particle has a negative charge?",
+                  "choices": [
+                    "A) Proton",
+                    "B) Neutron",
+                    "C) Electron",
+                    "D) Nucleus"
+                  ],
+                  "answer": "C) Electron",
+                  "solution": "Electrons carry a negative charge."
+                },
+                {
+                  "id": "pp-chem-standard-4-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What makes an atom neutral?",
+                  "answer": "The number of protons equals the number of electrons.",
+                  "solution": "Positive and negative charges cancel when they are equal."
+                }
+              ]
+            },
+            {
+              "id": "sec-4-2",
+              "sectionNumber": "4.2",
+              "title": "Isotopes & Atomic Mass",
+              "pages": "60–67",
+              "keyFacts": [
+                "Isotopes are atoms of the same element with different numbers of neutrons.",
+                "Isotopes of an element have the same atomic number but different mass numbers.",
+                "The average atomic mass is a weighted average of the masses of all naturally occurring isotopes."
+              ],
+              "vocab": [
+                {
+                  "term": "Isotope",
+                  "definition": "An atom of the same element with a different number of neutrons."
+                },
+                {
+                  "term": "Mass number",
+                  "definition": "The sum of protons and neutrons in an atom."
+                },
+                {
+                  "term": "Average atomic mass",
+                  "definition": "The weighted average mass of all isotopes of an element."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-4-2-mass-number",
+                  "name": "Mass Number",
+                  "equation": "A = protons + neutrons",
+                  "latex": "A = \\#p^+ + \\#n^0",
+                  "variables": "Mass number is the total number of protons and neutrons."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-4-2-1",
+                  "title": "Compare Isotopes",
+                  "prompt": "Carbon-12 has 6 protons and 6 neutrons. How many neutrons does carbon-14 have?",
+                  "steps": [
+                    "Isotopes of carbon all have 6 protons.",
+                    "For carbon-14, neutrons = 14 − 6 = 8."
+                  ],
+                  "answer": "8 neutrons"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-4-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Isotopes of the same element differ in what?",
+                  "choices": [
+                    "A) Protons",
+                    "B) Electrons",
+                    "C) Neutrons",
+                    "D) Charge"
+                  ],
+                  "answer": "C) Neutrons",
+                  "solution": "Isotopes have the same protons but different neutrons."
+                },
+                {
+                  "id": "pp-chem-standard-4-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why is the average atomic mass of chlorine not a whole number?",
+                  "answer": "Chlorine has isotopes of different masses, so the weighted average can fall between whole numbers.",
+                  "solution": "The average reflects the mixture of natural isotopes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-5",
+          "chapterNumber": 5,
+          "title": "The Periodic Table & Element Families",
+          "pageRange": "68–83",
+          "sections": [
+            {
+              "id": "sec-5-1",
+              "sectionNumber": "5.1",
+              "title": "How the Periodic Table Is Organized",
+              "pages": "68–75",
+              "keyFacts": [
+                "The periodic table arranges elements by increasing atomic number.",
+                "A period is a horizontal row, and a group is a vertical column.",
+                "Elements in the same group have similar chemical properties because they have the same number of valence electrons."
+              ],
+              "vocab": [
+                {
+                  "term": "Period",
+                  "definition": "A horizontal row in the periodic table."
+                },
+                {
+                  "term": "Group",
+                  "definition": "A vertical column of elements with similar properties."
+                },
+                {
+                  "term": "Valence electrons",
+                  "definition": "Electrons in the outermost shell of an atom."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-5-1-group-number",
+                  "name": "Group Number",
+                  "equation": "group → valence electrons (main groups)",
+                  "latex": "\\text{group } 1 \\rightarrow 1\\ \\text{valence } e^-",
+                  "variables": "Main-group elements often have valence electrons equal to their group number."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-5-1-1",
+                  "title": "Find the Group",
+                  "prompt": "Why do lithium and sodium react in similar ways?",
+                  "steps": [
+                    "Both are in Group 1.",
+                    "Group 1 elements each have one valence electron, so they react similarly."
+                  ],
+                  "answer": "Both have one valence electron."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-5-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is a vertical column of the periodic table called?",
+                  "choices": [
+                    "A) Period",
+                    "B) Group",
+                    "C) Shell",
+                    "D) Isotope"
+                  ],
+                  "answer": "B) Group",
+                  "solution": "Columns are groups; rows are periods."
+                },
+                {
+                  "id": "pp-chem-standard-5-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why do elements in the same group behave alike?",
+                  "answer": "They have the same number of valence electrons, which controls how they bond.",
+                  "solution": "Similar valence electrons give similar chemical behavior."
+                }
+              ]
+            },
+            {
+              "id": "sec-5-2",
+              "sectionNumber": "5.2",
+              "title": "Element Families & Trends",
+              "pages": "76–83",
+              "keyFacts": [
+                "Alkali metals are Group 1 metals that are very reactive, especially with water.",
+                "Halogens are Group 17 nonmetals that are reactive and form salts with metals.",
+                "Noble gases are Group 18 elements that are mostly unreactive because their outer shells are full."
+              ],
+              "vocab": [
+                {
+                  "term": "Alkali metal",
+                  "definition": "A very reactive metal in Group 1 of the periodic table."
+                },
+                {
+                  "term": "Halogen",
+                  "definition": "A reactive nonmetal in Group 17 of the periodic table."
+                },
+                {
+                  "term": "Noble gas",
+                  "definition": "An element in Group 18 that is largely unreactive because its outer shell is full."
+                }
+              ],
+              "figureIds": [
+                "periodic-table-trends"
+              ],
+              "formulas": [
+                {
+                  "id": "form-chem-5-2-valence-shell",
+                  "name": "Valence Shell",
+                  "equation": "full shell → unreactive",
+                  "latex": "\\text{full outer shell} \\rightarrow \\text{unreactive}",
+                  "variables": "Atoms with full outer shells do not need to gain or lose electrons."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-5-2-1",
+                  "title": "Explain Noble Gas Stability",
+                  "prompt": "Why does neon rarely form compounds?",
+                  "steps": [
+                    "Neon is in Group 18 and has a full outer shell.",
+                    "A full outer shell makes neon stable, so it rarely bonds."
+                  ],
+                  "answer": "Neon already has a full outer shell."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-5-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which group contains the noble gases?",
+                  "choices": [
+                    "A) Group 1",
+                    "B) Group 2",
+                    "C) Group 17",
+                    "D) Group 18"
+                  ],
+                  "answer": "D) Group 18",
+                  "solution": "Noble gases sit in Group 18."
+                },
+                {
+                  "id": "pp-chem-standard-5-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why are alkali metals stored under oil?",
+                  "answer": "They react with air and moisture, so oil keeps them away from water and oxygen.",
+                  "solution": "Alkali metals are very reactive and must be protected."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-6",
+          "chapterNumber": 6,
+          "title": "Chemical Bonding (Ionic vs. Covalent Basics)",
+          "pageRange": "84–99",
+          "sections": [
+            {
+              "id": "sec-6-1",
+              "sectionNumber": "6.1",
+              "title": "Ions & Ionic Bonds",
+              "pages": "84–91",
+              "keyFacts": [
+                "An ion is an atom that has gained or lost electrons and now has a charge.",
+                "Metals lose electrons to form positive ions, and nonmetals gain electrons to form negative ions.",
+                "An ionic bond is the strong attraction between oppositely charged ions."
+              ],
+              "vocab": [
+                {
+                  "term": "Ion",
+                  "definition": "An atom with a positive or negative charge because it gained or lost electrons."
+                },
+                {
+                  "term": "Ionic bond",
+                  "definition": "A bond formed by the attraction between oppositely charged ions."
+                },
+                {
+                  "term": "Cation",
+                  "definition": "A positively charged ion formed when an atom loses electrons."
+                }
+              ],
+              "figureIds": [
+                "ionic-vs-covalent-bond"
+              ],
+              "formulas": [
+                {
+                  "id": "form-chem-6-1-ionic-compound",
+                  "name": "Ionic Compound",
+                  "equation": "metal + nonmetal → ions",
+                  "latex": "\\text{metal loses } e^- + \\text{nonmetal gains } e^-",
+                  "variables": "Ionic compounds form between metals and nonmetals."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-6-1-1",
+                  "title": "Predict Ion Charge",
+                  "prompt": "Sodium has 1 valence electron. What charge will its ion have?",
+                  "steps": [
+                    "Sodium loses its one valence electron to reach a full shell.",
+                    "Losing one negative electron leaves a +1 charge."
+                  ],
+                  "answer": "1+"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-6-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What kind of bond forms between a metal and a nonmetal?",
+                  "choices": [
+                    "A) Ionic",
+                    "B) Covalent",
+                    "C) Metallic",
+                    "D) Hydrogen"
+                  ],
+                  "answer": "A) Ionic",
+                  "solution": "Metals transfer electrons to nonmetals, forming ionic bonds."
+                },
+                {
+                  "id": "pp-chem-standard-6-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does a sodium atom become positive when it forms an ion?",
+                  "answer": "It loses one negatively charged electron, leaving one more proton than electron.",
+                  "solution": "Losing an electron gives a +1 charge."
+                }
+              ]
+            },
+            {
+              "id": "sec-6-2",
+              "sectionNumber": "6.2",
+              "title": "Covalent Bonds & Simple Molecules",
+              "pages": "92–99",
+              "keyFacts": [
+                "A covalent bond forms when two nonmetal atoms share electrons.",
+                "A molecule is a group of atoms held together by covalent bonds.",
+                "In a covalent bond, each atom shares valence electrons to get a full outer shell."
+              ],
+              "vocab": [
+                {
+                  "term": "Covalent bond",
+                  "definition": "A bond formed when atoms share electrons."
+                },
+                {
+                  "term": "Molecule",
+                  "definition": "A group of atoms joined by covalent bonds."
+                },
+                {
+                  "term": "Shared pair",
+                  "definition": "Two electrons shared between atoms in a covalent bond."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-6-2-covalent-sharing",
+                  "name": "Covalent Sharing",
+                  "equation": "2 nonmetals share valence electrons",
+                  "latex": "\\text{nonmetal} + \\text{nonmetal} \\rightarrow \\text{shared } e^-",
+                  "variables": "Covalent bonds form when nonmetals share electrons."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-6-2-1",
+                  "title": "Count Shared Electrons",
+                  "prompt": "A water molecule has two O–H single bonds. How many shared electron pairs are there?",
+                  "steps": [
+                    "Each single bond is one shared electron pair.",
+                    "There are two single bonds, so there are two shared pairs."
+                  ],
+                  "answer": "Two shared pairs"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-6-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which pair of elements is most likely to form a covalent bond?",
+                  "choices": [
+                    "A) Sodium and chlorine",
+                    "B) Hydrogen and oxygen",
+                    "C) Potassium and fluorine",
+                    "D) Magnesium and oxygen"
+                  ],
+                  "answer": "B) Hydrogen and oxygen",
+                  "solution": "Both hydrogen and oxygen are nonmetals, so they share electrons."
+                },
+                {
+                  "id": "pp-chem-standard-6-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "How is an ionic bond different from a covalent bond?",
+                  "answer": "Ionic bonds transfer electrons and attract ions; covalent bonds share electrons between nonmetal atoms.",
+                  "solution": "Ionic = electron transfer; covalent = electron sharing."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "unitNumber": 3,
+      "title": "Reactions & Quantities",
+      "summary": "Balance equations, use the mole, and describe solutions, acids, and bases.",
+      "chapters": [
+        {
+          "id": "ch-7",
+          "chapterNumber": 7,
+          "title": "Chemical Formulas & Simple Naming",
+          "pageRange": "100–115",
+          "sections": [
+            {
+              "id": "sec-7-1",
+              "sectionNumber": "7.1",
+              "title": "Reading Chemical Formulas",
+              "pages": "100–107",
+              "keyFacts": [
+                "A chemical formula shows which elements are in a compound and how many atoms of each are present.",
+                "A subscript tells how many atoms of the element just before it are in one unit of the compound.",
+                "A coefficient in front of a formula multiplies every atom in that formula."
+              ],
+              "vocab": [
+                {
+                  "term": "Chemical formula",
+                  "definition": "A group of symbols and numbers that shows the elements and atom counts in a substance."
+                },
+                {
+                  "term": "Subscript",
+                  "definition": "A small number written after an element symbol that shows how many atoms are present."
+                },
+                {
+                  "term": "Coefficient",
+                  "definition": "A number written in front of a formula that multiplies the whole formula."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-7-1-formula-count",
+                  "name": "Formula Count",
+                  "equation": "subscript × coefficient = atoms",
+                  "latex": "\\text{atoms} = \\text{subscript} \\times \\text{coefficient}",
+                  "variables": "Multiply the subscript by the coefficient to count atoms."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-7-1-1",
+                  "title": "Count Atoms in H₂O",
+                  "prompt": "How many hydrogen and oxygen atoms are in 2 H₂O?",
+                  "steps": [
+                    "Each H₂O has 2 H and 1 O.",
+                    "Multiply by the coefficient 2: 4 H and 2 O."
+                  ],
+                  "answer": "4 H and 2 O"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-7-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "How many oxygen atoms are in CO₂?",
+                  "choices": [
+                    "A) 1",
+                    "B) 2",
+                    "C) 3",
+                    "D) 4"
+                  ],
+                  "answer": "B) 2",
+                  "solution": "The subscript 2 after O means two oxygen atoms."
+                },
+                {
+                  "id": "pp-chem-standard-7-1-2",
+                  "difficulty": "easy",
+                  "type": "short_answer",
+                  "prompt": "What does the 3 in 3 H₂ mean?",
+                  "answer": "It means 3 molecules of H₂, for a total of 6 hydrogen atoms.",
+                  "solution": "The coefficient multiplies the whole molecule."
+                }
+              ]
+            },
+            {
+              "id": "sec-7-2",
+              "sectionNumber": "7.2",
+              "title": "Simple Ionic & Molecular Names",
+              "pages": "108–115",
+              "keyFacts": [
+                "An ionic compound is named with the metal name first and the nonmetal name changed to end in -ide.",
+                "A molecular compound uses prefixes such as mono-, di-, and tri- to show how many atoms of each nonmetal are present.",
+                "A roman numeral in a name shows the charge of a metal that can form more than one ion."
+              ],
+              "vocab": [
+                {
+                  "term": "Ionic compound",
+                  "definition": "A compound made of positive and negative ions held by ionic bonds."
+                },
+                {
+                  "term": "Prefix",
+                  "definition": "A word part such as mono- or di- that tells how many atoms are in a molecular compound."
+                },
+                {
+                  "term": "Roman numeral",
+                  "definition": "A symbol such as I or II used in a name to show a metal ion charge."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-7-2-naming-pattern",
+                  "name": "Naming Pattern",
+                  "equation": "metal + nonmetal(-ide)",
+                  "latex": "\\text{NaCl} \\rightarrow \\text{sodium chloride}",
+                  "variables": "Name the metal first and change the nonmetal ending to -ide."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-7-2-1",
+                  "title": "Name an Ionic Compound",
+                  "prompt": "Write the name for NaCl.",
+                  "steps": [
+                    "Na is sodium, a metal.",
+                    "Cl is chlorine; change the ending to -ide to get chloride."
+                  ],
+                  "answer": "Sodium chloride"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-7-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is the name of MgO?",
+                  "choices": [
+                    "A) Magnesium oxide",
+                    "B) Magnesium oxygen",
+                    "C) Monomagnesium oxide",
+                    "D) Magnesium dioxide"
+                  ],
+                  "answer": "A) Magnesium oxide",
+                  "solution": "Mg is magnesium and O becomes oxide."
+                },
+                {
+                  "id": "pp-chem-standard-7-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why is CO₂ named carbon dioxide instead of carbon oxide?",
+                  "answer": "The prefix di- shows that there are two oxygen atoms.",
+                  "solution": "Molecular names use prefixes to count atoms."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-8",
+          "chapterNumber": 8,
+          "title": "Chemical Reactions & Balancing Equations",
+          "pageRange": "116–131",
+          "sections": [
+            {
+              "id": "sec-8-1",
+              "sectionNumber": "8.1",
+              "title": "Signs & Parts of a Reaction",
+              "pages": "116–123",
+              "keyFacts": [
+                "A chemical equation shows reactants on the left and products on the right, separated by an arrow.",
+                "A reaction has occurred if you see gas bubbles, a color change, a precipitate, heat, or light.",
+                "The law of conservation of mass says the total mass of reactants equals the total mass of products."
+              ],
+              "vocab": [
+                {
+                  "term": "Reactant",
+                  "definition": "A substance that is used up in a chemical reaction."
+                },
+                {
+                  "term": "Product",
+                  "definition": "A new substance formed by a chemical reaction."
+                },
+                {
+                  "term": "Chemical equation",
+                  "definition": "A written statement that uses formulas to show reactants and products."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-8-1-conservation-of-mass",
+                  "name": "Conservation of Mass",
+                  "equation": "mass reactants = mass products",
+                  "latex": "m_{\\text{reactants}} = m_{\\text{products}}",
+                  "variables": "The mass stays the same during a chemical change."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-8-1-1",
+                  "title": "Read an Equation",
+                  "prompt": "In 2H₂ + O₂ → 2H₂O, what are the reactants?",
+                  "steps": [
+                    "Reactants are written on the left of the arrow.",
+                    "The left side is 2H₂ + O₂."
+                  ],
+                  "answer": "H₂ and O₂"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-8-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "In an equation, what is on the right side of the arrow?",
+                  "choices": [
+                    "A) Reactants",
+                    "B) Products",
+                    "C) Coefficients",
+                    "D) Subscripts"
+                  ],
+                  "answer": "B) Products",
+                  "solution": "Products are written on the right."
+                },
+                {
+                  "id": "pp-chem-standard-8-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why must an equation be balanced?",
+                  "answer": "Balancing makes sure the same number of each type of atom appears on both sides, obeying conservation of mass.",
+                  "solution": "Atoms are only rearranged, not created or destroyed."
+                }
+              ]
+            },
+            {
+              "id": "sec-8-2",
+              "sectionNumber": "8.2",
+              "title": "Balancing Simple Equations",
+              "pages": "124–131",
+              "keyFacts": [
+                "To balance an equation, adjust coefficients until each element has the same number of atoms on both sides.",
+                "Never change subscripts when balancing an equation because that changes the substances.",
+                "A balanced equation uses the smallest whole-number coefficients possible."
+              ],
+              "vocab": [
+                {
+                  "term": "Balanced equation",
+                  "definition": "An equation with equal numbers of each atom on both sides."
+                },
+                {
+                  "term": "Whole-number coefficient",
+                  "definition": "A coefficient written as an integer such as 1, 2, or 3."
+                },
+                {
+                  "term": "Reactant side",
+                  "definition": "The left side of a chemical equation that lists the starting substances."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-8-2-balanced-form",
+                  "name": "Balanced Form",
+                  "equation": "same atoms on both sides",
+                  "latex": "\\text{left atoms} = \\text{right atoms}",
+                  "variables": "Each element must have the same atom count on both sides."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-8-2-1",
+                  "title": "Balance a Simple Equation",
+                  "prompt": "Balance H₂ + O₂ → H₂O.",
+                  "steps": [
+                    "There are 2 O on the left and 1 O on the right, so put 2 in front of H₂O.",
+                    "Now the right has 4 H, so put 2 in front of H₂.",
+                    "Check: 4 H and 2 O on both sides."
+                  ],
+                  "answer": "2H₂ + O₂ → 2H₂O"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-8-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which is the balanced form of Mg + O₂ → MgO?",
+                  "choices": [
+                    "A) Mg + O₂ → MgO",
+                    "B) 2Mg + O₂ → 2MgO",
+                    "C) Mg₂ + O₂ → Mg₂O",
+                    "D) 2Mg + 2O₂ → 2MgO"
+                  ],
+                  "answer": "B) 2Mg + O₂ → 2MgO",
+                  "solution": "2 Mg and 2 O appear on each side."
+                },
+                {
+                  "id": "pp-chem-standard-8-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What is wrong with changing a subscript to balance an equation?",
+                  "answer": "Changing a subscript changes the chemical substance itself, so the equation no longer describes the same reaction.",
+                  "solution": "Only coefficients may be changed during balancing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-9",
+          "chapterNumber": 9,
+          "title": "The Mole Concept (Intro)",
+          "pageRange": "132–147",
+          "sections": [
+            {
+              "id": "sec-9-1",
+              "sectionNumber": "9.1",
+              "title": "What a Mole Is",
+              "pages": "132–139",
+              "keyFacts": [
+                "A mole is a counting unit used in chemistry to count very large numbers of particles.",
+                "One mole contains 6.02 × 10²³ particles, which is Avogadro’s number.",
+                "The molar mass of a substance is the mass in grams of one mole of that substance."
+              ],
+              "vocab": [
+                {
+                  "term": "Mole",
+                  "definition": "A counting unit equal to 6.02 × 10²³ particles."
+                },
+                {
+                  "term": "Avogadro’s number",
+                  "definition": "The number 6.02 × 10²³, the number of particles in one mole."
+                },
+                {
+                  "term": "Molar mass",
+                  "definition": "The mass in grams of one mole of a substance."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-9-1-mole-formula",
+                  "name": "Mole Formula",
+                  "equation": "moles = mass ÷ molar mass",
+                  "latex": "n = \\dfrac{m}{M}",
+                  "variables": "n = moles, m = mass in grams, M = molar mass in g/mol."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-9-1-1",
+                  "title": "Find Moles of Water",
+                  "prompt": "How many moles are in 36 g of water? The molar mass of water is 18 g/mol.",
+                  "steps": [
+                    "Use moles = mass ÷ molar mass.",
+                    "36 g ÷ 18 g/mol = 2 mol."
+                  ],
+                  "answer": "2 mol"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-9-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "How many particles are in one mole?",
+                  "choices": [
+                    "A) 6.02 × 10²³",
+                    "B) 100",
+                    "C) 1,000",
+                    "D) 6.02 × 10²"
+                  ],
+                  "answer": "A) 6.02 × 10²³",
+                  "solution": "One mole is Avogadro’s number of particles."
+                },
+                {
+                  "id": "pp-chem-standard-9-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "How many moles are in 44 g of CO₂? The molar mass of CO₂ is 44 g/mol.",
+                  "answer": "1 mol",
+                  "solution": "44 ÷ 44 = 1 mol."
+                }
+              ]
+            },
+            {
+              "id": "sec-9-2",
+              "sectionNumber": "9.2",
+              "title": "Using Moles in Everyday Chemistry",
+              "pages": "140–147",
+              "keyFacts": [
+                "Chemists use moles to compare amounts of substances in a reaction.",
+                "The mass of one mole of an element is its atomic mass in grams.",
+                "Molar mass of a compound is the sum of the molar masses of its atoms."
+              ],
+              "vocab": [
+                {
+                  "term": "Gram",
+                  "definition": "A unit of mass used to measure everyday amounts of chemicals."
+                },
+                {
+                  "term": "Atomic mass",
+                  "definition": "The average mass of an atom of an element in atomic mass units."
+                },
+                {
+                  "term": "Amount of substance",
+                  "definition": "A quantity measured in moles."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-9-2-compound-molar-mass",
+                  "name": "Compound Molar Mass",
+                  "equation": "M = sum of atomic masses",
+                  "latex": "M_{\\text{compound}} = \\sum M_{\\text{atoms}}",
+                  "variables": "Add the molar masses of all atoms in the formula."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-9-2-1",
+                  "title": "Find Molar Mass of NaCl",
+                  "prompt": "Find the molar mass of NaCl. Na = 23 g/mol, Cl = 35.5 g/mol.",
+                  "steps": [
+                    "Add one Na and one Cl.",
+                    "23 + 35.5 = 58.5 g/mol."
+                  ],
+                  "answer": "58.5 g/mol"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-9-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is the molar mass of O₂ if O = 16 g/mol?",
+                  "choices": [
+                    "A) 16 g/mol",
+                    "B) 32 g/mol",
+                    "C) 8 g/mol",
+                    "D) 64 g/mol"
+                  ],
+                  "answer": "B) 32 g/mol",
+                  "solution": "O₂ has 2 × 16 = 32 g/mol."
+                },
+                {
+                  "id": "pp-chem-standard-9-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "How many grams are in 3 mol of carbon if carbon is 12 g/mol?",
+                  "answer": "36 g",
+                  "solution": "3 × 12 = 36 g."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "unitNumber": 4,
+      "title": "Solutions, Acids & Energy",
+      "summary": "Describe mixtures, acids and bases, gases, energy changes, and nuclear applications.",
+      "chapters": [
+        {
+          "id": "ch-10",
+          "chapterNumber": 10,
+          "title": "Solutions, Solubility & Mixtures",
+          "pageRange": "148–163",
+          "sections": [
+            {
+              "id": "sec-10-1",
+              "sectionNumber": "10.1",
+              "title": "Mixtures & Solutions",
+              "pages": "148–155",
+              "keyFacts": [
+                "A mixture is two or more substances mixed without a chemical reaction.",
+                "A solution is a mixture where one substance is evenly spread through another.",
+                "In a solution, the solvent dissolves the solute; water is the most common solvent."
+              ],
+              "vocab": [
+                {
+                  "term": "Mixture",
+                  "definition": "Two or more substances mixed together without chemically bonding."
+                },
+                {
+                  "term": "Solution",
+                  "definition": "An evenly mixed mixture of a solvent and a solute."
+                },
+                {
+                  "term": "Solute",
+                  "definition": "The substance that dissolves in a solution."
+                },
+                {
+                  "term": "Solvent",
+                  "definition": "The substance that does the dissolving in a solution."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-10-1-solution-parts",
+                  "name": "Solution Parts",
+                  "equation": "solute + solvent → solution",
+                  "latex": "\\text{solute} + \\text{solvent} = \\text{solution}",
+                  "variables": "The solute dissolves in the solvent to make a solution."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-10-1-1",
+                  "title": "Identify Solute and Solvent",
+                  "prompt": "In salt water, which substance is the solute and which is the solvent?",
+                  "steps": [
+                    "Salt is the substance being dissolved.",
+                    "Water is the substance doing the dissolving."
+                  ],
+                  "answer": "Solute: salt; solvent: water"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-10-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "In sugar water, what is the solvent?",
+                  "choices": [
+                    "A) Sugar",
+                    "B) Water",
+                    "C) Salt",
+                    "D) Air"
+                  ],
+                  "answer": "B) Water",
+                  "solution": "Water does the dissolving, so it is the solvent."
+                },
+                {
+                  "id": "pp-chem-standard-10-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "How can you make sugar dissolve faster in water?",
+                  "answer": "Stir the mixture, heat the water, or use smaller sugar grains.",
+                  "solution": "Stirring and heating speed up dissolving."
+                }
+              ]
+            },
+            {
+              "id": "sec-10-2",
+              "sectionNumber": "10.2",
+              "title": "Solubility & Saturation",
+              "pages": "156–163",
+              "keyFacts": [
+                "Solubility is the maximum amount of a solute that can dissolve in a given amount of solvent at a set temperature.",
+                "A saturated solution contains all the solute it can hold at that temperature.",
+                "A concentrated solution has a lot of solute, while a dilute solution has very little solute."
+              ],
+              "vocab": [
+                {
+                  "term": "Solubility",
+                  "definition": "The maximum amount of solute that dissolves in a solvent at a given temperature."
+                },
+                {
+                  "term": "Saturated solution",
+                  "definition": "A solution that cannot dissolve any more solute at that temperature."
+                },
+                {
+                  "term": "Dilute solution",
+                  "definition": "A solution with a small amount of solute compared with solvent."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-10-2-solubility-rule",
+                  "name": "Solubility Rule",
+                  "equation": "more heat → usually more dissolves",
+                  "latex": "\\text{higher } T \\rightarrow \\text{higher solubility (most solids)}",
+                  "variables": "Most solid solutes dissolve better in warmer solvent."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-10-2-1",
+                  "title": "Explain Saturation",
+                  "prompt": "A student keeps stirring salt into water but salt starts settling at the bottom. What has happened?",
+                  "steps": [
+                    "The water can hold only a limited amount of salt at a given temperature.",
+                    "Extra salt settles because the solution has reached saturation."
+                  ],
+                  "answer": "The solution is saturated."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-10-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "A solution that cannot dissolve more solute is called what?",
+                  "choices": [
+                    "A) Dilute",
+                    "B) Saturated",
+                    "C) Solvent",
+                    "D) Mixture"
+                  ],
+                  "answer": "B) Saturated",
+                  "solution": "A saturated solution is full for that temperature."
+                },
+                {
+                  "id": "pp-chem-standard-10-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "How is a dilute solution different from a concentrated solution?",
+                  "answer": "A dilute solution has little solute for the amount of solvent, while a concentrated solution has a lot of solute.",
+                  "solution": "The difference is the amount of solute compared with solvent."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-11",
+          "chapterNumber": 11,
+          "title": "Acids, Bases & the pH Scale (Qualitative)",
+          "pageRange": "164–179",
+          "sections": [
+            {
+              "id": "sec-11-1",
+              "sectionNumber": "11.1",
+              "title": "Acids and Bases",
+              "pages": "164–171",
+              "keyFacts": [
+                "Acids taste sour and can turn blue litmus paper red.",
+                "Bases feel slippery and can turn red litmus paper blue.",
+                "Acids release hydrogen ions in water, and bases release hydroxide ions in water."
+              ],
+              "vocab": [
+                {
+                  "term": "Acid",
+                  "definition": "A substance that releases hydrogen ions in water and has a pH below 7."
+                },
+                {
+                  "term": "Base",
+                  "definition": "A substance that releases hydroxide ions in water and has a pH above 7."
+                },
+                {
+                  "term": "Litmus paper",
+                  "definition": "A test paper that turns red in acid and blue in base."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-11-1-acid-base-pair",
+                  "name": "Acid–Base Pair",
+                  "equation": "acid → H⁺ · base → OH⁻",
+                  "latex": "\\text{acid} \\rightarrow \\text{H}^+ \\quad \\text{base} \\rightarrow \\text{OH}^-",
+                  "variables": "Acids produce hydrogen ions and bases produce hydroxide ions in water."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-11-1-1",
+                  "title": "Test with Litmus",
+                  "prompt": "A clear liquid turns blue litmus paper red. Is it acidic or basic?",
+                  "steps": [
+                    "Acids turn blue litmus paper red.",
+                    "The liquid turned blue litmus red, so it is acidic."
+                  ],
+                  "answer": "Acidic"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-11-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does a base do to red litmus paper?",
+                  "choices": [
+                    "A) Turns it blue",
+                    "B) Turns it green",
+                    "C) Turns it yellow",
+                    "D) Does nothing"
+                  ],
+                  "answer": "A) Turns it blue",
+                  "solution": "Bases change red litmus paper to blue."
+                },
+                {
+                  "id": "pp-chem-standard-11-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why are acids never tasted in the lab?",
+                  "answer": "Many acids are corrosive or toxic, so tasting them can cause serious injury.",
+                  "solution": "Never taste any lab chemical."
+                }
+              ]
+            },
+            {
+              "id": "sec-11-2",
+              "sectionNumber": "11.2",
+              "title": "The pH Scale & Neutralization",
+              "pages": "172–179",
+              "keyFacts": [
+                "The pH scale runs from 0 to 14: below 7 is acidic, 7 is neutral, and above 7 is basic.",
+                "A neutralization reaction happens when an acid and a base react to make water and a salt.",
+                "Adding a base to an acid raises the pH toward neutral."
+              ],
+              "vocab": [
+                {
+                  "term": "pH scale",
+                  "definition": "A 0–14 scale that measures how acidic or basic a solution is."
+                },
+                {
+                  "term": "Neutralization",
+                  "definition": "A reaction between an acid and a base that forms water and a salt."
+                },
+                {
+                  "term": "Neutral",
+                  "definition": "A solution with pH 7, such as pure water."
+                }
+              ],
+              "figureIds": [
+                "ph-scale-crt"
+              ],
+              "formulas": [
+                {
+                  "id": "form-chem-11-2-neutralization",
+                  "name": "Neutralization",
+                  "equation": "acid + base → water + salt",
+                  "latex": "\\text{acid} + \\text{base} \\rightarrow \\text{water} + \\text{salt}",
+                  "variables": "An acid and base react to make water and a salt."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-11-2-1",
+                  "title": "Neutralize an Acid Spill",
+                  "prompt": "A small acid spill is treated with baking soda until bubbling stops. What reaction occurred?",
+                  "steps": [
+                    "Baking soda is a base and the spill is an acid.",
+                    "Acid and base reacting is neutralization, which forms water and a salt."
+                  ],
+                  "answer": "Neutralization"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-11-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "A solution with pH 7 is what?",
+                  "choices": [
+                    "A) Acidic",
+                    "B) Neutral",
+                    "C) Basic",
+                    "D) Corrosive"
+                  ],
+                  "answer": "B) Neutral",
+                  "solution": "pH 7 is neutral."
+                },
+                {
+                  "id": "pp-chem-standard-11-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What happens to the pH of an acid when you add a base to it?",
+                  "answer": "The pH rises toward neutral as the base reacts with the acid.",
+                  "solution": "A base neutralizes part of the acid."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-12",
+          "chapterNumber": 12,
+          "title": "Gases & Everyday Gas Behavior",
+          "pageRange": "180–195",
+          "sections": [
+            {
+              "id": "sec-12-1",
+              "sectionNumber": "12.1",
+              "title": "Gas Pressure & Temperature",
+              "pages": "180–187",
+              "keyFacts": [
+                "Gas particles are in constant motion and collide with the walls of their container, creating pressure.",
+                "Heating a gas makes particles move faster and collide harder, so pressure increases if volume stays the same.",
+                "Increasing the volume of a gas at constant temperature lowers its pressure."
+              ],
+              "vocab": [
+                {
+                  "term": "Pressure",
+                  "definition": "The force that gas particles push out with when they hit the walls of a container."
+                },
+                {
+                  "term": "Volume",
+                  "definition": "The amount of space a gas occupies."
+                },
+                {
+                  "term": "Collision",
+                  "definition": "A hit between moving gas particles or between particles and the container wall."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-12-1-pressure-change",
+                  "name": "Pressure Change",
+                  "equation": "higher T → higher pressure (V constant)",
+                  "latex": "T \\uparrow \\rightarrow P \\uparrow",
+                  "variables": "Heating a gas raises pressure when volume stays the same."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-12-1-1",
+                  "title": "Predict Pressure",
+                  "prompt": "A sealed bottle of air is warmed in sunlight. What happens to the pressure inside?",
+                  "steps": [
+                    "Heating makes the gas particles move faster.",
+                    "Faster particles hit the walls harder, so pressure increases."
+                  ],
+                  "answer": "Pressure increases."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-12-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What causes gas pressure in a container?",
+                  "choices": [
+                    "A) Gas particles hitting the walls",
+                    "B) The color of the gas",
+                    "C) The smell of the gas",
+                    "D) The shape of the container"
+                  ],
+                  "answer": "A) Gas particles hitting the walls",
+                  "solution": "Collisions of gas particles with the walls create pressure."
+                },
+                {
+                  "id": "pp-chem-standard-12-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does a balloon shrink when it is placed in a cold freezer?",
+                  "answer": "Cooling slows the gas particles, reducing pressure and volume.",
+                  "solution": "Cooling a gas lowers its volume at constant pressure."
+                }
+              ]
+            },
+            {
+              "id": "sec-12-2",
+              "sectionNumber": "12.2",
+              "title": "Everyday Gas Examples",
+              "pages": "188–195",
+              "keyFacts": [
+                "Air is a mixture of gases, mostly nitrogen and oxygen.",
+                "A helium balloon floats because helium is less dense than air.",
+                "Aerosol cans warn against heat because rising pressure can burst the can."
+              ],
+              "vocab": [
+                {
+                  "term": "Air",
+                  "definition": "A mixture of gases that surrounds Earth, mostly nitrogen and oxygen."
+                },
+                {
+                  "term": "Density of a gas",
+                  "definition": "The mass of a gas per unit volume; light gases are less dense than air."
+                },
+                {
+                  "term": "Aerosol can",
+                  "definition": "A sealed container that uses gas pressure to spray a liquid."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-12-2-buoyancy",
+                  "name": "Buoyancy",
+                  "equation": "less dense gas floats in air",
+                  "latex": "\\rho_{\\text{gas}} < \\rho_{\\text{air}} \\rightarrow \\text{float}",
+                  "variables": "A gas less dense than air will float."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-12-2-1",
+                  "title": "Explain a Floating Balloon",
+                  "prompt": "Why does a helium balloon rise while a breath-filled balloon sinks?",
+                  "steps": [
+                    "Helium has a lower density than air.",
+                    "Breath contains carbon dioxide and water vapor, which are denser than air."
+                  ],
+                  "answer": "Helium is less dense than air, so the balloon floats."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-12-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What gas makes up most of the air we breathe?",
+                  "choices": [
+                    "A) Oxygen",
+                    "B) Nitrogen",
+                    "C) Carbon dioxide",
+                    "D) Helium"
+                  ],
+                  "answer": "B) Nitrogen",
+                  "solution": "Air is about 78% nitrogen."
+                },
+                {
+                  "id": "pp-chem-standard-12-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why should aerosol cans never be placed in a fire?",
+                  "answer": "Heat raises the pressure inside the can until it can burst.",
+                  "solution": "Gas pressure rises sharply with temperature."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-13",
+          "chapterNumber": 13,
+          "title": "Energy in Reactions (Exothermic vs. Endothermic)",
+          "pageRange": "196–211",
+          "sections": [
+            {
+              "id": "sec-13-1",
+              "sectionNumber": "13.1",
+              "title": "Heat in Chemical Reactions",
+              "pages": "196–203",
+              "keyFacts": [
+                "An exothermic reaction releases heat and makes the surroundings warmer.",
+                "An endothermic reaction absorbs heat and makes the surroundings cooler.",
+                "Every reaction needs some activation energy to get started."
+              ],
+              "vocab": [
+                {
+                  "term": "Exothermic",
+                  "definition": "Describes a reaction that releases heat to its surroundings."
+                },
+                {
+                  "term": "Endothermic",
+                  "definition": "Describes a reaction that absorbs heat from its surroundings."
+                },
+                {
+                  "term": "Activation energy",
+                  "definition": "The minimum energy needed to start a chemical reaction."
+                }
+              ],
+              "figureIds": [
+                "reaction-energy-diagram"
+              ],
+              "formulas": [
+                {
+                  "id": "form-chem-13-1-energy-change",
+                  "name": "Energy Change",
+                  "equation": "exothermic: ΔT > 0 · endothermic: ΔT < 0",
+                  "latex": "\\Delta T_{\\text{surroundings}} > 0 \\ (\\text{exo})",
+                  "variables": "Exothermic warms surroundings; endothermic cools them."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-13-1-1",
+                  "title": "Classify a Cold Pack",
+                  "prompt": "A cold pack feels cold when squeezed. Is the reaction exothermic or endothermic?",
+                  "steps": [
+                    "The pack absorbs heat from your hand and the air.",
+                    "Absorbing heat makes the surroundings cooler, so the reaction is endothermic."
+                  ],
+                  "answer": "Endothermic"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-13-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "A reaction that releases heat is called what?",
+                  "choices": [
+                    "A) Endothermic",
+                    "B) Exothermic",
+                    "C) Neutral",
+                    "D) Physical"
+                  ],
+                  "answer": "B) Exothermic",
+                  "solution": "Exothermic reactions release heat."
+                },
+                {
+                  "id": "pp-chem-standard-13-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Give one everyday example of an exothermic reaction.",
+                  "answer": "Burning wood or a hot hand warmer releases heat.",
+                  "solution": "Combustion and hand warmers are exothermic."
+                }
+              ]
+            },
+            {
+              "id": "sec-13-2",
+              "sectionNumber": "13.2",
+              "title": "Energy Diagrams & Everyday Changes",
+              "pages": "204–211",
+              "keyFacts": [
+                "An energy diagram shows energy going up to a peak at the activation energy, then down to products.",
+                "In an exothermic diagram, products sit lower in energy than reactants.",
+                "In an endothermic diagram, products sit higher in energy than reactants."
+              ],
+              "vocab": [
+                {
+                  "term": "Energy diagram",
+                  "definition": "A graph that shows energy changes during a chemical reaction."
+                },
+                {
+                  "term": "Reactants",
+                  "definition": "The starting substances on an energy diagram."
+                },
+                {
+                  "term": "Products",
+                  "definition": "The ending substances on an energy diagram."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-13-2-diagram-rule",
+                  "name": "Diagram Rule",
+                  "equation": "exo: products lower · endo: products higher",
+                  "latex": "E_{\\text{products}} < E_{\\text{reactants}} \\Rightarrow \\text{exothermic}",
+                  "variables": "Compare product energy with reactant energy."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-13-2-1",
+                  "title": "Read an Energy Diagram",
+                  "prompt": "On an energy diagram, products are higher than reactants. Is the reaction exothermic or endothermic?",
+                  "steps": [
+                    "Higher products mean the reaction absorbed energy.",
+                    "Absorbing energy is endothermic."
+                  ],
+                  "answer": "Endothermic"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-13-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "On an energy diagram, what is the top of the curve called?",
+                  "choices": [
+                    "A) Products",
+                    "B) Reactants",
+                    "C) Activation energy",
+                    "D) Catalyst"
+                  ],
+                  "answer": "C) Activation energy",
+                  "solution": "The peak shows the activation energy."
+                },
+                {
+                  "id": "pp-chem-standard-13-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why do exothermic reactions warm the surroundings?",
+                  "answer": "They release stored chemical energy as heat, raising the temperature of nearby matter.",
+                  "solution": "Released energy flows into the surroundings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-14",
+          "chapterNumber": 14,
+          "title": "Nuclear Chemistry & Everyday Applications",
+          "pageRange": "212–227",
+          "sections": [
+            {
+              "id": "sec-14-1",
+              "sectionNumber": "14.1",
+              "title": "Radioactivity & Isotopes",
+              "pages": "212–219",
+              "keyFacts": [
+                "Some atoms have unstable nuclei that release energy as radiation; this is radioactivity.",
+                "Radioactive isotopes are called radioisotopes and are used in medicine, industry, and dating.",
+                "Radiation can be useful, but it must be handled with shielding and time limits to keep people safe."
+              ],
+              "vocab": [
+                {
+                  "term": "Radioactivity",
+                  "definition": "The release of radiation from an unstable atomic nucleus."
+                },
+                {
+                  "term": "Radioisotope",
+                  "definition": "A radioactive form of an element with an unstable nucleus."
+                },
+                {
+                  "term": "Radiation",
+                  "definition": "Energy given off by unstable nuclei, such as alpha, beta, or gamma rays."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-14-1-decay-idea",
+                  "name": "Decay Idea",
+                  "equation": "unstable nucleus → radiation release",
+                  "latex": "\\text{unstable nucleus} \\rightarrow \\text{radiation}",
+                  "variables": "Unstable nuclei release energy and become more stable."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-14-1-1",
+                  "title": "Explain a Medical Tracer",
+                  "prompt": "Why do doctors use a short-lived radioisotope as a tracer?",
+                  "steps": [
+                    "A tracer must give off radiation that can be detected.",
+                    "A short half-life means it decays quickly, so the patient receives less radiation."
+                  ],
+                  "answer": "It is detectable and leaves the body quickly."
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-14-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is released by an unstable atomic nucleus?",
+                  "choices": [
+                    "A) Radiation",
+                    "B) Salt",
+                    "C) Water",
+                    "D) Oxygen"
+                  ],
+                  "answer": "A) Radiation",
+                  "solution": "Unstable nuclei emit radiation."
+                },
+                {
+                  "id": "pp-chem-standard-14-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why must workers wear shielding when handling radioactive materials?",
+                  "answer": "Shielding absorbs radiation before it reaches the body, reducing exposure.",
+                  "solution": "Shielding lowers the radiation dose."
+                }
+              ]
+            },
+            {
+              "id": "sec-14-2",
+              "sectionNumber": "14.2",
+              "title": "Fission, Fusion & Uses",
+              "pages": "220–227",
+              "keyFacts": [
+                "Nuclear fission splits a large nucleus into smaller nuclei and releases a lot of energy.",
+                "Nuclear fusion joins light nuclei and releases energy, as in the Sun.",
+                "Nuclear power plants use fission to make electricity, but they create radioactive waste that must be stored safely."
+              ],
+              "vocab": [
+                {
+                  "term": "Fission",
+                  "definition": "The splitting of a heavy nucleus into lighter nuclei with a release of energy."
+                },
+                {
+                  "term": "Fusion",
+                  "definition": "The joining of light nuclei into a heavier nucleus with a release of energy."
+                },
+                {
+                  "term": "Nuclear waste",
+                  "definition": "Radioactive material left over after nuclear reactions."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-14-2-mass-energy",
+                  "name": "Mass–Energy",
+                  "equation": "E = mc²",
+                  "latex": "E = mc^2",
+                  "variables": "A small amount of mass can become a large amount of energy."
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-chem-standard-14-2-1",
+                  "title": "Compare Fission and Fusion",
+                  "prompt": "Is the Sun powered by fission or fusion?",
+                  "steps": [
+                    "The Sun joins hydrogen nuclei into helium.",
+                    "Joining nuclei is fusion."
+                  ],
+                  "answer": "Fusion"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-chem-standard-14-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which process powers the Sun?",
+                  "choices": [
+                    "A) Fission",
+                    "B) Fusion",
+                    "C) Burning coal",
+                    "D) Rusting"
+                  ],
+                  "answer": "B) Fusion",
+                  "solution": "The Sun joins light nuclei in fusion reactions."
+                },
+                {
+                  "id": "pp-chem-standard-14-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Give one benefit and one risk of nuclear power.",
+                  "answer": "Benefit: it makes large amounts of electricity with little greenhouse gas. Risk: it produces radioactive waste.",
+                  "solution": "Nuclear power has low emissions but creates hazardous waste."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

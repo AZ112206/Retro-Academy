@@ -11,6 +11,9 @@ import legacyHonorsTextbook from '../scripts/physics-books/legacy-honors.json' w
 import bioStandardTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/biology/standard/textbook.json' with { type: 'json' };
 import bioHonorsTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/biology/honors/textbook.json' with { type: 'json' };
 import bioAdvancedTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/biology/advanced/textbook.json' with { type: 'json' };
+import chemStandardTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/chemistry/standard/textbook.json' with { type: 'json' };
+import chemHonorsTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/chemistry/honors/textbook.json' with { type: 'json' };
+import chemAdvancedTextbook from '../src/Game play/High School game play/Main console/studio/textbooks/science/chemistry/advanced/textbook.json' with { type: 'json' };
 import {
   listTextbookCourses, getTextbookCourse, flattenSections, countChapters
 } from '../src/Game play/High School game play/Main console/studio/textbooks/index.js';
@@ -1299,6 +1302,166 @@ await test('biology tracks: ACT prompt uses biology rigor and real practice prob
   assert.ok(prompt.includes('Real practice problems from this section'));
   assert.ok(prompt.includes('AP Biology'));
   assert.ok(prompt.includes('q-bio-sec-6-1-'));
+});
+
+await test('chemistry tracks: registry registers Standard, Honors, and Advanced with shared figures', () => {
+  const courses = listTextbookCourses().filter((course) => course.subject === 'chemistry');
+  assert.deepEqual(courses.map((course) => course.courseId), ['chemistry-standard', 'chemistry-honors', 'chemistry-advanced']);
+  assert.deepEqual(courses.map((course) => course.label), ['Chemistry [Standard]', 'Chemistry [Honors]', 'Chemistry [Advanced]']);
+  assert.equal(courses[0].textbook, chemStandardTextbook);
+  assert.equal(courses[1].textbook, chemHonorsTextbook);
+  assert.equal(courses[2].textbook, chemAdvancedTextbook);
+  assert.equal(courses[0].figures, courses[1].figures, 'all tracks share science/chemistry/figures.js');
+  assert.equal(courses[1].figures, courses[2].figures);
+  assert.equal(typeof courses[0].renderFigure, 'function');
+  assert.equal(courses[0].renderFigure('galvanic-cell-diagram'), courses[2].renderFigure('galvanic-cell-diagram'));
+  assert.deepEqual(courses.map((course) => course.textbook.track), ['standard', 'honors', 'advanced']);
+  assert.deepEqual(courses.map((course) => countChapters(course)), [14, 20, 18]);
+  assert.equal(getTextbookCourse('chemistry', 'chemistry-honors').textbook, chemHonorsTextbook);
+  assert.deepEqual(Object.keys(courses[0].figures), [
+    'bohr-atom-model', 'periodic-table-trends', 'ionic-vs-covalent-bond', 'reaction-energy-diagram',
+    'phase-change-heating-curve', 'ph-scale-crt', 'titration-curve', 'galvanic-cell-diagram'
+  ]);
+});
+
+await test('chemistry tracks: every chapter title matches the required list', () => {
+  const expected = {
+    standard: [
+      'Introduction to Chemistry, Lab Safety & Scientific Method',
+      'Matter, States & Physical vs. Chemical Changes',
+      'Measurements, Units & Density',
+      'Atoms, Subatomic Particles & Isotopes',
+      'The Periodic Table & Element Families',
+      'Chemical Bonding (Ionic vs. Covalent Basics)',
+      'Chemical Formulas & Simple Naming',
+      'Chemical Reactions & Balancing Equations',
+      'The Mole Concept (Intro)',
+      'Solutions, Solubility & Mixtures',
+      'Acids, Bases & the pH Scale (Qualitative)',
+      'Gases & Everyday Gas Behavior',
+      'Energy in Reactions (Exothermic vs. Endothermic)',
+      'Nuclear Chemistry & Everyday Applications'
+    ],
+    honors: [
+      'Measurements, Significant Figures & Dimensional Analysis',
+      'Matter, Properties & Atomic Theory',
+      'Electrons, Light & Atomic Orbitals',
+      'Periodic Trends (Radius, Ionization Energy, Electronegativity)',
+      'Ionic & Metallic Bonding',
+      'Covalent Bonding, Lewis Structures & VSEPR Shapes',
+      'Chemical Nomenclature & Formula Writing',
+      'The Mole, Molar Mass & Percent Composition',
+      'Chemical Equations & Types of Reactions',
+      'Stoichiometry, Limiting Reactants & Percent Yield',
+      'Intermolecular Forces, Liquids & Solids',
+      'Gas Laws & the Ideal Gas Law (PV = nRT)',
+      'Solutions, Molarity & Dilutions',
+      'Colligative Properties & Solubility Curves',
+      "Thermochemistry, Calorimetry (q = mcΔT) & Hess's Law",
+      'Reaction Rates & Collision Theory',
+      "Chemical Equilibrium & Le Chatelier's Principle",
+      'Acids, Bases, pH Calculations & Titrations',
+      'Oxidation-Reduction (Redox) & Electrochemistry',
+      'Nuclear Chemistry, Half-Life & Intro to Organic Chemistry'
+    ],
+    advanced: [
+      'Atomic Structure, Mass Spectrometry & Photoelectron Spectroscopy (PES)',
+      'Periodic Trends & Electron Configurations',
+      'Ionic, Metallic & Covalent Bonding',
+      'Lewis Structures, Resonance, VSEPR & Hybridization',
+      'Intermolecular Forces, Solids & Gases (Deviations from Ideality)',
+      'Solutions, Spectroscopy & Beer-Lambert Law (A = εbc)',
+      'Chemical Reactions, Net Ionic Equations & Redox',
+      'Stoichiometry, Gravimetric Analysis & Titration Analysis',
+      'Kinetics, Rate Laws & Integrated Rate Laws',
+      'Reaction Mechanisms, Activation Energy & Catalysis',
+      "Thermodynamics: Enthalpy, Calorimetry & Hess's Law",
+      'Equilibrium Constants (Kc, Kp), Reaction Quotient (Q) & ICE Tables',
+      'Solubility Equilibria (Ksp) & Common Ion Effect',
+      'Acid-Base Equilibria (Ka, Kb, Weak Acids & Bases)',
+      'Buffers, Henderson-Hasselbalch Equation & Titration Curves',
+      'Entropy (ΔS), Gibbs Free Energy (ΔG) & Thermodynamic Favorability',
+      "Electrochemistry, Galvanic/Electrolytic Cells & Faraday's Law",
+      'Nuclear Chemistry & Advanced Experimental Design'
+    ]
+  };
+  const textbooks = { standard: chemStandardTextbook, honors: chemHonorsTextbook, advanced: chemAdvancedTextbook };
+  for (const [track, textbook] of Object.entries(textbooks)) {
+    const titles = textbook.units.flatMap((unit) => unit.chapters.map((chapter) => chapter.title));
+    assert.deepEqual(titles, expected[track], `${track} chapter list must match exactly`);
+  }
+  assert.deepEqual(chemHonorsTextbook.units.map((unit) => unit.title), [
+    'Unit 1: Foundations & Matter',
+    'Unit 2: Periodic Table & Bonding',
+    'Unit 3: Quantitative Chemistry & Reactions',
+    'Unit 4: States of Matter, Gases & Solutions',
+    'Unit 5: Energy, Rates & Equilibrium',
+    'Unit 6: Acids, Bases, Redox & Nuclear'
+  ], 'honors unit titles must match the required 6 units');
+});
+
+await test('chemistry tracks: every section meets its workedExamples and practiceProblems quotas', () => {
+  const specs = {
+    standard: { facts: [3, 4], formulas: [1, 2], vocab: [3, 4], examples: [1, 1], problems: [2, 3], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
+    honors: { facts: [4, 4], formulas: [2, 3], vocab: [4, 4], examples: [1, 2], problems: [3, 4], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
+    advanced: { facts: [4, 5], formulas: [3, 3], vocab: [4, 5], examples: [2, 2], problems: [4, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'frq'] }
+  };
+  const courses = Object.fromEntries(listTextbookCourses().filter((course) => course.subject === 'chemistry').map((course) => [course.courseId.replace('chemistry-', ''), course]));
+  const frqCategories = new Set();
+  for (const [track, spec] of Object.entries(specs)) {
+    const rows = flattenSections(courses[track]);
+    assert.equal(rows.length, { standard: 28, honors: 40, advanced: 36 }[track]);
+    for (const { section } of rows) {
+      const where = `${track} ${section.id}`;
+      const checkRange = (value, [min, max], label) => {
+        assert.ok(value >= min && value <= max, `${where} ${label} ${value} not in ${min}..${max}`);
+      };
+      checkRange(section.keyFacts.length, spec.facts, 'keyFacts');
+      checkRange(section.formulas.length, spec.formulas, 'formulas');
+      checkRange(section.vocab.length, spec.vocab, 'vocab');
+      checkRange((section.workedExamples || []).length, spec.examples, 'workedExamples');
+      checkRange((section.practiceProblems || []).length, spec.problems, 'practiceProblems');
+      for (const example of section.workedExamples || []) {
+        assert.match(example.id, new RegExp(`^ex-chem-${track}-\\d+-\\d+-\\d+$`), `${where} example id`);
+        assert.ok(example.title && example.prompt && example.answer, `${where} example fields`);
+        assert.ok(Array.isArray(example.steps) && example.steps.length >= 2, `${where} example steps`);
+      }
+      const types = new Set();
+      for (const problem of section.practiceProblems || []) {
+        assert.match(problem.id, new RegExp(`^pp-chem-${track}-\\d+-\\d+-\\d+$`), `${where} practice id`);
+        assert.ok(spec.allowedTypes.includes(problem.type), `${where} type ${problem.type}`);
+        assert.ok(spec.allowedDiff.includes(problem.difficulty), `${where} difficulty ${problem.difficulty}`);
+        assert.ok(problem.prompt && problem.answer && problem.solution, `${where} problem fields`);
+        types.add(problem.type);
+        if (problem.type === 'multiple_choice') {
+          assert.equal(problem.choices.length, 4, `${where} MC choices`);
+          assert.match(problem.answer, /^[A-D]\)/, `${where} MC answer`);
+          assert.ok(problem.choices.includes(problem.answer), `${where} MC answer in choices`);
+        } else {
+          assert.equal('choices' in problem, false, `${where} non-MC omits choices`);
+        }
+        if (problem.type === 'frq') {
+          const match = problem.prompt.match(/FRQ — ([^:]+):/);
+          assert.ok(match, `${where} FRQ label`);
+          frqCategories.add(match[1]);
+        }
+      }
+      for (const required of spec.requiredTypes) {
+        assert.ok(types.has(required), `${where} missing problem type ${required}`);
+      }
+    }
+  }
+  assert.deepEqual([...frqCategories].sort(), ['Experimental Design', 'Particle Representations', 'Quantitative Analysis']);
+});
+
+await test('chemistry tracks: ACT prompt uses chemistry rigor, q-chem ids, and real practice problems', () => {
+  const section = findTextbookSectionById(chemHonorsTextbook, 'sec-12-1');
+  const prompt = buildQuestionsPrompt({ query: 'make 2 quiz questions', section, count: 2, subject: 'chemistry', textbook: chemHonorsTextbook });
+  assert.ok(prompt.includes('Subject: chemistry'));
+  assert.ok(prompt.includes('Track: honors'));
+  assert.ok(prompt.includes('Real practice problems from this section'));
+  assert.ok(prompt.includes('AP Chemistry'));
+  assert.ok(prompt.includes('q-chem-sec-12-1-'));
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);
