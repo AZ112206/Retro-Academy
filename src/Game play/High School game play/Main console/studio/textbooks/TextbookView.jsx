@@ -63,6 +63,8 @@ export default function TextbookView({
   const [expandedChapters, setExpandedChapters] = useState(() => new Set(initialRef ? [initialRef.chapter.id] : []));
   const [query, setQuery] = useState('');
   const [agentMatch, setAgentMatch] = useState(null); // last assistant match: { sectionId, matchedSectionIds }
+  const [shownSolutions, setShownSolutions] = useState(() => new Set());
+  const [copiedCard, setCopiedCard] = useState('');
   const viewerRef = useRef(null);
 
   const entry = courses.find((course) => textbookCourseKey(course) === courseKey) || initialCourse;
@@ -254,6 +256,50 @@ export default function TextbookView({
     if (onUseIn) onUseIn(toolKey, link);
     else onToast?.(`TEXTBOOK LINK READY — ${chapterPageRef(target.chapter, target.section)}`);
   };
+
+  const toggleSolution = (id) => {
+    setShownSolutions((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const copyCardText = (id, text) => {
+    try {
+      Promise.resolve(navigator.clipboard?.writeText(text)).catch(() => {});
+    } catch {
+      // clipboard blocked — ignore
+    }
+    setCopiedCard(id);
+    setTimeout(() => setCopiedCard((value) => (value === id ? '' : value)), 1600);
+  };
+
+  const workedExampleQuestion = (example, sectionId) => ({
+    id: example.id,
+    type: 'short_answer',
+    prompt: `Worked example: ${example.title} — ${example.prompt}`,
+    choices: [],
+    answer: example.answer,
+    solution: (example.steps || []).join(' '),
+    sectionId
+  });
+
+  const workedExampleCopy = (example) => [
+    `WORKED EXAMPLE · ${example.title}`,
+    example.prompt,
+    ...(example.steps || []).map((step, index) => `${index + 1}. ${step}`),
+    `ANSWER: ${example.answer}`
+  ].join('\n');
+
+  const practiceProblemCopy = (problem) => [
+    `PRACTICE PROBLEM · ${String(problem.difficulty || '').toUpperCase()} · ${String(problem.type || '').toUpperCase()}`,
+    problem.prompt,
+    ...(problem.choices || []),
+    `ANSWER: ${problem.answer}`,
+    problem.solution ? `SOLUTION: ${problem.solution}` : ''
+  ].filter(Boolean).join('\n');
 
   return (
     <div style={styles.root}>
@@ -520,6 +566,124 @@ export default function TextbookView({
                     </div>
                     <div style={styles.figureCanvas} dangerouslySetInnerHTML={{ __html: svg }} />
                     <div style={styles.figureCaption}>{figure.caption}</div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div style={styles.examplesBlock}>
+              <div style={styles.examplesHeadRow}>
+                <span style={styles.examplesHead}>WORKED EXAMPLES</span>
+                <span style={styles.examplesHint}>STEP-BY-STEP MODELS — SHOW, COPY, SAVE, OR SEND TO QUIZ / TEST</span>
+              </div>
+              {((current.section.workedExamples || []).length === 0) ? (
+                <div style={styles.noExamples}>NO WORKED EXAMPLE ASSIGNED TO THIS SECTION.</div>
+              ) : (current.section.workedExamples || []).map((example, index) => {
+                const shown = shownSolutions.has(example.id);
+                const saved = isQuestionSaved(library, entry, example.id);
+                const question = workedExampleQuestion(example, current.section.id);
+                return (
+                  <div key={example.id} style={styles.exampleCard}>
+                    <div style={styles.exampleHead}>
+                      <span style={styles.exampleTitle}>{`EX. ${index + 1} · ${String(example.title || '').toUpperCase()}`}</span>
+                      <span style={styles.exampleTag}>WORKED EXAMPLE</span>
+                    </div>
+                    <div style={styles.examplePrompt}>{example.prompt}</div>
+                    {shown ? (
+                      <div style={styles.exampleSolution}>
+                        {(example.steps || []).map((step, stepIndex) => (
+                          <div key={stepIndex} style={styles.exampleStep}>{`${stepIndex + 1}. ${step}`}</div>
+                        ))}
+                        <div style={styles.exampleAnswer}>{`ANSWER: ${example.answer}`}</div>
+                      </div>
+                    ) : null}
+                    <div style={styles.exampleActions}>
+                      <button type="button" style={styles.exampleButton} onClick={() => toggleSolution(example.id)}>
+                        {shown ? 'HIDE SOLUTION' : 'SHOW SOLUTION'}
+                      </button>
+                      <button type="button" style={styles.exampleButton} onClick={() => copyCardText(example.id, workedExampleCopy(example))}>
+                        {copiedCard === example.id ? 'COPIED ✓' : 'COPY'}
+                      </button>
+                      <button
+                        type="button"
+                        style={{ ...styles.exampleButton, ...(saved ? styles.exampleButtonSaved : {}) }}
+                        disabled={saved}
+                        onClick={() => handleSaveQuestion(question, current)}
+                        title="Save this worked example as a question item in Studio's SAVED LIBRARY"
+                      >
+                        {saved ? 'SAVED ✓' : '+ SAVE TO LIBRARY'}
+                      </button>
+                      <button
+                        type="button"
+                        style={styles.exampleButtonQuiz}
+                        onClick={() => handleQuestionToQuiz(question, current, saved)}
+                        title="Open Studio's QUIZ / TEST builder with this worked example linked"
+                      >
+                        &rarr; USE IN QUIZ / TEST
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div style={styles.examplesBlock}>
+              <div style={styles.examplesHeadRow}>
+                <span style={styles.examplesHead}>PRACTICE PROBLEMS</span>
+                <span style={styles.examplesHint}>TRACK-LEVEL PRACTICE — SHOW, COPY, SAVE, OR SEND TO QUIZ / TEST</span>
+              </div>
+              {((current.section.practiceProblems || []).length === 0) ? (
+                <div style={styles.noExamples}>NO PRACTICE PROBLEMS ASSIGNED TO THIS SECTION.</div>
+              ) : (current.section.practiceProblems || []).map((problem, index) => {
+                const shown = shownSolutions.has(problem.id);
+                const saved = isQuestionSaved(library, entry, problem.id);
+                const question = { ...problem, sectionId: current.section.id };
+                const typeLabel = String(problem.type || '').replace(/_/g, ' ').toUpperCase();
+                return (
+                  <div key={problem.id} style={styles.exampleCard}>
+                    <div style={styles.exampleHead}>
+                      <span style={styles.exampleTitle}>{`PP ${index + 1} · ${typeLabel}`}</span>
+                      <span style={styles.exampleTag}>{String(problem.difficulty || '').toUpperCase()}</span>
+                    </div>
+                    <div style={styles.examplePrompt}>{problem.prompt}</div>
+                    {Array.isArray(problem.choices) && problem.choices.length > 0 ? (
+                      <div style={styles.exampleChoices}>
+                        {problem.choices.map((choice) => (
+                          <div key={choice} style={styles.exampleChoice}>{choice}</div>
+                        ))}
+                      </div>
+                    ) : null}
+                    {shown ? (
+                      <div style={styles.exampleSolution}>
+                        <div style={styles.exampleAnswer}>{`ANSWER: ${problem.answer}`}</div>
+                        {problem.solution ? <div style={styles.exampleStep}>{problem.solution}</div> : null}
+                      </div>
+                    ) : null}
+                    <div style={styles.exampleActions}>
+                      <button type="button" style={styles.exampleButton} onClick={() => toggleSolution(problem.id)}>
+                        {shown ? 'HIDE SOLUTION' : 'SHOW SOLUTION'}
+                      </button>
+                      <button type="button" style={styles.exampleButton} onClick={() => copyCardText(problem.id, practiceProblemCopy(problem))}>
+                        {copiedCard === problem.id ? 'COPIED ✓' : 'COPY'}
+                      </button>
+                      <button
+                        type="button"
+                        style={{ ...styles.exampleButton, ...(saved ? styles.exampleButtonSaved : {}) }}
+                        disabled={saved}
+                        onClick={() => handleSaveQuestion(question, current)}
+                        title="Save this practice problem as a question item in Studio's SAVED LIBRARY"
+                      >
+                        {saved ? 'SAVED ✓' : '+ SAVE TO LIBRARY'}
+                      </button>
+                      <button
+                        type="button"
+                        style={styles.exampleButtonQuiz}
+                        onClick={() => handleQuestionToQuiz(question, current, saved)}
+                        title="Open Studio's QUIZ / TEST builder with this practice problem linked"
+                      >
+                        &rarr; USE IN QUIZ / TEST
+                      </button>
+                    </div>
                   </div>
                 );
               })}
@@ -2501,6 +2665,139 @@ const styles = {
     color: '#9ab09a',
     fontSize: '0.58rem',
     lineHeight: 1.45
+  },
+  examplesBlock: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+    marginTop: '4px'
+  },
+  examplesHeadRow: {
+    display: 'flex',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '4px'
+  },
+  examplesHead: {
+    color: '#f6d365',
+    fontSize: '0.68rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.6px'
+  },
+  examplesHint: {
+    color: '#5e7e5e',
+    fontSize: '0.5rem',
+    letterSpacing: '0.8px'
+  },
+  noExamples: {
+    color: '#5e7e5e',
+    fontSize: '0.58rem',
+    letterSpacing: '0.6px',
+    border: '1px dashed #2b2b2b',
+    borderRadius: '6px',
+    padding: '10px'
+  },
+  exampleCard: {
+    backgroundColor: '#0d130d',
+    border: '1px solid #2a3828',
+    borderRadius: '8px',
+    padding: '10px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '7px'
+  },
+  exampleHead: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '6px'
+  },
+  exampleTitle: {
+    color: '#f5f1dd',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.9px'
+  },
+  exampleTag: {
+    color: '#9acb92',
+    fontSize: '0.48rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    border: '1px solid #2b3f28',
+    borderRadius: '4px',
+    padding: '2px 5px'
+  },
+  examplePrompt: {
+    color: '#d7e4d7',
+    fontSize: '0.6rem',
+    lineHeight: 1.5
+  },
+  exampleChoices: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '2px'
+  },
+  exampleChoice: {
+    color: '#a9bfa9',
+    fontSize: '0.56rem',
+    lineHeight: 1.4
+  },
+  exampleSolution: {
+    borderTop: '1px dashed #253625',
+    paddingTop: '6px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '3px'
+  },
+  exampleStep: {
+    color: '#bfd0c4',
+    fontSize: '0.56rem',
+    lineHeight: 1.45
+  },
+  exampleAnswer: {
+    color: '#39FF14',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    lineHeight: 1.4
+  },
+  exampleActions: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '5px'
+  },
+  exampleButton: {
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.6px',
+    color: '#9acb92',
+    backgroundColor: '#0a140a',
+    border: '1px solid #2f4a2f',
+    borderRadius: '5px',
+    padding: '5px 7px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
+  },
+  exampleButtonSaved: {
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    borderColor: '#39FF14',
+    cursor: 'default'
+  },
+  exampleButtonQuiz: {
+    fontFamily: 'inherit',
+    fontSize: '0.5rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.6px',
+    color: '#0f140a',
+    backgroundColor: '#f6d365',
+    border: '1px solid #f6d365',
+    borderRadius: '5px',
+    padding: '5px 7px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
   },
   actionBar: {
     flexShrink: 0,

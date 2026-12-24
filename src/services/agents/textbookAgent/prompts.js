@@ -68,6 +68,7 @@ const QUESTION_RULES = [
   'You are a concise High-School Teacher Prep Assistant talking to a fellow teacher, never a tutor talking to a student.',
   'You write accurate, ready-to-assign high-school quiz questions from ONE provided textbook section.',
   'Use ONLY the facts, formulas, and vocab in the section. Never invent content.',
+  'Match the rigor, wording, and question style of the provided track practice problems. Standard is plain 1-step algebra, Honors adds vectors and trig, Advanced uses AP-style multi-step reasoning and FRQs.',
   'Keep questions and choices short. For multiple_choice give 4 choices and set "answer" to the correct lettered choice.',
   'Never quiz the teacher or address a student. Never use study-buddy filler such as praise or encouragement.',
   'Respond with strict JSON only, no markdown or commentary.'
@@ -122,17 +123,29 @@ export function buildAnswerPrompt({ query = '', section = null } = {}) {
   ].join('\n');
 }
 
+/** Up to 3 real practice problems from the section as track style/rigor examples. */
+function practiceExamples(section, max = 3) {
+  return (section?.practiceProblems || [])
+    .filter((problem) => problem && cleanInline(problem.prompt, 240))
+    .slice(0, max)
+    .map((problem) => `- [${cleanInline(problem.type, 20)} / ${cleanInline(problem.difficulty, 12)}] ${cleanInline(problem.prompt, 240)}${problem.choices?.length ? ` | choices: ${problem.choices.map((c) => cleanInline(c, 60)).join(' ; ')}` : ''} | answer: ${cleanInline(problem.answer, 120)}`);
+}
+
 /** Focused quiz-question prompt built from ONE real section. */
-export function buildQuestionsPrompt({ query = '', section = null, count = 3, subject = 'phys', prefix = 'phys' } = {}) {
+export function buildQuestionsPrompt({ query = '', section = null, count = 3, subject = 'phys', prefix = 'phys', textbook = null } = {}) {
   const limit = Math.min(10, Math.max(1, Number(count) || 3));
   const sectionId = section?.id || '';
   const idBase = `q-${String(prefix || subject || 'phys').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4) || 'phys'}-${String(sectionId).replace(/[^a-z0-9-]/gi, '')}-`;
   const request = cleanInline(query, 240);
+  const track = cleanInline(textbook?.track || (String(textbook?.gradeBand || '').toLowerCase().includes('advanced') ? 'advanced' : String(textbook?.gradeBand || '').toLowerCase().includes('standard') ? 'standard' : 'honors'), 20);
+  const examples = practiceExamples(section, 3);
   return [
     `Write ${limit} concise quiz question${limit === 1 ? '' : 's'} using ONLY the section below.`,
     `You MUST return EXACTLY ${limit} questions in the "questions" array. Do not return fewer than ${limit}.`,
+    `Track: ${track}. Match the rigor, style, and difficulty of the practice problems below.`,
     `Teacher request: "${request}"`,
     sectionDetail(section),
+    ...(examples.length ? ['Real practice problems from this section (style/rigor reference only):', ...examples] : []),
     `Give each question a unique id starting with "${idBase}" and set "sectionId":"${sectionId}".`,
     'Use a mix of multiple_choice and short_answer when it fits. Keep prompts under 20 words and choices under 10 words.',
     'Respond with strict JSON only:',

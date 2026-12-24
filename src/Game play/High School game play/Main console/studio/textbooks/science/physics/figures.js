@@ -1,7 +1,8 @@
 // figures.js — Programmatic RETRO-OS CRT neon-green (#39ff14) SVG figures
-// for the Physics [Honors] textbook pilot. Pure string builders (no React,
-// no DOM) so every figure can be rendered in the reader, saved to the
-// Studio library, and reused later in slides / handouts / HW / quizzes.
+// shared by the Physics [Standard], [Honors], and [Advanced] textbooks.
+// Pure string builders (no React, no DOM) so every figure can be rendered in
+// the reader, saved to the Studio library, and reused later in slides /
+// handouts / HW / quizzes.
 
 export const CRT = {
   green: '#39ff14',

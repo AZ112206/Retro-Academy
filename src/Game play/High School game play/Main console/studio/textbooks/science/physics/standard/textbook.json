@@ -1,0 +1,2222 @@
+{
+  "id": "physics-standard",
+  "subject": "physics",
+  "title": "Physics [Standard]",
+  "shortTitle": "PHYSICS",
+  "tagline": "Everyday Physics: Motion, Energy, Waves, Circuits & the World Around You",
+  "edition": "CONCEPTUAL EDITION · RETRO-OS TEXTBOOK",
+  "gradeBand": "High School · Standard / Conceptual",
+  "track": "standard",
+  "units": [
+    {
+      "id": "unit-1",
+      "unitNumber": 1,
+      "title": "Foundations & Motion",
+      "summary": "Start with how physics works, how to measure, and how to describe motion in plain English.",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "chapterNumber": 1,
+          "title": "Introduction to Physics & Measurements",
+          "pageRange": "4–19",
+          "sections": [
+            {
+              "id": "sec-1-1",
+              "sectionNumber": "1.1",
+              "title": "What Physics Studies & How Scientists Work",
+              "pages": "4–11",
+              "keyFacts": [
+                "Physics is the study of matter, energy, motion, and forces in the natural world.",
+                "Scientists use the scientific method: observe, ask a question, form a hypothesis, test it, and share the result.",
+                "A model is a simple picture or idea that helps explain something too big or too small to see directly."
+              ],
+              "vocab": [
+                {
+                  "term": "Physics",
+                  "definition": "The science that explains matter, energy, motion, and forces."
+                },
+                {
+                  "term": "Hypothesis",
+                  "definition": "A testable prediction made before an experiment."
+                },
+                {
+                  "term": "Scientific method",
+                  "definition": "The orderly steps used to investigate a question and check an answer."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-1-1-percent-error",
+                  "name": "Percent Error",
+                  "equation": "percent error = (|measured − accepted| ÷ accepted) × 100%",
+                  "latex": "\\text{percent error} = \\dfrac{|\\text{measured} - \\text{accepted}|}{\\text{accepted}} \\times 100\\%",
+                  "variables": "measured = your experimental value, accepted = known value"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-1-1-1",
+                  "title": "Find the Percent Error",
+                  "prompt": "A student measures a block as 48 g. The accepted mass is 50 g. What is the percent error?",
+                  "steps": [
+                    "Find the difference: 50 − 48 = 2 g.",
+                    "Divide by the accepted value and multiply by 100: (2 ÷ 50) × 100 = 4%."
+                  ],
+                  "answer": "4% error"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-1-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which step belongs to the scientific method?",
+                  "choices": [
+                    "A) Guess without testing",
+                    "B) Test a hypothesis with an experiment",
+                    "C) Ignore the data",
+                    "D) Skip the question"
+                  ],
+                  "answer": "B) Test a hypothesis with an experiment",
+                  "solution": "A hypothesis must be tested with evidence."
+                },
+                {
+                  "id": "pp-phys-standard-1-1-2",
+                  "difficulty": "easy",
+                  "type": "short_answer",
+                  "prompt": "What is a model in physics?",
+                  "answer": "A simple picture or idea that helps explain something hard to observe directly.",
+                  "solution": "Models make complex things easier to picture and reason about."
+                }
+              ]
+            },
+            {
+              "id": "sec-1-2",
+              "sectionNumber": "1.2",
+              "title": "Measurements, Units & Precision",
+              "pages": "12–19",
+              "keyFacts": [
+                "All measurements need a number and a unit, such as 12 meters or 5 seconds.",
+                "SI units are the standard units used by scientists around the world: meter, kilogram, second, ampere, and kelvin.",
+                "Accuracy means how close a measurement is to the true value; precision means how close repeated measurements are to each other."
+              ],
+              "vocab": [
+                {
+                  "term": "SI unit",
+                  "definition": "A standard unit used in science, such as the meter or kilogram."
+                },
+                {
+                  "term": "Accuracy",
+                  "definition": "How close a measurement is to the true or accepted value."
+                },
+                {
+                  "term": "Precision",
+                  "definition": "How close repeated measurements are to one another."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-1-2-density",
+                  "name": "Density",
+                  "equation": "D = m ÷ V",
+                  "latex": "D = \\dfrac{m}{V}",
+                  "variables": "D = density (kg/m³), m = mass (kg), V = volume (m³)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-1-2-1",
+                  "title": "Find Density",
+                  "prompt": "A stone has a mass of 300 g and a volume of 100 cm³. What is its density?",
+                  "steps": [
+                    "Use the formula D = m ÷ V.",
+                    "Divide: 300 g ÷ 100 cm³ = 3 g/cm³."
+                  ],
+                  "answer": "3 g/cm³"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-1-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which is the SI unit for mass?",
+                  "choices": [
+                    "A) Meter",
+                    "B) Second",
+                    "C) Kilogram",
+                    "D) Liter"
+                  ],
+                  "answer": "C) Kilogram",
+                  "solution": "The SI unit of mass is the kilogram."
+                },
+                {
+                  "id": "pp-phys-standard-1-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A scale gives the same reading of 20.1 kg five times. Is the scale precise, and why?",
+                  "answer": "Yes, it is precise because the repeated readings are very close to each other.",
+                  "solution": "Precision compares repeated readings with each other."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-2",
+          "chapterNumber": 2,
+          "title": "Motion in One Dimension (Speed & Velocity)",
+          "pageRange": "20–35",
+          "sections": [
+            {
+              "id": "sec-2-1",
+              "sectionNumber": "2.1",
+              "title": "Distance, Displacement, Speed & Velocity",
+              "pages": "20–27",
+              "keyFacts": [
+                "Distance is the total path covered, while displacement is the straight-line change from start to finish and includes direction.",
+                "Speed tells how fast distance is covered: speed equals distance divided by time.",
+                "Velocity tells how fast displacement changes: velocity equals displacement divided by time, with a direction such as north or east."
+              ],
+              "vocab": [
+                {
+                  "term": "Distance",
+                  "definition": "The total length of the path traveled."
+                },
+                {
+                  "term": "Displacement",
+                  "definition": "The straight-line change in position from start to finish, with direction."
+                },
+                {
+                  "term": "Speed",
+                  "definition": "Distance traveled per unit of time."
+                },
+                {
+                  "term": "Velocity",
+                  "definition": "Displacement per unit of time, including direction."
+                }
+              ],
+              "figureIds": [
+                "position-time-graph"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-2-1-average-speed",
+                  "name": "Average Speed",
+                  "equation": "v = d ÷ t",
+                  "latex": "v = \\dfrac{d}{t}",
+                  "variables": "v = speed (m/s), d = distance (m), t = time (s)"
+                },
+                {
+                  "id": "form-phys-2-1-average-velocity",
+                  "name": "Average Velocity",
+                  "equation": "v = Δx ÷ Δt",
+                  "latex": "v = \\dfrac{\\Delta x}{\\Delta t}",
+                  "variables": "v = velocity (m/s), Δx = displacement (m), Δt = time (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-2-1-1",
+                  "title": "Speed on a Walk",
+                  "prompt": "A student walks 300 m in 150 s. What is the average speed?",
+                  "steps": [
+                    "Write the formula: v = d ÷ t.",
+                    "Divide: 300 m ÷ 150 s = 2 m/s."
+                  ],
+                  "answer": "2 m/s"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-2-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "A runner goes around a 400 m track once and stops at the start. What is the displacement?",
+                  "choices": [
+                    "A) 400 m",
+                    "B) 200 m",
+                    "C) 0 m",
+                    "D) 100 m"
+                  ],
+                  "answer": "C) 0 m",
+                  "solution": "Start and finish are the same point, so the straight-line change is zero."
+                },
+                {
+                  "id": "pp-phys-standard-2-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A car travels 120 km north in 2 h. What is its average velocity?",
+                  "answer": "60 km/h north",
+                  "solution": "Velocity = displacement ÷ time = 120 km ÷ 2 h = 60 km/h north."
+                }
+              ]
+            },
+            {
+              "id": "sec-2-2",
+              "sectionNumber": "2.2",
+              "title": "Reading Position–Time Graphs",
+              "pages": "28–35",
+              "keyFacts": [
+                "A position–time graph plots location on the vertical axis and time on the horizontal axis.",
+                "The slope of a position–time graph gives the velocity of the object.",
+                "A flat line means the object is at rest; a steeper slope means faster motion."
+              ],
+              "vocab": [
+                {
+                  "term": "Position–time graph",
+                  "definition": "A graph that shows where an object is at each time."
+                },
+                {
+                  "term": "Slope",
+                  "definition": "The rise of a graph line divided by its run."
+                },
+                {
+                  "term": "Reference point",
+                  "definition": "The fixed point you measure position from."
+                }
+              ],
+              "figureIds": [
+                "position-time-graph"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-2-2-slope",
+                  "name": "Slope",
+                  "equation": "slope = rise ÷ run",
+                  "latex": "\\text{slope} = \\dfrac{\\text{rise}}{\\text{run}}",
+                  "variables": "rise = change in position (m), run = change in time (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-2-2-1",
+                  "title": "Velocity From a Graph",
+                  "prompt": "A position–time line rises from 0 m at 0 s to 20 m at 4 s. What is the velocity?",
+                  "steps": [
+                    "Find the rise: 20 − 0 = 20 m.",
+                    "Find the run: 4 − 0 = 4 s.",
+                    "Divide: 20 m ÷ 4 s = 5 m/s."
+                  ],
+                  "answer": "5 m/s"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-2-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does a flat section on a position–time graph mean?",
+                  "choices": [
+                    "A) The object moves fast",
+                    "B) The object is at rest",
+                    "C) The object accelerates",
+                    "D) The object falls"
+                  ],
+                  "answer": "B) The object is at rest",
+                  "solution": "Position does not change while time passes, so velocity is zero."
+                },
+                {
+                  "id": "pp-phys-standard-2-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A graph line rises 30 m in 6 s. What velocity does its slope show?",
+                  "answer": "5 m/s",
+                  "solution": "Slope = rise ÷ run = 30 m ÷ 6 s = 5 m/s."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-3",
+          "chapterNumber": 3,
+          "title": "Acceleration & Gravity",
+          "pageRange": "36–51",
+          "sections": [
+            {
+              "id": "sec-3-1",
+              "sectionNumber": "3.1",
+              "title": "Acceleration",
+              "pages": "36–43",
+              "keyFacts": [
+                "Acceleration is how quickly velocity changes; it happens when an object speeds up, slows down, or turns.",
+                "Acceleration equals the change in velocity divided by the time taken.",
+                "The unit of acceleration is meters per second squared (m/s²)."
+              ],
+              "vocab": [
+                {
+                  "term": "Acceleration",
+                  "definition": "The rate at which velocity changes."
+                },
+                {
+                  "term": "Deceleration",
+                  "definition": "Acceleration that slows an object down."
+                },
+                {
+                  "term": "Velocity–time graph",
+                  "definition": "A graph of velocity against time; its slope is acceleration."
+                }
+              ],
+              "figureIds": [
+                "velocity-time-graph"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-3-1-average-acceleration",
+                  "name": "Average Acceleration",
+                  "equation": "a = (v_f − v_i) ÷ t",
+                  "latex": "a = \\dfrac{v_f - v_i}{t}",
+                  "variables": "a = acceleration (m/s²), v_f = final velocity (m/s), v_i = initial velocity (m/s), t = time (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-3-1-1",
+                  "title": "Find Acceleration",
+                  "prompt": "A bicycle speeds up from 2 m/s to 10 m/s in 4 s. What is its acceleration?",
+                  "steps": [
+                    "Find the change in velocity: 10 − 2 = 8 m/s.",
+                    "Divide by time: 8 m/s ÷ 4 s = 2 m/s²."
+                  ],
+                  "answer": "2 m/s²"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-3-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "A baseball slows down after it is hit. What is this called?",
+                  "choices": [
+                    "A) Speed",
+                    "B) Deceleration",
+                    "C) Displacement",
+                    "D) Inertia"
+                  ],
+                  "answer": "B) Deceleration",
+                  "solution": "Slowing down is negative acceleration, also called deceleration."
+                },
+                {
+                  "id": "pp-phys-standard-3-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A car goes from 0 m/s to 20 m/s in 5 s. Find its acceleration.",
+                  "answer": "4 m/s²",
+                  "solution": "a = (20 − 0) ÷ 5 = 4 m/s²."
+                }
+              ]
+            },
+            {
+              "id": "sec-3-2",
+              "sectionNumber": "3.2",
+              "title": "Gravity & Falling Objects",
+              "pages": "44–51",
+              "keyFacts": [
+                "Gravity pulls every object toward Earth, giving falling objects a downward acceleration of about 9.8 m/s².",
+                "Weight is the force of gravity on an object and is measured in newtons.",
+                "Without air resistance, a heavy object and a light object fall at the same rate."
+              ],
+              "vocab": [
+                {
+                  "term": "Gravity",
+                  "definition": "The attractive force that pulls objects toward Earth or another mass."
+                },
+                {
+                  "term": "Free fall",
+                  "definition": "Motion under gravity alone, with air resistance ignored."
+                },
+                {
+                  "term": "Air resistance",
+                  "definition": "The upward push of air against a moving object."
+                }
+              ],
+              "figureIds": [
+                "velocity-time-graph"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-3-2-weight",
+                  "name": "Weight",
+                  "equation": "w = m × g",
+                  "latex": "w = m \\times g",
+                  "variables": "w = weight (N), m = mass (kg), g = 9.8 m/s²"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-3-2-1",
+                  "title": "Find Weight",
+                  "prompt": "A backpack has a mass of 8 kg. What is its weight on Earth?",
+                  "steps": [
+                    "Use w = m × g.",
+                    "Multiply: 8 kg × 9.8 m/s² = 78.4 N."
+                  ],
+                  "answer": "78.4 N"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-3-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Ignoring air resistance, which falls with the greater acceleration?",
+                  "choices": [
+                    "A) A bowling ball",
+                    "B) A feather",
+                    "C) A soccer ball",
+                    "D) All fall at the same rate"
+                  ],
+                  "answer": "D) All fall at the same rate",
+                  "solution": "Gravity gives every object the same acceleration when air resistance is ignored."
+                },
+                {
+                  "id": "pp-phys-standard-3-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A 5 kg box sits on a table. What is its weight?",
+                  "answer": "49 N",
+                  "solution": "w = m × g = 5 × 9.8 = 49 N."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "unitNumber": 2,
+      "title": "Forces, Energy & Momentum",
+      "summary": "Use forces, work, energy, and momentum to explain why objects move, stop, or bounce.",
+      "chapters": [
+        {
+          "id": "ch-4",
+          "chapterNumber": 4,
+          "title": "Forces & Newton's Laws of Motion",
+          "pageRange": "52–67",
+          "sections": [
+            {
+              "id": "sec-4-1",
+              "sectionNumber": "4.1",
+              "title": "What Is a Force? Balanced & Unbalanced Forces",
+              "pages": "52–59",
+              "keyFacts": [
+                "A force is a push or a pull that can start, stop, or change the motion of an object.",
+                "Balanced forces cancel out, so the net force is zero and motion does not change.",
+                "Unbalanced forces leave a net force and cause an object to speed up, slow down, or turn."
+              ],
+              "vocab": [
+                {
+                  "term": "Force",
+                  "definition": "A push or a pull on an object."
+                },
+                {
+                  "term": "Net force",
+                  "definition": "The total force left after all forces are combined."
+                },
+                {
+                  "term": "Newton",
+                  "definition": "The SI unit of force; 1 N is the force that gives 1 kg an acceleration of 1 m/s²."
+                }
+              ],
+              "figureIds": [
+                "free-body-incline"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-4-1-net-force",
+                  "name": "Net Force",
+                  "equation": "F_net = F_applied − F_friction",
+                  "latex": "F_{\\text{net}} = F_{\\text{applied}} - F_{\\text{friction}}",
+                  "variables": "F_net = net force (N), F_applied = push or pull (N), F_friction = opposing force (N)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-4-1-1",
+                  "title": "Net Force in a Tug-of-War",
+                  "prompt": "Team A pulls with 50 N to the right and Team B pulls with 30 N to the left. What is the net force?",
+                  "steps": [
+                    "Subtract the opposite forces: 50 − 30 = 20 N.",
+                    "The larger force points right, so the net force points right."
+                  ],
+                  "answer": "20 N to the right"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-4-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "A box sits still on a table. What is the net force on it?",
+                  "choices": [
+                    "A) 10 N",
+                    "B) 0 N",
+                    "C) 9.8 N",
+                    "D) It cannot be known"
+                  ],
+                  "answer": "B) 0 N",
+                  "solution": "The forces are balanced, so the net force is zero."
+                },
+                {
+                  "id": "pp-phys-standard-4-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A wagon is pushed right with 40 N while friction pulls left with 15 N. Find the net force.",
+                  "answer": "25 N to the right",
+                  "solution": "F_net = 40 − 15 = 25 N to the right."
+                }
+              ]
+            },
+            {
+              "id": "sec-4-2",
+              "sectionNumber": "4.2",
+              "title": "Newton's Three Laws of Motion",
+              "pages": "60–67",
+              "keyFacts": [
+                "Newton's first law says an object stays at rest or keeps moving in a straight line unless a net force acts on it.",
+                "Newton's second law says force equals mass times acceleration.",
+                "Newton's third law says every action force has an equal and opposite reaction force."
+              ],
+              "vocab": [
+                {
+                  "term": "Inertia",
+                  "definition": "The tendency of an object to resist a change in its motion."
+                },
+                {
+                  "term": "Newton's first law",
+                  "definition": "An object keeps its state of motion unless a net force acts on it."
+                },
+                {
+                  "term": "Newton's third law",
+                  "definition": "For every action force there is an equal and opposite reaction force."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-4-2-newton-s-second-law",
+                  "name": "Newton's Second Law",
+                  "equation": "F = m × a",
+                  "latex": "F = m \\times a",
+                  "variables": "F = net force (N), m = mass (kg), a = acceleration (m/s²)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-4-2-1",
+                  "title": "Force on a Cart",
+                  "prompt": "A 10 kg cart accelerates at 3 m/s². What net force acts on it?",
+                  "steps": [
+                    "Use Newton's second law: F = m × a.",
+                    "Multiply: 10 kg × 3 m/s² = 30 N."
+                  ],
+                  "answer": "30 N"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-4-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "A book stays still on a desk until you push it. Which law explains this?",
+                  "choices": [
+                    "A) First law",
+                    "B) Second law",
+                    "C) Third law",
+                    "D) Law of gravity"
+                  ],
+                  "answer": "A) First law",
+                  "solution": "The first law describes inertia and resistance to changes in motion."
+                },
+                {
+                  "id": "pp-phys-standard-4-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A 4 kg ball is pushed with a net force of 12 N. What is its acceleration?",
+                  "answer": "3 m/s²",
+                  "solution": "a = F ÷ m = 12 N ÷ 4 kg = 3 m/s²."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-5",
+          "chapterNumber": 5,
+          "title": "Gravity, Weight & Orbits",
+          "pageRange": "68–83",
+          "sections": [
+            {
+              "id": "sec-5-1",
+              "sectionNumber": "5.1",
+              "title": "Gravity & Weight",
+              "pages": "68–75",
+              "keyFacts": [
+                "Gravity is a pull between masses, and near Earth it pulls objects downward.",
+                "Mass is the amount of matter in an object and does not change with location.",
+                "Weight is the force of gravity on an object and changes when gravity changes."
+              ],
+              "vocab": [
+                {
+                  "term": "Mass",
+                  "definition": "The amount of matter in an object, measured in kilograms."
+                },
+                {
+                  "term": "Weight",
+                  "definition": "The force of gravity on an object, measured in newtons."
+                },
+                {
+                  "term": "Gravitational field strength",
+                  "definition": "The gravity force on each kilogram of mass, about 9.8 N/kg on Earth."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-5-1-weight",
+                  "name": "Weight",
+                  "equation": "w = m × g",
+                  "latex": "w = m \\times g",
+                  "variables": "w = weight (N), m = mass (kg), g = gravitational field strength (N/kg)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-5-1-1",
+                  "title": "Weight on Earth",
+                  "prompt": "A student has a mass of 60 kg. What is the student's weight on Earth?",
+                  "steps": [
+                    "Use w = m × g with g = 9.8 N/kg.",
+                    "Multiply: 60 kg × 9.8 N/kg = 588 N."
+                  ],
+                  "answer": "588 N"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-5-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which value does NOT change when an astronaut goes to the Moon?",
+                  "choices": [
+                    "A) Weight",
+                    "B) Mass",
+                    "C) Gravitational pull",
+                    "D) Force on a scale"
+                  ],
+                  "answer": "B) Mass",
+                  "solution": "Mass is the amount of matter and stays the same everywhere."
+                },
+                {
+                  "id": "pp-phys-standard-5-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What is the weight of a 60 kg astronaut on the Moon, where g = 1.6 N/kg?",
+                  "answer": "96 N",
+                  "solution": "w = m × g = 60 kg × 1.6 N/kg = 96 N."
+                }
+              ]
+            },
+            {
+              "id": "sec-5-2",
+              "sectionNumber": "5.2",
+              "title": "Orbits & Satellites",
+              "pages": "76–83",
+              "keyFacts": [
+                "An orbit is a curved path that one object takes around a larger object because of gravity.",
+                "A satellite stays in orbit when its forward speed balances the inward pull of gravity.",
+                "Centripetal force is the inward force that keeps an object moving in a circle."
+              ],
+              "vocab": [
+                {
+                  "term": "Orbit",
+                  "definition": "A curved path around a larger object caused by gravity."
+                },
+                {
+                  "term": "Satellite",
+                  "definition": "An object that orbits a planet or star."
+                },
+                {
+                  "term": "Centripetal force",
+                  "definition": "The inward force that keeps an object moving in a circle."
+                }
+              ],
+              "figureIds": [
+                "circular-motion"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-5-2-orbital-speed",
+                  "name": "Orbital Speed",
+                  "equation": "v = (2πr) ÷ T",
+                  "latex": "v = \\dfrac{2 \\pi r}{T}",
+                  "variables": "v = orbital speed (m/s), r = orbit radius (m), T = time for one orbit (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-5-2-1",
+                  "title": "Speed of a Satellite",
+                  "prompt": "A satellite orbits at radius 7,000,000 m and takes 5,800 s for one orbit. What is its speed?",
+                  "steps": [
+                    "Find the orbit distance: 2 × 3.14 × 7,000,000 ≈ 43,960,000 m.",
+                    "Divide by the time: 43,960,000 ÷ 5,800 ≈ 7,580 m/s."
+                  ],
+                  "answer": "About 7,580 m/s"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-5-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What force keeps the Moon in orbit around Earth?",
+                  "choices": [
+                    "A) Friction",
+                    "B) Magnetism",
+                    "C) Gravity",
+                    "D) Air pressure"
+                  ],
+                  "answer": "C) Gravity",
+                  "solution": "Earth's gravity pulls the Moon inward and keeps it in orbit."
+                },
+                {
+                  "id": "pp-phys-standard-5-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does a satellite not fall straight down to Earth?",
+                  "answer": "It moves sideways fast enough that its curved fall matches the curve of Earth.",
+                  "solution": "The forward speed and gravity together make a curved orbit."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-6",
+          "chapterNumber": 6,
+          "title": "Work, Energy & Simple Machines",
+          "pageRange": "84–99",
+          "sections": [
+            {
+              "id": "sec-6-1",
+              "sectionNumber": "6.1",
+              "title": "Work & Power",
+              "pages": "84–91",
+              "keyFacts": [
+                "Work happens when a force moves an object in the direction of the force.",
+                "Work equals force times distance, and it is measured in joules.",
+                "Power is how fast work is done: power equals work divided by time."
+              ],
+              "vocab": [
+                {
+                  "term": "Work",
+                  "definition": "The energy transferred when a force moves an object through a distance."
+                },
+                {
+                  "term": "Power",
+                  "definition": "The rate at which work is done or energy is transferred."
+                },
+                {
+                  "term": "Joule",
+                  "definition": "The SI unit of work and energy."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-6-1-work",
+                  "name": "Work",
+                  "equation": "W = F × d",
+                  "latex": "W = F \\times d",
+                  "variables": "W = work (J), F = force (N), d = distance (m)"
+                },
+                {
+                  "id": "form-phys-6-1-power",
+                  "name": "Power",
+                  "equation": "P = W ÷ t",
+                  "latex": "P = \\dfrac{W}{t}",
+                  "variables": "P = power (W), W = work (J), t = time (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-6-1-1",
+                  "title": "Work and Power on a Box",
+                  "prompt": "A worker pushes a box with 20 N for 5 m in 10 s. Find the work and the power.",
+                  "steps": [
+                    "Work: W = F × d = 20 N × 5 m = 100 J.",
+                    "Power: P = W ÷ t = 100 J ÷ 10 s = 10 W."
+                  ],
+                  "answer": "100 J of work and 10 W of power"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-6-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is the unit of work?",
+                  "choices": [
+                    "A) Watt",
+                    "B) Joule",
+                    "C) Newton",
+                    "D) Meter"
+                  ],
+                  "answer": "B) Joule",
+                  "solution": "Work and energy are measured in joules."
+                },
+                {
+                  "id": "pp-phys-standard-6-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A machine does 600 J of work in 20 s. What is its power?",
+                  "answer": "30 W",
+                  "solution": "P = W ÷ t = 600 J ÷ 20 s = 30 W."
+                }
+              ]
+            },
+            {
+              "id": "sec-6-2",
+              "sectionNumber": "6.2",
+              "title": "Energy & Simple Machines",
+              "pages": "92–99",
+              "keyFacts": [
+                "Kinetic energy is the energy of motion, and it depends on mass and speed.",
+                "Potential energy is stored energy due to an object's height above the ground.",
+                "A simple machine makes work easier by changing the size or direction of a force."
+              ],
+              "vocab": [
+                {
+                  "term": "Kinetic energy",
+                  "definition": "Energy that an object has because it is moving."
+                },
+                {
+                  "term": "Potential energy",
+                  "definition": "Stored energy that an object has because of its position or height."
+                },
+                {
+                  "term": "Simple machine",
+                  "definition": "A tool such as a lever, pulley, or ramp that makes work easier."
+                }
+              ],
+              "figureIds": [
+                "energy-conservation"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-6-2-kinetic-energy",
+                  "name": "Kinetic Energy",
+                  "equation": "KE = ½ × m × v²",
+                  "latex": "KE = \\tfrac{1}{2} m v^2",
+                  "variables": "KE = kinetic energy (J), m = mass (kg), v = speed (m/s)"
+                },
+                {
+                  "id": "form-phys-6-2-potential-energy",
+                  "name": "Potential Energy",
+                  "equation": "PE = m × g × h",
+                  "latex": "PE = m g h",
+                  "variables": "PE = potential energy (J), m = mass (kg), g = 9.8 m/s², h = height (m)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-6-2-1",
+                  "title": "Potential Energy on a Shelf",
+                  "prompt": "A 2 kg book sits on a shelf 3 m above the floor. What is its potential energy?",
+                  "steps": [
+                    "Use PE = m × g × h.",
+                    "Multiply: 2 kg × 9.8 m/s² × 3 m = 58.8 J."
+                  ],
+                  "answer": "58.8 J"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-6-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "A ramp is an example of which of these?",
+                  "choices": [
+                    "A) Simple machine",
+                    "B) Wave",
+                    "C) Circuit",
+                    "D) Magnet"
+                  ],
+                  "answer": "A) Simple machine",
+                  "solution": "A ramp is an inclined plane, a simple machine."
+                },
+                {
+                  "id": "pp-phys-standard-6-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A 4 kg ball moves at 5 m/s. What is its kinetic energy?",
+                  "answer": "50 J",
+                  "solution": "KE = ½ × 4 × 5² = 0.5 × 4 × 25 = 50 J."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-7",
+          "chapterNumber": 7,
+          "title": "Momentum & Collisions",
+          "pageRange": "100–115",
+          "sections": [
+            {
+              "id": "sec-7-1",
+              "sectionNumber": "7.1",
+              "title": "Momentum & Impulse",
+              "pages": "100–107",
+              "keyFacts": [
+                "Momentum is mass in motion: momentum equals mass times velocity.",
+                "Impulse is force times the time it acts, and it changes an object's momentum.",
+                "A longer stopping time lowers the force needed to stop a moving object."
+              ],
+              "vocab": [
+                {
+                  "term": "Momentum",
+                  "definition": "The product of an object's mass and velocity."
+                },
+                {
+                  "term": "Impulse",
+                  "definition": "The product of force and the time over which it acts."
+                },
+                {
+                  "term": "Collision",
+                  "definition": "An event where two or more objects push on each other."
+                }
+              ],
+              "figureIds": [
+                "momentum-collision"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-7-1-momentum",
+                  "name": "Momentum",
+                  "equation": "p = m × v",
+                  "latex": "p = m \\times v",
+                  "variables": "p = momentum (kg·m/s), m = mass (kg), v = velocity (m/s)"
+                },
+                {
+                  "id": "form-phys-7-1-impulse",
+                  "name": "Impulse",
+                  "equation": "Impulse = F × t",
+                  "latex": "\\text{Impulse} = F \\times t",
+                  "variables": "Impulse = change in momentum (N·s), F = force (N), t = time (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-7-1-1",
+                  "title": "Momentum of a Car",
+                  "prompt": "A 1,200 kg car moves at 15 m/s. What is its momentum?",
+                  "steps": [
+                    "Use p = m × v.",
+                    "Multiply: 1,200 kg × 15 m/s = 18,000 kg·m/s."
+                  ],
+                  "answer": "18,000 kg·m/s"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-7-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which unit is used for momentum?",
+                  "choices": [
+                    "A) kg·m/s",
+                    "B) N",
+                    "C) J",
+                    "D) W"
+                  ],
+                  "answer": "A) kg·m/s",
+                  "solution": "Momentum is mass times velocity, so kg times m/s."
+                },
+                {
+                  "id": "pp-phys-standard-7-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why do airbags reduce injury in a crash?",
+                  "answer": "They increase the time of the stop, which lowers the force on the passenger.",
+                  "solution": "For the same change in momentum, a longer time gives a smaller force."
+                }
+              ]
+            },
+            {
+              "id": "sec-7-2",
+              "sectionNumber": "7.2",
+              "title": "Conservation of Momentum",
+              "pages": "108–115",
+              "keyFacts": [
+                "In a collision with no outside forces, total momentum before equals total momentum after.",
+                "In an elastic collision, objects bounce apart and kinetic energy is also conserved.",
+                "In an inelastic collision, objects may stick together and kinetic energy changes to heat or sound."
+              ],
+              "vocab": [
+                {
+                  "term": "Conservation of momentum",
+                  "definition": "The rule that total momentum stays the same when no outside force acts."
+                },
+                {
+                  "term": "Elastic collision",
+                  "definition": "A collision where objects bounce and kinetic energy is conserved."
+                },
+                {
+                  "term": "Inelastic collision",
+                  "definition": "A collision where objects stick or deform and kinetic energy is not conserved."
+                }
+              ],
+              "figureIds": [
+                "momentum-collision"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-7-2-momentum-in-a-perfectly-in",
+                  "name": "Momentum in a Perfectly Inelastic Collision",
+                  "equation": "m₁v₁ + m₂v₂ = (m₁ + m₂)v′",
+                  "latex": "m_1 v_1 + m_2 v_2 = (m_1 + m_2) v' ",
+                  "variables": "m = mass (kg), v = velocity (m/s), v′ = shared velocity after collision (m/s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-7-2-1",
+                  "title": "Carts That Stick Together",
+                  "prompt": "A 2 kg cart moving at 6 m/s hits a 4 kg cart at rest and they stick together. What is their shared speed?",
+                  "steps": [
+                    "Momentum before: 2 kg × 6 m/s + 4 kg × 0 = 12 kg·m/s.",
+                    "Total mass after: 2 + 4 = 6 kg.",
+                    "Divide: 12 ÷ 6 = 2 m/s."
+                  ],
+                  "answer": "2 m/s"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-7-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Two clay balls collide and stick together. What type of collision is this?",
+                  "choices": [
+                    "A) Elastic",
+                    "B) Inelastic",
+                    "C) Perfectly elastic",
+                    "D) No collision"
+                  ],
+                  "answer": "B) Inelastic",
+                  "solution": "Sticking together is an inelastic collision."
+                },
+                {
+                  "id": "pp-phys-standard-7-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A 1 kg cart at 4 m/s hits a 1 kg cart at rest and they stick. What is their final speed?",
+                  "answer": "2 m/s",
+                  "solution": "Total momentum = 4 kg·m/s; total mass = 2 kg; 4 ÷ 2 = 2 m/s."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "unitNumber": 3,
+      "title": "Heat, Waves & Light",
+      "summary": "Explain warmth, sound, and light as energy that moves from place to place.",
+      "chapters": [
+        {
+          "id": "ch-8",
+          "chapterNumber": 8,
+          "title": "Thermal Energy & Heat",
+          "pageRange": "116–131",
+          "sections": [
+            {
+              "id": "sec-8-1",
+              "sectionNumber": "8.1",
+              "title": "Temperature & Thermal Energy",
+              "pages": "116–123",
+              "keyFacts": [
+                "Temperature measures the average kinetic energy of the particles in a substance.",
+                "Thermal energy is the total kinetic energy of all the particles in an object.",
+                "Heat flows naturally from a hotter object to a cooler object until they reach the same temperature."
+              ],
+              "vocab": [
+                {
+                  "term": "Temperature",
+                  "definition": "A measure of the average kinetic energy of particles."
+                },
+                {
+                  "term": "Thermal energy",
+                  "definition": "The total kinetic energy of all particles in a substance."
+                },
+                {
+                  "term": "Heat",
+                  "definition": "Energy that moves from a hotter object to a cooler object."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-8-1-heat-gained-or-lost",
+                  "name": "Heat Gained or Lost",
+                  "equation": "Q = m × c × ΔT",
+                  "latex": "Q = m c \\Delta T",
+                  "variables": "Q = heat (J), m = mass (kg), c = specific heat (J/kg·°C), ΔT = temperature change (°C)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-8-1-1",
+                  "title": "Heat Water",
+                  "prompt": "How much heat is needed to warm 2 kg of water by 10°C? Use c = 4,200 J/kg·°C.",
+                  "steps": [
+                    "Use Q = m × c × ΔT.",
+                    "Multiply: 2 × 4,200 × 10 = 84,000 J."
+                  ],
+                  "answer": "84,000 J"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-8-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which way does heat flow between a hot mug and cool air?",
+                  "choices": [
+                    "A) From air to mug",
+                    "B) From mug to air",
+                    "C) Both directions equally",
+                    "D) It does not flow"
+                  ],
+                  "answer": "B) From mug to air",
+                  "solution": "Heat always moves from hotter to cooler objects."
+                },
+                {
+                  "id": "pp-phys-standard-8-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What happens to particle motion when a substance gets hotter?",
+                  "answer": "Particles move faster on average.",
+                  "solution": "Temperature is the average kinetic energy of particles."
+                }
+              ]
+            },
+            {
+              "id": "sec-8-2",
+              "sectionNumber": "8.2",
+              "title": "Heat Transfer & Changes of State",
+              "pages": "124–131",
+              "keyFacts": [
+                "Conduction moves heat through direct contact between particles.",
+                "Convection moves heat by the flow of a liquid or gas, and radiation moves heat by electromagnetic waves.",
+                "Melting and boiling take in energy without changing temperature until the change of state is complete."
+              ],
+              "vocab": [
+                {
+                  "term": "Conduction",
+                  "definition": "Heat transfer by direct contact between particles."
+                },
+                {
+                  "term": "Convection",
+                  "definition": "Heat transfer by the movement of a liquid or gas."
+                },
+                {
+                  "term": "Radiation",
+                  "definition": "Heat transfer by waves that can travel through empty space."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-8-2-heat-of-fusion",
+                  "name": "Heat of Fusion",
+                  "equation": "Q = m × L_f",
+                  "latex": "Q = m \\times L_f",
+                  "variables": "Q = heat to melt (J), m = mass (kg), L_f = heat of fusion (J/kg)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-8-2-1",
+                  "title": "Melt Ice",
+                  "prompt": "How much heat melts 0.5 kg of ice at 0°C? Use L_f = 334,000 J/kg.",
+                  "steps": [
+                    "Use Q = m × L_f.",
+                    "Multiply: 0.5 kg × 334,000 J/kg = 167,000 J."
+                  ],
+                  "answer": "167,000 J"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-8-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "How does the Sun warm Earth through empty space?",
+                  "choices": [
+                    "A) Conduction",
+                    "B) Convection",
+                    "C) Radiation",
+                    "D) Melting"
+                  ],
+                  "answer": "C) Radiation",
+                  "solution": "Radiation can travel through empty space as waves."
+                },
+                {
+                  "id": "pp-phys-standard-8-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does water stay at 100°C while it boils?",
+                  "answer": "The added energy goes into changing liquid to gas instead of raising temperature.",
+                  "solution": "Energy during a change of state breaks attractions between particles."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-9",
+          "chapterNumber": 9,
+          "title": "Waves & Wave Properties",
+          "pageRange": "132–147",
+          "sections": [
+            {
+              "id": "sec-9-1",
+              "sectionNumber": "9.1",
+              "title": "What Is a Wave?",
+              "pages": "132–139",
+              "keyFacts": [
+                "A wave carries energy from place to place without carrying the medium along with it.",
+                "In a transverse wave, particles move back and forth across the direction of the wave.",
+                "Wavelength is the distance between two matching points on a wave, and amplitude is its height from the rest line."
+              ],
+              "vocab": [
+                {
+                  "term": "Wave",
+                  "definition": "A disturbance that carries energy through space or matter."
+                },
+                {
+                  "term": "Medium",
+                  "definition": "The material a wave travels through."
+                },
+                {
+                  "term": "Transverse wave",
+                  "definition": "A wave where particles move across the direction the wave travels."
+                }
+              ],
+              "figureIds": [
+                "transverse-wave"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-9-1-wave-speed",
+                  "name": "Wave Speed",
+                  "equation": "v = f × λ",
+                  "latex": "v = f \\lambda",
+                  "variables": "v = wave speed (m/s), f = frequency (Hz), λ = wavelength (m)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-9-1-1",
+                  "title": "Wave Speed",
+                  "prompt": "A wave has a frequency of 2 Hz and a wavelength of 3 m. What is its speed?",
+                  "steps": [
+                    "Use v = f × λ.",
+                    "Multiply: 2 Hz × 3 m = 6 m/s."
+                  ],
+                  "answer": "6 m/s"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-9-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does a wave carry from one place to another?",
+                  "choices": [
+                    "A) Matter",
+                    "B) Energy",
+                    "C) Weight",
+                    "D) Charge only"
+                  ],
+                  "answer": "B) Energy",
+                  "solution": "Waves transfer energy, not the medium itself."
+                },
+                {
+                  "id": "pp-phys-standard-9-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A wave has a frequency of 5 Hz and a wavelength of 2 m. Find its speed.",
+                  "answer": "10 m/s",
+                  "solution": "v = f × λ = 5 × 2 = 10 m/s."
+                }
+              ]
+            },
+            {
+              "id": "sec-9-2",
+              "sectionNumber": "9.2",
+              "title": "Wave Behaviors",
+              "pages": "140–147",
+              "keyFacts": [
+                "Reflection happens when a wave bounces off a surface.",
+                "Refraction happens when a wave bends as it enters a new medium and changes speed.",
+                "Diffraction happens when a wave spreads out after passing an edge or an opening."
+              ],
+              "vocab": [
+                {
+                  "term": "Reflection",
+                  "definition": "The bouncing of a wave off a surface."
+                },
+                {
+                  "term": "Refraction",
+                  "definition": "The bending of a wave when its speed changes in a new medium."
+                },
+                {
+                  "term": "Diffraction",
+                  "definition": "The spreading of a wave around an edge or through a gap."
+                }
+              ],
+              "figureIds": [
+                "transverse-wave"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-9-2-frequency-and-period",
+                  "name": "Frequency and Period",
+                  "equation": "f = 1 ÷ T",
+                  "latex": "f = \\dfrac{1}{T}",
+                  "variables": "f = frequency (Hz), T = period (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-9-2-1",
+                  "title": "Find Frequency",
+                  "prompt": "A wave repeats every 0.5 s. What is its frequency?",
+                  "steps": [
+                    "Use f = 1 ÷ T.",
+                    "Divide: 1 ÷ 0.5 s = 2 Hz."
+                  ],
+                  "answer": "2 Hz"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-9-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Sound bending around a doorway is an example of what?",
+                  "choices": [
+                    "A) Reflection",
+                    "B) Diffraction",
+                    "C) Absorption",
+                    "D) Melting"
+                  ],
+                  "answer": "B) Diffraction",
+                  "solution": "Waves spread out around edges and through openings."
+                },
+                {
+                  "id": "pp-phys-standard-9-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A wave has a period of 0.25 s. What is its frequency?",
+                  "answer": "4 Hz",
+                  "solution": "f = 1 ÷ 0.25 = 4 Hz."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-10",
+          "chapterNumber": 10,
+          "title": "Sound",
+          "pageRange": "148–163",
+          "sections": [
+            {
+              "id": "sec-10-1",
+              "sectionNumber": "10.1",
+              "title": "Sound Waves & Speed",
+              "pages": "148–155",
+              "keyFacts": [
+                "Sound is a vibration that travels as a longitudinal wave through a medium.",
+                "Sound needs a medium, so it cannot travel through the vacuum of space.",
+                "Pitch depends on frequency and loudness depends on amplitude."
+              ],
+              "vocab": [
+                {
+                  "term": "Sound wave",
+                  "definition": "A longitudinal wave caused by vibrating matter."
+                },
+                {
+                  "term": "Pitch",
+                  "definition": "How high or low a sound is; it depends on frequency."
+                },
+                {
+                  "term": "Loudness",
+                  "definition": "How strong a sound seems; it depends on amplitude."
+                }
+              ],
+              "figureIds": [
+                "transverse-wave"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-10-1-wave-speed",
+                  "name": "Wave Speed",
+                  "equation": "v = f × λ",
+                  "latex": "v = f \\lambda",
+                  "variables": "v = sound speed (m/s), f = frequency (Hz), λ = wavelength (m)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-10-1-1",
+                  "title": "Wavelength of a Tone",
+                  "prompt": "A 440 Hz tone travels at 343 m/s. What is its wavelength?",
+                  "steps": [
+                    "Rearrange v = f × λ to λ = v ÷ f.",
+                    "Divide: 343 m/s ÷ 440 Hz ≈ 0.78 m."
+                  ],
+                  "answer": "About 0.78 m"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-10-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Can sound travel through empty space?",
+                  "choices": [
+                    "A) Yes, very fast",
+                    "B) Yes, slowly",
+                    "C) No, it needs a medium",
+                    "D) Only at night"
+                  ],
+                  "answer": "C) No, it needs a medium",
+                  "solution": "Sound is a vibration of matter, so it needs particles to pass through."
+                },
+                {
+                  "id": "pp-phys-standard-10-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does sound travel faster in steel than in air?",
+                  "answer": "Particles in steel are closer together and pass vibrations along faster.",
+                  "solution": "Tighter bonds transfer vibrations more quickly."
+                }
+              ]
+            },
+            {
+              "id": "sec-10-2",
+              "sectionNumber": "10.2",
+              "title": "Echoes, Resonance & Hearing",
+              "pages": "156–163",
+              "keyFacts": [
+                "An echo is a sound wave that reflects from a surface and returns to your ear.",
+                "Resonance happens when an object vibrates strongly because it matches the frequency of a driving wave.",
+                "Loudness is measured in decibels, and long exposure above about 85 dB can damage hearing."
+              ],
+              "vocab": [
+                {
+                  "term": "Echo",
+                  "definition": "A reflected sound wave heard again after it bounces back."
+                },
+                {
+                  "term": "Resonance",
+                  "definition": "A strong vibration that occurs when a wave matches an object's natural frequency."
+                },
+                {
+                  "term": "Decibel",
+                  "definition": "The unit used to measure sound loudness."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-10-2-echo-distance",
+                  "name": "Echo Distance",
+                  "equation": "d = (v × t) ÷ 2",
+                  "latex": "d = \\dfrac{v \\times t}{2}",
+                  "variables": "d = distance to surface (m), v = sound speed (m/s), t = round-trip time (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-10-2-1",
+                  "title": "Distance to a Cliff",
+                  "prompt": "A shout echoes back after 0.5 s. Sound travels at 340 m/s. How far is the cliff?",
+                  "steps": [
+                    "Find the round-trip distance: 340 m/s × 0.5 s = 170 m.",
+                    "Divide by 2 for one way: 170 ÷ 2 = 85 m."
+                  ],
+                  "answer": "85 m"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-10-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which unit measures sound loudness?",
+                  "choices": [
+                    "A) Hertz",
+                    "B) Decibel",
+                    "C) Joule",
+                    "D) Volt"
+                  ],
+                  "answer": "B) Decibel",
+                  "solution": "Loudness is measured in decibels (dB)."
+                },
+                {
+                  "id": "pp-phys-standard-10-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A sound reflects from a wall and returns in 0.6 s. With v = 340 m/s, how far is the wall?",
+                  "answer": "102 m",
+                  "solution": "d = (340 × 0.6) ÷ 2 = 204 ÷ 2 = 102 m."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-11",
+          "chapterNumber": 11,
+          "title": "Light & the Electromagnetic Spectrum",
+          "pageRange": "164–179",
+          "sections": [
+            {
+              "id": "sec-11-1",
+              "sectionNumber": "11.1",
+              "title": "Light, Reflection & Refraction",
+              "pages": "164–171",
+              "keyFacts": [
+                "Light is an electromagnetic wave that travels in straight lines through a uniform material.",
+                "Reflection follows the rule that the angle of incidence equals the angle of reflection.",
+                "Refraction happens when light enters a new material, changes speed, and bends."
+              ],
+              "vocab": [
+                {
+                  "term": "Reflection",
+                  "definition": "The bouncing of light off a surface."
+                },
+                {
+                  "term": "Refraction",
+                  "definition": "The bending of light when it changes speed in a new material."
+                },
+                {
+                  "term": "Electromagnetic wave",
+                  "definition": "A wave made of vibrating electric and magnetic fields."
+                }
+              ],
+              "figureIds": [
+                "refraction-lens"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-11-1-index-of-refraction",
+                  "name": "Index of Refraction",
+                  "equation": "n = c ÷ v",
+                  "latex": "n = \\dfrac{c}{v}",
+                  "variables": "n = index of refraction, c = speed of light in vacuum (3 × 10⁸ m/s), v = speed in material (m/s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-11-1-1",
+                  "title": "Index of Refraction of Glass",
+                  "prompt": "Light travels at 2 × 10⁸ m/s in glass. What is the index of refraction?",
+                  "steps": [
+                    "Use n = c ÷ v.",
+                    "Divide: (3 × 10⁸) ÷ (2 × 10⁸) = 1.5."
+                  ],
+                  "answer": "1.5"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-11-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "A straw looks bent in a glass of water because of what?",
+                  "choices": [
+                    "A) Reflection",
+                    "B) Refraction",
+                    "C) Conduction",
+                    "D) Diffraction"
+                  ],
+                  "answer": "B) Refraction",
+                  "solution": "Light bends as it moves between water and air."
+                },
+                {
+                  "id": "pp-phys-standard-11-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does a diamond sparkle so much?",
+                  "answer": "It bends and reflects light many times inside, sending it out in many directions.",
+                  "solution": "A high index of refraction causes strong bending and internal reflection."
+                }
+              ]
+            },
+            {
+              "id": "sec-11-2",
+              "sectionNumber": "11.2",
+              "title": "Electromagnetic Spectrum & Color",
+              "pages": "172–179",
+              "keyFacts": [
+                "The electromagnetic spectrum lists waves from long-wavelength radio waves to short-wavelength gamma rays.",
+                "Visible light sits between infrared and ultraviolet, and red has the longest visible wavelength.",
+                "An object looks red because it reflects red light and absorbs most other colors."
+              ],
+              "vocab": [
+                {
+                  "term": "Electromagnetic spectrum",
+                  "definition": "The full range of electromagnetic waves arranged by wavelength and frequency."
+                },
+                {
+                  "term": "Wavelength",
+                  "definition": "The distance between two matching points on a wave."
+                },
+                {
+                  "term": "Visible light",
+                  "definition": "The small range of electromagnetic waves that human eyes can see."
+                }
+              ],
+              "figureIds": [
+                "refraction-lens"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-11-2-wave-speed",
+                  "name": "Wave Speed",
+                  "equation": "v = f × λ",
+                  "latex": "v = f \\lambda",
+                  "variables": "v = speed (m/s), f = frequency (Hz), λ = wavelength (m)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-11-2-1",
+                  "title": "Frequency of Red Light",
+                  "prompt": "Red light has a wavelength of 6 × 10⁻⁷ m. What is its frequency? Use c = 3 × 10⁸ m/s.",
+                  "steps": [
+                    "Rearrange v = f × λ to f = v ÷ λ.",
+                    "Divide: (3 × 10⁸) ÷ (6 × 10⁻⁷) = 5 × 10¹⁴ Hz."
+                  ],
+                  "answer": "5 × 10¹⁴ Hz"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-11-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which color of visible light has the longest wavelength?",
+                  "choices": [
+                    "A) Violet",
+                    "B) Blue",
+                    "C) Green",
+                    "D) Red"
+                  ],
+                  "answer": "D) Red",
+                  "solution": "Red sits at the long-wavelength end of visible light."
+                },
+                {
+                  "id": "pp-phys-standard-11-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does a leaf look green in white light?",
+                  "answer": "It reflects green light and absorbs most other colors.",
+                  "solution": "The color you see is the light reflected to your eyes."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "unitNumber": 4,
+      "title": "Electricity, Magnetism & Modern Physics",
+      "summary": "Charge, circuits, and magnets come together to power everyday machines and reveal the atom.",
+      "chapters": [
+        {
+          "id": "ch-12",
+          "chapterNumber": 12,
+          "title": "Static Electricity",
+          "pageRange": "180–195",
+          "sections": [
+            {
+              "id": "sec-12-1",
+              "sectionNumber": "12.1",
+              "title": "Electric Charge & Forces",
+              "pages": "180–187",
+              "keyFacts": [
+                "There are two kinds of electric charge, positive and negative, and like charges repel while opposite charges attract.",
+                "Static electricity is a buildup of charge that moved by friction or contact and is not flowing.",
+                "An electric field is the space around a charge where another charge feels an electric force."
+              ],
+              "vocab": [
+                {
+                  "term": "Electric charge",
+                  "definition": "A property of matter that comes in positive and negative types and creates electric forces."
+                },
+                {
+                  "term": "Static electricity",
+                  "definition": "A buildup of electric charge on an object."
+                },
+                {
+                  "term": "Electric field",
+                  "definition": "The region around a charge where another charge feels a force."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-12-1-coulomb-s-law",
+                  "name": "Coulomb's Law",
+                  "equation": "F = k × q₁ × q₂ ÷ d²",
+                  "latex": "F = \\dfrac{k q_1 q_2}{d^2}",
+                  "variables": "F = force (N), k = 9 × 10⁹ N·m²/C², q = charge (C), d = distance (m)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-12-1-1",
+                  "title": "Force Between Two Charges",
+                  "prompt": "Two 1 × 10⁻⁶ C charges are 0.1 m apart. What is the electric force between them?",
+                  "steps": [
+                    "Use F = k × q₁ × q₂ ÷ d².",
+                    "Substitute: (9 × 10⁹) × (1 × 10⁻⁶) × (1 × 10⁻⁶) ÷ (0.1)² = 0.9 N."
+                  ],
+                  "answer": "0.9 N"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-12-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Two inflated balloons with the same charge do what?",
+                  "choices": [
+                    "A) Attract",
+                    "B) Repel",
+                    "C) Melt",
+                    "D) Do nothing"
+                  ],
+                  "answer": "B) Repel",
+                  "solution": "Like charges repel each other."
+                },
+                {
+                  "id": "pp-phys-standard-12-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "What happens to the electric force if the distance between two charges doubles?",
+                  "answer": "The force becomes one quarter as strong.",
+                  "solution": "Force follows 1 ÷ d²; doubling d gives 1 ÷ 4 of the force."
+                }
+              ]
+            },
+            {
+              "id": "sec-12-2",
+              "sectionNumber": "12.2",
+              "title": "Charging & Electric Fields",
+              "pages": "188–195",
+              "keyFacts": [
+                "A conductor lets electric charge move through it easily, while an insulator holds charge in place.",
+                "Charging by induction charges an object without direct contact by rearranging its charges.",
+                "Grounding lets extra charge flow into Earth so an object becomes neutral again."
+              ],
+              "vocab": [
+                {
+                  "term": "Conductor",
+                  "definition": "A material that lets electric charge move through it easily."
+                },
+                {
+                  "term": "Insulator",
+                  "definition": "A material that does not let electric charge move easily."
+                },
+                {
+                  "term": "Grounding",
+                  "definition": "Connecting an object to Earth to remove extra charge."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-phys-12-2-electric-force",
+                  "name": "Electric Force",
+                  "equation": "F = q × E",
+                  "latex": "F = q \\times E",
+                  "variables": "F = force (N), q = charge (C), E = electric field (N/C)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-12-2-1",
+                  "title": "Force on a Charge in a Field",
+                  "prompt": "A 2 × 10⁻⁶ C charge sits in a 500 N/C electric field. What force acts on it?",
+                  "steps": [
+                    "Use F = q × E.",
+                    "Multiply: (2 × 10⁻⁶) × 500 = 0.001 N."
+                  ],
+                  "answer": "0.001 N"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-12-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which material lets charge move easily?",
+                  "choices": [
+                    "A) Rubber",
+                    "B) Glass",
+                    "C) Copper",
+                    "D) Plastic"
+                  ],
+                  "answer": "C) Copper",
+                  "solution": "Metals such as copper are good conductors."
+                },
+                {
+                  "id": "pp-phys-standard-12-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does a charged comb attract small paper bits?",
+                  "answer": "The comb's electric field pulls on the charges inside the paper bits.",
+                  "solution": "A charged object creates an electric field that pushes or pulls nearby charges."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-13",
+          "chapterNumber": 13,
+          "title": "Simple Electric Circuits (Ohm's Law)",
+          "pageRange": "196–211",
+          "sections": [
+            {
+              "id": "sec-13-1",
+              "sectionNumber": "13.1",
+              "title": "Current, Voltage & Resistance",
+              "pages": "196–203",
+              "keyFacts": [
+                "Electric current is the flow of electric charge and is measured in amperes.",
+                "Voltage is the energy per charge that pushes current through a circuit.",
+                "Resistance is how strongly a material opposes current and is measured in ohms."
+              ],
+              "vocab": [
+                {
+                  "term": "Electric current",
+                  "definition": "The flow of electric charge, measured in amperes."
+                },
+                {
+                  "term": "Voltage",
+                  "definition": "The energy per unit charge that drives current, measured in volts."
+                },
+                {
+                  "term": "Resistance",
+                  "definition": "The opposition to current flow, measured in ohms."
+                }
+              ],
+              "figureIds": [
+                "circuit-series-parallel"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-13-1-ohm-s-law",
+                  "name": "Ohm's Law",
+                  "equation": "V = I × R",
+                  "latex": "V = I \\times R",
+                  "variables": "V = voltage (V), I = current (A), R = resistance (Ω)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-13-1-1",
+                  "title": "Voltage Across a Resistor",
+                  "prompt": "A 2 A current passes through a 6 Ω resistor. What voltage is across it?",
+                  "steps": [
+                    "Use V = I × R.",
+                    "Multiply: 2 A × 6 Ω = 12 V."
+                  ],
+                  "answer": "12 V"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-13-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What is the unit of resistance?",
+                  "choices": [
+                    "A) Volt",
+                    "B) Ampere",
+                    "C) Ohm",
+                    "D) Watt"
+                  ],
+                  "answer": "C) Ohm",
+                  "solution": "Resistance is measured in ohms (Ω)."
+                },
+                {
+                  "id": "pp-phys-standard-13-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A 12 V battery is connected to a 4 Ω resistor. What current flows?",
+                  "answer": "3 A",
+                  "solution": "I = V ÷ R = 12 V ÷ 4 Ω = 3 A."
+                }
+              ]
+            },
+            {
+              "id": "sec-13-2",
+              "sectionNumber": "13.2",
+              "title": "Series & Parallel Circuits",
+              "pages": "204–211",
+              "keyFacts": [
+                "A series circuit has one path, so the same current flows through every part and resistances add.",
+                "A parallel circuit has branches, so each branch gets the same voltage and the currents add.",
+                "Electric power equals voltage times current and is measured in watts."
+              ],
+              "vocab": [
+                {
+                  "term": "Series circuit",
+                  "definition": "A circuit with one path for current."
+                },
+                {
+                  "term": "Parallel circuit",
+                  "definition": "A circuit with more than one branch for current."
+                },
+                {
+                  "term": "Electric power",
+                  "definition": "The rate at which a circuit uses or delivers electrical energy."
+                }
+              ],
+              "figureIds": [
+                "circuit-series-parallel"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-13-2-electric-power",
+                  "name": "Electric Power",
+                  "equation": "P = V × I",
+                  "latex": "P = V \\times I",
+                  "variables": "P = power (W), V = voltage (V), I = current (A)"
+                },
+                {
+                  "id": "form-phys-13-2-series-resistance",
+                  "name": "Series Resistance",
+                  "equation": "R_eq = R₁ + R₂",
+                  "latex": "R_{\\text{eq}} = R_1 + R_2",
+                  "variables": "R_eq = total resistance (Ω), R₁ and R₂ = branch resistances (Ω)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-13-2-1",
+                  "title": "Bulb Power and Series Resistance",
+                  "prompt": "A bulb uses 12 V and 2 A. What is its power? Two 2 Ω and 3 Ω resistors sit in series; what is the total resistance?",
+                  "steps": [
+                    "Power: P = V × I = 12 V × 2 A = 24 W.",
+                    "Series resistance: R_eq = 2 Ω + 3 Ω = 5 Ω."
+                  ],
+                  "answer": "24 W and 5 Ω"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-13-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "If one bulb goes out in a simple series string, what happens?",
+                  "choices": [
+                    "A) Others stay on",
+                    "B) All go out",
+                    "C) They get brighter",
+                    "D) Nothing changes"
+                  ],
+                  "answer": "B) All go out",
+                  "solution": "A series circuit has only one path, so the current stops everywhere."
+                },
+                {
+                  "id": "pp-phys-standard-13-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A 6 V battery drives 0.5 A through a lamp. What is the lamp's power?",
+                  "answer": "3 W",
+                  "solution": "P = V × I = 6 × 0.5 = 3 W."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-14",
+          "chapterNumber": 14,
+          "title": "Magnetism & Intro to Modern/Nuclear Physics",
+          "pageRange": "212–227",
+          "sections": [
+            {
+              "id": "sec-14-1",
+              "sectionNumber": "14.1",
+              "title": "Magnetism & Electromagnetism",
+              "pages": "212–219",
+              "keyFacts": [
+                "A magnetic field is the space around a magnet where magnetic forces act, and like poles repel while opposite poles attract.",
+                "An electric current creates a magnetic field, which makes an electromagnet that can be switched on and off.",
+                "Electromagnetic induction happens when a changing magnetic field produces an electric current in a wire."
+              ],
+              "vocab": [
+                {
+                  "term": "Magnetic field",
+                  "definition": "The region around a magnet or current where magnetic forces act."
+                },
+                {
+                  "term": "Electromagnet",
+                  "definition": "A coil of wire that becomes a magnet when current flows through it."
+                },
+                {
+                  "term": "Electromagnetic induction",
+                  "definition": "Making a current appear by changing the magnetic field through a wire."
+                }
+              ],
+              "figureIds": [
+                "electromagnetic-induction"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-14-1-force-on-a-current-carryin",
+                  "name": "Force on a Current-Carrying Wire",
+                  "equation": "F = B × I × L",
+                  "latex": "F = B I L",
+                  "variables": "F = force (N), B = magnetic field (T), I = current (A), L = wire length (m)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-14-1-1",
+                  "title": "Force on a Wire",
+                  "prompt": "A 2 m wire carries 4 A across a 0.5 T magnetic field. What force does it feel?",
+                  "steps": [
+                    "Use F = B × I × L.",
+                    "Multiply: 0.5 T × 4 A × 2 m = 4 N."
+                  ],
+                  "answer": "4 N"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-14-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "How can you make an electromagnet stronger?",
+                  "choices": [
+                    "A) Use fewer coils",
+                    "B) Increase the current",
+                    "C) Remove the iron core",
+                    "D) Turn it sideways"
+                  ],
+                  "answer": "B) Increase the current",
+                  "solution": "More current creates a stronger magnetic field."
+                },
+                {
+                  "id": "pp-phys-standard-14-1-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A magnet is pushed quickly into a coil of wire. What happens?",
+                  "answer": "A current is induced in the coil.",
+                  "solution": "A changing magnetic field through the coil produces a current."
+                }
+              ]
+            },
+            {
+              "id": "sec-14-2",
+              "sectionNumber": "14.2",
+              "title": "Intro to Modern & Nuclear Physics",
+              "pages": "220–227",
+              "keyFacts": [
+                "An atom has a tiny dense nucleus of protons and neutrons with electrons moving around it.",
+                "Isotopes are atoms of the same element with different numbers of neutrons.",
+                "Radioactive atoms decay over time, and half-life is the time for half of a sample to decay.",
+                "Mass can change into energy according to E = mc²."
+              ],
+              "vocab": [
+                {
+                  "term": "Atom",
+                  "definition": "The smallest unit of an element, made of a nucleus and electrons."
+                },
+                {
+                  "term": "Isotope",
+                  "definition": "A form of an element with the same protons but a different number of neutrons."
+                },
+                {
+                  "term": "Half-life",
+                  "definition": "The time it takes for half of a radioactive sample to decay."
+                }
+              ],
+              "figureIds": [
+                "half-life-decay"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-14-2-mass-energy-equivalence",
+                  "name": "Mass–Energy Equivalence",
+                  "equation": "E = m × c²",
+                  "latex": "E = m c^2",
+                  "variables": "E = energy (J), m = mass (kg), c = speed of light (3 × 10⁸ m/s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-standard-14-2-1",
+                  "title": "Energy From Mass",
+                  "prompt": "How much energy comes from converting 0.001 kg of mass completely to energy?",
+                  "steps": [
+                    "Use E = m × c².",
+                    "Substitute: 0.001 kg × (3 × 10⁸ m/s)² = 9 × 10¹³ J."
+                  ],
+                  "answer": "9 × 10¹³ J"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-standard-14-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "Which particle in the nucleus has a positive charge?",
+                  "choices": [
+                    "A) Electron",
+                    "B) Neutron",
+                    "C) Proton",
+                    "D) Photon"
+                  ],
+                  "answer": "C) Proton",
+                  "solution": "Protons are positive, neutrons are neutral, and electrons are negative."
+                },
+                {
+                  "id": "pp-phys-standard-14-2-2",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "A sample has a half-life of 10 days. What fraction remains after 30 days?",
+                  "answer": "One eighth (12.5%)",
+                  "solution": "30 days is three half-lives, so (1/2)³ = 1/8 remains."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

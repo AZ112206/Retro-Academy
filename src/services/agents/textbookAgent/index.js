@@ -205,7 +205,7 @@ async function generateLlmQuestions({ query, section, count, subject, textbook, 
   try {
     raw = await generateRaw({
       system: questionsSystemPrompt(),
-      prompt: buildQuestionsPrompt({ query, section, count, subject }),
+      prompt: buildQuestionsPrompt({ query, section, count, subject, textbook }),
       temperature: 0.3,
       json: true,
       timeoutMs: QUESTION_TIMEOUT_MS,

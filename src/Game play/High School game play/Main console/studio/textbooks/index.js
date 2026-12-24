@@ -3,25 +3,31 @@
 // subjects (biology, chemistry, history, math, ...) plug in by adding a folder
 // and one registry entry. Pure helpers here are shared by the reader UI and tests.
 
-import physicsTextbook from './science/physics/textbook.json' with { type: 'json' };
+import physicsStandard from './science/physics/standard/textbook.json' with { type: 'json' };
+import physicsHonors from './science/physics/honors/textbook.json' with { type: 'json' };
+import physicsAdvanced from './science/physics/advanced/textbook.json' with { type: 'json' };
 import {
   FIGURES as physicsFigures,
   renderFigure as renderPhysicsFigure
 } from './science/physics/figures.js';
 import { subjectKeyFromCourse } from '../courseModel.js';
 
+const physicsCourse = (courseId, textbook) => ({
+  subject: 'physics',
+  courseId,
+  label: textbook.title,
+  shortLabel: textbook.shortTitle,
+  textbook,
+  figures: physicsFigures,
+  renderFigure: renderPhysicsFigure
+});
+
 // subject -> courseId -> course entry
 export const TEXTBOOK_REGISTRY = {
   physics: {
-    'physics-honors': {
-      subject: 'physics',
-      courseId: 'physics-honors',
-      label: physicsTextbook.title,
-      shortLabel: physicsTextbook.shortTitle,
-      textbook: physicsTextbook,
-      figures: physicsFigures,
-      renderFigure: renderPhysicsFigure
-    }
+    'physics-standard': physicsCourse('physics-standard', physicsStandard),
+    'physics-honors': physicsCourse('physics-honors', physicsHonors),
+    'physics-advanced': physicsCourse('physics-advanced', physicsAdvanced)
   }
 };
 
@@ -129,6 +135,8 @@ function sectionSearchText(course, { unit, chapter, section }) {
       formula.id, formula.name, formula.equation, formula.latex, formula.variables
     ])),
     ...((section.vocab || []).flatMap((entry) => [entry.term, entry.definition])),
+    ...((section.workedExamples || []).flatMap((example) => [example.title, example.prompt, example.answer])),
+    ...((section.practiceProblems || []).flatMap((problem) => [problem.prompt, problem.answer])),
     ...(section.figureIds || []),
     figureText
   ].join(' ').toLowerCase();
