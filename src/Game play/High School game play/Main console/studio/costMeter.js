@@ -366,6 +366,51 @@ export function estimateCategory({ toolKey, spec = {}, budget = 500, students = 
 }
 
 /**
+ * VOCAB LISTS — live paper & waste telemetry from the paginated page stack.
+ * Same metric shape as every other Studio tool: pages, copies, paper/toner,
+ * total cost, budget after, waste ladder + overBudget flag. The teacher key
+ * is one extra full copy of the packet; SCRAP PAPER is already counted in
+ * `pages` by the vocab paginator (it is reported here for the readout).
+ */
+export function estimateVocabPrint({
+  pages = 1,
+  students = STUDENTS_DEFAULT,
+  teacherKey = false,
+  scrapPaper = false,
+  items = 0,
+  budget = 500
+} = {}) {
+  const safePages = Math.max(1, Math.ceil(Number(pages) || 1));
+  const rosterCopies = Math.max(1, Math.round(Number(students) || STUDENTS_DEFAULT));
+  const teacherKeyCopy = teacherKey ? 1 : 0;
+  const copies = rosterCopies + teacherKeyCopy;
+  const totalSheets = safePages * copies;
+  const paperCost = roundCents(totalSheets * SHEET);
+  const tonerCost = roundCents(totalSheets * TONER_PER_PAGE_COPY);
+  const totalCost = roundCents(paperCost + tonerCost);
+  return {
+    toolKey: 'vocab',
+    items: Math.max(0, Number(items) || 0),
+    pages: safePages,
+    copies,
+    rosterCopies,
+    teacherKeyCopy,
+    scrapPaper: Boolean(scrapPaper),
+    scrapPages: scrapPaper ? 1 : 0,
+    totalSheets,
+    paperCost,
+    tonerCost,
+    totalCost,
+    budgetAfter: roundCents(Math.max(0, budget - totalCost)),
+    waste: wasteFor(totalCost),
+    overBudget: budget - totalCost < 0,
+    paperWaste: 0,
+    blankPageCount: 0,
+    copyChargeNote: teacherKeyCopy ? 'TEACHER KEY = +1 FULL COPY' : null
+  };
+}
+
+/**
  * Which staff email should fire for this category on push/save?
  * Waste + busted budget outrank the quiz-blueprint triggers.
  */

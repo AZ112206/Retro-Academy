@@ -32,6 +32,7 @@ import PaperSheetHeader from './paperSheet.jsx';
 import { paperSheetStyles } from './paperSheetStyles.js';
 import { extraTypesFor, findExtraType } from './subjectTypes';
 import TextbookView from './textbooks/TextbookView.jsx';
+import VocabListsStudio from './VocabListsStudio.jsx';
 import { MathText } from './MathFormula.jsx';
 
 // Controls only ride along; a preset still owns the shape/kind knobs.
@@ -101,6 +102,16 @@ const TOOLS = {
       { id: 'chaos', label: 'PURE MEME / CHAOS SLIDES', specPatch: { slideCount: 15, propStyle: 'chaos', textAllowed: 'none', transitionChaos: 'neon', printHandout: true } }
     ]
   },
+  vocab: {
+    box: '[ENG]',
+    icon: 'doc',
+    label: 'VOCAB LISTS',
+    sub: 'ENGLISH EXCLUSIVE · Weekly Vocab Books · Packets · Quizzes',
+    kind: 'vocab',
+    specTool: false,
+    pushDefaultCategory: null,
+    presets: []
+  },
   textbook: {
     box: '[TXT]',
     icon: 'textbook',
@@ -113,7 +124,7 @@ const TOOLS = {
   }
 };
 
-const TOOL_ORDER = ['handout', 'quiz', 'hw', 'slides', 'textbook'];
+const TOOL_ORDER = ['handout', 'quiz', 'hw', 'slides', 'vocab', 'textbook'];
 
 // Subjects that get a real lab bench (and therefore the LAB SHEET archetype).
 // QUIZ/TEST tool — PAPER KIND selector (coarse level above the presets).
@@ -172,6 +183,7 @@ export default function StudioTab({
   // Steam-sim tone controls (quiz difficulty / open-note shaping).
   const [controls, setControls] = useState(DEFAULT_CONTROLS);
   const [textbookTarget, setTextbookTarget] = useState(null); // saved textbook figure → open its section
+  const [vocabOpenDoc, setVocabOpenDoc] = useState(null); // saved vocab list opened from the library
   // Quiz/Test keeps the shared granular exam spec...
   const [spec, setSpec] = useState(SPEC_DEFAULTS);
   const [specCaches, setSpecCaches] = useState({}); // { [toolKey]: { mc:[...], ... } } AI item texts
@@ -621,6 +633,11 @@ export default function StudioTab({
   };
 
   const openLibraryItem = (item) => {
+    if (item?.toolKey === 'vocab') {
+      setVocabOpenDoc(item);
+      setView('vocab');
+      return;
+    }
     if (item?.toolKey === 'textbook') {
       // Saved textbook figures/formulas reopen the reader on their source section.
       setTextbookTarget({ ...(item.textbookRef || {}) });
@@ -638,6 +655,7 @@ export default function StudioTab({
   const activeTool = TOOLS[view];
   const isHandoutView = activeTool?.kind === 'handout';
   const isTextbookView = activeTool?.kind === 'textbook';
+  const isVocabView = activeTool?.kind === 'vocab';
   const prepItems = toolsIsQuiz(view)
     ? countItems(spec)
     : view === 'hw'
@@ -647,7 +665,7 @@ export default function StudioTab({
         : 0;
 
   return (
-    <div className="no-scrollbar" style={(isHandoutView || isTextbookView) ? styles.tabLocked : styles.tab}>
+    <div className="no-scrollbar" style={(isHandoutView || isTextbookView || isVocabView) ? styles.tabLocked : styles.tab}>
       {/* Top bar */}
       {isHandoutView ? (
         <div style={styles.handoutHeader}>
@@ -681,7 +699,7 @@ export default function StudioTab({
             <span style={styles.courseLayout}>{`LAYOUT: ${layout.toUpperCase()}`}</span>
           </div>
         </div>
-      ) : isTextbookView ? null : (
+      ) : (isTextbookView || isVocabView) ? null : (
         <div style={styles.topBar}>
           {activeTool ? (
             <button style={styles.backButton} onClick={() => { setPreview(null); setView('hub'); }}>&larr; BACK TO STUDIO</button>
@@ -706,7 +724,13 @@ export default function StudioTab({
                   onMouseLeave={() => setHoverCard((current) => (current === key ? null : current))}
                   onFocus={() => setHoverCard(key)}
                   onBlur={() => setHoverCard((current) => (current === key ? null : current))}
-                  onClick={() => { setPreview(null); setBanner(null); if (key === 'textbook') setTextbookTarget(null); setView(key); }}
+                  onClick={() => {
+                    setPreview(null);
+                    setBanner(null);
+                    if (key === 'textbook') setTextbookTarget(null);
+                    if (key === 'vocab') setVocabOpenDoc(null);
+                    setView(key);
+                  }}
                 >
                   <span style={{ ...styles.hubIcon, ...(hovered ? styles.hubIconHover : null) }}>
                     <RetroStudioIcon kind={TOOLS[key].icon} size={52} style={hovered ? styles.hubIconSvgHover : null} />
@@ -767,7 +791,21 @@ export default function StudioTab({
         </div>
       )}
 
-      {activeTool && (
+      {view === 'vocab' && (
+        <VocabListsStudio
+          schedule={schedule}
+          activePeriod={activePeriod}
+          coursePeriod={coursePeriod}
+          budget={budget}
+          schoolType={schoolType}
+          onSaveToLibrary={onSaveToLibrary}
+          onToast={onToast}
+          onBackToHub={() => { setPreview(null); setVocabOpenDoc(null); setView('hub'); }}
+          openDoc={vocabOpenDoc}
+        />
+      )}
+
+      {activeTool && view !== 'vocab' && (
         <ToolWorkspace
           tool={activeTool}
           schoolType={schoolType}
