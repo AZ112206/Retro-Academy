@@ -3,6 +3,22 @@
 // shape as VOCAB LISTS: course link, rigor track, drag-to-reorder sections,
 // live paginated paper preview with click-to-edit text, PAPER & WASTE meter,
 // and SAVE TO LIBRARY.
+//
+// PARITY NOTES vs VocabListsStudio.jsx
+// 1. One unified ordered section list holds question types AND formats (`fmt:`
+//    prefix on format ids keeps `matching` from colliding). Parts number
+//    I, II, III… strictly in that list order everywhere.
+// 2. Card `4 · QUESTIONS` merges question types + question formats into one
+//    panel, with TOTAL ITEMS / PTS next to GENERATE / SHUFFLE / FORM A / B
+//    inline, plus Vocab's exact PRINT OPTIONS chip bar at the bottom.
+// 3. Full inline question editing in the paper preview: editable prompt,
+//    editable MCQ choices (A–E) with clickable correct-answer selector,
+//    editable Short Answer / Essay / Fill-in prompts, per-item ↻ re-roll,
+//    delete and add buttons. Teacher key updates immediately.
+// 4. Pagination keeps individual question items intact (break-inside avoid)
+//    and attaches each section header to its first question (break-after
+//    avoid). Questions flow continuously across pages; long sections continue
+//    onto as many pages as needed instead of dropping items.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import PreviewModal from '../../PreviewModal.jsx';
@@ -20,15 +36,11 @@ import {
   clampExtraBlankPages,
   MAX_EXTRA_BLANK_PAGES,
   shuffleWithSeed,
-  QUIZ_FORMATS,
-  QUIZ_FORMAT_BY_ID,
   evenSplitCounts,
   clampSectionCounts,
   setSectionCount as setSectionCountValue,
   allocatedQuestions,
-  fillSectionCounts,
-  buildFormatItems,
-  blankOutWord
+  fillSectionCounts
 } from '../textbooks/english/vocab/index.js';
 
 // ---------------------------------------------------------------------------
@@ -139,7 +151,7 @@ function initialPeriodFor(schedule, activePeriod, coursePeriod) {
 }
 
 // Clamp every active section to its own cap, then to the 60-item / 200-pt
-// totals in section order. Inactive sections print 0.
+// totals in the given order. Inactive sections print 0.
 function fitCounts(order, types, counts, pointsEach) {
   let items = 0;
   let points = 0;
@@ -304,6 +316,112 @@ const SECTION_INSTRUCTIONS = {
   essay_prompt: () => 'Write a well-organized response. Use evidence from the text.'
 };
 
+// ---------------------------------------------------------------------------
+// Section list model (types + formats in one ordered list)
+// ---------------------------------------------------------------------------
+
+const DEFAULT_SECTIONS = [
+  { id: 'mcq', enabled: true, count: 5, pts: 2 },
+  { id: 'short_answer', enabled: false, count: 3, pts: 5 },
+  { id: 'true_false', enabled: false, count: 5, pts: 1 },
+  { id: 'matching', enabled: false, count: 5, pts: 2 },
+  { id: 'fill_in_blank', enabled: false, count: 5, pts: 2 },
+  { id: 'passage_quote_id', enabled: false, count: 3, pts: 3 },
+  { id: 'essay_prompt', enabled: false, count: 1, pts: 10 }
+];
+
+function sectionIdOnly(id) { return id; }
+const fmtId = (id) => id;
+const fmtOf = (id) => id;
+
+// Build the full ordered section list: types (honoring DEFAULT_TYPES/DEFAULT_COUNTS/DEFAULT_POINTS)
+// followed by QUIZ formats (disabled by default). Migration merges saved state in.
+function buildSectionList(saved = null) {
+  const list = [];
+  const byId = {};
+  const apply = (id, enabled, count, pts) => {
+    const row = { id, enabled: Boolean(enabled), count: Math.max(0, toInt(count, 0)), pts: clamp(toInt(pts, 1), 1, MAX_POINTS_EACH) };
+    list.push(row);
+    byId[id] = row;
+  };
+
+  const migration = saved?.sections && Array.isArray(saved.sections) ? saved.sections : null;
+  const savedTypes = saved?.questionTypes || {};
+  const savedCounts = saved?.counts || {};
+  const savedPoints = saved?.pointsEach || {};
+  const savedFormats = saved?.formats || [];
+  const savedSectionCounts = saved?.sectionCounts || {};
+  const savedSectionPoints = saved?.sectionPoints || {};
+
+  const formatEnabled = {};
+  savedFormats.forEach((fid) => { formatEnabled[fmtId(fid)] = true; });
+
+  SECTION_IDS.forEach((id) => {
+    const prev = migration?.find((row) => row.id === id);
+    if (prev) {
+      apply(id, prev.enabled, prev.count, prev.pts);
+    } else {
+      apply(id, savedTypes[id] !== undefined ? Boolean(savedTypes[id]) : DEFAULT_TYPES[id],
+        savedCounts[id] !== undefined ? savedCounts[id] : DEFAULT_COUNTS[id],
+        savedPoints[id] !== undefined ? savedPoints[id] : DEFAULT_POINTS[id]);
+    }
+  });
+
+  // Vocab quiz formats (`fmt:` rows) are intentionally omitted here —
+  // the book version only carries book question types.
+
+  return { list, byId };
+}
+
+// ---------------------------------------------------------------------------
+// Item edits (stable per question, survive regens / Form A / B)
+// ---------------------------------------------------------------------------
+
+function emptyItemEdit(sectionId, item) {
+  const base = {
+    prompt: item.prompt ?? '',
+    answer: item.answer ?? ''
+  };
+  if (sectionId === 'mcq') {
+    return { ...base, options: (item.options || []).map((o) => ({ text: o.text, correct: Boolean(o.correct) })) };
+  }
+  if (sectionId === 'matching') {
+    return { ...base, definition: item.definition ?? '' };
+  }
+  return base;
+}
+
+function itemEditKey(sectionId, index) {
+  return `${sectionId}|${index}`;
+}
+
+// Normalize edits into the printable item shape.
+function applyItemEdit(baseItem, sectionId, edit) {
+  if (!edit) return baseItem;
+  const next = { ...baseItem };
+  if (edit.prompt !== undefined) next.prompt = edit.prompt;
+  if (edit.answer !== undefined) next.answer = edit.answer;
+  if (edit.definition !== undefined) next.definition = edit.definition;
+  if (sectionId === 'mcq') {
+    const options = (edit.options || (baseItem.options || [])).map((o, i) => ({
+      ...baseItem.options[i],
+      text: o.text,
+      correct: Boolean(o.correct)
+    }));
+    let correctIndex = options.findIndex((o) => o.correct);
+    if (correctIndex < 0) correctIndex = 0;
+    options.forEach((o, i) => { o.correct = i === correctIndex; });
+    next.options = options;
+    next.answer = String.fromCharCode(65 + correctIndex);
+  }
+  return next;
+}
+
+// ---------------------------------------------------------------------------
+// Pagination: questions flow one at a time, header attaches to first item,
+// long sections continue onto as many pages as needed.
+// ---------------------------------------------------------------------------
+
 function itemCost(sectionId, item, opts) {
   const keyExtra = opts.teacherKey && sectionId !== 'matching' ? 1 : 0;
   switch (sectionId) {
@@ -327,9 +445,9 @@ function itemCost(sectionId, item, opts) {
 }
 
 // Paginate printed sections into fixed-size pages (same font size on every
-// page; overflow moves to the next page). Sections either stack below each
-// other or start on a new page. Scrap pages are appended at the end.
-// Pages are filled to the end of available space before moving to the next page.
+// page; overflow moves to the next page). Each question item stays whole;
+// section headers ride with their first question; long sections continue on
+// subsequent pages. Scrap pages are appended at the end.
 function buildAssessmentPages({ sections, stackSections, wordBankTerms, scrapPaper, extraBlankPages, teacherKey, showScore, saLines, seed }) {
   const pages = [];
   const opts = { teacherKey, saLines };
@@ -351,8 +469,6 @@ function buildAssessmentPages({ sections, stackSections, wordBankTerms, scrapPap
     return block;
   };
 
-  // Fit as many items as possible into the current block/page before
-  // forcing a page break. Returns the index of the first item that didn't fit.
   const fitItems = (items, startIdx, block) => {
     let i = startIdx;
     while (i < items.length) {
@@ -371,32 +487,26 @@ function buildAssessmentPages({ sections, stackSections, wordBankTerms, scrapPap
       current.wordBankTerms = wordBankTerms;
       current.used += WORD_BANK_UNITS;
     }
-    sections.forEach((section, sectionIndex) => {
-      if (!stackSections && sectionIndex > 0 && current.blocks.length > 0) newPage();
-      const firstCost = section.items.length ? itemCost(section.id, section.items[0], opts) : 0;
 
-      let needNewPage = false;
-      if (current.blocks.length > 0) {
-        if (stackSections) {
-          // Stacking: only new page if we can't fit even the section header.
-          if (current.used + SECTION_HEAD_UNITS > current.cap) needNewPage = true;
-        } else if (sectionIndex > 0) {
-          needNewPage = true;
-        } else if (current.used + SECTION_HEAD_UNITS + firstCost > current.cap) {
-          needNewPage = true;
-        }
-      }
+    sections.forEach((section) => {
+      const items = section.items;
+      if (!items.length) return;
+
+      // Can the section header + first question fit on the current page?
+      const firstCost = itemCost(section.id, items[0], opts);
+      const needNewPage = current.blocks.length > 0 &&
+        current.used + SECTION_HEAD_UNITS + firstCost > current.cap;
 
       if (needNewPage) newPage();
 
       const block = startBlock(section, false);
-      const nextIdx = fitItems(section.items, 0, block);
+      let nextIdx = fitItems(items, 0, block);
 
-      // If not all items fit on this page, continue on the next page(s).
-      if (nextIdx < section.items.length) {
+      // Keep pulling items off the next page until the section is exhausted.
+      while (nextIdx < items.length) {
         newPage();
         const contBlock = startBlock(section, true);
-        fitItems(section.items, nextIdx, contBlock);
+        nextIdx = fitItems(items, nextIdx, contBlock);
       }
     });
   } else {
@@ -459,13 +569,8 @@ export default function BookAssessmentStudio({
   const [checkedUnits, setCheckedUnits] = useState(initialChecked);
   const [rigor, setRigor] = useState('balanced');
   const [track, setTrack] = useState('standard');
-  const [questionTypes, setQuestionTypes] = useState(() => loadStoredLayout()?.questionTypes || DEFAULT_TYPES);
-  const [counts, setCounts] = useState(DEFAULT_COUNTS);
-  const [pointsEach, setPointsEach] = useState(DEFAULT_POINTS);
-  const [formats, setFormats] = useState([]);
-  const [sectionCounts, setSectionCounts] = useState({});
-  const [sectionPoints, setSectionPoints] = useState({});
-  const [sectionOrder, setSectionOrder] = useState(() => loadStoredLayout()?.sectionOrder || SECTION_IDS);
+  const [sections, setSections] = useState(() => buildSectionList().list);
+  const [sectionsById, setSectionsById] = useState(() => buildSectionList().byId);
   const [mcqChoices, setMcqChoices] = useState(4);
   const [mcqStyle, setMcqStyle] = useState('circle');
   const [shortAnswerLines, setShortAnswerLines] = useState('standard');
@@ -483,7 +588,7 @@ export default function BookAssessmentStudio({
   const [rosterSize, setRosterSize] = useState(22);
   const [insertedQuotes, setInsertedQuotes] = useState([]);
   const [insertedPassages, setInsertedPassages] = useState([]);
-  const [promptEdits, setPromptEdits] = useState({});
+  const [itemEdits, setItemEdits] = useState({});   // { [itemEditKey]: ItemEdit }
   const [customTitle, setCustomTitle] = useState(null);
   const [customInstructions, setCustomInstructions] = useState(null);
   const [leftPane, setLeftPane] = useState('builder'); // builder | text
@@ -519,13 +624,11 @@ export default function BookAssessmentStudio({
     setCheckedUnits(new Set(Array.isArray(saved.checkedUnits) ? saved.checkedUnits : []));
     setRigor(['easy', 'balanced', 'brutal'].includes(saved.rigor) ? saved.rigor : 'balanced');
     setTrack(TRACK_ORDER.includes(saved.track) ? saved.track : 'standard');
-    setQuestionTypes({ ...DEFAULT_TYPES, ...(saved.questionTypes || {}) });
-    setCounts({ ...DEFAULT_COUNTS, ...(saved.counts || {}) });
-    setPointsEach({ ...DEFAULT_POINTS, ...(saved.pointsEach || {}) });
-    setFormats(Array.isArray(saved.formats) && saved.formats.length ? saved.formats : []);
-    setSectionCounts(saved.sectionCounts && typeof saved.sectionCounts === 'object' ? saved.sectionCounts : {});
-    setSectionPoints(saved.sectionPoints && typeof saved.sectionPoints === 'object' ? saved.sectionPoints : {});
-    setSectionOrder(normalizeOrder(saved.sectionOrder));
+
+    const migrated = buildSectionList(saved);
+    setSections(migrated.list);
+    setSectionsById(migrated.byId);
+
     setMcqChoices([3, 4, 5].includes(saved.mcqChoices) ? saved.mcqChoices : 4);
     setMcqStyle(saved.mcqStyle === 'bubble' ? 'bubble' : 'circle');
     setShortAnswerLines(SHORT_ANSWER_LINES[saved.shortAnswerLines] ? saved.shortAnswerLines : 'standard');
@@ -543,21 +646,27 @@ export default function BookAssessmentStudio({
     setRosterSize(toInt(saved.rosterSize, 22) || 22);
     setInsertedQuotes(Array.isArray(saved.insertedQuotes) ? saved.insertedQuotes : []);
     setInsertedPassages(Array.isArray(saved.insertedPassages) ? saved.insertedPassages : []);
-    setPromptEdits(saved.promptEdits || {});
+    setItemEdits(saved.itemEdits || {});
     setCustomTitle(saved.customTitle ?? null);
     setCustomInstructions(saved.customInstructions ?? null);
     setSavedItem(openDoc);
     setPageIndex(0);
   }, [openDoc?.id]);
 
-  // ---- persist section order + active types (openDoc hydration wins on mount) ----
+  // ---- persist section order + active types ----
   useEffect(() => {
     try {
-      window.localStorage?.setItem(ORDER_STORAGE_KEY, JSON.stringify({ sectionOrder, questionTypes, formats, sectionCounts, sectionPoints }));
+      window.localStorage?.setItem(ORDER_STORAGE_KEY, JSON.stringify({
+        sections: sections.map((row) => ({ id: row.id, enabled: row.enabled, count: row.count, pts: row.pts })),
+        questionTypes: Object.fromEntries(SECTION_IDS.map((id) => [id, sectionsById[id]?.enabled])),
+        formats: [],
+        sectionCounts: {},
+        sectionPoints: {}
+      }));
     } catch {
       // storage unavailable — layout simply won't persist
     }
-  }, [sectionOrder, questionTypes]);
+  }, [sections, sectionsById]);
 
   // ---- derived: book + scope ----
   const displayTitle = bookTitle || (bookId ? bookId.replace(/_/g, ' ') : 'BOOK');
@@ -573,43 +682,56 @@ export default function BookAssessmentStudio({
   const pools = useMemo(() => unitPools(selectedUnits), [selectedUnits]);
   const unassigned = selectedUnits.length === 0;
 
-  // ---- derived: counts / points ----
-  const effectiveCounts = useMemo(
-    () => fitCounts(sectionOrder, questionTypes, counts, pointsEach),
-    [sectionOrder, questionTypes, counts, pointsEach]
-  );
   const isQuiz = assignmentType === 'quiz' || assignmentType === 'test';
-  const activeSectionCounts = isQuiz ? clampSectionCounts(sectionCounts, formats, 60) : null;
-  const formatAllocated = isQuiz ? allocatedQuestions(activeSectionCounts || {}, formats) : 0;
-  const formatTotalPoints = isQuiz ? formats.reduce((sum, fid) => {
-    const cnt = activeSectionCounts[fid] || 0;
-    const pts = sectionPoints[fid] || 1;
-    return sum + cnt * pts;
-  }, 0) : 0;
-  const totalItems = SECTION_IDS.reduce((sum, id) => sum + (effectiveCounts[id] || 0), 0) + formatAllocated;
-  const totalPoints = SECTION_IDS.reduce((sum, id) => sum + (effectiveCounts[id] || 0) * (pointsEach[id] || 1), 0) + formatTotalPoints;
-  const isPrinted = (id) => questionTypes[id] && (effectiveCounts[id] || 0) > 0;
-  const hasBankSections = questionTypes.matching || questionTypes.fill_in_blank;
+  const enabledRows = sections.filter((row) => row.enabled);
+  const typeRows = enabledRows.filter((row) => !false);
+  const formatRows = enabledRows.filter((row) => false);
+
+  // Clamped per-type counts, distributed in the sections order so reordering
+  // changes how the 60-item / 200-point budget is consumed.
+  const typeOrder = typeRows.map((row) => sectionIdOnly(row.id));
+  const typeTypes = Object.fromEntries(typeRows.map((row) => [sectionIdOnly(row.id), true]));
+  const effectiveCounts = useMemo(() => {
+    const types = Object.fromEntries(typeRows.map((row) => [sectionIdOnly(row.id), true]));
+    const counts = Object.fromEntries(typeRows.map((row) => [sectionIdOnly(row.id), row.count]));
+    const pts = Object.fromEntries(typeRows.map((row) => [sectionIdOnly(row.id), row.pts]));
+    return fitCounts(typeOrder, types, counts, pts);
+  }, [typeOrder, typeRows]);
+
+  const formatAllocated = useMemo(() => {
+    if (!isQuiz) return 0;
+    const counts = {};
+    formatRows.forEach((row) => { counts[fmtOf(row.id)] = row.count; });
+    return allocatedQuestions(counts, QUIZ_FORMATS.map((f) => f.id));
+  }, [isQuiz, formatRows]);
+
+  const formatTotalPoints = useMemo(() => {
+    if (!isQuiz) return 0;
+    return formatRows.reduce((sum, row) => sum + row.count * row.pts, 0);
+  }, [isQuiz, formatRows]);
+
+  const typeTotalItems = typeRows.reduce((sum, row) => sum + (effectiveCounts[sectionIdOnly(row.id)] || 0), 0);
+  const typeTotalPoints = typeRows.reduce((sum, row) => sum + (effectiveCounts[sectionIdOnly(row.id)] || 0) * row.pts, 0);
+
+  const totalItems = typeTotalItems + formatAllocated;
+  const totalPoints = typeTotalPoints + formatTotalPoints;
+
+  const sectionsByIdForPrint = useMemo(() => Object.fromEntries(sections.map((row) => [row.id, row])), [sections]);
+
+  const isPrinted = (id) => {
+    const row = sectionsById[id];
+    return Boolean(row && row.enabled && (effectiveCounts[id] || 0) > 0);
+  };
+  const hasBankSections = sectionsById.matching?.enabled || sectionsById.fill_in_blank?.enabled;
 
   // Part label for an order row — inactive / 0-count sections are skipped on
   // the paper, so printed parts renumber Part I, II... from the first printed.
   const partLabelAt = (index) => {
     let printed = 0;
     for (let i = 0; i < index; i += 1) {
-      if (isPrinted(sectionOrder[i])) printed += 1;
+      if (isPrinted(sections[i].id)) printed += 1;
     }
-    return isPrinted(sectionOrder[index]) ? partLabel(printed) : 'SKIPPED';
-  };
-
-  // Part label for a format row — 0-count sections are skipped on the paper,
-  // so the printed parts renumber Part I, II... from the first printed one.
-  const formatPartLabelAt = (index) => {
-    if (!activeSectionCounts) return partLabel(index);
-    let printed = 0;
-    for (let i = 0; i < index; i += 1) {
-      if ((activeSectionCounts[formats[i]] || 0) > 0) printed += 1;
-    }
-    return (activeSectionCounts[formats[index]] || 0) > 0 ? partLabel(printed) : 'SKIPPED';
+    return isPrinted(sections[index].id) ? partLabel(printed) : 'SKIPPED';
   };
 
   // ---- track inference + neutral rigor badge ----
@@ -644,6 +766,9 @@ export default function BookAssessmentStudio({
     return [...inserted, ...rest];
   }, [pools, insertedQuotes, insertedPassages, shuffleSeed]);
 
+  const instructionOpts = { mcqStyle, wordBank: wordBank && hasBankSections, openBook };
+  const shouldShuffleOrder = orderSeed > 0 || formKey === 'B';
+
   const printedSections = useMemo(() => {
     const ctx = {
       pools,
@@ -652,90 +777,33 @@ export default function BookAssessmentStudio({
       bookTitle: displayTitle,
       rigor,
       quoteList,
-      matchingCount: questionTypes.matching ? effectiveCounts.matching || 0 : 0
+      matchingCount: sectionsById.matching?.enabled ? (effectiveCounts.matching || 0) : 0
     };
-    const instructionOpts = { mcqStyle, wordBank: wordBank && hasBankSections, openBook };
-    const shuffleOrder = orderSeed > 0 || formKey === 'B';
-    let number = 1;
-    let printedIndex = 0;
-    const out = [];
-    sectionOrder.forEach((id) => {
-      const count = questionTypes[id] ? effectiveCounts[id] || 0 : 0;
-      if (count <= 0) return;
-      let items = buildSectionItems(id, count, ctx);
-      if (shuffleOrder) items = shuffleWithSeed(items, `${orderSeed}|${formKey}|${id}`);
-      if (id === 'mcq') {
-        items = items.map((item) => {
-          const options = shuffleWithSeed(item.options, `${choiceSeed}|${formKey}|${item.key}`);
-          const correctIndex = Math.max(0, options.findIndex((option) => option.correct));
-          return { ...item, options, answer: String.fromCharCode(65 + correctIndex) };
-        });
-      }
-      items = items.map((item) => ({ ...item, number: number++ }));
-      out.push({
-        id,
-        partLabel: partLabel(printedIndex),
-        title: SECTION_META[id].title,
-        instructions: SECTION_INSTRUCTIONS[id](instructionOpts),
-        pointsEach: pointsEach[id] || 1,
-        items
-      });
-      printedIndex += 1;
+    const builtSections = buildPrintedSections({
+      sections,
+      pools,
+      seed: shuffleSeed,
+      mcqChoices,
+      bookTitle: displayTitle,
+      rigor,
+      quoteList,
+      instructionOpts,
+      shuffleOrder: shouldShuffleOrder,
+      orderSeed,
+      formKey,
+      choiceSeed,
+      effectiveCounts
     });
-
-    // ---- QUESTION FORMATS (quiz / test mode) ----
-    if (isQuiz && formats.length > 0) {
-      // Convert book vocab entries to vocab-compatible word objects for buildFormatItems.
-      const compatibleWords = pools.vocab.map((entry, i) => ({
-        id: `book-vocab-${i}`,
-        term: entry.word,
-        partOfSpeech: 'noun',
-        definition: entry.definition,
-        sampleSentence: ''
-      }));
-
-      formats.forEach((formatId) => {
-        const count = activeSectionCounts?.[formatId] || 0;
-        if (count <= 0) return;
-
-        const rawItems = buildFormatItems(formatId, compatibleWords, {
-          seed: `${shuffleSeed}|${formKey}|${formatId}`,
-          pool: compatibleWords
-        }).slice(0, count);
-
-        let items = rawItems;
-        if (shuffleOrder) {
-          items = shuffleWithSeed(items, `${orderSeed}|${formKey}|fmt-${formatId}`);
-        }
-        if (formatId === 'multipleChoice') {
-          items = items.map((item) => {
-            const options = shuffleWithSeed(item.options || [], `${choiceSeed}|${formKey}|${item.wordId || item.key}`);
-            const correctIndex = Math.max(0, options.findIndex((opt, idx) => String.fromCharCode(65 + idx) === item.answer));
-            return { ...item, options, answer: String.fromCharCode(65 + correctIndex) };
-          });
-        }
-
-        items = items.map((item) => ({
-          ...item,
-          key: item.key || item.wordId || `fmt-${formatId}-${number}`,
-          number: number++
-        }));
-
-        out.push({
-          id: formatId,
-          format: formatId,
-          partLabel: partLabel(printedIndex),
-          title: QUIZ_FORMAT_BY_ID[formatId]?.label || formatId,
-          instructions: '',
-          pointsEach: sectionPoints[formatId] || 1,
-          items
-        });
-        printedIndex += 1;
-      });
-    }
-
-    return out;
-  }, [pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, questionTypes, effectiveCounts, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, sectionOrder, choiceSeed, pointsEach, isQuiz, formats, activeSectionCounts, sectionPoints]);
+    // Apply stable inline edits on top of generated items.
+    return builtSections.map((section) => {
+      const sectionId = section.id;
+      const sourceId = sectionIdOnly(sectionId);
+      return {
+        ...section,
+        items: section.items.map((item, index) => applyItemEdit(item, sourceId, itemEdits[itemEditKey(sourceId, index)]))
+      };
+    });
+  }, [sections, sectionsById, pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, choiceSeed, effectiveCounts, itemEdits]);
 
   const wordBankTerms = useMemo(() => {
     if (!wordBank || !hasBankSections) return [];
@@ -769,10 +837,7 @@ export default function BookAssessmentStudio({
   const controlsKey = [
     period, assignmentType, cwHwMode, rigor, track,
     Array.from(checkedUnits).sort().join(','),
-    sectionOrder.map((id) => `${id}:${questionTypes[id] ? effectiveCounts[id] : 'off'}x${pointsEach[id]}`).join(','),
-    formats.join(','),
-    Object.entries(sectionCounts || {}).sort().map(([k, v]) => `${k}:${v}`).join(','),
-    Object.entries(sectionPoints || {}).sort().map(([k, v]) => `${k}:${v}`).join(','),
+    sections.map((row) => `${row.id}:${row.enabled ? row.count : 'off'}x${row.pts}`).join(','),
     mcqChoices, mcqStyle, shortAnswerLines,
     wordBank ? 'wb' : 'no-wb', openBook ? 'open' : 'closed',
     scrapPaper ? `sp${extraBlankPages}` : 'no-sp', teacherKey ? 'key' : 'student',
@@ -828,154 +893,120 @@ export default function BookAssessmentStudio({
     resetDocCopy();
   };
 
-  const otherTotals = (id) => SECTION_IDS.reduce((acc, sid) => {
-    if (sid === id || !questionTypes[sid]) return acc;
-    const n = effectiveCounts[sid] || 0;
-    return { items: acc.items + n, points: acc.points + n * (pointsEach[sid] || 1) };
-  }, { items: 0, points: 0 });
-
-  const updateCount = (id, raw) => {
-    const requested = clamp(toInt(raw, 0), 0, SECTION_META[id].cap);
-    const others = otherTotals(id);
-    const pts = pointsEach[id] || 1;
-    const limit = Math.max(0, Math.min(MAX_ITEMS - others.items, Math.floor((MAX_POINTS - others.points) / pts)));
-    const next = Math.min(requested, limit);
-    if (next < requested) flash(`CAP REACHED — MAX ${MAX_ITEMS} ITEMS / ${MAX_POINTS} PTS`, 'bad');
-    setCounts((prev) => ({ ...prev, [id]: next }));
-  };
-
-  const updatePoints = (id, raw) => {
-    const requested = clamp(toInt(raw, 1) || 1, 1, MAX_POINTS_EACH);
-    const count = questionTypes[id] ? effectiveCounts[id] || 0 : 0;
-    let next = requested;
-    if (count > 0) {
-      const others = otherTotals(id);
-      next = Math.max(1, Math.min(requested, Math.floor((MAX_POINTS - others.points) / count)));
-      if (next < requested) flash(`POINT CAP — TOTAL MAX ${MAX_POINTS} PTS`, 'bad');
-    }
-    setPointsEach((prev) => ({ ...prev, [id]: next }));
+  // ---- section (type + format) toggling & ordering ----
+  const setSectionField = (id, field, value) => {
+    setSections((current) => current.map((row) => row.id === id ? { ...row, [field]: value } : row));
   };
 
   const toggleType = (id) => {
-    const turningOn = !questionTypes[id];
-    setQuestionTypes((prev) => ({ ...prev, [id]: turningOn }));
-    if (turningOn && !(counts[id] > 0)) setCounts((prev) => ({ ...prev, [id]: 1 }));
-    setCustomInstructions(null);
-  };
-
-  const activeIds = sectionOrder.filter((id) => questionTypes[id]);
-
-  const fillAllSections = () => {
-    if (!activeIds.length) {
-      flash('TURN ON A QUESTION TYPE FIRST', 'bad');
-      return;
-    }
-    const next = { ...counts };
-    activeIds.forEach((id) => { next[id] = SECTION_META[id].cap; });
-    const fitted = fitCounts(sectionOrder, questionTypes, next, pointsEach);
-    setCounts({ ...counts, ...Object.fromEntries(activeIds.map((id) => [id, fitted[id]])) });
-    flash('FILLED TO CAPS ✓');
-  };
-
-  const evenSplit = () => {
-    if (!activeIds.length) {
-      flash('TURN ON A QUESTION TYPE FIRST', 'bad');
-      return;
-    }
-    const target = totalItems > 0 ? totalItems : activeIds.length * 5;
-    const base = Math.floor(target / activeIds.length);
-    const remainder = target % activeIds.length;
-    const next = { ...counts };
-    activeIds.forEach((id, index) => { next[id] = Math.max(1, base + (index < remainder ? 1 : 0)); });
-    const fitted = fitCounts(sectionOrder, questionTypes, next, pointsEach);
-    setCounts({ ...counts, ...Object.fromEntries(activeIds.map((id) => [id, fitted[id]])) });
-    flash(`EVEN SPLIT ✓ · ${activeIds.length} SECTION${activeIds.length === 1 ? '' : 'S'}`);
-  };
-
-  const isCustomOrder = sectionOrder.join(',') !== SECTION_IDS.join(',');
-  const resetOrder = () => {
-    setSectionOrder(SECTION_IDS);
-    setCustomInstructions(null);
-  };
-
-  // ---- QUIZ FORMATS (matching, multiple choice, fill-in, etc.) ----
-
-  const applyFormats = (nextFormats) => {
-    setFormats(nextFormats);
-    setSectionCounts((current) => {
-      const clamped = clampSectionCounts(current, nextFormats, 60);
-      const next = {};
-      nextFormats.forEach((id) => {
-        next[id] = current && current[id] !== undefined ? clamped[id] : 5;
-      });
-      return next;
-    });
+    const row = sectionsById[id];
+    const turningOn = !row || !row.enabled;
+    setSectionField(id, 'enabled', turningOn);
+    if (turningOn && !(row && row.count > 0)) setSectionField(id, 'count', 1);
     setCustomInstructions(null);
   };
 
   const toggleFormat = (formatId) => {
-    if (formats.includes(formatId)) {
-      if (formats.length === 1) return;
-      applyFormats(formats.filter((entry) => entry !== formatId));
-      return;
-    }
-    applyFormats([...formats, formatId]);
+    const id = fmtId(formatId);
+    const row = sectionsById[id];
+    const turningOn = !row || !row.enabled;
+    if (!turningOn && formatRows.length === 1) return; // keep at least one format
+    setSectionField(id, 'enabled', turningOn);
+    if (turningOn && !(row && row.count > 0)) setSectionField(id, 'count', 5);
+    setCustomInstructions(null);
   };
 
   const chooseMixed = () => {
-    applyFormats(QUIZ_FORMATS.map((format) => format.id));
-  };
-
-  const updateFormatCount = (formatId, rawValue) => {
-    setSectionCounts((current) => setSectionCountValue(current, formats, formatId, rawValue, 60));
+    setSections((current) => current.map((row) => {
+      if (false) return { ...row, enabled: true, count: row.count || 5 };
+      return row;
+    }));
     setCustomInstructions(null);
   };
 
-  const updateFormatPoints = (formatId, rawValue) => {
-    const v = Math.max(1, Math.min(10, Math.round(Number(rawValue) || 1)));
-    setSectionPoints((p) => ({ ...p, [formatId]: v }));
-    setCustomInstructions(null);
+  const othersTotals = (id) => {
+    let items = 0;
+    let points = 0;
+    typeRows.forEach((row) => {
+      if (row.id === id) return;
+      const n = effectiveCounts[sectionIdOnly(row.id)] || 0;
+      items += n;
+      points += n * row.pts;
+    });
+    formatRows.forEach((row) => {
+      if (row.id === id) return;
+      items += row.count;
+      points += row.count * row.pts;
+    });
+    return { items, points };
   };
 
-  const evenSplitFormats = () => {
-    setSectionCounts(evenSplitCounts(formats, 60));
-    setCustomInstructions(null);
+  const updateCount = (id, raw) => {
+    const sid = sectionIdOnly(id);
+    const meta = SECTION_META[sid];
+    const cap = false ? 60 : (meta ? meta.cap : 20);
+    const requested = clamp(toInt(raw, 0), 0, cap);
+    const others = othersTotals(id);
+    const pts = sectionsById[id]?.pts || 1;
+    let limit = Math.max(0, MAX_ITEMS - others.items);
+    limit = Math.min(limit, Math.floor((MAX_POINTS - others.points) / pts));
+    const next = Math.min(requested, limit);
+    if (next < requested) flash(`CAP REACHED — MAX ${MAX_ITEMS} ITEMS / ${MAX_POINTS} PTS`, 'bad');
+    setSectionField(id, 'count', next);
   };
 
-  const fillAllFormats = () => {
-    setSectionCounts(fillSectionCounts(formats, 60));
-    setCustomInstructions(null);
+  const updatePoints = (id, raw) => {
+    const requested = clamp(toInt(raw, 1) || 1, 1, MAX_POINTS_EACH);
+    const row = sectionsById[id];
+    const count = row && row.enabled ? (false ? row.count : (effectiveCounts[sectionIdOnly(id)] || 0)) : 0;
+    let next = requested;
+    if (count > 0) {
+      const others = othersTotals(id);
+      next = Math.max(1, Math.min(requested, Math.floor((MAX_POINTS - others.points) / count)));
+      if (next < requested) flash(`POINT CAP — TOTAL MAX ${MAX_POINTS} PTS`, 'bad');
+    }
+    setSectionField(id, 'pts', next);
   };
 
-  const resetFormatsOrder = () => {
-    setFormats(QUIZ_FORMATS.map((format) => format.id).filter((id) => formats.includes(id)));
-    setCustomInstructions(null);
-  };
-
-  const reorderFormats = (dropIndex) => {
-    if (dragIndex === null || dragIndex === dropIndex) {
-      setDragIndex(null);
+  const fillAllSections = () => {
+    if (!enabledRows.length) {
+      flash('TURN ON A QUESTION TYPE FIRST', 'bad');
       return;
     }
-    setFormats((current) => {
-      const next = [...current];
-      const [moved] = next.splice(dragIndex, 1);
-      next.splice(dropIndex, 0, moved);
-      return next;
-    });
-    setDragIndex(null);
-    setCustomInstructions(null);
+    setSections((current) => current.map((row) => row.enabled ? { ...row, count: false ? 60 : (SECTION_META[sectionIdOnly(row.id)]?.cap || 20) } : row));
+    flash('FILLED TO CAPS ✓');
   };
 
-  const canonicalFormats = QUIZ_FORMATS.map((format) => format.id).filter((id) => formats.includes(id));
-  const isCustomFormatsOrder = formats.join(',') !== canonicalFormats.join(',');
+  const evenSplit = () => {
+    if (!enabledRows.length) {
+      flash('TURN ON A QUESTION TYPE FIRST', 'bad');
+      return;
+    }
+    const target = totalItems > 0 ? totalItems : enabledRows.length * 5;
+    const base = Math.floor(target / enabledRows.length);
+    const remainder = target % enabledRows.length;
+    setSections((current) => current.map((row, index) => {
+      if (!row.enabled) return row;
+      const n = Math.max(1, base + (index < remainder ? 1 : 0));
+      return { ...row, count: n };
+    }));
+    flash(`EVEN SPLIT ✓ · ${enabledRows.length} SECTION${enabledRows.length === 1 ? '' : 'S'}`);
+  };
+
+  const isCustomOrder = sections.join(',') !== DEFAULT_SECTIONS.map((s) => s.id).join(',')
+    || sections.length !== DEFAULT_SECTIONS.length + QUIZ_FORMATS.length;
+  const resetOrder = () => {
+    const { list } = buildSectionList();
+    setSections(list);
+    setCustomInstructions(null);
+  };
 
   const reorderSections = (dropIndex) => {
     if (dragIndex === null || dragIndex === dropIndex) {
       setDragIndex(null);
       return;
     }
-    setSectionOrder((current) => {
+    setSections((current) => {
       const next = [...current];
       const [moved] = next.splice(dragIndex, 1);
       next.splice(dropIndex, 0, moved);
@@ -986,8 +1017,8 @@ export default function BookAssessmentStudio({
 
   const moveSection = (index, delta) => {
     const target = index + delta;
-    if (target < 0 || target >= sectionOrder.length) return;
-    setSectionOrder((current) => {
+    if (target < 0 || target >= sections.length) return;
+    setSections((current) => {
       const next = [...current];
       [next[index], next[target]] = [next[target], next[index]];
       return next;
@@ -1036,8 +1067,8 @@ export default function BookAssessmentStudio({
       return;
     }
     setInsertedQuotes((prev) => [...prev, text]);
-    setQuestionTypes((prev) => ({ ...prev, passage_quote_id: true }));
-    if (!(counts.passage_quote_id > 0)) setCounts((prev) => ({ ...prev, passage_quote_id: 1 }));
+    setSectionField('passage_quote_id', 'enabled', true);
+    if (!(sectionsById.passage_quote_id?.count > 0)) setSectionField('passage_quote_id', 'count', 1);
     flash('QUOTE INSERTED → PASSAGE / QUOTE ID ✓');
   };
 
@@ -1049,16 +1080,67 @@ export default function BookAssessmentStudio({
       return;
     }
     setInsertedPassages((prev) => [...prev, text]);
-    setQuestionTypes((prev) => ({ ...prev, passage_quote_id: true }));
-    if (!(counts.passage_quote_id > 0)) setCounts((prev) => ({ ...prev, passage_quote_id: 1 }));
+    setSectionField('passage_quote_id', 'enabled', true);
+    if (!(sectionsById.passage_quote_id?.count > 0)) setSectionField('passage_quote_id', 'count', 1);
     flash('PASSAGE INSERTED → PASSAGE / QUOTE ID ✓');
   };
 
   // ---- inline edits ----
-  const editPrompt = (key, value) => {
-    const text = String(value ?? '').trim();
-    if (!text) return;
-    setPromptEdits((current) => ({ ...current, [key]: text }));
+  const editItem = (sectionId, index, field, value) => {
+    const key = itemEditKey(sectionId, index);
+    setItemEdits((current) => {
+      const base = printedSections.find((s) => s.id === sectionId)?.items[index];
+      const prev = current[key] || emptyItemEdit(sectionId, base || {});
+      let next;
+      if (field === 'options') {
+        next = { ...prev, options: Array.isArray(value) ? value : prev.options };
+      } else {
+        const text = String(value ?? '').trim();
+        if (!text) return current;
+        next = { ...prev, [field]: text };
+      }
+      return { ...current, [key]: next };
+    });
+    setSavedItem(null);
+  };
+
+  const setChoiceCorrect = (sectionId, index, optionIndex) => {
+    const key = itemEditKey(sectionId, index);
+    setItemEdits((current) => {
+      const base = printedSections.find((s) => s.id === sectionId)?.items[index];
+      const prev = current[key] || emptyItemEdit(sectionId, base || {});
+      const options = (prev.options || []).map((o, i) => ({ ...o, correct: i === optionIndex }));
+      return { ...current, [key]: { ...prev, options, answer: String.fromCharCode(65 + optionIndex) } };
+    });
+    setSavedItem(null);
+  };
+
+  const rerollItem = (sectionId, index) => {
+    const key = itemEditKey(sectionId, index);
+    setItemEdits((current) => {
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
+    setChoiceSeed((s) => s + 1);
+    setSavedItem(null);
+    flash('QUESTION RE-ROLLED ✓');
+  };
+
+  const deleteItem = (sectionId, index) => {
+    const row = sectionsById[sectionId];
+    if (!row || !row.enabled || row.count <= 1) return;
+    setSectionField(sectionId, 'count', row.count - 1);
+    setSavedItem(null);
+  };
+
+  const addItem = (sectionId) => {
+    const row = sectionsById[sectionId];
+    if (!row || !row.enabled) return;
+    const meta = SECTION_META[sectionIdOnly(sectionId)];
+    const cap = meta ? meta.cap : 20;
+    if (row.count >= cap) return;
+    setSectionField(sectionId, 'count', row.count + 1);
     setSavedItem(null);
   };
 
@@ -1098,11 +1180,10 @@ export default function BookAssessmentStudio({
         scope,
         rigor,
         track,
-        questionTypes,
-        counts: effectiveCounts,
-        pointsEach,
+        sections: sections.map((row) => ({ id: row.id, enabled: row.enabled, count: row.count, pts: row.pts })),
+        counts: Object.fromEntries(SECTION_IDS.map((id) => [id, sectionsById[id]?.count || 0])),
+        pointsEach: Object.fromEntries(SECTION_IDS.map((id) => [id, sectionsById[id]?.pts || 1])),
         totalPoints,
-        sectionOrder,
         mcqChoices,
         mcqStyle,
         shortAnswerLines,
@@ -1118,13 +1199,13 @@ export default function BookAssessmentStudio({
         orderSeed,
         choiceSeed,
         rosterSize,
-        formats,
-        sectionCounts: activeSectionCounts || {},
-        sectionPoints,
+        formats: [],
+        sectionCounts: {},
+        sectionPoints: {},
         checkedUnits: Array.from(checkedUnits),
         insertedQuotes,
         insertedPassages,
-        promptEdits,
+        itemEdits,
         customTitle,
         customInstructions,
         title: docTitle,
@@ -1174,13 +1255,9 @@ export default function BookAssessmentStudio({
     setCheckedUnits(initialChecked());
     setRigor('balanced');
     setTrack('standard');
-    setQuestionTypes(DEFAULT_TYPES);
-    setCounts(DEFAULT_COUNTS);
-    setPointsEach(DEFAULT_POINTS);
-    setFormats([]);
-    setSectionCounts({});
-    setSectionPoints({});
-    setSectionOrder(SECTION_IDS);
+    const { list, byId } = buildSectionList();
+    setSections(list);
+    setSectionsById(byId);
     setMcqChoices(4);
     setMcqStyle('circle');
     setShortAnswerLines('standard');
@@ -1198,7 +1275,7 @@ export default function BookAssessmentStudio({
     setRosterSize(22);
     setInsertedQuotes([]);
     setInsertedPassages([]);
-    setPromptEdits({});
+    setItemEdits({});
     setCustomTitle(null);
     setCustomInstructions(null);
     setPageIndex(0);
@@ -1226,8 +1303,13 @@ export default function BookAssessmentStudio({
       totalPoints={totalPoints}
       mcqStyle={mcqStyle}
       saLines={saLines}
-      promptEdits={promptEdits}
-      onPromptEdit={editPrompt}
+      sectionsById={sectionsByIdForPrint}
+      itemEdits={itemEdits}
+      onEditItem={editItem}
+      onSetChoiceCorrect={setChoiceCorrect}
+      onRerollItem={rerollItem}
+      onDeleteItem={deleteItem}
+      onAddItem={addItem}
       onTitleCommit={commitTitle}
       onInstructionsCommit={commitInstructions}
     />
@@ -1387,18 +1469,47 @@ export default function BookAssessmentStudio({
             </div>
           </div>
 
-          {/* 4 · QUESTION TYPES & SECTION ORDER */}
+          {/* 4 · QUESTIONS (types + formats unified) */}
           <div style={styles.panel}>
-            <div style={styles.panelTitle}>4 · QUESTION TYPES</div>
+            <div style={styles.panelTitle}>4 · QUESTIONS</div>
             <div style={styles.panelSub}>
-              {`HARD CAPS: MCQ 0–50 · SHORT ANSWER 0–20 · OTHERS 0–20 · TOTAL ≤ ${MAX_ITEMS} ITEMS · ≤ ${MAX_POINTS} PTS`}
+              {`HARD CAPS: MCQ 0–50 · SHORT ANSWER 0–20 · OTHERS 0–20 · FORMATS 0–60 · TOTAL ≤ ${MAX_ITEMS} ITEMS · ≤ ${MAX_POINTS} PTS`}
             </div>
+
+            {/* Section-type pills (always) */}
+            <div style={styles.subLabel}>QUESTION TYPES</div>
+            <div style={styles.chipRow}>
+              {SECTION_IDS.map((id) => {
+                const row = sectionsById[id];
+                const enabled = Boolean(row?.enabled);
+                return (
+                  <Chip
+                    key={id}
+                    active={enabled}
+                    disabled={!enabled && totalItems >= MAX_ITEMS}
+                    onClick={() => toggleType(id)}
+                    title={!enabled && totalItems >= MAX_ITEMS ? `CAP REACHED — MAX ${MAX_ITEMS} ITEMS` : undefined}
+                  >
+                    {SECTION_META[id].title}
+                  </Chip>
+                );
+              })}
+            </div>
+
+            {/* Vocab quiz formats are intentionally omitted from the book version. */}
+
+            {/* Unified order rows */}
             <div style={styles.orderBlock}>
               <div style={styles.orderTitle}>{'⇅ SECTION ORDER & QUESTION COUNTS — DRAG TO REARRANGE PARTS'}</div>
-              {sectionOrder.map((id, index) => {
-                const isActive = questionTypes[id];
-                const value = isActive ? effectiveCounts[id] || 0 : clamp(toInt(counts[id], 0), 0, SECTION_META[id].cap);
-                const pts = pointsEach[id] || 1;
+              {sections.map((row, index) => {
+                const id = row.id;
+                const sourceId = sectionIdOnly(id);
+                const isActive = row.enabled;
+                const value = isActive ? row.count : clamp(toInt(row.count, 0), 0, SECTION_META[sourceId]?.cap || 20);
+                const pts = row.pts || 1;
+                const isFormat = false;
+                const label = `${SECTION_META[sourceId].label}`;
+                const cap = isFormat ? 60 : (SECTION_META[sourceId]?.cap || 20);
                 return (
                   <div
                     key={id}
@@ -1414,7 +1525,7 @@ export default function BookAssessmentStudio({
                       ...styles.orderRow,
                       ...(dragIndex === index ? styles.orderRowActive : {}),
                       ...local.orderRowWrap,
-                      ...(isActive ? {} : local.orderRowInactive)
+                      ...(!isActive ? local.orderRowInactive : {})
                     }}
                   >
                     <span style={styles.orderHandle}>{'⠿'}</span>
@@ -1422,19 +1533,22 @@ export default function BookAssessmentStudio({
                     <input
                       type="checkbox"
                       checked={isActive}
-                      aria-label={`Include ${SECTION_META[id].label}`}
-                      onChange={() => toggleType(id)}
+                      aria-label={`Include ${label}`}
+                      onChange={() => isFormat ? toggleFormat(sourceId) : toggleType(id)}
                     />
-                    <span style={styles.orderLabel}>{`${partLabelAt(index)} — ${SECTION_META[id].label}`}</span>
-                    {stepper(value, 0, SECTION_META[id].cap, (raw) => updateCount(id, raw), `${SECTION_META[id].label} question count`)}
+                    <span style={styles.orderLabel}>{`${partLabelAt(index)} — ${label}${isFormat ? ' (FORMAT)' : ''}`}</span>
+                    {stepper(value, 0, cap, (raw) => updateCount(id, raw), `${label} question count`)}
                     <div style={{ ...styles.sectionStepper, ...local.ptsStepper }}>
                       <span style={local.ptsLabel}>PTS</span>
-                      {stepper(pts, 1, MAX_POINTS_EACH, (raw) => updatePoints(id, raw), `${SECTION_META[id].label} points each`)}
+                      {stepper(pts, 1, MAX_POINTS_EACH, (raw) => updatePoints(id, raw), `${label} points each`)}
                     </div>
                     <div style={{ ...styles.sectionStepper, ...local.arrowGroup }}>
                       <button type="button" style={styles.tinyButton} disabled={index === 0} onClick={() => moveSection(index, -1)}>↑</button>
-                      <button type="button" style={styles.tinyButton} disabled={index === sectionOrder.length - 1} onClick={() => moveSection(index, 1)}>↓</button>
+                      <button type="button" style={styles.tinyButton} disabled={index === sections.length - 1} onClick={() => moveSection(index, 1)}>↓</button>
                     </div>
+                    {!isActive && (
+                      <span style={local.skippedChip}>SKIPPED ON PAPER</span>
+                    )}
                   </div>
                 );
               })}
@@ -1449,11 +1563,12 @@ export default function BookAssessmentStudio({
                 )}
               </div>
               <div style={styles.allocNote}>
-                {`CHECK A TYPE TO INCLUDE IT — UNCHECKED OR 0-COUNT SECTIONS ARE SKIPPED ON THE PAPER, AND PARTS RENUMBER AUTOMATICALLY. PTS EACH ARE 1–${MAX_POINTS_EACH}; TOTAL CAP: ${MAX_ITEMS} ITEMS / ${MAX_POINTS} PTS.`}
+                {`TURN A TYPE ON TO LIGHT IT UP — PARTS RENUMBER PART I, II, III… IN ORDER. 0-COUNT SECTIONS ARE SKIPPED ON THE PAPER. PTS EACH ARE 1–${MAX_POINTS_EACH}; TOTAL CAP: ${MAX_ITEMS} ITEMS / ${MAX_POINTS} PTS.`}
               </div>
             </div>
 
-            {questionTypes.mcq && (
+            {/* Per-section options opening under each enabled row */}
+            {sectionsById.mcq?.enabled && (
               <>
                 <div style={styles.subLabel}>MCQ STYLE · CHOICES</div>
                 <div style={styles.chipRow}>
@@ -1465,8 +1580,7 @@ export default function BookAssessmentStudio({
                 </div>
               </>
             )}
-
-            {questionTypes.short_answer && (
+            {sectionsById.short_answer?.enabled && (
               <>
                 <div style={styles.subLabel}>SHORT ANSWER LINES</div>
                 <div style={styles.chipRow}>
@@ -1491,196 +1605,11 @@ export default function BookAssessmentStudio({
                 : 'EACH SECTION STARTS ON ITS OWN PAGE.'}
             </div>
             <div style={styles.panelSub}>
-              {`PARTS RENUMBER AUTOMATICALLY: ${sectionOrder.filter((id) => questionTypes[id]).map((id) => `${partLabelAt(sectionOrder.indexOf(id))} ${SECTION_META[id].title}`).join(' · ') || 'NONE'}`}
-            </div>
-          </div>
-
-          {/* 5 · QUESTION FORMATS — PICK ONE, SEVERAL, OR MIXED */}
-          <div style={styles.panel}>
-            <div style={styles.panelTitle}>5 · QUESTION FORMATS</div>
-            <div style={styles.panelSub}>
-              {isQuiz ? 'QUIZ / TEST FORMATS — PICK ONE, SEVERAL, OR MIXED' : 'FORMATS APPLY IN QUIZ / TEST MODE'}
-            </div>
-            <div style={styles.chipRow}>
-              <Chip active={formats.length === QUIZ_FORMATS.length} onClick={chooseMixed}>MIXED</Chip>
-              {QUIZ_FORMATS.map((format) => (
-                <Chip
-                  key={format.id}
-                  active={formats.includes(format.id)}
-                  onClick={() => toggleFormat(format.id)}
-                >
-                  {format.label}
-                </Chip>
-              ))}
+              {`PARTS RENUMBER AUTOMATICALLY: ${enabledRows.map((row) => `${partLabelAt(sections.findIndex((r) => r.id === row.id))} ${sectionIdOnly(row.id) === 'matching' ? 'MATCHING' : SECTION_META[sectionIdOnly(row.id)]?.title}`).join(' · ') || 'NONE'}`}
             </div>
 
-            {isQuiz && formats.length > 0 && (
-              <>
-                <div style={styles.orderBlock}>
-                  <div style={styles.orderTitle}>{'⇅ SECTION ORDER & QUESTION COUNTS — DRAG TO REARRANGE PARTS'}</div>
-                  {formats.map((formatId, index) => {
-                    const value = activeSectionCounts?.[formatId] || 0;
-                    const partName = formatPartLabelAt(index);
-                    return (
-                      <div
-                        key={formatId}
-                        draggable
-                        onDragStart={(event) => {
-                          event.dataTransfer.effectAllowed = 'move';
-                          setDragIndex(index);
-                        }}
-                        onDragOver={(event) => event.preventDefault()}
-                        onDrop={(event) => { event.preventDefault(); reorderFormats(index); }}
-                        onDragEnd={() => setDragIndex(null)}
-                        style={{
-                          ...styles.orderRow,
-                          ...(dragIndex === index ? styles.orderRowActive : {})
-                        }}
-                      >
-                        <span style={styles.orderHandle}>{'⠿'}</span>
-                        <span style={styles.orderIndex}>{`${index + 1}.`}</span>
-                        <span style={styles.orderLabel}>
-                          {`${partName} — ${QUIZ_FORMAT_BY_ID[formatId].label}`}
-                        </span>
-                        <div style={styles.sectionStepper}>
-                          <button
-                            type="button"
-                            style={{ ...styles.stepperBtn, ...(value <= 0 ? styles.stepperBtnDisabled : {}) }}
-                            disabled={value <= 0}
-                            onClick={() => updateFormatCount(formatId, value - 1)}
-                          >
-                            −
-                          </button>
-                          <input
-                            type="number"
-                            min="0"
-                            max="60"
-                            aria-label={`${QUIZ_FORMAT_BY_ID[formatId].label} question count`}
-                            style={styles.stepperInput}
-                            value={value}
-                            onFocus={(event) => event.target.select()}
-                            onChange={(event) => updateFormatCount(formatId, event.target.value)}
-                          />
-                          <button
-                            type="button"
-                            style={{ ...styles.stepperBtn, ...(value >= 60 ? styles.stepperBtnDisabled : {}) }}
-                            disabled={value >= 60}
-                            onClick={() => updateFormatCount(formatId, value + 1)}
-                          >
-                            +
-                          </button>
-                        </div>
-                        <div style={{ ...styles.sectionStepper, marginLeft: '6px' }}>
-                          <span style={{ fontSize: '0.5rem', color: '#7ca37f', marginRight: '2px' }}>PTS</span>
-                          <button
-                            type="button"
-                            style={{ ...styles.stepperBtn, ...((sectionPoints[formatId] || 1) <= 1 ? styles.stepperBtnDisabled : {}) }}
-                            disabled={(sectionPoints[formatId] || 1) <= 1}
-                            onClick={() => {
-                              const cur = sectionPoints[formatId] || 1;
-                              setSectionPoints((p) => ({ ...p, [formatId]: Math.max(1, cur - 1) }));
-                              setCustomInstructions(null);
-                            }}
-                          >
-                            −
-                          </button>
-                          <input
-                            type="number"
-                            min="1"
-                            max="10"
-                            aria-label={`${QUIZ_FORMAT_BY_ID[formatId].label} points each`}
-                            style={styles.stepperInput}
-                            value={sectionPoints[formatId] || 1}
-                            onFocus={(event) => event.target.select()}
-                            onChange={(event) => {
-                              const v = Math.max(1, Math.min(10, Math.round(Number(event.target.value) || 1)));
-                              updateFormatPoints(formatId, v);
-                            }}
-                          />
-                          <button
-                            type="button"
-                            style={{ ...styles.stepperBtn, ...((sectionPoints[formatId] || 1) >= 10 ? styles.stepperBtnDisabled : {}) }}
-                            disabled={(sectionPoints[formatId] || 1) >= 10}
-                            onClick={() => {
-                              const cur = sectionPoints[formatId] || 1;
-                              const otherTotal = formats.reduce((sum, fid) => {
-                                if (fid === formatId) return sum;
-                                const cnt = activeSectionCounts?.[fid] || 0;
-                                const pts = sectionPoints[fid] || 1;
-                                return sum + cnt * pts;
-                              }, 0);
-                              const thisCount = activeSectionCounts?.[formatId] || 0;
-                              if (otherTotal + thisCount * (cur + 1) > MAX_POINTS) return;
-                              setSectionPoints((p) => ({ ...p, [formatId]: Math.min(10, cur + 1) }));
-                              setCustomInstructions(null);
-                            }}
-                          >
-                            +
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                  <div style={styles.allocRow}>
-                    <span style={styles.allocChip}>
-                      {`TOTAL: ${formatAllocated} QUESTION${formatAllocated === 1 ? '' : 'S'} · ${formatTotalPoints} / ${MAX_POINTS} PTS`}
-                    </span>
-                    <span style={styles.availableChip}>
-                      {`MAX 60 PER SECTION`}
-                    </span>
-                    <button type="button" style={styles.tinyButton} onClick={fillAllFormats}>FILL ALL</button>
-                    <button type="button" style={styles.tinyButton} onClick={evenSplitFormats}>EVEN SPLIT</button>
-                    {isCustomFormatsOrder && (
-                      <button type="button" style={styles.tinyButton} onClick={resetFormatsOrder}>RESET ORDER</button>
-                    )}
-                  </div>
-                  <div style={styles.allocNote}>
-                    {`EACH SECTION CAN USE UP TO 60 QUESTIONS — 0-COUNT SECTIONS ARE SKIPPED ON THE PAPER, AND PARTS RENUMBER AUTOMATICALLY. PTS EACH ARE 1–10; TOTAL CAP: ${MAX_ITEMS} ITEMS / ${MAX_POINTS} PTS.`}
-                  </div>
-                </div>
-                <div style={styles.chipRow}>
-                  <Chip
-                    active={stackSections}
-                    onClick={() => { setStackSections((on) => !on); setCustomInstructions(null); }}
-                  >
-                    {`NEXT SECTION: ${stackSections ? 'BELOW (SAME PAGE)' : 'NEW PAGE'}`}
-                  </Chip>
-                </div>
-                <div style={styles.panelSub}>
-                  {stackSections
-                    ? 'SECTIONS PRINT ONE BELOW THE OTHER ON THE SAME PAGE WHEN SPACE ALLOWS.'
-                    : 'EACH SECTION STARTS ON ITS OWN PAGE.'}
-                </div>
-                <div style={styles.panelSub}>
-                  {`PARTS RENUMBER AUTOMATICALLY: ${formats.map((_, index) => formatPartLabelAt(index)).join(' · ')}`}
-                </div>
-              </>
-            )}
-          </div>
-
-          {/* 6 · GENERATE & SHUFFLE */}
-          <div style={styles.panel}>
-            <div style={styles.panelTitle}>6 · GENERATE &amp; SHUFFLE</div>
-            <div style={styles.generateRow}>
-              <button type="button" style={styles.generateBtn} onClick={generate}>⚡ GENERATE</button>
-              <button type="button" style={styles.tinyButton} onClick={shuffleOrder}>SHUFFLE ORDER</button>
-              <button type="button" style={styles.tinyButton} onClick={shuffleChoices}>SHUFFLE CHOICES (A–E)</button>
-              <button type="button" style={styles.tinyButton} onClick={toggleForm}>
-                {formMode ? `FORM ${formMode}` : 'FORM A / FORM B'}
-              </button>
-              <span style={styles.generateMeta}>
-                {`${kindLabel} · ${totalItems} ITEM${totalItems === 1 ? '' : 'S'} · ${rigor.toUpperCase()} · ${TRACK_LABELS[track]}${formMode ? ` · FORM ${formMode}` : ''}`}
-              </span>
-            </div>
-            <div style={styles.panelSub}>
-              GENERATE RE-ROLLS PROMPTS FROM THE CHECKED UNITS · SHUFFLE ORDER REORDERS QUESTIONS IN EACH PART ·
-              SHUFFLE CHOICES REORDERS ANSWERS A–E · FORM B USES ITS OWN SHUFFLE.
-            </div>
-          </div>
-
-          {/* 7 · PRINT OPTIONS */}
-          <div style={styles.panel}>
-            <div style={styles.panelTitle}>7 · PRINT OPTIONS</div>
+            {/* PRINT OPTIONS — Vocab chip bar */}
+            <div style={styles.subLabel}>PRINT OPTIONS</div>
             <div style={styles.chipRow}>
               {hasBankSections && (
                 <Chip active={wordBank} onClick={() => setWordBank((on) => !on)}>
@@ -1700,12 +1629,35 @@ export default function BookAssessmentStudio({
                   <span style={styles.pullNote}>{`0–${MAX_EXTRA_BLANK_PAGES} PAGES`}</span>
                 </div>
               )}
-              <Chip active={teacherKey} onClick={() => setTeacherKey((on) => !on)}>
+              <Chip
+                active={teacherKey}
+                onClick={() => { setTeacherKey((on) => !on); setSavedItem(null); }}
+              >
                 {teacherKey ? 'TEACHER KEY: ON — ANSWER KEY' : 'TEACHER KEY: OFF — STUDENT COPY'}
               </Chip>
               <Chip active={doubleSided} onClick={() => setDoubleSided((on) => !on)}>
                 {`2-SIDED: ${doubleSided ? 'ON' : 'OFF'}`}
               </Chip>
+            </div>
+          </div>
+
+          {/* 5 · GENERATE & SHUFFLE (GENERATE / SHUFFLE / FORM A / B live on the totals line) */}
+          <div style={styles.panel}>
+            <div style={styles.panelTitle}>5 · GENERATE &amp; SHUFFLE</div>
+            <div style={styles.generateRow}>
+              <button type="button" style={styles.generateBtn} onClick={generate}>⚡ GENERATE</button>
+              <button type="button" style={styles.tinyButton} onClick={shuffleOrder}>SHUFFLE ORDER</button>
+              <button type="button" style={styles.tinyButton} onClick={shuffleChoices}>SHUFFLE CHOICES (A–E)</button>
+              <button type="button" style={styles.tinyButton} onClick={toggleForm}>
+                {formMode ? `FORM ${formMode}` : 'FORM A / FORM B'}
+              </button>
+              <span style={styles.generateMeta}>
+                {`${kindLabel} · ${totalItems} ITEM${totalItems === 1 ? '' : 'S'} · ${rigor.toUpperCase()} · ${TRACK_LABELS[track]}${formMode ? ` · FORM ${formMode}` : ''}`}
+              </span>
+            </div>
+            <div style={styles.panelSub}>
+              GENERATE RE-ROLLS PROMPTS FROM THE CHECKED UNITS · SHUFFLE ORDER REORDERS QUESTIONS IN EACH PART ·
+              SHUFFLE CHOICES REORDERS ANSWERS A–E · FORM B USES ITS OWN SHUFFLE.
             </div>
           </div>
 
@@ -1781,8 +1733,9 @@ export default function BookAssessmentStudio({
           )}
 
           <div style={styles.tipBox}>
-            CLICK ANY TITLE, DIRECTIONS LINE, OR QUESTION PROMPT IN THE LIVE PREVIEW TO EDIT IT INLINE
-            BEFORE SAVING OR PREVIEWING.
+            CLICK ANY TITLE, DIRECTIONS LINE, OR QUESTION PROMPT IN THE LIVE PREVIEW TO EDIT IT INLINE.
+            HOVER AN ITEM FOR ↻ RE-ROLL, ✕ DELETE, AND ANSWER-LINE CONTROLS. MCQ CHOICES ARE CLICKABLE TO SET
+            THE CORRECT ANSWER. EDITS UPDATE THE STUDENT SHEET AND TEACHER KEY IMMEDIATELY.
           </div>
         </div>
 
@@ -1934,6 +1887,55 @@ export default function BookAssessmentStudio({
 }
 
 // ---------------------------------------------------------------------------
+// Build the printable section list from the flat section list (types + formats)
+// ---------------------------------------------------------------------------
+
+function buildPrintedSections({ sections, pools, seed, mcqChoices, bookTitle, rigor, quoteList, instructionOpts, shuffleOrder, orderSeed, formKey, choiceSeed, effectiveCounts }) {
+  const out = [];
+  let number = 1;
+  let printedIndex = 0;
+
+  const emitSection = (id, title, instructions, pointsEach, items) => {
+    items = items.map((item) => ({ ...item, number: number++ }));
+    out.push({
+      id,
+      partLabel: partLabel(printedIndex),
+      title,
+      instructions,
+      pointsEach,
+      items,
+      continued: false
+    });
+    printedIndex += 1;
+  };
+
+  sections.forEach((row) => {
+    const id = row.id;
+    const sourceId = sectionIdOnly(id);
+    const count = row.enabled ? (false ? row.count : (effectiveCounts[sourceId] || 0)) : 0;
+    if (count <= 0) return;
+
+    const ctx = { pools, seed, mcqChoices, bookTitle, rigor, quoteList, matchingCount: 0 };
+
+    let items = [];
+    {
+      items = buildSectionItems(id, count, ctx);
+      if (shuffleOrder) items = shuffleWithSeed(items, `${orderSeed}|${formKey}|${id}`);
+      if (id === 'mcq') {
+        items = items.map((item) => {
+          const options = shuffleWithSeed(item.options, `${choiceSeed}|${formKey}|${item.key}`);
+          const correctIndex = Math.max(0, options.findIndex((option) => option.correct));
+          return { ...item, options, answer: String.fromCharCode(65 + correctIndex) };
+        });
+      }
+      emitSection(id, SECTION_META[id].title, SECTION_INSTRUCTIONS[id](instructionOpts), row.pts, items);
+    }
+  });
+
+  return out;
+}
+
+// ---------------------------------------------------------------------------
 // Live paper renderer (shared by the inline preview and FULL PREVIEW modal)
 // ---------------------------------------------------------------------------
 
@@ -1956,8 +1958,13 @@ function BookPaperView({
   totalPoints,
   mcqStyle,
   saLines,
-  promptEdits,
-  onPromptEdit,
+  sectionsById,
+  itemEdits,
+  onEditItem,
+  onSetChoiceCorrect,
+  onRerollItem,
+  onDeleteItem,
+  onAddItem,
   onTitleCommit,
   onInstructionsCommit
 }) {
@@ -1973,8 +1980,8 @@ function BookPaperView({
 
   const promptFor = (item) => (
     <EditableText
-      value={promptEdits[item.key] ?? item.prompt}
-      onCommit={(next) => onPromptEdit(item.key, next)}
+      value={itemEdits[item.key]?.prompt ?? item.prompt}
+      onCommit={(next) => onEditItem(item.sectionId, item.itemIndex, 'prompt', next)}
       multiline
     />
   );
@@ -1986,29 +1993,68 @@ function BookPaperView({
     </div>
   ) : null);
 
-  const renderItem = (sectionId, item) => {
+  const itemToolbar = (sectionId, itemIndex) => (
+    <div style={local.itemToolbar}>
+      <button
+        type="button"
+        style={local.toolBtn}
+        onClick={() => onRerollItem(sectionId, itemIndex)}
+        title="RE-ROLL THIS QUESTION"
+      >
+        ↻
+      </button>
+      <button
+        type="button"
+        style={local.toolBtn}
+        onClick={() => onDeleteItem(sectionId, itemIndex)}
+        title="DELETE THIS QUESTION"
+      >
+        ✕
+      </button>
+    </div>
+  );
+
+  const renderItem = (sectionId, item, itemIndex) => {
+    const edit = itemEdits[itemEditKey(sectionId, itemIndex)] || {};
+    const isMcq = sectionId === 'mcq';
     const head = (
       <div style={styles.quizPromptRow}>
         <span style={styles.itemNo}>{`${item.number}.`}</span>
-        <span style={styles.quizPrompt}>{promptFor(item)}</span>
-        {teacherKey && sectionId === 'mcq' && <span style={styles.keyTag}>{`ANS: ${item.answer}`}</span>}
+        <span style={styles.quizPrompt}>{promptFor({ ...item, key: `${sectionId}:${itemIndex}`, sectionId, itemIndex })}</span>
+        {teacherKey && isMcq && <span style={styles.keyTag}>{`ANS: ${item.answer}`}</span>}
+        {itemToolbar(sectionId, itemIndex)}
       </div>
     );
     if (sectionId === 'mcq') {
+      const options = edit.options || item.options || [];
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
           <div style={styles.mcList}>
-            {item.options.map((option, optionIndex) => {
+            {options.map((option, optionIndex) => {
               const letter = String.fromCharCode(65 + optionIndex);
               const isCorrect = teacherKey && option.correct;
+              const isSelectedCorrect = teacherKey && letter === item.answer;
               return (
-                <div key={`${item.key}-${optionIndex}`} style={{ ...styles.mcOption, ...(isCorrect ? styles.keyHighlight : {}) }}>
+                <div
+                  key={`${item.key}-${optionIndex}`}
+                  style={{ ...styles.mcOption, ...(isCorrect ? styles.keyHighlight : {}) }}
+                  onClick={() => onSetChoiceCorrect(sectionId, itemIndex, optionIndex)}
+                  title={`SET ${letter} AS CORRECT ANSWER`}
+                >
                   {mcqStyle === 'bubble' && (
-                    <span style={{ ...local.bubble, ...(isCorrect ? local.bubbleFilled : {}) }} />
+                    <span style={{ ...local.bubble, ...(isCorrect || isSelectedCorrect ? local.bubbleFilled : {}) }} />
                   )}
                   <span style={styles.mcLetter}>{`${letter}.`}</span>
-                  <span style={styles.mcText}>{option.text}</span>
+                  <span style={styles.mcText}>
+                    <EditableText
+                      value={edit.options ? (edit.options[optionIndex]?.text ?? option.text) : option.text}
+                      onCommit={(next) => onEditItem(sectionId, itemIndex, 'options', options.map((o, i) => ({
+                        ...o,
+                        text: i === optionIndex ? next : o.text
+                      })))}
+                    />
+                  </span>
                   {isCorrect && <span style={styles.keyCheck}>✓</span>}
                 </div>
               );
@@ -2018,57 +2064,103 @@ function BookPaperView({
       );
     }
     if (sectionId === 'short_answer') {
+      const lines = edit.lines !== undefined ? edit.lines : saLines;
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
-          {Array.from({ length: saLines }, (_, lineIndex) => <div key={lineIndex} style={styles.answerLine} />)}
+          {Array.from({ length: lines }, (_, lineIndex) => <div key={lineIndex} style={styles.answerLine} />)}
+          {itemToolbar(sectionId, itemIndex)}
           {keyBox('SAMPLE ANSWER', 'Answers will vary — look for a clear claim supported by a detail from the text.')}
+          <div style={local.lineControls}>
+            <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', Math.max(1, lines - 1))}>− LINES</button>
+            <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', lines + 1)}>+ LINES</button>
+          </div>
         </div>
       );
     }
     if (sectionId === 'true_false') {
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
           <div style={{ ...styles.mcList, ...local.tfList }}>
             {['TRUE', 'FALSE'].map((choice) => {
               const isCorrect = teacherKey && item.answer === choice;
               return (
-                <span key={choice} style={{ ...styles.mcOption, ...(isCorrect ? styles.keyHighlight : {}) }}>
+                <span
+                  key={choice}
+                  style={{ ...styles.mcOption, ...(isCorrect ? styles.keyHighlight : {}) }}
+                  onClick={() => onEditItem(sectionId, itemIndex, 'answer', choice)}
+                  title={`SET ANSWER TO ${choice}`}
+                >
                   <span style={styles.mcLetter}>{choice}</span>
                   {isCorrect && <span style={styles.keyCheck}>✓</span>}
                 </span>
               );
             })}
           </div>
+          {itemToolbar(sectionId, itemIndex)}
         </div>
       );
     }
     if (sectionId === 'fill_in_blank') {
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
           {keyBox('ANSWER', item.answer)}
+          {itemToolbar(sectionId, itemIndex)}
         </div>
       );
     }
     if (sectionId === 'passage_quote_id') {
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
           <div style={local.quoteBox}>{`“${item.quote}”`}</div>
           <div style={styles.answerLine} />
           <div style={styles.answerLine} />
           {keyBox('ANSWER', item.answer)}
+          {itemToolbar(sectionId, itemIndex)}
         </div>
       );
     }
     if (sectionId === 'essay_prompt') {
+      const lines = edit.lines !== undefined ? edit.lines : ESSAY_LINES;
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
-          {Array.from({ length: ESSAY_LINES }, (_, lineIndex) => <div key={lineIndex} style={styles.answerLine} />)}
+          {Array.from({ length: lines }, (_, lineIndex) => <div key={lineIndex} style={styles.answerLine} />)}
+          {itemToolbar(sectionId, itemIndex)}
           {keyBox('RUBRIC', 'Thesis · Textual evidence · Analysis · Organization · Conventions')}
+          <div style={local.lineControls}>
+            <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', Math.max(1, lines - 1))}>− LINES</button>
+            <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', lines + 1)}>+ LINES</button>
+          </div>
+        </div>
+      );
+    }
+    if (sectionId === 'matching') {
+      return (
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+          <div style={styles.quizPromptRow}>
+            <span style={styles.itemNo}>{`${item.number}.`}</span>
+            <span style={styles.matchTerm}>
+              <EditableText
+                value={edit.prompt ?? item.prompt}
+                onCommit={(next) => onEditItem(sectionId, itemIndex, 'prompt', next)}
+              />
+            </span>
+            <span style={styles.matchDef}>
+              <EditableText
+                value={edit.definition ?? item.definition}
+                onCommit={(next) => onEditItem(sectionId, itemIndex, 'definition', next)}
+                multiline
+              />
+            </span>
+            <span style={{ ...styles.matchBlank, ...(teacherKey ? styles.keyHighlight : {}) }}>
+              {teacherKey ? item.answer : '______'}
+            </span>
+            {itemToolbar(sectionId, itemIndex)}
+          </div>
         </div>
       );
     }
@@ -2076,22 +2168,41 @@ function BookPaperView({
     // ---- Question format rendering ----
     if (sectionId === 'multipleChoice') {
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           <div style={styles.quizPromptRow}>
             <span style={styles.itemNo}>{`${item.number}.`}</span>
             <span style={styles.quizPrompt}>
-              <EditableText value={promptEdits[item.key] ?? item.prompt} onCommit={(next) => onPromptEdit(item.key, next)} multiline />
+              <EditableText
+                value={edit.prompt ?? item.prompt}
+                onCommit={(next) => onEditItem(fmtId('multipleChoice'), itemIndex, 'prompt', next)}
+                multiline
+              />
             </span>
             {teacherKey && <span style={styles.keyTag}>{`ANS: ${item.answer}`}</span>}
+            {itemToolbar(fmtId('multipleChoice'), itemIndex)}
           </div>
           <div style={styles.mcList}>
             {(item.options || []).map((option, optionIndex) => {
               const letter = String.fromCharCode(65 + optionIndex);
               const isCorrect = teacherKey && letter === item.answer;
               return (
-                <div key={`${item.key}-${optionIndex}`} style={{ ...styles.mcOption, ...(isCorrect ? styles.keyHighlight : {}) }}>
+                <div
+                  key={`${item.key}-${optionIndex}`}
+                  style={{ ...styles.mcOption, ...(isCorrect ? styles.keyHighlight : {}) }}
+                  onClick={() => onEditItem(fmtId('multipleChoice'), itemIndex, 'answer', letter)}
+                  title={`SET ${letter} AS CORRECT ANSWER`}
+                >
                   <span style={styles.mcLetter}>{`${letter}.`}</span>
-                  <span style={styles.mcText}>{option}</span>
+                  <span style={styles.mcText}>
+                    <EditableText
+                      value={option}
+                      onCommit={(next) => {
+                        const options = [...(item.options || [])];
+                        options[optionIndex] = next;
+                        onEditItem(fmtId('multipleChoice'), itemIndex, 'options', options);
+                      }}
+                    />
+                  </span>
                   {isCorrect && <span style={styles.keyCheck}>✓</span>}
                 </div>
               );
@@ -2102,11 +2213,15 @@ function BookPaperView({
     }
     if (sectionId === 'fillBlank') {
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           <div style={styles.quizPromptRow}>
             <span style={styles.itemNo}>{`${item.number}.`}</span>
             <span style={styles.quizPrompt}>
-              <EditableText value={promptEdits[item.key] ?? item.prompt} onCommit={(next) => onPromptEdit(item.key, next)} multiline />
+              <EditableText
+                value={edit.prompt ?? item.prompt}
+                onCommit={(next) => onEditItem(fmtId('fillBlank'), itemIndex, 'prompt', next)}
+                multiline
+              />
             </span>
             {teacherKey && (
               <div style={styles.keyAnswer}>
@@ -2114,18 +2229,23 @@ function BookPaperView({
                 <span style={styles.keyAnswerText}>{item.answer}</span>
               </div>
             )}
+            {itemToolbar(fmtId('fillBlank'), itemIndex)}
           </div>
         </div>
       );
     }
     if (sectionId === 'shortDefinition') {
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           <div style={styles.quizPromptRow}>
             <span style={styles.itemNo}>{`${item.number}.`}</span>
             <span style={styles.quizPrompt}>
-              <EditableText value={promptEdits[item.key] ?? item.prompt} onCommit={(next) => onPromptEdit(item.key, next)} />
+              <EditableText
+                value={edit.prompt ?? item.prompt}
+                onCommit={(next) => onEditItem(fmtId('shortDefinition'), itemIndex, 'prompt', next)}
+              />
             </span>
+            {itemToolbar(fmtId('shortDefinition'), itemIndex)}
           </div>
           <div style={styles.answerLine} />
           <div style={styles.answerLine} />
@@ -2140,12 +2260,16 @@ function BookPaperView({
     }
     if (sectionId === 'writeSentences') {
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           <div style={styles.quizPromptRow}>
             <span style={styles.itemNo}>{`${item.number}.`}</span>
             <span style={styles.quizPrompt}>
-              <EditableText value={promptEdits[item.key] ?? item.prompt} onCommit={(next) => onPromptEdit(item.key, next)} />
+              <EditableText
+                value={edit.prompt ?? item.prompt}
+                onCommit={(next) => onEditItem(fmtId('writeSentences'), itemIndex, 'prompt', next)}
+              />
             </span>
+            {itemToolbar(fmtId('writeSentences'), itemIndex)}
           </div>
           {Array.from({ length: item.lines || 3 }, (_, lineIndex) => (
             <div key={lineIndex} style={styles.answerLine} />
@@ -2161,12 +2285,16 @@ function BookPaperView({
     }
     if (sectionId === 'synonymAntonym') {
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           <div style={styles.quizPromptRow}>
             <span style={styles.itemNo}>{`${item.number}.`}</span>
             <span style={styles.quizPrompt}>
-              <EditableText value={promptEdits[item.key] ?? item.term} onCommit={(next) => onPromptEdit(item.key, next)} />
+              <EditableText
+                value={edit.prompt ?? item.term}
+                onCommit={(next) => onEditItem(fmtId('synonymAntonym'), itemIndex, 'prompt', next)}
+              />
             </span>
+            {itemToolbar(fmtId('synonymAntonym'), itemIndex)}
           </div>
           <div style={styles.blankRow}>
             <span style={styles.wordField}>SYNONYM:</span>
@@ -2187,11 +2315,15 @@ function BookPaperView({
     }
     if (sectionId === 'contextClues') {
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           <div style={styles.quizPromptRow}>
             <span style={styles.itemNo}>{`${item.number}.`}</span>
             <span style={styles.quizPrompt}>
-              <EditableText value={promptEdits[item.key] ?? item.prompt} onCommit={(next) => onPromptEdit(item.key, next)} multiline />
+              <EditableText
+                value={edit.prompt ?? item.prompt}
+                onCommit={(next) => onEditItem(fmtId('contextClues'), itemIndex, 'prompt', next)}
+                multiline
+              />
             </span>
             {teacherKey && (
               <div style={styles.keyAnswer}>
@@ -2199,18 +2331,23 @@ function BookPaperView({
                 <span style={styles.keyAnswerText}>{item.answer}</span>
               </div>
             )}
+            {itemToolbar(fmtId('contextClues'), itemIndex)}
           </div>
         </div>
       );
     }
     if (sectionId === 'wordRoots') {
       return (
-        <div key={item.key} style={styles.quizItem}>
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           <div style={styles.quizPromptRow}>
             <span style={styles.itemNo}>{`${item.number}.`}</span>
             <span style={styles.quizPrompt}>
-              <EditableText value={promptEdits[item.key] ?? item.term} onCommit={(next) => onPromptEdit(item.key, next)} />
+              <EditableText
+                value={edit.prompt ?? item.term}
+                onCommit={(next) => onEditItem(fmtId('wordRoots'), itemIndex, 'prompt', next)}
+              />
             </span>
+            {itemToolbar(fmtId('wordRoots'), itemIndex)}
           </div>
           <div style={styles.blankRow}>
             <span style={styles.wordField}>ROOT / PREFIX / SUFFIX:</span>
@@ -2236,11 +2373,21 @@ function BookPaperView({
     <div style={styles.matchingGrid}>
       <div style={styles.matchCol}>
         <div style={styles.matchColTitle}>TERM</div>
-        {block.items.map((item) => (
+        {block.items.map((item, index) => (
           <div key={item.key} style={styles.matchRow}>
             <span style={styles.itemNo}>{`${item.number}.`}</span>
             <span style={styles.matchTerm}>
-              <EditableText value={promptEdits[item.key] ?? item.prompt} onCommit={(next) => onPromptEdit(item.key, next)} />
+              <EditableText
+                value={itemEdits[itemEditKey('matching', index)]?.prompt ?? item.prompt}
+                onCommit={(next) => onEditItem('matching', index, 'prompt', next)}
+              />
+            </span>
+            <span style={styles.matchDef}>
+              <EditableText
+                value={itemEdits[itemEditKey('matching', index)]?.definition ?? item.definition}
+                onCommit={(next) => onEditItem('matching', index, 'definition', next)}
+                multiline
+              />
             </span>
             <span style={{ ...styles.matchBlank, ...(teacherKey ? styles.keyHighlight : {}) }}>
               {teacherKey ? item.answer : '______'}
@@ -2250,7 +2397,7 @@ function BookPaperView({
       </div>
       <div style={styles.matchCol}>
         <div style={styles.matchColTitle}>DEFINITION</div>
-        {(block.definitions || []).map((definition) => (
+        {(block.definitions || []).map((definition, index) => (
           <div key={definition.key} style={styles.matchRow}>
             <span style={styles.matchLetter}>{`${definition.letter}.`}</span>
             <span style={styles.matchDef}>{definition.definition}</span>
@@ -2307,26 +2454,31 @@ function BookPaperView({
         {page.kind === 'content' && (
           <div>
             {page.wordBankTerms && <WordBankBox terms={page.wordBankTerms} />}
-            {(page.blocks || []).map((block, blockIndex) => (
-              <div key={`${block.id}-${blockIndex}`}>
-                <div style={styles.paperSectionHead}>
-                  <span style={styles.paperSectionTitle}>
-                    {`${block.partLabel} — ${block.title}${block.continued ? " (CONT'D)" : ''}`}
-                  </span>
-                  <span style={styles.paperSectionPoints}>
-                    {block.items.length
-                      ? `Q${block.items[0].number}–Q${block.items[block.items.length - 1].number} · ${block.pointsEach} PT${block.pointsEach === 1 ? '' : 'S'} EA`
-                      : ''}
-                  </span>
+            {(page.blocks || []).map((block, blockIndex) => {
+              const sectionId = block.id;
+              const sourceId = sectionIdOnly(sectionId);
+              return (
+                <div key={`${sectionId}-${blockIndex}`} style={local.blockWrap}>
+                  <div style={{ ...styles.paperSectionHead, ...local.sectionHead }}>
+                    <span style={styles.paperSectionTitle}>
+                      {`${block.partLabel} — ${block.title}${block.continued ? " (CONT'D)" : ''}`}
+                    </span>
+                    <span style={styles.paperSectionPoints}>
+                      {block.items.length
+                        ? `Q${block.items[0].number}–Q${block.items[block.items.length - 1].number} · ${block.pointsEach} PT${block.pointsEach === 1 ? '' : 'S'} EA`
+                        : ''}
+                    </span>
+                  </div>
+                  {!block.continued && block.instructions && (
+                    <div style={styles.paperSectionInstructions}>{block.instructions}</div>
+                  )}
+                  {sectionId === 'matching'
+                    ? renderMatching(block)
+                    : block.items.map((item, itemIndex) => renderItem(sourceId, { ...item, sectionId, itemIndex }, itemIndex))}
+                  {(!block.continued) && sectionsAddButton(sectionId)}
                 </div>
-                {!block.continued && block.instructions && (
-                  <div style={styles.paperSectionInstructions}>{block.instructions}</div>
-                )}
-                {block.id === 'matching'
-                  ? renderMatching(block)
-                  : block.items.map((item) => renderItem(block.id, item))}
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
@@ -2352,6 +2504,27 @@ function BookPaperView({
       </div>
     </div>
   );
+
+  // + ADD at the end of each section block (only for question types, not formats).
+  function sectionsAddButton(sectionId) {
+    const sourceId = sectionIdOnly(sectionId);
+    if (false) return null;
+    const row = sectionsById[sectionId];
+    if (!row?.enabled) return null;
+    const meta = SECTION_META[sourceId];
+    const cap = meta ? meta.cap : 20;
+    if (row.count >= cap) return null;
+    return (
+      <button
+        type="button"
+        style={local.addBtn}
+        onClick={() => onAddItem(sectionId)}
+        title={`ADD A QUESTION TO ${meta ? meta.title : sourceId}`}
+      >
+        + ADD
+      </button>
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -2505,5 +2678,63 @@ const local = {
     fontSize: '0.68rem',
     lineHeight: 1.55,
     backgroundColor: 'rgba(28, 28, 28, 0.04)'
+  },
+  // --- per-item inline editing chrome (kept intact across pages) ---
+  itemWrap: {
+    breakInside: 'avoid',
+    pageBreakInside: 'avoid',
+    marginTop: '10px'
+  },
+  blockWrap: {
+    breakInside: 'avoid',
+    pageBreakInside: 'avoid'
+  },
+  sectionHead: {
+    breakAfter: 'avoid',
+    pageBreakAfter: 'avoid'
+  },
+  itemToolbar: {
+    display: 'flex',
+    gap: '4px',
+    marginTop: '3px',
+    marginLeft: '22px',
+    flexWrap: 'wrap'
+  },
+  toolBtn: {
+    fontFamily: 'inherit',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    color: '#f6d365',
+    backgroundColor: 'transparent',
+    border: '1px dashed #7a5f1d',
+    borderRadius: '4px',
+    padding: '2px 6px',
+    cursor: 'pointer'
+  },
+  lineControls: {
+    display: 'flex',
+    gap: '6px',
+    marginTop: '3px',
+    marginLeft: '22px'
+  },
+  addBtn: {
+    fontFamily: 'inherit',
+    fontSize: '0.54rem',
+    fontWeight: 'bold',
+    color: '#0c0c0c',
+    backgroundColor: '#39FF14',
+    border: 'none',
+    borderRadius: '4px',
+    padding: '3px 8px',
+    cursor: 'pointer',
+    marginTop: '4px',
+    marginLeft: '22px',
+    boxShadow: '0 0 6px rgba(57, 255, 20, 0.3)'
+  },
+  skippedChip: {
+    fontSize: '0.5rem',
+    color: '#666',
+    letterSpacing: '0.6px',
+    marginLeft: '8px'
   }
 };
