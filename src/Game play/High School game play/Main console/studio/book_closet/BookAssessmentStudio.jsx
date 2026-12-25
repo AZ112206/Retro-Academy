@@ -36,11 +36,6 @@ import {
   clampExtraBlankPages,
   MAX_EXTRA_BLANK_PAGES,
   shuffleWithSeed,
-  evenSplitCounts,
-  clampSectionCounts,
-  setSectionCount as setSectionCountValue,
-  allocatedQuestions,
-  fillSectionCounts
 } from '../textbooks/english/vocab/index.js';
 
 // ---------------------------------------------------------------------------
@@ -62,6 +57,7 @@ const SECTION_META = {
 const MAX_ITEMS = 60;
 const MAX_POINTS = 200;
 const MAX_POINTS_EACH = 10;
+const EMPTY_FORMAT_ROWS = [];
 
 const DEFAULT_TYPES = {
   mcq: true, short_answer: false, true_false: false, matching: false,
@@ -117,25 +113,6 @@ function kindLabelFor(assignmentType, cwHwMode) {
 
 const ORDER_STORAGE_KEY = 'ra.bookAssessment.sectionOrder';
 
-function normalizeOrder(order) {
-  const valid = Array.isArray(order) ? order.filter((id, i) => SECTION_IDS.includes(id) && order.indexOf(id) === i) : [];
-  return [...valid, ...SECTION_IDS.filter((id) => !valid.includes(id))];
-}
-
-// Persisted section layout (order + which types are on) across builder sessions.
-function loadStoredLayout() {
-  try {
-    const raw = window.localStorage?.getItem(ORDER_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    return {
-      sectionOrder: normalizeOrder(parsed?.sectionOrder),
-      questionTypes: { ...DEFAULT_TYPES, ...(parsed?.questionTypes && typeof parsed.questionTypes === 'object' ? parsed.questionTypes : {}) }
-    };
-  } catch {
-    return null;
-  }
-}
 
 function initialPeriodFor(schedule, activePeriod, coursePeriod) {
   const entries = Array.isArray(schedule) ? schedule : [];
@@ -320,19 +297,8 @@ const SECTION_INSTRUCTIONS = {
 // Section list model (types + formats in one ordered list)
 // ---------------------------------------------------------------------------
 
-const DEFAULT_SECTIONS = [
-  { id: 'mcq', enabled: true, count: 5, pts: 2 },
-  { id: 'short_answer', enabled: false, count: 3, pts: 5 },
-  { id: 'true_false', enabled: false, count: 5, pts: 1 },
-  { id: 'matching', enabled: false, count: 5, pts: 2 },
-  { id: 'fill_in_blank', enabled: false, count: 5, pts: 2 },
-  { id: 'passage_quote_id', enabled: false, count: 3, pts: 3 },
-  { id: 'essay_prompt', enabled: false, count: 1, pts: 10 }
-];
-
 function sectionIdOnly(id) { return id; }
 const fmtId = (id) => id;
-const fmtOf = (id) => id;
 
 // Build the full ordered section list: types (honoring DEFAULT_TYPES/DEFAULT_COUNTS/DEFAULT_POINTS)
 // followed by QUIZ formats (disabled by default). Migration merges saved state in.
@@ -349,13 +315,6 @@ function buildSectionList(saved = null) {
   const savedTypes = saved?.questionTypes || {};
   const savedCounts = saved?.counts || {};
   const savedPoints = saved?.pointsEach || {};
-  const savedFormats = saved?.formats || [];
-  const savedSectionCounts = saved?.sectionCounts || {};
-  const savedSectionPoints = saved?.sectionPoints || {};
-
-  const formatEnabled = {};
-  savedFormats.forEach((fid) => { formatEnabled[fmtId(fid)] = true; });
-
   SECTION_IDS.forEach((id) => {
     const prev = migration?.find((row) => row.id === id);
     if (prev) {
@@ -448,7 +407,7 @@ function itemCost(sectionId, item, opts) {
 // page; overflow moves to the next page). Each question item stays whole;
 // section headers ride with their first question; long sections continue on
 // subsequent pages. Scrap pages are appended at the end.
-function buildAssessmentPages({ sections, stackSections, wordBankTerms, scrapPaper, extraBlankPages, teacherKey, showScore, saLines, seed }) {
+function buildAssessmentPages({ sections, stackSections = true, wordBankTerms, scrapPaper, extraBlankPages, teacherKey, showScore, saLines, seed }) {
   const pages = [];
   const opts = { teacherKey, saLines };
   let current = null;
@@ -495,7 +454,7 @@ function buildAssessmentPages({ sections, stackSections, wordBankTerms, scrapPap
       // Can the section header + first question fit on the current page?
       const firstCost = itemCost(section.id, items[0], opts);
       const needNewPage = current.blocks.length > 0 &&
-        current.used + SECTION_HEAD_UNITS + firstCost > current.cap;
+        (!stackSections || current.used + SECTION_HEAD_UNITS + firstCost > current.cap);
 
       if (needNewPage) newPage();
 
@@ -570,7 +529,9 @@ export default function BookAssessmentStudio({
   const [rigor, setRigor] = useState('balanced');
   const [track, setTrack] = useState('standard');
   const [sections, setSections] = useState(() => buildSectionList().list);
-  const [sectionsById, setSectionsById] = useState(() => buildSectionList().byId);
+  // sectionsById is derived from `sections` so toggles/counts/points stay in sync
+  // (a separate state copy here was going stale after every setSectionField).
+  const sectionsById = useMemo(() => Object.fromEntries(sections.map((row) => [row.id, row])), [sections]);
   const [mcqChoices, setMcqChoices] = useState(4);
   const [mcqStyle, setMcqStyle] = useState('circle');
   const [shortAnswerLines, setShortAnswerLines] = useState('standard');
@@ -627,7 +588,6 @@ export default function BookAssessmentStudio({
 
     const migrated = buildSectionList(saved);
     setSections(migrated.list);
-    setSectionsById(migrated.byId);
 
     setMcqChoices([3, 4, 5].includes(saved.mcqChoices) ? saved.mcqChoices : 4);
     setMcqStyle(saved.mcqStyle === 'bubble' ? 'bubble' : 'circle');
@@ -684,13 +644,12 @@ export default function BookAssessmentStudio({
 
   const isQuiz = assignmentType === 'quiz' || assignmentType === 'test';
   const enabledRows = sections.filter((row) => row.enabled);
-  const typeRows = enabledRows.filter((row) => !false);
-  const formatRows = enabledRows.filter((row) => false);
+  const typeRows = enabledRows;
+  const formatRows = EMPTY_FORMAT_ROWS;
 
   // Clamped per-type counts, distributed in the sections order so reordering
   // changes how the 60-item / 200-point budget is consumed.
   const typeOrder = typeRows.map((row) => sectionIdOnly(row.id));
-  const typeTypes = Object.fromEntries(typeRows.map((row) => [sectionIdOnly(row.id), true]));
   const effectiveCounts = useMemo(() => {
     const types = Object.fromEntries(typeRows.map((row) => [sectionIdOnly(row.id), true]));
     const counts = Object.fromEntries(typeRows.map((row) => [sectionIdOnly(row.id), row.count]));
@@ -698,12 +657,7 @@ export default function BookAssessmentStudio({
     return fitCounts(typeOrder, types, counts, pts);
   }, [typeOrder, typeRows]);
 
-  const formatAllocated = useMemo(() => {
-    if (!isQuiz) return 0;
-    const counts = {};
-    formatRows.forEach((row) => { counts[fmtOf(row.id)] = row.count; });
-    return allocatedQuestions(counts, QUIZ_FORMATS.map((f) => f.id));
-  }, [isQuiz, formatRows]);
+  const formatAllocated = 0;
 
   const formatTotalPoints = useMemo(() => {
     if (!isQuiz) return 0;
@@ -770,15 +724,6 @@ export default function BookAssessmentStudio({
   const shouldShuffleOrder = orderSeed > 0 || formKey === 'B';
 
   const printedSections = useMemo(() => {
-    const ctx = {
-      pools,
-      seed: shuffleSeed,
-      mcqChoices,
-      bookTitle: displayTitle,
-      rigor,
-      quoteList,
-      matchingCount: sectionsById.matching?.enabled ? (effectiveCounts.matching || 0) : 0
-    };
     const builtSections = buildPrintedSections({
       sections,
       pools,
@@ -916,14 +861,6 @@ export default function BookAssessmentStudio({
     setCustomInstructions(null);
   };
 
-  const chooseMixed = () => {
-    setSections((current) => current.map((row) => {
-      if (false) return { ...row, enabled: true, count: row.count || 5 };
-      return row;
-    }));
-    setCustomInstructions(null);
-  };
-
   const othersTotals = (id) => {
     let items = 0;
     let points = 0;
@@ -944,7 +881,7 @@ export default function BookAssessmentStudio({
   const updateCount = (id, raw) => {
     const sid = sectionIdOnly(id);
     const meta = SECTION_META[sid];
-    const cap = false ? 60 : (meta ? meta.cap : 20);
+    const cap = meta ? meta.cap : 20;
     const requested = clamp(toInt(raw, 0), 0, cap);
     const others = othersTotals(id);
     const pts = sectionsById[id]?.pts || 1;
@@ -958,7 +895,7 @@ export default function BookAssessmentStudio({
   const updatePoints = (id, raw) => {
     const requested = clamp(toInt(raw, 1) || 1, 1, MAX_POINTS_EACH);
     const row = sectionsById[id];
-    const count = row && row.enabled ? (false ? row.count : (effectiveCounts[sectionIdOnly(id)] || 0)) : 0;
+    const count = row && row.enabled ? (effectiveCounts[sectionIdOnly(id)] || 0) : 0;
     let next = requested;
     if (count > 0) {
       const others = othersTotals(id);
@@ -973,7 +910,7 @@ export default function BookAssessmentStudio({
       flash('TURN ON A QUESTION TYPE FIRST', 'bad');
       return;
     }
-    setSections((current) => current.map((row) => row.enabled ? { ...row, count: false ? 60 : (SECTION_META[sectionIdOnly(row.id)]?.cap || 20) } : row));
+    setSections((current) => current.map((row) => row.enabled ? { ...row, count: (SECTION_META[sectionIdOnly(row.id)]?.cap || 20) } : row));
     flash('FILLED TO CAPS ✓');
   };
 
@@ -993,11 +930,13 @@ export default function BookAssessmentStudio({
     flash(`EVEN SPLIT ✓ · ${enabledRows.length} SECTION${enabledRows.length === 1 ? '' : 'S'}`);
   };
 
-  const isCustomOrder = sections.join(',') !== DEFAULT_SECTIONS.map((s) => s.id).join(',')
-    || sections.length !== DEFAULT_SECTIONS.length + QUIZ_FORMATS.length;
+  const isCustomOrder = sections.map((row) => row.id).join(',') !== SECTION_IDS.join(',')
+    || sections.length !== SECTION_IDS.length;
   const resetOrder = () => {
-    const { list } = buildSectionList();
-    setSections(list);
+    setSections((current) => {
+      const byId = Object.fromEntries(current.map((row) => [row.id, row]));
+      return SECTION_IDS.map((id) => (byId[id] ? { ...byId[id] } : { id, enabled: DEFAULT_TYPES[id], count: DEFAULT_COUNTS[id], pts: DEFAULT_POINTS[id] }));
+    });
     setCustomInstructions(null);
   };
 
@@ -1127,7 +1066,7 @@ export default function BookAssessmentStudio({
     flash('QUESTION RE-ROLLED ✓');
   };
 
-  const deleteItem = (sectionId, index) => {
+  const deleteItem = (sectionId) => {
     const row = sectionsById[sectionId];
     if (!row || !row.enabled || row.count <= 1) return;
     setSectionField(sectionId, 'count', row.count - 1);
@@ -1255,9 +1194,8 @@ export default function BookAssessmentStudio({
     setCheckedUnits(initialChecked());
     setRigor('balanced');
     setTrack('standard');
-    const { list, byId } = buildSectionList();
+    const { list } = buildSectionList();
     setSections(list);
-    setSectionsById(byId);
     setMcqChoices(4);
     setMcqStyle('circle');
     setShortAnswerLines('standard');
@@ -1912,14 +1850,13 @@ function buildPrintedSections({ sections, pools, seed, mcqChoices, bookTitle, ri
   sections.forEach((row) => {
     const id = row.id;
     const sourceId = sectionIdOnly(id);
-    const count = row.enabled ? (false ? row.count : (effectiveCounts[sourceId] || 0)) : 0;
+    const count = row.enabled ? (effectiveCounts[sourceId] || 0) : 0;
     if (count <= 0) return;
 
-    const ctx = { pools, seed, mcqChoices, bookTitle, rigor, quoteList, matchingCount: 0 };
+    const ctx = { pools, seed, mcqChoices, bookTitle, rigor, quoteList, matchingCount: (effectiveCounts?.matching || 0) };
 
-    let items = [];
+    let items = buildSectionItems(id, count, ctx);
     {
-      items = buildSectionItems(id, count, ctx);
       if (shuffleOrder) items = shuffleWithSeed(items, `${orderSeed}|${formKey}|${id}`);
       if (id === 'mcq') {
         items = items.map((item) => {
@@ -1980,7 +1917,7 @@ function BookPaperView({
 
   const promptFor = (item) => (
     <EditableText
-      value={itemEdits[item.key]?.prompt ?? item.prompt}
+      value={(itemEdits[itemEditKey(item.sectionId, item.itemIndex)]?.prompt) ?? item.prompt}
       onCommit={(next) => onEditItem(item.sectionId, item.itemIndex, 'prompt', next)}
       multiline
     />
@@ -2069,7 +2006,6 @@ function BookPaperView({
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
           {Array.from({ length: lines }, (_, lineIndex) => <div key={lineIndex} style={styles.answerLine} />)}
-          {itemToolbar(sectionId, itemIndex)}
           {keyBox('SAMPLE ANSWER', 'Answers will vary — look for a clear claim supported by a detail from the text.')}
           <div style={local.lineControls}>
             <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', Math.max(1, lines - 1))}>− LINES</button>
@@ -2098,7 +2034,6 @@ function BookPaperView({
               );
             })}
           </div>
-          {itemToolbar(sectionId, itemIndex)}
         </div>
       );
     }
@@ -2107,7 +2042,6 @@ function BookPaperView({
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
           {keyBox('ANSWER', item.answer)}
-          {itemToolbar(sectionId, itemIndex)}
         </div>
       );
     }
@@ -2119,7 +2053,6 @@ function BookPaperView({
           <div style={styles.answerLine} />
           <div style={styles.answerLine} />
           {keyBox('ANSWER', item.answer)}
-          {itemToolbar(sectionId, itemIndex)}
         </div>
       );
     }
@@ -2129,7 +2062,6 @@ function BookPaperView({
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
           {Array.from({ length: lines }, (_, lineIndex) => <div key={lineIndex} style={styles.answerLine} />)}
-          {itemToolbar(sectionId, itemIndex)}
           {keyBox('RUBRIC', 'Thesis · Textual evidence · Analysis · Organization · Conventions')}
           <div style={local.lineControls}>
             <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', Math.max(1, lines - 1))}>− LINES</button>
@@ -2397,7 +2329,7 @@ function BookPaperView({
       </div>
       <div style={styles.matchCol}>
         <div style={styles.matchColTitle}>DEFINITION</div>
-        {(block.definitions || []).map((definition, index) => (
+        {(block.definitions || []).map((definition) => (
           <div key={definition.key} style={styles.matchRow}>
             <span style={styles.matchLetter}>{`${definition.letter}.`}</span>
             <span style={styles.matchDef}>{definition.definition}</span>
@@ -2508,7 +2440,6 @@ function BookPaperView({
   // + ADD at the end of each section block (only for question types, not formats).
   function sectionsAddButton(sectionId) {
     const sourceId = sectionIdOnly(sectionId);
-    if (false) return null;
     const row = sectionsById[sectionId];
     if (!row?.enabled) return null;
     const meta = SECTION_META[sourceId];

@@ -119,6 +119,11 @@ export default function VocabListsStudio({
     window.setTimeout(() => setNotice(null), 2200);
   };
 
+  const resetDocCopy = () => {
+    setCustomTitle(null);
+    setCustomInstructions(null);
+  };
+
   // ---- hydrate a saved library item (OPEN in Saved Library) ----
   useEffect(() => {
     const saved = openDoc?.doc?.vocab;
@@ -221,13 +226,12 @@ export default function VocabListsStudio({
       return sum + cnt * pts;
     }, 0);
   }, [isQuiz, activeSectionCounts, formats, sectionPoints]);
-  const sectionPointsReduce = () => totalPoints;
   const questionCount = mode === 'handout' ? words.length : allocatedCount;
 
   const rangeSeed = selectionMode === 'alpha'
     ? `alpha|${letterRange[0]}|${letterRange[1]}`
     : `random|${randomSeed}`;
-  const pageSeed = `vocab|${track}|${rangeSeed}|${count}`;
+  const pageSeed = `vocab|${track}|${rangeSeed}|${count}|${shuffleSeed}`;
   const pages = useMemo(() => buildVocabPages({
     words,
     mode,
@@ -255,7 +259,8 @@ export default function VocabListsStudio({
     handoutBelow ? 'hbelow' : 'hpages',
     wordBank ? 'wb' : 'no-wb', scrapPaper ? `sp${extraBlankPages}` : 'no-sp', teacherKey ? 'key' : 'student',
     doubleSided ? '2s' : '1s',
-    customWords.length
+    customWords.length,
+    shuffleSeed
   ].join('|');
   useEffect(() => {
     setPageIndex(0);
@@ -302,11 +307,6 @@ export default function VocabListsStudio({
   });
 
   // ---- handlers ----
-  const resetDocCopy = () => {
-    setCustomTitle(null);
-    setCustomInstructions(null);
-  };
-
   const switchMode = (nextMode) => {
     setMode(nextMode);
     resetDocCopy();
