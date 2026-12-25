@@ -27,6 +27,7 @@ import { paperSheetStyles } from '../paperSheetStyles.js';
 import { estimateVocabPrint, WASTE_LEVELS } from '../costMeter.js';
 import { Chip, Stat, EditableText, WordBankBox, studioStyles as styles } from '../studioShared.jsx';
 import { subjectKeyFromCourse } from '../courseModel.js';
+import { generateBookAssessment, regenerateSingleBookQuestion } from '../agents/bookAssessmentAgent/index.js';
 import {
   TRACK_ORDER,
   TRACK_LABELS,
@@ -89,6 +90,69 @@ const RIGOR_FORECAST = {
   balanced: 'Steady morale, Dept Head on track.',
   brutal: 'Revolt/low-morale risk, higher rigor respect (with parent-email escalation risk if class average crashes).'
 };
+
+const TIER_KEYS = ['standard', 'honors', 'advanced'];
+const TIER_PRESETS = [
+  { label: '100% STD', mix: { standard: 100, honors: 0, advanced: 0 } },
+  { label: '50/50', mix: { standard: 50, honors: 50, advanced: 0 } },
+  { label: '20/40/40', mix: { standard: 20, honors: 40, advanced: 40 } },
+  { label: '100% ADV', mix: { standard: 0, honors: 0, advanced: 100 } }
+];
+
+// Keep the three track percentages summing to exactly 100.
+function normalizeTierMix(next, changedKey = null) {
+  const clean = {};
+  TIER_KEYS.forEach((key) => {
+    clean[key] = clamp(Math.round(Number(next?.[key]) || 0), 0, 100);
+  });
+  if (changedKey) {
+    const others = TIER_KEYS.filter((key) => key !== changedKey);
+    const remaining = 100 - clean[changedKey];
+    const otherSum = others.reduce((sum, key) => sum + clean[key], 0);
+    if (otherSum <= 0) {
+      // split the remainder evenly across the other two tracks
+      const base = Math.floor(remaining / others.length);
+      others.forEach((key, i) => { clean[key] = base + (i === 0 ? remaining - base * others.length : 0); });
+    } else {
+      let assigned = 0;
+      others.forEach((key, i) => {
+        if (i === others.length - 1) clean[key] = remaining - assigned;
+        else {
+          const share = Math.round((clean[key] / otherSum) * remaining);
+          clean[key] = share;
+          assigned += share;
+        }
+      });
+    }
+  } else {
+    const sum = TIER_KEYS.reduce((acc, key) => acc + clean[key], 0);
+    if (sum !== 100) {
+      // scale proportionally to 100
+      if (sum <= 0) clean.standard = 100;
+      else {
+        let assigned = 0;
+        TIER_KEYS.forEach((key, i) => {
+          if (i === TIER_KEYS.length - 1) clean[key] = 100 - assigned;
+          else {
+            const share = Math.round((clean[key] / sum) * 100);
+            clean[key] = share;
+            assigned += share;
+          }
+        });
+      }
+    }
+  }
+  return clean;
+}
+
+// Convert percentages into exact integer tier quotas across a total item count.
+function tierQuotas(total, mix) {
+  const t = Math.max(0, Math.round(Number(total) || 0));
+  const std = Math.round(t * ((Number(mix?.standard) || 0) / 100));
+  const hon = Math.round(t * ((Number(mix?.honors) || 0) / 100));
+  const adv = Math.max(0, t - std - hon);
+  return { standard: std, honors: hon, advanced: adv };
+}
 
 // Page capacity in layout "units" (~ one printed text line each).
 const PAGE_UNITS = 32;
@@ -180,7 +244,18 @@ function unitPools(selectedUnits) {
 }
 
 function buildSectionItems(sectionId, count, ctx) {
-  const { pools, seed, mcqChoices, bookTitle, rigor, quoteList } = ctx;
+  const { pools, seed, mcqChoices, bookTitle, rigor, quoteList, agentItems } = ctx;
+  // Prefer agent-generated grounded items when available.
+  if (agentItems && Array.isArray(agentItems[sectionId]) && agentItems[sectionId].length) {
+    const source = agentItems[sectionId];
+    const out = [];
+    for (let i = 0; i < count; i += 1) {
+      const base = source[i % source.length];
+      if (!base) break;
+      out.push({ ...base, key: base.key || `${sectionId}-${i + 1}` });
+    }
+    if (out.length) return out;
+  }
   const labels = pools.labels.length ? pools.labels : [bookTitle];
   const label = (i) => labels[(i + seed) % labels.length];
   const hasChars = pools.characters.length > 0;
@@ -528,6 +603,17 @@ export default function BookAssessmentStudio({
   const [checkedUnits, setCheckedUnits] = useState(initialChecked);
   const [rigor, setRigor] = useState('balanced');
   const [track, setTrack] = useState('standard');
+  const [tierMix, setTierMix] = useState({ standard: 100, honors: 0, advanced: 0 });
+  const [agentItems, setAgentItems] = useState({});
+  const [agentStatus, setAgentStatus] = useState(null);
+  const [generating, setGenerating] = useState(false);
+
+  const tierMismatchWarning = useMemo(() => {
+    if (track === 'standard' && (tierMix.honors + tierMix.advanced) > 0) return 'Higher-tier questions dialed into a Standard class — morale / parent-email / grade-inflation risk.';
+    if (track === 'honors' && (tierMix.standard > 0 || tierMix.advanced > 0)) return 'Tier mix does not match an Honors class — morale / parent-email / grade-inflation risk.';
+    if (track === 'advanced' && (tierMix.standard + tierMix.honors) > 0) return 'Lower-tier questions dialed into an Advanced class — grade-inflation risk.';
+    return null;
+  }, [track, tierMix]);
   const [sections, setSections] = useState(() => buildSectionList().list);
   // sectionsById is derived from `sections` so toggles/counts/points stay in sync
   // (a separate state copy here was going stale after every setSectionField).
@@ -585,6 +671,7 @@ export default function BookAssessmentStudio({
     setCheckedUnits(new Set(Array.isArray(saved.checkedUnits) ? saved.checkedUnits : []));
     setRigor(['easy', 'balanced', 'brutal'].includes(saved.rigor) ? saved.rigor : 'balanced');
     setTrack(TRACK_ORDER.includes(saved.track) ? saved.track : 'standard');
+    if (saved.tierMix) setTierMix(normalizeTierMix(saved.tierMix));
 
     const migrated = buildSectionList(saved);
     setSections(migrated.list);
@@ -737,7 +824,8 @@ export default function BookAssessmentStudio({
       orderSeed,
       formKey,
       choiceSeed,
-      effectiveCounts
+      effectiveCounts,
+      agentItems
     });
     // Apply stable inline edits on top of generated items.
     return builtSections.map((section) => {
@@ -748,7 +836,7 @@ export default function BookAssessmentStudio({
         items: section.items.map((item, index) => applyItemEdit(item, sourceId, itemEdits[itemEditKey(sourceId, index)]))
       };
     });
-  }, [sections, sectionsById, pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, choiceSeed, effectiveCounts, itemEdits]);
+  }, [sections, sectionsById, pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, choiceSeed, effectiveCounts, itemEdits, agentItems]);
 
   const wordBankTerms = useMemo(() => {
     if (!wordBank || !hasBankSections) return [];
@@ -964,13 +1052,40 @@ export default function BookAssessmentStudio({
     });
   };
 
-  const generate = () => {
+  const generate = async () => {
     setShuffleSeed((s) => s + 1);
+    setGenerating(true);
+    setAgentStatus('Starting...');
     if (unassigned) {
       flash("GENERATED — NO CHAPTERS / ACTS SELECTED, PROMPTS WON'T BE TIED TO THE TEXT", 'bad');
+      setGenerating(false);
+      setAgentStatus(null);
       return;
     }
-    flash(`GENERATED ✓ · ${totalItems} ITEM${totalItems === 1 ? '' : 'S'} · ${scopeLabel.toUpperCase()}`);
+    const itemCounts = Object.fromEntries(
+      sections.map((row) => [row.id, row.enabled ? row.count : 0])
+    );
+    try {
+      const result = await generateBookAssessment({
+        bookId,
+        bookTitle: displayTitle,
+        units: safeUnits,
+        checkedUnitIds: Array.from(checkedUnits),
+        itemCounts,
+        tierMix,
+        mcqChoices,
+        seed: shuffleSeed + 1,
+        onStatus: (status) => setAgentStatus(status)
+      });
+      setAgentItems(result?.itemsBySection || {});
+      const src = result?.source === 'llm' ? 'AI' : 'OFFLINE';
+      flash(`GENERATED ✓ · ${totalItems} ITEM${totalItems === 1 ? '' : 'S'} · ${src} · ${scopeLabel.toUpperCase()}`);
+    } catch {
+      flash('GENERATED (OFFLINE FALLBACK) ✓', 'bad');
+    } finally {
+      setGenerating(false);
+      setAgentStatus(null);
+    }
   };
 
   const shuffleOrder = () => {
@@ -1054,7 +1169,7 @@ export default function BookAssessmentStudio({
     setSavedItem(null);
   };
 
-  const rerollItem = (sectionId, index) => {
+  const rerollItem = async (sectionId, index) => {
     const key = itemEditKey(sectionId, index);
     setItemEdits((current) => {
       const next = { ...current };
@@ -1063,6 +1178,35 @@ export default function BookAssessmentStudio({
     });
     setChoiceSeed((s) => s + 1);
     setSavedItem(null);
+    // Try to regenerate just this item via the agent.
+    try {
+      const unit = selectedUnits[0];
+      const text = unit ? await (async () => {
+        // reuse loadUnitText via dynamic import
+        const mod = await import('../agents/bookAssessmentAgent/validator.js');
+        return await mod.loadUnitText(unit);
+      })() : '';
+      const newItem = await regenerateSingleBookQuestion({
+        sectionId,
+        type: sectionId,
+        unitLabel: unit?.label || displayTitle,
+        text,
+        tier: tierMix ? (index % 3 === 0 ? 'standard' : index % 3 === 1 ? 'honors' : 'advanced') : 'standard',
+        mcqChoices,
+        checkedUnitIds: Array.from(checkedUnits),
+        unitId: unit?.unitId || null
+      });
+      if (newItem) {
+        setAgentItems((prev) => {
+          const next = { ...prev };
+          const list = Array.isArray(next[sectionId]) ? [...next[sectionId]] : [];
+          if (list.length > index) list[index] = { ...newItem, key: list[index]?.key || `${sectionId}-${index + 1}` };
+          else list[index] = { ...newItem, key: `${sectionId}-${index + 1}` };
+          next[sectionId] = list;
+          return next;
+        });
+      }
+    } catch { /* keep deterministic reroll */ }
     flash('QUESTION RE-ROLLED ✓');
   };
 
@@ -1119,6 +1263,7 @@ export default function BookAssessmentStudio({
         scope,
         rigor,
         track,
+        tierMix,
         sections: sections.map((row) => ({ id: row.id, enabled: row.enabled, count: row.count, pts: row.pts })),
         counts: Object.fromEntries(SECTION_IDS.map((id) => [id, sectionsById[id]?.count || 0])),
         pointsEach: Object.fromEntries(SECTION_IDS.map((id) => [id, sectionsById[id]?.pts || 1])),
@@ -1194,6 +1339,9 @@ export default function BookAssessmentStudio({
     setCheckedUnits(initialChecked());
     setRigor('balanced');
     setTrack('standard');
+    setTierMix({ standard: 100, honors: 0, advanced: 0 });
+    setAgentItems({});
+    setAgentStatus(null);
     const { list } = buildSectionList();
     setSections(list);
     setMcqChoices(4);
@@ -1382,21 +1530,56 @@ export default function BookAssessmentStudio({
             </div>
           </div>
 
-          {/* 3 · RIGOR */}
+          {/* 3 · DIFFICULTY MIX */}
           <div style={styles.panel}>
             <div style={styles.panelTitleRow}>
-              <span style={styles.panelTitle}>3 · RIGOR / DIFFICULTY DIAL</span>
+              <span style={styles.panelTitle}>3 · DIFFICULTY MIX</span>
               <span style={{ ...styles.rigorBadgeSm, ...badgeStyle }}>{badge}</span>
             </div>
+            <div style={styles.subLabel}>TRACK MIX (% — AUTO-BALANCES TO 100%)</div>
+            {TIER_KEYS.map((key) => (
+              <div key={key} style={styles.sliderRow}>
+                <span style={styles.smallLabel}>{`${key.toUpperCase()} %`}</span>
+                <input
+                  type="number"
+                  min="0"
+                  max="100"
+                  style={styles.countInput}
+                  value={tierMix[key]}
+                  onChange={(event) => setTierMix((prev) => normalizeTierMix({ ...prev, [key]: event.target.value }, key))}
+                />
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  style={styles.range}
+                  value={tierMix[key]}
+                  onChange={(event) => setTierMix((prev) => normalizeTierMix({ ...prev, [key]: event.target.value }, key))}
+                />
+                <span style={styles.smallLabel}>{`${tierMix[key]}%`}</span>
+              </div>
+            ))}
             <div style={styles.chipRow}>
-              {['easy', 'balanced', 'brutal'].map((r) => (
-                <Chip key={r} active={rigor === r} onClick={() => setRigor(r)}>{r.toUpperCase()}</Chip>
+              {TIER_PRESETS.map((preset) => (
+                <Chip
+                  key={preset.label}
+                  active={tierMix.standard === preset.mix.standard && tierMix.honors === preset.mix.honors && tierMix.advanced === preset.mix.advanced}
+                  onClick={() => setTierMix(normalizeTierMix(preset.mix))}
+                >
+                  {preset.label}
+                </Chip>
               ))}
             </div>
-            <div style={local.forecastBox}>
-              {RIGOR_FORECAST[rigor] || RIGOR_FORECAST.balanced}
+            <div style={styles.panelSub}>
+              {`QUOTAS @ ${totalItems} ITEMS: ${tierQuotas(totalItems, tierMix).standard} STD · ${tierQuotas(totalItems, tierMix).honors} HON · ${tierQuotas(totalItems, tierMix).advanced} ADV`}
             </div>
-            <div style={styles.subLabel}>RIGOR TRACK</div>
+            {tierMismatchWarning && (
+              <div style={{ ...local.warnSub, color: '#f6d365', borderColor: '#7a5f1d' }}>
+                {`⚠ ${tierMismatchWarning}`}
+              </div>
+            )}
+            <div style={styles.subLabel}>CLASS TRACK</div>
             <div style={styles.chipRow}>
               {TRACK_ORDER.map((key) => (
                 <Chip key={key} active={track === key} onClick={() => setTrack(key)}>{TRACK_LABELS[key]}</Chip>
@@ -1583,7 +1766,12 @@ export default function BookAssessmentStudio({
           <div style={styles.panel}>
             <div style={styles.panelTitle}>5 · GENERATE &amp; SHUFFLE</div>
             <div style={styles.generateRow}>
-              <button type="button" style={styles.generateBtn} onClick={generate}>⚡ GENERATE</button>
+              <button type="button" style={{ ...styles.generateBtn, ...(generating ? styles.actionDisabled : {}) }} disabled={generating} onClick={generate}>
+                {generating ? 'GENERATING...' : '⚡ GENERATE'}
+              </button>
+              {agentStatus && (
+                <span style={styles.generateMeta}>{agentStatus}</span>
+              )}
               <button type="button" style={styles.tinyButton} onClick={shuffleOrder}>SHUFFLE ORDER</button>
               <button type="button" style={styles.tinyButton} onClick={shuffleChoices}>SHUFFLE CHOICES (A–E)</button>
               <button type="button" style={styles.tinyButton} onClick={toggleForm}>
@@ -1828,7 +2016,7 @@ export default function BookAssessmentStudio({
 // Build the printable section list from the flat section list (types + formats)
 // ---------------------------------------------------------------------------
 
-function buildPrintedSections({ sections, pools, seed, mcqChoices, bookTitle, rigor, quoteList, instructionOpts, shuffleOrder, orderSeed, formKey, choiceSeed, effectiveCounts }) {
+function buildPrintedSections({ sections, pools, seed, mcqChoices, bookTitle, rigor, quoteList, instructionOpts, shuffleOrder, orderSeed, formKey, choiceSeed, effectiveCounts, agentItems }) {
   const out = [];
   let number = 1;
   let printedIndex = 0;
@@ -1853,7 +2041,7 @@ function buildPrintedSections({ sections, pools, seed, mcqChoices, bookTitle, ri
     const count = row.enabled ? (effectiveCounts[sourceId] || 0) : 0;
     if (count <= 0) return;
 
-    const ctx = { pools, seed, mcqChoices, bookTitle, rigor, quoteList, matchingCount: (effectiveCounts?.matching || 0) };
+    const ctx = { pools, seed, mcqChoices, bookTitle, rigor, quoteList, matchingCount: (effectiveCounts?.matching || 0), agentItems };
 
     let items = buildSectionItems(id, count, ctx);
     {
@@ -2006,7 +2194,7 @@ function BookPaperView({
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
           {Array.from({ length: lines }, (_, lineIndex) => <div key={lineIndex} style={styles.answerLine} />)}
-          {keyBox('SAMPLE ANSWER', 'Answers will vary — look for a clear claim supported by a detail from the text.')}
+          {keyBox('SAMPLE ANSWER', (edit.answer ?? item.answer) || 'Answers will vary — look for a clear claim supported by a detail from the text.')}
           <div style={local.lineControls}>
             <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', Math.max(1, lines - 1))}>− LINES</button>
             <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', lines + 1)}>+ LINES</button>
@@ -2062,7 +2250,7 @@ function BookPaperView({
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
           {Array.from({ length: lines }, (_, lineIndex) => <div key={lineIndex} style={styles.answerLine} />)}
-          {keyBox('RUBRIC', 'Thesis · Textual evidence · Analysis · Organization · Conventions')}
+          {keyBox('RUBRIC / TEACHER KEY', (edit.answer ?? item.answer) || 'Thesis · Textual evidence · Analysis · Organization · Conventions')}
           <div style={local.lineControls}>
             <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', Math.max(1, lines - 1))}>− LINES</button>
             <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', lines + 1)}>+ LINES</button>
