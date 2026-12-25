@@ -735,7 +735,7 @@ export default function BookAssessmentStudio({
     }
 
     return out;
-  }, [pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, questionTypes, effectiveCounts, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, sectionOrder, choiceSeed, pointsEach, isQuiz, formats, activeSectionCounts, sectionPoints, formKey, shuffleOrder]);
+  }, [pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, questionTypes, effectiveCounts, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, sectionOrder, choiceSeed, pointsEach, isQuiz, formats, activeSectionCounts, sectionPoints]);
 
   const wordBankTerms = useMemo(() => {
     if (!wordBank || !hasBankSections) return [];
