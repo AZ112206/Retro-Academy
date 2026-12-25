@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node tests/run-gradebook-tests.mjs && node tests/run-studio-tests.mjs && node tests/run-console-profile-tests.mjs && node tests/run-classroom-tests.mjs && node tests/run-email-agent-tests.mjs"
+    "test": "node tests/run-gradebook-tests.mjs && node tests/run-studio-tests.mjs && node tests/run-console-profile-tests.mjs && node tests/run-classroom-tests.mjs && node tests/run-email-agent-tests.mjs && node tests/run-textbook-agent-tests.mjs && node tests/run-local-llm-tests.mjs && node tests/run-vocab-tests.mjs"
   },
   "dependencies": {
     "katex": "^0.19.1",

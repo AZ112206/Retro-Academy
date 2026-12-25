@@ -152,7 +152,8 @@ export default function BookClosetStudio({
   onSaveToLibrary,
   onToast,
   onBackToHub,
-  onSendToVocabLists = null
+  onSendToVocabLists = null,
+  openDoc = null
 }) {
   const [gradeTab, setGradeTab] = useState('ALL');
   const [view, setView] = useState('shelf'); // 'shelf' | 'desk'
@@ -173,6 +174,7 @@ export default function BookClosetStudio({
   const [textError, setTextError] = useState(null);
   const [agentInput, setAgentInput] = useState('');
   const [showAssessment, setShowAssessment] = useState(false);
+  const [assessmentDoc, setAssessmentDoc] = useState(null);
 
   const allBooks = indexData.books || [];
 
@@ -202,6 +204,31 @@ export default function BookClosetStudio({
       setDrawerOpen(false);
     }
   }, [selectedBookId]);
+
+  // Reopen a saved book assessment from the Saved Library
+  useEffect(() => {
+    const saved = openDoc?.doc?.bookAssessment;
+    if (!openDoc || (openDoc.toolKey !== 'book_assessment' && !saved)) return;
+    if (!saved?.bookId) return;
+    setSelectedBookId(saved.bookId);
+    const book = BOOKS_BY_ID[saved.bookId];
+    setSelectedUnitId(saved.selectedUnitId ?? book?.units?.[0]?.unitId ?? null);
+    setExpandedGroups(new Set());
+    setGroupsInitialized(false);
+    setView('desk');
+    setAssessmentDoc(openDoc);
+    setShowAssessment(true);
+  }, [openDoc?.id]);
+
+  const openAssessmentBuilder = () => {
+    setAssessmentDoc(null);
+    setShowAssessment(true);
+  };
+
+  const closeAssessmentBuilder = () => {
+    setShowAssessment(false);
+    setAssessmentDoc(null);
+  };
 
   // Lazy-load full text when unit or tab changes
   useEffect(() => {
@@ -327,13 +354,18 @@ export default function BookClosetStudio({
     return (
       <BookAssessmentStudio
         bookId={selectedBookId}
+        bookTitle={selectedBook.title}
         selectedUnitId={selectedUnitId}
         units={selectedBook.units || []}
-        onClose={() => setShowAssessment(false)}
+        onClose={closeAssessmentBuilder}
         schedule={schedule}
+        activePeriod={activePeriod}
         coursePeriod={coursePeriod}
         budget={budget}
         schoolType={schoolType}
+        onSaveToLibrary={onSaveToLibrary}
+        onToast={onToast}
+        openDoc={assessmentDoc}
       />
     );
   }
@@ -382,7 +414,7 @@ export default function BookClosetStudio({
           <button type="button" style={styles.checkoutBtn} onClick={() => setDrawerOpen((o) => !o)}>
             {drawerOpen ? 'CLOSE CHECK OUT' : 'CHECK OUT'}
           </button>
-          <button type="button" style={{...styles.checkoutBtn, backgroundColor: '#39FF14', color: '#0c0c0c'}} onClick={() => setShowAssessment(true)}>
+          <button type="button" style={{...styles.checkoutBtn, backgroundColor: '#39FF14', color: '#0c0c0c'}} onClick={openAssessmentBuilder}>
             MAKE QUIZ / TEST / HW
           </button>
         </header>
@@ -437,7 +469,7 @@ export default function BookClosetStudio({
           <aside className="no-scrollbar" style={styles.sidebar}>
             <div style={styles.sideToggle}>
               <Chip active={sideMode === 'chapters'} onClick={() => setSideMode('chapters')}>CHAPTERS</Chip>
-              <button type="button" style={{...styles.chip, color: '#f6d365', backgroundColor: '#1a1608', border: '1px dashed #7a5f1d', fontWeight: 'bold'}} onClick={() => setShowAssessment(true)}>
+              <button type="button" style={{...styles.chip, color: '#f6d365', backgroundColor: '#1a1608', border: '1px dashed #7a5f1d', fontWeight: 'bold'}} onClick={openAssessmentBuilder}>
                 MAKE QUIZ / TEST / HW
               </button>
               <Chip active={sideMode === 'agent'} onClick={() => setSideMode('agent')}>AI AGENT</Chip>

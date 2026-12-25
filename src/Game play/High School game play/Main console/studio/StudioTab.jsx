@@ -200,6 +200,7 @@ export default function StudioTab({
   const [textbookTarget, setTextbookTarget] = useState(null); // saved textbook figure → open its section
   const [vocabOpenDoc, setVocabOpenDoc] = useState(null); // saved vocab list opened from the library
   const [vocabBookPayload, setVocabBookPayload] = useState(null); // Book Closet → Vocab BY THE BOOK payload
+  const [bookClosetOpenDoc, setBookClosetOpenDoc] = useState(null); // saved book assessment opened from the library
   // Quiz/Test keeps the shared granular exam spec...
   const [spec, setSpec] = useState(SPEC_DEFAULTS);
   const [specCaches, setSpecCaches] = useState({}); // { [toolKey]: { mc:[...], ... } } AI item texts
@@ -654,6 +655,11 @@ export default function StudioTab({
       setView('vocab');
       return;
     }
+    if (item?.toolKey === 'book_assessment') {
+      setBookClosetOpenDoc(item);
+      setView('book_closet');
+      return;
+    }
     if (item?.toolKey === 'textbook') {
       // Saved textbook figures/formulas reopen the reader on their source section.
       setTextbookTarget({ ...(item.textbookRef || {}) });
@@ -746,7 +752,7 @@ export default function StudioTab({
                     setBanner(null);
                     if (key === 'textbook') setTextbookTarget(null);
                     if (key === 'vocab') setVocabOpenDoc(null);
-                    if (key === 'book_closet') setVocabOpenDoc(null);
+                    if (key === 'book_closet') setBookClosetOpenDoc(null);
                     setView(key);
                   }}
                 >
@@ -791,7 +797,7 @@ export default function StudioTab({
             <div style={styles.emptyPane}>LIBRARY EMPTY — MAKE SOMETHING AND PRESS PUBLISH OR SAVE TO LIBRARY</div>
           ) : library.map((item) => (
             <div key={item.id} style={styles.libRow}>
-              <span style={styles.libBox}>{TOOLS[item.toolKey]?.box || '[?]'}</span>
+              <span style={styles.libBox}>{TOOLS[item.toolKey]?.box || (item.toolKey === 'book_assessment' ? TOOLS.book_closet.box : '[?]')}</span>
               <span style={styles.libKind}>{item.kindLabel}</span>
               <span style={styles.libTitle}>{item.title}</span>
               <span style={styles.libMeta}>
@@ -833,7 +839,8 @@ export default function StudioTab({
           schoolType={schoolType}
           onSaveToLibrary={onSaveToLibrary}
           onToast={onToast}
-          onBackToHub={() => { setPreview(null); setView('hub'); }}
+          onBackToHub={() => { setPreview(null); setBookClosetOpenDoc(null); setView('hub'); }}
+          openDoc={bookClosetOpenDoc}
           onSendToVocabLists={(bookId, unitId, vocab) => {
             setVocabBookPayload({ bookId, unitId, vocab });
             setView('vocab');

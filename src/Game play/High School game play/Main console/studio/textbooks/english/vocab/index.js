@@ -725,7 +725,7 @@ export function buildVocabPages({
       if (stackMode && targetPage) {
         const remaining = 1 - pageUsed(targetPage);
         // Need room for the section header + at least one item.
-        if (remaining < 2 * unit) targetPage = null;
+        if (remaining < unit) targetPage = null;
       }
       let maxItems;
       if (!targetPage) {
@@ -736,6 +736,7 @@ export function buildVocabPages({
       }
       maxItems = Math.min(maxItems, allItems.length - start);
       if (maxItems < 1) {
+        // Not enough room even for one item — close this page and try a fresh one.
         openPage = null;
         continue;
       }
