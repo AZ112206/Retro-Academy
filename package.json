@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "node tests/run-gradebook-tests.mjs && node tests/run-studio-tests.mjs && node tests/run-console-profile-tests.mjs && node tests/run-classroom-tests.mjs && node tests/run-email-agent-tests.mjs && node tests/run-textbook-agent-tests.mjs && node tests/run-local-llm-tests.mjs && node tests/run-vocab-tests.mjs && node tests/run-render-smoke-tests.mjs",
     "electron:dev": "node scripts/electron-dev.mjs",
-    "electron:build": "vite build"
+    "electron:build": "vite build",
+    "mcp:serve": "node scripts/mcp-server.mjs"
   },
   "dependencies": {
     "electron": "^45.8.2",
@@ -22,14 +23,17 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
     "eslint": "^10.6.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
+    "express": "^5.3.0",
     "globals": "^17.7.0",
-    "vite": "^8.1.1"
+    "vite": "^8.1.1",
+    "zod": "^4.6.7"
   },
   "allowScripts": {
     "node-llama-cpp@3.22.5": true
