@@ -40,25 +40,25 @@ export function buildTypePrompt({ type = 'mcq', tier = 'standard', unitLabel = '
   let schema;
   switch (type) {
     case 'mcq':
-      schema = `Each item: {"prompt": string, "options": [{"text": string, "correct": boolean} x ${mcqChoices}], "answer": "A".."${String.fromCharCode(64 + mcqChoices)}", "rationale": string (Teacher Key rationale)}.`;
+      schema = `Each item: {"prompt": string, "options": [{"text": string, "correct": boolean} x ${mcqChoices}], "answer": "A".."${String.fromCharCode(64 + mcqChoices)}", "rationale": string (Teacher Key rationale)}. Example: {"prompt":"Who enters with Sampson?","options":[{"text":"Montague","correct":true},{"text":"Capulet","correct":false},{"text":"Benvolio","correct":false},{"text":"Tybalt","correct":false}],"answer":"A","rationale":"The text states Enter Montague and his Lady."}`;
       break;
     case 'short_answer':
-      schema = `Each item: {"prompt": string, "answer": string (sample Teacher Key response), "keyPoints": [string]}.`;
+      schema = `Each item: {"prompt": string, "answer": string (sample Teacher Key response), "keyPoints": [string] (Teacher Key key points)}. Example: {"prompt":"Summarize the quarrel in Act I Scene 1.","answer":"A strong response names the servant brawl and Prince Escalus's warning, citing text.","keyPoints":["Names the brawl","Cites the Prince's warning","Explains significance"]}`;
       break;
     case 'true_false':
-      schema = `Each item: {"prompt": string (statement), "answer": "TRUE" or "FALSE", "justification": string (Teacher Key justification)}.`;
+      schema = `Each item: {"prompt": string (statement), "answer": "TRUE" or "FALSE", "justification": string (Teacher Key justification)}. Example: {"prompt":"Sampson says a dog of the house of Montague moves him.","answer":"TRUE","justification":"The statement restates Sampson's line directly from the text."}`;
       break;
     case 'matching':
-      schema = `Each item: {"prompt": string (term), "definition": string, "term": string, "answer": string (matched letter)}.`;
+      schema = `Each item is ONE term/definition pair: {"prompt": string (a single concrete term from the text), "definition": string (one-sentence definition grounded in the text), "term": string (same as prompt), "answer": "A"}. Example: {"prompt":"Montague","definition":"Head of the Montague house who enters with his wife.","term":"Montague","answer":"A"}`;
       break;
     case 'fill_in_blank':
-      schema = `Each item: {"prompt": string (sentence with blank), "answer": string (missing word/phrase), "term": string}.`;
+      schema = `Each item: {"prompt": string (sentence with blank), "answer": string (missing word/phrase Teacher Key), "term": string}. Example: {"prompt":"Fill in the blank: A dog of the house of ____________ moves me.","answer":"Montague","term":"Montague"}`;
       break;
     case 'passage_quote_id':
-      schema = `Each item: {"quote": string (verbatim excerpt), "prompt": string, "answer": string (speaker/context/significance)}.`;
+      schema = `Each item: {"quote": string (verbatim excerpt from the text, 1-3 sentences), "prompt": string, "answer": string (speaker/context/significance Teacher Key)}. Example: {"quote":"A dog of the house of Montague moves me.","prompt":"Identify the speaker and explain the significance.","answer":"Sampson; it shows the servant-level feud between the houses."}`;
       break;
     case 'essay_prompt':
-      schema = `Each item: {"prompt": string, "answer": string (Teacher Key rubric/thesis/evidence checklist)}.`;
+      schema = `Each item: {"prompt": string, "answer": string (Teacher Key rubric/thesis/evidence checklist)}. Example: {"prompt":"Analyze how Act I Scene 1 establishes the feud between the Montagues and Capulets.","answer":"Teacher Key: clear thesis about the feud; at least two pieces of textual evidence; analysis of how servants embody the conflict; organized paragraphs; correct conventions."}`;
       break;
     default:
       schema = `Each item: {"prompt": string, "answer": string}.`;

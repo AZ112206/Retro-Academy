@@ -19,7 +19,23 @@ import {
 
 const MODEL = TEXTBOOK_AGENT_MODEL;
 const THINK = false;
-const TYPE_TIMEOUT_MS = 45000;
+const TYPE_TIMEOUT_MS = 120000;
+
+// Scale maxTokens so longer question types (short answer, essay, matching)
+// never get cut off mid-JSON by the 4B model.
+export function maxTokensFor(type, count = 1) {
+  const perItem = {
+    mcq: 320,
+    true_false: 240,
+    fill_in_blank: 240,
+    matching: 300,
+    passage_quote_id: 420,
+    short_answer: 520,
+    essay_prompt: 760
+  }[type] || 320;
+  const n = Math.max(1, Math.round(Number(count) || 1));
+  return Math.min(4096, Math.max(512, perItem * n + 256));
+}
 
 function labelFor(type) {
   return (type || '').replace(/_/g, ' ').toUpperCase();
@@ -47,21 +63,6 @@ async function loadUnits(units, checkedUnitIds, onStatus) {
   return out;
 }
 
-function assignTierForIndex(i, mix) {
-  // map index to tier by cumulative thresholds
-  const stdPct = Math.max(0, Number(mix?.standard ?? mix?.std ?? 0));
-  const honPct = Math.max(0, Number(mix?.honors ?? mix?.hon ?? 0));
-  const advPct = Math.max(0, Number(mix?.advanced ?? mix?.adv ?? 0));
-  const sum = stdPct + honPct + advPct || 100;
-  const s = stdPct / sum;
-  const h = honPct / sum;
-  // use modulo over a 100-cycle
-  const pos = i % 100;
-  if (pos < s * 100) return 'standard';
-  if (pos < (s + h) * 100) return 'honors';
-  return 'advanced';
-}
-
 export async function generateBookAssessment({
   bookTitle = null,
   units = [],
@@ -69,11 +70,10 @@ export async function generateBookAssessment({
   itemCounts = {},
   tierMix = { standard: 100, honors: 0, advanced: 0 },
   mcqChoices = 4,
-  seed = 0,
   onStatus = null,
   signal = null
 } = {}) {
-  const result = { itemsBySection: {}, source: 'fallback', status: 'done', error: null, reason: null };
+  const result = { itemsBySection: {}, source: 'fallback', sourceByType: {}, status: 'done', error: null, reason: null };
   try {
     const selectedUnits = await loadUnits(units, checkedUnitIds, onStatus);
     const checked = Array.isArray(checkedUnitIds) && checkedUnitIds.length
@@ -106,75 +106,91 @@ export async function generateBookAssessment({
 
       // tier for this type's items: distribute mix across count
       const tiers = buildTierSequence(count, tierMix);
+      const maxTokens = maxTokensFor(type, count);
 
       if (isLocal && selectedUnits.length) {
-        // Chunk per unit to stay grounded.
+        // Chunk per unit to stay grounded. Within each unit chunk, split items
+        // into consecutive tier runs so the 3-track mix (Standard/Honors/Advanced)
+        // is actually requested from the model for every question type.
         const perUnit = Math.max(1, Math.ceil(count / selectedUnits.length));
+        let globalOffset = 0;
         let remaining = count;
         for (const unit of selectedUnits) {
           if (remaining <= 0) break;
           const want = Math.min(perUnit, remaining);
-          const tier = tiers[count - remaining] || 'standard';
-          const prompt = buildTypePrompt({
-            type,
-            tier,
-            unitLabel: unit.label || unit.unitId,
-            text: unit.text || '',
-            count: want,
-            mcqChoices
-          });
-          let raw = null;
-          try {
-            raw = await generateRaw({
-              system: systemPrompt(),
-              prompt,
-              temperature: 0.7,
-              json: true,
-              timeoutMs: TYPE_TIMEOUT_MS,
-              signal,
-              model: MODEL,
-              think: THINK
-            });
-          } catch (e) { raw = { ok: false, reason: e?.message || 'unreachable' }; }
-          console.log(`[bookAssessment] type=${type} unit=${unit.unitId} raw.ok=${raw?.ok} raw.text=${String(raw?.text || raw?.reason || '').slice(0, 120)}`);
-
-          if (raw && !raw.ok && !result.reason) {
-            const r = raw.reason;
-            result.reason = r === 'model_not_found' ? 'Model not found'
-              : r === 'empty' ? 'Empty model output'
-              : r === 'timeout' ? 'Timed out'
-              : r === 'aborted' ? 'Aborted'
-              : (r || raw?.error || 'unknown');
-            result.error = raw?.error || raw?.reason || result.error;
+          const sliceTiers = tiers.slice(globalOffset, globalOffset + want);
+          // group consecutive identical tiers into runs
+          const runs = [];
+          for (let k = 0; k < sliceTiers.length; k++) {
+            const t = sliceTiers[k] || 'standard';
+            if (k === 0 || t !== runs[runs.length - 1].tier) runs.push({ tier: t, n: 1, start: k });
+            else runs[runs.length - 1].n += 1;
           }
-
-          if (raw?.ok) {
-            let parsed = null;
-            try { parsed = JSON.parse(stripCodeFences(raw.text)); } catch { parsed = null; }
-            if (parsed === null) {
-              if (!result.reason) result.reason = 'JSON parse failed';
-              if (!result.error) result.error = String(raw.text || '').slice(0, 200);
-            }
-            const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : []);
-            const sanitized = sanitizeBookQuestions(list, {
+          for (const run of runs) {
+            const tier = run.tier;
+            const runWant = run.n;
+            const runOffset = globalOffset + run.start;
+            const prompt = buildTypePrompt({
               type,
-              checkedUnitIds: checked,
-              unitId: unit.unitId,
               tier,
-              mcqChoices,
-              limit: want,
-              text: unit.text || ''
+              unitLabel: unit.label || unit.unitId,
+              text: unit.text || '',
+              count: runWant,
+              mcqChoices
             });
-            console.log(`[bookAssessment] type=${type} unit=${unit.unitId} parsed=${list.length} sanitized=${sanitized.length}`);
-            // attach unitId/tier if missing
-            sanitized.forEach((item, idx) => {
-              if (!item.unitId) item.unitId = unit.unitId;
-              // Enforce the dialed tier mix regardless of what the model returned.
-              item.tier = tiers[count - remaining + idx] || item.tier || tier;
-            });
-            collected.push(...sanitized);
-            if (sanitized.length) source = 'llm';
+            let raw = null;
+            try {
+              raw = await generateRaw({
+                system: systemPrompt(),
+                prompt,
+                temperature: 0.7,
+                json: true,
+                timeoutMs: TYPE_TIMEOUT_MS,
+                signal,
+                model: MODEL,
+                think: THINK,
+                maxTokens
+              });
+            } catch (e) { raw = { ok: false, reason: e?.message || 'unreachable' }; }
+            console.log(`[bookAssessment] type=${type} unit=${unit.unitId} tier=${tier} raw.ok=${raw?.ok} raw.text=${String(raw?.text || raw?.reason || '').slice(0, 120)}`);
+
+            if (raw && !raw.ok && !result.reason) {
+              const r = raw.reason;
+              result.reason = r === 'model_not_found' ? 'Model not found'
+                : r === 'empty' ? 'Empty model output'
+                : r === 'timeout' ? 'Timed out'
+                : r === 'aborted' ? 'Aborted'
+                : (r || raw?.error || 'unknown');
+              result.error = raw?.error || raw?.reason || result.error;
+            }
+
+            if (raw?.ok) {
+              let parsed = null;
+              try { parsed = JSON.parse(stripCodeFences(raw.text)); } catch { parsed = null; }
+              if (parsed === null) {
+                if (!result.reason) result.reason = 'JSON parse failed';
+                if (!result.error) result.error = String(raw.text || '').slice(0, 200);
+              }
+              const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : []);
+              const sanitized = sanitizeBookQuestions(list, {
+                type,
+                checkedUnitIds: checked,
+                unitId: unit.unitId,
+                tier,
+                mcqChoices,
+                limit: runWant,
+                text: unit.text || ''
+              });
+              console.log(`[bookAssessment] type=${type} unit=${unit.unitId} tier=${tier} parsed=${list.length} sanitized=${sanitized.length}`);
+              sanitized.forEach((item, idx) => {
+                if (!item.unitId) item.unitId = unit.unitId;
+                item.tier = tiers[runOffset + idx] || item.tier || tier;
+              });
+              collected.push(...sanitized);
+              if (sanitized.length) source = 'llm';
+            }
           }
+          globalOffset += want;
           remaining -= want;
         }
       }
@@ -201,6 +217,7 @@ export async function generateBookAssessment({
       }));
 
       result.itemsBySection[type] = collected;
+      result.sourceByType[type] = source;
       if (source === 'llm') result.source = 'llm';
     }
 
@@ -243,7 +260,8 @@ export async function regenerateSingleBookQuestion({
         json: true,
         timeoutMs: TYPE_TIMEOUT_MS,
         model: MODEL,
-        think: THINK
+        think: THINK,
+        maxTokens: maxTokensFor(resolvedType, 1)
       });
       if (raw?.ok) {
         let parsed = null;

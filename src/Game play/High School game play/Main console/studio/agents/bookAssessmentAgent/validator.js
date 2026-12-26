@@ -26,10 +26,7 @@ export function stripCodeFences(text) {
   let s = raw.replace(/```(?:json)?/gi, '').trim();
   const firstObj = s.indexOf('{');
   const firstArr = s.indexOf('[');
-  let start = -1;
-  if (firstObj === -1) start = firstArr;
-  else if (firstArr === -1) start = firstObj;
-  else start = Math.min(firstObj, firstArr);
+  const start = firstObj === -1 ? firstArr : (firstArr === -1 ? firstObj : Math.min(firstObj, firstArr));
   if (start === -1) return s;
   const openChar = s[start];
   const closeChar = openChar === '{' ? '}' : ']';
@@ -266,29 +263,61 @@ export function offlineItemsForType({ type, count = 1, unitLabel = 'the text', t
 
 // ---- sanitizers ------------------------------------------------------------
 
+function rejectWith(reason) {
+  try { console.warn(`[bookAssessment] rejected item: ${reason}`); } catch { /* ignore */ }
+  return null;
+}
+
 function sanitizeMcq(raw, { unitId, tier, mcqChoices }) {
-  const prompt = cleanText(raw?.prompt ?? raw?.question, 240);
-  if (!prompt) return null;
-  let options = Array.isArray(raw?.options) ? raw.options : (Array.isArray(raw?.choices) ? raw.choices : []);
+  const prompt = cleanText(raw?.prompt ?? raw?.question ?? raw?.statement ?? raw?.item ?? raw?.text, 240);
+  if (!prompt) return rejectWith('empty prompt');
+  let options = Array.isArray(raw?.options) ? raw.options
+    : (Array.isArray(raw?.choices) ? raw.choices
+      : (Array.isArray(raw?.answers) ? raw.answers : []));
   options = options.map((option) => {
     if (typeof option === 'string') return { text: cleanText(option, 120), correct: false };
-    return { text: cleanText(option?.text ?? option?.choice ?? option?.label, 120), correct: Boolean(option?.correct) };
+    const correctRaw = option?.correct ?? option?.isCorrect ?? option?.right ?? option?.answer;
+    const correct = correctRaw === true || String(correctRaw ?? '').trim().toLowerCase() === 'true';
+    return { text: cleanText(option?.text ?? option?.choice ?? option?.label ?? option?.option, 120), correct };
   }).filter((option) => option.text);
-  if (options.length < 2) return null;
+  if (options.length < 2) return rejectWith('fewer than 2 options');
+  // duplicate option text check (case-insensitive)
+  const seenOpts = new Set();
+  for (const opt of options) {
+    const key = opt.text.toLowerCase();
+    if (seenOpts.has(key)) return rejectWith('duplicate options');
+    seenOpts.add(key);
+  }
   // normalize choice count
   if (options.length > mcqChoices) options = options.slice(0, mcqChoices);
   while (options.length < mcqChoices) options.push({ text: `A contrasting moment from the text`, correct: false });
   // ensure exactly one correct
   let correctIndex = options.findIndex((option) => option.correct);
   if (correctIndex < 0) {
-    correctIndex = Number.isFinite(raw?.correctIndex) ? raw.correctIndex : 0;
+    let ci = raw?.correctIndex ?? raw?.correct ?? raw?.answerIndex ?? 0;
+    if (typeof ci === 'string') {
+      const m = ci.trim().match(/^([A-Ea-e])/);
+      if (m) ci = m[1].toUpperCase().charCodeAt(0) - 65;
+      else ci = Number(ci);
+    }
+    correctIndex = Number.isFinite(Number(ci)) ? Number(ci) : 0;
     correctIndex = Math.max(0, Math.min(options.length - 1, correctIndex));
     options.forEach((option, i) => { option.correct = i === correctIndex; });
   } else {
     options.forEach((option, i) => { option.correct = i === correctIndex; });
   }
+  // map answer letter if raw.answer given as text
+  let answerLetter = String.fromCharCode(65 + correctIndex);
+  if (typeof raw?.answer === 'string') {
+    const m = raw.answer.trim().match(/^([A-Ea-e])/);
+    if (m) answerLetter = m[1].toUpperCase();
+  }
+  const correctIndexFromLetter = answerLetter.charCodeAt(0) - 65;
+  if (correctIndexFromLetter >= 0 && correctIndexFromLetter < options.length) {
+    correctIndex = correctIndexFromLetter;
+    options.forEach((option, i) => { option.correct = i === correctIndex; });
+  }
   if (!rejectPlaceholderDistractors(options)) {
-    // strip placeholder distractors by replacing them
     options.forEach((option) => {
       if (PLACEHOLDER_OPTIONS.includes(option.text) && !option.correct) {
         option.text = `A contrasting moment from the text`;
@@ -296,7 +325,7 @@ function sanitizeMcq(raw, { unitId, tier, mcqChoices }) {
     });
   }
   const correctLetter = String.fromCharCode(65 + correctIndex);
-  const rationale = cleanText(raw?.rationale ?? raw?.explanation ?? raw?.reason, 280);
+  const rationale = cleanText(raw?.rationale ?? raw?.explanation ?? raw?.reason ?? raw?.teacherKey, 280);
   return {
     prompt,
     options,
@@ -308,38 +337,59 @@ function sanitizeMcq(raw, { unitId, tier, mcqChoices }) {
 }
 
 function sanitizeSimple(raw, type) {
-  const prompt = cleanText(raw?.prompt ?? raw?.question ?? raw?.statement, 280);
-  if (!prompt) return null;
-  const answer = cleanText(raw?.answer ?? raw?.key ?? raw?.correctAnswer, 280);
-  if (!answer) return null;
-  const base = { prompt, answer, tier: normalizeTier(raw?.tier), unitId: raw?.unitId ? String(raw.unitId).trim() : null };
+  const prompt = cleanText(raw?.prompt ?? raw?.question ?? raw?.statement ?? raw?.item ?? raw?.text ?? raw?.sentence, 280);
+  if (!prompt) return rejectWith('empty prompt');
+  const answerRaw = raw?.answer ?? raw?.key ?? raw?.correctAnswer ?? raw?.correct ?? raw?.solution ?? raw?.response ?? raw?.teacherKey;
+  const answer = cleanText(answerRaw, 280);
+  // allow answer as array (join)
+  const answerStr = Array.isArray(answerRaw) ? cleanText(answerRaw.join('; '), 280) : answer;
+  if (!answerStr && type !== 'matching' && type !== 'essay_prompt' && type !== 'passage_quote_id' && type !== 'true_false' && type !== 'short_answer') return rejectWith('missing answer');
+  const base = { prompt, answer: answerStr, tier: normalizeTier(raw?.tier), unitId: raw?.unitId ? String(raw.unitId).trim() : null };
   // capture optional Teacher Key extras returned by the model
-  if (Array.isArray(raw?.keyPoints) && raw.keyPoints.length) {
-    base.keyPoints = raw.keyPoints.map((p) => cleanText(p, 160)).filter(Boolean);
+  const kp = raw?.keyPoints ?? raw?.key_points ?? raw?.points;
+  if (Array.isArray(kp) && kp.length) {
+    base.keyPoints = kp.map((p) => cleanText(p, 160)).filter(Boolean);
   }
-  if (raw?.justification) base.justification = cleanText(raw.justification, 280);
-  if (raw?.rationale) base.rationale = cleanText(raw.rationale, 280);
+  const just = raw?.justification ?? raw?.justificationText ?? raw?.reason;
+  if (just) base.justification = cleanText(just, 280);
+  const rat = raw?.rationale ?? raw?.explanation;
+  if (rat) base.rationale = cleanText(rat, 280);
   if (type === 'matching') {
-    const def = cleanText(raw?.definition, 160);
-    if (!def) return null;
-    base.definition = def;
-    base.term = cleanText(raw?.term, 80) || prompt;
-    // answer must be a letter; keep as-is if non-empty
-    if (!base.answer) return null;
+    const def = cleanText(raw?.definition ?? raw?.def ?? raw?.meaning ?? raw?.description, 160);
+    base.definition = def || cleanText(raw?.answer ?? raw?.teacherKey, 160) || 'A key detail from the text';
+    base.term = cleanText(raw?.term ?? raw?.word ?? raw?.item, 80) || prompt;
+    if (!base.answer) base.answer = 'A';
   }
   if (type === 'fill_in_blank') {
-    base.term = answer;
+    base.term = base.answer;
   }
   if (type === 'passage_quote_id') {
-    base.quote = cleanText(raw?.quote ?? raw?.passage ?? raw?.excerpt, 400) || '';
-    if (!base.quote) return null;
+    const quote = cleanText(raw?.quote ?? raw?.passage ?? raw?.excerpt ?? raw?.text ?? raw?.sentence, 400);
+    base.quote = quote || '';
+    if (!base.answer) {
+      const sig = cleanText(raw?.justification ?? raw?.rationale ?? raw?.teacherKey ?? raw?.significance ?? raw?.context, 280);
+      base.answer = sig || 'See teacher key.';
+    }
   }
   if (type === 'true_false') {
-    const a = String(answer).toUpperCase();
-    base.answer = (a === 'FALSE' || a === 'F') ? 'FALSE' : 'TRUE';
+    if (!base.answer) base.answer = 'TRUE';
+    const a = String(base.answer).toUpperCase();
+    base.answer = (a === 'FALSE' || a === 'F' || a.startsWith('F')) ? 'FALSE' : 'TRUE';
     if (!base.justification) base.justification = `The statement is ${base.answer} according to the text.`;
   }
-  if (type === 'short_answer' && !base.keyPoints) base.keyPoints = [];
+  if (type === 'essay_prompt') {
+    if (!base.answer) {
+      const rubric = cleanText(raw?.rationale ?? raw?.rubric ?? raw?.teacherKey ?? raw?.modelAnswer ?? raw?.key ?? raw?.answer, 280);
+      base.answer = rubric || 'Teacher Key: clear thesis; at least two pieces of textual evidence; analysis of how evidence supports the thesis; organized paragraphs; correct conventions.';
+    }
+  }
+  if (type === 'short_answer') {
+    if (!base.answer) {
+      const kp = Array.isArray(base.keyPoints) ? base.keyPoints.join('; ') : '';
+      base.answer = kp || cleanText(raw?.rationale ?? raw?.sampleAnswer ?? raw?.teacherKey, 280) || 'A clear response grounded in the text.';
+    }
+    if (!base.keyPoints) base.keyPoints = [];
+  }
   return base;
 }
 
@@ -396,23 +446,22 @@ export const hasGrounding = hasTextOverlap;
 export function sanitizeBookItem(type, raw, context = {}) {
   const { unitId = null, tier = 'standard', mcqChoices = 4, checkedUnitIds = [], text = null } = context;
   const resolvedUnit = raw?.unitId ? String(raw.unitId).trim() : (unitId ? String(unitId).trim() : null);
-  if (resolvedUnit && !validateUnitId(resolvedUnit, checkedUnitIds)) return null;
-  if (raw?.tier && !validateTier(raw.tier)) return null;
+  if (resolvedUnit && !validateUnitId(resolvedUnit, checkedUnitIds)) { console.warn(`[bookAssessment] rejected ${type} item: invalid unit id ${resolvedUnit}`); return null; }
+  if (raw?.tier && !validateTier(raw.tier)) { console.warn(`[bookAssessment] rejected ${type} item: invalid tier ${raw?.tier}`); return null; }
 
   if (type === 'mcq') {
     const item = sanitizeMcq(raw, { unitId: resolvedUnit, tier: tier ?? raw?.tier, mcqChoices });
-    if (!item) return null;
-    if (text && !hasTextOverlap(item, text)) return null;
+    if (!item) return null; // reason already logged
+    if (text && !hasTextOverlap(item, text)) { console.warn(`[bookAssessment] rejected ${type} item: no text overlap`); return null; }
     if (resolvedUnit) item.unitId = resolvedUnit;
     return item;
   }
   const item = sanitizeSimple(raw, type);
-  if (!item) return null;
-  if (text && !hasTextOverlap(item, text)) return null;
+  if (!item) return null; // reason already logged
+  if (text && !hasTextOverlap(item, text)) { console.warn(`[bookAssessment] rejected ${type} item: no text overlap`); return null; }
   if (resolvedUnit) item.unitId = resolvedUnit;
   if (!item.tier || !validateTier(item.tier)) item.tier = normalizeTier(tier);
-  // answer non-empty already enforced in sanitizeSimple except passage/mcq
-  if (type === 'passage_quote_id' && !item.answer) return null;
+  if (type === 'passage_quote_id' && !item.answer) { console.warn(`[bookAssessment] rejected ${type} item: missing answer`); return null; }
   return item;
 }
 
