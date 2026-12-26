@@ -14,7 +14,7 @@ function waitForPort(port, timeoutMs = 30000) {
   const started = Date.now();
   return new Promise((resolve, reject) => {
     const tryConnect = () => {
-      const socket = net.connect({ port, host: '127.0.0.1' });
+      const socket = net.connect({ port, host: 'localhost' });
       socket.once('connect', () => { socket.destroy(); resolve(); });
       socket.once('error', () => {
         socket.destroy();
@@ -48,11 +48,9 @@ process.on('SIGTERM', () => shutdown(0));
 
 try {
   await waitForPort(PORT);
-  const electronBin = path.join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'electron.cmd' : 'electron');
-  electron = spawn(electronBin, ['.'], {
+  electron = spawn(process.execPath, [path.join(ROOT, 'node_modules', 'electron', 'cli.js'), '.'], {
     cwd: ROOT,
     stdio: 'inherit',
-    shell: process.platform === 'win32',
     env: { ...process.env, VITE_DEV_SERVER_URL: URL }
   });
   electron.on('exit', (code) => shutdown(code ?? 0));

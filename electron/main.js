@@ -61,7 +61,7 @@ ipcMain.handle('local-ai:generate-raw', async (_event, opts = {}) => {
   try {
     const model = await getModel();
     const llama = await getLlama();
-    context = await model.createContext({ contextSize: 2048 });
+    context = await model.createContext({ contextSize: 4096 });
     const { LlamaChatSession } = await import('node-llama-cpp');
     const session = new LlamaChatSession({
       contextSequence: context.getSequence(),
@@ -110,7 +110,7 @@ function createWindow() {
     width: 1280,
     height: 800,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
+      preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false
     }
