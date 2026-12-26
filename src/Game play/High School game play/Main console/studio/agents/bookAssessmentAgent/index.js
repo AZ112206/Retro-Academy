@@ -71,6 +71,7 @@ export async function generateBookAssessment({
   tierMix = { standard: 100, honors: 0, advanced: 0 },
   mcqChoices = 4,
   onStatus = null,
+  onProgress = null,
   signal = null
 } = {}) {
   const result = { itemsBySection: {}, source: 'fallback', sourceByType: {}, status: 'done', error: null, reason: null };
@@ -95,6 +96,18 @@ export async function generateBookAssessment({
     const primaryText = primaryUnit ? primaryUnit.text : '';
 
     const isLocal = getAIMode() === 'local';
+
+    const enabledTypes = SECTION_IDS.filter((t) => requestedCount(itemCounts, t) > 0);
+    const unitCount = Math.max(1, selectedUnits.length || 1);
+    const totalSteps = Math.max(1, (selectedUnits.length ? selectedUnits.length : 1) + enabledTypes.length * (unitCount + 1));
+    let completedSteps = 0;
+    const bumpProgress = (label) => {
+      completedSteps += 1;
+      const pct = Math.min(99, Math.round(5 + 95 * (completedSteps / totalSteps)));
+      if (onProgress) onProgress(pct, label || null);
+    };
+    if (onProgress) onProgress(0, 'Starting...');
+    if (onProgress) onProgress(5, 'Reading text...');
 
     for (const type of SECTION_IDS) {
       const count = requestedCount(itemCounts, type);
@@ -192,6 +205,7 @@ export async function generateBookAssessment({
           }
           globalOffset += want;
           remaining -= want;
+          bumpProgress(`Generating ${labelFor(type)}...`);
         }
       }
 
@@ -218,6 +232,7 @@ export async function generateBookAssessment({
 
       result.itemsBySection[type] = collected;
       result.sourceByType[type] = source;
+      bumpProgress(`Generating ${labelFor(type)}...`);
       if (source === 'llm') result.source = 'llm';
     }
 
@@ -233,6 +248,7 @@ export async function generateBookAssessment({
     result.error = String(error?.message || error);
     result.status = 'error';
   }
+  if (onProgress) onProgress(100, 'Done');
   return result;
 }
 

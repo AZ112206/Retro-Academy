@@ -657,6 +657,7 @@ export default function BookAssessmentStudio({
   const [agentItems, setAgentItems] = useState({});
   const [agentStatus, setAgentStatus] = useState(null);
   const [generating, setGenerating] = useState(false);
+  const [genProgress, setGenProgress] = useState(0);
   const [sourceStatus, setSourceStatus] = useState(null);
 
   const tierMismatchWarning = useMemo(() => {
@@ -1134,6 +1135,7 @@ export default function BookAssessmentStudio({
     const requestId = ++requestIdRef.current;
 
     setGenerating(true);
+    setGenProgress(0);
     setAgentStatus('Starting...');
     if (unassigned) {
       if (requestId === requestIdRef.current) {
@@ -1159,15 +1161,19 @@ export default function BookAssessmentStudio({
         signal: controller.signal,
         onStatus: (status) => {
           if (requestId === requestIdRef.current) setAgentStatus(status);
+        },
+        onProgress: (pct) => {
+          if (requestId === requestIdRef.current) setGenProgress(Math.max(0, Math.min(100, Math.round(pct))));
         }
       });
       if (requestId !== requestIdRef.current || controller.signal.aborted) return;
+      setGenProgress(100);
       setAgentItems(result?.itemsBySection || {});
       setShuffleSeed((s) => s + 1);
       const src = result?.source === 'llm' ? 'AI' : 'OFFLINE';
       const embedded = typeof window !== 'undefined' && window.localAI && window.localAI.isAvailable;
       if (result?.source === 'llm') {
-        setSourceStatus(embedded ? 'SOURCE: EMBEDDED (node-llama-cpp)' : 'SOURCE: OLLAMA (qwen3.5:4b)');
+        setSourceStatus(embedded ? 'SOURCE: EMBEDDED (node-llama-cpp)' : 'SOURCE: LOCAL AI');
       } else if (embedded) {
         const reason = result?.reason || 'unknown';
         const err = result?.error;
@@ -1891,6 +1897,14 @@ export default function BookAssessmentStudio({
                 {`${kindLabel} · ${totalItems} ITEM${totalItems === 1 ? '' : 'S'} · ${rigor.toUpperCase()} · ${TRACK_LABELS[track]}${formMode ? ` · FORM ${formMode}` : ''}`}
               </span>
             </div>
+            {generating && (
+              <div style={{ marginTop: '8px' }}>
+                <div style={{ height: '6px', background: '#111', border: '1px solid #39FF14', borderRadius: '3px', overflow: 'hidden' }}>
+                  <div style={{ width: `${genProgress}%`, height: '100%', background: '#39FF14', transition: 'width 0.2s linear' }} />
+                </div>
+                <div style={{ fontSize: '10px', color: '#39FF14', marginTop: '2px', letterSpacing: '0.08em' }}>{genProgress}% DONE</div>
+              </div>
+            )}
             <div style={styles.panelSub}>
               GENERATE RE-ROLLS PROMPTS FROM THE CHECKED UNITS · SHUFFLE ORDER REORDERS QUESTIONS IN EACH PART ·
               SHUFFLE CHOICES REORDERS ANSWERS A–E · FORM B USES ITS OWN SHUFFLE.
@@ -2010,6 +2024,10 @@ export default function BookAssessmentStudio({
             <div style={{ padding: '40px 20px', textAlign: 'center', color: '#9acb92', fontFamily: 'inherit', letterSpacing: '0.08em' }}>
               <div>{`READING ${(displayTitle || 'BOOK').toUpperCase()} · ${(selectedUnits[0]?.label || scopeLabel || 'UNIT').toUpperCase()}...`}</div>
               <div style={{ marginTop: '8px' }}>{agentStatus && String(agentStatus).toLowerCase().startsWith('generating') ? String(agentStatus).toUpperCase() : 'GENERATING QUESTIONS WITH qwen3.5:4b...'}</div>
+              <div style={{ marginTop: '12px', width: '60%', margin: '12px auto 0', height: '10px', background: '#111', border: '1px solid #39FF14', borderRadius: '5px', overflow: 'hidden' }}>
+                <div style={{ width: `${genProgress}%`, height: '100%', background: '#39FF14', transition: 'width 0.2s linear' }} />
+              </div>
+              <div style={{ marginTop: '6px', color: '#39FF14', letterSpacing: '0.08em' }}>{genProgress}% DONE</div>
             </div>
           ) : renderPaper()}
 
