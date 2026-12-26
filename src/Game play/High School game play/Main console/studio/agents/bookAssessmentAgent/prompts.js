@@ -27,7 +27,7 @@ function tierLine(tier) {
   return `Tier: ${tier} — ${TIER_GUIDE[tier] || TIER_GUIDE.standard}`;
 }
 
-export function buildTypePrompt({ type = 'mcq', tier = 'standard', unitLabel = 'the text', text = '', count = 1, mcqChoices = 4 } = {}) {
+export function buildTypePrompt({ type = 'mcq', tier = 'standard', unitLabel = 'the text', text = '', count = 1, mcqChoices = 4, avoid = null } = {}) {
   const excerpt = windowText(text, 1600);
   const n = Math.max(1, Math.round(Number(count) || 1));
   const base = [
@@ -65,10 +65,14 @@ export function buildTypePrompt({ type = 'mcq', tier = 'standard', unitLabel = '
   }
 
   base.push(schema);
+  if (avoid && (Array.isArray(avoid) ? avoid.length : String(avoid).trim())) {
+    const list = Array.isArray(avoid) ? avoid : [avoid];
+    base.push(`Avoid similar questions to: ${list.map((x) => String(x).trim()).filter(Boolean).join(' | ')}.`);
+  }
   base.push('Return strict JSON only: {"items": [ ... ]}.');
   return base.join('\n');
 }
 
-export function buildRegeneratePrompt({ type, tier, unitLabel, text, mcqChoices }) {
-  return buildTypePrompt({ type, tier, unitLabel, text, count: 1, mcqChoices });
+export function buildRegeneratePrompt({ type, tier, unitLabel, text, mcqChoices, avoid = null }) {
+  return buildTypePrompt({ type, tier, unitLabel, text, count: 1, mcqChoices, avoid });
 }

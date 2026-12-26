@@ -146,7 +146,12 @@ async function chatResult({ system, prompt, temperature = 0.7, json = false, tim
         ]
       })
     });
-    if (!response.ok) return { ok: false, reason: 'unreachable' };
+    if (!response.ok) {
+      let bodyText = '';
+      try { bodyText = await response.text(); } catch { /* ignore */ }
+      if (/not found/i.test(bodyText) || response.status === 404) return { ok: false, reason: 'model_not_found' };
+      return { ok: false, reason: 'unreachable' };
+    }
     const data = await response.json();
     const text = String(data?.message?.content || '').trim();
     if (!text) return { ok: false, reason: 'empty' };

@@ -36,10 +36,11 @@ async function loadUnits(units, checkedUnitIds, onStatus) {
     if (!checked.length) return true;
     return checked.includes(String(unit?.unitId ?? ''));
   });
-  const out = [];
+      const out = [];
   for (const unit of selected) {
     if (onStatus) onStatus(`Reading ${unit.label || unit.unitId}...`);
     const text = await loadUnitText(unit);
+    console.log(`[bookAssessment] unit=${unit.unitId} textFile=${unit.textFile} chars=${String(text || '').length}`);
     out.push({ ...unit, text });
   }
   return out;
@@ -71,7 +72,7 @@ export async function generateBookAssessment({
   onStatus = null,
   signal = null
 } = {}) {
-  const result = { itemsBySection: {}, source: 'fallback', status: 'done', error: null };
+  const result = { itemsBySection: {}, source: 'fallback', status: 'done', error: null, reason: null };
   try {
     const selectedUnits = await loadUnits(units, checkedUnitIds, onStatus);
     const checked = Array.isArray(checkedUnitIds) && checkedUnitIds.length
@@ -80,7 +81,11 @@ export async function generateBookAssessment({
 
     if (!selectedUnits.length) {
       result.status = 'no-units';
-      // still produce generic offline items if counts requested
+      result.reason = 'Empty .txt excerpt';
+    }
+    const hasText = selectedUnits.some((u) => String(u.text || '').trim().length > 0);
+    if (selectedUnits.length && !hasText) {
+      result.reason = 'Empty .txt excerpt';
     }
 
     const allText = selectedUnits.map((u) => `[${u.label || u.unitId}]\n${windowText(u.text, 1400)}`).join('\n\n');
@@ -122,19 +127,29 @@ export async function generateBookAssessment({
             raw = await generateRaw({
               system: systemPrompt(),
               prompt,
-              temperature: 0.3,
+              temperature: 0.7,
               json: true,
               timeoutMs: TYPE_TIMEOUT_MS,
               signal,
               model: MODEL,
               think: THINK
             });
-          } catch { raw = null; }
+          } catch (e) { raw = { ok: false, reason: e?.message || 'unreachable' }; }
+          console.log(`[bookAssessment] type=${type} unit=${unit.unitId} raw.ok=${raw?.ok} raw.text=${String(raw?.text || raw?.reason || '').slice(0, 120)}`);
+
+          if (raw && !raw.ok && !result.reason) {
+            const r = raw.reason;
+            result.reason = r === 'model_not_found' ? 'Model not found'
+              : r === 'unreachable' ? 'Ollama unreachable'
+              : r === 'empty' ? 'Empty .txt excerpt'
+              : r === 'timeout' ? 'Ollama unreachable'
+              : (r || 'Ollama unreachable');
+          }
 
           if (raw?.ok) {
-            const parsed = (function () {
-              try { return JSON.parse(raw.text.replace(/```json/gi, '').replace(/```/g, '').trim()); } catch { return null; }
-            })();
+            let parsed = null;
+            try { parsed = JSON.parse(raw.text.replace(/```json/gi, '').replace(/```/g, '').trim()); } catch { parsed = null; }
+            if (parsed === null && !result.reason) result.reason = 'JSON parse failed';
             const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : []);
             const sanitized = sanitizeBookQuestions(list, {
               type,
@@ -145,6 +160,7 @@ export async function generateBookAssessment({
               limit: want,
               text: unit.text || ''
             });
+            console.log(`[bookAssessment] type=${type} unit=${unit.unitId} parsed=${list.length} sanitized=${sanitized.length}`);
             // attach unitId/tier if missing
             sanitized.forEach((item, idx) => {
               if (!item.unitId) item.unitId = unit.unitId;
@@ -183,6 +199,11 @@ export async function generateBookAssessment({
       if (source === 'llm') result.source = 'llm';
     }
 
+    if (result.source === 'llm') {
+      result.reason = null;
+    } else if (!result.reason) {
+      result.reason = 'Ollama unreachable';
+    }
     if (!Object.keys(result.itemsBySection).length) {
       result.source = 'fallback';
     }
@@ -213,7 +234,7 @@ export async function regenerateSingleBookQuestion({
       const raw = await generateRaw({
         system: systemPrompt(),
         prompt,
-        temperature: 0.3,
+        temperature: 0.7,
         json: true,
         timeoutMs: TYPE_TIMEOUT_MS,
         model: MODEL,

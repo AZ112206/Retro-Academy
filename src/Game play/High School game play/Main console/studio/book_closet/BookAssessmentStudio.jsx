@@ -299,7 +299,7 @@ function buildSectionItems(sectionId, count, ctx) {
           const others = shuffleWithSeed(speakers.filter((s) => s !== correctSpeaker), `${seed}|${key}|s`).slice(0, mcqChoices - 1);
           optionTexts = [correctSpeaker, ...others];
         } else {
-          prompt = `Which unit focuses on a key event in ${bookTitle}?`;
+          prompt = `Which unit is most important to ${bookTitle}?`;
           const correct = label(i);
           const others = shuffleWithSeed(labels.filter((l) => l !== correct), `${seed}|${key}|l`).slice(0, mcqChoices - 1);
           optionTexts = [correct, ...others];
@@ -324,7 +324,7 @@ function buildSectionItems(sectionId, count, ctx) {
           padIdx += 1;
           if (padIdx > mcqChoices * 4 + 5) break;
         }
-        while (uniqOpts.length < mcqChoices) uniqOpts.push(`${label(i)} detail ${uniqOpts.length + 1}`);
+        while (uniqOpts.length < mcqChoices) uniqOpts.push(`${label(i)} — related unit ${uniqOpts.length + 1}`);
         const options = uniqOpts.slice(0, mcqChoices).map((text, j) => ({ text, correct: j === 0 }));
         items.push({ key, prompt, options });
       }
@@ -653,6 +653,7 @@ export default function BookAssessmentStudio({
   const [agentItems, setAgentItems] = useState({});
   const [agentStatus, setAgentStatus] = useState(null);
   const [generating, setGenerating] = useState(false);
+  const [sourceStatus, setSourceStatus] = useState(null);
 
   const tierMismatchWarning = useMemo(() => {
     if (track === 'standard' && (tierMix.honors + tierMix.advanced) > 0) return 'Higher-tier questions dialed into a Standard class — morale / parent-email / grade-inflation risk.';
@@ -1125,8 +1126,11 @@ export default function BookAssessmentStudio({
       setAgentItems(result?.itemsBySection || {});
       setShuffleSeed((s) => s + 1);
       const src = result?.source === 'llm' ? 'AI' : 'OFFLINE';
+      if (result?.source === 'llm') setSourceStatus('SOURCE: OLLAMA (qwen3.5:4b)');
+      else setSourceStatus(`FALLBACK: ${result?.reason || 'Ollama unreachable'}`);
       flash(`GENERATED ✓ · ${totalItems} ITEM${totalItems === 1 ? '' : 'S'} · ${src} · ${scopeLabel.toUpperCase()}`);
-    } catch {
+    } catch (e) {
+      setSourceStatus(`FALLBACK: ${e?.message || 'Ollama unreachable'}`);
       flash('GENERATED (OFFLINE FALLBACK) ✓', 'bad');
     } finally {
       setGenerating(false);
@@ -1817,6 +1821,9 @@ export default function BookAssessmentStudio({
               </button>
               {agentStatus && (
                 <span style={styles.generateMeta}>{agentStatus}</span>
+              )}
+              {sourceStatus && (
+                <span style={{ ...styles.generateMeta, color: sourceStatus.startsWith('SOURCE:') ? '#39FF14' : '#ff5a5a' }}>{sourceStatus}</span>
               )}
               <button type="button" style={styles.tinyButton} onClick={shuffleOrder}>SHUFFLE ORDER</button>
               <button type="button" style={styles.tinyButton} onClick={shuffleChoices}>SHUFFLE CHOICES (A–E)</button>
