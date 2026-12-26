@@ -70,11 +70,24 @@ function registerTools(server) {
 const app = express();
 app.use(express.json({ limit: '25mb' }));
 
+// Required for browser/cloud MCP validators like Gemini Apps Developer Mode
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Mcp-Session-Id, Last-Event-ID, Authorization');
+  res.setHeader('Access-Control-Expose-Headers', 'Mcp-Session-Id');
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+  next();
+});
+
 app.get('/health', (_req, res) => {
   res.json({ ok: true });
 });
 
 app.post('/mcp', async (req, res) => {
+  console.log(`[MCP] ${req.method} ${req.path} ->`, req.body?.method || 'unknown');
   try {
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     const server = new McpServer({ name: 'retro-academy', version: '0.0.0' });
@@ -85,6 +98,14 @@ app.post('/mcp', async (req, res) => {
     console.error('MCP request error:', err);
     if (!res.headersSent) res.status(500).json({ ok: false, error: String(err?.message || err) });
   }
+});
+
+// Stateless Streamable HTTP servers should return 405 for GET/DELETE probes
+app.get('/mcp', (_req, res) => {
+  res.status(405).json({ jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed.' }, id: null });
+});
+app.delete('/mcp', (_req, res) => {
+  res.status(405).json({ jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed.' }, id: null });
 });
 
 const PORT = Number(process.env.MCP_PORT) || 3100;
