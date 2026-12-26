@@ -13,7 +13,8 @@ import {
   loadUnitText,
   windowText,
   buildTierSequence,
-  normalizeTier
+  normalizeTier,
+  stripCodeFences
 } from './validator.js';
 
 const MODEL = TEXTBOOK_AGENT_MODEL;
@@ -140,16 +141,20 @@ export async function generateBookAssessment({
           if (raw && !raw.ok && !result.reason) {
             const r = raw.reason;
             result.reason = r === 'model_not_found' ? 'Model not found'
-              : r === 'unreachable' ? 'Ollama unreachable'
-              : r === 'empty' ? 'Empty .txt excerpt'
-              : r === 'timeout' ? 'Ollama unreachable'
-              : (r || 'Ollama unreachable');
+              : r === 'empty' ? 'Empty model output'
+              : r === 'timeout' ? 'Timed out'
+              : r === 'aborted' ? 'Aborted'
+              : (r || raw?.error || 'unknown');
+            result.error = raw?.error || raw?.reason || result.error;
           }
 
           if (raw?.ok) {
             let parsed = null;
-            try { parsed = JSON.parse(raw.text.replace(/```json/gi, '').replace(/```/g, '').trim()); } catch { parsed = null; }
-            if (parsed === null && !result.reason) result.reason = 'JSON parse failed';
+            try { parsed = JSON.parse(stripCodeFences(raw.text)); } catch { parsed = null; }
+            if (parsed === null) {
+              if (!result.reason) result.reason = 'JSON parse failed';
+              if (!result.error) result.error = String(raw.text || '').slice(0, 200);
+            }
             const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : []);
             const sanitized = sanitizeBookQuestions(list, {
               type,
@@ -242,7 +247,7 @@ export async function regenerateSingleBookQuestion({
       });
       if (raw?.ok) {
         let parsed = null;
-        try { parsed = JSON.parse(raw.text.replace(/```json/gi, '').replace(/```/g, '').trim()); } catch { parsed = null; }
+        try { parsed = JSON.parse(stripCodeFences(raw.text)); } catch { parsed = null; }
         const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : (parsed ? [parsed] : []));
         const sanitized = sanitizeBookQuestions(list, {
           type: resolvedType,

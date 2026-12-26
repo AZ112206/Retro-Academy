@@ -61,12 +61,19 @@ ipcMain.handle('local-ai:generate-raw', async (_event, opts = {}) => {
   try {
     const model = await getModel();
     const llama = await getLlama();
-    context = await model.createContext({ contextSize: 4096 });
-    const { LlamaChatSession } = await import('node-llama-cpp');
+    context = await model.createContext({ contextSize: 8192 });
+    const { LlamaChatSession, readGgufFileInfo, JinjaTemplateChatWrapper } = await import('node-llama-cpp');
+    // Disable Qwen3.5 chain-of-thought so generations are fast and fit in maxTokens.
+    const ggufInfo = await readGgufFileInfo(MODEL_PATH);
+    const template = String(ggufInfo?.metadata?.tokenizer?.chat_template || '');
+    const chatWrapper = template
+      ? new JinjaTemplateChatWrapper({ template, reasoning: false })
+      : undefined;
     const session = new LlamaChatSession({
       contextSequence: context.getSequence(),
       systemPrompt: system || undefined,
-      forceAddSystemPrompt: false
+      forceAddSystemPrompt: false,
+      ...(chatWrapper ? { chatWrapper } : {})
     });
 
     const controller = new AbortController();
@@ -84,7 +91,7 @@ ipcMain.handle('local-ai:generate-raw', async (_event, opts = {}) => {
     try {
       text = await session.prompt(String(prompt || ''), {
         temperature: Number(temperature) || 0.7,
-        maxTokens: maxTokens ? Number(maxTokens) : 2048,
+        maxTokens: maxTokens ? Number(maxTokens) : 4096,
         grammar,
         signal: controller.signal
       });
@@ -98,6 +105,7 @@ ipcMain.handle('local-ai:generate-raw', async (_event, opts = {}) => {
     }
     return { ok: true, text: trimmed };
   } catch (error) {
+    console.error('[local-ai] error:', error);
     const reason = normalizeReason(error);
     return { ok: false, reason, error: String(error?.message || error) };
   } finally {

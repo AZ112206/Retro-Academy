@@ -22,7 +22,20 @@ const PLACEHOLDER_OPTIONS = [
 ];
 
 export function stripCodeFences(text) {
-  return String(text ?? '').replace(/```json/gi, '').replace(/```/g, '').trim();
+  const raw = String(text ?? '').trim();
+  let s = raw.replace(/```(?:json)?/gi, '').trim();
+  const firstObj = s.indexOf('{');
+  const firstArr = s.indexOf('[');
+  let start = -1;
+  if (firstObj === -1) start = firstArr;
+  else if (firstArr === -1) start = firstObj;
+  else start = Math.min(firstObj, firstArr);
+  if (start === -1) return s;
+  const openChar = s[start];
+  const closeChar = openChar === '{' ? '}' : ']';
+  const last = s.lastIndexOf(closeChar);
+  if (last === -1 || last < start) return s;
+  return s.slice(start, last + 1).trim();
 }
 
 export function parseJSONReply(text) {

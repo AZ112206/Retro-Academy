@@ -179,7 +179,8 @@ async function chat(options) {
 export async function generateRaw({ system = '', prompt = '', temperature = 0.7, json = false, timeoutMs = null, signal = null, model = null, think = undefined, maxTokens = null } = {}) {
   // Electron / embedded runtime: route through the native node-llama-cpp bridge
   // exposed by the preload script instead of fetching Ollama on localhost.
-  if (typeof window !== 'undefined' && window.localAI && window.localAI.isAvailable) {
+  if (typeof window !== 'undefined' && window.localAI?.isAvailable) {
+    console.log('[localLLM] route: embedded');
     try {
       const res = await window.localAI.generateRaw({
         system,
@@ -189,26 +190,32 @@ export async function generateRaw({ system = '', prompt = '', temperature = 0.7,
         maxTokens,
         timeoutMs
       });
+      console.log(`[localLLM] raw.ok=${res?.ok} raw.reason=${res?.reason} raw.error=${res?.error}`);
       if (res && typeof res === 'object') {
-        if (res.ok) return { ok: true, text: String(res.text ?? '') };
+        if (res.ok) return { ok: true, text: String(res.text ?? ''), error: res.error };
         const reason = res.reason || (res.error ? String(res.error) : 'unreachable');
         // Preserve the special reasons the agents rely on.
         if (reason === 'model_not_found' || reason === 'timeout' || reason === 'empty' || reason === 'aborted' || reason === 'not_local') {
-          return { ok: false, reason };
+          return { ok: false, reason, error: res.error };
         }
         // Map embedded error strings to a known reason when possible.
         const lower = String(res.error || res.reason || '').toLowerCase();
-        if (lower.includes('not found')) return { ok: false, reason: 'model_not_found' };
-        if (lower.includes('timeout')) return { ok: false, reason: 'timeout' };
-        if (lower.includes('empty')) return { ok: false, reason: 'empty' };
-        return { ok: false, reason: 'unreachable' };
+        if (lower.includes('not found')) return { ok: false, reason: 'model_not_found', error: res.error };
+        if (lower.includes('timeout')) return { ok: false, reason: 'timeout', error: res.error };
+        if (lower.includes('empty')) return { ok: false, reason: 'empty', error: res.error };
+        // Never collapse an embedded failure to 'unreachable' without the real reason/error.
+        return { ok: false, reason: reason || 'unreachable', error: res.error || res.reason };
       }
-      return { ok: false, reason: 'unreachable' };
-    } catch {
-      return { ok: false, reason: 'unreachable' };
+      return { ok: false, reason: 'unreachable', error: 'empty response from embedded runtime' };
+    } catch (error) {
+      console.error('[localLLM] embedded error:', error);
+      return { ok: false, reason: 'unreachable', error: String(error?.message || error) };
     }
   }
-  return chatResult({ system, prompt, temperature, json, timeoutMs, signal, model, think });
+  console.log('[localLLM] route: ollama');
+  const ollamaResult = await chatResult({ system, prompt, temperature, json, timeoutMs, signal, model, think });
+  console.log(`[localLLM] raw.ok=${ollamaResult?.ok} raw.reason=${ollamaResult?.reason} raw.error=${ollamaResult?.error}`);
+  return ollamaResult;
 }
 
 /** Plain text generation. Offline/not-running/timeout → `fallback` immediately. */
@@ -230,9 +237,22 @@ export async function generateJSON({ system = '', prompt = '', temperature = 0.7
   }
 }
 
-/** Same fence stripping the Gemini client uses. */
+/** Strip markdown code fences and any surrounding prose, leaving the JSON payload. */
 export function stripCodeFences(text) {
-  return String(text ?? '').replace(/```json/gi, '').replace(/```/g, '').trim();
+  const raw = String(text ?? '').trim();
+  let s = raw.replace(/```(?:json)?/gi, '').trim();
+  const firstObj = s.indexOf('{');
+  const firstArr = s.indexOf('[');
+  let start = -1;
+  if (firstObj === -1) start = firstArr;
+  else if (firstArr === -1) start = firstObj;
+  else start = Math.min(firstObj, firstArr);
+  if (start === -1) return s;
+  const openChar = s[start];
+  const closeChar = openChar === '{' ? '}' : ']';
+  const last = s.lastIndexOf(closeChar);
+  if (last === -1 || last < start) return s;
+  return s.slice(start, last + 1).trim();
 }
 
 /** Test/ops hook: drop the status cache between stubs. */

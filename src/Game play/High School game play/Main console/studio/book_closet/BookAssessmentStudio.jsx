@@ -1165,14 +1165,25 @@ export default function BookAssessmentStudio({
       setAgentItems(result?.itemsBySection || {});
       setShuffleSeed((s) => s + 1);
       const src = result?.source === 'llm' ? 'AI' : 'OFFLINE';
+      const embedded = typeof window !== 'undefined' && window.localAI && window.localAI.isAvailable;
       if (result?.source === 'llm') {
-        const embedded = typeof window !== 'undefined' && window.localAI && window.localAI.isAvailable;
         setSourceStatus(embedded ? 'SOURCE: EMBEDDED (node-llama-cpp)' : 'SOURCE: OLLAMA (qwen3.5:4b)');
-      } else setSourceStatus(`FALLBACK: ${result?.reason || 'Ollama unreachable'}`);
+      } else if (embedded) {
+        const reason = result?.reason || 'unknown';
+        const err = result?.error;
+        setSourceStatus(`FALLBACK (embedded): ${reason}${err ? ' - ' + err : ''}`);
+      } else {
+        setSourceStatus(`FALLBACK: ${result?.reason || 'Ollama unreachable'}`);
+      }
       if (manual) flash(`GENERATED ✓ · ${totalItems} ITEM${totalItems === 1 ? '' : 'S'} · ${src} · ${scopeLabel.toUpperCase()}`);
     } catch (e) {
       if (controller.signal.aborted || requestId !== requestIdRef.current) return;
-      setSourceStatus(`FALLBACK: ${e?.message || 'Ollama unreachable'}`);
+      const embedded = typeof window !== 'undefined' && window.localAI && window.localAI.isAvailable;
+      if (embedded) {
+        setSourceStatus(`FALLBACK (embedded): ${e?.message || 'error'}`);
+      } else {
+        setSourceStatus(`FALLBACK: ${e?.message || 'Ollama unreachable'}`);
+      }
       if (manual) flash('GENERATED (OFFLINE FALLBACK) ✓', 'bad');
     } finally {
       if (requestId === requestIdRef.current) {
