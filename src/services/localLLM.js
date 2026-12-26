@@ -176,7 +176,38 @@ async function chat(options) {
  *  where reason ∈ not_local | unreachable | timeout | empty. `timeoutMs` lets a
  *  caller (e.g. the 4B email agent) ask for extra headroom without disturbing the
  *  shared default. */
-export async function generateRaw({ system = '', prompt = '', temperature = 0.7, json = false, timeoutMs = null, signal = null, model = null, think = undefined } = {}) {
+export async function generateRaw({ system = '', prompt = '', temperature = 0.7, json = false, timeoutMs = null, signal = null, model = null, think = undefined, maxTokens = null } = {}) {
+  // Electron / embedded runtime: route through the native node-llama-cpp bridge
+  // exposed by the preload script instead of fetching Ollama on localhost.
+  if (typeof window !== 'undefined' && window.localAI && window.localAI.isAvailable) {
+    try {
+      const res = await window.localAI.generateRaw({
+        system,
+        prompt,
+        temperature,
+        json,
+        maxTokens,
+        timeoutMs
+      });
+      if (res && typeof res === 'object') {
+        if (res.ok) return { ok: true, text: String(res.text ?? '') };
+        const reason = res.reason || (res.error ? String(res.error) : 'unreachable');
+        // Preserve the special reasons the agents rely on.
+        if (reason === 'model_not_found' || reason === 'timeout' || reason === 'empty' || reason === 'aborted' || reason === 'not_local') {
+          return { ok: false, reason };
+        }
+        // Map embedded error strings to a known reason when possible.
+        const lower = String(res.error || res.reason || '').toLowerCase();
+        if (lower.includes('not found')) return { ok: false, reason: 'model_not_found' };
+        if (lower.includes('timeout')) return { ok: false, reason: 'timeout' };
+        if (lower.includes('empty')) return { ok: false, reason: 'empty' };
+        return { ok: false, reason: 'unreachable' };
+      }
+      return { ok: false, reason: 'unreachable' };
+    } catch {
+      return { ok: false, reason: 'unreachable' };
+    }
+  }
   return chatResult({ system, prompt, temperature, json, timeoutMs, signal, model, think });
 }
 

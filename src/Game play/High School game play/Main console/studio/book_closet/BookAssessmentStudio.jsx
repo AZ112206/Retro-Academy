@@ -246,11 +246,14 @@ function buildSectionItems(sectionId, count, ctx) {
       if (!base) break;
       out.push({ ...base, key: base.key || `${sectionId}-${i + 1}` });
     }
-    if (out.length) return out;
+    return out;
   }
-  const labels = pools.labels.length ? pools.labels : [bookTitle];
-  const label = (i) => labels[(i + seed) % labels.length];
-  const hasChars = pools.characters.length > 0;
+  // Never render synchronous stub/placeholder questions. Items come only from
+  // generateBookAssessment (which runs on boot). Return none until then.
+  return [];
+}
+
+/*
   const character = (i) => (hasChars ? pools.characters[(i + seed) % pools.characters.length] : 'the main character');
   const vocab = shuffleWithSeed(pools.vocab, `${seed}|vocab`);
   const defined = vocab.filter((entry) => entry.definition);
@@ -401,6 +404,7 @@ function buildSectionItems(sectionId, count, ctx) {
   }
   return items;
 }
+*/
 
 const SECTION_INSTRUCTIONS = {
   mcq: (opts) => (opts.mcqStyle === 'bubble'
@@ -692,6 +696,9 @@ export default function BookAssessmentStudio({
   const [notice, setNotice] = useState(null);
   const [savedItem, setSavedItem] = useState(null);
   const hydratingRef = useRef(false);
+  const abortRef = useRef(null);
+  const requestIdRef = useRef(0);
+  const autoRanForBookRef = useRef(null);
 
   const flash = (text, tone = 'good') => {
     setNotice({ text, tone });
@@ -705,6 +712,24 @@ export default function BookAssessmentStudio({
     if (scope === 'all') setCheckedUnits(new Set(safeUnits.map((u) => u.unitId)));
     else setCheckedUnits(initialChecked());
   }, [unitsKey, selectedUnitId]);
+
+  // ---- auto-run generateBookAssessment on boot for every book ----
+  useEffect(() => {
+    if (openDoc?.doc?.bookAssessment) return;
+    if (!safeUnits.length) return;
+    if (checkedUnits.size === 0) return;
+    if (autoRanForBookRef.current === bookId) return;
+    autoRanForBookRef.current = bookId;
+    runGenerate(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bookId, safeUnits.length, checkedUnits.size]);
+
+  // ---- abort in-flight requests on unmount ----
+  useEffect(() => () => {
+    if (abortRef.current) {
+      try { abortRef.current.abort(); } catch { /* ignore */ }
+    }
+  }, []);
 
   // ---- hydrate a saved library item (OPEN in Saved Library) ----
   useEffect(() => {
@@ -1099,13 +1124,23 @@ export default function BookAssessmentStudio({
     });
   };
 
-  const generate = async () => {
+  async function runGenerate(manual = false) {
+    // Cancel any in-flight request so a quick book switch never overwrites.
+    if (abortRef.current) {
+      try { abortRef.current.abort(); } catch { /* ignore */ }
+    }
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const requestId = ++requestIdRef.current;
+
     setGenerating(true);
     setAgentStatus('Starting...');
     if (unassigned) {
-      flash("GENERATED — NO CHAPTERS / ACTS SELECTED, PROMPTS WON'T BE TIED TO THE TEXT", 'bad');
-      setGenerating(false);
-      setAgentStatus(null);
+      if (requestId === requestIdRef.current) {
+        flash("GENERATED — NO CHAPTERS / ACTS SELECTED, PROMPTS WON'T BE TIED TO THE TEXT", 'bad');
+        setGenerating(false);
+        setAgentStatus(null);
+      }
       return;
     }
     const itemCounts = Object.fromEntries(
@@ -1121,22 +1156,33 @@ export default function BookAssessmentStudio({
         tierMix,
         mcqChoices,
         seed: shuffleSeed + 1,
-        onStatus: (status) => setAgentStatus(status)
+        signal: controller.signal,
+        onStatus: (status) => {
+          if (requestId === requestIdRef.current) setAgentStatus(status);
+        }
       });
+      if (requestId !== requestIdRef.current || controller.signal.aborted) return;
       setAgentItems(result?.itemsBySection || {});
       setShuffleSeed((s) => s + 1);
       const src = result?.source === 'llm' ? 'AI' : 'OFFLINE';
-      if (result?.source === 'llm') setSourceStatus('SOURCE: OLLAMA (qwen3.5:4b)');
-      else setSourceStatus(`FALLBACK: ${result?.reason || 'Ollama unreachable'}`);
-      flash(`GENERATED ✓ · ${totalItems} ITEM${totalItems === 1 ? '' : 'S'} · ${src} · ${scopeLabel.toUpperCase()}`);
+      if (result?.source === 'llm') {
+        const embedded = typeof window !== 'undefined' && window.localAI && window.localAI.isAvailable;
+        setSourceStatus(embedded ? 'SOURCE: EMBEDDED (node-llama-cpp)' : 'SOURCE: OLLAMA (qwen3.5:4b)');
+      } else setSourceStatus(`FALLBACK: ${result?.reason || 'Ollama unreachable'}`);
+      if (manual) flash(`GENERATED ✓ · ${totalItems} ITEM${totalItems === 1 ? '' : 'S'} · ${src} · ${scopeLabel.toUpperCase()}`);
     } catch (e) {
+      if (controller.signal.aborted || requestId !== requestIdRef.current) return;
       setSourceStatus(`FALLBACK: ${e?.message || 'Ollama unreachable'}`);
-      flash('GENERATED (OFFLINE FALLBACK) ✓', 'bad');
+      if (manual) flash('GENERATED (OFFLINE FALLBACK) ✓', 'bad');
     } finally {
-      setGenerating(false);
-      setAgentStatus(null);
+      if (requestId === requestIdRef.current) {
+        setGenerating(false);
+        setAgentStatus(null);
+      }
     }
-  };
+  }
+
+  const generate = () => runGenerate(true);
 
   const shuffleOrder = () => {
     setOrderSeed((s) => s + 1);
@@ -1951,7 +1997,8 @@ export default function BookAssessmentStudio({
 
           {generating ? (
             <div style={{ padding: '40px 20px', textAlign: 'center', color: '#9acb92', fontFamily: 'inherit', letterSpacing: '0.08em' }}>
-              GENERATING QUESTIONS... PLEASE WAIT
+              <div>{`READING ${(displayTitle || 'BOOK').toUpperCase()} · ${(selectedUnits[0]?.label || scopeLabel || 'UNIT').toUpperCase()}...`}</div>
+              <div style={{ marginTop: '8px' }}>{agentStatus && String(agentStatus).toLowerCase().startsWith('generating') ? String(agentStatus).toUpperCase() : 'GENERATING QUESTIONS WITH qwen3.5:4b...'}</div>
             </div>
           ) : renderPaper()}
 
