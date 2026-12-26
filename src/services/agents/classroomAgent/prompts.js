@@ -1,6 +1,6 @@
 // prompts.js — role-aware system + user prompts for the classroomAgent. Injects
 // the current period name/subject, room meters (FOCUS/NOISE/MORALE/TRUST/PANIC),
-// the plain-text whiteboard content, and short student profiles so qwen2.5:3b
+// the plain-text whiteboard content, and short student profiles so qwen3.5:4b
 // writes short, punchy, realistic high-school dialogue. Pure + dependency-free.
 
 const FEELING_LIST = 'focused|confused|annoyed|hyped|bored|nervous|skeptical';

@@ -142,7 +142,8 @@ export async function generateBookAssessment({
               unitId: unit.unitId,
               tier,
               mcqChoices,
-              limit: want
+              limit: want,
+              text: unit.text || ''
             });
             // attach unitId/tier if missing
             sanitized.forEach((item, idx) => {
@@ -228,7 +229,8 @@ export async function regenerateSingleBookQuestion({
           unitId,
           tier: t,
           mcqChoices,
-          limit: 1
+          limit: 1,
+          text
         });
         if (sanitized.length) {
           const item = sanitized[0];

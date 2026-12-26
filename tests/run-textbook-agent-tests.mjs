@@ -61,7 +61,7 @@ const withFetch = async (stub, run) => {
 
 const reset = () => {
   setAIMode('local');
-  setLocalModel('qwen2.5:3b');
+  setLocalModel('qwen3.5:4b');
   setBaseURL('http://localhost:11434');
   clearStatusCache();
 };
@@ -201,7 +201,7 @@ await test('index: LLM success sanitizes fenced JSON and filters hallucinated id
   assert.deepEqual(result.matchedSectionIds, ['sec-5-2', 'sec-11-1'], 'hallucinated sec-77-7 is dropped');
   assert.equal(result.source, 'llm');
   assert.equal(result.reason, "Sec. 3.2 defines Newton's second law with F_net = ma.");
-  assert.equal(body.model, 'qwen3.5:4b-q4_K_M', 'textbookAgent uses its own fast model');
+  assert.equal(body.model, 'qwen3.5:4b', 'textbookAgent uses its own fast model');
   assert.equal(body.format, 'json');
   assert.equal(body.options.think, false, 'shared client keeps think:false');
   assert.equal(body.think, false, 'textbookAgent sends top-level think:false');
@@ -464,7 +464,7 @@ await test('index: askTextbook LLM routes first, then generates questions from O
   assert.ok(bodies[1].messages[1].content.includes('Track: honors'));
   assert.ok(!bodies[1].messages[1].content.includes('Section id: sec-11-1'), 'questions see only the matched section');
   [0, 1].forEach((index) => {
-    assert.equal(bodies[index].model, 'qwen3.5:4b-q4_K_M');
+    assert.equal(bodies[index].model, 'qwen3.5:4b');
     assert.equal(bodies[index].format, 'json');
     assert.equal(bodies[index].options.think, false);
     assert.equal(bodies[index].think, false);
@@ -1053,7 +1053,7 @@ await test('index: short model reply is topped up to the exact requested count',
 
   assert.equal(bodies.length, 2);
   assert.ok(bodies[1].messages[1].content.includes('You MUST return EXACTLY 5 questions in the "questions" array. Do not return fewer than 5.'));
-  assert.equal(bodies[1].model, 'qwen3.5:4b-q4_K_M');
+  assert.equal(bodies[1].model, 'qwen3.5:4b');
   assert.equal(bodies[1].think, false);
   assert.equal(result.questions.length, 5, '2 model questions + 3 deterministic top-up questions');
   assert.ok(result.questions.every((question) => question.sectionId === 'sec-11-1'));
@@ -1062,7 +1062,7 @@ await test('index: short model reply is topped up to the exact requested count',
 
 await test('localLLM: textbook model wiring is scoped and leaves the shared default alone', async () => {
   reset();
-  assert.equal(TEXTBOOK_AGENT_MODEL, 'qwen3.5:4b-q4_K_M');
+  assert.equal(TEXTBOOK_AGENT_MODEL, 'qwen3.5:4b');
   const bodies = [];
   await withFetch(async (url, init) => {
     bodies.push(JSON.parse(init.body));
@@ -1071,9 +1071,9 @@ await test('localLLM: textbook model wiring is scoped and leaves the shared defa
     await generateRaw({ system: 's', prompt: 'p' });
     await generateRaw({ system: 's', prompt: 'p', model: TEXTBOOK_AGENT_MODEL, think: false });
   });
-  assert.equal(bodies[0].model, 'qwen2.5:3b', 'shared default is unchanged');
+  assert.equal(bodies[0].model, 'qwen3.5:4b', 'shared default is unchanged');
   assert.equal('think' in bodies[0], false, 'shared callers keep their existing request shape');
-  assert.equal(bodies[1].model, 'qwen3.5:4b-q4_K_M');
+  assert.equal(bodies[1].model, 'qwen3.5:4b');
   assert.equal(bodies[1].think, false);
 });
 

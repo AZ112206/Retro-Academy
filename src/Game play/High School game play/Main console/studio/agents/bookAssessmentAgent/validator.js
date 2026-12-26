@@ -78,10 +78,37 @@ export function extractSentences(text) {
 
 export function windowText(text, maxChars = 1800) {
   const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
   if (clean.length <= maxChars) return clean;
-  const headLen = Math.floor(maxChars * 0.6);
-  const tailLen = maxChars - headLen - 5;
-  return `${clean.slice(0, headLen)} ... ${clean.slice(clean.length - tailLen)}`;
+  // Pull 3-4 balanced, focused windows from the beginning, middle, and end so
+  // the model sees the full arc of the chapter instead of only its opening.
+  const windows = 4;
+  const separator = ' ... ';
+  const usable = Math.max(80, maxChars - separator.length * (windows - 1));
+  const sliceLen = Math.floor(usable / windows);
+  if (sliceLen < 30) {
+    const half = Math.floor(maxChars / 2);
+    return `${clean.slice(0, half)} ... ${clean.slice(clean.length - half)}`;
+  }
+  const starts = [
+    0,
+    Math.floor(clean.length * 0.33) - Math.floor(sliceLen / 2),
+    Math.floor(clean.length * 0.66) - Math.floor(sliceLen / 2),
+    clean.length - sliceLen
+  ];
+  const slices = [];
+  const seen = new Set();
+  for (const rawStart of starts) {
+    const start = Math.max(0, Math.min(rawStart, clean.length - sliceLen));
+    if (seen.has(start)) continue;
+    seen.add(start);
+    slices.push(clean.slice(start, start + sliceLen).trim());
+  }
+  // Guarantee at least beginning + end coverage.
+  if (slices.length < 2) {
+    return `${clean.slice(0, sliceLen)} ... ${clean.slice(clean.length - sliceLen)}`;
+  }
+  return slices.join(separator);
 }
 
 export async function loadUnitText(unit, options = {}) {
@@ -134,14 +161,27 @@ export function offlineItemsForType({ type, count = 1, unitLabel = 'the text', t
     const short = cleanText(sentence, 90);
     switch (type) {
       case 'mcq': {
-        const options = [{ text: short || `A key detail from ${unitLabel}`, correct: true }];
+        const correctText = short || `A key detail from ${unitLabel}`;
+        const otherSentences = sentences
+          .map((s) => cleanText(s, 90))
+          .filter((s) => s && s !== correctText);
+        const options = [{ text: correctText, correct: true }];
         for (let j = 1; j < mcqChoices; j += 1) {
-          options.push({ text: `A different detail from ${unitLabel}`, correct: false });
+          const distractor = otherSentences[(i + j - 1) % Math.max(1, otherSentences.length)]
+            || `A contrasting moment from ${unitLabel}`;
+          options.push({ text: distractor, correct: false });
+        }
+        // de-duplicate option text
+        const seenOpts = new Set();
+        for (const opt of options) {
+          if (seenOpts.has(opt.text)) opt.text = `${opt.text} (${unitLabel})`;
+          seenOpts.add(opt.text);
         }
         items.push({
           prompt: `Which detail best matches a key event in ${unitLabel}? (Item ${i + 1})`,
           options,
           answer: 'A',
+          rationale: `The correct option restates a key detail from ${unitLabel}.`,
           tier: normalizeTier(tier),
           unitLabel
         });
@@ -150,7 +190,8 @@ export function offlineItemsForType({ type, count = 1, unitLabel = 'the text', t
       case 'short_answer':
         items.push({
           prompt: `Summarize the most important event in ${unitLabel} in 2-3 sentences.`,
-          answer: `A clear summary of a key event in ${unitLabel}, supported by a detail from the text.`,
+          answer: `A strong response names a key event from ${unitLabel} (e.g., "${short || 'a key moment'}") and explains its significance using textual evidence.`,
+          keyPoints: ['Names a key event', 'Uses textual evidence', 'Explains significance'],
           tier: normalizeTier(tier),
           unitLabel
         });
@@ -159,6 +200,7 @@ export function offlineItemsForType({ type, count = 1, unitLabel = 'the text', t
         items.push({
           prompt: `"${short || `A character appears in ${unitLabel}`}" is supported by the text.`,
           answer: 'TRUE',
+          justification: `The statement restates a detail directly supported by ${unitLabel}.`,
           tier: normalizeTier(tier),
           unitLabel
         });
@@ -196,7 +238,7 @@ export function offlineItemsForType({ type, count = 1, unitLabel = 'the text', t
       case 'essay_prompt':
         items.push({
           prompt: `In a well-organized essay, analyze how ${unitLabel} develops a central theme. Use textual evidence.`,
-          answer: 'Thesis · Textual evidence · Analysis · Organization · Conventions',
+          answer: `Teacher Key: a clear thesis about a central theme in ${unitLabel}; at least two pieces of textual evidence (e.g., "${short || 'a key quote'}"); analysis of how evidence supports the thesis; organized paragraphs; correct conventions.`,
           tier: normalizeTier(tier),
           unitLabel
         });
@@ -222,7 +264,7 @@ function sanitizeMcq(raw, { unitId, tier, mcqChoices }) {
   if (options.length < 2) return null;
   // normalize choice count
   if (options.length > mcqChoices) options = options.slice(0, mcqChoices);
-  while (options.length < mcqChoices) options.push({ text: `A related detail from the text`, correct: false });
+  while (options.length < mcqChoices) options.push({ text: `A contrasting moment from the text`, correct: false });
   // ensure exactly one correct
   let correctIndex = options.findIndex((option) => option.correct);
   if (correctIndex < 0) {
@@ -236,15 +278,17 @@ function sanitizeMcq(raw, { unitId, tier, mcqChoices }) {
     // strip placeholder distractors by replacing them
     options.forEach((option) => {
       if (PLACEHOLDER_OPTIONS.includes(option.text) && !option.correct) {
-        option.text = `A different detail from the text`;
+        option.text = `A contrasting moment from the text`;
       }
     });
   }
   const correctLetter = String.fromCharCode(65 + correctIndex);
+  const rationale = cleanText(raw?.rationale ?? raw?.explanation ?? raw?.reason, 280);
   return {
     prompt,
     options,
     answer: correctLetter,
+    rationale: rationale || `The correct option is grounded in a key detail from the text.`,
     tier: normalizeTier(tier ?? raw?.tier),
     unitId: String(unitId ?? raw?.unitId ?? '').trim() || null
   };
@@ -256,6 +300,12 @@ function sanitizeSimple(raw, type) {
   const answer = cleanText(raw?.answer ?? raw?.key ?? raw?.correctAnswer, 280);
   if (!answer) return null;
   const base = { prompt, answer, tier: normalizeTier(raw?.tier), unitId: raw?.unitId ? String(raw.unitId).trim() : null };
+  // capture optional Teacher Key extras returned by the model
+  if (Array.isArray(raw?.keyPoints) && raw.keyPoints.length) {
+    base.keyPoints = raw.keyPoints.map((p) => cleanText(p, 160)).filter(Boolean);
+  }
+  if (raw?.justification) base.justification = cleanText(raw.justification, 280);
+  if (raw?.rationale) base.rationale = cleanText(raw.rationale, 280);
   if (type === 'matching') {
     const def = cleanText(raw?.definition, 160);
     if (!def) return null;
@@ -274,12 +324,64 @@ function sanitizeSimple(raw, type) {
   if (type === 'true_false') {
     const a = String(answer).toUpperCase();
     base.answer = (a === 'FALSE' || a === 'F') ? 'FALSE' : 'TRUE';
+    if (!base.justification) base.justification = `The statement is ${base.answer} according to the text.`;
   }
+  if (type === 'short_answer' && !base.keyPoints) base.keyPoints = [];
   return base;
 }
 
+// ---- lightweight grounding / relevance check --------------------------------
+
+const STOPWORDS = new Set([
+  'the','a','an','and','or','but','if','then','of','to','in','on','at','for','with','by','from','as','is','are','was','were','be','been','being','it','its','this','that','these','those','he','she','they','them','his','her','their','we','you','i','me','my','our','your','not','no','so','than','too','very','can','will','just','about','into','over','after','before','between','through','during','without','under','again','further','once','here','there','when','where','why','how','all','any','both','each','few','more','most','other','some','such','only','own','same','also','than','what','which','who','whom','whose'
+]);
+
+function contentTokens(value) {
+  return String(value ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9'\s]/g, ' ')
+    .split(/\s+/)
+    .map((w) => w.replace(/^'+|'+$/g, ''))
+    .filter((w) => w.length >= 4 && !STOPWORDS.has(w));
+}
+
+export function extractContentTokens(value) {
+  return [...new Set(contentTokens(value))];
+}
+
+export function hasTextOverlap(candidate, text) {
+  const source = String(text ?? '').trim();
+  if (!source) return true; // no text to check against -> do not drop
+  const itemBits = [];
+  if (candidate && typeof candidate === 'object') {
+    itemBits.push(candidate.prompt, candidate.answer, candidate.quote, candidate.rationale, candidate.justification);
+    if (Array.isArray(candidate.options)) candidate.options.forEach((o) => itemBits.push(typeof o === 'string' ? o : o?.text));
+    if (Array.isArray(candidate.keyPoints)) candidate.keyPoints.forEach((p) => itemBits.push(p));
+  } else {
+    itemBits.push(candidate);
+  }
+  const itemTokens = new Set(contentTokens(itemBits.join(' ')));
+  if (!itemTokens.size) return true;
+  const textTokens = new Set(contentTokens(source));
+  for (const token of itemTokens) {
+    if (textTokens.has(token)) return true;
+  }
+  // verbatim quote check
+  const quote = String(candidate?.quote ?? '').trim();
+  if (quote.length >= 20 && source.includes(quote.slice(0, Math.min(quote.length, 40)))) return true;
+  return false;
+}
+
+// Aliases for callers/tests that use different names.
+export const isGrounded = hasTextOverlap;
+export const isRelevant = hasTextOverlap;
+export const groundingCheck = hasTextOverlap;
+export const relevanceCheck = hasTextOverlap;
+export const hasRelevance = hasTextOverlap;
+export const hasGrounding = hasTextOverlap;
+
 export function sanitizeBookItem(type, raw, context = {}) {
-  const { unitId = null, tier = 'standard', mcqChoices = 4, checkedUnitIds = [] } = context;
+  const { unitId = null, tier = 'standard', mcqChoices = 4, checkedUnitIds = [], text = null } = context;
   const resolvedUnit = raw?.unitId ? String(raw.unitId).trim() : (unitId ? String(unitId).trim() : null);
   if (resolvedUnit && !validateUnitId(resolvedUnit, checkedUnitIds)) return null;
   if (raw?.tier && !validateTier(raw.tier)) return null;
@@ -287,11 +389,13 @@ export function sanitizeBookItem(type, raw, context = {}) {
   if (type === 'mcq') {
     const item = sanitizeMcq(raw, { unitId: resolvedUnit, tier: tier ?? raw?.tier, mcqChoices });
     if (!item) return null;
+    if (text && !hasTextOverlap(item, text)) return null;
     if (resolvedUnit) item.unitId = resolvedUnit;
     return item;
   }
   const item = sanitizeSimple(raw, type);
   if (!item) return null;
+  if (text && !hasTextOverlap(item, text)) return null;
   if (resolvedUnit) item.unitId = resolvedUnit;
   if (!item.tier || !validateTier(item.tier)) item.tier = normalizeTier(tier);
   // answer non-empty already enforced in sanitizeSimple except passage/mcq
@@ -300,13 +404,13 @@ export function sanitizeBookItem(type, raw, context = {}) {
 }
 
 export function sanitizeBookQuestions(rawList, context = {}) {
-  const { type, checkedUnitIds = [], unitId = null, tier = 'standard', mcqChoices = 4, limit = 10 } = context;
+  const { type, checkedUnitIds = [], unitId = null, tier = 'standard', mcqChoices = 4, limit = 10, text = null } = context;
   const source = Array.isArray(rawList) ? rawList : (rawList && Array.isArray(rawList.items) ? rawList.items : []);
   const out = [];
   const seen = new Set();
   for (const entry of source) {
     if (out.length >= limit) break;
-    const item = sanitizeBookItem(type, entry, { unitId, tier, mcqChoices, checkedUnitIds });
+    const item = sanitizeBookItem(type, entry, { unitId, tier, mcqChoices, checkedUnitIds, text });
     if (!item) continue;
     const key = cleanText(item.prompt, 120).toLowerCase();
     if (key && seen.has(key)) continue;
@@ -366,17 +470,20 @@ export function topUpItems(items, { type, count, unitLabel, text, tier, mcqChoic
           if (type === 'mcq') {
       const opts = [{ text: `A key detail from ${unitLabel}`, correct: true }];
       const nOpts = Math.max(2, Math.round(Number(mcqChoices) || 4));
-      while (opts.length < nOpts) opts.push({ text: `A different detail from ${unitLabel}`, correct: false });
+      while (opts.length < nOpts) opts.push({ text: `A contrasting moment from ${unitLabel}`, correct: false });
       out.push({
         key: makeKey(type, idx),
         prompt: `Question ${idx + 1} about ${unitLabel}.`,
         options: opts,
         answer: 'A',
+        rationale: `The correct option matches a key detail from ${unitLabel}.`,
         tier: normalizeTier(tier),
         unitId: null
       });
+    } else if (type === 'short_answer') {
+      out.push({ key: makeKey(type, idx), prompt: `Summarize a key event in ${unitLabel}.`, answer: `A clear summary of a key event in ${unitLabel}, supported by textual evidence.`, keyPoints: ['Names a key event', 'Uses textual evidence'], tier: normalizeTier(tier), unitId: null });
     } else if (type === 'true_false') {
-      out.push({ key: makeKey(type, idx), prompt: `Statement ${idx + 1} about ${unitLabel}.`, answer: 'TRUE', tier: normalizeTier(tier), unitId: null });
+      out.push({ key: makeKey(type, idx), prompt: `Statement ${idx + 1} about ${unitLabel}.`, answer: 'TRUE', justification: `The statement is supported by ${unitLabel}.`, tier: normalizeTier(tier), unitId: null });
     } else if (type === 'matching') {
       out.push({ key: makeKey(type, idx), prompt: `Term ${idx + 1}`, definition: `Definition ${idx + 1} from ${unitLabel}`, term: `Term ${idx + 1}`, answer: String.fromCharCode(65 + (idx % 26)), tier: normalizeTier(tier), unitId: null });
     } else if (type === 'fill_in_blank') {
@@ -391,3 +498,7 @@ export function topUpItems(items, { type, count, unitLabel, text, tier, mcqChoic
   }
   return out.slice(0, target);
 }
+
+// Alias used by some callers/tests.
+export const topUpQuestions = topUpItems;
+export const topUp = topUpItems;

@@ -170,7 +170,7 @@ await test('prompts: drift prompt injects board, drifted students and ids', () =
 const reset = () => {
   clearInflight();
   setAIMode('offline');
-  setLocalModel('qwen2.5:3b');
+  setLocalModel('qwen3.5:4b');
   setBaseURL('http://localhost:11434');
   clearStatusCache();
 };
@@ -200,7 +200,7 @@ await test('index: whiteboard success sanitizes fenced JSON and filters unknown 
   assert.equal(result.meterDelta.focus, 6);
   assert.equal(result.meterDelta.noise, -6);
   assert.equal(result.meterDelta.morale, 2);
-  assert.equal(body.model, 'qwen2.5:3b');
+  assert.equal(body.model, 'qwen3.5:4b');
   assert.equal(body.format, 'json');
   assert.equal(body.options.think, false, 'shared client keeps think:false');
   assert.ok(body.messages[1].content.includes('NO PHONES'));
@@ -213,13 +213,13 @@ await test('index: malformed JSON and dead server return structured errors + exa
     reactToClassPrompt({ promptText: 'Quiet!', students: STUDENTS, periodInfo: {}, meters: {} })
   ));
   assert.deepEqual(malformed, { ok: false, error: 'malformed' });
-  assert.equal(errorLabel(malformed.error), 'Classroom AI unavailable (qwen2.5:3b) - check Ollama');
+  assert.equal(errorLabel(malformed.error), 'Classroom AI unavailable (qwen3.5:4b) - check Ollama');
 
   const dead = await withFetch(async () => { throw new Error('ECONNREFUSED'); }, () => (
     reactToHandOut({ assignment: { title: 'HW' }, students: STUDENTS, periodInfo: {}, meters: {} })
   ));
   assert.deepEqual(dead, { ok: false, error: 'unreachable' });
-  assert.equal(errorLabel('unreachable'), 'Classroom AI unavailable (qwen2.5:3b) - check Ollama');
+  assert.equal(errorLabel('unreachable'), 'Classroom AI unavailable (qwen3.5:4b) - check Ollama');
 });
 
 await test('index: room drift writes bubbles for the drifted students only', async () => {

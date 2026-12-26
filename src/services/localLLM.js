@@ -7,9 +7,9 @@
 const AI_MODE_KEY = 'retro-console:aimode';
 export const AI_MODES = ['local', 'offline'];
 export const DEFAULT_OLLAMA_BASE = 'http://localhost:11434';
-export const DEFAULT_LOCAL_MODEL = 'qwen2.5:3b';
-// Dedicated model for ASK THE BOOK (textbookAgent) only. Other agents keep DEFAULT_LOCAL_MODEL.
-export const TEXTBOOK_AGENT_MODEL = 'qwen3.5:4b-q4_K_M';
+export const DEFAULT_LOCAL_MODEL = 'qwen3.5:4b';
+// Dedicated model for ASK THE BOOK (textbookAgent) and bookAssessmentAgent. Other agents keep DEFAULT_LOCAL_MODEL.
+export const TEXTBOOK_AGENT_MODEL = 'qwen3.5:4b';
 const STATUS_TIMEOUT_MS = 1500;
 let GENERATE_TIMEOUT_MS = 180000; // full quiz generation on a local 4B model breathes here
 

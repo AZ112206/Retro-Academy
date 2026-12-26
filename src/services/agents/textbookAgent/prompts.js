@@ -1,7 +1,7 @@
 // prompts.js — compact, strict JSON prompts for the textbookAgent. Injects the
 // teacher's natural search query and a lightweight index of the active course's
 // real sections (id, sectionNumber, title, vocab terms, formula names) so
-// qwen2.5:3b returns only real section ids with a crisp one-sentence reason.
+// qwen3.5:4b returns only real section ids with a crisp one-sentence reason.
 // Pure + dependency-free.
 
 import { buildSectionIndex } from './validator.js';

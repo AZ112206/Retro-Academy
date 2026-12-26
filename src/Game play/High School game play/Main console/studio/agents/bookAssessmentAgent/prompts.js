@@ -1,6 +1,6 @@
 // prompts.js — compact, strict JSON prompts for bookAssessmentAgent. Each prompt
 // receives real text excerpts from ONLY the selected book & checked chapters/acts
-// so qwen2.5:3b stays grounded and fast. Pure + dependency-free.
+// so qwen3.5:4b stays grounded and fast. Pure + dependency-free.
 
 import { windowText, SECTION_LABELS } from './validator.js';
 
@@ -13,6 +13,7 @@ const TIER_GUIDE = {
 const SYSTEM_RULES = [
   'You are a high-school English teacher writing assessment items from a provided text excerpt.',
   'Use ONLY facts, events, characters, and quotes from the provided text. Never invent content.',
+  'For MCQ, every distractor must be a plausible but incorrect detail grounded in the text; never use generic placeholders.',
   'Each item must include a non-empty student prompt AND a complete Teacher Answer Key entry.',
   'Match the requested tier: standard = literal comprehension; honors = motivation/irony/theme/quotes; advanced = AP-style close reading/symbolism/analysis.',
   'Respond with strict JSON only, no markdown or commentary.'
@@ -39,13 +40,13 @@ export function buildTypePrompt({ type = 'mcq', tier = 'standard', unitLabel = '
   let schema;
   switch (type) {
     case 'mcq':
-      schema = `Each item: {"prompt": string, "options": [{"text": string, "correct": boolean} x ${mcqChoices}], "answer": "A".."${String.fromCharCode(64 + mcqChoices)}", "rationale": string}.`;
+      schema = `Each item: {"prompt": string, "options": [{"text": string, "correct": boolean} x ${mcqChoices}], "answer": "A".."${String.fromCharCode(64 + mcqChoices)}", "rationale": string (Teacher Key rationale)}.`;
       break;
     case 'short_answer':
-      schema = `Each item: {"prompt": string, "answer": string (model/sample Teacher Key response), "keyPoints": [string]}.`;
+      schema = `Each item: {"prompt": string, "answer": string (sample Teacher Key response), "keyPoints": [string]}.`;
       break;
     case 'true_false':
-      schema = `Each item: {"prompt": string (statement), "answer": "TRUE" or "FALSE", "justification": string}.`;
+      schema = `Each item: {"prompt": string (statement), "answer": "TRUE" or "FALSE", "justification": string (Teacher Key justification)}.`;
       break;
     case 'matching':
       schema = `Each item: {"prompt": string (term), "definition": string, "term": string, "answer": string (matched letter)}.`;

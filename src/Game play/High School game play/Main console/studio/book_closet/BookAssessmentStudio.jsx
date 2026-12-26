@@ -77,14 +77,6 @@ const SHORT_ANSWER_LINES = { compact: 2, standard: 3, extended: 5 };
 const ESSAY_LINES = 8;
 const EVIDENCE_BY_RIGOR = { easy: 2, balanced: 3, brutal: 4 };
 
-const PLACEHOLDER_OPTIONS = [
-  'Correct application of the concept',
-  'Close, but confuses cause with correlation',
-  'Describes a related but different concept',
-  'Correct definition, wrong context',
-  'Not supported by the text'
-];
-
 const RIGOR_FORECAST = {
   easy: 'High student morale, grade-inflation audit risk from Admin/Dept Head.',
   balanced: 'Steady morale, Dept Head on track.',
@@ -274,18 +266,67 @@ function buildSectionItems(sectionId, count, ctx) {
           .map((d) => d.definition);
         const options = [{ text: entry.definition, correct: true }];
         for (let j = 0; options.length < mcqChoices; j += 1) {
-          options.push({ text: others[j] || PLACEHOLDER_OPTIONS[options.length], correct: false });
+          options.push({ text: others[j] || `A contrasting detail from ${label(i)}`, correct: false });
         }
         items.push({ key, prompt: `As used in ${label(i)}, "${entry.word}" most nearly means:`, options });
       } else {
-        const templates = [
-          `Which statement best describes the main conflict in ${label(i)}?`,
-          hasChars ? `What does ${character(i)} most want in ${label(i)}?` : `Which statement best describes the concept in ${label(i)}?`,
-          `Which detail from ${label(i)} best supports the central theme?`,
-          `Why does the author most likely include this scene in ${label(i)}?`
-        ];
-        const options = PLACEHOLDER_OPTIONS.slice(0, mcqChoices).map((text, j) => ({ text, correct: j === 0 }));
-        items.push({ key, prompt: templates[t % templates.length], options });
+        // Build MCQ options from real book details only (no generic placeholders).
+        let branch = 'labels';
+        if (hasChars && t % 3 === 0) branch = 'chars';
+        else if (defined.length >= 2 && t % 3 === 1) branch = 'vocab';
+        else if (pools.quotes.length >= 2 && t % 3 === 2) branch = 'quotes';
+
+        let prompt = `Which detail best fits ${label(i)}?`;
+        let optionTexts = [];
+        if (branch === 'chars') {
+          const correct = character(i);
+          prompt = `Which character is most central to ${label(i)}?`;
+          const others = shuffleWithSeed(pools.characters.filter((c) => c !== correct), `${seed}|${key}|c`).slice(0, mcqChoices - 1);
+          optionTexts = [correct, ...others];
+        } else if (branch === 'vocab') {
+          const entry = defined[i % defined.length];
+          prompt = `Which term is most important in ${label(i)}?`;
+          const others = shuffleWithSeed(defined.filter((d) => d.word !== entry.word), `${seed}|${key}|d`).map((d) => d.word).slice(0, mcqChoices - 1);
+          optionTexts = [entry.word, ...others];
+        } else if (branch === 'quotes') {
+          const qs = pools.quotes;
+          const correctQ = qs[i % qs.length];
+          const correctSpeaker = correctQ.speaker || 'the narrator';
+          prompt = `Who speaks a key line in ${label(i)}?`;
+          const speakers = [...new Set(qs.map((q) => q.speaker).filter(Boolean))];
+          if (!speakers.includes(correctSpeaker)) speakers.unshift(correctSpeaker);
+          if (speakers.length < 2) speakers.push('an unnamed character', 'the narrator');
+          const others = shuffleWithSeed(speakers.filter((s) => s !== correctSpeaker), `${seed}|${key}|s`).slice(0, mcqChoices - 1);
+          optionTexts = [correctSpeaker, ...others];
+        } else {
+          prompt = `Which unit focuses on a key event in ${bookTitle}?`;
+          const correct = label(i);
+          const others = shuffleWithSeed(labels.filter((l) => l !== correct), `${seed}|${key}|l`).slice(0, mcqChoices - 1);
+          optionTexts = [correct, ...others];
+        }
+
+        // de-dup + pad with book-related text
+        const seenOpts = new Set();
+        const uniqOpts = [];
+        for (const txt of optionTexts) {
+          const v = String(txt || '').trim();
+          if (!v || seenOpts.has(v)) continue;
+          seenOpts.add(v);
+          uniqOpts.push(v);
+        }
+        const padSource = hasChars ? pools.characters : (defined.length ? defined.map((d) => d.word) : labels);
+        let padIdx = 0;
+        while (uniqOpts.length < mcqChoices) {
+          const cand = padSource.length ? padSource[padIdx % padSource.length] : bookTitle;
+          const v = String(cand || bookTitle).trim();
+          const padded = seenOpts.has(v) ? `${v} (${label(i)})` : v;
+          if (!seenOpts.has(padded)) { seenOpts.add(padded); uniqOpts.push(padded); }
+          padIdx += 1;
+          if (padIdx > mcqChoices * 4 + 5) break;
+        }
+        while (uniqOpts.length < mcqChoices) uniqOpts.push(`${label(i)} detail ${uniqOpts.length + 1}`);
+        const options = uniqOpts.slice(0, mcqChoices).map((text, j) => ({ text, correct: j === 0 }));
+        items.push({ key, prompt, options });
       }
     } else if (sectionId === 'short_answer') {
       const templates = [
@@ -312,13 +353,16 @@ function buildSectionItems(sectionId, count, ctx) {
       });
       const pick = candidates.length
         ? shuffleWithSeed(candidates, `${seed}|tf`)[i % candidates.length]
-        : { prompt: 'True or False: The statement is correct.', answer: 'TRUE' };
+        : { prompt: `${character(i)} is an important figure in ${label(i)}.`, answer: 'TRUE' };
       items.push({ key, ...pick });
     } else if (sectionId === 'matching') {
-      const entry = defined[i];
-      items.push(entry
-        ? { key, prompt: entry.word, definition: entry.definition, term: entry.word }
-        : { key, prompt: `Term ${i + 1}`, definition: `Definition ${i + 1}`, term: `Term ${i + 1}` });
+      const entry = defined[i % Math.max(1, defined.length)] || (vocab.length ? vocab[i % vocab.length] : null);
+      if (entry && entry.word) {
+        items.push({ key, prompt: entry.word, definition: entry.definition || `A key term from ${label(i)}`, term: entry.word });
+      } else {
+        const term = hasChars ? pools.characters[i % pools.characters.length] : `Term from ${label(i)}`;
+        items.push({ key, prompt: term, definition: `A key detail from ${label(i)}`, term });
+      }
     } else if (sectionId === 'fill_in_blank') {
       const offset = pools.vocab.length ? (i + (ctx.matchingCount || 0)) : i;
       const entry = defined.length ? defined[offset % defined.length] : (vocab.length ? vocab[i % vocab.length] : null);
@@ -327,7 +371,8 @@ function buildSectionItems(sectionId, count, ctx) {
       } else if (entry) {
         items.push({ key, prompt: `Fill in the blank with a vocabulary word from ${label(i)}: ____________`, answer: entry.word, term: entry.word });
       } else {
-        items.push({ key, prompt: 'Fill in the blank: ____', answer: 'sample answer' });
+        const word = hasChars ? pools.characters[i % Math.max(1, pools.characters.length)] : `detail`;
+        items.push({ key, prompt: `Fill in the blank with a key word from ${label(i)}: ____________`, answer: word, term: word });
       }
     } else if (sectionId === 'passage_quote_id') {
       const quote = quoteList.length ? quoteList[i % quoteList.length] : null;
@@ -341,7 +386,8 @@ function buildSectionItems(sectionId, count, ctx) {
           answer: quote.speaker ? `SPEAKER: ${quote.speaker} · ${quote.unitLabel || label(i)}` : (quote.unitLabel || label(i))
         });
       } else {
-        items.push({ key, quote: 'Sample passage from the text...', prompt: 'Identify the passage/quote.', answer: 'sample passage' });
+        const fallbackQuote = (pools.quotes.length ? pools.quotes[i % pools.quotes.length].text : `A key moment in ${label(i)}.`);
+        items.push({ key, quote: fallbackQuote, prompt: `Identify the speaker and significance of this passage from ${label(i)}.`, answer: label(i) });
       }
     } else if (sectionId === 'essay_prompt') {
       const evidence = EVIDENCE_BY_RIGOR[rigor] || 3;
@@ -1053,7 +1099,6 @@ export default function BookAssessmentStudio({
   };
 
   const generate = async () => {
-    setShuffleSeed((s) => s + 1);
     setGenerating(true);
     setAgentStatus('Starting...');
     if (unassigned) {
@@ -1078,6 +1123,7 @@ export default function BookAssessmentStudio({
         onStatus: (status) => setAgentStatus(status)
       });
       setAgentItems(result?.itemsBySection || {});
+      setShuffleSeed((s) => s + 1);
       const src = result?.source === 'llm' ? 'AI' : 'OFFLINE';
       flash(`GENERATED ✓ · ${totalItems} ITEM${totalItems === 1 ? '' : 'S'} · ${src} · ${scopeLabel.toUpperCase()}`);
     } catch {
@@ -1896,7 +1942,11 @@ export default function BookAssessmentStudio({
             </div>
           )}
 
-          {renderPaper()}
+          {generating ? (
+            <div style={{ padding: '40px 20px', textAlign: 'center', color: '#9acb92', fontFamily: 'inherit', letterSpacing: '0.08em' }}>
+              GENERATING QUESTIONS... PLEASE WAIT
+            </div>
+          ) : renderPaper()}
 
           {/* COST & WASTE METER */}
           <div style={styles.panel}>
@@ -2185,6 +2235,7 @@ function BookPaperView({
               );
             })}
           </div>
+          {teacherKey && item.rationale && keyBox('RATIONALE', item.rationale)}
         </div>
       );
     }
@@ -2194,7 +2245,7 @@ function BookPaperView({
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
           {Array.from({ length: lines }, (_, lineIndex) => <div key={lineIndex} style={styles.answerLine} />)}
-          {keyBox('SAMPLE ANSWER', (edit.answer ?? item.answer) || 'Answers will vary — look for a clear claim supported by a detail from the text.')}
+          {keyBox('SAMPLE ANSWER', ((edit.answer ?? item.answer) || 'Answers will vary — look for a clear claim supported by a detail from the text.') + (Array.isArray(item.keyPoints) && item.keyPoints.length ? `\nKey points: ${item.keyPoints.join('; ')}` : ''))}
           <div style={local.lineControls}>
             <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', Math.max(1, lines - 1))}>− LINES</button>
             <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', lines + 1)}>+ LINES</button>
@@ -2222,6 +2273,7 @@ function BookPaperView({
               );
             })}
           </div>
+          {teacherKey && item.justification && keyBox('JUSTIFICATION', item.justification)}
         </div>
       );
     }
