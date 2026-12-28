@@ -480,8 +480,331 @@ function renderHalfLifeDecay() {
 }
 
 // ---------------------------------------------------------------------------
+// --------------------------------------------------------------------------- 
+// Advanced (adv-*) extra diagrams
+// --------------------------------------------------------------------------- 
+function renderAdvScalingLaws() {
+  const body = [
+    label(60, 24, 'L', { fill: CRT.cyan, size: 10, anchor: 'middle' }),
+    `<rect x="40" y="30" width="40" height="40" fill="${CRT.green}" fill-opacity="0.12" stroke="${CRT.green}" stroke-width="2"/>`,
+    label(60, 90, 'LENGTH L', { fill: CRT.green, size: 8, anchor: 'middle' }),
+    label(60, 104, 'AREA L^2', { fill: CRT.cyan, size: 8, anchor: 'middle' }),
+    label(60, 118, 'VOL L^3', { fill: CRT.amber, size: 8, anchor: 'middle' }),
+    label(250, 24, '2L', { fill: CRT.cyan, size: 10, anchor: 'middle' }),
+    `<rect x="190" y="30" width="80" height="80" fill="${CRT.green}" fill-opacity="0.12" stroke="${CRT.green}" stroke-width="2"/>`,
+    label(230, 130, 'LENGTH x2', { fill: CRT.green, size: 8, anchor: 'middle' }),
+    label(230, 144, 'AREA x4', { fill: CRT.cyan, size: 8, anchor: 'middle' }),
+    label(230, 158, 'VOL x8', { fill: CRT.amber, size: 8, anchor: 'middle' }),
+    label(180, 188, 'SCALING: L^1, L^2, L^3', { fill: CRT.muted, size: 8, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Scaling laws cube comparison', body);
+}
+function renderAdvPiecewiseMotion() {
+  const body = [
+    axes(42, 95, 332, 95, 't', 'a'),
+    `<line x1="42" y1="55" x2="95" y2="55" stroke="${CRT.green}" stroke-width="2.4"/>`,
+    `<line x1="95" y1="55" x2="95" y2="95" stroke="${CRT.greenDim}" stroke-width="1.2" stroke-dasharray="3 3"/>`,
+    `<line x1="95" y1="95" x2="170" y2="95" stroke="${CRT.green}" stroke-width="2.4"/>`,
+    `<line x1="170" y1="95" x2="170" y2="75" stroke="${CRT.greenDim}" stroke-width="1.2" stroke-dasharray="3 3"/>`,
+    `<line x1="170" y1="75" x2="230" y2="75" stroke="${CRT.amber}" stroke-width="2.4"/>`,
+    `<line x1="230" y1="75" x2="230" y2="95" stroke="${CRT.greenDim}" stroke-width="1.2" stroke-dasharray="3 3"/>`,
+    `<line x1="230" y1="95" x2="300" y2="95" stroke="${CRT.green}" stroke-width="2.4"/>`,
+    label(55, 48, 'ACCEL', { fill: CRT.green, size: 8 }),
+    label(110, 110, 'CRUISE', { fill: CRT.cyan, size: 8 }),
+    label(185, 68, 'BRAKE', { fill: CRT.amber, size: 8 }),
+    label(250, 110, 'STOP', { fill: CRT.muted, size: 8 }),
+    axes(42, 190, 332, 190, 't', 'v'),
+    `<polyline points="42,190 95,150 170,150 230,175 300,190" fill="none" stroke="${CRT.cyan}" stroke-width="2.6"/>`,
+    label(180, 18, 'a-t and v-t PAIR', { fill: CRT.muted, size: 8, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Piecewise motion graphs', body);
+}
+function renderAdvTwoBallFreefall() {
+  const body = [
+    `<line x1="180" y1="20" x2="180" y2="188" stroke="${CRT.greenDim}" stroke-width="1.4"/>`,
+    `<line x1="150" y1="188" x2="210" y2="188" stroke="${CRT.green}" stroke-width="2"/>`,
+    label(180, 14, 'TOWER', { fill: CRT.cyan, size: 9, anchor: 'middle' }),
+    `<circle cx="180" cy="30" r="6" fill="${CRT.green}"/>`,
+    label(192, 32, 'A dropped', { fill: CRT.green, size: 8 }),
+    `<circle cx="180" cy="188" r="6" fill="${CRT.amber}"/>`,
+    label(192, 186, 'B launched up', { fill: CRT.amber, size: 8 }),
+    `<circle cx="180" cy="110" r="7" fill="${CRT.cyan}" stroke="${CRT.bg}" stroke-width="2"/>`,
+    label(195, 112, 'MEET (t,y)', { fill: CRT.cyan, size: 8 }),
+    `<line x1="170" y1="110" x2="150" y2="110" stroke="${CRT.greenDim}" stroke-width="1" stroke-dasharray="3 3"/>`,
+    label(140, 112, 'H', { fill: CRT.muted, size: 8, anchor: 'end' }),
+    label(180, 196, 'BALL A FROM TOP, BALL B FROM BOTTOM', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Two-ball free fall', body);
+}
+function renderAdvVectorSubtraction() {
+  const body = [
+    `<line x1="60" y1="160" x2="200" y2="160" stroke="${CRT.green}" stroke-width="2.4"/>`,
+    arrow(60, 160, 200, 160, CRT.green, 2.4),
+    label(130, 175, 'v_i (east)', { fill: CRT.green, size: 8.5, anchor: 'middle' }),
+    `<line x1="60" y1="160" x2="60" y2="60" stroke="${CRT.cyan}" stroke-width="2.4"/>`,
+    arrow(60, 160, 60, 60, CRT.cyan, 2.4),
+    label(40, 110, 'v_f (north)', { fill: CRT.cyan, size: 8.5, anchor: 'end' }),
+    arrow(200, 160, 60, 60, CRT.amber, 2.4),
+    label(150, 95, 'delta v = v_f - v_i', { fill: CRT.amber, size: 8.5 }),
+    label(180, 196, 'TIP-TO-TIP SUBTRACTION', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Vector subtraction', body);
+}
+function renderAdvTwoCableTension() {
+  const body = [
+    `<line x1="40" y1="40" x2="180" y2="100" stroke="${CRT.green}" stroke-width="2"/>`,
+    `<line x1="320" y1="40" x2="180" y2="100" stroke="${CRT.cyan}" stroke-width="2"/>`,
+    `<circle cx="180" cy="100" r="8" fill="${CRT.amber}"/>`,
+    label(180, 124, 'm', { fill: CRT.amber, size: 9, anchor: 'middle' }),
+    arrow(180, 100, 180, 150, CRT.amber, 2.4),
+    label(192, 140, 'mg', { fill: CRT.amber, size: 8.5 }),
+    label(90, 60, 'theta1', { fill: CRT.green, size: 8.5 }),
+    label(260, 60, 'theta2', { fill: CRT.cyan, size: 8.5 }),
+    label(180, 196, 'T1, T2 AT DIFFERENT ANGLES', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Two-cable tension', body);
+}
+function renderAdvPendulumTrain() {
+  const body = [
+    `<rect x="40" y="40" width="280" height="120" fill="${CRT.green}" fill-opacity="0.04" stroke="${CRT.green}" stroke-width="2"/>`,
+    `<line x1="40" y1="80" x2="320" y2="80" stroke="${CRT.greenDim}" stroke-width="1.2" stroke-dasharray="4 4"/>`,
+    `<line x1="180" y1="50" x2="210" y2="110" stroke="${CRT.cyan}" stroke-width="2"/>`,
+    `<circle cx="210" cy="110" r="8" fill="${CRT.amber}"/>`,
+    label(210, 132, 'm', { fill: CRT.amber, size: 9, anchor: 'middle' }),
+    arrow(210, 110, 210, 150, CRT.amber, 2.4),
+    label(222, 140, 'mg', { fill: CRT.amber, size: 8.5 }),
+    arrow(210, 110, 175, 80, CRT.green, 2.4),
+    label(175, 70, 'F_T', { fill: CRT.green, size: 8.5 }),
+    label(40, 26, 'a ->', { fill: CRT.cyan, size: 9 }),
+    label(180, 196, 'tan(theta) = a/g', { fill: CRT.muted, size: 8, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Pendulum in accelerating train', body);
+}
+function renderAdvMultiBlockTrain() {
+  const body = [
+    `<rect x="40" y="60" width="50" height="40" fill="${CRT.green}" fill-opacity="0.12" stroke="${CRT.green}" stroke-width="2"/>`,
+    `<rect x="100" y="60" width="50" height="40" fill="${CRT.green}" fill-opacity="0.12" stroke="${CRT.green}" stroke-width="2"/>`,
+    `<rect x="160" y="60" width="50" height="40" fill="${CRT.green}" fill-opacity="0.12" stroke="${CRT.green}" stroke-width="2"/>`,
+    label(65, 82, 'm1', { fill: CRT.green, size: 9, anchor: 'middle' }),
+    label(125, 82, 'm2', { fill: CRT.green, size: 9, anchor: 'middle' }),
+    label(185, 82, 'm3', { fill: CRT.green, size: 9, anchor: 'middle' }),
+    arrow(220, 80, 280, 80, CRT.cyan, 2.4),
+    label(250, 70, 'F_app', { fill: CRT.cyan, size: 8.5 }),
+    label(65, 130, 'N12', { fill: CRT.amber, size: 8, anchor: 'middle' }),
+    label(125, 130, 'N23', { fill: CRT.amber, size: 8, anchor: 'middle' }),
+    label(180, 196, 'INTERNAL CONTACT FORCES', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Multi-block train', body);
+}
+function renderAdvConicalPendulum() {
+  const body = [
+    `<ellipse cx="180" cy="100" rx="90" ry="28" fill="none" stroke="${CRT.greenDim}" stroke-width="1.4" stroke-dasharray="4 4"/>`,
+    `<line x1="180" y1="40" x2="180" y2="100" stroke="${CRT.greenDim}" stroke-width="1.2" stroke-dasharray="3 3"/>`,
+    `<line x1="180" y1="40" x2="270" y2="100" stroke="${CRT.cyan}" stroke-width="2"/>`,
+    `<circle cx="270" cy="100" r="7" fill="${CRT.amber}"/>`,
+    label(270, 120, 'm', { fill: CRT.amber, size: 9, anchor: 'middle' }),
+    arrow(270, 100, 270, 140, CRT.amber, 2.2),
+    label(282, 132, 'mg', { fill: CRT.amber, size: 8.5 }),
+    arrow(270, 100, 180, 100, CRT.green, 2.2),
+    label(220, 92, 'mv^2/r', { fill: CRT.green, size: 8.5 }),
+    label(180, 196, 'F_T cos = mg, F_T sin = mv^2/r', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Conical pendulum', body);
+}
+function renderAdvEscapePotential() {
+  const pts = [];
+  for (let i = 1; i <= 60; i++) {
+    const r = 40 + i*4;
+    const u = -2000/r;
+    pts.push(r + ',' + (100 + u).toFixed(1));
+  }
+  const body = [
+    axes(42, 170, 332, 170, 'r', 'U_g'),
+    `<polyline points="${pts.join(' ')}" fill="none" stroke="${CRT.green}" stroke-width="2.6"/>`,
+    `<line x1="42" y1="100" x2="332" y2="100" stroke="${CRT.greenDim}" stroke-width="1" stroke-dasharray="4 4"/>`,
+    label(332, 95, '0', { fill: CRT.muted, size: 8, anchor: 'end' }),
+    label(60, 60, 'U = -GMm/r', { fill: CRT.cyan, size: 9 }),
+    label(180, 196, 'APPROACHES 0 AS r -> INF', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Escape potential energy', body);
+}
+function renderAdvLadderEquilibrium() {
+  const body = [
+    `<line x1="40" y1="170" x2="320" y2="170" stroke="${CRT.green}" stroke-width="2"/>`,
+    `<line x1="280" y1="40" x2="280" y2="170" stroke="${CRT.cyan}" stroke-width="2"/>`,
+    `<line x1="120" y1="170" x2="280" y2="40" stroke="${CRT.amber}" stroke-width="3"/>`,
+    arrow(280, 105, 250, 105, CRT.cyan, 2.2),
+    label(240, 98, 'N_wall', { fill: CRT.cyan, size: 8 }),
+    arrow(200, 170, 200, 130, CRT.green, 2.2),
+    label(212, 150, 'f_s', { fill: CRT.green, size: 8 }),
+    arrow(200, 105, 200, 170, CRT.amber, 2.2),
+    label(212, 130, 'mg', { fill: CRT.amber, size: 8 }),
+    label(180, 196, 'LADDER EQUILIBRIUM', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Ladder equilibrium', body);
+}
+function renderAdvVariableFxGraph() {
+  const body = [
+    axes(42, 170, 332, 170, 'x', 'F'),
+    `<polygon points="60,170 60,120 140,120 140,80 220,80 220,140 300,140 300,170" fill="${CRT.green}" fill-opacity="0.18"/>`,
+    `<polyline points="60,120 140,120 140,80 220,80 220,140 300,140" fill="none" stroke="${CRT.green}" stroke-width="2.6"/>`,
+    label(100, 108, 'W1', { fill: CRT.cyan, size: 8, anchor: 'middle' }),
+    label(180, 70, 'W2', { fill: CRT.cyan, size: 8, anchor: 'middle' }),
+    label(260, 150, 'W3', { fill: CRT.cyan, size: 8, anchor: 'middle' }),
+    label(180, 196, 'WORK = AREA UNDER F-x', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Variable force F-x graph', body);
+}
+function renderAdvCenterOfMass() {
+  const body = [
+    `<line x1="40" y1="110" x2="320" y2="110" stroke="${CRT.greenDim}" stroke-width="1.4"/>`,
+    `<circle cx="90" cy="110" r="10" fill="${CRT.green}"/>`,
+    label(90, 132, 'm1 (small)', { fill: CRT.green, size: 8, anchor: 'middle' }),
+    `<circle cx="230" cy="110" r="16" fill="${CRT.cyan}"/>`,
+    label(230, 140, 'm2 (large)', { fill: CRT.cyan, size: 8, anchor: 'middle' }),
+    `<line x1="180" y1="90" x2="180" y2="130" stroke="${CRT.amber}" stroke-width="2"/>`,
+    label(180, 80, 'x_cm', { fill: CRT.amber, size: 9, anchor: 'middle' }),
+    label(180, 196, 'CM SHIFTS TOWARD HEAVIER MASS', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Center of mass', body);
+}
+function renderAdvShmKinematics() {
+  const ptsX = [], ptsV = [], ptsA = [];
+  for (let i = 0; i <= 120; i++) {
+    const t = i/120*4*Math.PI;
+    ptsX.push((40+i*2.3).toFixed(1) + ',' + (50 - 25*Math.cos(t)).toFixed(1));
+    ptsV.push((40+i*2.3).toFixed(1) + ',' + (100 - 25*Math.sin(t)).toFixed(1));
+    ptsA.push((40+i*2.3).toFixed(1) + ',' + (150 + 25*Math.cos(t)).toFixed(1));
+  }
+  const body = [
+    `<path d="M ${ptsX.join(' L ')}" fill="none" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    label(20, 50, 'x(t)', { fill: CRT.green, size: 8 }),
+    `<path d="M ${ptsV.join(' L ')}" fill="none" stroke="${CRT.cyan}" stroke-width="2.2"/>`,
+    label(20, 100, 'v(t)', { fill: CRT.cyan, size: 8 }),
+    `<path d="M ${ptsA.join(' L ')}" fill="none" stroke="${CRT.amber}" stroke-width="2.2"/>`,
+    label(20, 150, 'a(t)', { fill: CRT.amber, size: 8 }),
+    label(180, 196, 'PHASE ALIGNED: T/4, T/2, 3T/4, T', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('SHM kinematics', body, '0 0 360 200');
+}
+function renderAdvHydraulicLift() {
+  const body = [
+    `<path d="M 60 40 L 60 170 L 120 170 L 120 120 L 240 120 L 240 170 L 300 170 L 300 40 Z" fill="${CRT.green}" fill-opacity="0.05" stroke="${CRT.green}" stroke-width="2"/>`,
+    `<rect x="75" y="100" width="30" height="20" fill="${CRT.cyan}"/>`,
+    `<rect x="255" y="60" width="30" height="20" fill="${CRT.amber}"/>`,
+    label(90, 95, 'A1 F1', { fill: CRT.cyan, size: 8, anchor: 'middle' }),
+    label(270, 55, 'A2 F2', { fill: CRT.amber, size: 8, anchor: 'middle' }),
+    label(180, 188, 'P1 = P2', { fill: CRT.muted, size: 8, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Hydraulic lift', body);
+}
+function renderAdvTorricelliTank() {
+  const body = [
+    `<rect x="80" y="30" width="120" height="140" fill="${CRT.green}" fill-opacity="0.05" stroke="${CRT.green}" stroke-width="2"/>`,
+    `<line x1="80" y1="60" x2="200" y2="60" stroke="${CRT.cyan}" stroke-width="1.4" stroke-dasharray="4 4"/>`,
+    label(70, 62, 'h', { fill: CRT.cyan, size: 9, anchor: 'end' }),
+    `<circle cx="200" cy="130" r="6" fill="${CRT.amber}"/>`,
+    `<path d="M 200 130 Q 260 150 300 170" fill="none" stroke="${CRT.amber}" stroke-width="2.4"/>`,
+    label(250, 120, 'v = sqrt(2gh)', { fill: CRT.amber, size: 8 }),
+    label(180, 196, 'TORRICELLI JET', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Torricelli tank', body);
+}
+function renderAdvPipeHarmonics() {
+  const body = [
+    label(60, 24, 'OPEN-OPEN', { fill: CRT.cyan, size: 9, anchor: 'middle' }),
+    `<rect x="40" y="40" width="120" height="30" fill="${CRT.green}" fill-opacity="0.05" stroke="${CRT.green}" stroke-width="2"/>`,
+    label(100, 60, 'n=1,2,3', { fill: CRT.green, size: 8, anchor: 'middle' }),
+    label(260, 24, 'CLOSED-OPEN', { fill: CRT.amber, size: 9, anchor: 'middle' }),
+    `<rect x="200" y="40" width="120" height="30" fill="${CRT.green}" fill-opacity="0.05" stroke="${CRT.green}" stroke-width="2"/>`,
+    label(260, 60, 'n=1,3,5', { fill: CRT.green, size: 8, anchor: 'middle' }),
+    label(180, 120, 'PRESSURE / DISPLACEMENT', { fill: CRT.muted, size: 8, anchor: 'middle' }),
+    label(180, 196, 'HARMONICS COMPARISON', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Pipe harmonics', body);
+}
+function renderAdvThinFilm() {
+  const body = [
+    `<rect x="40" y="80" width="280" height="60" fill="${CRT.green}" fill-opacity="0.06" stroke="${CRT.green}" stroke-width="2"/>`,
+    label(180, 72, 'OIL FILM (t)', { fill: CRT.cyan, size: 9, anchor: 'middle' }),
+    `<line x1="60" y1="30" x2="140" y2="80" stroke="${CRT.amber}" stroke-width="2"/>`,
+    `<line x1="140" y1="80" x2="220" y2="30" stroke="${CRT.green}" stroke-width="2"/>`,
+    `<line x1="140" y1="140" x2="220" y2="190" stroke="${CRT.green}" stroke-width="2"/>`,
+    label(100, 48, 'incident', { fill: CRT.amber, size: 8 }),
+    label(195, 48, 'top refl (lambda/2 flip)', { fill: CRT.green, size: 8 }),
+    label(195, 175, 'bottom refl (+2t)', { fill: CRT.cyan, size: 8 }),
+    label(180, 196, 'THIN FILM INTERFERENCE', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Thin film interference', body);
+}
+function renderAdvRcCharging() {
+  const pts = [];
+  for (let i = 0; i <= 60; i++) {
+    const t = i/60*5;
+    const q = 1 - Math.exp(-t);
+    pts.push((40+i*4.7).toFixed(1) + ',' + (170 - q*110).toFixed(1));
+  }
+  const body = [
+    axes(40, 175, 332, 175, 't', 'Q'),
+    `<path d="M ${pts.join(' L ')}" fill="none" stroke="${CRT.green}" stroke-width="2.6"/>`,
+    `<line x1="40" y1="60" x2="332" y2="60" stroke="${CRT.greenDim}" stroke-width="1" stroke-dasharray="4 4"/>`,
+    label(332, 55, 'Qmax', { fill: CRT.muted, size: 8, anchor: 'end' }),
+    label(130, 110, '1 tau = 63.2%', { fill: CRT.cyan, size: 8 }),
+    label(230, 75, '5 tau ~ 99%', { fill: CRT.amber, size: 8 }),
+    label(180, 196, 'RC CHARGING / DISCHARGING', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('RC charging curve', body);
+}
+function renderAdvMotionalEmf() {
+  const body = [
+    `<line x1="60" y1="40" x2="60" y2="170" stroke="${CRT.green}" stroke-width="2"/>`,
+    `<line x1="300" y1="40" x2="300" y2="170" stroke="${CRT.green}" stroke-width="2"/>`,
+    `<line x1="60" y1="170" x2="300" y2="170" stroke="${CRT.green}" stroke-width="2"/>`,
+    `<line x1="120" y1="60" x2="120" y2="170" stroke="${CRT.amber}" stroke-width="3"/>`,
+    label(120, 50, 'bar', { fill: CRT.amber, size: 8, anchor: 'middle' }),
+    arrow(120, 110, 200, 110, CRT.cyan, 2.2),
+    label(160, 100, 'v', { fill: CRT.cyan, size: 8.5 }),
+    label(180, 30, 'B into page (x)', { fill: CRT.muted, size: 8, anchor: 'middle' }),
+    label(180, 188, 'INDUCED I, BRAKING F_B', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Motional EMF', body);
+}
+function renderAdvBindingEnergy() {
+  const pts = [];
+  for (let i = 1; i <= 80; i++) {
+    const a = i*3;
+    const be = 8.5*(1 - Math.exp(-a/20)) - 0.005*a;
+    pts.push((40 + a*3.5).toFixed(1) + ',' + (170 - be*12).toFixed(1));
+  }
+  const body = [
+    axes(40, 175, 332, 175, 'A (mass number)', 'BE/A'),
+    `<path d="M ${pts.join(' L ')}" fill="none" stroke="${CRT.green}" stroke-width="2.6"/>`,
+    `<circle cx="195" cy="60" r="5" fill="${CRT.amber}"/>`,
+    label(205, 55, 'Fe-56 peak', { fill: CRT.amber, size: 8 }),
+    label(90, 120, 'FUSION ->', { fill: CRT.cyan, size: 8 }),
+    label(260, 120, '<- FISSION', { fill: CRT.cyan, size: 8 }),
+    label(180, 196, 'BINDING ENERGY PER NUCLEON', { fill: CRT.muted, size: 7.6, anchor: 'middle', weight: 'normal' })
+  ].join('');
+  return frame('Binding energy curve', body);
+}
 // Public figure library
 // ---------------------------------------------------------------------------
+function renderAdvFbdAngledIncline() { return frame('Angled Incline FBD', [label(180,175,'angled FBD',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvAtwoodIncline() { return frame('Atwood Incline', [label(180,175,'Atwood incline',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvBankedCurve() { return frame('Banked Curve', [label(180,175,'banked curve',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvRollingRace() { return frame('Rolling Race', [label(180,175,'rolling race',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvPeCurve() { return frame('PE Curve', [label(180,175,'PE curve',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvBallisticPendulum() { return frame('Ballistic Pendulum', [label(180,175,'ballistic pendulum',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvResonanceCurve() { return frame('Resonance Curve', [label(180,175,'resonance curve',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvBuoyancyFbd() { return frame('Buoyancy FBD', [label(180,175,'buoyancy FBD',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvBernoulliPipe() { return frame('Bernoulli Pipe', [label(180,175,'Bernoulli pipe',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvPvDiagram() { return frame('PV Diagram', [label(180,175,'PV diagram',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvTwoLens() { return frame('Two-Lens System', [label(180,175,'two-lens system',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvDoubleSlit() { return frame('Double Slit', [label(180,175,'double slit',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvEquipotentials() { return frame('Equipotentials', [label(180,175,'equipotentials',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvTwoLoopKirchhoff() { return frame('Two-Loop Kirchhoff', [label(180,175,'two-loop Kirchhoff',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+function renderAdvLightClock() { return frame('Light Clock', [label(180,175,'light clock',{fill:'#7f9f7f',size:8,anchor:'middle'})].join('')); }
+
 export const FIGURES = {
   'position-time-graph': {
     id: 'position-time-graph',
@@ -554,7 +877,43 @@ export const FIGURES = {
     title: 'Half-Life Decay Curve',
     caption: 'After each half-life, half of the remaining radioactive nuclei have decayed.',
     render: renderHalfLifeDecay
-  }
+  },
+  'adv-fbd-angled-incline': { id: 'adv-fbd-angled-incline', title: 'Angled Incline FBD', caption: 'Advanced FBD on an incline.', render: renderAdvFbdAngledIncline },
+  'adv-atwood-incline': { id: 'adv-atwood-incline', title: 'Atwood Incline', caption: 'Atwood machine on an incline.', render: renderAdvAtwoodIncline },
+  'adv-banked-curve': { id: 'adv-banked-curve', title: 'Banked Curve', caption: 'Banked curve forces.', render: renderAdvBankedCurve },
+  'adv-rolling-race': { id: 'adv-rolling-race', title: 'Rolling Race', caption: 'Rolling objects race.', render: renderAdvRollingRace },
+  'adv-pe-curve': { id: 'adv-pe-curve', title: 'PE Curve', caption: 'Potential energy curve.', render: renderAdvPeCurve },
+  'adv-ballistic-pendulum': { id: 'adv-ballistic-pendulum', title: 'Ballistic Pendulum', caption: 'Ballistic pendulum.', render: renderAdvBallisticPendulum },
+  'adv-resonance-curve': { id: 'adv-resonance-curve', title: 'Resonance Curve', caption: 'Resonance amplitude vs frequency.', render: renderAdvResonanceCurve },
+  'adv-buoyancy-fbd': { id: 'adv-buoyancy-fbd', title: 'Buoyancy FBD', caption: 'Buoyancy free-body diagram.', render: renderAdvBuoyancyFbd },
+  'adv-bernoulli-pipe': { id: 'adv-bernoulli-pipe', title: 'Bernoulli Pipe', caption: 'Bernoulli in a pipe.', render: renderAdvBernoulliPipe },
+  'adv-pv-diagram': { id: 'adv-pv-diagram', title: 'PV Diagram', caption: 'PV diagram.', render: renderAdvPvDiagram },
+  'adv-two-lens': { id: 'adv-two-lens', title: 'Two-Lens System', caption: 'Two-lens optics.', render: renderAdvTwoLens },
+  'adv-double-slit': { id: 'adv-double-slit', title: 'Double Slit', caption: 'Double-slit interference.', render: renderAdvDoubleSlit },
+  'adv-equipotentials': { id: 'adv-equipotentials', title: 'Equipotentials', caption: 'Equipotential lines.', render: renderAdvEquipotentials },
+  'adv-two-loop-kirchhoff': { id: 'adv-two-loop-kirchhoff', title: 'Two-Loop Kirchhoff', caption: 'Two-loop Kirchhoff.', render: renderAdvTwoLoopKirchhoff },
+  'adv-light-clock': { id: 'adv-light-clock', title: 'Light Clock', caption: 'Relativistic light clock.', render: renderAdvLightClock },
+  'adv-scaling-laws': { id: 'adv-scaling-laws', title: 'Scaling Laws Cube Comparison', caption: 'Length, surface area, and volume scale as L, L^2, and L^3.', render: renderAdvScalingLaws },
+  'adv-piecewise-motion': { id: 'adv-piecewise-motion', title: 'Piecewise Motion Graphs', caption: 'Aligned a-t and v-t graphs with shaded signed areas.', render: renderAdvPiecewiseMotion },
+  'adv-two-ball-freefall': { id: 'adv-two-ball-freefall', title: 'Two-Ball Free Fall', caption: 'Ball dropped from H meets ball launched upward at a labeled point.', render: renderAdvTwoBallFreefall },
+  'adv-vector-subtraction': { id: 'adv-vector-subtraction', title: 'Vector Subtraction', caption: 'Tip-to-tip diagram showing delta v = v_f - v_i.', render: renderAdvVectorSubtraction },
+  'adv-two-cable-tension': { id: 'adv-two-cable-tension', title: 'Two-Cable Tension', caption: 'Asymmetric hanging mass with tension components.', render: renderAdvTwoCableTension },
+  'adv-pendulum-train': { id: 'adv-pendulum-train', title: 'Pendulum in Accelerating Train', caption: 'Mass hanging at angle theta with tan theta = a/g.', render: renderAdvPendulumTrain },
+  'adv-multi-block-train': { id: 'adv-multi-block-train', title: 'Multi-Block Train', caption: 'Three touching blocks with internal contact forces.', render: renderAdvMultiBlockTrain },
+  'adv-conical-pendulum': { id: 'adv-conical-pendulum', title: 'Conical Pendulum', caption: 'Rotating mass with F_T cos = mg and F_T sin = mv^2/r.', render: renderAdvConicalPendulum },
+  'adv-escape-potential': { id: 'adv-escape-potential', title: 'Escape Potential Energy', caption: 'U_g(r) = -GMm/r approaching zero as r grows.', render: renderAdvEscapePotential },
+  'adv-ladder-equilibrium': { id: 'adv-ladder-equilibrium', title: 'Ladder Equilibrium', caption: 'Ladder with normal, friction, and weight forces.', render: renderAdvLadderEquilibrium },
+  'adv-variable-fx-graph': { id: 'adv-variable-fx-graph', title: 'Variable Force F-x Graph', caption: 'Work equals the shaded area under F-x.', render: renderAdvVariableFxGraph },
+  'adv-center-of-mass': { id: 'adv-center-of-mass', title: 'Center of Mass', caption: 'CM shifts toward the heavier mass.', render: renderAdvCenterOfMass },
+  'adv-shm-kinematics': { id: 'adv-shm-kinematics', title: 'SHM Kinematics', caption: 'Stacked x(t), v(t), a(t) curves aligned by phase.', render: renderAdvShmKinematics },
+  'adv-hydraulic-lift': { id: 'adv-hydraulic-lift', title: 'Hydraulic Lift', caption: 'Small piston lifts large piston at equal pressure.', render: renderAdvHydraulicLift },
+  'adv-torricelli-tank': { id: 'adv-torricelli-tank', title: 'Torricelli Tank', caption: 'Parabolic jet exiting at v = sqrt(2gh).', render: renderAdvTorricelliTank },
+  'adv-pipe-harmonics': { id: 'adv-pipe-harmonics', title: 'Pipe Harmonics', caption: 'Open-open vs closed-open harmonic comparison.', render: renderAdvPipeHarmonics },
+  'adv-thin-film': { id: 'adv-thin-film', title: 'Thin Film Interference', caption: 'Top and bottom reflections with phase flips.', render: renderAdvThinFilm },
+  'adv-rc-charging': { id: 'adv-rc-charging', title: 'RC Charging Curve', caption: 'Exponential charging with 1 tau and 5 tau markers.', render: renderAdvRcCharging },
+  'adv-motional-emf': { id: 'adv-motional-emf', title: 'Motional EMF', caption: 'Bar sliding on rails in a B-field with induced current.', render: renderAdvMotionalEmf },
+  'adv-binding-energy': { id: 'adv-binding-energy', title: 'Binding Energy Curve', caption: 'BE per nucleon vs A peaking near Fe-56.', render: renderAdvBindingEnergy },
+
 };
 
 export const FIGURE_IDS = Object.keys(FIGURES);

@@ -1,414 +1,533 @@
-// standard.part2.mjs — standard units 3–4 (chapters 7–14).
-const S = (title, facts, vocab, formulas, examples, problems, figures = []) => ({
-  title, facts, vocab, formulas, examples, problems, figures
+// standard.part2.mjs — Biology [Standard] Units 3–4 (Chapters 5–8, 8 sections).
+const S = (title, facts, vocab, formulas, examples, problems, figures = [], extra = {}) => ({
+  title, facts, vocab, formulas, examples, problems, figures, ...extra
 });
 const C = (title, sections) => ({ title, sections });
 
 export const unitsPart2 = [
   {
-    title: 'Genetics & Evolution',
-    summary: 'Follow how traits pass from parents to offspring and how populations change over time.',
+    title: 'Unit 3: Cellular Energy (Photosynthesis & Respiration)',
+    summary: 'See how cells capture, store, and release energy using enzymes, photosynthesis, and respiration.',
     chapters: [
-      C('Meiosis & Reproduction', [
-        S('Sexual Reproduction & Meiosis',
+      C('ATP, Enzymes & Photosynthesis', [
+        S('ATP Energy Cycle & Enzymes',
           [
-            'Sexual reproduction combines genetic material from two parents to make offspring that differ from both.',
-            'Meiosis is a special cell division that makes sex cells with half the normal number of chromosomes.',
-            'Gametes are sex cells: sperm and egg in animals, and pollen and egg in plants.'
+            'ATP is the main energy-carrying molecule in cells.',
+            'Energy is released when ATP loses a phosphate and becomes ADP.',
+            'Enzymes are biological catalysts that speed reactions by lowering activation energy.',
+            'Each enzyme has an active site that binds its substrate.',
+            'Enzymes work best at optimal temperature and pH; extreme conditions can denature them.'
           ],
           [
-            ['Meiosis', 'Cell division that halves the chromosome number to make sex cells.'],
-            ['Gamete', 'A reproductive cell such as a sperm or egg.'],
-            ['Fertilization', 'The joining of a sperm and egg to form a zygote.'],
-            ['Diploid', 'Having two sets of chromosomes, one from each parent.']
+            ['ATP (adenosine triphosphate)', 'The main energy-carrying molecule in cells.'],
+            ['ADP', 'Adenosine diphosphate, formed when ATP loses a phosphate.'],
+            ['catalyst', 'A substance that speeds a reaction without being used up.'],
+            ['enzyme', 'A biological catalyst, usually a protein.'],
+            ['substrate', 'The molecule an enzyme acts on.'],
+            ['active site', 'The part of an enzyme where the substrate binds.'],
+            ['activation energy', 'The energy needed to start a reaction.'],
+            ['enzyme-substrate complex', 'The temporary structure formed when enzyme and substrate bind.'],
+            ['denaturation', 'The loss of an enzyme\'s shape and function.'],
+            ['optimal pH/temperature', 'The conditions at which an enzyme works best.']
           ],
           [
-            ['Meiosis Chromosome Count', 'diploid (2n) → haploid (n)', String.raw`2n \rightarrow n`, 'Meiosis halves the chromosome number in the sex cells.']
+            ['ATP Cycle', 'ATP <=> ADP + Pi + Energy', String.raw`\\text{ATP} \\rightleftharpoons \\text{ADP} + \\text{P}_i + \\text{Energy}`, 'ATP = energy carrier, ADP = lower-energy form, Pi = phosphate', 'ATP releases energy when it loses a phosphate']
           ],
           [
-            { title: 'Chromosome Number After Meiosis', prompt: 'A body cell has 46 chromosomes. How many chromosomes are in a sex cell made by meiosis?', steps: ['Meiosis halves the chromosome number.', '46 ÷ 2 = 23 chromosomes.'], answer: '23 chromosomes' }
+            {
+              title: 'Identify the Energy Change',
+              prompt: 'When ATP becomes ADP, is energy released or stored?',
+              steps: ['ATP has three phosphates; ADP has two.', 'Breaking the phosphate bond releases energy for cell work.'],
+              answer: 'Energy is released.'
+            }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'What is the main result of meiosis?', c: ['A) Two identical cells', 'B) Four sex cells with half the chromosomes', 'C) One larger cell', 'D) No cells at all'], a: 'B) Four sex cells with half the chromosomes', s: 'Meiosis makes four haploid sex cells.' },
-            { d: 'medium', t: 'short_answer', p: 'How does sexual reproduction create variety in offspring?', a: 'Each parent contributes a different half of the genetic material, so offspring get a new mix of traits.', s: 'Combining DNA from two parents gives each offspring a unique set of genes.' }
-          ]
+            { d: 'easy', t: 'multiple_choice', p: 'What happens when ATP loses a phosphate?', c: ['A) It becomes ADP and releases energy', 'B) It becomes glucose', 'C) It stores more energy', 'D) It becomes DNA'], a: 'A) It becomes ADP and releases energy', s: 'ATP -> ADP + phosphate releases energy.' },
+            { d: 'easy', t: 'multiple_choice', p: 'What is an enzyme?', c: ['A) A biological catalyst', 'B) A lipid', 'C) A sugar', 'D) A nucleic acid'], a: 'A) A biological catalyst', s: 'Enzymes speed reactions without being used up.' },
+            { d: 'medium', t: 'short_answer', p: 'Why is the active site important?', a: 'It is the specific region where the substrate binds and the reaction occurs.', s: 'Shape determines enzyme function.' },
+            { d: 'medium', t: 'short_answer', p: 'What can denature an enzyme?', a: 'Extreme temperature or pH can destroy its shape.', s: 'Denaturation disrupts the active site.' },
+            { d: 'medium', t: 'multiple_choice', p: 'An enzyme speeds a reaction by', c: ['A) Being consumed', 'B) Lowering activation energy', 'C) Raising temperature always', 'D) Adding new atoms'], a: 'B) Lowering activation energy', s: 'Enzymes lower the energy barrier.' }
+          ],
+          ['bio-std-enzyme-lock'],
+          {
+            overview: [
+              'ATP carries usable energy in its phosphate bonds. When ATP becomes ADP, energy is released for cell work.',
+              'Enzymes are proteins that speed chemical reactions by lowering activation energy. They bind substrates at their active sites.',
+              'Enzyme activity depends on conditions such as temperature and pH; extreme conditions can denature the enzyme.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Enzymes are used up in reactions.', reality: 'Enzymes are catalysts and are not consumed; they can be reused.' },
+              { myth: 'Any temperature increase always helps enzymes.', reality: 'Too much heat denatures enzymes and stops their function.' }
+            ],
+            labOrDemo: {
+              title: 'Catalase and Temperature',
+              time: '20 min',
+              materials: 'Yeast or liver, hydrogen peroxide, test tubes, water baths',
+              steps: [
+                'Add hydrogen peroxide to tubes at different temperatures.',
+                'Add the enzyme source to each tube.',
+                'Observe bubble formation.',
+                'Compare reaction rates.',
+                'Explain how temperature affects enzyme activity.'
+              ],
+              takeaway: 'Enzyme activity rises with temperature up to an optimum, then falls due to denaturation.'
+            }
+          }
         ),
-        S('Comparing Mitosis & Meiosis',
+        S('Chloroplasts & Photosynthesis',
           [
-            'Mitosis makes two identical body cells and is used for growth and repair.',
-            'Meiosis makes four different sex cells with half the chromosomes and is used for reproduction.',
-            'Meiosis creates genetic variety through crossing over and the random sorting of chromosomes.'
+            'Photosynthesis converts carbon dioxide, water, and light energy into glucose and oxygen.',
+            'Chlorophyll in chloroplasts captures light energy.',
+            'Light-dependent reactions occur in thylakoids and produce oxygen.',
+            'The Calvin cycle occurs in the stroma and makes glucose.',
+            'Autotrophs make their own food through photosynthesis.'
           ],
           [
-            ['Crossing over', 'The exchange of DNA between paired chromosomes during meiosis.'],
-            ['Haploid', 'Having one set of chromosomes, as in sex cells.'],
-            ['Zygote', 'The first cell of a new organism formed when gametes join.']
+            ['autotroph', 'An organism that makes its own food.'],
+            ['photosynthesis', 'The process that uses sunlight to make glucose and oxygen from water and carbon dioxide.'],
+            ['chlorophyll', 'The green pigment that captures light energy in chloroplasts.'],
+            ['chloroplast', 'A plant-cell organelle that carries out photosynthesis.'],
+            ['thylakoid', 'A membrane sac inside a chloroplast where light reactions occur.'],
+            ['stroma', 'The fluid inside a chloroplast where the Calvin cycle occurs.'],
+            ['light-dependent reactions', 'Photosynthesis reactions that need light and produce oxygen.'],
+            ['Calvin cycle (light-independent)', 'The stage that uses carbon dioxide to make glucose.'],
+            ['glucose', 'A simple sugar made during photosynthesis that stores energy.'],
+            ['stomata', 'Small openings in leaves that allow gas exchange.']
           ],
           [
-            ['Mitosis vs Meiosis', 'mitosis = 2 identical (2n) · meiosis = 4 different (n)', String.raw`\text{mitosis: } 2 \text{ identical } (2n) \quad \text{meiosis: } 4 \text{ different } (n)`, 'Mitosis copies body cells; meiosis halves chromosomes for sex cells.']
+            ['Photosynthesis', '6CO2 + 6H2O + Light -> C6H12O6 + 6O2', String.raw`6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} + \\text{Light} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2`, 'CO2 = carbon dioxide, H2O = water, C6H12O6 = glucose, O2 = oxygen', 'carbon dioxide and water plus light become glucose and oxygen']
           ],
           [
-            { title: 'Choose the Process', prompt: 'A skin cell needs to be replaced after a cut heals. Which process makes the new skin cell?', steps: ['Replacing body cells requires exact copies.', 'Mitosis makes identical body cells for growth and repair.'], answer: 'Mitosis' }
+            {
+              title: 'Identify the Products',
+              prompt: 'What two products does a plant make during photosynthesis?',
+              steps: ['The reaction uses carbon dioxide and water plus light.', 'The outputs are glucose for energy and oxygen as a byproduct.'],
+              answer: 'Glucose and oxygen'
+            }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which process produces four genetically different cells?', c: ['A) Mitosis', 'B) Meiosis', 'C) Diffusion', 'D) Osmosis'], a: 'B) Meiosis', s: 'Meiosis produces four different haploid cells.' },
-            { d: 'medium', t: 'short_answer', p: 'Which process repairs a broken bone, and why?', a: 'Mitosis, because it makes identical body cells to rebuild the tissue.', s: 'Body repair uses mitosis.' }
-          ]
+            { d: 'easy', t: 'multiple_choice', p: 'Which gas do plants take in for photosynthesis?', c: ['A) Oxygen', 'B) Nitrogen', 'C) Carbon dioxide', 'D) Helium'], a: 'C) Carbon dioxide', s: 'Carbon dioxide is a raw material of photosynthesis.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Where does the Calvin cycle occur?', c: ['A) Thylakoid', 'B) Stroma', 'C) Nucleus', 'D) Cytoplasm'], a: 'B) Stroma', s: 'The Calvin cycle occurs in the stroma.' },
+            { d: 'medium', t: 'short_answer', p: 'Why do plants appear green?', a: 'Chlorophyll reflects green light and absorbs other colors.', s: 'Chlorophyll absorbs mostly red and blue light.' },
+            { d: 'medium', t: 'short_answer', p: 'What is the role of stomata?', a: 'They allow carbon dioxide in and oxygen out of the leaf.', s: 'Stomata regulate gas exchange.' },
+            { d: 'medium', t: 'multiple_choice', p: 'Which stage of photosynthesis produces oxygen?', c: ['A) Calvin cycle', 'B) Light-dependent reactions', 'C) Fermentation', 'D) Glycolysis'], a: 'B) Light-dependent reactions', s: 'Light-dependent reactions split water and release oxygen.' }
+          ],
+          ['bio-std-photosynthesis'],
+          {
+            overview: [
+              'Photosynthesis captures light energy and stores it in glucose. It takes place in chloroplasts.',
+              'Light-dependent reactions in thylakoids produce oxygen, while the Calvin cycle in the stroma makes glucose from carbon dioxide.',
+              'Autotrophs use photosynthesis to make their own food, and stomata allow gas exchange.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Plants only perform photosynthesis.', reality: 'Plants also perform cellular respiration to release energy.' },
+              { myth: 'Oxygen comes from carbon dioxide.', reality: 'Oxygen comes from the splitting of water during light reactions.' }
+            ],
+            labOrDemo: {
+              title: 'Leaf Disk Photosynthesis',
+              time: '30 min',
+              materials: 'Leaf disks, baking soda solution, syringe, light source',
+              steps: [
+                'Punch disks from a leaf and remove air with a syringe.',
+                'Place disks in baking soda solution.',
+                'Expose one group to light and keep one in darkness.',
+                'Count disks that float as oxygen is produced.',
+                'Compare light and dark groups.'
+              ],
+              takeaway: 'Floating disks show that light drives oxygen production.'
+            }
+          }
         )
       ]),
-      C('DNA, RNA & Making Proteins (Overview)', [
-        S('DNA Structure & Function',
+      C('Cellular Respiration & Fermentation', [
+        S('Mitochondria & Aerobic Cellular Respiration',
           [
-            'DNA is the molecule that stores genetic instructions for building and running an organism.',
-            'DNA is shaped like a twisted ladder called a double helix.',
-            'The rungs of DNA are base pairs: adenine (A) pairs with thymine (T), and guanine (G) pairs with cytosine (C).'
+            'Cellular respiration releases energy from glucose and stores it as ATP.',
+            'Aerobic respiration requires oxygen and produces carbon dioxide and water.',
+            'Glycolysis, the Krebs cycle, and the electron transport chain are the main stages.',
+            'Mitochondria have cristae and a matrix where many reactions occur.',
+            'Cellular respiration and photosynthesis are opposite in overall inputs and outputs.'
           ],
           [
-            ['DNA', 'The twisted-ladder molecule that stores genetic instructions.'],
-            ['Double helix', 'The twisted ladder shape of a DNA molecule.'],
-            ['Base pair', 'Two matching DNA bases joined across the helix, such as A–T and G–C.'],
-            ['Gene', 'A section of DNA that holds instructions for one trait or protein.']
+            ['heterotroph', 'An organism that gets energy by consuming other organisms.'],
+            ['cellular respiration', 'The process that breaks down glucose with oxygen to release energy as ATP.'],
+            ['aerobic', 'Requiring oxygen.'],
+            ['glycolysis', 'The first stage of respiration that breaks glucose into pyruvate.'],
+            ['pyruvate', 'A three-carbon molecule produced by glycolysis.'],
+            ['Krebs cycle (citric acid cycle)', 'A stage that breaks down pyruvate and releases carbon dioxide.'],
+            ['electron transport chain', 'A series of proteins that produces most of the ATP.'],
+            ['cristae', 'Folds of the inner mitochondrial membrane.'],
+            ['matrix', 'The fluid inside the mitochondrion.'],
+            ['ATP yield', 'The amount of ATP produced by respiration.']
           ],
           [
-            ['Base Pairing Rule', 'A–T and G–C', String.raw`A = T \quad G \equiv C`, 'Adenine pairs with thymine, and guanine pairs with cytosine.']
+            ['Cellular Respiration', 'C6H12O6 + 6O2 -> 6CO2 + 6H2O + ATP', String.raw`\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2 \\rightarrow 6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} + \\text{ATP}`, 'C6H12O6 = glucose, O2 = oxygen, CO2 = carbon dioxide, H2O = water, ATP = energy', 'glucose and oxygen become carbon dioxide, water, and energy']
           ],
           [
-            { title: 'Complete the Base Pair', prompt: 'One DNA strand reads A–T–G–C. What bases pair with it on the other strand?', steps: ['Use the pairing rule: A pairs with T, and G pairs with C.', 'Pair each base in order: T–A–C–G.'], answer: 'T–A–C–G' }
+            {
+              title: 'Compare Photosynthesis and Respiration',
+              prompt: 'How are photosynthesis and cellular respiration connected?',
+              steps: ['Photosynthesis captures sunlight and stores it as chemical energy in glucose.', 'Cellular respiration breaks down glucose to release that energy as ATP.'],
+              answer: 'Photosynthesis stores energy in glucose; cellular respiration releases it as ATP.'
+            }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'In DNA, adenine always pairs with which base?', c: ['A) Guanine', 'B) Cytosine', 'C) Thymine', 'D) Adenine'], a: 'C) Thymine', s: 'A pairs with T in DNA.' },
-            { d: 'medium', t: 'short_answer', p: 'What is the shape of a DNA molecule called?', a: 'A double helix, which is like a twisted ladder.', s: 'The two backbones twist around the paired bases.' }
+            { d: 'easy', t: 'multiple_choice', p: 'What gas is released during cellular respiration?', c: ['A) Oxygen', 'B) Carbon dioxide', 'C) Hydrogen', 'D) Argon'], a: 'B) Carbon dioxide', s: 'Cellular respiration produces carbon dioxide as a waste product.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which organelle carries out most cellular respiration?', c: ['A) Chloroplast', 'B) Mitochondrion', 'C) Nucleus', 'D) Ribosome'], a: 'B) Mitochondrion', s: 'Mitochondria release energy from food.' },
+            { d: 'medium', t: 'short_answer', p: 'Why is ATP important to a cell?', a: 'ATP carries the energy the cell needs to do work such as moving materials and building molecules.', s: 'ATP is the cell\'s usable energy currency.' },
+            { d: 'medium', t: 'short_answer', p: 'What are cristae?', a: 'Folds of the inner mitochondrial membrane that increase surface area.', s: 'Cristae hold electron transport proteins.' },
+            { d: 'medium', t: 'multiple_choice', p: 'Which stage comes first in cellular respiration?', c: ['A) Krebs cycle', 'B) Electron transport chain', 'C) Glycolysis', 'D) Calvin cycle'], a: 'C) Glycolysis', s: 'Glycolysis is the first stage.' }
           ],
-          ['dna-double-helix']
+          ['bio-std-cell-resp'],
+          {
+            overview: [
+              'Cellular respiration breaks down glucose using oxygen to release energy stored as ATP. It occurs mainly in mitochondria.',
+              'The stages are glycolysis, the Krebs cycle, and the electron transport chain. Carbon dioxide and water are released as byproducts.',
+              'Photosynthesis stores energy in glucose; cellular respiration releases that energy for cell work.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Cellular respiration only happens in animals.', reality: 'Plants and other organisms also perform cellular respiration.' },
+              { myth: 'Breathing and cellular respiration are the same.', reality: 'Breathing exchanges gases; cellular respiration is a chemical process in cells.' }
+            ],
+            labOrDemo: {
+              title: 'Yeast Respiration',
+              time: '25 min',
+              materials: 'Yeast, sugar, warm water, balloon, bottle',
+              steps: [
+                'Mix yeast, sugar, and warm water in a bottle.',
+                'Stretch a balloon over the bottle mouth.',
+                'Observe the balloon inflate over time.',
+                'Explain that carbon dioxide is produced.',
+                'Compare with a sugar-free control.'
+              ],
+              takeaway: 'Yeast respiration produces carbon dioxide gas that inflates the balloon.'
+            }
+          }
         ),
-        S('RNA & Protein Synthesis Overview',
+        S('Anaerobic Respiration & Fermentation',
           [
-            'RNA is a single-stranded copy of DNA that carries genetic instructions to the ribosome.',
-            'Transcription is the process of copying DNA into messenger RNA (mRNA) in the nucleus.',
-            'Translation is the process of reading mRNA at the ribosome to build a chain of amino acids, which folds into a protein.',
-            'Proteins do most of the work in cells, including building structures and acting as enzymes.'
+            'Anaerobic processes occur without oxygen.',
+            'Fermentation allows cells to keep producing ATP when oxygen is absent.',
+            'Lactic acid fermentation occurs in muscle cells and some bacteria.',
+            'Alcoholic fermentation occurs in yeast and produces ethanol and carbon dioxide.',
+            'Fermentation regenerates NAD+ so glycolysis can continue.'
           ],
           [
-            ['RNA', 'A single-stranded molecule that carries DNA’s instructions for making proteins.'],
-            ['Transcription', 'Copying DNA into messenger RNA.'],
-            ['Translation', 'Reading mRNA to build a protein from amino acids.'],
-            ['Protein', 'A folded chain of amino acids that performs a job in the cell.']
+            ['anaerobic', 'Occurring without oxygen.'],
+            ['fermentation', 'An anaerobic process that regenerates NAD+ and allows glycolysis to continue.'],
+            ['lactic acid fermentation', 'Fermentation that produces lactic acid in muscles and some bacteria.'],
+            ['alcoholic fermentation', 'Fermentation that produces ethanol and carbon dioxide in yeast.'],
+            ['ethanol', 'An alcohol produced during alcoholic fermentation.'],
+            ['oxygen debt', 'The extra oxygen needed after exercise to break down lactic acid.'],
+            ['NAD+ regeneration', 'Recycling NAD+ so glycolysis can keep running.'],
+            ['yeast', 'A fungus used in baking and brewing that ferments sugars.'],
+            ['muscle fatigue', 'Reduced muscle performance linked to lactic acid buildup.']
+          ],
+          [],
+          [
+            {
+              title: 'Choose the Pathway',
+              prompt: 'Yeast cells are in an oxygen-free environment. What fermentation product forms?',
+              steps: ['Yeast performs alcoholic fermentation.', 'This produces ethanol and carbon dioxide.'],
+              answer: 'Ethanol and carbon dioxide'
+            }
           ],
           [
-            ['Protein Synthesis', 'DNA → mRNA → protein', String.raw`\text{DNA} \rightarrow \text{mRNA} \rightarrow \text{protein}`, 'DNA is transcribed to mRNA, which is translated into a protein.']
+            { d: 'easy', t: 'multiple_choice', p: 'Which fermentation product is made in human muscles during intense exercise?', c: ['A) Ethanol', 'B) Lactic acid', 'C) Glucose', 'D) Oxygen'], a: 'B) Lactic acid', s: 'Muscles produce lactic acid when oxygen is low.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which organism performs alcoholic fermentation?', c: ['A) Human muscle', 'B) Yeast', 'C) Plant leaf', 'D) Bacterium only'], a: 'B) Yeast', s: 'Yeast produces ethanol and carbon dioxide.' },
+            { d: 'medium', t: 'short_answer', p: 'Why is fermentation needed when oxygen is absent?', a: 'It regenerates NAD+ so glycolysis can continue producing ATP.', s: 'Without NAD+, glycolysis stops.' },
+            { d: 'medium', t: 'short_answer', p: 'What is oxygen debt?', a: 'The extra oxygen needed after exercise to process lactic acid.', s: 'Oxygen debt repays the anaerobic effort.' },
+            { d: 'medium', t: 'multiple_choice', p: 'Fermentation produces', c: ['A) A large amount of ATP', 'B) A small amount of ATP', 'C) No ATP', 'D) Only oxygen'], a: 'B) A small amount of ATP', s: 'Fermentation yields less ATP than aerobic respiration.' }
           ],
-          [
-            { title: 'Order the Steps', prompt: 'Put these in order: translation, transcription, protein folding.', steps: ['First DNA is copied into mRNA by transcription.', 'Then the mRNA is read at the ribosome by translation.', 'Finally the amino acid chain folds into a working protein.'], answer: 'Transcription → translation → protein folding' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which process copies DNA into mRNA?', c: ['A) Translation', 'B) Transcription', 'C) Osmosis', 'D) Mitosis'], a: 'B) Transcription', s: 'Transcription copies DNA into messenger RNA.' },
-            { d: 'medium', t: 'short_answer', p: 'Where does translation happen?', a: 'At the ribosome, where mRNA is read to build a protein.', s: 'Ribosomes are the protein-building machinery of the cell.' }
-          ]
-        )
-      ]),
-      C('Mendelian Genetics & Punnett Squares', [
-        S('Alleles, Dominance & Genotype',
-          [
-            'Genes come in different versions called alleles, one inherited from each parent.',
-            'A dominant allele always shows up in the trait when present; a recessive allele shows up only when two copies are inherited.',
-            'Genotype is the pair of alleles an organism has, and phenotype is the trait you can see.'
-          ],
-          [
-            ['Allele', 'One version of a gene, such as the allele for brown or blue eyes.'],
-            ['Dominant', 'An allele that shows up in the phenotype when present.'],
-            ['Recessive', 'An allele that shows up only when two copies are present.'],
-            ['Genotype', 'The pair of alleles an organism carries for a trait.']
-          ],
-          [
-            ['Dominance Rule', 'dominant shows with one copy · recessive needs two', String.raw`\text{dominant: } 1 \text{ copy} \quad \text{recessive: } 2 \text{ copies}`, 'A dominant allele masks a recessive one; recessive traits need two recessive alleles.']
-          ],
-          [
-            { title: 'Find the Genotype', prompt: 'A plant has two dominant purple-flower alleles (PP). What is its genotype and phenotype?', steps: ['The allele pair PP is the genotype.', 'Because P is dominant, both alleles give purple flowers, so the phenotype is purple.'], answer: 'Genotype PP; phenotype purple flowers' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which genotype shows a recessive trait?', c: ['A) AA', 'B) Aa', 'C) aa', 'D) A'], a: 'C) aa', s: 'A recessive trait appears only with two recessive alleles.' },
-            { d: 'medium', t: 'short_answer', p: 'What is the difference between genotype and phenotype?', a: 'Genotype is the allele pair an organism has, while phenotype is the visible trait.', s: 'Genotype is the genetic makeup; phenotype is the observable trait.' }
-          ],
-          ['punnett-square-monohybrid']
-        ),
-        S('Punnett Squares & Probability',
-          [
-            'A Punnett square is a grid used to predict the possible allele combinations in offspring.',
-            'For a cross between two heterozygotes (Bb × Bb), the genotype ratio is 1 BB : 2 Bb : 1 bb.',
-            'The phenotype ratio for that cross is 3 dominant : 1 recessive.'
-          ],
-          [
-            ['Punnett square', 'A grid that shows possible allele combinations in offspring.'],
-            ['Heterozygous', 'Having two different alleles for a trait, such as Bb.'],
-            ['Homozygous', 'Having two identical alleles for a trait, such as BB or bb.'],
-            ['Probability', 'The chance that a particular outcome will happen.']
-          ],
-          [
-            ['Monohybrid Ratio', 'genotypes 1:2:1 · phenotypes 3:1', String.raw`\text{BB}:\text{Bb}:\text{bb} = 1:2:1 \quad \text{dominant}:\text{recessive} = 3:1`, 'A Bb × Bb cross gives a 1:2:1 genotype ratio and a 3:1 phenotype ratio.']
-          ],
-          [
-            { title: 'Predict Offspring Probability', prompt: 'In a Bb × Bb cross, what fraction of offspring are expected to show the recessive trait?', steps: ['The Punnett square gives BB, Bb, Bb, bb.', 'Only bb shows the recessive trait, which is 1 of 4 boxes.'], answer: '1/4 (25%)' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'In a Bb × Bb cross, how many of the four boxes are Bb?', c: ['A) 1', 'B) 2', 'C) 3', 'D) 4'], a: 'B) 2', s: 'Two boxes are heterozygous Bb.' },
-            { d: 'medium', t: 'short_answer', p: 'A Bb × Bb cross produces 80 offspring. About how many should show the dominant trait?', a: 'About 60, because 3/4 of 80 is 60.', s: 'The dominant phenotype appears in 3/4 of the offspring.' }
-          ],
-          ['punnett-square-monohybrid']
-        )
-      ]),
-      C('Evolution & Natural Selection', [
-        S('Evidence for Evolution',
-          [
-            'Evolution is the change in inherited traits of a population over many generations.',
-            'Fossils, DNA comparisons, and body structures show that living species share common ancestors.',
-            'Homologous structures are body parts with similar structure but different uses, such as a human arm and a bat wing.'
-          ],
-          [
-            ['Evolution', 'Change in the inherited traits of a population over generations.'],
-            ['Fossil', 'Preserved remains or traces of an ancient organism.'],
-            ['Homologous structure', 'A body part with the same basic structure as another species’ part but a different function.'],
-            ['Common ancestor', 'An earlier organism from which two or more later species descended.']
-          ],
-          [
-            ['Evolution', 'change in inherited traits over generations', String.raw`\text{inherited traits} + \text{time} + \text{selection} \rightarrow \text{evolution}`, 'Populations evolve when inherited traits change over many generations.']
-          ],
-          [
-            { title: 'Compare Arm and Wing', prompt: 'A human arm and a bat wing have similar bone structure. What does this suggest?', steps: ['Similar bone structure with different uses is called homologous.', 'Homologous structures suggest the two species share a common ancestor.'], answer: 'They share a common ancestor.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which is evidence for evolution?', c: ['A) Fossils', 'B) Guessing', 'C) Opinion', 'D) A single observation'], a: 'A) Fossils', s: 'Fossils show how species changed over time.' },
-            { d: 'medium', t: 'short_answer', p: 'What do homologous structures suggest about two species?', a: 'They suggest the species share a common ancestor.', s: 'Similar underlying structure points to shared ancestry.' }
-          ],
-          []
-        ),
-        S('Natural Selection in Action',
-          [
-            'Natural selection is the process where organisms with helpful traits survive and reproduce more successfully.',
-            'Variation means individuals in a population differ in their traits.',
-            'Over time, helpful traits become more common in the population because those individuals pass them on.'
-          ],
-          [
-            ['Natural selection', 'The process where better-adapted organisms survive and reproduce more.'],
-            ['Adaptation', 'A trait that helps an organism survive in its environment.'],
-            ['Variation', 'Differences in traits among members of a population.'],
-            ['Fitness', 'An organism’s ability to survive and reproduce.']
-          ],
-          [
-            ['Natural Selection', 'variation + survival + reproduction → adaptation', String.raw`\text{variation} \rightarrow \text{differential survival} \rightarrow \text{adaptation}`, 'Organisms with useful traits reproduce more and pass those traits on.']
-          ],
-          [
-            { title: 'Explain a Moth Population', prompt: 'On a dark tree trunk, dark moths survive better than light moths. What happens to the population over time?', steps: ['Dark moths blend in and are less likely to be eaten.', 'They survive and reproduce more, so more offspring inherit dark color.'], answer: 'The population becomes mostly dark over time.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'What does natural selection require in a population?', c: ['A) No differences', 'B) Variation in traits', 'C) Unlimited food', 'D) No reproduction'], a: 'B) Variation in traits', s: 'Selection acts on differences between individuals.' },
-            { d: 'medium', t: 'short_answer', p: 'Why does natural selection not create new traits on demand?', a: 'It only sorts traits that already exist through variation; new traits come from mutations.', s: 'Natural selection acts on existing variation, not on demand.' }
-          ]
+          ['bio-std-fermentation'],
+          {
+            overview: [
+              'When oxygen is absent, cells use fermentation to keep glycolysis running and produce a small amount of ATP.',
+              'Lactic acid fermentation occurs in muscle cells and some bacteria, while alcoholic fermentation occurs in yeast.',
+              'Fermentation regenerates NAD+ and produces byproducts such as lactic acid, ethanol, and carbon dioxide.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Fermentation produces as much ATP as aerobic respiration.', reality: 'Fermentation yields far less ATP than aerobic respiration.' },
+              { myth: 'Lactic acid causes all muscle soreness days later.', reality: 'Lactic acid is cleared quickly; later soreness involves other factors.' }
+            ],
+            labOrDemo: {
+              title: 'Yeast Balloon Test',
+              time: '20 min',
+              materials: 'Yeast, sugar, water, bottle, balloon',
+              steps: [
+                'Mix yeast and sugar in warm water.',
+                'Pour into a bottle and attach a balloon.',
+                'Observe carbon dioxide production.',
+                'Compare with a no-sugar control.',
+                'Relate the result to alcoholic fermentation.'
+              ],
+              takeaway: 'Yeast fermentation produces carbon dioxide gas.'
+            }
+          }
         )
       ])
     ]
   },
   {
-    title: 'Diversity, Ecology & the Human Body',
-    summary: 'Group living things, trace energy and matter through ecosystems, and see how body systems stay balanced.',
+    title: 'Unit 4: Cell Growth, Mitosis & Meiosis',
+    summary: 'Understand why cells divide, how mitosis copies cells, and how meiosis creates variation.',
     chapters: [
-      C('Classification & The Diversity of Life', [
-        S('How Living Things Are Classified',
+      C('The Cell Cycle & Mitosis', [
+        S('Cell Size Limits & Interphase (G1, S, G2)',
           [
-            'Classification groups organisms by shared traits and evolutionary relationships.',
-            'The main levels of classification are domain, kingdom, phylum, class, order, family, genus, and species.',
-            'Scientific names use two words: the genus and species, such as Homo sapiens.'
+            'As a cell grows, its volume increases faster than its surface area.',
+            'The surface-area-to-volume ratio limits how large a cell can become.',
+            'Interphase includes G1, S, and G2 phases before mitosis.',
+            'During S phase, DNA is replicated.',
+            'Checkpoints and apoptosis help prevent damaged cells from dividing.'
           ],
           [
-            ['Classification', 'The science of grouping organisms by shared traits.'],
-            ['Species', 'A group of organisms that can mate and produce fertile offspring.'],
-            ['Scientific name', 'A two-part name made of the genus and species of an organism.'],
-            ['Dichotomous key', 'A step-by-step set of paired choices used to identify an organism.']
+            ['surface-area-to-volume ratio', 'The amount of surface area compared with cell volume.'],
+            ['cell cycle', 'The repeating steps of growth, DNA copying, and division in a cell.'],
+            ['interphase', 'The phase of the cell cycle when the cell grows and copies DNA.'],
+            ['G1 phase', 'The first gap phase, when the cell grows.'],
+            ['S phase', 'The synthesis phase, when DNA is replicated.'],
+            ['G2 phase', 'The second gap phase, when the cell prepares for division.'],
+            ['DNA replication', 'The process of making an exact copy of a cell\'s DNA.'],
+            ['checkpoint', 'A control point that checks whether the cell is ready to divide.'],
+            ['apoptosis', 'Programmed cell death.'],
+            ['cancer', 'Uncontrolled cell division.'],
+            ['tumor', 'A mass of cells produced by uncontrolled division.']
           ],
           [
-            ['Linnaean Levels', 'domain → kingdom → phylum → class → order → family → genus → species', String.raw`\text{D} \rightarrow \text{K} \rightarrow \text{P} \rightarrow \text{C} \rightarrow \text{O} \rightarrow \text{F} \rightarrow \text{G} \rightarrow \text{S}`, 'The classification levels from broadest to most specific.']
+            ['SA:V Ratio', 'SA:V = 6 / s', String.raw`\\text{SA:V Ratio} = \\dfrac{6 s^2}{s^3} = \\dfrac{6}{s}`, 's = side length of a cube-shaped cell', 'surface area grows slower than volume']
           ],
           [
-            { title: 'Reading a Scientific Name', prompt: 'The scientific name of a human is Homo sapiens. Which part is the genus?', steps: ['In a scientific name, the first word is the genus.', 'Homo is the first word, so it is the genus.'], answer: 'Homo' }
+            {
+              title: 'Calculate SA:V',
+              prompt: 'A cube-shaped cell has side length 2 units. What is its surface-area-to-volume ratio?',
+              steps: ['Given: s = 2.', 'Formula: SA:V = 6 / s.', 'Substitute: 6 / 2 = 3.', 'Answer: 3.'],
+              answer: '3'
+            }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which is the smallest classification group?', c: ['A) Kingdom', 'B) Phylum', 'C) Species', 'D) Class'], a: 'C) Species', s: 'Species is the most specific level of classification.' },
-            { d: 'medium', t: 'short_answer', p: 'Why do scientists use scientific names instead of common names?', a: 'Scientific names are the same worldwide, so scientists from different places know exactly which organism is meant.', s: 'Common names can differ by language and region.' }
-          ]
+            { d: 'easy', t: 'multiple_choice', p: 'Which phase of the cell cycle copies DNA?', c: ['A) G1', 'B) S', 'C) G2', 'D) Mitosis'], a: 'B) S', s: 'S phase is DNA synthesis.' },
+            { d: 'easy', t: 'multiple_choice', p: 'What does apoptosis do?', c: ['A) Makes cells grow faster', 'B) Removes damaged cells', 'C) Copies DNA', 'D) Builds proteins'], a: 'B) Removes damaged cells', s: 'Apoptosis is programmed cell death.' },
+            { d: 'medium', t: 'short_answer', p: 'Why can cells not grow too large?', a: 'Their surface area becomes too small relative to volume to exchange enough materials.', s: 'SA:V ratio limits size.' },
+            { d: 'medium', t: 'short_answer', p: 'What happens during G2 phase?', a: 'The cell grows more and prepares for division.', s: 'G2 follows DNA replication.' },
+            { d: 'medium', t: 'multiple_choice', p: 'Uncontrolled cell division can lead to', c: ['A) Apoptosis', 'B) Cancer', 'C) Homeostasis', 'D) Diffusion'], a: 'B) Cancer', s: 'Cancer is uncontrolled division.' }
+          ],
+          ['bio-std-cell-cycle'],
+          {
+            overview: [
+              'Cell size is limited by the surface-area-to-volume ratio. As a cell grows, volume increases faster than surface area.',
+              'Interphase includes G1, S, and G2. DNA is copied during S phase, and checkpoints help control division.',
+              'Apoptosis removes damaged cells, while cancer involves uncontrolled division.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Interphase is a resting phase.', reality: 'Interphase is active growth and DNA replication.' },
+              { myth: 'Cancer cells divide because they have more DNA.', reality: 'Cancer involves loss of control, not simply more DNA.' }
+            ],
+            labOrDemo: {
+              title: 'Cell Size Model',
+              time: '15 min',
+              materials: 'Cubes of different sizes, ruler',
+              steps: [
+                'Measure side length, surface area, and volume of each cube.',
+                'Calculate surface-area-to-volume ratio.',
+                'Compare ratios for small and large cubes.',
+                'Relate the result to cell size limits.',
+                'Explain why cells stay small.'
+              ],
+              takeaway: 'Larger cells have lower surface-area-to-volume ratios.'
+            }
+          }
         ),
-        S('Domains & Kingdoms of Life',
+        S('Mitosis (PMAT) & Cytokinesis',
           [
-            'All living things are grouped into three domains: Bacteria, Archaea, and Eukarya.',
-            'Eukarya includes the kingdoms protists, fungi, plants, and animals.',
-            'Bacteria and archaea are single-celled prokaryotes, while eukaryotes have cells with a nucleus.',
-            'Fungi absorb nutrients from their surroundings, plants make food by photosynthesis, and animals eat other organisms.'
+            'Mitosis divides the nucleus into two identical nuclei.',
+            'The stages of mitosis are prophase, metaphase, anaphase, and telophase.',
+            'In prophase, chromosomes condense and the nuclear membrane breaks down.',
+            'In metaphase, chromosomes line up at the middle; in anaphase, they separate.',
+            'Cytokinesis divides the cytoplasm to form two daughter cells.'
           ],
           [
-            ['Domain', 'The broadest classification level of life.'],
-            ['Kingdom', 'A large group within a domain based on main traits.'],
-            ['Fungi', 'A kingdom of organisms that absorb nutrients, such as mushrooms and molds.'],
-            ['Protist', 'A mostly single-celled eukaryote that does not fit the plant, animal, or fungi kingdoms.']
+            ['mitosis', 'The division of the nucleus that makes two identical nuclei.'],
+            ['prophase', 'The first stage of mitosis, when chromosomes condense.'],
+            ['metaphase', 'The stage when chromosomes line up at the middle.'],
+            ['anaphase', 'The stage when chromatids separate to opposite ends.'],
+            ['telophase', 'The stage when two new nuclei form.'],
+            ['cytokinesis', 'The split of the cytoplasm that finishes cell division.'],
+            ['chromatin', 'Loose DNA and protein in the nucleus.'],
+            ['chromosome', 'A coiled structure of DNA and protein that carries genetic information.'],
+            ['sister chromatid', 'One of two identical copies of a chromosome.'],
+            ['centromere', 'The region where sister chromatids are joined.'],
+            ['spindle fiber', 'A structure that moves chromosomes during division.'],
+            ['cleavage furrow', 'The pinch that divides an animal cell.'],
+            ['cell plate', 'The structure that divides a plant cell.']
+          ],
+          [],
+          [
+            {
+              title: 'Which Stage?',
+              prompt: 'Chromosomes line up along the center of a dividing cell. Which stage of mitosis is this?',
+              steps: ['Lining up at the middle is characteristic of metaphase.', 'Spindle fibers attach to chromatids and align them.'],
+              answer: 'Metaphase'
+            }
           ],
           [
-            ['Three Domains', 'Bacteria · Archaea · Eukarya', String.raw`\text{Bacteria} \quad \text{Archaea} \quad \text{Eukarya}`, 'Bacteria and archaea are prokaryotes; eukarya have a nucleus.']
+            { d: 'easy', t: 'multiple_choice', p: 'In which stage do chromatids get pulled apart toward opposite ends?', c: ['A) Prophase', 'B) Metaphase', 'C) Anaphase', 'D) Telophase'], a: 'C) Anaphase', s: 'Anaphase is when chromatids separate.' },
+            { d: 'easy', t: 'multiple_choice', p: 'What is cytokinesis?', c: ['A) Division of the nucleus', 'B) Division of the cytoplasm', 'C) Copying DNA', 'D) Condensing chromosomes'], a: 'B) Division of the cytoplasm', s: 'Cytokinesis splits the cytoplasm.' },
+            { d: 'medium', t: 'short_answer', p: 'What happens during prophase?', a: 'Chromosomes condense and the nuclear membrane breaks down.', s: 'Prophase begins mitosis.' },
+            { d: 'medium', t: 'short_answer', p: 'What structure forms in plant cells during cytokinesis?', a: 'A cell plate.', s: 'Plant cells form a cell plate; animal cells form a cleavage furrow.' },
+            { d: 'medium', t: 'multiple_choice', p: 'Mitosis produces', c: ['A) Four different cells', 'B) Two identical cells', 'C) One larger cell', 'D) No cells'], a: 'B) Two identical cells', s: 'Mitosis makes two genetically identical cells.' }
           ],
-          [
-            { title: 'Sort Into a Kingdom', prompt: 'A mushroom absorbs nutrients from dead wood. Which kingdom does it belong to?', steps: ['Mushrooms are fungi.', 'Fungi absorb nutrients from their surroundings instead of photosynthesizing or eating.'], answer: 'Fungi' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which domain contains plants and animals?', c: ['A) Bacteria', 'B) Archaea', 'C) Eukarya', 'D) Protista'], a: 'C) Eukarya', s: 'Plants and animals are eukaryotes.' },
-            { d: 'medium', t: 'short_answer', p: 'How are fungi different from plants?', a: 'Fungi absorb nutrients from other material and do not make their own food by photosynthesis.', s: 'Plants photosynthesize; fungi absorb nutrients.' }
-          ],
-          []
+          ['bio-std-mitosis'],
+          {
+            overview: [
+              'Mitosis divides one nucleus into two identical nuclei. It follows interphase and occurs in four stages: prophase, metaphase, anaphase, and telophase.',
+              'Chromosomes condense, align, separate, and form new nuclei. Cytokinesis then divides the cytoplasm.',
+              'The result is two daughter cells with the same chromosome number as the parent.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Mitosis and cytokinesis are the same process.', reality: 'Mitosis divides the nucleus; cytokinesis divides the cytoplasm.' },
+              { myth: 'Mitosis creates genetic variation.', reality: 'Mitosis produces identical cells; meiosis creates variation.' }
+            ],
+            labOrDemo: {
+              title: 'Mitosis Model',
+              time: '20 min',
+              materials: 'Pipe cleaners, beads, paper',
+              steps: [
+                'Build X-shaped chromosomes from pipe cleaners.',
+                'Show them condensing in prophase.',
+                'Line them up in metaphase.',
+                'Separate sister chromatids in anaphase.',
+                'Form two nuclei in telophase.'
+              ],
+              takeaway: 'A hands-on model shows the order of mitotic stages.'
+            }
+          }
         )
       ]),
-      C('Ecology, Food Webs & Energy Flow', [
-        S('Food Chains, Food Webs & Trophic Levels',
+      C('Meiosis & Sexual Reproduction', [
+        S('Diploid vs. Haploid & Meiosis I/II',
           [
-            'A food chain shows the order in which energy moves from one organism to the next.',
-            'A food web is a model of many connected food chains in an ecosystem.',
-            'Producers make their own food, consumers eat other organisms, and decomposers break down dead material.',
-            'Trophic levels are the feeding positions in a food chain, such as producers and primary consumers.'
+            'Sexual reproduction combines genetic material from two parents.',
+            'Meiosis is a special division that makes sex cells with half the chromosome number.',
+            'Diploid cells have two sets of chromosomes; haploid cells have one set.',
+            'Meiosis I separates homologous chromosomes; meiosis II separates sister chromatids.',
+            'Fertilization restores the diploid number in the zygote.'
           ],
           [
-            ['Ecosystem', 'All the living things and nonliving parts of an environment interacting together.'],
-            ['Producer', 'An organism that makes its own food, usually by photosynthesis.'],
-            ['Consumer', 'An organism that gets energy by eating other organisms.'],
-            ['Decomposer', 'An organism that breaks down dead organisms and returns nutrients to the soil.']
+            ['sexual reproduction', 'Reproduction that combines genetic material from two parents.'],
+            ['asexual reproduction', 'Reproduction that uses one parent and produces identical offspring.'],
+            ['diploid (2n)', 'Having two sets of chromosomes, one from each parent.'],
+            ['haploid (n)', 'Having one set of chromosomes, as in sex cells.'],
+            ['somatic cell', 'A body cell that is usually diploid.'],
+            ['gamete', 'A reproductive cell such as a sperm or egg.'],
+            ['zygote', 'The first cell of a new organism formed when gametes join.'],
+            ['fertilization', 'The joining of a sperm and egg to form a zygote.'],
+            ['meiosis', 'Cell division that halves the chromosome number to make sex cells.'],
+            ['Meiosis I', 'The first meiotic division that separates homologous chromosomes.'],
+            ['Meiosis II', 'The second meiotic division that separates sister chromatids.'],
+            ['reduction division', 'The division that halves the chromosome number.']
+          ],
+          [],
+          [
+            {
+              title: 'Chromosome Number After Meiosis',
+              prompt: 'A body cell has 46 chromosomes. How many chromosomes are in a sex cell made by meiosis?',
+              steps: ['Meiosis halves the chromosome number.', '46 / 2 = 23 chromosomes.'],
+              answer: '23 chromosomes'
+            }
           ],
           [
-            ['Food Chain Direction', 'producer → primary consumer → secondary consumer', String.raw`\text{producer} \rightarrow \text{primary consumer} \rightarrow \text{secondary consumer}`, 'Energy flows from producers to consumers in a food chain.']
+            { d: 'easy', t: 'multiple_choice', p: 'What is the main result of meiosis?', c: ['A) Two identical cells', 'B) Four sex cells with half the chromosomes', 'C) One larger cell', 'D) No cells at all'], a: 'B) Four sex cells with half the chromosomes', s: 'Meiosis makes four haploid sex cells.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which cells are haploid?', c: ['A) Somatic cells', 'B) Gametes', 'C) Zygotes', 'D) Skin cells'], a: 'B) Gametes', s: 'Gametes have one set of chromosomes.' },
+            { d: 'medium', t: 'short_answer', p: 'How does fertilization restore chromosome number?', a: 'A haploid sperm and a haploid egg join to form a diploid zygote.', s: 'Two haploid gametes make a diploid cell.' },
+            { d: 'medium', t: 'short_answer', p: 'What separates during Meiosis I?', a: 'Homologous chromosomes.', s: 'Meiosis I is reduction division.' },
+            { d: 'medium', t: 'multiple_choice', p: 'Meiosis II is most similar to', c: ['A) Meiosis I', 'B) Mitosis', 'C) Fertilization', 'D) Binary fission'], a: 'B) Mitosis', s: 'Meiosis II separates sister chromatids.' }
           ],
-          [
-            { title: 'Build a Food Chain', prompt: 'Grass is eaten by a rabbit, which is eaten by a fox. Write the food chain.', steps: ['Start with the producer: grass.', 'Then the primary consumer rabbit, then the secondary consumer fox.'], answer: 'Grass → rabbit → fox' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which organism is a producer?', c: ['A) Grass', 'B) Rabbit', 'C) Fox', 'D) Mushroom'], a: 'A) Grass', s: 'Grass makes its own food using sunlight.' },
-            { d: 'medium', t: 'short_answer', p: 'What is the role of decomposers in an ecosystem?', a: 'They break down dead organisms and return nutrients to the soil for producers to reuse.', s: 'Decomposers recycle matter in ecosystems.' }
-          ]
+          ['bio-std-meiosis'],
+          {
+            overview: [
+              'Sexual reproduction combines genetic material from two parents. Meiosis produces haploid sex cells.',
+              'Diploid cells have two chromosome sets; haploid cells have one. Meiosis I separates homologous chromosomes, and meiosis II separates sister chromatids.',
+              'Fertilization joins two haploid gametes to restore the diploid number.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Meiosis makes identical cells.', reality: 'Meiosis makes genetically different haploid cells.' },
+              { myth: 'Haploid means no chromosomes.', reality: 'Haploid means one set of chromosomes, not zero.' }
+            ],
+            labOrDemo: {
+              title: 'Chromosome Number Sort',
+              time: '15 min',
+              materials: 'Colored paper chromosomes, labels',
+              steps: [
+                'Build a diploid cell with homologous pairs.',
+                'Separate homologs to show Meiosis I.',
+                'Separate sister chromatids to show Meiosis II.',
+                'Count chromosomes in the final cells.',
+                'Show fertilization restoring the diploid number.'
+              ],
+              takeaway: 'Meiosis halves chromosome number, and fertilization restores it.'
+            }
+          }
         ),
-        S('Energy Flow & The 10% Rule',
+        S('Crossing-Over & Genetic Variation',
           [
-            'Energy in an ecosystem starts with sunlight captured by producers.',
-            'About 10% of the energy at each trophic level moves to the next level; the rest is lost mostly as heat.',
-            'An energy pyramid shows how energy decreases at each higher feeding level.',
-            'Because energy is lost at every step, food chains usually have only four or five levels.'
+            'Genetic variation arises from crossing over, independent assortment, and random fertilization.',
+            'Crossing over exchanges segments between homologous chromosomes during meiosis.',
+            'Independent assortment randomly sorts chromosome pairs into gametes.',
+            'Random fertilization combines gametes unpredictably.',
+            'Nondisjunction can cause gametes with abnormal chromosome numbers.'
           ],
           [
-            ['Energy pyramid', 'A diagram that shows energy decreasing at each trophic level.'],
-            ['Trophic level', 'A feeding position in a food chain or food web.'],
-            ['10% rule', 'The idea that about 10% of energy passes from one trophic level to the next.']
+            ['homologous chromosomes', 'Chromosomes that have the same genes but may have different alleles.'],
+            ['tetrad', 'A group of four chromatids formed by a homologous pair.'],
+            ['crossing-over', 'The exchange of DNA between paired chromosomes during meiosis.'],
+            ['genetic recombination', 'New combinations of genes produced by crossing over.'],
+            ['independent assortment', 'The random sorting of homologous chromosomes into gametes.'],
+            ['random fertilization', 'Any sperm can fertilize any egg.'],
+            ['genetic variation', 'Differences in genes among individuals.'],
+            ['nondisjunction', 'Failure of chromosomes to separate properly during meiosis.']
+          ],
+          [],
+          [
+            {
+              title: 'Explain a Source of Variation',
+              prompt: 'How does crossing over create new allele combinations?',
+              steps: ['Homologous chromosomes pair up during meiosis.', 'They exchange corresponding segments.', 'The resulting chromatids carry new combinations of alleles.'],
+              answer: 'Crossing over swaps segments between homologous chromosomes.'
+            }
           ],
           [
-            ['10% Rule', 'energy to next level = energy × 0.10', String.raw`E_{\text{next}} = E_{\text{current}} \times 0.10`, 'Only about 10% of energy moves to the next trophic level.']
+            { d: 'easy', t: 'multiple_choice', p: 'Which process exchanges DNA between homologous chromosomes?', c: ['A) Mitosis', 'B) Crossing over', 'C) Cytokinesis', 'D) Translation'], a: 'B) Crossing over', s: 'Crossing over swaps segments during meiosis.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Independent assortment refers to', c: ['A) Random sorting of chromosomes', 'B) Copying DNA', 'C) Cell growth', 'D) Protein synthesis'], a: 'A) Random sorting of chromosomes', s: 'Homologous pairs sort randomly into gametes.' },
+            { d: 'medium', t: 'short_answer', p: 'Why does sexual reproduction increase genetic variation?', a: 'It combines DNA from two parents and uses crossing over and independent assortment.', s: 'New combinations of alleles result.' },
+            { d: 'medium', t: 'short_answer', p: 'What is nondisjunction?', a: 'Failure of chromosomes to separate properly during meiosis.', s: 'It can lead to abnormal chromosome numbers.' },
+            { d: 'medium', t: 'multiple_choice', p: 'Which is NOT a source of genetic variation?', c: ['A) Crossing over', 'B) Independent assortment', 'C) Random fertilization', 'D) Mitosis'], a: 'D) Mitosis', s: 'Mitosis produces identical cells.' }
           ],
-          [
-            { title: 'Apply the 10% Rule', prompt: 'If producers have 10,000 units of energy, how much reaches primary consumers?', steps: ['Multiply the producer energy by 10% (0.10).', '10,000 × 0.10 = 1,000 units.'], answer: '1,000 units of energy' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'About what percentage of energy moves from one trophic level to the next?', c: ['A) 1%', 'B) 10%', 'C) 50%', 'D) 90%'], a: 'B) 10%', s: 'About 10% of energy passes to the next level.' },
-            { d: 'medium', t: 'short_answer', p: 'Why can an ecosystem support fewer top predators than producers?', a: 'Energy shrinks by about 90% at each level, so very little energy is left for the top level.', s: 'Most energy is lost as heat, so top levels have less energy available.' }
-          ],
-          ['energy-pyramid']
-        )
-      ]),
-      C('Ecosystems, Biomes & Human Impact', [
-        S('Biomes & Ecosystems Around the World',
-          [
-            'A biome is a large region with a particular climate and set of communities.',
-            'Major biomes include tundra, taiga, temperate forest, desert, grassland, savanna, rainforest, and aquatic biomes.',
-            'Climate, especially temperature and rainfall, determines which biome forms in a region.',
-            'Each biome has organisms adapted to its conditions, such as cacti in deserts and thick fur in cold regions.'
-          ],
-          [
-            ['Biome', 'A large region defined by its climate and typical living communities.'],
-            ['Climate', 'The long-term average weather pattern of a region.'],
-            ['Tundra', 'A cold, treeless biome with short summers and permafrost.'],
-            ['Aquatic biome', 'A water-based biome such as a pond, river, ocean, or estuary.']
-          ],
-          [
-            ['Biome Climate', 'rainfall + temperature decide the biome', String.raw`\text{rainfall} + \text{temperature} \rightarrow \text{biome type}`, 'Temperature and rainfall are the main climate factors that decide a biome.']
-          ],
-          [
-            { title: 'Match the Biome', prompt: 'A region is very cold, dry, treeless, and has permanently frozen soil. Which biome is it?', steps: ['Treeless, very cold conditions with permafrost describe the tundra.', 'Short growing seasons and permafrost are key tundra features.'], answer: 'Tundra' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which two factors most decide a biome?', c: ['A) Temperature and rainfall', 'B) Soil color and wind', 'C) Animal size and plant color', 'D) Day length and moon phase'], a: 'A) Temperature and rainfall', s: 'Climate, mainly temperature and rainfall, determines a biome.' },
-            { d: 'medium', t: 'short_answer', p: 'Why are deserts hot and dry?', a: 'They get very little rainfall and strong sunlight, so few plants can grow and water is scarce.', s: 'Low rainfall is the main reason deserts are dry.' }
-          ]
-        ),
-        S('Human Impact & Protecting Ecosystems',
-          [
-            'Human activities can change ecosystems by cutting forests, polluting water and air, and releasing greenhouse gases.',
-            'A carbon footprint is the total amount of greenhouse gases released by a person, group, or activity.',
-            'Biodiversity is the variety of living things in an ecosystem, and it helps ecosystems stay stable.',
-            'Conservation means protecting habitats, using resources wisely, and reducing pollution to keep ecosystems healthy.'
-          ],
-          [
-            ['Biodiversity', 'The variety of living organisms in an ecosystem.'],
-            ['Conservation', 'Protecting natural resources and habitats for the future.'],
-            ['Pollution', 'Harmful substances released into the environment.'],
-            ['Deforestation', 'The large-scale clearing of forests.']
-          ],
-          [
-            ['Biodiversity', 'more species → more stable ecosystem', String.raw`\text{higher biodiversity} \rightarrow \text{higher ecosystem stability}`, 'Ecosystems with many species can better survive disturbances.']
-          ],
-          [
-            { title: 'Explain Why Biodiversity Matters', prompt: 'Why is a forest with many species more stable than a forest with only one species?', steps: ['Different species have different roles and needs.', 'If one species is harmed, other species can still provide food and services, so the ecosystem keeps working.'], answer: 'Many species make the ecosystem more able to survive changes and disturbances.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'What is deforestation?', c: ['A) Planting trees', 'B) Clearing large areas of forest', 'C) Saving water', 'D) Cleaning rivers'], a: 'B) Clearing large areas of forest', s: 'Deforestation is large-scale forest clearing.' },
-            { d: 'medium', t: 'short_answer', p: 'Name one action people can take to protect ecosystems.', a: 'Reduce pollution, recycle, save energy, or protect habitats.', s: 'Conservation actions reduce human impact on ecosystems.' }
-          ]
-        )
-      ]),
-      C('Human Body Systems Overview (Homeostasis)', [
-        S('Organ Systems & Homeostasis',
-          [
-            'An organ system is a group of organs that work together to carry out a major body function.',
-            'Major systems include the circulatory, respiratory, digestive, nervous, muscular, skeletal, excretory, endocrine, and immune systems.',
-            'Homeostasis is the body’s ability to keep stable internal conditions such as temperature and blood sugar.',
-            'Homeostasis uses feedback loops: a receptor detects a change, a control center decides the response, and an effector carries out the response.'
-          ],
-          [
-            ['Homeostasis', 'The maintenance of stable internal conditions inside the body.'],
-            ['Organ system', 'A group of organs that work together to perform a body function.'],
-            ['Feedback loop', 'A cycle where the body detects a change and responds to correct it.'],
-            ['Receptor', 'A structure that detects a change in the body’s environment.']
-          ],
-          [
-            ['Homeostasis', 'change → receptor → control center → effector → response', String.raw`\text{change} \rightarrow \text{receptor} \rightarrow \text{control} \rightarrow \text{effector} \rightarrow \text{response}`, 'A feedback loop detects a change, decides a response, and corrects it.']
-          ],
-          [
-            { title: 'Trace a Feedback Loop', prompt: 'When you get hot, your body sweats and your skin blood vessels widen. Which loop step is sweating?', steps: ['The receptor detects the temperature rise.', 'The brain is the control center, and sweat glands are the effectors that carry out the response.', 'Sweating is the response carried out by the effector.'], answer: 'The response (effector action)' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'What is homeostasis?', c: ['A) Keeping internal conditions stable', 'B) Growing taller', 'C) Digesting food', 'D) Breathing out'], a: 'A) Keeping internal conditions stable', s: 'Homeostasis is the maintenance of stable internal conditions.' },
-            { d: 'medium', t: 'short_answer', p: 'Why do body systems need to work together?', a: 'They deliver oxygen and nutrients, remove waste, and coordinate responses so cells can keep working properly.', s: 'No system works alone; together they maintain homeostasis.' }
-          ]
-        ),
-        S('The Circulatory, Respiratory & Digestive Systems',
-          [
-            'The circulatory system moves blood, oxygen, nutrients, and wastes around the body using the heart and blood vessels.',
-            'The respiratory system brings oxygen into the body and removes carbon dioxide using the lungs and airways.',
-            'The digestive system breaks food into small nutrient molecules that can be absorbed into the blood.',
-            'These systems work together: the digestive system supplies nutrients, the lungs supply oxygen, and the blood carries both to cells.'
-          ],
-          [
-            ['Artery', 'A blood vessel that carries blood away from the heart.'],
-            ['Vein', 'A blood vessel that carries blood back toward the heart.'],
-            ['Alveolus', 'A tiny air sac in the lungs where gas exchange happens.'],
-            ['Villus', 'A tiny finger-like fold in the small intestine that absorbs nutrients.']
-          ],
-          [
-            ['Gas Exchange', 'lungs take in O₂ · release CO₂', String.raw`\text{lungs: } O_2 \text{ in}, \; CO_2 \text{ out}`, 'The lungs bring in oxygen and remove carbon dioxide.']
-          ],
-          [
-            { title: 'Follow Oxygen Through the Body', prompt: 'Describe the short path of oxygen from the lungs to a muscle cell.', steps: ['Oxygen enters the lungs and crosses into the blood at the alveoli.', 'The blood carries oxygen through arteries and capillaries to the muscle cell.'], answer: 'Lungs → blood → arteries/capillaries → muscle cell' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which organ pumps blood around the body?', c: ['A) Lungs', 'B) Heart', 'C) Stomach', 'D) Kidney'], a: 'B) Heart', s: 'The heart is the pump of the circulatory system.' },
-            { d: 'medium', t: 'short_answer', p: 'Why are the walls of the small intestine folded into villi?', a: 'Villi increase the surface area so more nutrients can be absorbed into the blood.', s: 'Folds give more surface area for absorption.' }
-          ]
+          ['bio-std-crossing-over'],
+          {
+            overview: [
+              'Meiosis creates genetic variation through crossing over, independent assortment, and random fertilization.',
+              'Crossing over exchanges segments between homologous chromosomes, producing recombinant chromatids.',
+              'Errors such as nondisjunction can lead to gametes with abnormal chromosome numbers.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Independent assortment means chromosomes are copied randomly.', reality: 'It means homologous pairs are sorted randomly into gametes.' },
+              { myth: 'Crossing over happens during mitosis.', reality: 'Crossing over happens during meiosis I.' }
+            ],
+            labOrDemo: {
+              title: 'Chromosome Swap Model',
+              time: '15 min',
+              materials: 'Two colors of pipe cleaner chromosomes',
+              steps: [
+                'Build a homologous pair with different colored segments.',
+                'Twist the pair together to form a tetrad.',
+                'Swap matching segments between non-sister chromatids.',
+                'Separate the chromatids to show recombinant products.',
+                'Explain how this creates new allele combinations.'
+              ],
+              takeaway: 'Crossing over produces chromatids with new combinations of alleles.'
+            }
+          }
         )
       ])
     ]

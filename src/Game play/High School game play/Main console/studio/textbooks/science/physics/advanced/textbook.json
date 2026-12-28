@@ -11,8 +11,8 @@
     {
       "id": "unit-1",
       "unitNumber": 1,
-      "title": "Modeling & Mechanics",
-      "summary": "Build models, read motion graphs, analyze forces, and use free-body diagrams at AP rigor.",
+      "title": "Unit 1: Advanced Kinematics, Relative Motion & 2D Vectors",
+      "summary": "Kinematics, vectors, and motion in one and two dimensions at Advanced depth.",
       "chapters": [
         {
           "id": "ch-1",
@@ -49,7 +49,9 @@
                   "definition": "The digits in a measurement that carry real information."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-scaling-laws"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-1-1-percent-difference",
@@ -290,7 +292,8 @@
                 }
               ],
               "figureIds": [
-                "position-time-graph"
+                "position-time-graph",
+                "adv-piecewise-motion"
               ],
               "formulas": [
                 {
@@ -408,7 +411,8 @@
                 }
               ],
               "figureIds": [
-                "velocity-time-graph"
+                "velocity-time-graph",
+                "adv-two-ball-freefall"
               ],
               "formulas": [
                 {
@@ -533,7 +537,9 @@
                   "definition": "The velocity of an object as measured from a moving reference frame."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-vector-subtraction"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-3-1-components",
@@ -739,11 +745,19 @@
               ]
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "unitNumber": 2,
+      "title": "Unit 2: Advanced Dynamics, Circular Motion & Rotational Mechanics",
+      "summary": "Forces, friction, circular motion, torque, and rotational dynamics at Advanced depth.",
+      "chapters": [
         {
           "id": "ch-4",
           "chapterNumber": 4,
-          "title": "Forces, Free-Body Diagrams & Newton's Laws",
+          "title": "Multi-Force Systems, Dedicated FBDs, Friction & Inclined Planes",
           "pageRange": "52–67",
           "sections": [
             {
@@ -776,7 +790,8 @@
                 }
               ],
               "figureIds": [
-                "free-body-incline"
+                "free-body-incline",
+                "adv-two-cable-tension"
               ],
               "formulas": [
                 {
@@ -893,7 +908,9 @@
                   "definition": "The pulling force transmitted through a string or rope."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-pendulum-train"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-4-2-system-acceleration",
@@ -985,7 +1002,7 @@
         {
           "id": "ch-5",
           "chapterNumber": 5,
-          "title": "Friction, Drag, Springs & Inclined Planes",
+          "title": "Coupled Systems, Pulleys & Atwood Machines (Symbolic)",
           "pageRange": "68–83",
           "sections": [
             {
@@ -1018,7 +1035,8 @@
                 }
               ],
               "figureIds": [
-                "free-body-incline"
+                "free-body-incline",
+                "adv-multi-block-train"
               ],
               "formulas": [
                 {
@@ -1228,7 +1246,7 @@
         {
           "id": "ch-6",
           "chapterNumber": 6,
-          "title": "Uniform Circular Motion & Universal Gravitation",
+          "title": "Non-Uniform Circular Motion, Banked Curves & Kepler's Laws",
           "pageRange": "84–99",
           "sections": [
             {
@@ -1261,7 +1279,8 @@
                 }
               ],
               "figureIds": [
-                "circular-motion"
+                "circular-motion",
+                "adv-conical-pendulum"
               ],
               "formulas": [
                 {
@@ -1378,7 +1397,9 @@
                   "definition": "A 24-hour equatorial orbit that keeps a satellite above one point on Earth."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-escape-potential"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-6-2-newton-s-law-of-gravitatio",
@@ -1470,7 +1491,7 @@
         {
           "id": "ch-7",
           "chapterNumber": 7,
-          "title": "Work, Energy & Conservation Laws",
+          "title": "Torque, Static Equilibrium, Rotational Dynamics & Angular Momentum",
           "pageRange": "100–115",
           "sections": [
             {
@@ -1502,7 +1523,9 @@
                   "definition": "The rate at which work is done or energy is transformed."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-variable-fx-graph"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-7-1-work",
@@ -1709,11 +1732,19 @@
               ]
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "unitNumber": 3,
+      "title": "Unit 3: Energy, Momentum & Oscillations",
+      "summary": "Work, energy, momentum, collisions, and simple harmonic motion at Advanced depth.",
+      "chapters": [
         {
           "id": "ch-8",
           "chapterNumber": 8,
-          "title": "Impulse, Linear Momentum & Collisions",
+          "title": "Work-Energy Theorem, Variable Forces, Springs & Conservative Systems",
           "pageRange": "116–131",
           "sections": [
             {
@@ -1746,7 +1777,8 @@
                 }
               ],
               "figureIds": [
-                "momentum-collision"
+                "momentum-collision",
+                "adv-center-of-mass"
               ],
               "formulas": [
                 {
@@ -1953,19 +1985,11 @@
               ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "unit-2",
-      "unitNumber": 2,
-      "title": "Rotation & Fluids",
-      "summary": "Analyze torque, rotational motion, angular momentum, and fluid behavior at AP depth.",
-      "chapters": [
+        },
         {
           "id": "ch-9",
           "chapterNumber": 9,
-          "title": "Torque, Statics & Rotational Equilibrium",
+          "title": "Impulse, Center of Mass, 1D/2D Elastic & Inelastic Collisions",
           "pageRange": "132–147",
           "sections": [
             {
@@ -2115,7 +2139,9 @@
                   "definition": "The perpendicular push from a surface."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-ladder-equilibrium"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-9-2-equilibrium-conditions",
@@ -2208,7 +2234,7 @@
         {
           "id": "ch-10",
           "chapterNumber": 10,
-          "title": "Rotational Kinematics & Rotational Dynamics",
+          "title": "Simple Harmonic Motion (Springs, Pendulums & Damping)",
           "pageRange": "148–163",
           "sections": [
             {
@@ -2445,11 +2471,19 @@
               ]
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "unitNumber": 4,
+      "title": "Unit 4: Fluids & Thermodynamics",
+      "summary": "Fluid statics and dynamics, kinetic theory, ideal gas, and thermodynamics at Advanced depth.",
+      "chapters": [
         {
           "id": "ch-11",
           "chapterNumber": 11,
-          "title": "Energy & Momentum of Rotating Systems",
+          "title": "Fluid Statics (Density, Pressure, Pascal's Principle & Buoyancy)",
           "pageRange": "164–179",
           "sections": [
             {
@@ -2692,7 +2726,7 @@
         {
           "id": "ch-12",
           "chapterNumber": 12,
-          "title": "Fluids (Density, Pressure, Buoyancy & Flow)",
+          "title": "Fluid Dynamics (Continuity & Bernoulli's Principle)",
           "pageRange": "180–195",
           "sections": [
             {
@@ -2724,7 +2758,9 @@
                   "definition": "Pressure measured above atmospheric pressure."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-hydraulic-lift"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-12-1-density",
@@ -2840,7 +2876,9 @@
                   "definition": "The volume of fluid passing a point each second, Q = Av."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-torricelli-tank"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-12-2-volume-flow-rate",
@@ -2928,19 +2966,11 @@
               ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "unit-3",
-      "unitNumber": 3,
-      "title": "Thermal, Waves & Fields",
-      "summary": "Apply energy and wave models to heat, oscillations, optics, electric fields, circuits, and modern physics.",
-      "chapters": [
+        },
         {
           "id": "ch-13",
           "chapterNumber": 13,
-          "title": "Thermal Physics & Laws of Thermodynamics",
+          "title": "Kinetic Theory, Ideal Gas Law, PV Diagrams & Heat Engines",
           "pageRange": "196–211",
           "sections": [
             {
@@ -3176,11 +3206,19 @@
               ]
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "unitNumber": 5,
+      "title": "Unit 5: Mechanical Waves, Sound & Wave Optics",
+      "summary": "Mechanical waves, sound, resonance, geometric and wave optics at Advanced depth.",
+      "chapters": [
         {
           "id": "ch-14",
           "chapterNumber": 14,
-          "title": "Simple Harmonic Motion & Oscillations",
+          "title": "Standing Waves, Resonance, Beats & Quantitative Doppler Effect",
           "pageRange": "212–227",
           "sections": [
             {
@@ -3212,7 +3250,9 @@
                   "definition": "The position where net force is zero."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-shm-kinematics"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-14-1-hooke-s-law",
@@ -3420,7 +3460,7 @@
         {
           "id": "ch-15",
           "chapterNumber": 15,
-          "title": "Mechanical Waves, Sound & Optics",
+          "title": "Geometric Optics (Snell's Law, TIR & Multi-Lens/Mirror Systems)",
           "pageRange": "228–243",
           "sections": [
             {
@@ -3453,7 +3493,8 @@
                 }
               ],
               "figureIds": [
-                "transverse-wave"
+                "transverse-wave",
+                "adv-pipe-harmonics"
               ],
               "formulas": [
                 {
@@ -3664,7 +3705,7 @@
         {
           "id": "ch-16",
           "chapterNumber": 16,
-          "title": "Electrostatics, Electric Fields & Potential",
+          "title": "Wave Optics (Double-Slit Interference, Thin Films & Diffraction Gratings)",
           "pageRange": "244–259",
           "sections": [
             {
@@ -3812,7 +3853,9 @@
                   "definition": "The SI unit of capacitance; one coulomb per volt."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-thin-film"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-16-2-point-charge-potential",
@@ -3900,11 +3943,19 @@
               ]
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "unitNumber": 6,
+      "title": "Unit 6: Electromagnetism, Circuits & Modern Physics",
+      "summary": "Electrostatics, circuits, magnetism, induction, relativity, and modern physics at Advanced depth.",
+      "chapters": [
         {
           "id": "ch-17",
           "chapterNumber": 17,
-          "title": "DC Circuits & Kirchhoff's Rules",
+          "title": "Electrostatics, Electric Fields, Gauss (Conceptual) & Capacitors",
           "pageRange": "260–275",
           "sections": [
             {
@@ -4054,7 +4105,9 @@
                   "definition": "The RC time in seconds that sets how fast a capacitor charges or discharges."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-rc-charging"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-17-2-junction-rule",
@@ -4146,7 +4199,7 @@
         {
           "id": "ch-18",
           "chapterNumber": 18,
-          "title": "Magnetism, Induction & Modern/Quantum Physics",
+          "title": "Compound Circuits, Simultaneous Kirchhoff's Loops & RC Circuits (Intro)",
           "pageRange": "276–291",
           "sections": [
             {
@@ -4179,7 +4232,8 @@
                 }
               ],
               "figureIds": [
-                "electromagnetic-induction"
+                "electromagnetic-induction",
+                "adv-motional-emf"
               ],
               "formulas": [
                 {
@@ -4297,7 +4351,8 @@
                 }
               ],
               "figureIds": [
-                "half-life-decay"
+                "half-life-decay",
+                "adv-binding-energy"
               ],
               "formulas": [
                 {
@@ -4377,6 +4432,958 @@
                 },
                 {
                   "id": "pp-phys-advanced-18-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does raising light intensity not increase photoelectron energy, only count?",
+                  "answer": "Intensity adds more photons of the same energy; each electron still absorbs one photon of energy hf.",
+                  "solution": "Photon energy depends on frequency, not brightness."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-19",
+          "chapterNumber": 19,
+          "title": "Magnetic Forces, Faraday/Lenz Induction, Special Relativity & Nuclear Physics",
+          "pageRange": "292–355",
+          "sections": [
+            {
+              "id": "sec-19-1",
+              "sectionNumber": "19.1",
+              "title": "Magnetism, Magnetic Forces & Induction",
+              "pages": "292–299",
+              "keyFacts": [
+                "A magnetic field surrounds magnets and moving charges and is measured in teslas.",
+                "The magnetic force on a moving charge is qvB sin θ and acts perpendicular to both velocity and field.",
+                "Magnetic flux is B A cos θ, the amount of field passing through a loop area.",
+                "Faraday's law says a changing magnetic flux induces an EMF, and Lenz's law says the induced current opposes the change."
+              ],
+              "vocab": [
+                {
+                  "term": "Magnetic field",
+                  "definition": "The region where magnetic forces act on moving charges and magnets, measured in teslas."
+                },
+                {
+                  "term": "Magnetic flux",
+                  "definition": "The product of field and perpendicular loop area, BA cos θ."
+                },
+                {
+                  "term": "Electromagnetic induction",
+                  "definition": "Creating a voltage by changing magnetic flux through a circuit."
+                },
+                {
+                  "term": "Lenz's law",
+                  "definition": "The induced current direction opposes the change in flux that caused it."
+                }
+              ],
+              "figureIds": [
+                "electromagnetic-induction"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-19-1-magnetic-force-on-a-charge",
+                  "name": "Magnetic Force on a Charge",
+                  "equation": "F = q v B sin θ",
+                  "latex": "F = q v B \\sin\\theta",
+                  "variables": "F = force (N), q = charge (C), v = speed (m/s), B = field (T), θ = angle between v and B"
+                },
+                {
+                  "id": "form-phys-19-1-magnetic-flux",
+                  "name": "Magnetic Flux",
+                  "equation": "Φ = B A cos θ",
+                  "latex": "\\Phi = B A \\cos\\theta",
+                  "variables": "Φ = flux (Wb), B = field (T), A = loop area (m²), θ = angle between field and area normal"
+                },
+                {
+                  "id": "form-phys-19-1-faraday-s-law",
+                  "name": "Faraday's Law",
+                  "equation": "EMF = N ΔΦ ÷ Δt",
+                  "latex": "\\text{EMF} = N \\dfrac{\\Delta \\Phi}{\\Delta t}",
+                  "variables": "EMF = induced voltage (V), N = coil turns, ΔΦ = flux change (Wb), Δt = time (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-advanced-19-1-1",
+                  "title": "Force on a Moving Proton",
+                  "prompt": "A proton moves at 2.0 × 10⁶ m/s perpendicular to a 0.50 T magnetic field. Find the magnetic force on it (q = 1.6 × 10⁻¹⁹ C).",
+                  "steps": [
+                    "Use F = qvB sin 90°.",
+                    "F = (1.6 × 10⁻¹⁹)(2.0 × 10⁶)(0.50) = 1.6 × 10⁻¹³ N."
+                  ],
+                  "answer": "1.6 × 10⁻¹³ N"
+                },
+                {
+                  "id": "ex-phys-advanced-19-1-2",
+                  "title": "Induced EMF in a Coil",
+                  "prompt": "A 100-turn coil experiences a flux change of 0.020 Wb in 0.10 s. Find the average induced EMF.",
+                  "steps": [
+                    "Use EMF = N ΔΦ ÷ Δt.",
+                    "EMF = 100 × 0.020 ÷ 0.10 = 20 V."
+                  ],
+                  "answer": "20 V"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-advanced-19-1-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What causes an induced current in a loop?",
+                  "choices": [
+                    "A) Constant magnetic flux",
+                    "B) Changing magnetic flux",
+                    "C) Zero field",
+                    "D) High mass"
+                  ],
+                  "answer": "B) Changing magnetic flux",
+                  "solution": "Faraday's law needs a change in flux over time."
+                },
+                {
+                  "id": "pp-phys-advanced-19-1-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A 50-turn coil has a flux change of 0.010 Wb in 0.25 s. Find the induced EMF.",
+                  "answer": "2.0 V",
+                  "solution": "EMF = NΔΦ ÷ Δt = 50 × 0.010 ÷ 0.25 = 2.0 V."
+                },
+                {
+                  "id": "pp-phys-advanced-19-1-3",
+                  "difficulty": "hard",
+                  "type": "frq",
+                  "prompt": "FRQ — Experimental Design: Describe how to induce a larger EMF by moving a bar magnet in and out of a coil.",
+                  "answer": "Move the magnet faster (increase ΔΦ ÷ Δt), use more coil turns N, and use a stronger magnet or larger coil area to increase flux change; measure voltage with a voltmeter for each change.",
+                  "solution": "Faraday's law shows EMF grows with turns and rate of flux change."
+                },
+                {
+                  "id": "pp-phys-advanced-19-1-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does a magnet moving through a coil feel a resisting force?",
+                  "answer": "The induced current creates a magnetic field that opposes the motion by Lenz's law.",
+                  "solution": "The induced effect always opposes the change that produced it."
+                }
+              ]
+            },
+            {
+              "id": "sec-19-2",
+              "sectionNumber": "19.2",
+              "title": "Quantum Physics, Atomic Models & Nuclear Physics",
+              "pages": "300–307",
+              "keyFacts": [
+                "Light comes in photon packets with energy E = hf, where h is Planck's constant.",
+                "The photoelectric effect happens only when photon energy exceeds a threshold frequency.",
+                "Electrons in atoms occupy quantized energy levels and emit or absorb photons when they change levels.",
+                "Radioactive decay follows a half-life, and mass converts to energy according to E = mc²."
+              ],
+              "vocab": [
+                {
+                  "term": "Photon",
+                  "definition": "A quantum packet of electromagnetic energy with E = hf."
+                },
+                {
+                  "term": "Photoelectric effect",
+                  "definition": "Emission of electrons from a metal when light of high enough frequency strikes it."
+                },
+                {
+                  "term": "Quantized energy level",
+                  "definition": "A discrete allowed energy that an electron can have in an atom."
+                },
+                {
+                  "term": "Half-life",
+                  "definition": "The time for half of a radioactive sample to decay."
+                }
+              ],
+              "figureIds": [
+                "half-life-decay"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-19-2-photon-energy",
+                  "name": "Photon Energy",
+                  "equation": "E = h f",
+                  "latex": "E = h f",
+                  "variables": "E = photon energy (J), h = 6.63 × 10⁻³⁴ J·s, f = frequency (Hz)"
+                },
+                {
+                  "id": "form-phys-19-2-mass-energy-equivalence",
+                  "name": "Mass–Energy Equivalence",
+                  "equation": "E = m c²",
+                  "latex": "E = m c^2",
+                  "variables": "E = energy (J), m = mass (kg), c = 3 × 10⁸ m/s"
+                },
+                {
+                  "id": "form-phys-19-2-radioactive-decay",
+                  "name": "Radioactive Decay",
+                  "equation": "N = N₀ (½)^(t ÷ T½)",
+                  "latex": "N = N_0 \\left(\\tfrac{1}{2}\\right)^{t/T_{1/2}}",
+                  "variables": "N = remaining nuclei, N₀ = initial nuclei, t = time, T½ = half-life"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-advanced-19-2-1",
+                  "title": "Energy of a Photon",
+                  "prompt": "Find the energy of a photon with frequency 6.0 × 10¹⁴ Hz.",
+                  "steps": [
+                    "Use E = hf.",
+                    "E = (6.63 × 10⁻³⁴)(6.0 × 10¹⁴) ≈ 3.98 × 10⁻¹⁹ J."
+                  ],
+                  "answer": "≈ 3.98 × 10⁻¹⁹ J"
+                },
+                {
+                  "id": "ex-phys-advanced-19-2-2",
+                  "title": "Fraction After Three Half-Lives",
+                  "prompt": "A sample has a half-life of 5 years. What fraction remains after 15 years?",
+                  "steps": [
+                    "15 years is 15 ÷ 5 = 3 half-lives.",
+                    "Remaining fraction = (1/2)³ = 1/8."
+                  ],
+                  "answer": "1/8 remains"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-advanced-19-2-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does the photoelectric effect prove about light?",
+                  "choices": [
+                    "A) It is always a continuous wave",
+                    "B) It delivers energy in photons",
+                    "C) It has no energy",
+                    "D) It cannot eject electrons"
+                  ],
+                  "answer": "B) It delivers energy in photons",
+                  "solution": "Electrons absorb single photon packets of energy hf."
+                },
+                {
+                  "id": "pp-phys-advanced-19-2-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A photon has frequency 5.0 × 10¹⁴ Hz. Find its energy.",
+                  "answer": "About 3.32 × 10⁻¹⁹ J",
+                  "solution": "E = hf = (6.63 × 10⁻³⁴)(5.0 × 10¹⁴) ≈ 3.32 × 10⁻¹⁹ J."
+                },
+                {
+                  "id": "pp-phys-advanced-19-2-3",
+                  "difficulty": "hard",
+                  "type": "frq",
+                  "prompt": "FRQ — Qualitative/Quantitative Translation: Sketch and explain a graph of maximum photoelectron kinetic energy versus light frequency for a metal.",
+                  "answer": "The graph is a straight line with slope h and horizontal axis intercept at the threshold frequency f₀; below f₀ no electrons are emitted, and the vertical-axis intercept relates to the work function.",
+                  "solution": "Einstein's photoelectric equation gives KE = hf − work function."
+                },
+                {
+                  "id": "pp-phys-advanced-19-2-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does raising light intensity not increase photoelectron energy, only count?",
+                  "answer": "Intensity adds more photons of the same energy; each electron still absorbs one photon of energy hf.",
+                  "solution": "Photon energy depends on frequency, not brightness."
+                }
+              ]
+            },
+            {
+              "id": "sec-19-3",
+              "sectionNumber": "19.3",
+              "title": "Magnetism, Magnetic Forces & Induction",
+              "pages": "308–315",
+              "keyFacts": [
+                "A magnetic field surrounds magnets and moving charges and is measured in teslas.",
+                "The magnetic force on a moving charge is qvB sin θ and acts perpendicular to both velocity and field.",
+                "Magnetic flux is B A cos θ, the amount of field passing through a loop area.",
+                "Faraday's law says a changing magnetic flux induces an EMF, and Lenz's law says the induced current opposes the change."
+              ],
+              "vocab": [
+                {
+                  "term": "Magnetic field",
+                  "definition": "The region where magnetic forces act on moving charges and magnets, measured in teslas."
+                },
+                {
+                  "term": "Magnetic flux",
+                  "definition": "The product of field and perpendicular loop area, BA cos θ."
+                },
+                {
+                  "term": "Electromagnetic induction",
+                  "definition": "Creating a voltage by changing magnetic flux through a circuit."
+                },
+                {
+                  "term": "Lenz's law",
+                  "definition": "The induced current direction opposes the change in flux that caused it."
+                }
+              ],
+              "figureIds": [
+                "electromagnetic-induction"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-19-3-magnetic-force-on-a-charge",
+                  "name": "Magnetic Force on a Charge",
+                  "equation": "F = q v B sin θ",
+                  "latex": "F = q v B \\sin\\theta",
+                  "variables": "F = force (N), q = charge (C), v = speed (m/s), B = field (T), θ = angle between v and B"
+                },
+                {
+                  "id": "form-phys-19-3-magnetic-flux",
+                  "name": "Magnetic Flux",
+                  "equation": "Φ = B A cos θ",
+                  "latex": "\\Phi = B A \\cos\\theta",
+                  "variables": "Φ = flux (Wb), B = field (T), A = loop area (m²), θ = angle between field and area normal"
+                },
+                {
+                  "id": "form-phys-19-3-faraday-s-law",
+                  "name": "Faraday's Law",
+                  "equation": "EMF = N ΔΦ ÷ Δt",
+                  "latex": "\\text{EMF} = N \\dfrac{\\Delta \\Phi}{\\Delta t}",
+                  "variables": "EMF = induced voltage (V), N = coil turns, ΔΦ = flux change (Wb), Δt = time (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-advanced-19-3-1",
+                  "title": "Force on a Moving Proton",
+                  "prompt": "A proton moves at 2.0 × 10⁶ m/s perpendicular to a 0.50 T magnetic field. Find the magnetic force on it (q = 1.6 × 10⁻¹⁹ C).",
+                  "steps": [
+                    "Use F = qvB sin 90°.",
+                    "F = (1.6 × 10⁻¹⁹)(2.0 × 10⁶)(0.50) = 1.6 × 10⁻¹³ N."
+                  ],
+                  "answer": "1.6 × 10⁻¹³ N"
+                },
+                {
+                  "id": "ex-phys-advanced-19-3-2",
+                  "title": "Induced EMF in a Coil",
+                  "prompt": "A 100-turn coil experiences a flux change of 0.020 Wb in 0.10 s. Find the average induced EMF.",
+                  "steps": [
+                    "Use EMF = N ΔΦ ÷ Δt.",
+                    "EMF = 100 × 0.020 ÷ 0.10 = 20 V."
+                  ],
+                  "answer": "20 V"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-advanced-19-3-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What causes an induced current in a loop?",
+                  "choices": [
+                    "A) Constant magnetic flux",
+                    "B) Changing magnetic flux",
+                    "C) Zero field",
+                    "D) High mass"
+                  ],
+                  "answer": "B) Changing magnetic flux",
+                  "solution": "Faraday's law needs a change in flux over time."
+                },
+                {
+                  "id": "pp-phys-advanced-19-3-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A 50-turn coil has a flux change of 0.010 Wb in 0.25 s. Find the induced EMF.",
+                  "answer": "2.0 V",
+                  "solution": "EMF = NΔΦ ÷ Δt = 50 × 0.010 ÷ 0.25 = 2.0 V."
+                },
+                {
+                  "id": "pp-phys-advanced-19-3-3",
+                  "difficulty": "hard",
+                  "type": "frq",
+                  "prompt": "FRQ — Experimental Design: Describe how to induce a larger EMF by moving a bar magnet in and out of a coil.",
+                  "answer": "Move the magnet faster (increase ΔΦ ÷ Δt), use more coil turns N, and use a stronger magnet or larger coil area to increase flux change; measure voltage with a voltmeter for each change.",
+                  "solution": "Faraday's law shows EMF grows with turns and rate of flux change."
+                },
+                {
+                  "id": "pp-phys-advanced-19-3-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does a magnet moving through a coil feel a resisting force?",
+                  "answer": "The induced current creates a magnetic field that opposes the motion by Lenz's law.",
+                  "solution": "The induced effect always opposes the change that produced it."
+                }
+              ]
+            },
+            {
+              "id": "sec-19-4",
+              "sectionNumber": "19.4",
+              "title": "Quantum Physics, Atomic Models & Nuclear Physics",
+              "pages": "316–323",
+              "keyFacts": [
+                "Light comes in photon packets with energy E = hf, where h is Planck's constant.",
+                "The photoelectric effect happens only when photon energy exceeds a threshold frequency.",
+                "Electrons in atoms occupy quantized energy levels and emit or absorb photons when they change levels.",
+                "Radioactive decay follows a half-life, and mass converts to energy according to E = mc²."
+              ],
+              "vocab": [
+                {
+                  "term": "Photon",
+                  "definition": "A quantum packet of electromagnetic energy with E = hf."
+                },
+                {
+                  "term": "Photoelectric effect",
+                  "definition": "Emission of electrons from a metal when light of high enough frequency strikes it."
+                },
+                {
+                  "term": "Quantized energy level",
+                  "definition": "A discrete allowed energy that an electron can have in an atom."
+                },
+                {
+                  "term": "Half-life",
+                  "definition": "The time for half of a radioactive sample to decay."
+                }
+              ],
+              "figureIds": [
+                "half-life-decay"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-19-4-photon-energy",
+                  "name": "Photon Energy",
+                  "equation": "E = h f",
+                  "latex": "E = h f",
+                  "variables": "E = photon energy (J), h = 6.63 × 10⁻³⁴ J·s, f = frequency (Hz)"
+                },
+                {
+                  "id": "form-phys-19-4-mass-energy-equivalence",
+                  "name": "Mass–Energy Equivalence",
+                  "equation": "E = m c²",
+                  "latex": "E = m c^2",
+                  "variables": "E = energy (J), m = mass (kg), c = 3 × 10⁸ m/s"
+                },
+                {
+                  "id": "form-phys-19-4-radioactive-decay",
+                  "name": "Radioactive Decay",
+                  "equation": "N = N₀ (½)^(t ÷ T½)",
+                  "latex": "N = N_0 \\left(\\tfrac{1}{2}\\right)^{t/T_{1/2}}",
+                  "variables": "N = remaining nuclei, N₀ = initial nuclei, t = time, T½ = half-life"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-advanced-19-4-1",
+                  "title": "Energy of a Photon",
+                  "prompt": "Find the energy of a photon with frequency 6.0 × 10¹⁴ Hz.",
+                  "steps": [
+                    "Use E = hf.",
+                    "E = (6.63 × 10⁻³⁴)(6.0 × 10¹⁴) ≈ 3.98 × 10⁻¹⁹ J."
+                  ],
+                  "answer": "≈ 3.98 × 10⁻¹⁹ J"
+                },
+                {
+                  "id": "ex-phys-advanced-19-4-2",
+                  "title": "Fraction After Three Half-Lives",
+                  "prompt": "A sample has a half-life of 5 years. What fraction remains after 15 years?",
+                  "steps": [
+                    "15 years is 15 ÷ 5 = 3 half-lives.",
+                    "Remaining fraction = (1/2)³ = 1/8."
+                  ],
+                  "answer": "1/8 remains"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-advanced-19-4-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does the photoelectric effect prove about light?",
+                  "choices": [
+                    "A) It is always a continuous wave",
+                    "B) It delivers energy in photons",
+                    "C) It has no energy",
+                    "D) It cannot eject electrons"
+                  ],
+                  "answer": "B) It delivers energy in photons",
+                  "solution": "Electrons absorb single photon packets of energy hf."
+                },
+                {
+                  "id": "pp-phys-advanced-19-4-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A photon has frequency 5.0 × 10¹⁴ Hz. Find its energy.",
+                  "answer": "About 3.32 × 10⁻¹⁹ J",
+                  "solution": "E = hf = (6.63 × 10⁻³⁴)(5.0 × 10¹⁴) ≈ 3.32 × 10⁻¹⁹ J."
+                },
+                {
+                  "id": "pp-phys-advanced-19-4-3",
+                  "difficulty": "hard",
+                  "type": "frq",
+                  "prompt": "FRQ — Qualitative/Quantitative Translation: Sketch and explain a graph of maximum photoelectron kinetic energy versus light frequency for a metal.",
+                  "answer": "The graph is a straight line with slope h and horizontal axis intercept at the threshold frequency f₀; below f₀ no electrons are emitted, and the vertical-axis intercept relates to the work function.",
+                  "solution": "Einstein's photoelectric equation gives KE = hf − work function."
+                },
+                {
+                  "id": "pp-phys-advanced-19-4-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does raising light intensity not increase photoelectron energy, only count?",
+                  "answer": "Intensity adds more photons of the same energy; each electron still absorbs one photon of energy hf.",
+                  "solution": "Photon energy depends on frequency, not brightness."
+                }
+              ]
+            },
+            {
+              "id": "sec-19-5",
+              "sectionNumber": "19.5",
+              "title": "Magnetism, Magnetic Forces & Induction",
+              "pages": "324–331",
+              "keyFacts": [
+                "A magnetic field surrounds magnets and moving charges and is measured in teslas.",
+                "The magnetic force on a moving charge is qvB sin θ and acts perpendicular to both velocity and field.",
+                "Magnetic flux is B A cos θ, the amount of field passing through a loop area.",
+                "Faraday's law says a changing magnetic flux induces an EMF, and Lenz's law says the induced current opposes the change."
+              ],
+              "vocab": [
+                {
+                  "term": "Magnetic field",
+                  "definition": "The region where magnetic forces act on moving charges and magnets, measured in teslas."
+                },
+                {
+                  "term": "Magnetic flux",
+                  "definition": "The product of field and perpendicular loop area, BA cos θ."
+                },
+                {
+                  "term": "Electromagnetic induction",
+                  "definition": "Creating a voltage by changing magnetic flux through a circuit."
+                },
+                {
+                  "term": "Lenz's law",
+                  "definition": "The induced current direction opposes the change in flux that caused it."
+                }
+              ],
+              "figureIds": [
+                "electromagnetic-induction"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-19-5-magnetic-force-on-a-charge",
+                  "name": "Magnetic Force on a Charge",
+                  "equation": "F = q v B sin θ",
+                  "latex": "F = q v B \\sin\\theta",
+                  "variables": "F = force (N), q = charge (C), v = speed (m/s), B = field (T), θ = angle between v and B"
+                },
+                {
+                  "id": "form-phys-19-5-magnetic-flux",
+                  "name": "Magnetic Flux",
+                  "equation": "Φ = B A cos θ",
+                  "latex": "\\Phi = B A \\cos\\theta",
+                  "variables": "Φ = flux (Wb), B = field (T), A = loop area (m²), θ = angle between field and area normal"
+                },
+                {
+                  "id": "form-phys-19-5-faraday-s-law",
+                  "name": "Faraday's Law",
+                  "equation": "EMF = N ΔΦ ÷ Δt",
+                  "latex": "\\text{EMF} = N \\dfrac{\\Delta \\Phi}{\\Delta t}",
+                  "variables": "EMF = induced voltage (V), N = coil turns, ΔΦ = flux change (Wb), Δt = time (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-advanced-19-5-1",
+                  "title": "Force on a Moving Proton",
+                  "prompt": "A proton moves at 2.0 × 10⁶ m/s perpendicular to a 0.50 T magnetic field. Find the magnetic force on it (q = 1.6 × 10⁻¹⁹ C).",
+                  "steps": [
+                    "Use F = qvB sin 90°.",
+                    "F = (1.6 × 10⁻¹⁹)(2.0 × 10⁶)(0.50) = 1.6 × 10⁻¹³ N."
+                  ],
+                  "answer": "1.6 × 10⁻¹³ N"
+                },
+                {
+                  "id": "ex-phys-advanced-19-5-2",
+                  "title": "Induced EMF in a Coil",
+                  "prompt": "A 100-turn coil experiences a flux change of 0.020 Wb in 0.10 s. Find the average induced EMF.",
+                  "steps": [
+                    "Use EMF = N ΔΦ ÷ Δt.",
+                    "EMF = 100 × 0.020 ÷ 0.10 = 20 V."
+                  ],
+                  "answer": "20 V"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-advanced-19-5-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What causes an induced current in a loop?",
+                  "choices": [
+                    "A) Constant magnetic flux",
+                    "B) Changing magnetic flux",
+                    "C) Zero field",
+                    "D) High mass"
+                  ],
+                  "answer": "B) Changing magnetic flux",
+                  "solution": "Faraday's law needs a change in flux over time."
+                },
+                {
+                  "id": "pp-phys-advanced-19-5-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A 50-turn coil has a flux change of 0.010 Wb in 0.25 s. Find the induced EMF.",
+                  "answer": "2.0 V",
+                  "solution": "EMF = NΔΦ ÷ Δt = 50 × 0.010 ÷ 0.25 = 2.0 V."
+                },
+                {
+                  "id": "pp-phys-advanced-19-5-3",
+                  "difficulty": "hard",
+                  "type": "frq",
+                  "prompt": "FRQ — Experimental Design: Describe how to induce a larger EMF by moving a bar magnet in and out of a coil.",
+                  "answer": "Move the magnet faster (increase ΔΦ ÷ Δt), use more coil turns N, and use a stronger magnet or larger coil area to increase flux change; measure voltage with a voltmeter for each change.",
+                  "solution": "Faraday's law shows EMF grows with turns and rate of flux change."
+                },
+                {
+                  "id": "pp-phys-advanced-19-5-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does a magnet moving through a coil feel a resisting force?",
+                  "answer": "The induced current creates a magnetic field that opposes the motion by Lenz's law.",
+                  "solution": "The induced effect always opposes the change that produced it."
+                }
+              ]
+            },
+            {
+              "id": "sec-19-6",
+              "sectionNumber": "19.6",
+              "title": "Quantum Physics, Atomic Models & Nuclear Physics",
+              "pages": "332–339",
+              "keyFacts": [
+                "Light comes in photon packets with energy E = hf, where h is Planck's constant.",
+                "The photoelectric effect happens only when photon energy exceeds a threshold frequency.",
+                "Electrons in atoms occupy quantized energy levels and emit or absorb photons when they change levels.",
+                "Radioactive decay follows a half-life, and mass converts to energy according to E = mc²."
+              ],
+              "vocab": [
+                {
+                  "term": "Photon",
+                  "definition": "A quantum packet of electromagnetic energy with E = hf."
+                },
+                {
+                  "term": "Photoelectric effect",
+                  "definition": "Emission of electrons from a metal when light of high enough frequency strikes it."
+                },
+                {
+                  "term": "Quantized energy level",
+                  "definition": "A discrete allowed energy that an electron can have in an atom."
+                },
+                {
+                  "term": "Half-life",
+                  "definition": "The time for half of a radioactive sample to decay."
+                }
+              ],
+              "figureIds": [
+                "half-life-decay"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-19-6-photon-energy",
+                  "name": "Photon Energy",
+                  "equation": "E = h f",
+                  "latex": "E = h f",
+                  "variables": "E = photon energy (J), h = 6.63 × 10⁻³⁴ J·s, f = frequency (Hz)"
+                },
+                {
+                  "id": "form-phys-19-6-mass-energy-equivalence",
+                  "name": "Mass–Energy Equivalence",
+                  "equation": "E = m c²",
+                  "latex": "E = m c^2",
+                  "variables": "E = energy (J), m = mass (kg), c = 3 × 10⁸ m/s"
+                },
+                {
+                  "id": "form-phys-19-6-radioactive-decay",
+                  "name": "Radioactive Decay",
+                  "equation": "N = N₀ (½)^(t ÷ T½)",
+                  "latex": "N = N_0 \\left(\\tfrac{1}{2}\\right)^{t/T_{1/2}}",
+                  "variables": "N = remaining nuclei, N₀ = initial nuclei, t = time, T½ = half-life"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-advanced-19-6-1",
+                  "title": "Energy of a Photon",
+                  "prompt": "Find the energy of a photon with frequency 6.0 × 10¹⁴ Hz.",
+                  "steps": [
+                    "Use E = hf.",
+                    "E = (6.63 × 10⁻³⁴)(6.0 × 10¹⁴) ≈ 3.98 × 10⁻¹⁹ J."
+                  ],
+                  "answer": "≈ 3.98 × 10⁻¹⁹ J"
+                },
+                {
+                  "id": "ex-phys-advanced-19-6-2",
+                  "title": "Fraction After Three Half-Lives",
+                  "prompt": "A sample has a half-life of 5 years. What fraction remains after 15 years?",
+                  "steps": [
+                    "15 years is 15 ÷ 5 = 3 half-lives.",
+                    "Remaining fraction = (1/2)³ = 1/8."
+                  ],
+                  "answer": "1/8 remains"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-advanced-19-6-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does the photoelectric effect prove about light?",
+                  "choices": [
+                    "A) It is always a continuous wave",
+                    "B) It delivers energy in photons",
+                    "C) It has no energy",
+                    "D) It cannot eject electrons"
+                  ],
+                  "answer": "B) It delivers energy in photons",
+                  "solution": "Electrons absorb single photon packets of energy hf."
+                },
+                {
+                  "id": "pp-phys-advanced-19-6-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A photon has frequency 5.0 × 10¹⁴ Hz. Find its energy.",
+                  "answer": "About 3.32 × 10⁻¹⁹ J",
+                  "solution": "E = hf = (6.63 × 10⁻³⁴)(5.0 × 10¹⁴) ≈ 3.32 × 10⁻¹⁹ J."
+                },
+                {
+                  "id": "pp-phys-advanced-19-6-3",
+                  "difficulty": "hard",
+                  "type": "frq",
+                  "prompt": "FRQ — Qualitative/Quantitative Translation: Sketch and explain a graph of maximum photoelectron kinetic energy versus light frequency for a metal.",
+                  "answer": "The graph is a straight line with slope h and horizontal axis intercept at the threshold frequency f₀; below f₀ no electrons are emitted, and the vertical-axis intercept relates to the work function.",
+                  "solution": "Einstein's photoelectric equation gives KE = hf − work function."
+                },
+                {
+                  "id": "pp-phys-advanced-19-6-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does raising light intensity not increase photoelectron energy, only count?",
+                  "answer": "Intensity adds more photons of the same energy; each electron still absorbs one photon of energy hf.",
+                  "solution": "Photon energy depends on frequency, not brightness."
+                }
+              ]
+            },
+            {
+              "id": "sec-19-7",
+              "sectionNumber": "19.7",
+              "title": "Magnetism, Magnetic Forces & Induction",
+              "pages": "340–347",
+              "keyFacts": [
+                "A magnetic field surrounds magnets and moving charges and is measured in teslas.",
+                "The magnetic force on a moving charge is qvB sin θ and acts perpendicular to both velocity and field.",
+                "Magnetic flux is B A cos θ, the amount of field passing through a loop area.",
+                "Faraday's law says a changing magnetic flux induces an EMF, and Lenz's law says the induced current opposes the change."
+              ],
+              "vocab": [
+                {
+                  "term": "Magnetic field",
+                  "definition": "The region where magnetic forces act on moving charges and magnets, measured in teslas."
+                },
+                {
+                  "term": "Magnetic flux",
+                  "definition": "The product of field and perpendicular loop area, BA cos θ."
+                },
+                {
+                  "term": "Electromagnetic induction",
+                  "definition": "Creating a voltage by changing magnetic flux through a circuit."
+                },
+                {
+                  "term": "Lenz's law",
+                  "definition": "The induced current direction opposes the change in flux that caused it."
+                }
+              ],
+              "figureIds": [
+                "electromagnetic-induction"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-19-7-magnetic-force-on-a-charge",
+                  "name": "Magnetic Force on a Charge",
+                  "equation": "F = q v B sin θ",
+                  "latex": "F = q v B \\sin\\theta",
+                  "variables": "F = force (N), q = charge (C), v = speed (m/s), B = field (T), θ = angle between v and B"
+                },
+                {
+                  "id": "form-phys-19-7-magnetic-flux",
+                  "name": "Magnetic Flux",
+                  "equation": "Φ = B A cos θ",
+                  "latex": "\\Phi = B A \\cos\\theta",
+                  "variables": "Φ = flux (Wb), B = field (T), A = loop area (m²), θ = angle between field and area normal"
+                },
+                {
+                  "id": "form-phys-19-7-faraday-s-law",
+                  "name": "Faraday's Law",
+                  "equation": "EMF = N ΔΦ ÷ Δt",
+                  "latex": "\\text{EMF} = N \\dfrac{\\Delta \\Phi}{\\Delta t}",
+                  "variables": "EMF = induced voltage (V), N = coil turns, ΔΦ = flux change (Wb), Δt = time (s)"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-advanced-19-7-1",
+                  "title": "Force on a Moving Proton",
+                  "prompt": "A proton moves at 2.0 × 10⁶ m/s perpendicular to a 0.50 T magnetic field. Find the magnetic force on it (q = 1.6 × 10⁻¹⁹ C).",
+                  "steps": [
+                    "Use F = qvB sin 90°.",
+                    "F = (1.6 × 10⁻¹⁹)(2.0 × 10⁶)(0.50) = 1.6 × 10⁻¹³ N."
+                  ],
+                  "answer": "1.6 × 10⁻¹³ N"
+                },
+                {
+                  "id": "ex-phys-advanced-19-7-2",
+                  "title": "Induced EMF in a Coil",
+                  "prompt": "A 100-turn coil experiences a flux change of 0.020 Wb in 0.10 s. Find the average induced EMF.",
+                  "steps": [
+                    "Use EMF = N ΔΦ ÷ Δt.",
+                    "EMF = 100 × 0.020 ÷ 0.10 = 20 V."
+                  ],
+                  "answer": "20 V"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-advanced-19-7-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What causes an induced current in a loop?",
+                  "choices": [
+                    "A) Constant magnetic flux",
+                    "B) Changing magnetic flux",
+                    "C) Zero field",
+                    "D) High mass"
+                  ],
+                  "answer": "B) Changing magnetic flux",
+                  "solution": "Faraday's law needs a change in flux over time."
+                },
+                {
+                  "id": "pp-phys-advanced-19-7-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A 50-turn coil has a flux change of 0.010 Wb in 0.25 s. Find the induced EMF.",
+                  "answer": "2.0 V",
+                  "solution": "EMF = NΔΦ ÷ Δt = 50 × 0.010 ÷ 0.25 = 2.0 V."
+                },
+                {
+                  "id": "pp-phys-advanced-19-7-3",
+                  "difficulty": "hard",
+                  "type": "frq",
+                  "prompt": "FRQ — Experimental Design: Describe how to induce a larger EMF by moving a bar magnet in and out of a coil.",
+                  "answer": "Move the magnet faster (increase ΔΦ ÷ Δt), use more coil turns N, and use a stronger magnet or larger coil area to increase flux change; measure voltage with a voltmeter for each change.",
+                  "solution": "Faraday's law shows EMF grows with turns and rate of flux change."
+                },
+                {
+                  "id": "pp-phys-advanced-19-7-4",
+                  "difficulty": "medium",
+                  "type": "short_answer",
+                  "prompt": "Why does a magnet moving through a coil feel a resisting force?",
+                  "answer": "The induced current creates a magnetic field that opposes the motion by Lenz's law.",
+                  "solution": "The induced effect always opposes the change that produced it."
+                }
+              ]
+            },
+            {
+              "id": "sec-19-8",
+              "sectionNumber": "19.8",
+              "title": "Quantum Physics, Atomic Models & Nuclear Physics",
+              "pages": "348–355",
+              "keyFacts": [
+                "Light comes in photon packets with energy E = hf, where h is Planck's constant.",
+                "The photoelectric effect happens only when photon energy exceeds a threshold frequency.",
+                "Electrons in atoms occupy quantized energy levels and emit or absorb photons when they change levels.",
+                "Radioactive decay follows a half-life, and mass converts to energy according to E = mc²."
+              ],
+              "vocab": [
+                {
+                  "term": "Photon",
+                  "definition": "A quantum packet of electromagnetic energy with E = hf."
+                },
+                {
+                  "term": "Photoelectric effect",
+                  "definition": "Emission of electrons from a metal when light of high enough frequency strikes it."
+                },
+                {
+                  "term": "Quantized energy level",
+                  "definition": "A discrete allowed energy that an electron can have in an atom."
+                },
+                {
+                  "term": "Half-life",
+                  "definition": "The time for half of a radioactive sample to decay."
+                }
+              ],
+              "figureIds": [
+                "half-life-decay"
+              ],
+              "formulas": [
+                {
+                  "id": "form-phys-19-8-photon-energy",
+                  "name": "Photon Energy",
+                  "equation": "E = h f",
+                  "latex": "E = h f",
+                  "variables": "E = photon energy (J), h = 6.63 × 10⁻³⁴ J·s, f = frequency (Hz)"
+                },
+                {
+                  "id": "form-phys-19-8-mass-energy-equivalence",
+                  "name": "Mass–Energy Equivalence",
+                  "equation": "E = m c²",
+                  "latex": "E = m c^2",
+                  "variables": "E = energy (J), m = mass (kg), c = 3 × 10⁸ m/s"
+                },
+                {
+                  "id": "form-phys-19-8-radioactive-decay",
+                  "name": "Radioactive Decay",
+                  "equation": "N = N₀ (½)^(t ÷ T½)",
+                  "latex": "N = N_0 \\left(\\tfrac{1}{2}\\right)^{t/T_{1/2}}",
+                  "variables": "N = remaining nuclei, N₀ = initial nuclei, t = time, T½ = half-life"
+                }
+              ],
+              "workedExamples": [
+                {
+                  "id": "ex-phys-advanced-19-8-1",
+                  "title": "Energy of a Photon",
+                  "prompt": "Find the energy of a photon with frequency 6.0 × 10¹⁴ Hz.",
+                  "steps": [
+                    "Use E = hf.",
+                    "E = (6.63 × 10⁻³⁴)(6.0 × 10¹⁴) ≈ 3.98 × 10⁻¹⁹ J."
+                  ],
+                  "answer": "≈ 3.98 × 10⁻¹⁹ J"
+                },
+                {
+                  "id": "ex-phys-advanced-19-8-2",
+                  "title": "Fraction After Three Half-Lives",
+                  "prompt": "A sample has a half-life of 5 years. What fraction remains after 15 years?",
+                  "steps": [
+                    "15 years is 15 ÷ 5 = 3 half-lives.",
+                    "Remaining fraction = (1/2)³ = 1/8."
+                  ],
+                  "answer": "1/8 remains"
+                }
+              ],
+              "practiceProblems": [
+                {
+                  "id": "pp-phys-advanced-19-8-1",
+                  "difficulty": "easy",
+                  "type": "multiple_choice",
+                  "prompt": "What does the photoelectric effect prove about light?",
+                  "choices": [
+                    "A) It is always a continuous wave",
+                    "B) It delivers energy in photons",
+                    "C) It has no energy",
+                    "D) It cannot eject electrons"
+                  ],
+                  "answer": "B) It delivers energy in photons",
+                  "solution": "Electrons absorb single photon packets of energy hf."
+                },
+                {
+                  "id": "pp-phys-advanced-19-8-2",
+                  "difficulty": "medium",
+                  "type": "calculation",
+                  "prompt": "A photon has frequency 5.0 × 10¹⁴ Hz. Find its energy.",
+                  "answer": "About 3.32 × 10⁻¹⁹ J",
+                  "solution": "E = hf = (6.63 × 10⁻³⁴)(5.0 × 10¹⁴) ≈ 3.32 × 10⁻¹⁹ J."
+                },
+                {
+                  "id": "pp-phys-advanced-19-8-3",
+                  "difficulty": "hard",
+                  "type": "frq",
+                  "prompt": "FRQ — Qualitative/Quantitative Translation: Sketch and explain a graph of maximum photoelectron kinetic energy versus light frequency for a metal.",
+                  "answer": "The graph is a straight line with slope h and horizontal axis intercept at the threshold frequency f₀; below f₀ no electrons are emitted, and the vertical-axis intercept relates to the work function.",
+                  "solution": "Einstein's photoelectric equation gives KE = hf − work function."
+                },
+                {
+                  "id": "pp-phys-advanced-19-8-4",
                   "difficulty": "medium",
                   "type": "short_answer",
                   "prompt": "Why does raising light intensity not increase photoelectron energy, only count?",

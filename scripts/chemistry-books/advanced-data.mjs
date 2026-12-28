@@ -1,4 +1,4 @@
-// advanced-data.mjs — Advanced / AP Chemistry (18 chapters, 4 units, 36 sections).
+// advanced-data.mjs — Advanced Chemistry (12 units, 24 chapters, 48 sections).
 import { unitsPart1 } from './a1.mjs';
 import { unitsPart2 } from './a2.mjs';
 import { unitsPart3 } from './a3.mjs';

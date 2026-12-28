@@ -14,17 +14,17 @@ const root = join(here, '..', '..', 'src', 'Game play', 'High School game play',
 
 const QUOTAS = {
   standard: {
-    chapters: 14, facts: [3, 4], formulas: [1, 2], vocab: [3, 4], examples: [1, 1], problems: [2, 3],
+    chapters: 16, facts: [5, 5], formulas: [0, 5], vocab: [8, 14], examples: [1, 1], problems: [5, 5],
     allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'],
     requiredTypes: ['multiple_choice', 'short_answer']
   },
   honors: {
-    chapters: 20, facts: [4, 4], formulas: [2, 2], vocab: [4, 4], examples: [1, 2], problems: [3, 4],
+    chapters: 20, facts: [5, 5], formulas: [0, 3], vocab: [10, 18], examples: [1, 2], problems: [5, 5],
     allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'],
     requiredTypes: ['multiple_choice', 'calculation', 'short_answer']
   },
   advanced: {
-    chapters: 18, facts: [4, 5], formulas: [2, 3], vocab: [4, 5], examples: [2, 2], problems: [4, 5],
+    chapters: 24, facts: [5, 5], formulas: [0, 3], vocab: [12, 18], examples: [2, 2], problems: [5, 5],
     allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'],
     requiredTypes: ['multiple_choice', 'calculation', 'frq']
   }
@@ -118,12 +118,15 @@ function buildTrack(track, data) {
           sectionNumber,
           title: sec.title,
           pages,
+          ...(sec.overview ? { overview: sec.overview } : null),
           keyFacts: facts,
           vocab,
           figureIds,
           formulas,
           workedExamples: examples,
-          practiceProblems: problems
+          practiceProblems: problems,
+          ...(sec.commonMisconceptions ? { commonMisconceptions: sec.commonMisconceptions } : null),
+          ...(sec.labOrDemo ? { labOrDemo: sec.labOrDemo } : null)
         };
       });
       const chapterEnd = page - 1;

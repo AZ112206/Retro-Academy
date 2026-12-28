@@ -1,397 +1,713 @@
-// honors.part2.mjs — honors units 3–4 (chapters 8–14).
-const S = (title, facts, vocab, formulas, examples, problems, figures = []) => ({
-  title, facts, vocab, formulas, examples, problems, figures
-});
+// honors.part2.mjs — Honors Chemistry Units 6–10 (Chapters 11–20, 20 sections).
+const S = (title, facts, vocab, formulas, examples, problems, figures = []) => ({ title, facts, vocab, formulas, examples, problems, figures });
 const C = (title, sections) => ({ title, sections });
 
-const H = (d, p, a, s, t = 'calculation') => ({ d, t, p, a, s });
+const H = (d, p, a, s) => ({ d, t: 'calculation', p, a, s });
 const MC = (d, p, c, a, s) => ({ d, t: 'multiple_choice', p, c, a, s });
 const SA = (d, p, a, s) => ({ d, t: 'short_answer', p, a, s });
 
 export const unitsPart2 = [
   {
-    title: 'Unit 3: Quantitative Chemistry & Reactions',
-    summary: 'Use molar mass, balance reactions, and solve stoichiometry and yield problems.',
+    title: 'Unit 6: Gases & Kinetic Molecular Theory',
+    summary: 'Use gas laws, partial pressures, kinetic molecular theory, and effusion to describe and predict gas behavior.',
     chapters: [
-      C('The Mole, Molar Mass & Percent Composition', [
-        S('The Mole & Molar Mass',
+      C('Gas Laws & Ideal Gas Behavior', [
+        S('Combined Gas Law & Ideal Gas Law (PV = nRT)',
           [
-            'One mole is 6.022 × 10²³ representative particles, called Avogadro’s number.',
-            'Molar mass is the mass of one mole of a substance in grams per mole.',
-            'The mass of one mole of an element in grams equals its atomic mass from the periodic table.'
+            'The combined gas law relates pressure, volume, and temperature when the amount of gas is constant.',
+            'The ideal gas law connects pressure, volume, moles, and temperature through PV = nRT.',
+            'Gas law temperatures must always be converted to Kelvin before substitution.',
+            'Gas density can be found from D = PM/RT, and molar mass from M = DRT/P.',
+            'Unit conversions among atm, kPa, mmHg, L, and K are required before solving gas law problems.'
           ],
           [
-            ['Mole', 'The amount of substance that contains 6.022 × 10²³ particles.'],
-            ['Avogadro’s number', '6.022 × 10²³ particles per mole.'],
-            ['Molar mass', 'The mass of one mole of a substance, in g/mol.'],
-            ['Representative particle', 'The atom, molecule, ion, or formula unit being counted.']
+            ['Combined gas law', 'Relates P, V, and T for a fixed amount of gas.'],
+            ['Ideal gas law', 'PV = nRT connects all four gas variables.'],
+            ['Gas constant R', 'R = 0.0821 L·atm/(mol·K) for pressure in atm.'],
+            ['Gas density', 'Mass per unit volume of a gas.'],
+            ['Molar mass', 'Mass of one mole of a gas.']
           ],
           [
-            ['Mole Conversion', 'n = m ÷ M', String.raw`n = \dfrac{m}{M}`, 'n = moles, m = mass in g, M = molar mass in g/mol.'],
-            ['Particles to Moles', 'N = n × N_A', String.raw`N = n \times 6.022 \times 10^{23}`, 'Multiply moles by Avogadro’s number to count particles.']
+            ['Combined Gas Law', 'P1 V1 / T1 = P2 V2 / T2', String.raw`\dfrac{P_1 V_1}{T_1} = \dfrac{P_2 V_2}{T_2}`, 'P = pressure, V = volume, T = Kelvin', 'relates two gas states'],
+            ['Ideal Gas Law', 'PV = nRT', String.raw`PV = nRT`, 'P, V, n, T, R = 0.0821 L·atm/(mol·K)', 'connects all gas variables'],
+            ['Gas Density', 'D = PM/RT', String.raw`D = \dfrac{PM}{RT}`, 'D = density, M = molar mass', 'density of an ideal gas'],
+            ['Molar Mass from Density', 'M = DRT/P', String.raw`M = \dfrac{DRT}{P}`, 'D, R, T, P', 'find unknown gas molar mass']
           ],
           [
-            { title: 'Find Moles from Mass', prompt: 'How many moles are in 90 g of water? M(H₂O) = 18.0 g/mol.', steps: ['n = m ÷ M.', '90 g ÷ 18.0 g/mol = 5.00 mol.'], answer: '5.00 mol' }
+            { title: 'Ideal Gas Molar Mass', prompt: 'A gas has density 1.96 g/L at 1.00 atm and 273 K. Find its molar mass.', steps: ['Given: D = 1.96 g/L, P = 1.00 atm, T = 273 K.', 'Formula: M = DRT/P.', 'Substitute: M = (1.96)(0.0821)(273)/1.00.', 'Solve with units: 44.0 g/mol.', 'Sanity check: 44 g/mol is close to CO2.'], answer: '44.0 g/mol' }
           ],
           [
-            MC('easy', 'How many particles are in 2 mol of atoms?', ['A) 6.02 × 10²³', 'B) 1.20 × 10²⁴', 'C) 3.01 × 10²³', 'D) 2.00'], 'B) 1.20 × 10²⁴', '2 × 6.022 × 10²³ = 1.204 × 10²⁴.'),
-            H('medium', 'How many grams are in 0.50 mol of NaCl? M(NaCl) = 58.5 g/mol.', '29.3 g', 'm = n × M = 0.50 × 58.5 = 29.3 g.'),
-            H('hard', 'A sample contains 3.01 × 10²³ molecules of CO₂. How many moles is this?', '0.500 mol', '3.01 × 10²³ ÷ 6.022 × 10²³ = 0.500 mol.'),
-            SA('medium', 'Why do chemists use the mole instead of counting particles one by one?', 'Particles are far too small to count directly, and the mole lets chemists weigh out convenient amounts that map to particle numbers.', 'The mole bridges mass and particle count.')
-          ]
+            MC('easy', 'Which temperature unit must be used in gas laws?', ['A) Celsius', 'B) Fahrenheit', 'C) Kelvin', 'D) Rankine'], 'C) Kelvin', 'Gas laws require absolute temperature in Kelvin.'),
+            H('medium', 'A gas occupies 2.00 L at 1.00 atm and 300 K. Find the moles present.', '0.0813 mol', 'n = PV/RT = (1.00)(2.00)/(0.0821)(300) = 0.0813 mol.'),
+            H('medium', 'Convert 760 mmHg to atm.', '1.00 atm', '760 mmHg x (1 atm / 760 mmHg) = 1.00 atm.'),
+            SA('hard', 'Why must temperature be in Kelvin for gas law calculations?', 'Kelvin is an absolute scale; ratios of temperatures require absolute values.', 'Celsius values would give incorrect ratios.'),
+            MC('hard', 'If volume is held constant and temperature rises, pressure:', ['A) decreases', 'B) increases', 'C) stays the same', 'D) becomes zero'], 'B) increases', 'Higher temperature means faster particles and more forceful collisions.')
+          ],
+          []
         ),
-        S('Percent Composition & Empirical Formulas',
+        S('Gas Stoichiometry & Dalton’s Law of Partial Pressures',
           [
-            'Percent composition is the mass percent of each element in a compound.',
-            'The empirical formula gives the simplest whole-number ratio of atoms in a compound.',
-            'The molecular formula is a whole-number multiple of the empirical formula.'
+            'Dalton’s law states that the total pressure of a gas mixture equals the sum of the partial pressures.',
+            'The partial pressure of a gas equals its mole fraction times the total pressure.',
+            'Gas stoichiometry can use PV = nRT to convert between gas volume and moles at non-STP conditions.',
+            'When collecting a gas over water, subtract the water vapor pressure from the total pressure.',
+            'Mole fraction is the ratio of one component’s moles to total moles.'
           ],
           [
-            ['Percent composition', 'The percent by mass of each element in a compound.'],
-            ['Empirical formula', 'The simplest whole-number ratio of elements in a compound.'],
-            ['Molecular formula', 'The actual number of atoms of each element in one molecule.'],
-            ['Formula mass', 'The sum of atomic masses in a formula unit.']
+            ['Dalton’s law', 'Total pressure is the sum of partial pressures.'],
+            ['Partial pressure', 'Pressure a gas would exert alone in the container.'],
+            ['Mole fraction', 'Ratio of component moles to total moles.'],
+            ['Gas collected over water', 'Total pressure includes water vapor pressure.'],
+            ['Gas stoichiometry', 'Relating gas amounts using balanced equations.']
           ],
           [
-            ['Percent Composition', '% element = mass of element ÷ total mass × 100%', String.raw`\%\,\text{element} = \dfrac{\text{mass of element}}{\text{total mass}} \times 100\%`, 'Percent by mass of one element in a compound.'],
-            ['Empirical Ratio', 'divide moles by the smallest → whole numbers', String.raw`\text{ratio} = \dfrac{n_{\text{element}}}{n_{\text{smallest}}}`, 'Divide each mole value by the smallest mole value.']
+            ['Dalton’s Law', 'P_total = P1 + P2 + ...', String.raw`P_{\text{total}} = P_1 + P_2 + P_3 + \dots`, 'P_i = partial pressures', 'sum of partial pressures'],
+            ['Partial Pressure', 'P_A = X_A P_total', String.raw`P_A = X_A P_{\text{total}}`, 'X_A = mole fraction', 'mole fraction times total'],
+            ['Mole Fraction', 'X_A = n_A / n_total', String.raw`X_A = \dfrac{n_A}{n_{\text{total}}}`, 'n_A, n_total = moles', 'component moles over total'],
+            ['Water Vapor Correction', 'P_gas = P_total - P_H2O', String.raw`P_{\text{gas}} = P_{\text{total}} - P_{H_2O}`, 'P_H2O = vapor pressure of water', 'subtract water vapor']
           ],
           [
-            { title: 'Find Percent Composition of Water', prompt: 'What is the percent by mass of hydrogen in H₂O? M(H₂O) = 18.0 g/mol.', steps: ['Mass of H in one mole = 2.0 g.', 'Percent H = (2.0 ÷ 18.0) × 100% = 11.1%.'], answer: '11.1% H' }
+            { title: 'Partial Pressure from Mole Fraction', prompt: 'A mixture contains 2.0 mol N2 and 3.0 mol O2 at 1.0 atm total. Find the partial pressure of N2.', steps: ['Given: n_N2 = 2.0 mol, n_total = 5.0 mol, P_total = 1.0 atm.', 'Formula: X_N2 = n_N2/n_total = 2.0/5.0 = 0.40.', 'Formula: P_N2 = X_N2 P_total = 0.40 x 1.0 atm.', 'Solve with units: 0.40 atm.', 'Sanity check: N2 is 40% of the mixture, so its pressure is 40% of total.'], answer: '0.40 atm' }
           ],
           [
-            MC('easy', 'What does an empirical formula show?', ['A) The simplest atom ratio', 'B) The molar mass', 'C) The state of matter', 'D) The density'], 'A) The simplest atom ratio', 'An empirical formula is the lowest whole-number ratio.'),
-            H('medium', 'A compound is 40.0% C, 6.7% H, and 53.3% O by mass. Find its empirical formula (C = 12, H = 1, O = 16).', 'CH₂O', '40/12 = 3.33, 6.7/1 = 6.7, 53.3/16 = 3.33; divide by 3.33 gives 1:2:1.'),
-            H('hard', 'A compound has empirical formula CH₂O and molar mass 180 g/mol. Find its molecular formula.', 'C₆H₁₂O₆', 'Empirical mass = 30; 180 ÷ 30 = 6; multiply CH₂O by 6.'),
-            SA('medium', 'How do you calculate percent composition of an element?', 'Divide the mass of that element in one mole of the compound by the molar mass of the compound and multiply by 100%.', 'Percent composition is a mass ratio times 100.')
-          ]
+            MC('easy', 'According to Dalton’s law, total pressure equals:', ['A) the largest partial pressure', 'B) the sum of partial pressures', 'C) the average partial pressure', 'D) the product of partial pressures'], 'B) the sum of partial pressures', 'Each gas contributes independently.'),
+            H('medium', 'A mixture has partial pressures 0.30 atm, 0.45 atm, and 0.25 atm. Find P_total.', '1.00 atm', '0.30 + 0.45 + 0.25 = 1.00 atm.'),
+            H('medium', 'Find the mole fraction of a gas with 0.80 mol in a 2.00 mol mixture.', '0.40', 'X = 0.80 / 2.00 = 0.40.'),
+            SA('hard', 'Why must water vapor pressure be subtracted when collecting gas over water?', 'The collected gas is mixed with water vapor, so only part of the total pressure is the desired gas.', 'Dalton’s law applies to the mixture.'),
+            MC('hard', 'If a gas is collected over water, increasing the water temperature:', ['A) decreases water vapor pressure', 'B) increases water vapor pressure', 'C) has no effect', 'D) condenses the gas'], 'B) increases water vapor pressure', 'Warmer water evaporates more.')
+          ],
+          ['chem-hon-dalton']
         )
       ]),
-      C('Chemical Equations & Types of Reactions', [
-        S('Balancing Equations & Reaction Types',
+      C('Kinetic Molecular Theory & Diffusion/Effusion', [
+        S('KMT, Maxwell-Boltzmann Distributions & Real Gases',
           [
-            'A balanced chemical equation shows equal numbers of each atom on both sides, obeying conservation of mass.',
-            'Synthesis combines two substances into one, while decomposition breaks one substance into two or more.',
-            'Single replacement swaps an element in a compound, and double replacement swaps ions between two compounds.'
+            'Kinetic molecular theory assumes gas particles are in constant random motion with negligible volume.',
+            'Temperature is proportional to the average kinetic energy of the gas particles.',
+            'The Maxwell-Boltzmann distribution shows how particle speeds spread at a given temperature.',
+            'Higher temperature gives a broader, lower distribution shifted toward higher speeds.',
+            'Real gases deviate from ideal behavior at high pressure and low temperature.'
           ],
           [
-            ['Synthesis reaction', 'A reaction in which two or more simple substances combine to form one product.'],
-            ['Decomposition reaction', 'A reaction in which one compound breaks into two or more simpler substances.'],
-            ['Single replacement', 'A reaction in which an element takes the place of another element in a compound.'],
-            ['Double replacement', 'A reaction in which ions from two compounds exchange partners.']
+            ['Kinetic molecular theory', 'Model of gas particles in motion.'],
+            ['Average kinetic energy', 'Energy proportional to Kelvin temperature.'],
+            ['Maxwell-Boltzmann distribution', 'Speed distribution of gas particles.'],
+            ['Real gas', 'Gas that deviates from ideal assumptions.'],
+            ['Ideal gas', 'Gas with no intermolecular forces and negligible volume.']
           ],
           [
-            ['Reaction Types', 'A + B → AB · AB → A + B', String.raw`A + B \rightarrow AB \quad AB \rightarrow A + B`, 'Synthesis builds one product; decomposition breaks one reactant.']
+            ['rms Speed', 'v_rms = sqrt(3RT/M)', String.raw`v_{\text{rms}} = \sqrt{\dfrac{3RT}{M}}`, 'R = 8.314 J/(mol·K), M in kg/mol', 'root-mean-square speed'],
+            ['Average Kinetic Energy', 'KE_avg = 3/2 k_B T', String.raw`KE_{\text{avg}} = \dfrac{3}{2} k_B T`, 'k_B = Boltzmann constant, T = Kelvin', 'average kinetic energy'],
+            ['Real Gas Deviation', 'PV/nRT != 1 at high P, low T', String.raw`\dfrac{PV}{nRT} \neq 1`, 'Z = compressibility factor', 'deviation from ideality'],
+            ['Ideal Gas Constant', 'R = 8.314 J/(mol·K)', String.raw`R = 8.314\ \text{J/(mol·K)}`, 'for energy units', 'SI gas constant']
           ],
           [
-            { title: 'Classify a Reaction', prompt: 'Classify 2H₂O → 2H₂ + O₂.', steps: ['One reactant breaks into two simpler products.', 'That is a decomposition reaction.'], answer: 'Decomposition' }
+            { title: 'rms Speed', prompt: 'Find the rms speed of O2 (M = 0.032 kg/mol) at 300 K.', steps: ['Given: M = 0.032 kg/mol, T = 300 K, R = 8.314 J/(mol·K).', 'Formula: v_rms = sqrt(3RT/M).', 'Substitute: sqrt(3 x 8.314 x 300 / 0.032).', 'Solve with units: 484 m/s.', 'Sanity check: lighter gases at room temperature have speeds near hundreds of m/s.'], answer: '484 m/s' }
           ],
           [
-            MC('easy', 'What type of reaction is A + B → AB?', ['A) Synthesis', 'B) Decomposition', 'C) Combustion', 'D) Single replacement'], 'A) Synthesis', 'Two reactants combine into one product.'),
-            H('medium', 'Balance: Al + Cl₂ → AlCl₃.', '2Al + 3Cl₂ → 2AlCl₃', 'Two Al and six Cl atoms balance on each side.'),
-            SA('hard', 'Why is balancing an equation required by the law of conservation of mass?', 'Atoms are only rearranged in a reaction, so the number of each kind of atom must be the same before and after.', 'Atoms are conserved in chemical reactions.'),
-            SA('medium', 'What happens in a double replacement reaction?', 'Two compounds exchange ions to form two new compounds.', 'Partner swapping creates two new products.')
-          ]
+            MC('easy', 'What does temperature measure in KMT?', ['A) Total kinetic energy', 'B) Average kinetic energy', 'C) Potential energy', 'D) Particle mass'], 'B) Average kinetic energy', 'Temperature is proportional to average kinetic energy.'),
+            H('medium', 'If temperature doubles, how does average kinetic energy change?', 'It doubles.', 'KE_avg is directly proportional to Kelvin temperature.'),
+            SA('medium', 'Why do real gases deviate from ideal behavior at high pressure?', 'Particles are close together, so intermolecular forces and particle volume matter.', 'Ideal assumptions fail under compression.'),
+            SA('hard', 'Describe how a Maxwell-Boltzmann curve changes when temperature increases.', 'It becomes lower and broader and shifts to higher speeds.', 'More particles have higher speeds at higher T.'),
+            MC('hard', 'Which condition makes a real gas behave most ideally?', ['A) high P, low T', 'B) high P, high T', 'C) low P, low T', 'D) low P, high T'], 'D) low P, high T', 'Particles are far apart and moving fast, so forces and volume are negligible.')
+          ],
+          ['chem-hon-maxwell', 'chem-hon-ideal-real']
         ),
-        S('Combustion, Redox & Predicting Products',
+        S('Graham’s Law of Effusion & Diffusion',
           [
-            'A combustion reaction burns a hydrocarbon with oxygen to produce carbon dioxide and water.',
-            'In a redox reaction, electrons are transferred and oxidation numbers change.',
-            'Solubility rules help predict whether a precipitate forms in a double replacement reaction.'
+            'Effusion is the escape of gas through a tiny opening; diffusion is spreading through space.',
+            'Lighter gases move faster than heavier gases at the same temperature.',
+            'Graham’s law compares effusion rates using molar masses.',
+            'The gas with the smaller molar mass has the larger effusion rate.',
+            'Temperature must be the same when comparing two gases with Graham’s law.'
           ],
           [
-            ['Combustion', 'A reaction with oxygen that releases energy, often producing CO₂ and H₂O.'],
-            ['Oxidation', 'The loss of electrons or an increase in oxidation number.'],
-            ['Reduction', 'The gain of electrons or a decrease in oxidation number.'],
-            ['Precipitate', 'An insoluble solid that forms from two clear solutions.']
+            ['Effusion', 'Escape of gas through a small hole.'],
+            ['Diffusion', 'Spreading of gas through space.'],
+            ['Graham’s law', 'Compares gas effusion rates by molar mass.'],
+            ['Rate', 'Amount of gas passing per unit time.'],
+            ['Molar mass', 'Mass of one mole of a gas.']
           ],
           [
-            ['Redox Memory', 'OIL RIG', String.raw`\text{Oxidation Is Loss} \quad \text{Reduction Is Gain}`, 'Oxidation loses electrons; reduction gains electrons.']
+            ['Graham’s Law', 'Rate1/Rate2 = sqrt(M2/M1)', String.raw`\dfrac{\text{Rate}_1}{\text{Rate}_2} = \sqrt{\dfrac{M_2}{M_1}}`, 'M1, M2 = molar masses', 'lighter gas effuses faster'],
+            ['Rate Ratio', 'Rate ∝ 1/sqrt(M)', String.raw`\text{Rate} \propto \dfrac{1}{\sqrt{M}}`, 'M = molar mass', 'rate inversely proportional to sqrt mass'],
+            ['Molar Mass from Rate', 'M1 = M2 (Rate2/Rate1)^2', String.raw`M_1 = M_2 \left(\dfrac{\text{Rate}_2}{\text{Rate}_1}\right)^2`, 'rates and M2', 'find unknown molar mass'],
+            ['Diffusion Distance', 'd1/d2 = Rate1/Rate2', String.raw`\dfrac{d_1}{d_2} = \dfrac{\text{Rate}_1}{\text{Rate}_2}`, 'd = distance traveled', 'compare diffusion distances']
           ],
           [
-            { title: 'Complete Combustion', prompt: 'Balance CH₄ + O₂ → CO₂ + H₂O.', steps: ['One C on each side; balance H by putting 2 in front of H₂O.', 'That gives 4 H on the right and 4 O, so put 2 O₂ on the left.', 'CH₄ + 2O₂ → CO₂ + 2H₂O.'], answer: 'CH₄ + 2O₂ → CO₂ + 2H₂O' }
+            { title: 'Graham’s Law Comparison', prompt: 'Compare the effusion rates of H2 (M = 2.0 g/mol) and O2 (M = 32.0 g/mol).', steps: ['Given: M_H2 = 2.0, M_O2 = 32.0.', 'Formula: Rate_H2/Rate_O2 = sqrt(M_O2/M_H2).', 'Substitute: sqrt(32.0/2.0) = sqrt(16).', 'Solve with units: 4.0.', 'Sanity check: hydrogen effuses 4 times faster than oxygen.'], answer: 'Rate_H2 / Rate_O2 = 4.0' }
           ],
           [
-            MC('easy', 'What are the products of complete combustion of methane?', ['A) CO and H₂', 'B) CO₂ and H₂O', 'C) C and H₂O', 'D) H₂ and O₂'], 'B) CO₂ and H₂O', 'Complete hydrocarbon combustion gives carbon dioxide and water.'),
-            H('medium', 'In 2Na + Cl₂ → 2NaCl, which element is oxidized?', 'Sodium', 'Na goes from 0 to +1, so it loses electrons and is oxidized.'),
-            SA('hard', 'How can you predict whether a precipitate will form when two solutions are mixed?', 'Check the solubility rules for the possible new combinations; if one product is insoluble, a precipitate forms.', 'Insoluble products leave solution as solids.'),
-            SA('medium', 'Why is a redox reaction named that way?', 'Because reduction and oxidation happen together as electrons move from one species to another.', 'Electron transfer always involves both processes.')
-          ]
-        )
-      ]),
-      C('Stoichiometry, Limiting Reactants & Percent Yield', [
-        S('Mole Ratios & Stoichiometry',
-          [
-            'A mole ratio from a balanced equation tells how many moles of one substance react with or form another.',
-            'Stoichiometry uses mole ratios to convert between amounts of reactants and products.',
-            'The molar mass converts grams to moles so you can use the mole ratio.'
+            MC('easy', 'Which gas effuses faster at the same temperature?', ['A) Heavier gas', 'B) Lighter gas', 'C) Denser gas', 'D) Colder gas'], 'B) Lighter gas', 'Lighter particles move faster on average.'),
+            H('medium', 'If gas A has M = 4.0 g/mol and gas B has M = 16.0 g/mol, find Rate_A/Rate_B.', '2.0', 'sqrt(16.0/4.0) = 2.0.'),
+            SA('medium', 'Why do lighter gases have higher average speeds at the same temperature?', 'At the same temperature, kinetic energy is similar, so lower mass means higher speed.', 'KE = 1/2 mv^2.'),
+            SA('hard', 'In the NH3/HCl diffusion tube demo, which gas travels farther before meeting?', 'NH3 travels farther because it is lighter than HCl.', 'Lower molar mass means faster diffusion.'),
+            MC('hard', 'Graham’s law compares:', ['A) pressures', 'B) volumes', 'C) effusion rates', 'D) temperatures'], 'C) effusion rates', 'It relates rates to molar masses.')
           ],
-          [
-            ['Stoichiometry', 'The calculation of quantities of reactants and products in a chemical reaction.'],
-            ['Mole ratio', 'The ratio of moles of two substances from the coefficients of a balanced equation.'],
-            ['Theoretical yield', 'The maximum amount of product predicted by stoichiometry.'],
-            ['Actual yield', 'The measured amount of product obtained in an experiment.']
-          ],
-          [
-            ['Stoichiometry Path', 'grams A → mol A → mol B → grams B', String.raw`\text{g A} \div M_A \times \text{ratio} \times M_B = \text{g B}`, 'Convert to moles, use the mole ratio, then convert back to grams.'],
-            ['Percent Yield', '% yield = actual ÷ theoretical × 100%', String.raw`\%\,\text{yield} = \dfrac{\text{actual}}{\text{theoretical}} \times 100\%`, 'Compares the actual yield with the theoretical yield.']
-          ],
-          [
-            { title: 'Use a Mole Ratio', prompt: 'For 2H₂ + O₂ → 2H₂O, how many moles of H₂O form from 3 mol of H₂?', steps: ['The mole ratio H₂O:H₂ is 2:2 = 1:1.', '3 mol H₂ × (2 mol H₂O / 2 mol H₂) = 3 mol H₂O.'], answer: '3 mol H₂O' }
-          ],
-          [
-            MC('easy', 'Where do the coefficients for a mole ratio come from?', ['A) The periodic table', 'B) The balanced equation', 'C) The density', 'D) The temperature'], 'B) The balanced equation', 'Mole ratios come from coefficients in the balanced equation.'),
-            H('medium', 'For 2H₂ + O₂ → 2H₂O, how many grams of H₂O form from 4.0 mol of H₂? M(H₂O) = 18.0 g/mol.', '72 g', '4 mol H₂ gives 4 mol H₂O; 4 × 18 = 72 g.'),
-            H('hard', 'In 2Mg + O₂ → 2MgO, how many grams of O₂ are needed to react with 48.6 g of Mg? Mg = 24.3, O₂ = 32.0 g/mol.', '32.0 g O₂', '48.6 g Mg = 2.00 mol; 2.00 mol Mg needs 1.00 mol O₂ = 32.0 g.'),
-            SA('medium', 'Why must you convert grams to moles before using a mole ratio?', 'Mole ratios relate moles, not grams, so the mass must first be converted to moles.', 'Mole ratios apply only to mole amounts.')
-          ]
-        ),
-        S('Limiting Reactants & Percent Yield',
-          [
-            'The limiting reactant is used up first and determines the maximum amount of product.',
-            'The excess reactant is left over after the limiting reactant is consumed.',
-            'Percent yield is the actual yield divided by the theoretical yield, multiplied by 100%.'
-          ],
-          [
-            ['Limiting reactant', 'The reactant that is completely used up first and limits the product amount.'],
-            ['Excess reactant', 'A reactant that remains after the limiting reactant is used up.'],
-            ['Percent yield', 'The ratio of actual yield to theoretical yield expressed as a percent.'],
-            ['Side reaction', 'A competing reaction that lowers the yield of the desired product.']
-          ],
-          [
-            ['Limiting Reactant Test', 'smallest product amount wins', String.raw`\min(n_{\text{products}})`, 'Calculate the product each reactant can make; the smallest is the theoretical yield.'],
-            ['Excess Left', 'initial − amount used', String.raw`n_{\text{excess left}} = n_{\text{initial}} - n_{\text{used}}`, 'Subtract the amount of excess reactant consumed.']
-          ],
-          [
-            { title: 'Find the Limiting Reactant', prompt: 'A reaction uses 2 mol H₂ and 1 mol O₂ to make water. Which is limiting for 2H₂ + O₂ → 2H₂O?', steps: ['2 mol H₂ can make 2 mol H₂O.', '1 mol O₂ can make 2 mol H₂O.', 'Both give the same amount, so both are fully consumed and neither is clearly limiting; they are in exact stoichiometric ratio.'], answer: 'Both are in the exact ratio (neither in excess).' }
-          ],
-          [
-            MC('easy', 'What determines the theoretical yield of a reaction?', ['A) The excess reactant', 'B) The limiting reactant', 'C) The catalyst', 'D) The temperature'], 'B) The limiting reactant', 'The limiting reactant sets the maximum product.'),
-            H('medium', 'A reaction has theoretical yield 25.0 g and actual yield 20.0 g. Find percent yield.', '80.0%', '(20.0 ÷ 25.0) × 100 = 80.0%.'),
-            H('hard', 'For N₂ + 3H₂ → 2NH₃, 2 mol N₂ react with 5 mol H₂. Find the limiting reactant and moles of NH₃.', 'H₂ is limiting; 3.33 mol NH₃', '2 mol N₂ needs 6 mol H₂, so H₂ is limiting; 5 mol H₂ × (2/3) = 3.33 mol NH₃.'),
-            SA('medium', 'Why is percent yield always less than or equal to 100%?', 'The actual yield cannot exceed the theoretical maximum, though losses and side reactions make it lower.', 'The theoretical yield is the maximum possible product.')
-          ]
+          []
         )
       ])
     ]
   },
   {
-    title: 'Unit 4: States of Matter, Gases & Solutions',
-    summary: 'Explain intermolecular forces, gas laws, molarity, and solution properties.',
+    title: 'Unit 7: Solutions & Colligative Properties',
+    summary: 'Quantify solution concentration and use colligative properties to explain boiling point, freezing point, and phase behavior.',
     chapters: [
-      C('Intermolecular Forces, Liquids & Solids', [
-        S('Intermolecular Forces',
+      C('Solution Stoichiometry & Concentration Units', [
+        S('Molarity, Molality, Mole Fraction & Dilutions',
           [
-            'Intermolecular forces are attractions between molecules, weaker than covalent bonds.',
-            'London dispersion forces are weakest and exist in all molecules; dipole–dipole forces occur in polar molecules.',
-            'Hydrogen bonding is a strong dipole attraction when H is bonded to O, N, or F.'
+            'Molarity is moles of solute per liter of solution and depends on volume.',
+            'Molality is moles of solute per kilogram of solvent and is temperature independent.',
+            'Mole fraction is the ratio of solute moles to total moles.',
+            'Dilution keeps moles of solute constant while adding solvent.',
+            'Serial dilutions prepare a range of concentrations from one stock solution.'
           ],
           [
-            ['Intermolecular force', 'An attraction between molecules rather than within a molecule.'],
-            ['London dispersion force', 'A weak attraction caused by temporary shifts in electron density.'],
-            ['Dipole–dipole force', 'An attraction between the partial charges of polar molecules.'],
-            ['Hydrogen bond', 'A strong attractive force between H on O, N, or F and a lone pair on another molecule.']
+            ['Molarity (M)', 'Moles of solute per liter of solution.'],
+            ['Molality (m)', 'Moles of solute per kilogram of solvent.'],
+            ['Mole fraction', 'Ratio of one component to total moles.'],
+            ['Dilution', 'Adding solvent lowers concentration.'],
+            ['Concentration', 'Amount of solute in a given amount of solution.']
           ],
           [
-            ['IMF Strength', 'London < dipole < hydrogen bond', String.raw`\text{dispersion} < \text{dipole} < \text{H-bond}`, 'Stronger intermolecular forces raise boiling points.'],
-            ['Ion–Dipole', 'ion + polar molecule attraction', String.raw`\text{ion–dipole}`, 'Ion–dipole forces help ionic solids dissolve in polar solvents.']
+            ['Molarity', 'M = n / V_solution(L)', String.raw`M = \dfrac{n_{\text{solute}}}{V_{\text{solution (L)}}}`, 'n = moles, V = liters', 'volume-based concentration'],
+            ['Molality', 'm = n / mass_solvent(kg)', String.raw`m = \dfrac{n_{\text{solute}}}{\text{mass}_{\text{solvent (kg)}}}`, 'n = moles, mass = kg solvent', 'temperature-independent concentration'],
+            ['Dilution', 'M1 V1 = M2 V2', String.raw`M_1 V_1 = M_2 V_2`, 'M, V before and after', 'moles of solute conserved'],
+            ['Moles from Molarity', 'n = M x V', String.raw`n = M \times V`, 'M = molarity, V = liters', 'convert volume to moles']
           ],
           [
-            { title: 'Compare Boiling Points', prompt: 'Why does water boil higher than H₂S?', steps: ['Water forms strong hydrogen bonds between molecules.', 'H₂S has only weaker dipole–dipole and dispersion forces.'], answer: 'Water has stronger hydrogen bonding.' }
+            { title: 'Dilution Calculation', prompt: 'What volume of 2.00 M stock is needed to make 500. mL of 0.200 M solution?', steps: ['Given: M1 = 2.00 M, M2 = 0.200 M, V2 = 0.500 L.', 'Formula: M1 V1 = M2 V2.', 'Rearrange: V1 = M2 V2 / M1 = (0.200)(0.500)/2.00.', 'Solve with units: 0.0500 L = 50.0 mL.', 'Sanity check: the stock is 10x more concentrated, so the volume is 10x smaller.'], answer: '50.0 mL' }
           ],
           [
-            MC('easy', 'Which intermolecular force is strongest?', ['A) London dispersion', 'B) Dipole–dipole', 'C) Hydrogen bonding', 'D) Ion–dipole'], 'C) Hydrogen bonding', 'Hydrogen bonding is the strongest of these options.'),
-            SA('hard', 'Why does NH₃ have a higher boiling point than PH₃?', 'NH₃ forms hydrogen bonds because N is bonded to H, while PH₃ has only weaker dipole and dispersion forces.', 'Hydrogen bonding requires H on N, O, or F.'),
-            SA('medium', 'Why do London dispersion forces exist in all molecules?', 'Electrons move and create temporary dipoles that attract neighboring molecules.', 'Temporary dipoles appear in every molecule.')
-          ]
+            MC('easy', 'Which concentration unit uses solvent mass?', ['A) Molarity', 'B) Molality', 'C) Mole fraction', 'D) Percent by volume'], 'B) Molality', 'Molality is moles per kilogram of solvent.'),
+            H('medium', 'Find the molarity of a solution with 0.500 mol NaCl in 250. mL.', '2.00 M', 'M = n/V = 0.500/0.250 = 2.00 M.'),
+            H('medium', 'Find the molality if 0.500 mol NaCl is dissolved in 0.500 kg water.', '1.00 m', 'm = n/mass = 0.500/0.500 = 1.00 m.'),
+            SA('hard', 'Why is molality temperature independent while molarity is not?', 'Molality uses mass of solvent, which does not change with temperature; molarity uses volume, which expands or contracts.', 'Mass is stable, volume is not.'),
+            MC('hard', 'During dilution, which quantity stays constant?', ['A) Molarity', 'B) Volume', 'C) Moles of solute', 'D) Mass of solvent'], 'C) Moles of solute', 'Adding solvent changes volume and concentration but not solute amount.')
+          ],
+          []
         ),
-        S('Liquids, Solids & Phase Changes',
+        S('Solution Stoichiometry & Precipitation Calculations',
           [
-            'Melting and boiling require energy to overcome intermolecular forces.',
-            'A heating curve has flat plateaus at melting and boiling points, where added heat changes phase instead of temperature.',
-            'Crystalline solids have regular repeating particle patterns, while amorphous solids lack long-range order.'
+            'Molarity connects solution volume directly to moles through n = M x V.',
+            'Balanced equations give mole ratios for solution reactions.',
+            'Precipitate mass can be found from solution stoichiometry.',
+            'The minimum volume needed can be found by working backward from required moles.',
+            'Spectator ions do not affect the stoichiometric amount of precipitate.'
           ],
           [
-            ['Vaporization', 'The phase change from liquid to gas.'],
-            ['Condensation', 'The phase change from gas to liquid.'],
-            ['Sublimation', 'The phase change from solid directly to gas.'],
-            ['Crystalline solid', 'A solid whose particles are arranged in an orderly repeating pattern.']
+            ['Solution stoichiometry', 'Using molarity and volume in reactions.'],
+            ['Precipitate', 'Insoluble product of a reaction.'],
+            ['Mole ratio', 'Coefficient ratio from a balanced equation.'],
+            ['Equivalence', 'Point where reactants are in exact stoichiometric ratio.'],
+            ['Spectator ion', 'Ion that does not participate in the reaction.']
           ],
           [
-            ['Heating Curve', 'T rises within a phase; flat at phase change', String.raw`q = m c \Delta T \quad \text{(no } T \text{ change during phase change)}`, 'Temperature stays constant while a phase change occurs.']
+            ['Moles from Solution', 'n = M x V', String.raw`n = M \times V`, 'M = molarity, V = liters', 'solution volume to moles'],
+            ['Precipitate Mass', 'mass = n x M_molar', String.raw`\text{mass} = n \times M_{\text{molar}}`, 'n = moles, M = molar mass', 'convert moles to grams'],
+            ['Volume Needed', 'V = n / M', String.raw`V = \dfrac{n}{M}`, 'n = required moles', 'find minimum volume'],
+            ['Reaction Ratio', 'n_B = n_A x (coeff B/coeff A)', String.raw`n_B = n_A \times \dfrac{\text{coeff}_B}{\text{coeff}_A}`, 'coefficients', 'convert between reactants']
           ],
           [
-            { title: 'Read a Heating Curve', prompt: 'On a heating curve, why does the temperature stay flat while ice melts?', steps: ['Added heat breaks the attractions holding the solid lattice together.', 'The heat goes into changing phase, not raising temperature.'], answer: 'Energy is used to break intermolecular forces during the phase change.' }
+            { title: 'Precipitate Mass from Molarity', prompt: 'How many grams of AgCl form when 0.0500 L of 0.200 M AgNO3 reacts with excess NaCl?', steps: ['Given: V = 0.0500 L, M = 0.200 M.', 'Formula: n = M x V = 0.200 x 0.0500 = 0.0100 mol AgNO3.', 'Mole ratio AgNO3 to AgCl is 1:1, so n_AgCl = 0.0100 mol.', 'Formula: mass = n x M = 0.0100 x 143.32.', 'Solve with units: 1.43 g AgCl.', 'Sanity check: a small volume of dilute solution gives about a gram of precipitate.'], answer: '1.43 g AgCl' }
           ],
           [
-            MC('easy', 'What is the change from solid directly to gas called?', ['A) Melting', 'B) Boiling', 'C) Sublimation', 'D) Condensation'], 'C) Sublimation', 'Solid to gas directly is sublimation.'),
-            SA('hard', 'Why do ionic solids have much higher melting points than molecular solids?', 'Ionic lattices are held by strong electrostatic attractions among all ions, while molecular solids are held only by weaker intermolecular forces.', 'Ionic bonds are much stronger than intermolecular forces.'),
-            SA('medium', 'What happens to intermolecular forces when a liquid boils?', 'Most intermolecular attractions are broken, allowing molecules to escape into the gas phase.', 'Boiling overcomes intermolecular attractions.')
+            MC('easy', 'Which equation relates molarity, volume, and moles?', ['A) n = M/V', 'B) n = M x V', 'C) M = n x V', 'D) V = M x n'], 'B) n = M x V', 'Moles equal molarity times volume in liters.'),
+            H('medium', 'Find moles in 0.250 L of 0.800 M HCl.', '0.200 mol', 'n = M x V = 0.800 x 0.250 = 0.200 mol.'),
+            H('medium', 'What volume of 0.500 M NaOH is needed to provide 0.100 mol NaOH?', '0.200 L', 'V = n/M = 0.100/0.500 = 0.200 L.'),
+            SA('hard', 'How does a balanced equation help in solution stoichiometry?', 'It gives the mole ratio needed to convert moles of one solution reactant into moles of another.', 'Coefficients are mole ratios.'),
+            MC('hard', 'In a precipitation reaction, spectator ions:', ['A) form the precipitate', 'B) are canceled in the net ionic equation', 'C) change the molar mass', 'D) determine the limiting reactant'], 'B) are canceled in the net ionic equation', 'They appear on both sides unchanged.')
           ],
-          ['phase-change-heating-curve']
+          ['chem-hon-solution-stoich']
         )
       ]),
-      C('Gas Laws & the Ideal Gas Law (PV = nRT)', [
-        S('Simple Gas Laws',
+      C('Colligative Properties & Vapor Pressure', [
+        S('van ’t Hoff Factor (i), Boiling Point Elevation & Freezing Point Depression',
           [
-            'Boyle’s law says pressure and volume are inversely related at constant temperature (P₁V₁ = P₂V₂).',
-            'Charles’s law says volume and absolute temperature are directly related at constant pressure (V₁/T₁ = V₂/T₂).',
-            'Gay-Lussac’s law says pressure and absolute temperature are directly related at constant volume (P₁/T₁ = P₂/T₂).'
+            'Colligative properties depend on the number of solute particles, not their identity.',
+            'Electrolytes produce more particles and have larger colligative effects.',
+            'The van ’t Hoff factor i counts particles formed per formula unit.',
+            'Boiling point elevation and freezing point depression are proportional to molality.',
+            'Road salt and antifreeze use these effects to lower freezing points.'
           ],
           [
-            ['Boyle’s law', 'At constant temperature, gas volume is inversely proportional to pressure.'],
-            ['Charles’s law', 'At constant pressure, gas volume is directly proportional to Kelvin temperature.'],
-            ['Gay-Lussac’s law', 'At constant volume, gas pressure is directly proportional to Kelvin temperature.'],
-            ['Kelvin scale', 'An absolute temperature scale that starts at absolute zero, 0 K = −273.15 °C.']
+            ['Colligative property', 'Property depending on particle number.'],
+            ['van ’t Hoff factor (i)', 'Particles per formula unit.'],
+            ['Boiling point elevation', 'Increase in boiling point due to solute.'],
+            ['Freezing point depression', 'Decrease in freezing point due to solute.'],
+            ['Electrolyte', 'Substance that dissociates into ions.']
           ],
           [
-            ['Boyle’s Law', 'P₁V₁ = P₂V₂', String.raw`P_1 V_1 = P_2 V_2`, 'Pressure times volume stays constant at fixed temperature.'],
-            ['Charles’s Law', 'V₁ ÷ T₁ = V₂ ÷ T₂', String.raw`\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}`, 'Volume divided by Kelvin temperature is constant at fixed pressure.'],
-            ['Gay-Lussac’s Law', 'P₁ ÷ T₁ = P₂ ÷ T₂', String.raw`\dfrac{P_1}{T_1} = \dfrac{P_2}{T_2}`, 'Pressure divided by Kelvin temperature is constant at fixed volume.']
+            ['Boiling Point Elevation', 'ΔTb = i Kb m', String.raw`\Delta T_b = i K_b m`, 'i = van’t Hoff factor, Kb water = 0.512 °C/m, m = molality', 'boiling point rises'],
+            ['Freezing Point Depression', 'ΔTf = i Kf m', String.raw`\Delta T_f = i K_f m`, 'Kf water = 1.86 °C/m', 'freezing point falls'],
+            ['van ’t Hoff Factor', 'i = particles per formula unit', String.raw`i = \text{particles per formula unit}`, 'NaCl i=2, CaCl2 i=3', 'count dissolved particles'],
+            ['New Boiling Point', 'Tb = 100 + ΔTb', String.raw`T_b = 100^\circ\text{C} + \Delta T_b`, 'for water', 'add elevation to 100']
           ],
           [
-            { title: 'Use Boyle’s Law', prompt: 'A 2.0 L gas sample at 1.0 atm is compressed to 1.0 L. Find the new pressure at constant temperature.', steps: ['Use P₁V₁ = P₂V₂.', 'P₂ = (1.0 × 2.0) ÷ 1.0 = 2.0 atm.'], answer: '2.0 atm' }
+            { title: 'Freezing Point Depression', prompt: 'Find the freezing point of a 0.500 m CaCl2 solution (i = 3).', steps: ['Given: m = 0.500 m, i = 3, Kf = 1.86 °C/m.', 'Formula: ΔTf = i Kf m.', 'Substitute: 3 x 1.86 x 0.500 = 2.79 °C.', 'Solve with units: freezing point = 0.00 - 2.79 = -2.79 °C.', 'Sanity check: salt lowers the freezing point below 0 °C.'], answer: '-2.79 °C' }
           ],
           [
-            MC('easy', 'Which law relates pressure and volume at constant temperature?', ['A) Charles’s law', 'B) Boyle’s law', 'C) Gay-Lussac’s law', 'D) Graham’s law'], 'B) Boyle’s law', 'Boyle’s law links P and V at fixed T.'),
-            H('medium', 'A gas at 300 K and 1.0 L is heated to 600 K at constant pressure. Find its new volume.', '2.0 L', 'V₂ = V₁ × T₂/T₁ = 1.0 × 600/300 = 2.0 L.'),
-            H('hard', 'A gas at 2.0 atm and 300 K is heated to 450 K at constant volume. Find the new pressure.', '3.0 atm', 'P₂ = P₁ × T₂/T₁ = 2.0 × 450/300 = 3.0 atm.'),
-            SA('medium', 'Why must gas temperatures be converted to Kelvin in gas law calculations?', 'Gas laws use absolute temperature, and Kelvin starts at absolute zero, so zero volume or pressure is never reached.', 'Kelvin avoids negative temperatures in ratios.')
-          ]
+            MC('easy', 'Which solute produces the greatest colligative effect per mole?', ['A) Sugar (i=1)', 'B) NaCl (i=2)', 'C) CaCl2 (i=3)', 'D) All equal'], 'C) CaCl2 (i=3)', 'More particles give a larger effect.'),
+            H('medium', 'Find ΔTb for 0.200 m NaCl (i = 2).', '0.205 °C', 'ΔTb = 2 x 0.512 x 0.200 = 0.205 °C.'),
+            H('medium', 'Find ΔTf for 1.00 m sugar (i = 1).', '1.86 °C', 'ΔTf = 1 x 1.86 x 1.00 = 1.86 °C.'),
+            SA('hard', 'Why does an electrolyte have a larger colligative effect than a nonelectrolyte at the same molality?', 'It dissociates into more particles, increasing the total particle count.', 'Colligative effects count particles.'),
+            MC('hard', 'Adding solute to water raises the boiling point because:', ['A) solute blocks evaporation', 'B) solute adds heat', 'C) solute lowers vapor pressure', 'D) solute increases pressure'], 'C) solute lowers vapor pressure', 'Lower vapor pressure requires a higher temperature to boil.')
+          ],
+          ['chem-hon-colligative']
         ),
-        S('Ideal Gas Law & Gas Stoichiometry',
+        S('Phase Diagrams & Triple Point',
           [
-            'The ideal gas law relates pressure, volume, moles, and temperature as PV = nRT.',
-            'The ideal gas constant is 0.0821 L·atm/(mol·K) when pressure is in atm and volume is in liters.',
-            'At standard temperature and pressure (STP), one mole of any ideal gas occupies 22.4 L.'
+            'A phase diagram shows the stable phase at each pressure and temperature.',
+            'The triple point is where solid, liquid, and gas coexist.',
+            'The critical point is the end of the liquid-gas boundary.',
+            'Water has a negative slope for its solid-liquid line.',
+            'Phase diagrams can predict melting and boiling at different pressures.'
           ],
           [
-            ['Ideal gas law', 'An equation that describes gas behavior as PV = nRT.'],
-            ['STP', 'Standard temperature and pressure: 273 K and 1 atm.'],
-            ['Molar volume', 'The volume occupied by one mole of a gas at STP, about 22.4 L.'],
-            ['Ideal gas', 'A model gas whose particles have no volume and no attractions.']
+            ['Phase diagram', 'Graph of pressure vs temperature showing phases.'],
+            ['Triple point', 'Point where three phases coexist.'],
+            ['Critical point', 'End of the liquid-gas equilibrium curve.'],
+            ['Normal boiling point', 'Boiling point at 1 atm.'],
+            ['Sublimation', 'Solid to gas transition.']
+          ],
+          [],
+          [
+            { title: 'Phase Diagram Reading', prompt: 'What happens to water’s boiling point when pressure is reduced?', steps: ['Given: lower pressure on the phase diagram.', 'Formula: boiling occurs where liquid and gas curves meet.', 'At lower pressure, the liquid-gas boundary occurs at lower temperature.', 'Solve with units: boiling point decreases.', 'Sanity check: water boils below 100 °C at high altitude.'], answer: 'The boiling point decreases.' }
           ],
           [
-            ['Ideal Gas Law', 'PV = nRT', String.raw`PV = nRT`, 'P = pressure, V = volume, n = moles, R = 0.0821, T = Kelvin temperature.'],
-            ['Molar Volume at STP', '1 mol = 22.4 L', String.raw`V_m = 22.4\,\text{L/mol at STP}`, 'At STP, one mole of any ideal gas takes up 22.4 L.'],
-            ['Gas Density', 'D = PM ÷ RT', String.raw`D = \dfrac{PM}{RT}`, 'Density of an ideal gas from pressure, molar mass, and temperature.']
+            MC('easy', 'Where do solid, liquid, and gas coexist?', ['A) Critical point', 'B) Triple point', 'C) Normal boiling point', 'D) Freezing point'], 'B) Triple point', 'All three phases are in equilibrium there.'),
+            H('medium', 'If pressure increases, the boiling point of water:', ['A) decreases', 'B) increases', 'C) stays the same', 'D) becomes 0 °C'], 'B) increases', 'Higher pressure raises the boiling point.'),
+            SA('medium', 'Why does water’s solid-liquid line have a negative slope?', 'Ice is less dense than liquid water, so increasing pressure favors liquid.', 'Water expands on freezing.'),
+            SA('hard', 'What is the critical point?', 'The temperature and pressure above which liquid and gas cannot be distinguished.', 'It ends the liquid-gas boundary.'),
+            MC('hard', 'Sublimation is:', ['A) solid to liquid', 'B) liquid to gas', 'C) solid to gas', 'D) gas to solid'], 'C) solid to gas', 'Sublimation skips the liquid phase.')
+          ],
+          ['chem-hon-phase-diagram']
+        )
+      ])
+    ]
+  },
+  {
+    title: 'Unit 8: Thermochemistry & Heat Transfer',
+    summary: 'Measure heat changes, construct heating curves, and apply Hess’s law and formation enthalpies.',
+    chapters: [
+      C('Calorimetry & Phase-Change Energy', [
+        S('Calorimetry, Specific Heat & Thermal Equilibrium',
+          [
+            'Heat flows from hot to cold until thermal equilibrium is reached.',
+            'Specific heat is the heat needed to raise 1 g of a substance by 1 °C.',
+            'Coffee-cup calorimetry assumes q_system + q_surroundings = 0.',
+            'Final equilibrium temperature can be found by balancing heat lost and gained.',
+            'Sign conventions matter: exothermic processes have negative q.'
           ],
           [
-            { title: 'Use the Ideal Gas Law', prompt: 'How many moles of gas are in 2.0 L at 1.0 atm and 273 K? R = 0.0821 L·atm/(mol·K).', steps: ['Rearrange PV = nRT to n = PV ÷ RT.', 'n = (1.0 × 2.0) ÷ (0.0821 × 273) = 0.089 mol.'], answer: '0.089 mol' }
+            ['Calorimetry', 'Measuring heat changes in reactions.'],
+            ['Specific heat (c)', 'Heat per gram per degree.'],
+            ['Thermal equilibrium', 'Final shared temperature.'],
+            ['Exothermic', 'Releases heat; q < 0.'],
+            ['Endothermic', 'Absorbs heat; q > 0.']
           ],
           [
-            MC('easy', 'What is the value of R in L·atm/(mol·K)?', ['A) 8.314', 'B) 0.0821', 'C) 1.00', 'D) 22.4'], 'B) 0.0821', 'R = 0.0821 L·atm/(mol·K) when using atm and L.'),
-            H('medium', 'What volume does 2.0 mol of gas occupy at STP?', '44.8 L', '2.0 mol × 22.4 L/mol = 44.8 L.'),
-            H('hard', 'Find the pressure of 0.50 mol of gas in a 10.0 L container at 300 K.', '1.23 atm', 'P = nRT/V = 0.50 × 0.0821 × 300 / 10.0 = 1.23 atm.'),
-            SA('medium', 'When does a real gas behave most like an ideal gas?', 'At high temperature and low pressure, where particles are far apart and attractions are negligible.', 'Real gases approach ideal behavior at high T and low P.')
-          ]
+            ['Heat Transfer', 'q = m c ΔT', String.raw`q = m c \Delta T`, 'q = heat, m = mass, c = specific heat, ΔT = temperature change', 'heat from temperature change'],
+            ['Heat Balance', 'q_lost + q_gained = 0', String.raw`q_{\text{lost}} + q_{\text{gained}} = 0`, 'system and surroundings', 'energy conservation'],
+            ['Specific Heat of Water', 'c_water = 4.18 J/(g·°C)', String.raw`c_{\text{water}} = 4.18\ \text{J/(g·°C)}`, 'for water', 'common constant'],
+            ['Final Temperature', 'T_f from heat balance', String.raw`m_1 c_1 (T_f - T_1) + m_2 c_2 (T_f - T_2) = 0`, 'masses, specific heats, initial T', 'solve for T_f']
+          ],
+          [
+            { title: 'Thermal Equilibrium', prompt: 'A 50.0 g metal at 100.0 °C is dropped into 100.0 g water at 20.0 °C. If c_metal = 0.400 J/(g·°C), find T_f.', steps: ['Given: m_metal = 50.0 g, T_metal = 100.0 °C, m_water = 100.0 g, T_water = 20.0 °C.', 'Formula: q_lost + q_gained = 0.', 'Substitute: 50.0(0.400)(T_f-100.0) + 100.0(4.18)(T_f-20.0) = 0.', 'Solve with units: 20.0 T_f - 2000 + 418 T_f - 8360 = 0 → 438 T_f = 10360 → T_f = 23.7 °C.', 'Sanity check: the water temperature rises only slightly.'], answer: '23.7 °C' }
+          ],
+          [
+            MC('easy', 'What is the sign of q for an exothermic reaction?', ['A) positive', 'B) negative', 'C) zero', 'D) undefined'], 'B) negative', 'Exothermic processes release heat.'),
+            H('medium', 'Find q when 10.0 g water warms by 5.0 °C.', '209 J', 'q = m c ΔT = 10.0 x 4.18 x 5.0 = 209 J.'),
+            H('medium', 'How much heat is needed to raise 25.0 g of water from 20.0 to 30.0 °C?', '1045 J', 'q = 25.0 x 4.18 x 10.0 = 1045 J.'),
+            SA('hard', 'Why does q_system = -q_surroundings in a calorimeter?', 'Energy is conserved, so heat lost by one part is gained by the other.', 'No heat escapes to the outside.'),
+            MC('hard', 'A metal with low specific heat:', ['A) needs much heat to warm', 'B) needs little heat to warm', 'C) cannot warm', 'D) releases no heat'], 'B) needs little heat to warm', 'Low specific heat means small heat per degree.')
+          ],
+          ['chem-hon-calorimetry']
+        ),
+        S('Heating Curves & Multi-Step Enthalpy Changes',
+          [
+            'A heating curve has sloped regions where temperature changes and flat plateaus during phase changes.',
+            'Use q = m c ΔT on slopes and q = n ΔH on plateaus.',
+            'Melting and boiling occur at constant temperature while energy breaks attractions.',
+            'Total heat is the sum of each segment.',
+            'Molar heats of fusion and vaporization are phase-change enthalpies.'
+          ],
+          [
+            ['Heating curve', 'Temperature vs heat added.'],
+            ['Heat of fusion', 'Energy to melt one mole.'],
+            ['Heat of vaporization', 'Energy to boil one mole.'],
+            ['Plateau', 'Constant temperature during phase change.'],
+            ['Segment', 'One part of a multi-step heating process.']
+          ],
+          [
+            ['Heat of Fusion', 'q = n ΔH_fus', String.raw`q = n \Delta H_{\text{fus}}`, 'n = moles, ΔH_fus = molar heat of fusion', 'melting/freezing'],
+            ['Heat of Vaporization', 'q = n ΔH_vap', String.raw`q = n \Delta H_{\text{vap}}`, 'ΔH_vap = molar heat of vaporization', 'boiling/condensing'],
+            ['Sensible Heat', 'q = m c ΔT', String.raw`q = m c \Delta T`, 'm = mass, c = specific heat', 'temperature change'],
+            ['Total Heat', 'q_total = q1 + q2 + ...', String.raw`q_{\text{total}} = q_1 + q_2 + \dots`, 'segments', 'sum of all steps']
+          ],
+          [
+            { title: 'Multi-Step Heating', prompt: 'Find the heat needed to turn 18.0 g ice at 0 °C into water at 20 °C. Use ΔH_fus = 6.01 kJ/mol and c_water = 4.18 J/(g·°C).', steps: ['Given: m = 18.0 g, n = 1.00 mol.', 'Melting: q1 = n ΔH_fus = 1.00 x 6.01 = 6.01 kJ = 6010 J.', 'Warming: q2 = m c ΔT = 18.0 x 4.18 x 20.0 = 1505 J.', 'Total: q = 6010 + 1505 = 7515 J.', 'Sanity check: melting requires more energy than warming by 20 °C.'], answer: '7.52 kJ' }
+          ],
+          [
+            MC('easy', 'What happens to temperature during a phase change?', ['A) It increases', 'B) It decreases', 'C) It stays constant', 'D) It becomes zero'], 'C) It stays constant', 'Energy breaks attractions instead of raising temperature.'),
+            H('medium', 'Find q to melt 2.00 mol of ice at 0 °C if ΔH_fus = 6.01 kJ/mol.', '12.0 kJ', 'q = n ΔH_fus = 2.00 x 6.01 = 12.0 kJ.'),
+            H('medium', 'Find q to warm 50.0 g water by 10.0 °C.', '2090 J', 'q = 50.0 x 4.18 x 10.0 = 2090 J.'),
+            SA('hard', 'Why is more heat needed to vaporize water than to melt it?', 'Vaporization breaks all intermolecular attractions, while melting only loosens them.', 'ΔH_vap > ΔH_fus.'),
+            MC('hard', 'On a heating curve, the plateaus represent:', ['A) temperature change', 'B) phase change', 'C) heat loss', 'D) cooling'], 'B) phase change', 'Temperature is constant during a phase change.')
+          ],
+          ['chem-hon-heating-curve']
         )
       ]),
-      C('Solutions, Molarity & Dilutions', [
-        S('Molarity & Concentration',
+      C('Reaction Enthalpy & Hess’s Law', [
+        S('Thermochemical Equations, Stoichiometry & Bond Energies',
           [
-            'Molarity is the number of moles of solute per liter of solution.',
-            'A concentrated solution has a large amount of solute per liter, while a dilute solution has less.',
-            'To find molarity, convert solute mass to moles and divide by the solution volume in liters.'
+            'Thermochemical equations include ΔH for the reaction as written.',
+            'Scaling a reaction scales ΔH by the same factor.',
+            'Reversing a reaction changes the sign of ΔH.',
+            'Bond energies estimate ΔH as bonds broken minus bonds formed.',
+            'Breaking bonds requires energy; forming bonds releases energy.'
           ],
           [
-            ['Molarity', 'Moles of solute per liter of solution, written M.'],
-            ['Concentration', 'A measure of how much solute is dissolved in a given amount of solution.'],
-            ['Stock solution', 'A concentrated solution used to prepare more dilute solutions.']
+            ['Thermochemical equation', 'Balanced equation with ΔH.'],
+            ['Enthalpy change (ΔH)', 'Heat at constant pressure.'],
+            ['Bond energy', 'Energy to break one mole of bonds.'],
+            ['Bonds broken', 'Energy absorbed.'],
+            ['Bonds formed', 'Energy released.']
           ],
           [
-            ['Molarity', 'M = n ÷ V', String.raw`M = \dfrac{n}{V}`, 'M = molarity in mol/L, n = moles of solute, V = volume in liters.'],
-            ['Moles from Molarity', 'n = M × V', String.raw`n = M \times V`, 'Multiply molarity by liters to find moles.']
+            ['Reaction Enthalpy from Bonds', 'ΔH_rxn = Σ bonds broken - Σ bonds formed', String.raw`\Delta H_{\text{rxn}} = \sum \text{Bonds Broken} - \sum \text{Bonds Formed}`, 'bond energies', 'estimate ΔH'],
+            ['Scaled Enthalpy', 'ΔH_scaled = coefficient × ΔH', String.raw`\Delta H_{\text{scaled}} = \text{coefficient} \times \Delta H`, 'balanced coefficient', 'scale with reaction'],
+            ['Reversed Enthalpy', 'ΔH_rev = -ΔH', String.raw`\Delta H_{\text{rev}} = -\Delta H`, 'original ΔH', 'reverse changes sign'],
+            ['Enthalpy per Mole', 'ΔH = q/n', String.raw`\Delta H = \dfrac{q}{n}`, 'q = heat, n = moles', 'molar enthalpy']
           ],
           [
-            { title: 'Find Molarity', prompt: 'What is the molarity of a solution made with 0.50 mol NaCl in 2.0 L?', steps: ['Use M = n ÷ V.', 'M = 0.50 mol ÷ 2.0 L = 0.25 M.'], answer: '0.25 M' }
+            { title: 'Bond Energy Estimate', prompt: 'Estimate ΔH for H2 + Cl2 → 2 HCl using bond energies H-H 436 kJ/mol, Cl-Cl 243 kJ/mol, H-Cl 432 kJ/mol.', steps: ['Given: break 1 H-H and 1 Cl-Cl; form 2 H-Cl.', 'Formula: ΔH = Σ bonds broken - Σ bonds formed.', 'Substitute: (436 + 243) - 2(432).', 'Solve with units: 679 - 864 = -185 kJ.', 'Sanity check: forming strong H-Cl bonds releases energy.'], answer: '-185 kJ' }
           ],
           [
-            MC('easy', 'What are the units of molarity?', ['A) mol/L', 'B) g/L', 'C) L/mol', 'D) mol/kg'], 'A) mol/L', 'Molarity is moles of solute per liter of solution.'),
-            H('medium', 'How many moles of solute are in 3.0 L of 0.20 M solution?', '0.60 mol', 'n = M × V = 0.20 × 3.0 = 0.60 mol.'),
-            H('hard', 'What is the molarity if 11.7 g of NaCl (M = 58.5 g/mol) dissolves in 500 mL of solution?', '0.400 M', '11.7 ÷ 58.5 = 0.200 mol; 0.200 ÷ 0.500 L = 0.400 M.'),
-            SA('medium', 'Describe how to prepare 1.0 L of 0.50 M NaCl solution.', 'Weigh 0.50 mol (29.3 g) NaCl, dissolve it in less than 1 L water, then add water to the 1.0 L mark in a volumetric flask.', 'Use a volumetric flask and bring to final volume.')
-          ]
+            MC('easy', 'If a reaction is reversed, ΔH:', ['A) stays the same', 'B) changes sign', 'C) doubles', 'D) becomes zero'], 'B) changes sign', 'Reversing swaps reactants and products.'),
+            H('medium', 'A reaction has ΔH = -120 kJ. What is ΔH for twice the reaction?', '-240 kJ', 'ΔH_scaled = 2 x (-120) = -240 kJ.'),
+            H('medium', 'Estimate ΔH if bonds broken = 500 kJ and bonds formed = 650 kJ.', '-150 kJ', 'ΔH = 500 - 650 = -150 kJ.'),
+            SA('hard', 'Why does scaling a reaction scale ΔH?', 'Enthalpy is an extensive property tied to the amounts in the balanced equation.', 'More reactants mean more heat.'),
+            MC('hard', 'Bond breaking is:', ['A) exothermic', 'B) endothermic', 'C) neutral', 'D) spontaneous'], 'B) endothermic', 'Energy is required to break bonds.')
+          ],
+          []
         ),
-        S('Dilutions & Solubility',
+        S('Hess’s Law & Standard Enthalpies of Formation (ΔH°_f)',
           [
-            'A dilution adds solvent to lower the concentration without changing the moles of solute.',
-            'The dilution equation is M₁V₁ = M₂V₂.',
-            'Like dissolves like: polar solutes dissolve in polar solvents and nonpolar solutes in nonpolar solvents.'
+            'Hess’s law states that total enthalpy change is the same regardless of pathway.',
+            'Step reactions can be added algebraically to obtain a target reaction.',
+            'Intermediates cancel when combining steps.',
+            'Standard enthalpy of formation is the enthalpy change forming one mole of compound from elements.',
+            'Use ΔH°_rxn = Σ n ΔH°_f(products) - Σ m ΔH°_f(reactants).'
           ],
           [
-            ['Dilution', 'The process of adding solvent to reduce the concentration of a solution.'],
-            ['Solubility', 'The maximum amount of solute that dissolves in a given amount of solvent.'],
-            ['Saturated solution', 'A solution that contains the maximum solute possible at that temperature.'],
-            ['Miscible', 'Two liquids that dissolve completely in each other.']
+            ['Hess’s law', 'Enthalpy is path independent.'],
+            ['Standard enthalpy of formation', 'ΔH°_f for one mole from elements.'],
+            ['Intermediate', 'Species that cancels in a pathway.'],
+            ['State function', 'Property independent of path.'],
+            ['Target reaction', 'The overall reaction to find.']
           ],
           [
-            ['Dilution Equation', 'M₁V₁ = M₂V₂', String.raw`M_1 V_1 = M_2 V_2`, 'Moles of solute stay constant during dilution.'],
-            ['Dilution Volume', 'V₂ = (M₁V₁) ÷ M₂', String.raw`V_2 = \dfrac{M_1 V_1}{M_2}`, 'Find the final volume after dilution.']
+            ['Hess’s Law Sum', 'ΔH_total = ΔH1 + ΔH2 + ...', String.raw`\Delta H_{\text{total}} = \Delta H_1 + \Delta H_2 + \dots`, 'step enthalpies', 'add step enthalpies'],
+            ['Formation Enthalpy', 'ΔH°_rxn = Σ n ΔH°_f(products) - Σ m ΔH°_f(reactants)', String.raw`\Delta H^\circ_{\text{rxn}} = \sum n\,\Delta H^\circ_{f,\text{products}} - \sum m\,\Delta H^\circ_{f,\text{reactants}}`, 'n, m = coefficients', 'products minus reactants'],
+            ['Elements in Standard State', 'ΔH°_f = 0', String.raw`\Delta H^\circ_{f,\text{element}} = 0`, 'element in standard state', 'reference value'],
+            ['Reverse Step', 'ΔH_rev = -ΔH_step', String.raw`\Delta H_{\text{rev}} = -\Delta H_{\text{step}}`, 'step enthalpy', 'reverse changes sign']
           ],
           [
-            { title: 'Dilute a Stock Solution', prompt: 'How much water must be added to 100 mL of 2.0 M HCl to make 0.50 M HCl?', steps: ['Use M₁V₁ = M₂V₂.', 'V₂ = (2.0 × 100) ÷ 0.50 = 400 mL.', 'Add water to bring total volume from 100 mL to 400 mL, so add 300 mL.'], answer: 'Add 300 mL water to reach 400 mL total.' }
+            { title: 'Hess’s Law Pathway', prompt: 'Given step 1: A → B, ΔH1 = -100 kJ and step 2: B → C, ΔH2 = +40 kJ, find ΔH for A → C.', steps: ['Given: ΔH1 = -100 kJ, ΔH2 = +40 kJ.', 'Formula: ΔH_total = ΔH1 + ΔH2.', 'Substitute: -100 + 40.', 'Solve with units: -60 kJ.', 'Sanity check: the overall process is exothermic.'], answer: '-60 kJ' }
           ],
           [
-            MC('easy', 'What does the dilution equation M₁V₁ = M₂V₂ assume?', ['A) Moles of solute stay the same', 'B) Moles of solute increase', 'C) Volume is irrelevant', 'D) Solvent is removed'], 'A) Moles of solute stay the same', 'Adding solvent changes volume, not solute moles.'),
-            H('medium', 'What is the final concentration when 50 mL of 4.0 M solution is diluted to 200 mL?', '1.0 M', 'M₂ = (4.0 × 50) ÷ 200 = 1.0 M.'),
-            H('hard', 'How much 6.0 M stock is needed to make 250 mL of 0.50 M solution?', '20.8 mL', 'V₁ = (0.50 × 250) ÷ 6.0 = 20.8 mL.'),
-            SA('medium', 'Why does gasoline not dissolve well in water?', 'Gasoline is nonpolar and water is polar, so like dissolves like prevents strong attractions.', 'Polar solvents do not dissolve nonpolar solutes.')
-          ]
+            MC('easy', 'Hess’s law works because enthalpy is:', ['A) a state function', 'B) a catalyst', 'C) a rate constant', 'D) a concentration'], 'A) a state function', 'It depends only on initial and final states.'),
+            H('medium', 'If ΔH°_f(CO2) = -393.5 kJ/mol and ΔH°_f(CO) = -110.5 kJ/mol, find ΔH for CO + 1/2 O2 → CO2.', '-283.0 kJ', 'ΔH = -393.5 - (-110.5) = -283.0 kJ.'),
+            H('medium', 'Reverse a step with ΔH = +50 kJ. What is the new ΔH?', '-50 kJ', 'Reversing changes the sign.'),
+            SA('hard', 'Why do intermediates cancel in Hess’s law?', 'They appear as products in one step and reactants in another, so they do not appear in the net equation.', 'Only target species remain.'),
+            MC('hard', 'The standard enthalpy of formation of an element in its standard state is:', ['A) 1', 'B) 0', 'C) -1', 'D) variable'], 'B) 0', 'Elements in standard states are reference points.')
+          ],
+          ['chem-hon-hess']
+        )
+      ])
+    ]
+  },
+  {
+    title: 'Unit 9: Kinetics & Chemical Equilibrium',
+    summary: 'Relate collision theory and activation energy to reaction rates, then use equilibrium constants and Le Châtelier’s principle.',
+    chapters: [
+      C('Collision Theory, Activation Energy & Reaction Rates', [
+        S('Collision Theory, Catalysts & Potential Energy Profiles',
+          [
+            'Reactant particles must collide with proper orientation and sufficient energy.',
+            'Activation energy is the minimum energy needed for a reaction to occur.',
+            'Catalysts lower activation energy without being consumed and do not change ΔH.',
+            'Temperature, concentration, and surface area increase reaction rate.',
+            'A potential energy profile shows Ea and ΔH for a reaction.'
+          ],
+          [
+            ['Collision theory', 'Reactions occur from effective collisions.'],
+            ['Activation energy (Ea)', 'Minimum energy barrier.'],
+            ['Catalyst', 'Lowers Ea without being consumed.'],
+            ['Potential energy profile', 'Graph of energy vs reaction progress.'],
+            ['Reaction rate', 'Change in concentration over time.']
+          ],
+          [
+            ['Reaction Rate', 'Rate = -1/a Δ[A]/Δt = +1/b Δ[B]/Δt', String.raw`\text{Rate} = -\dfrac{1}{a}\dfrac{\Delta [A]}{\Delta t} = +\dfrac{1}{b}\dfrac{\Delta [B]}{\Delta t}`, 'a, b = coefficients', 'rate from concentration change'],
+            ['Arrhenius Equation', 'k = A e^{-Ea/RT}', String.raw`k = A e^{-E_a/RT}`, 'A = frequency factor, R, T', 'temperature dependence'],
+            ['Catalyzed Ea', 'Ea_cat < Ea_uncat', String.raw`E_{a,\text{cat}} < E_{a,\text{uncat}}`, 'catalyzed vs uncatalyzed', 'catalyst lowers barrier'],
+            ['Rate Constant Units', 'depends on overall order', String.raw`\text{units of } k \text{ depend on order}`, 'overall reaction order', 'k units']
+          ],
+          [
+            { title: 'Catalyst Effect', prompt: 'Explain how a catalyst changes a reaction coordinate diagram.', steps: ['Given: catalyzed and uncatalyzed pathways.', 'Formula: Ea_cat < Ea_uncat.', 'The catalyst lowers the activation energy hill.', 'ΔH remains unchanged because reactants and products are the same.', 'Sanity check: only the rate changes, not the equilibrium.'], answer: 'Lower Ea with unchanged ΔH' }
+          ],
+          [
+            MC('easy', 'A catalyst increases reaction rate by:', ['A) increasing temperature', 'B) lowering activation energy', 'C) changing ΔH', 'D) adding reactants'], 'B) lowering activation energy', 'Catalysts provide an alternate pathway with lower Ea.'),
+            H('medium', 'If Ea = 80 kJ/mol and a catalyst lowers it by 20 kJ/mol, find Ea_cat.', '60 kJ/mol', 'Ea_cat = 80 - 20 = 60 kJ/mol.'),
+            SA('medium', 'Why does a catalyst not change ΔH?', 'Reactants and products have the same energy in both pathways.', 'Catalysts affect only the path.'),
+            SA('hard', 'Name three factors that increase reaction rate.', 'Higher temperature, higher concentration, greater surface area.', 'They increase collision frequency or energy.'),
+            MC('hard', 'On a potential energy profile, Ea is:', ['A) products minus reactants', 'B) peak minus reactants', 'C) reactants minus products', 'D) peak minus products'], 'B) peak minus reactants', 'Ea is the barrier above reactants.')
+          ],
+          ['chem-hon-catalyst']
+        ),
+        S('Rate Laws (Intro)',
+          [
+            'A rate law expresses rate as k times reactant concentrations raised to powers.',
+            'Reaction orders are determined experimentally, not from coefficients.',
+            'The overall order is the sum of the individual orders.',
+            'Initial-rate data can be used to find reaction orders.',
+            'Zero-, first-, and second-order reactions have different concentration-time graphs.'
+          ],
+          [
+            ['Rate law', 'Rate = k[A]^m[B]^n.'],
+            ['Reaction order', 'Exponent in the rate law.'],
+            ['Overall order', 'Sum of exponents.'],
+            ['Rate constant (k)', 'Proportionality constant.'],
+            ['Initial rate', 'Rate at t = 0.']
+          ],
+          [
+            ['Rate Law', 'Rate = k[A]^m[B]^n', String.raw`\text{Rate} = k[A]^m[B]^n`, 'k, m, n from experiment', 'rate from concentrations'],
+            ['Overall Order', 'order = m + n', String.raw`\text{overall order} = m + n`, 'm, n = orders', 'sum of orders'],
+            ['Zero Order', 'Rate = k', String.raw`\text{Rate} = k`, 'zero order', 'rate independent of concentration'],
+            ['First Order', 'Rate = k[A]', String.raw`\text{Rate} = k[A]`, 'first order', 'rate proportional to [A]']
+          ],
+          [
+            { title: 'Finding Reaction Order', prompt: 'If doubling [A] doubles the rate, what is the order with respect to A?', steps: ['Given: rate ratio = 2 when [A] ratio = 2.', 'Formula: rate ratio = ([A]_new/[A]_old)^m.', 'Substitute: 2 = 2^m.', 'Solve with units: m = 1.', 'Sanity check: first-order behavior.'], answer: 'First order (m = 1)' }
+          ],
+          [
+            MC('easy', 'In Rate = k[A]^m, m is the:', ['A) coefficient', 'B) reaction order', 'C) molar mass', 'D) rate constant'], 'B) reaction order', 'm is the order with respect to A.'),
+            H('medium', 'If Rate = k[A]^2 and [A] triples, by what factor does rate change?', '9', 'Rate factor = 3^2 = 9.'),
+            H('medium', 'Find the overall order for Rate = k[A]^1[B]^2.', '3', 'Overall order = 1 + 2 = 3.'),
+            SA('hard', 'Why can reaction orders not be taken from balanced equation coefficients?', 'Orders are determined by the mechanism and must be found experimentally.', 'Coefficients are stoichiometry, not kinetics.'),
+            MC('hard', 'A zero-order reaction has a rate that:', ['A) increases with [A]', 'B) decreases with [A]', 'C) is independent of [A]', 'D) equals k[A]'], 'C) is independent of [A]', 'Zero order means rate = k.')
+          ],
+          ['chem-hon-rate-orders']
         )
       ]),
-      C('Colligative Properties & Solubility Curves', [
-        S('Colligative Properties',
+      C('Equilibrium Constants & Le Châtelier’s Principle', [
+        S('Dynamic Equilibrium & Writing K_eq / K_c Expressions',
           [
-            'Colligative properties depend on the number of dissolved particles, not their identity.',
-            'Dissolving a solute lowers the freezing point and raises the boiling point of a solvent.',
-            'Electrolytes produce more particles per mole than nonelectrolytes, so they have a larger effect.'
+            'Dynamic equilibrium occurs when forward and reverse rates are equal.',
+            'Concentrations are constant at equilibrium but not necessarily equal.',
+            'K_c uses molar concentrations; K_p uses partial pressures.',
+            'Pure solids and pure liquids are omitted from equilibrium expressions.',
+            'K depends only on temperature for a given reaction.'
           ],
           [
-            ['Colligative property', 'A solution property that depends on the number of solute particles present.'],
-            ['Freezing point depression', 'The lowering of a solvent’s freezing point when a solute is added.'],
-            ['Boiling point elevation', 'The raising of a solvent’s boiling point when a solute is added.'],
-            ['Electrolyte', 'A substance that dissociates into ions in water and conducts electricity.']
+            ['Dynamic equilibrium', 'Forward rate equals reverse rate.'],
+            ['Equilibrium constant (K)', 'Ratio of products to reactants at equilibrium.'],
+            ['K_c', 'Equilibrium constant using concentrations.'],
+            ['K_p', 'Equilibrium constant using partial pressures.'],
+            ['Reaction quotient (Q)', 'Same expression using current concentrations.']
           ],
           [
-            ['Freezing Point Depression', 'ΔTf = Kf × m × i', String.raw`\Delta T_f = K_f \times m \times i`, 'ΔTf = freezing point change, Kf = constant, m = molality, i = particles per formula unit.'],
-            ['Boiling Point Elevation', 'ΔTb = Kb × m × i', String.raw`\Delta T_b = K_b \times m \times i`, 'ΔTb = boiling point change, Kb = constant, m = molality, i = van’t Hoff factor.']
+            ['K_c Expression', 'K_c = [C]^c[D]^d / [A]^a[B]^b', String.raw`K_c = \dfrac{[C]^c[D]^d}{[A]^a[B]^b}`, '[ ] = molarity, exponents = coefficients', 'concentration equilibrium constant'],
+            ['K_p Expression', 'K_p = (P_C)^c(P_D)^d / (P_A)^a(P_B)^b', String.raw`K_p = \dfrac{(P_C)^c(P_D)^d}{(P_A)^a(P_B)^b}`, 'P = partial pressure', 'pressure equilibrium constant'],
+            ['K_p and K_c', 'K_p = K_c(RT)^{Δn}', String.raw`K_p = K_c(RT)^{\Delta n}`, 'Δn = change in moles of gas', 'convert Kc to Kp'],
+            ['Omit Pure Phases', 'solids and liquids excluded', String.raw`\text{omit (s) and (l) from } K`, 'only (g) and (aq)', 'pure phases have constant activity']
           ],
           [
-            { title: 'Compare Particle Count', prompt: 'Why does 1 M NaCl have a larger boiling point elevation than 1 M glucose?', steps: ['NaCl dissociates into 2 ions per formula unit (Na⁺ and Cl⁻).', 'Glucose stays as 1 particle, so NaCl gives about twice as many particles.'], answer: 'NaCl produces more particles in solution.' }
+            { title: 'Writing K_c', prompt: 'Write K_c for N2(g) + 3 H2(g) ⇌ 2 NH3(g).', steps: ['Given: reactants N2 and H2, product NH3.', 'Formula: K_c = [products]/[reactants] with exponents.', 'Substitute: K_c = [NH3]^2 / ([N2][H2]^3).', 'Solve with units: expression above.', 'Sanity check: products in numerator, reactants in denominator.'], answer: 'K_c = [NH3]^2 / ([N2][H2]^3)' }
           ],
           [
-            MC('easy', 'What does adding a solute do to the boiling point of water?', ['A) Raises it', 'B) Lowers it', 'C) Leaves it unchanged', 'D) Makes it freeze'], 'A) Raises it', 'Boiling point elevation raises the boiling point.'),
-            H('medium', 'If 1 mol of glucose raises the boiling point by 0.51 °C, what rise does 1 mol of NaCl cause in the same solvent (i = 2)?', '1.02 °C', 'ΔT = Kb × m × i; 0.51 × 2 = 1.02 °C.'),
-            H('hard', 'A 0.10 m solution of CaCl₂ has i = 3. If Kf = 1.86 °C/m, find the freezing point depression.', '0.558 °C', 'ΔTf = 1.86 × 0.10 × 3 = 0.558 °C.'),
-            SA('medium', 'Are colligative properties affected by solute identity? Explain.', 'No, they depend only on the number of solute particles, not what the particles are.', 'Colligative means particle-count dependent.')
-          ]
+            MC('easy', 'At dynamic equilibrium, forward and reverse rates are:', ['A) zero', 'B) equal', 'C) opposite', 'D) infinite'], 'B) equal', 'Equilibrium is dynamic, not stopped.'),
+            H('medium', 'Write K_c for A + B ⇌ C if coefficients are 1.', 'K_c = [C]/([A][B])', 'Products over reactants with coefficients as exponents.'),
+            SA('medium', 'Why are pure solids omitted from K expressions?', 'Their concentrations are constant and incorporated into K.', 'Only changing species appear.'),
+            SA('hard', 'Does K change if concentration changes?', 'No, K changes only with temperature.', 'Concentration changes shift Q, not K.'),
+            MC('hard', 'K_p is used for reactions involving:', ['A) only solids', 'B) only liquids', 'C) gases', 'D) aqueous ions only'], 'C) gases', 'K_p uses partial pressures.')
+          ],
+          []
         ),
-        S('Solubility Curves & Gas Solubility',
+        S('Reaction Quotient (Q) & Le Châtelier’s Principle',
           [
-            'A solubility curve shows how much solute dissolves in a given amount of water at different temperatures.',
-            'Most solids become more soluble as temperature rises, while gases become less soluble.',
-            'A solution above the curve is supersaturated and can crystallize when disturbed.'
+            'Q has the same form as K but uses current concentrations.',
+            'If Q < K, the reaction shifts right; if Q > K, it shifts left.',
+            'Le Châtelier’s principle says a system at equilibrium opposes a stress.',
+            'Changes in concentration, pressure, volume, or temperature can shift equilibrium.',
+            'Adding an inert gas at constant volume does not shift equilibrium.'
           ],
           [
-            ['Solubility curve', 'A graph showing solute solubility versus temperature.'],
-            ['Unsaturated solution', 'A solution that can still dissolve more solute at that temperature.'],
-            ['Supersaturated solution', 'An unstable solution that holds more solute than normally possible at that temperature.'],
-            ['Henry’s law', 'The rule that gas solubility increases as pressure increases.']
+            ['Reaction quotient (Q)', 'Current ratio of products to reactants.'],
+            ['Le Châtelier’s principle', 'Equilibrium opposes stress.'],
+            ['Shift right', 'Toward products.'],
+            ['Shift left', 'Toward reactants.'],
+            ['Stress', 'Change in concentration, pressure, or temperature.']
           ],
           [
-            ['Henry’s Law', 'S_gas = k × P_gas', String.raw`S_{\text{gas}} = k P_{\text{gas}}`, 'Dissolved gas concentration is proportional to the gas pressure above the liquid.']
+            ['Reaction Quotient', 'Q = [C]^c[D]^d / [A]^a[B]^b', String.raw`Q = \dfrac{[C]^c[D]^d}{[A]^a[B]^b}`, 'current concentrations', 'same form as K'],
+            ['Q vs K', 'Q < K shifts right; Q > K shifts left', String.raw`Q < K \Rightarrow \text{shift right}`, 'compare Q and K', 'predict shift direction'],
+            ['Temperature Effect', 'heat as reactant or product', String.raw`\text{add heat} \Rightarrow \text{shift away from heat}`, 'endothermic/exothermic', 'temperature shifts equilibrium'],
+            ['Pressure Effect', 'fewer gas moles favored at high P', String.raw`\text{high } P \Rightarrow \text{fewer gas moles}`, 'gas-phase reactions', 'pressure shifts equilibrium']
           ],
           [
-            { title: 'Predict Solubility', prompt: 'A saturated solution of KNO₃ is cooled from 60 °C to 20 °C. What happens?', steps: ['KNO₃ is less soluble at lower temperature.', 'Excess solute cannot stay dissolved and crystallizes out.'], answer: 'Solid KNO₃ crystallizes out.' }
+            { title: 'Q vs K Prediction', prompt: 'For A ⇌ B, K = 4.0. If [A] = 0.50 M and [B] = 1.0 M, find Q and the shift.', steps: ['Given: [A] = 0.50 M, [B] = 1.0 M, K = 4.0.', 'Formula: Q = [B]/[A].', 'Substitute: Q = 1.0/0.50 = 2.0.', 'Compare: Q < K.', 'Conclusion: reaction shifts right toward products.', 'Sanity check: more product is needed to reach K.'], answer: 'Q = 2.0; shifts right' }
           ],
           [
-            MC('easy', 'As temperature rises, what usually happens to a gas’s solubility in water?', ['A) Increases', 'B) Decreases', 'C) Stays the same', 'D) Doubles'], 'B) Decreases', 'Gas solubility decreases as temperature rises.'),
-            SA('hard', 'Why does a warm soda go flat faster than a cold soda?', 'Warming lowers gas solubility, so dissolved CO₂ escapes from the liquid more readily.', 'Gas solubility decreases as temperature rises.'),
-            SA('medium', 'What is a supersaturated solution?', 'A solution that contains more solute than it normally should at that temperature and can crystallize when disturbed.', 'It is unstable and holds excess solute.')
-          ]
+            MC('easy', 'If Q < K, the reaction shifts:', ['A) left', 'B) right', 'C) not at all', 'D) both ways'], 'B) right', 'More product is needed to reach equilibrium.'),
+            H('medium', 'Find Q for [B]/[A] if [A] = 0.20 M and [B] = 0.80 M.', '4.0', 'Q = 0.80/0.20 = 4.0.'),
+            SA('medium', 'What happens to equilibrium when pressure increases in a gas reaction?', 'It shifts toward the side with fewer moles of gas.', 'Fewer gas particles reduce pressure.'),
+            SA('hard', 'Why does adding an inert gas at constant volume not shift equilibrium?', 'Concentrations of reactants and products do not change.', 'Q remains equal to K.'),
+            MC('hard', 'Increasing temperature for an exothermic reaction:', ['A) shifts right', 'B) shifts left', 'C) no shift', 'D) stops reaction'], 'B) shifts left', 'Heat is a product, so adding heat shifts left.')
+          ],
+          ['chem-hon-le-chatelier']
+        )
+      ])
+    ]
+  },
+  {
+    title: 'Unit 10: Acids, Bases & Redox (Intro)',
+    summary: 'Calculate pH and pOH, analyze titrations, and introduce oxidation-reduction reactions and galvanic cells.',
+    chapters: [
+      C('Brønsted-Lowry Acids/Bases, pH Math & Titrations', [
+        S('Brønsted-Lowry Theory, Conjugate Pairs & Full pH/pOH Calculations',
+          [
+            'A Brønsted-Lowry acid donates a proton; a base accepts a proton.',
+            'Conjugate acid-base pairs differ by one proton.',
+            'Water autoionizes: Kw = [H+][OH-] = 1.0 × 10^-14 at 25 °C.',
+            'pH and pOH are logarithmic measures of ion concentrations.',
+            'At 25 °C, pH + pOH = 14.'
+          ],
+          [
+            ['Brønsted-Lowry acid', 'Proton donor.'],
+            ['Brønsted-Lowry base', 'Proton acceptor.'],
+            ['Conjugate pair', 'Acid and base differing by one proton.'],
+            ['Autoionization of water', 'Water produces H+ and OH-.'],
+            ['pH', 'Negative log of [H+].']
+          ],
+          [
+            ['Water Ion Product', 'Kw = [H+][OH-] = 1.0 × 10^-14', String.raw`K_w = [\text{H}^+][\text{OH}^-] = 1.0 \times 10^{-14}`, 'at 25 °C', 'autoionization'],
+            ['pH', 'pH = -log[H+]', String.raw`\text{pH} = -\log[\text{H}^+]`, '[H+] in M', 'acidity'],
+            ['[H+] from pH', '[H+] = 10^-pH', String.raw`[\text{H}^+] = 10^{-\text{pH}}`, 'pH', 'reverse pH'],
+            ['pOH', 'pOH = -log[OH-]', String.raw`\text{pOH} = -\log[\text{OH}^-]`, '[OH-] in M', 'basicity'],
+            ['pH + pOH', 'pH + pOH = 14', String.raw`\text{pH} + \text{pOH} = 14`, 'at 25 °C', 'relationship']
+          ],
+          [
+            { title: 'pH from [H+]', prompt: 'Find the pH of a solution with [H+] = 2.0 × 10^-4 M.', steps: ['Given: [H+] = 2.0 × 10^-4 M.', 'Formula: pH = -log[H+].', 'Substitute: pH = -log(2.0 × 10^-4).', 'Solve with units: pH = 3.70.', 'Sanity check: acidic solution has pH < 7.'], answer: '3.70' }
+          ],
+          [
+            MC('easy', 'A Brønsted-Lowry acid:', ['A) accepts protons', 'B) donates protons', 'C) accepts electrons', 'D) donates electrons'], 'B) donates protons', 'Acids donate protons.'),
+            H('medium', 'Find [H+] if pH = 5.00.', '1.0 × 10^-5 M', '[H+] = 10^-5.00 = 1.0 × 10^-5 M.'),
+            H('medium', 'Find pOH if pH = 9.25.', '4.75', 'pOH = 14 - 9.25 = 4.75.'),
+            SA('hard', 'What is a conjugate acid-base pair?', 'Two species differing by one proton.', 'The acid has one more proton.'),
+            MC('hard', 'At 25 °C, Kw equals:', ['A) 1.0 × 10^-7', 'B) 1.0 × 10^-14', 'C) 1.0 × 10^-1', 'D) 14'], 'B) 1.0 × 10^-14', 'Kw = [H+][OH-].')
+          ],
+          []
+        ),
+        S('Acid-Base Titrations & Equivalence Points',
+          [
+            'A titration determines an unknown concentration by reacting it with a known solution.',
+            'The equivalence point occurs when moles of acid equal moles of base for a 1:1 reaction.',
+            'Strong acid-strong base titrations have an equivalence point at pH 7.',
+            'Indicators change color near the equivalence point.',
+            'Mole-ratio stoichiometry connects volumes and molarities.'
+          ],
+          [
+            ['Titration', 'Technique to find unknown concentration.'],
+            ['Equivalence point', 'Moles of acid equal moles of base.'],
+            ['Indicator', 'Substance that changes color near equivalence.'],
+            ['Strong acid', 'Fully dissociates in water.'],
+            ['Strong base', 'Fully dissociates in water.']
+          ],
+          [
+            ['Equivalence (1:1)', 'M_a V_a = M_b V_b', String.raw`M_a V_a = M_b V_b`, 'M = molarity, V = volume', '1:1 monoprotic titration'],
+            ['Moles of acid', 'n_a = M_a V_a', String.raw`n_a = M_a V_a`, 'M_a, V_a', 'moles of acid'],
+            ['Moles of base', 'n_b = M_b V_b', String.raw`n_b = M_b V_b`, 'M_b, V_b', 'moles of base'],
+            ['Mole ratio', 'n_a/n_b from balanced equation', String.raw`\dfrac{n_a}{n_b} = \text{ratio}`, 'balanced coefficients', 'stoichiometric ratio']
+          ],
+          [
+            { title: 'Unknown Molarity', prompt: 'A 25.0 mL HCl sample is titrated with 0.100 M NaOH; 30.0 mL of base is required. Find M_HCl.', steps: ['Given: V_a = 25.0 mL, M_b = 0.100 M, V_b = 30.0 mL.', 'Formula: M_a V_a = M_b V_b.', 'Substitute: M_a × 25.0 = 0.100 × 30.0.', 'Solve with units: M_a = 3.00/25.0 = 0.120 M.', 'Sanity check: slightly more base than acid volume implies higher acid molarity.'], answer: '0.120 M' }
+          ],
+          [
+            MC('easy', 'At the equivalence point of a strong acid-strong base titration:', ['A) pH = 0', 'B) pH = 7', 'C) pH = 14', 'D) pH = 1'], 'B) pH = 7', 'Neutralization of strong acid and strong base.'),
+            H('medium', 'Find M_acid if 20.0 mL acid requires 16.0 mL of 0.250 M base (1:1).', '0.200 M', 'M_a = (0.250 × 16.0)/20.0 = 0.200 M.'),
+            H('medium', 'Find V_base if 50.0 mL of 0.100 M acid is titrated with 0.200 M base (1:1).', '25.0 mL', 'V_b = (0.100 × 50.0)/0.200 = 25.0 mL.'),
+            SA('hard', 'Why is phenolphthalein used in strong acid-strong base titrations?', 'It changes color near pH 7-10, close to the equivalence point.', 'Its transition range brackets the endpoint.'),
+            MC('hard', 'The equivalence point is where:', ['A) indicator changes color', 'B) moles acid = moles base', 'C) pH = 1', 'D) volume added is zero'], 'B) moles acid = moles base', 'Stoichiometric equality.')
+          ],
+          ['chem-hon-titration']
+        )
+      ]),
+      C('Oxidation-Reduction (Redox) Reactions', [
+        S('Oxidation Numbers & Identifying Redox Agents',
+          [
+            'Oxidation numbers track electron transfer in compounds.',
+            'The oxidation number of an element in its standard state is zero.',
+            'Oxygen is usually -2; hydrogen is usually +1.',
+            'Oxidation is loss of electrons; reduction is gain of electrons (OIL RIG).',
+            'The oxidizing agent is reduced; the reducing agent is oxidized.'
+          ],
+          [
+            ['Oxidation number', 'Charge an atom would have if electrons were assigned to the more electronegative atom.'],
+            ['Oxidation', 'Loss of electrons.'],
+            ['Reduction', 'Gain of electrons.'],
+            ['Oxidizing agent', 'Species that is reduced.'],
+            ['Reducing agent', 'Species that is oxidized.']
+          ],
+          [],
+          [
+            { title: 'Assigning Oxidation States', prompt: 'Assign oxidation numbers in H2O.', steps: ['Given: H2O is neutral.', 'Hydrogen is +1, so two H contribute +2.', 'Oxygen must be -2 to balance.', 'Check: +2 + (-2) = 0.', 'Sanity check: matches standard rules.'], answer: 'H = +1, O = -2' }
+          ],
+          [
+            MC('easy', 'Oxidation is:', ['A) gain of electrons', 'B) loss of electrons', 'C) gain of protons', 'D) loss of protons'], 'B) loss of electrons', 'OIL RIG: Oxidation Is Loss.'),
+            H('medium', 'What is the oxidation number of oxygen in H2O2 (peroxide)?', '-1', 'Peroxides are an exception: oxygen is -1.'),
+            SA('medium', 'In the reaction Zn + Cu2+ → Zn2+ + Cu, which species is oxidized?', 'Zn', 'Zn loses electrons to become Zn2+.'),
+            SA('hard', 'What is the oxidizing agent in the same reaction?', 'Cu2+', 'Cu2+ gains electrons and is reduced.'),
+            MC('hard', 'The oxidation number of an element in its standard state is:', ['A) +1', 'B) -1', 'C) 0', 'D) variable'], 'C) 0', 'Elements in standard states have oxidation number 0.')
+          ],
+          []
+        ),
+        S('Balancing Simple Redox Half-Reactions & Galvanic Cells (Intro)',
+          [
+            'Redox reactions can be split into oxidation and reduction half-reactions.',
+            'In a galvanic cell, oxidation occurs at the anode and reduction at the cathode.',
+            'Electrons flow from anode to cathode through the external wire.',
+            'A salt bridge maintains charge balance by allowing ion migration.',
+            'Cell potential is calculated as E°_cell = E°_cathode - E°_anode.'
+          ],
+          [
+            ['Half-reaction', 'Oxidation or reduction part of a redox reaction.'],
+            ['Anode', 'Electrode where oxidation occurs.'],
+            ['Cathode', 'Electrode where reduction occurs.'],
+            ['Salt bridge', 'Maintains charge balance between half-cells.'],
+            ['Cell potential (E°_cell)', 'Driving force of the cell.']
+          ],
+          [
+            ['Cell Potential', 'E°_cell = E°_cathode - E°_anode', String.raw`E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}}`, 'standard reduction potentials', 'cell driving force'],
+            ['Oxidation Half-Reaction', 'loss of electrons', String.raw`\text{oxidation: } \text{species} \rightarrow \text{species} + e^-`, 'anode', 'oxidation at anode'],
+            ['Reduction Half-Reaction', 'gain of electrons', String.raw`\text{reduction: } \text{species} + e^- \rightarrow \text{species}`, 'cathode', 'reduction at cathode'],
+            ['Electron Flow', 'anode → cathode', String.raw`e^- \text{ flow: anode} \rightarrow \text{cathode}`, 'external wire', 'electron movement']
+          ],
+          [
+            { title: 'Galvanic Cell Potential', prompt: 'Given E°_cathode = +0.34 V and E°_anode = -0.76 V, find E°_cell.', steps: ['Given: E°_cathode = +0.34 V, E°_anode = -0.76 V.', 'Formula: E°_cell = E°_cathode - E°_anode.', 'Substitute: 0.34 - (-0.76).', 'Solve with units: 1.10 V.', 'Sanity check: positive potential means spontaneous.'], answer: '1.10 V' }
+          ],
+          [
+            MC('easy', 'Oxidation occurs at the:', ['A) cathode', 'B) anode', 'C) salt bridge', 'D) voltmeter'], 'B) anode', 'Anode is oxidation.'),
+            H('medium', 'If E°_cathode = +0.80 V and E°_anode = +0.34 V, find E°_cell.', '0.46 V', 'E°_cell = 0.80 - 0.34 = 0.46 V.'),
+            SA('medium', 'What is the role of the salt bridge?', 'It maintains charge balance by allowing ion flow.', 'Without it, charge buildup stops the reaction.'),
+            SA('hard', 'Which direction do electrons flow in a galvanic cell?', 'From anode to cathode.', 'Oxidation releases electrons at the anode.'),
+            MC('hard', 'A positive E°_cell indicates a reaction that is:', ['A) nonspontaneous', 'B) spontaneous', 'C) at equilibrium', 'D) impossible'], 'B) spontaneous', 'Positive cell potential means spontaneous.')
+          ],
+          ['chem-hon-galvanic']
         )
       ])
     ]
   }
 ];
+
+export default unitsPart2;

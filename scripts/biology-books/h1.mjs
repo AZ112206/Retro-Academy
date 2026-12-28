@@ -1,415 +1,620 @@
-// honors.part1.mjs — honors units 1–2 (chapters 1–7).
-const S = (title, facts, vocab, formulas, examples, problems, figures = []) => ({
-  title, facts, vocab, formulas, examples, problems, figures
+// honors.part1.mjs — Biology [Honors] Units 1–2 (Chapters 1–4, 8 sections).
+const S = (title, facts, vocab, formulas, examples, problems, figures = [], extra = {}) => ({
+  title, facts, vocab, formulas, examples, problems, figures, ...extra
 });
 const C = (title, sections) => ({ title, sections });
 
 export const unitsPart1 = [
   {
-    title: 'Unit 1: Foundations & Biochemistry',
-    summary: 'Practice experimental design, learn the chemistry of life, and see how enzymes control reactions.',
+    title: 'Unit 1: Biochemistry, Water & Enzyme Kinetics',
+    summary: 'Design controlled experiments, explain water and buffers, and analyze how enzymes and inhibitors control reaction rates.',
     chapters: [
-      C('Nature of Science, Lab Design & Characteristics of Life', [
-        S('Characteristics of Life & Levels of Organization',
+      C('Experimental Design, Microscopy & Water Chemistry', [
+        S('Experimental Design, CER & Standard Error',
           [
-            'All living things share key properties: organization, metabolism, homeostasis, growth, reproduction, response to stimuli, and adaptation.',
-            'Life is organized from atoms and molecules to cells, tissues, organs, organ systems, organisms, populations, communities, ecosystems, and the biosphere.',
-            'A cell is the smallest unit that can carry out all the activities of life.',
-            'Homeostasis is the maintenance of a stable internal environment despite changes outside.'
+            'A hypothesis is a testable prediction; the null hypothesis states there is no effect or no difference between groups.',
+            'A valid experiment changes one independent variable, measures the dependent variable, and holds constants the same.',
+            'A positive control shows the test can produce the expected result, while a negative control shows the test does not react without the target.',
+            'A confounding variable is an extra factor that changes with the independent variable and can explain the result instead.',
+            'Claim–Evidence–Reasoning (CER) links a conclusion to data and to a scientific principle; error bars of ± SEM show how precise the mean is.'
           ],
           [
-            ['Homeostasis', 'The maintenance of stable internal conditions in a living thing.'],
-            ['Metabolism', 'All the chemical reactions that build up and break down molecules in an organism.'],
-            ['Biosphere', 'The part of Earth where life exists.'],
-            ['Organ system', 'A group of organs that work together to carry out a major body function.']
+            ['hypothesis', 'A testable prediction about the outcome of an experiment.'],
+            ['null hypothesis', 'The statement that there is no effect or no difference between groups.'],
+            ['independent variable', 'The factor the experimenter changes on purpose.'],
+            ['dependent variable', 'The factor measured as the outcome of the experiment.'],
+            ['positive control', 'A group that should give a known positive result, proving the test works.'],
+            ['negative control', 'A group that should give no result, proving the test is not reacting to something else.'],
+            ['confounding variable', 'An extra variable that changes with the independent variable and can distort the result.'],
+            ['Claim-Evidence-Reasoning (CER)', 'A way to write an argument: state the claim, give the evidence, and explain the reasoning.'],
+            ['quantitative data', 'Data measured with numbers, such as length, mass, or time.'],
+            ['qualitative data', 'Data described with words or observations, such as color or texture.'],
+            ['standard error', 'A measure of how much the sample mean is likely to differ from the true mean; SEM = s / √n.'],
+            ['homeostasis', 'The maintenance of a stable internal environment in a living thing.'],
+            ['emergent properties', 'New properties that appear when parts combine into a larger system, such as life emerging from molecules.']
           ],
           [
-            ['Levels of Organization', 'atom → molecule → cell → tissue → organ → organ system → organism', String.raw`\text{atom} \rightarrow \text{cell} \rightarrow \text{tissue} \rightarrow \text{organ} \rightarrow \text{organism}`, 'Life is organized from simple to complex levels.'],
-            ['Homeostasis', 'change → receptor → control center → effector → response', String.raw`\text{stimulus} \rightarrow \text{receptor} \rightarrow \text{control center} \rightarrow \text{effector} \rightarrow \text{response}`, 'A feedback loop keeps internal conditions stable.']
+            ['Standard Error of the Mean', 'SEM = s / √n', String.raw`\text{SEM} = \dfrac{s}{\sqrt{n}}`, 's = sample standard deviation, n = number of measurements.'],
+            ['Mean', 'mean = Σx / n', String.raw`\bar{x} = \dfrac{\sum x}{n}`, 'Σx = sum of measurements, n = number of measurements.']
           ],
           [
-            { title: 'Classify a Structure', prompt: 'The heart is made of muscle tissue and pumps blood. Which level of organization is the heart?', steps: ['Different tissues combine to form a structure with a specific job.', 'A structure made of tissues that performs a job is an organ.'], answer: 'Organ' }
+            {
+              title: 'Calculate SEM and Interpret Error Bars',
+              prompt: 'A group of 16 plants has a mean height of 12 cm and a sample standard deviation of 4 cm. Find the SEM and state what a small SEM means.',
+              steps: ['Use SEM = s / √n.', 'Substitute: SEM = 4 / √16 = 4 / 4 = 1 cm.', 'A small SEM means the sample mean is precise and likely close to the true mean.'],
+              answer: 'SEM = 1 cm; the mean is precise.'
+            },
+            {
+              title: 'Write a CER Argument',
+              prompt: 'Plants given fertilizer grew 14 cm on average and control plants grew 9 cm. Write a CER argument.',
+              steps: ['Claim: fertilizer increases plant growth.', 'Evidence: the fertilized group averaged 14 cm and the control averaged 9 cm, a 5 cm difference.', 'Reasoning: fertilizer supplies nitrogen, which plants use to build proteins and chlorophyll, so growth increases.'],
+              answer: 'Claim: fertilizer increases growth. Evidence: 14 cm vs 9 cm. Reasoning: nitrogen supports protein and chlorophyll synthesis.'
+            }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which is the smallest level of organization that can carry out all life processes?', c: ['A) Atom', 'B) Cell', 'C) Organ', 'D) Ecosystem'], a: 'B) Cell', s: 'The cell is the basic unit of life.' },
-            { d: 'medium', t: 'calculation', p: 'A cell is 20 µm long. A tissue is a sheet of 1,000,000 such cells arranged in a 1 cm² area? Calculate how many cells fit along 2 cm if each cell is 20 µm wide (1 cm = 10,000 µm).', a: '1,000 cells', s: '2 cm = 20,000 µm; 20,000 ÷ 20 = 1,000 cells.' },
-            { d: 'medium', t: 'short_answer', p: 'Why is homeostasis important for enzymes in the body?', a: 'Enzymes work best at a particular temperature and pH; homeostasis keeps conditions near those values.', s: 'Enzymes can denature when conditions change too much.' }
-          ]
+            { d: 'easy', t: 'multiple_choice', p: 'A student tests how light intensity affects photosynthesis. What is the independent variable?', c: ['A) Oxygen produced', 'B) Light intensity', 'C) Water volume', 'D) Temperature'], a: 'B) Light intensity', s: 'The factor changed on purpose is light intensity.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which group proves that a test can detect the target substance?', c: ['A) Negative control', 'B) Positive control', 'C) Experimental group', 'D) Confounding group'], a: 'B) Positive control', s: 'A positive control should give a known positive result.' },
+            { d: 'medium', t: 'calculation', p: 'A sample of 25 cells has a standard deviation of 5 µm. Find the SEM.', a: '1 µm', s: 'SEM = 5 / √25 = 5 / 5 = 1 µm.' },
+            { d: 'medium', t: 'short_answer', p: 'Why is a confounding variable a problem in an experiment?', a: 'It changes along with the independent variable, so you cannot tell which factor caused the result.', s: 'A confounder gives an alternative explanation for the data.' },
+            { d: 'hard', t: 'short_answer', p: 'Explain how CER argumentation uses evidence and reasoning.', a: 'The claim states the conclusion; the evidence gives the data; the reasoning explains why the data support the claim using a scientific principle.', s: 'CER links data to a conclusion through a principle.' }
+          ],
+          ['bio-hon-cer-design'],
+          {
+            overview: [
+              'Honors experiments test one independent variable at a time and use controls to make the result trustworthy. A positive control proves the test can detect a real effect, and a negative control proves the test does not react when it should not.',
+              'Good data analysis reports the mean and the standard error (SEM). Error bars of ± SEM show how precise the mean is, and overlapping error bars suggest the groups may not really differ.',
+              'Scientists communicate with Claim–Evidence–Reasoning (CER). The claim is the conclusion, the evidence is the data, and the reasoning is the principle that connects them.'
+            ],
+            commonMisconceptions: [
+              { myth: 'A hypothesis is just a guess.', reality: 'A hypothesis is a testable prediction based on observations and prior knowledge.' },
+              { myth: 'A negative control is the same as no control.', reality: 'A negative control is a real group that should show no effect, proving the test is not giving false positives.' }
+            ],
+            labOrDemo: {
+              title: 'Catalase Rate with CER',
+              time: '40 min',
+              materials: 'Hydrogen peroxide, potato discs, test tubes, stopwatch, ruler, graph paper',
+              steps: [
+                'Place equal potato discs in 5 mL of hydrogen peroxide as the experimental group.',
+                'Use boiled potato discs as the negative control and fresh discs with a known catalyst as the positive control.',
+                'Measure the height of foam every 10 seconds for 2 minutes.',
+                'Calculate the mean and SEM for three trials.',
+                'Write a CER argument explaining whether the enzyme catalase sped up the reaction.'
+              ],
+              takeaway: 'Controls and error bars make a CER argument strong and repeatable.'
+            }
+          }
         ),
-        S('Experimental Design, Controls & Data Analysis',
+        S('Water Chemistry, Buffers & Macromolecule Synthesis',
           [
-            'A valid experiment tests one independent variable at a time while keeping control variables constant.',
-            'The control group receives no treatment or a standard treatment and gives a baseline for comparison.',
-            'Repeated trials and large sample sizes reduce the effect of random error.',
-            'Data are analyzed with tables and graphs; a hypothesis is supported when results match predictions and rejected when they do not.'
+            'Oxygen is more electronegative than hydrogen, so water forms polar covalent bonds and molecules attract through hydrogen bonds.',
+            'Hydrogen bonding gives water cohesion, adhesion, a high specific heat capacity, and evaporative cooling.',
+            'The carbonic acid–bicarbonate system (H₂CO₃ ⇌ H⁺ + HCO₃⁻) buffers blood and keeps pH near 7.4.',
+            'Dehydration synthesis joins monomers by removing water; hydrolysis breaks polymers by adding water.',
+            'pH = −log[H⁺], and pH + pOH = 14, so each pH unit is a tenfold change in hydrogen ion concentration.'
           ],
           [
-            ['Independent variable', 'The one factor an experimenter changes on purpose.'],
-            ['Dependent variable', 'The factor measured as the outcome of an experiment.'],
-            ['Control group', 'A comparison group that does not receive the experimental treatment.'],
-            ['Reliability', 'How consistently a measurement gives the same result when repeated.']
+            ['electronegativity', 'The tendency of an atom to pull shared electrons toward itself.'],
+            ['polar covalent bond', 'A bond in which electrons are shared unequally, giving atoms slight charges.'],
+            ['hydrogen bond', 'A weak attraction between a slightly positive hydrogen atom and a slightly negative atom.'],
+            ['cohesion', 'The attraction between water molecules.'],
+            ['adhesion', 'The attraction between water and other surfaces.'],
+            ['evaporative cooling', 'The removal of heat when water evaporates from a surface.'],
+            ['specific heat capacity', 'The heat needed to raise the temperature of 1 g of a substance by 1 °C.'],
+            ['hydrophilic', 'Water-attracting; polar or charged.'],
+            ['hydrophobic', 'Water-repelling; nonpolar.'],
+            ['buffer', 'A substance that resists changes in pH when acid or base is added.'],
+            ['carbonic acid-bicarbonate system', 'A buffer pair in blood: H₂CO₃ ⇌ H⁺ + HCO₃⁻.'],
+            ['dehydration synthesis', 'A reaction that joins monomers by removing a water molecule.'],
+            ['hydrolysis', 'A reaction that breaks a polymer by adding a water molecule.']
           ],
           [
-            ['Percent Change', '% change = ((new − old) ÷ old) × 100%', String.raw`\%\,\text{change} = \dfrac{\text{new} - \text{old}}{\text{old}} \times 100\%`, 'Used to compare a measured result with a starting value.'],
-            ['Mean', 'mean = Σx ÷ n', String.raw`\bar{x} = \dfrac{\sum x}{n}`, 'The average of all measurements; Σx is the sum and n is the number of trials.']
+            ['pH', 'pH = −log[H⁺]', String.raw`\text{pH} = -\log[\text{H}^+]`, 'Each pH unit is a tenfold change in H⁺ concentration.'],
+            ['pH and pOH', 'pH + pOH = 14', String.raw`\text{pH} + \text{pOH} = 14`, 'At 25 °C the two values always sum to 14.']
           ],
           [
-            { title: 'Find the Mean of Trials', prompt: 'Four trials give 12 g, 14 g, 13 g, and 13 g. Find the mean.', steps: ['Add the values: 12 + 14 + 13 + 13 = 52 g.', 'Divide by the number of trials: 52 ÷ 4 = 13 g.'], answer: '13 g' },
-            { title: 'Calculate Percent Change', prompt: 'A plant grows from 8 cm to 10 cm. Find the percent change in height.', steps: ['Difference = 10 − 8 = 2 cm.', 'Divide by the old value and multiply by 100: (2 ÷ 8) × 100 = 25%.'], answer: '25% increase' }
+            {
+              title: 'Compare H⁺ Concentration',
+              prompt: 'Solution A has pH 4 and solution B has pH 6. How many times more H⁺ does A have?',
+              steps: ['Each pH unit is a 10-fold change.', 'The difference is 2 units, so the factor is 10² = 100.'],
+              answer: '100 times more H⁺'
+            },
+            {
+              title: 'Find pOH and [H⁺]',
+              prompt: 'A solution has pH 9. Find its pOH and its H⁺ concentration.',
+              steps: ['Use pH + pOH = 14, so pOH = 14 − 9 = 5.', 'Use [H⁺] = 10^(−pH) = 10^(−9) M.'],
+              answer: 'pOH = 5; [H⁺] = 1 × 10⁻⁹ M'
+            }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'A student tests fertilizer amount on plant height. What is the independent variable?', c: ['A) Plant height', 'B) Amount of fertilizer', 'C) Type of soil', 'D) Amount of water'], a: 'B) Amount of fertilizer', s: 'The variable changed on purpose is the amount of fertilizer.' },
-            { d: 'easy', t: 'multiple_choice', p: 'What should stay the same in every trial of a well-designed experiment?', c: ['A) Control variables', 'B) The hypothesis', 'C) The conclusion', 'D) The dependent variable'], a: 'A) Control variables', s: 'Control variables are held constant so they do not affect the result.' },
-            { d: 'medium', t: 'calculation', p: 'A bacterial population grows from 200 cells to 500 cells. Find the percent increase.', a: '150%', s: 'Change = 300; (300 ÷ 200) × 100 = 150%.' },
-            { d: 'hard', t: 'short_answer', p: 'Why is one trial not enough to trust an experimental result?', a: 'A single trial can be affected by random error; repeated trials show whether the result is consistent and reliable.', s: 'Replication reduces the impact of random variation.' }
-          ]
+            { d: 'easy', t: 'multiple_choice', p: 'Which property of water allows insects to walk on a pond surface?', c: ['A) High acidity', 'B) Surface tension from cohesion', 'C) Low density', 'D) Hydrophobicity'], a: 'B) Surface tension from cohesion', s: 'Cohesion between water molecules creates surface tension.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which reaction builds a polymer from monomers?', c: ['A) Hydrolysis', 'B) Dehydration synthesis', 'C) Oxidation', 'D) Osmosis'], a: 'B) Dehydration synthesis', s: 'Dehydration synthesis removes water to join monomers.' },
+            { d: 'medium', t: 'calculation', p: 'A solution has pH 3. What is its pOH?', a: '11', s: 'pH + pOH = 14, so pOH = 14 − 3 = 11.' },
+            { d: 'medium', t: 'short_answer', p: 'How does the carbonic acid–bicarbonate buffer keep blood pH stable?', a: 'When H⁺ rises, HCO₃⁻ binds it to form H₂CO₃; when H⁺ falls, H₂CO₃ releases H⁺, keeping pH near 7.4.', s: 'The buffer pair absorbs or releases H⁺ to resist pH change.' },
+            { d: 'hard', t: 'short_answer', p: 'Explain why evaporative cooling helps organisms stay cool.', a: 'Water has a high heat of vaporization, so evaporating water carries away a large amount of heat from the body surface.', s: 'Evaporation removes heat energy from the organism.' }
+          ],
+          ['bio-hon-water-buffers'],
+          {
+            overview: [
+              'Water is polar because oxygen is more electronegative than hydrogen. This polarity lets water form hydrogen bonds, which give water cohesion, adhesion, a high specific heat capacity, and evaporative cooling.',
+              'Living things must keep pH stable. Buffers such as the carbonic acid–bicarbonate system absorb or release H⁺ so enzymes keep working.',
+              'Macromolecules are built by dehydration synthesis, which removes water, and broken down by hydrolysis, which adds water. These two reactions are opposites.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Water is a nonpolar molecule.', reality: 'Water is polar because oxygen pulls electrons toward itself, giving the molecule slight charges.' },
+              { myth: 'Buffers prevent pH from changing at all.', reality: 'Buffers resist pH change but cannot stop it completely.' }
+            ],
+            labOrDemo: {
+              title: 'Buffer Capacity Test',
+              time: '30 min',
+              materials: 'pH meter or pH paper, water, buffer solution, 0.1 M HCl, 0.1 M NaOH, beakers, droppers',
+              steps: [
+                'Measure the pH of 20 mL of water and 20 mL of buffer.',
+                'Add 1 drop of HCl to each and record the pH change.',
+                'Repeat with 1 drop of NaOH on fresh samples.',
+                'Compare how much each solution resists pH change.',
+                'Explain how buffers protect cells from pH swings.'
+              ],
+              takeaway: 'A buffer resists pH change far better than plain water.'
+            }
+          }
         )
       ]),
-      C('Water, pH & Macromolecules', [
-        S('Properties of Water & pH',
-          [
-            'Water is polar because oxygen pulls electrons toward itself, giving the oxygen end a slight negative charge.',
-            'Hydrogen bonds between water molecules give water cohesion, adhesion, and a high heat capacity.',
-            'The pH scale measures how acidic or basic a solution is: below 7 is acidic, 7 is neutral, and above 7 is basic.',
-            'Buffers are substances that help keep pH stable when acids or bases are added.'
-          ],
-          [
-            ['Polar covalent bond', 'A bond in which electrons are shared unequally, giving atoms slight charges.'],
-            ['Hydrogen bond', 'A weak attraction between a slightly positive hydrogen atom and a slightly negative atom.'],
-            ['Buffer', 'A substance that resists changes in pH.'],
-            ['Acid', 'A substance that releases hydrogen ions and has a pH below 7.']
-          ],
-          [
-            ['pH Scale', 'pH = −log[H⁺]', String.raw`\text{pH} = -\log[\text{H}^+]`, 'Each pH unit is a tenfold change in hydrogen ion concentration.'],
-            ['Heat Capacity', 'Q = m c ΔT', String.raw`Q = m c \Delta T`, 'Q = heat gained or lost, m = mass, c = specific heat capacity, ΔT = temperature change.']
-          ],
-          [
-            { title: 'Compare pH Values', prompt: 'Solution A has pH 3 and solution B has pH 5. How many times more H⁺ does solution A have?', steps: ['Each pH unit is a 10-fold change.', 'The difference is 2 pH units, so the factor is 10² = 100.'], answer: '100 times more H⁺' },
-            { title: 'Heat Water', prompt: 'How much heat is needed to warm 100 g of water by 10 °C? (c = 4.18 J/g·°C)', steps: ['Use Q = m c ΔT.', 'Q = 100 × 4.18 × 10 = 4,180 J.'], answer: '4,180 J' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which property of water helps organisms resist sudden temperature changes?', c: ['A) Low density', 'B) High heat capacity', 'C) High acidity', 'D) Low polarity'], a: 'B) High heat capacity', s: 'Water absorbs a lot of heat with only a small temperature change.' },
-            { d: 'medium', t: 'calculation', p: 'A solution changes from pH 6 to pH 8. By what factor does the H⁺ concentration change?', a: 'It decreases by a factor of 100.', s: 'A 2-unit rise in pH means H⁺ drops by 10² = 100.' },
-            { d: 'medium', t: 'short_answer', p: 'How do buffers protect cells?', a: 'Buffers absorb added acids or bases and keep pH near the range cells need.', s: 'Stable pH protects proteins and enzyme function.' }
-          ]
-        ),
+      C('Macromolecule Structure & Enzyme Kinetics', [
         S('Carbohydrates, Lipids, Proteins & Nucleic Acids',
           [
-            'Carbohydrates are built from monosaccharides and include glucose, starch, glycogen, and cellulose.',
-            'Lipids are mostly nonpolar and include fats, oils, phospholipids, and steroids; they store energy and build membranes.',
-            'Proteins are polymers of amino acids joined by peptide bonds and fold into shapes that determine their function.',
-            'Nucleic acids are polymers of nucleotides: DNA stores genetic information and RNA carries it out.'
+            'Carbohydrates are built from monosaccharides joined by glycosidic linkages; starch and glycogen store energy, while cellulose and chitin give structure.',
+            'Saturated fatty acids have only single bonds and pack tightly; unsaturated fatty acids have double bonds that create kinks and keep membranes fluid.',
+            'Phospholipids are amphipathic: a hydrophilic head and hydrophobic tails form the bilayer of every cell membrane.',
+            'Proteins have four levels of structure: primary (amino acid sequence), secondary (α-helix and β-sheet), tertiary (3D fold), and quaternary (multiple polypeptides).',
+            'Nucleic acids are polymers of nucleotides; DNA and RNA strands run 5′ → 3′ and carry genetic information.'
           ],
           [
-            ['Monosaccharide', 'A simple sugar such as glucose, the monomer of carbohydrates.'],
-            ['Peptide bond', 'The bond that joins two amino acids in a protein.'],
-            ['Nucleotide', 'The monomer of nucleic acids, made of a sugar, phosphate, and nitrogenous base.'],
-            ['Phospholipid', 'A lipid with a phosphate head and two tails that forms cell membranes.']
+            ['macromolecule', 'A large molecule built from smaller units, such as a protein or starch.'],
+            ['monomer', 'A small building block that joins to make a polymer.'],
+            ['polymer', 'A large molecule made of repeating monomers.'],
+            ['glycosidic linkage', 'The covalent bond that joins two monosaccharides.'],
+            ['starch', 'A storage polysaccharide in plants made of glucose monomers.'],
+            ['glycogen', 'A storage polysaccharide in animals made of branched glucose chains.'],
+            ['cellulose', 'A structural polysaccharide in plant cell walls made of glucose.'],
+            ['chitin', 'A structural polysaccharide in fungal cell walls and arthropod exoskeletons.'],
+            ['saturated fatty acid', 'A fatty acid with only single bonds, fully saturated with hydrogen.'],
+            ['unsaturated fatty acid', 'A fatty acid with one or more double bonds that create kinks.'],
+            ['amphipathic', 'Having both a hydrophilic and a hydrophobic part.'],
+            ['polypeptide', 'A chain of amino acids joined by peptide bonds.'],
+            ['peptide bond', 'The covalent bond between the carboxyl group of one amino acid and the amino group of another.'],
+            ['primary/secondary/tertiary/quaternary structure', 'The four levels of protein structure: amino acid sequence, local folding, 3D shape, and multi-chain assembly.'],
           ],
           [
-            ['Dehydration Synthesis', 'monomer − H₂O → polymer', String.raw`\text{monomer} - \text{H}_2\text{O} \rightarrow \text{polymer}`, 'Building a polymer removes a water molecule; hydrolysis adds water to break it.'],
-            ['Hydrolysis', 'polymer + H₂O → monomer', String.raw`\text{polymer} + \text{H}_2\text{O} \rightarrow \text{monomer}`, 'Breaking a polymer apart uses a water molecule.']
+            ['Peptide Bond Count', 'bonds = amino acids − 1', String.raw`\text{bonds} = n - 1`, 'n = number of amino acids in one chain.'],
+            ['Dehydration Synthesis', 'monomer − H₂O → polymer', String.raw`\text{monomer} - \text{H}_2\text{O} \rightarrow \text{polymer}`, 'Joining monomers removes one water molecule per bond.']
           ],
           [
-            { title: 'Count Amino Acids', prompt: 'A polypeptide is made of 12 amino acids. How many peptide bonds hold it together?', steps: ['Each bond joins two amino acids.', 'For a chain of n amino acids, bonds = n − 1 = 12 − 1 = 11.'], answer: '11 peptide bonds' },
-            { title: 'Identify the Macromolecule', prompt: 'A molecule is made of a sugar, a phosphate group, and a nitrogenous base. Which macromolecule is it?', steps: ['That three-part monomer is a nucleotide.', 'Nucleotides join to form nucleic acids such as DNA and RNA.'], answer: 'Nucleic acid (a nucleotide)' }
+            {
+              title: 'Count Peptide Bonds',
+              prompt: 'A polypeptide has 120 amino acids. How many peptide bonds does it contain?',
+              steps: ['Each peptide bond joins two amino acids.', 'For n amino acids, bonds = n − 1 = 120 − 1 = 119.'],
+              answer: '119 peptide bonds'
+            },
+            {
+              title: 'Explain Protein Structure Levels',
+              prompt: 'A protein loses its α-helices after heating but keeps its amino acid sequence. Which level of structure was lost?',
+              steps: ['The amino acid sequence is the primary structure and is unchanged.', 'α-helices are part of the secondary structure, held by hydrogen bonds that heat breaks.'],
+              answer: 'Secondary structure was lost.'
+            }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which monomer builds proteins?', c: ['A) Glucose', 'B) Amino acid', 'C) Nucleotide', 'D) Fatty acid'], a: 'B) Amino acid', s: 'Proteins are chains of amino acids.' },
-            { d: 'medium', t: 'calculation', p: 'A protein has 150 amino acids. How many peptide bonds does it contain?', a: '149 bonds', s: 'Bonds = amino acids − 1 = 150 − 1 = 149.' },
-            { d: 'medium', t: 'short_answer', p: 'Why is a protein’s shape important to its function?', a: 'The shape determines which molecules it can bind; if the shape changes, the protein may stop working.', s: 'Folded shape creates active sites and binding surfaces.' }
-          ]
-        )
-      ]),
-      C('Enzymes & Biochemical Reactions', [
-        S('Enzyme Structure & Function',
-          [
-            'Enzymes are proteins that speed up chemical reactions by lowering activation energy.',
-            'Each enzyme has an active site where substrates bind; the fit is often compared to a lock and key or induced fit.',
-            'Enzymes are not consumed by the reaction and can be reused many times.',
-            'Enzymes are specific: lactase acts on lactose, and catalase breaks down hydrogen peroxide.'
+            { d: 'easy', t: 'multiple_choice', p: 'Which bond joins two amino acids?', c: ['A) Glycosidic linkage', 'B) Peptide bond', 'C) Hydrogen bond', 'D) Phosphodiester bond'], a: 'B) Peptide bond', s: 'Peptide bonds join amino acids in a polypeptide.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which polysaccharide is found in plant cell walls?', c: ['A) Glycogen', 'B) Starch', 'C) Cellulose', 'D) Chitin'], a: 'C) Cellulose', s: 'Cellulose gives plant cell walls their strength.' },
+            { d: 'medium', t: 'calculation', p: 'A protein has 250 amino acids. How many peptide bonds does it have?', a: '249', s: 'Bonds = n − 1 = 250 − 1 = 249.' },
+            { d: 'medium', t: 'short_answer', p: 'Why are unsaturated fats liquid at room temperature?', a: 'Double bonds create kinks in the tails, so the molecules cannot pack tightly and stay fluid.', s: 'Kinks prevent tight packing.' },
+            { d: 'hard', t: 'short_answer', p: 'Explain how a phospholipid is amphipathic and why that matters for membranes.', a: 'The phosphate head is hydrophilic and the fatty acid tails are hydrophobic; in water the heads face outward and tails face inward, forming a bilayer.', s: 'Amphipathic lipids self-assemble into bilayers.' }
           ],
-          [
-            ['Enzyme', 'A protein that speeds up a chemical reaction without being used up.'],
-            ['Substrate', 'The molecule an enzyme acts on.'],
-            ['Active site', 'The region of an enzyme where the substrate binds.'],
-            ['Activation energy', 'The minimum energy needed for a chemical reaction to start.']
-          ],
-          [
-            ['Activation Energy', 'Ea lowered by enzyme → faster reaction', String.raw`E_a(\text{with enzyme}) < E_a(\text{without enzyme})`, 'An enzyme speeds a reaction by lowering its activation energy.'],
-            ['Rate of Reaction', 'rate = amount of product ÷ time', String.raw`\text{rate} = \dfrac{\Delta[\text{product}]}{\Delta t}`, 'Reaction rate measures product formed per unit time.']
-          ],
-          [
-            { title: 'Explain the Lock and Key Model', prompt: 'Why does lactase break down lactose but not sucrose?', steps: ['An enzyme’s active site has a shape that fits its specific substrate.', 'Lactose fits lactase’s active site, while sucrose has a different shape and cannot bind.'], answer: 'Only lactose fits the active site of lactase.' },
-            { title: 'Calculate Reaction Rate', prompt: 'An enzyme reaction makes 30 mmol of product in 2 minutes. Find the rate.', steps: ['Use rate = product ÷ time.', '30 mmol ÷ 2 min = 15 mmol/min.'], answer: '15 mmol/min' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'What does an enzyme do to a reaction?', c: ['A) Raises activation energy', 'B) Lowers activation energy', 'C) Stops the reaction', 'D) Changes the products'], a: 'B) Lowers activation energy', s: 'Enzymes lower the activation energy barrier.' },
-            { d: 'medium', t: 'calculation', p: 'A reaction makes 48 µmol of product in 4 minutes. What is the reaction rate?', a: '12 µmol/min', s: 'Rate = 48 ÷ 4 = 12 µmol/min.' },
-            { d: 'hard', t: 'short_answer', p: 'Why does reaction rate eventually stop increasing when you keep adding substrate?', a: 'All active sites become occupied, so the enzyme is saturated and cannot work faster.', s: 'Enzyme saturation limits the rate when substrate keeps rising.' }
-          ],
-          ['enzyme-activation-energy']
+          ['bio-hon-protein-folding'],
+          {
+            overview: [
+              'Carbohydrates, lipids, proteins, and nucleic acids are the four macromolecules of life. Each is built from monomers joined by dehydration synthesis.',
+              'Protein function depends on shape. The primary sequence folds into secondary α-helices and β-sheets, then into a tertiary 3D shape, and sometimes joins other chains for quaternary structure.',
+              'Lipids are amphipathic when they form phospholipids, which self-assemble into the cell membrane bilayer.'
+            ],
+            commonMisconceptions: [
+              { myth: 'All fats are bad for you.', reality: 'Unsaturated fats and phospholipids are essential for membranes and cell function.' },
+              { myth: 'A protein’s shape does not matter as long as its sequence is right.', reality: 'Function depends on the folded 3D shape; a misfolded protein may not work.' }
+            ],
+            labOrDemo: {
+              title: 'Protein Folding with Egg White',
+              time: '25 min',
+              materials: 'Egg white, vinegar, heat source, test tubes, stirring rod',
+              steps: [
+                'Place egg white in three test tubes.',
+                'Add vinegar to one tube and heat another; leave the third as a control.',
+                'Observe how the egg white turns white and solid in each condition.',
+                'Explain that acid and heat denature the protein and change its shape.',
+                'Record which conditions caused denaturation.'
+              ],
+              takeaway: 'Acid and heat break bonds that hold protein shape, causing denaturation.'
+            }
+          }
         ),
-        S('Factors Affecting Enzyme Activity',
+        S('Enzymes, Allosteric Regulation & Inhibition',
           [
-            'Enzyme activity rises with temperature until an optimum, then drops sharply as the enzyme denatures.',
-            'Each enzyme has an optimal pH; changes in pH can alter the active site and reduce activity.',
-            'High substrate concentration increases rate until the enzyme becomes saturated.',
-            'Denaturation changes the shape of an enzyme and permanently reduces its activity.'
+            'Enzymes are biological catalysts that lower activation energy (Eₐ) and are not consumed by the reaction.',
+            'The induced fit model says the active site changes shape slightly to fit the substrate.',
+            'Each enzyme has an optimal temperature and pH; extreme heat or pH causes denaturation.',
+            'A competitive inhibitor binds the active site and can be overcome by more substrate; a noncompetitive inhibitor binds an allosteric site and changes the active site shape.',
+            'Feedback inhibition stops a pathway when its end product builds up, and cofactors or coenzymes help enzymes work.'
           ],
           [
-            ['Denaturation', 'A change in a protein’s shape that destroys its function.'],
-            ['Optimum', 'The condition (temperature or pH) at which an enzyme works fastest.'],
-            ['Saturation', 'The point where all enzyme active sites are occupied.'],
-            ['Inhibitor', 'A molecule that reduces an enzyme’s activity.']
+            ['catalyst', 'A substance that speeds up a reaction without being used up.'],
+            ['enzyme', 'A protein catalyst that speeds up a biological reaction.'],
+            ['substrate', 'The molecule an enzyme acts on.'],
+            ['active site', 'The region of an enzyme where the substrate binds.'],
+            ['induced fit model', 'The model in which the active site changes shape slightly to fit the substrate.'],
+            ['activation energy (Eₐ)', 'The minimum energy needed for a reaction to start.'],
+            ['denaturation', 'A change in a protein’s shape that destroys its function.'],
+            ['competitive inhibitor', 'A molecule that binds the active site and competes with the substrate.'],
+            ['noncompetitive inhibitor', 'A molecule that binds an allosteric site and changes the active site shape.'],
+            ['allosteric site', 'A binding site on an enzyme away from the active site that changes enzyme activity.'],
+            ['cofactor', 'A nonprotein helper, often a metal ion, that an enzyme needs to work.'],
+            ['coenzyme', 'An organic helper molecule, such as a vitamin derivative, that an enzyme needs.'],
+            ['feedback inhibition', 'A process in which the end product of a pathway inhibits an earlier enzyme.']
           ],
           [
-            ['Temperature Effect', 'rate rises to optimum → denatures above it', String.raw`\text{optimum } T \rightarrow \text{maximum rate}`, 'Enzyme activity peaks at an optimal temperature and drops when the protein denatures.'],
-            ['pH Effect', 'each enzyme has an optimal pH', String.raw`\text{activity is highest at optimum pH}`, 'Moving away from the optimal pH reduces enzyme activity.']
+            ['Reaction Rate', 'Rate = Δ[Product] / Δt', String.raw`\text{Rate} = \dfrac{\Delta[\text{Product}]}{\Delta t}`, 'Δ[Product] = change in product concentration, Δt = change in time.'],
+            ['Activation Energy', 'Eₐ with enzyme < Eₐ without enzyme', String.raw`E_a(\text{with enzyme}) < E_a(\text{without enzyme})`, 'An enzyme speeds a reaction by lowering its activation energy.']
           ],
           [
-            { title: 'Sketch a Temperature Curve', prompt: 'Explain why enzyme activity drops to zero above 60 °C.', steps: ['High heat breaks bonds that hold the enzyme’s shape.', 'The active site changes shape (denaturation), so substrate can no longer bind.'], answer: 'The enzyme denatures and its active site no longer fits the substrate.' },
-            { title: 'Predict the Effect of an Inhibitor', prompt: 'A competitive inhibitor is added to an enzyme reaction. What happens to the rate, and how can it be overcome?', steps: ['The inhibitor competes with the substrate for the active site.', 'Adding more substrate lets substrate outcompete the inhibitor and restores the rate.'], answer: 'Rate drops, but it can be restored by adding more substrate.' }
+            {
+              title: 'Calculate Reaction Rate',
+              prompt: 'An enzyme makes 36 µmol of product in 3 minutes. Find the rate.',
+              steps: ['Use Rate = Δ[Product] / Δt.', 'Substitute: 36 µmol / 3 min = 12 µmol/min.'],
+              answer: '12 µmol/min'
+            },
+            {
+              title: 'Compare Inhibitor Types',
+              prompt: 'A competitive inhibitor is added to an enzyme reaction. What happens to the rate, and how can it be restored?',
+              steps: ['The inhibitor competes with the substrate for the active site, so the rate drops.', 'Adding more substrate lets substrate outcompete the inhibitor and restores the rate.'],
+              answer: 'Rate drops, but it can be restored by adding more substrate.'
+            }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'What happens to an enzyme at very high temperature?', c: ['A) It works faster forever', 'B) It denatures and stops working', 'C) It becomes a substrate', 'D) It gains energy'], a: 'B) It denatures and stops working', s: 'High heat changes the enzyme’s shape.' },
-            { d: 'medium', t: 'calculation', p: 'An enzyme has an optimum temperature of 37 °C. At 50 °C its rate is 30% of the maximum. If the maximum rate is 80 units/min, what is the rate at 50 °C?', a: '24 units/min', s: '80 × 0.30 = 24 units/min.' },
-            { d: 'hard', t: 'short_answer', p: 'Compare competitive and noncompetitive inhibition.', a: 'A competitive inhibitor binds the active site and competes with substrate; a noncompetitive inhibitor binds elsewhere and changes the enzyme’s shape.', s: 'Competitive inhibition can be overcome with more substrate; noncompetitive cannot.' }
+            { d: 'easy', t: 'multiple_choice', p: 'What does an enzyme do to activation energy?', c: ['A) Raises it', 'B) Lowers it', 'C) Removes it', 'D) Doubles it'], a: 'B) Lowers it', s: 'Enzymes lower the activation energy barrier.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which inhibitor binds to the active site?', c: ['A) Noncompetitive inhibitor', 'B) Competitive inhibitor', 'C) Allosteric activator', 'D) Cofactor'], a: 'B) Competitive inhibitor', s: 'A competitive inhibitor competes with the substrate at the active site.' },
+            { d: 'medium', t: 'calculation', p: 'A reaction makes 60 µmol of product in 5 minutes. What is the rate?', a: '12 µmol/min', s: 'Rate = 60 / 5 = 12 µmol/min.' },
+            { d: 'medium', t: 'short_answer', p: 'Why does enzyme activity drop sharply above the optimal temperature?', a: 'High heat breaks the bonds that hold the enzyme’s shape, so the active site denatures and cannot bind substrate.', s: 'Denaturation destroys the active site shape.' },
+            { d: 'hard', t: 'short_answer', p: 'Explain how feedback inhibition controls a metabolic pathway.', a: 'The end product binds an allosteric site on an early enzyme and turns it off, so the cell stops making the product when it has enough.', s: 'The product inhibits its own pathway to prevent overproduction.' }
           ],
-          ['enzyme-activation-energy']
+          ['bio-hon-enzyme-inhibition'],
+          {
+            overview: [
+              'Enzymes are protein catalysts that lower activation energy and speed up reactions. The induced fit model explains how the active site changes shape to bind the substrate.',
+              'Enzyme activity depends on temperature and pH. Each enzyme has an optimum, and extreme conditions cause denaturation.',
+              'Inhibitors control enzyme activity. Competitive inhibitors bind the active site, noncompetitive inhibitors bind allosteric sites, and feedback inhibition stops a pathway when its product is plentiful.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Enzymes are used up in a reaction.', reality: 'Enzymes are not consumed; they can be reused many times.' },
+              { myth: 'A noncompetitive inhibitor can be overcome by adding more substrate.', reality: 'A noncompetitive inhibitor binds elsewhere and changes the active site, so more substrate does not fully restore the rate.' }
+            ],
+            labOrDemo: {
+              title: 'Enzyme Kinetics with Catalase',
+              time: '35 min',
+              materials: 'Hydrogen peroxide, potato or liver extract, test tubes, stopwatch, thermometer, pH buffer solutions',
+              steps: [
+                'Measure foam height every 10 seconds after adding catalase to hydrogen peroxide.',
+                'Repeat at 10 °C, 25 °C, 40 °C, and 60 °C.',
+                'Repeat at pH 3, 7, and 11.',
+                'Graph rate against temperature and pH to find the optimum.',
+                'Explain the shape of each curve using denaturation.'
+              ],
+              takeaway: 'Enzyme rate rises to an optimum and then falls as the enzyme denatures.'
+            }
+          }
         )
       ])
     ]
   },
   {
-    title: 'Unit 2: The Cell',
-    summary: 'Compare cell types, control movement across membranes, and trace energy capture and release.',
+    title: 'Unit 2: Cell Structure, Specialization & Membrane Transport',
+    summary: 'Trace the endomembrane system, evaluate endosymbiotic theory, and calculate water potential across membranes.',
     chapters: [
-      C('Cell Theory, Prokaryotes & Eukaryotes', [
-        S('Cell Theory & Cell Size',
+      C('Eukaryotic Organelles & Endosymbiotic Theory', [
+        S('Endomembrane System & Cytoskeleton',
           [
-            'Cell theory says all living things are made of cells, cells are the basic unit of life, and all cells come from preexisting cells.',
-            'Prokaryotic cells lack a nucleus and membrane-bound organelles; eukaryotic cells have both.',
-            'Surface-area-to-volume ratio limits cell size because exchange happens across the surface while volume uses the materials.',
-            'Small cells have a higher surface-area-to-volume ratio and can exchange materials more efficiently.'
+            'The endomembrane system includes the nuclear envelope, rough and smooth ER, Golgi apparatus, lysosomes, and vesicles.',
+            'Ribosomes on the rough ER make proteins that enter the ER lumen, then travel by vesicle to the Golgi for modification and sorting.',
+            'The Golgi has a cis face that receives vesicles and a trans face that ships them to the plasma membrane or lysosomes.',
+            'Peroxisomes break down fatty acids and hydrogen peroxide, while lysosomes digest waste and worn-out organelles.',
+            'The cytoskeleton is made of microtubules, microfilaments, and intermediate filaments that support shape, movement, and transport.'
           ],
           [
-            ['Cell theory', 'The principle that all living things are made of cells and cells arise from other cells.'],
-            ['Prokaryote', 'A cell with no nucleus or membrane-bound organelles, such as a bacterium.'],
-            ['Eukaryote', 'A cell with a nucleus and membrane-bound organelles.'],
-            ['Surface-area-to-volume ratio', 'The amount of surface area per unit of volume; it limits how large a cell can be.']
-          ],
-          [
-            ['Surface Area of a Cube', 'SA = 6s²', String.raw`SA = 6s^2`, 's = side length of the cube.'],
-            ['Volume of a Cube', 'V = s³', String.raw`V = s^3`, 's = side length; volume grows faster than surface area as s increases.']
-          ],
-          [
-            { title: 'Compare SA:V of Two Cubes', prompt: 'Cube A has side 2 cm and cube B has side 4 cm. Find each surface-area-to-volume ratio.', steps: ['Cube A: SA = 6(2²) = 24 cm², V = 2³ = 8 cm³, ratio = 24 ÷ 8 = 3:1.', 'Cube B: SA = 6(4²) = 96 cm², V = 4³ = 64 cm³, ratio = 96 ÷ 64 = 1.5:1.'], answer: 'Cube A 3:1; Cube B 1.5:1' },
-            { title: 'Explain the Size Limit', prompt: 'Why does a huge single cell struggle to survive?', steps: ['Its volume increases faster than its surface area.', 'Materials must cross the surface, so a low SA:V ratio cannot supply the large volume fast enough.'], answer: 'Too little surface area is available to exchange materials for its large volume.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which structure is found in prokaryotes?', c: ['A) Nucleus', 'B) Mitochondrion', 'C) Ribosome', 'D) Golgi apparatus'], a: 'C) Ribosome', s: 'Prokaryotes have ribosomes but no membrane-bound organelles.' },
-            { d: 'medium', t: 'calculation', p: 'A cube-shaped cell has side 3 units. Find its surface-area-to-volume ratio.', a: '2:1', s: 'SA = 6(9) = 54; V = 27; ratio = 54 ÷ 27 = 2:1.' },
-            { d: 'medium', t: 'short_answer', p: 'Why do cells stay small?', a: 'A small cell has a high surface-area-to-volume ratio, so exchange across the membrane keeps up with the cell’s needs.', s: 'Efficient exchange depends on high SA:V.' }
-          ]
-        ),
-        S('Prokaryotic & Eukaryotic Organelles',
-          [
-            'Bacteria and archaea are prokaryotes; their DNA sits in a nucleoid region and their ribosomes are the only organelles.',
-            'Eukaryotic cells contain a nucleus and membrane-bound organelles that divide the work of the cell.',
-            'Mitochondria and chloroplasts have their own DNA and ribosomes, which supports the endosymbiotic theory.',
-            'The endomembrane system includes the endoplasmic reticulum, Golgi apparatus, and vesicles that make, modify, and ship proteins and lipids.'
-          ],
-          [
-            ['Nucleoid', 'The region of a prokaryotic cell that holds its DNA.'],
-            ['Endosymbiotic theory', 'The idea that mitochondria and chloroplasts came from free-living prokaryotes swallowed by larger cells.'],
+            ['prokaryote', 'A cell with no nucleus or membrane-bound organelles, such as a bacterium.'],
+            ['eukaryote', 'A cell with a nucleus and membrane-bound organelles.'],
+            ['endomembrane system', 'The network of membranes that makes, modifies, and ships proteins and lipids.'],
+            ['nuclear envelope', 'The double membrane that surrounds the nucleus.'],
+            ['nuclear pore', 'A channel in the nuclear envelope that lets molecules enter and leave the nucleus.'],
+            ['rough ER', 'Endoplasmic reticulum with ribosomes that makes and folds proteins.'],
+            ['smooth ER', 'Endoplasmic reticulum without ribosomes that makes lipids and detoxifies.'],
             ['Golgi apparatus', 'An organelle that modifies, sorts, and packages proteins and lipids.'],
-            ['Lysosome', 'A vesicle that contains enzymes to break down waste and worn-out cell parts.']
+            ['cis/trans face', 'The receiving (cis) and shipping (trans) sides of the Golgi apparatus.'],
+            ['vesicle', 'A small membrane sac that carries materials inside a cell.'],
+            ['lysosome', 'A vesicle with digestive enzymes that breaks down waste and worn-out cell parts.'],
+            ['peroxisome', 'An organelle that breaks down fatty acids and hydrogen peroxide.'],
+            ['cytoskeleton', 'A network of protein fibers that gives the cell shape and helps it move.'],
+            ['microtubule', 'A hollow cytoskeletal fiber that helps move organelles and forms the spindle.'],
+            ['microfilament', 'A thin actin fiber that helps the cell change shape and move.']
           ],
           [
-            ['Ribosome Function', 'mRNA → protein', String.raw`\text{mRNA} \rightarrow \text{protein}`, 'Ribosomes translate messenger RNA into chains of amino acids.'],
-            ['Endosymbiont Evidence', 'own DNA + own ribosomes + double membrane', String.raw`\text{mitochondria and chloroplasts: DNA} + \text{ribosomes} + \text{double membrane}`, 'These features suggest mitochondria and chloroplasts were once free-living bacteria.']
+            ['Protein Secretion Pathway', 'Rough ER → Vesicle → Golgi → Plasma Membrane', String.raw`\text{Rough ER} \rightarrow \text{Vesicle} \rightarrow \text{Golgi} \rightarrow \text{Plasma Membrane}`, 'Proteins move through the endomembrane system in this order.'],
+            ['Vesicle Transport', 'membrane fusion moves cargo between compartments', String.raw`\text{vesicle} + \text{target membrane} \rightarrow \text{fusion}`, 'Vesicles fuse with target membranes to deliver cargo.']
           ],
           [
-            { title: 'Evaluate Endosymbiotic Theory', prompt: 'Give two pieces of evidence that mitochondria came from bacteria.', steps: ['Mitochondria have their own circular DNA and their own ribosomes.', 'They also have a double membrane and divide independently within the cell.'], answer: 'Own DNA and ribosomes (plus double membrane and independent division).' },
-            { title: 'Trace a Secreted Protein', prompt: 'Put these in order for making a secreted protein: Golgi, rough ER, ribosome, vesicle.', steps: ['Ribosomes on the rough ER make the protein.', 'The rough ER folds it, then the Golgi modifies and packages it, and a vesicle carries it to the membrane.'], answer: 'Ribosome → rough ER → Golgi → vesicle' }
+            {
+              title: 'Trace a Secreted Protein',
+              prompt: 'Put these in order: Golgi, rough ER, ribosome, vesicle, plasma membrane.',
+              steps: ['Ribosomes on the rough ER make the protein.', 'The rough ER folds it, then a vesicle carries it to the Golgi.', 'The Golgi modifies and packages it, and a vesicle carries it to the plasma membrane for exocytosis.'],
+              answer: 'Ribosome → rough ER → vesicle → Golgi → vesicle → plasma membrane'
+            },
+            {
+              title: 'Match Organelle to Job',
+              prompt: 'Which organelle detoxifies drugs and makes lipids, and which breaks down hydrogen peroxide?',
+              steps: ['Smooth ER makes lipids and detoxifies drugs.', 'Peroxisomes break down fatty acids and hydrogen peroxide.'],
+              answer: 'Smooth ER; peroxisome'
+            }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which organelle packages and ships proteins?', c: ['A) Nucleus', 'B) Golgi apparatus', 'C) Chloroplast', 'D) Lysosome'], a: 'B) Golgi apparatus', s: 'The Golgi modifies, sorts, and packages proteins.' },
-            { d: 'medium', t: 'calculation', p: 'A bacterial cell has a volume of 1 µm³ and a surface area of 6 µm². Find its surface-area-to-volume ratio.', a: '6:1', s: 'SA:V = 6 ÷ 1 = 6:1.' },
-            { d: 'hard', t: 'short_answer', p: 'How does the endomembrane system increase efficiency in a large eukaryotic cell?', a: 'It separates different steps of protein and lipid production into compartments, so reactions can happen at the same time without interfering.', s: 'Compartmentalization raises efficiency and control.' }
+            { d: 'easy', t: 'multiple_choice', p: 'Which organelle modifies and packages proteins?', c: ['A) Nucleus', 'B) Golgi apparatus', 'C) Lysosome', 'D) Peroxisome'], a: 'B) Golgi apparatus', s: 'The Golgi modifies, sorts, and packages proteins.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which cytoskeletal fiber forms the mitotic spindle?', c: ['A) Microfilament', 'B) Microtubule', 'C) Intermediate filament', 'D) Collagen fiber'], a: 'B) Microtubule', s: 'Microtubules form the spindle during cell division.' },
+            { d: 'medium', t: 'short_answer', p: 'What is the difference between rough ER and smooth ER?', a: 'Rough ER has ribosomes and makes proteins; smooth ER has no ribosomes and makes lipids and detoxifies.', s: 'Ribosomes on rough ER make proteins; smooth ER handles lipids.' },
+            { d: 'medium', t: 'short_answer', p: 'Why does the Golgi have a cis and a trans face?', a: 'The cis face receives vesicles from the ER, and the trans face ships modified proteins to their destinations.', s: 'Cargo enters at the cis face and leaves at the trans face.' },
+            { d: 'medium', t: 'calculation', p: 'If a cell has 8 Golgi cisternae and each processes 12 vesicles per minute, how many vesicles are processed in 5 minutes?', a: '480 vesicles', s: '8 x 12 = 96 per minute; 96 x 5 = 480.' }
           ],
-          ['plant-vs-animal-cell']
+          ['bio-hon-endomembrane'],
+          {
+            overview: [
+              'The endomembrane system is a set of membrane compartments that work together to make, modify, and ship proteins and lipids. Proteins start on the rough ER, travel by vesicle to the Golgi, and leave through the plasma membrane.',
+              'Lysosomes and peroxisomes are specialized vesicles that break down waste and dangerous molecules.',
+              'The cytoskeleton supports the cell and moves materials. Microtubules form the spindle, microfilaments change cell shape, and intermediate filaments anchor organelles.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Proteins made on the rough ER go straight to the plasma membrane.', reality: 'They usually pass through the Golgi apparatus for modification and sorting first.' },
+              { myth: 'The cytoskeleton is a rigid, permanent frame.', reality: 'The cytoskeleton is dynamic and constantly builds and breaks down fibers.' }
+            ],
+            labOrDemo: {
+              title: 'Model the Endomembrane System',
+              time: '30 min',
+              materials: 'Colored paper, string, tape, markers, small beads',
+              steps: [
+                'Build a nucleus, rough ER, Golgi, and plasma membrane from paper.',
+                'Use string to show the path of a protein from the ER to the Golgi.',
+                'Use beads as vesicles moving between compartments.',
+                'Label the cis and trans faces of the Golgi.',
+                'Explain the path of a secreted protein using the model.'
+              ],
+              takeaway: 'A physical model shows how vesicles move cargo through the endomembrane system.'
+            }
+          }
+        ),
+        S('Mitochondria, Chloroplasts & Endosymbiotic Theory',
+          [
+            'Mitochondria have a double membrane, cristae, and a matrix; they carry out cellular respiration and make ATP.',
+            'Chloroplasts have a double membrane, thylakoids stacked into grana, and stroma; they carry out photosynthesis.',
+            'The endosymbiotic theory says mitochondria and chloroplasts came from free-living prokaryotes engulfed by a larger cell.',
+            'Evidence includes double membranes, circular DNA, 70S ribosomes, and binary fission.',
+            'Surface-area-to-volume ratio limits cell size: as a cell grows, volume increases faster than surface area.'
+          ],
+          [
+            ['endosymbiotic theory', 'The idea that mitochondria and chloroplasts came from free-living prokaryotes swallowed by larger cells.'],
+            ['mitochondria', 'Organelles that carry out cellular respiration and make ATP.'],
+            ['cristae', 'The folds of the inner mitochondrial membrane that increase surface area.'],
+            ['mitochondrial matrix', 'The fluid inside the inner mitochondrial membrane where the Krebs cycle occurs.'],
+            ['chloroplast', 'A plant-cell organelle that carries out photosynthesis.'],
+            ['thylakoid', 'A membrane sac inside a chloroplast where the light reactions occur.'],
+            ['granum', 'A stack of thylakoids.'],
+            ['stroma', 'The fluid inside a chloroplast where the Calvin cycle occurs.'],
+            ['plastid', 'A family of plant organelles that includes chloroplasts and other pigment-containing organelles.'],
+            ['circular DNA', 'DNA shaped like a loop, found in prokaryotes and in mitochondria and chloroplasts.'],
+            ['binary fission', 'A type of cell division in prokaryotes that splits one cell into two.'],
+            ['surface-area-to-volume ratio', 'The amount of surface area per unit of volume; it limits how large a cell can be.']
+          ],
+          [
+            ['Surface-Area-to-Volume Ratio', 'SA:V = 6s² / s³ = 6 / s', String.raw`\text{SA:V} = \dfrac{6s^2}{s^3} = \dfrac{6}{s}`, 's = side length of a cube-shaped cell.'],
+          ],
+          [
+            {
+              title: 'Compare SA:V of Two Cells',
+              prompt: 'Cube A has side 2 cm and cube B has side 4 cm. Find each SA:V ratio.',
+              steps: ['Cube A: SA = 6(2²) = 24 cm², V = 2³ = 8 cm³, ratio = 24 / 8 = 3:1.', 'Cube B: SA = 6(4²) = 96 cm², V = 4³ = 64 cm³, ratio = 96 / 64 = 1.5:1.'],
+              answer: 'Cube A 3:1; Cube B 1.5:1'
+            },
+            {
+              title: 'Evaluate Endosymbiotic Theory',
+              prompt: 'Give three pieces of evidence that mitochondria came from bacteria.',
+              steps: ['Mitochondria have their own circular DNA.', 'They have their own 70S ribosomes.', 'They have a double membrane and divide by binary fission.'],
+              answer: 'Circular DNA, 70S ribosomes, double membrane and binary fission.'
+            }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'Which structure is found in chloroplasts but not in mitochondria?', c: ['A) Double membrane', 'B) Circular DNA', 'C) Thylakoid', 'D) Ribosomes'], a: 'C) Thylakoid', s: 'Thylakoids are found in chloroplasts.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which theory explains the origin of mitochondria and chloroplasts?', c: ['A) Cell theory', 'B) Endosymbiotic theory', 'C) Germ theory', 'D) Gene theory'], a: 'B) Endosymbiotic theory', s: 'The endosymbiotic theory explains their prokaryotic origin.' },
+            { d: 'medium', t: 'calculation', p: 'A cube-shaped cell has side 3 units. Find its SA:V ratio.', a: '2:1', s: 'SA = 6(9) = 54; V = 27; ratio = 54 / 27 = 2:1.' },
+            { d: 'medium', t: 'short_answer', p: 'Why do cells stay small?', a: 'A small cell has a high surface-area-to-volume ratio, so exchange across the membrane keeps up with the cell’s needs.', s: 'Efficient exchange depends on high SA:V.' },
+            { d: 'hard', t: 'short_answer', p: 'Explain how the endosymbiotic theory accounts for the double membrane of mitochondria.', a: 'The inner membrane came from the engulfed bacterium’s plasma membrane, and the outer membrane came from the host cell’s membrane that surrounded it.', s: 'Two membranes reflect the engulfment event.' }
+          ],
+          ['bio-hon-endosymbiosis'],
+          {
+            overview: [
+              'Mitochondria and chloroplasts are energy organelles with double membranes. Mitochondria have cristae and a matrix; chloroplasts have thylakoids, grana, and stroma.',
+              'The endosymbiotic theory explains their origin: they were once free-living prokaryotes engulfed by a larger cell. Their circular DNA, 70S ribosomes, and binary fission support this idea.',
+              'Cell size is limited by surface-area-to-volume ratio. As a cell grows, volume rises faster than surface area, so exchange becomes too slow.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Mitochondria are found only in animal cells.', reality: 'Plant cells also have mitochondria for cellular respiration.' },
+              { myth: 'Chloroplasts make ATP only for photosynthesis.', reality: 'Chloroplasts make ATP and NADPH in the light reactions, and mitochondria make ATP from glucose.' }
+            ],
+            labOrDemo: {
+              title: 'SA:V Diffusion Model',
+              time: '30 min',
+              materials: 'Agar cubes with indicator, knife, ruler, beaker, vinegar or acid solution',
+              steps: [
+                'Cut agar cubes of side 1 cm, 2 cm, and 3 cm.',
+                'Place them in acid solution for 10 minutes.',
+                'Cut each cube in half and measure how far the color changed.',
+                'Calculate the SA:V ratio for each cube.',
+                'Explain why the smallest cube has the highest percentage of diffusion.'
+              ],
+              takeaway: 'Smaller cubes have a higher SA:V ratio and diffuse more completely.'
+            }
+          }
         )
       ]),
-      C('Plasma Membrane & Cellular Transport', [
-        S('Membrane Structure & Passive Transport',
+      C('Membrane Transport, Osmoregulation & Water Potential', [
+        S('Fluid Mosaic Membrane & Cell Signaling (Intro)',
           [
-            'The fluid mosaic model describes the membrane as a phospholipid bilayer with proteins, cholesterol, and carbohydrates that can move.',
-            'The hydrophobic tails face inward and the hydrophilic heads face the watery surroundings.',
-            'Simple diffusion moves small nonpolar molecules across the membrane from high to low concentration without energy.',
-            'Facilitated diffusion uses transport proteins to move polar or charged molecules down their concentration gradient.'
+            'The fluid mosaic model describes the membrane as a phospholipid bilayer with embedded proteins, cholesterol, glycolipids, and glycoproteins.',
+            'Integral proteins span the membrane, while peripheral proteins sit on the surface; channel and carrier proteins move substances across.',
+            'Cholesterol acts as a fluidity buffer: it keeps the membrane fluid at low temperatures and less fluid at high temperatures.',
+            'Cell signaling has three stages: reception (ligand binds a receptor), transduction (a phosphorylation cascade), and response (a cellular change).',
+            'Glycoproteins and glycolipids help cells recognize each other and receive signals.'
           ],
           [
-            ['Fluid mosaic model', 'The model of the membrane as a flexible bilayer with proteins embedded in it.'],
-            ['Concentration gradient', 'The difference in concentration of a substance across a space.'],
-            ['Facilitated diffusion', 'Passive transport of substances through membrane proteins.'],
-            ['Aquaporin', 'A membrane protein channel that lets water cross quickly.']
+            ['phospholipid bilayer', 'Two layers of phospholipids that form the cell membrane.'],
+            ['fluid mosaic model', 'The model of the membrane as a flexible bilayer with proteins moving in it.'],
+            ['integral protein', 'A membrane protein that spans the bilayer.'],
+            ['peripheral protein', 'A membrane protein attached to the surface of the bilayer.'],
+            ['channel protein', 'A membrane protein that forms a pore for specific molecules.'],
+            ['carrier protein', 'A membrane protein that changes shape to move a substance across.'],
+            ['glycoprotein', 'A protein with a carbohydrate chain attached, used for recognition.'],
+            ['glycolipid', 'A lipid with a carbohydrate chain attached, used for recognition.'],
+            ['cholesterol', 'A lipid that stabilizes membrane fluidity.'],
+            ['ligand', 'A signaling molecule that binds a receptor.'],
+            ['receptor', 'A protein that binds a ligand and starts a signal.'],
+            ['signal transduction', 'The process of turning an outside signal into a cellular response.'],
+            ['phosphorylation', 'The addition of a phosphate group to a protein, often to activate it.']
           ],
           [
-            ['Fick’s Law', 'rate ∝ (SA × difference in concentration) ÷ thickness', String.raw`\text{rate} \propto \dfrac{\text{SA} \cdot \Delta C}{\text{thickness}}`, 'Higher surface area and steeper gradient speed diffusion; a thicker membrane slows it.'],
-            ['Tonicity', 'hypotonic < isotonic < hypertonic (solute concentration)', String.raw`\text{hypotonic} < \text{isotonic} < \text{hypertonic}`, 'Water moves from hypotonic to hypertonic solutions.']
+            ['Signal Pathway', 'Reception → Transduction → Response', String.raw`\text{Reception} \rightarrow \text{Transduction} \rightarrow \text{Response}`, 'The three stages of cell signaling.'],
+            ['Phosphorylation Cascade', 'kinase adds P → target protein changes shape', String.raw`\text{protein} + \text{ATP} \xrightarrow{\text{kinase}} \text{phosphorylated protein} + \text{ADP}`, 'Kinases add phosphate groups to relay a signal.']
           ],
           [
-            { title: 'Explain Facilitated Diffusion', prompt: 'Glucose is polar and cannot cross the lipid bilayer quickly. How does it enter a cell?', steps: ['Polar molecules need a transport protein to avoid the hydrophobic tails.', 'Glucose enters through a carrier protein by facilitated diffusion down its gradient, with no ATP.'], answer: 'By facilitated diffusion through a transport protein, with no energy needed.' },
-            { title: 'Predict Osmosis', prompt: 'A cell with 0.9% salt is placed in 5% salt solution. What happens to the cell?', steps: ['5% salt is hypertonic compared with 0.9% salt inside the cell.', 'Water leaves the cell by osmosis, so the cell shrinks.'], answer: 'The cell loses water and shrinks.' }
+            {
+              title: 'Trace a Signal',
+              prompt: 'A hormone binds a receptor on the cell membrane. Put the stages of signaling in order.',
+              steps: ['The hormone is the ligand, and binding to the receptor is reception.', 'The receptor activates relay proteins in a phosphorylation cascade, which is transduction.', 'The cell changes its behavior, which is the response.'],
+              answer: 'Reception → Transduction → Response'
+            },
+            {
+              title: 'Explain Cholesterol',
+              prompt: 'Why is cholesterol important in the cell membrane?',
+              steps: ['At low temperatures, cholesterol prevents fatty acid tails from packing tightly, keeping the membrane fluid.', 'At high temperatures, it reduces fluidity and stabilizes the membrane.'],
+              answer: 'Cholesterol buffers membrane fluidity across temperatures.'
+            }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which is a passive transport process?', c: ['A) Active transport', 'B) Facilitated diffusion', 'C) Endocytosis', 'D) Exocytosis'], a: 'B) Facilitated diffusion', s: 'Facilitated diffusion moves substances down their gradient without energy.' },
-            { d: 'medium', t: 'calculation', p: 'Two cells have equal surface area and membrane thickness. Cell A has a concentration difference of 20 mM and cell B has 10 mM. How many times faster is diffusion in Cell A?', a: '2 times faster', s: 'Rate is proportional to the concentration difference: 20 ÷ 10 = 2.' },
-            { d: 'hard', t: 'short_answer', p: 'How does cholesterol affect the membrane?', a: 'Cholesterol keeps the membrane fluid at low temperatures and makes it less fluid at high temperatures, stabilizing it.', s: 'Cholesterol acts as a fluidity buffer.' }
+            { d: 'easy', t: 'multiple_choice', p: 'Which molecule binds to a receptor to start a signal?', c: ['A) Ligand', 'B) Cholesterol', 'C) Glycolipid', 'D) Water'], a: 'A) Ligand', s: 'A ligand binds a receptor to start signaling.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which protein spans the entire membrane?', c: ['A) Peripheral protein', 'B) Integral protein', 'C) Glycolipid', 'D) Cholesterol'], a: 'B) Integral protein', s: 'Integral proteins span the bilayer.' },
+            { d: 'medium', t: 'short_answer', p: 'What are the three stages of cell signaling?', a: 'Reception, transduction, and response.', s: 'Signals are received, relayed, and acted on.' },
+            { d: 'medium', t: 'short_answer', p: 'How does a phosphorylation cascade relay a signal?', a: 'Kinases add phosphate groups to relay proteins one after another, changing their shape and passing the signal along.', s: 'Phosphate groups activate relay proteins in sequence.' },
+            { d: 'medium', t: 'calculation', p: 'If a membrane has 200 channel proteins and each passes 50 ions per second, how many ions pass in 3 seconds?', a: '30,000 ions', s: '200 x 50 = 10,000 per second; 10,000 x 3 = 30,000.' }
           ],
-          ['cell-membrane-bilayer']
+          ['bio-hon-signaling'],
+          {
+            overview: [
+              'The fluid mosaic model describes the cell membrane as a flexible bilayer of phospholipids with proteins, cholesterol, and carbohydrates moving within it.',
+              'Membrane proteins carry out transport, recognition, and signaling. Cholesterol keeps the membrane fluid over a range of temperatures.',
+              'Cell signaling has three stages: reception, transduction, and response. A ligand binds a receptor, relay proteins pass the signal, and the cell responds.'
+            ],
+            commonMisconceptions: [
+              { myth: 'The membrane is a solid, fixed wall.', reality: 'The membrane is fluid; lipids and proteins move sideways within it.' },
+              { myth: 'Cholesterol only makes membranes stiffer.', reality: 'Cholesterol buffers fluidity, keeping the membrane fluid when cold and stable when hot.' }
+            ],
+            labOrDemo: {
+              title: 'Membrane Fluidity Model',
+              time: '20 min',
+              materials: 'Balloons, water, ice, warm water, markers',
+              steps: [
+                'Fill two balloons with water and draw a membrane pattern on each.',
+                'Place one in ice water and one in warm water.',
+                'Observe how the balloon surface changes.',
+                'Explain how temperature affects membrane fluidity.',
+                'Discuss how cholesterol helps cells cope with temperature change.'
+              ],
+              takeaway: 'Temperature changes membrane fluidity, and cholesterol helps buffer it.'
+            }
+          }
         ),
-        S('Active Transport, Bulk Transport & Osmosis in Cells',
+        S('Osmosis, Water Potential (Ψ) & Active Transport',
           [
-            'Active transport uses ATP to move substances against their concentration gradient through pump proteins.',
-            'The sodium-potassium pump moves 3 Na⁺ out and 2 K⁺ into the cell for each ATP used.',
-            'Endocytosis brings large materials into the cell by surrounding them with membrane; exocytosis releases materials out of the cell.',
-            'Osmoregulation keeps water balance stable in cells and organisms such as freshwater fish and plant roots.'
+            'Selective permeability lets some substances cross the membrane while blocking others.',
+            'Simple diffusion moves small nonpolar molecules down their gradient; facilitated diffusion uses channel or carrier proteins, and aquaporins move water.',
+            'Water potential (Ψ) predicts water movement: water moves from high Ψ to low Ψ, and Ψ = Ψₛ + Ψₚ.',
+            'Solute potential is Ψₛ = −iCRT; pressure potential (Ψₚ) is positive in turgid plant cells and zero in open solutions.',
+            'The sodium-potassium pump moves 3 Na⁺ out and 2 K⁺ in per ATP, and cotransport uses one gradient to move another substance.'
           ],
           [
-            ['Active transport', 'Movement of substances against their gradient using ATP and transport proteins.'],
-            ['Sodium-potassium pump', 'A membrane pump that moves Na⁺ out and K⁺ in using ATP.'],
-            ['Endocytosis', 'The process of taking large materials into a cell by forming a vesicle.'],
-            ['Exocytosis', 'The process of releasing materials from a cell by fusing a vesicle with the membrane.']
+            ['selective permeability', 'The property of a membrane that allows some substances to cross while blocking others.'],
+            ['simple diffusion', 'Movement of small nonpolar molecules across the membrane down their gradient.'],
+            ['facilitated diffusion', 'Passive transport of substances through membrane proteins.'],
+            ['aquaporin', 'A membrane channel protein that lets water cross quickly.'],
+            ['osmosis', 'The diffusion of water across a membrane toward higher solute concentration.'],
+            ['water potential (Ψ)', 'The potential energy of water that predicts the direction of osmosis.'],
+            ['solute potential (Ψₛ)', 'The part of water potential caused by dissolved solutes; it is always negative or zero.'],
+            ['pressure potential (Ψₚ)', 'The part of water potential caused by physical pressure.'],
+            ['hypertonic', 'Having a higher solute concentration than the cell.'],
+            ['hypotonic', 'Having a lower solute concentration than the cell.'],
+            ['isotonic', 'Having the same solute concentration as the cell.'],
+            ['plasmolysis', 'The shrinking of the cell membrane away from the cell wall when a plant cell loses water.'],
+            ['sodium-potassium pump', 'A membrane pump that moves 3 Na⁺ out and 2 K⁺ in per ATP.'],
+            ['cotransport', 'A process that couples the movement of one substance down its gradient to the movement of another against its gradient.']
           ],
           [
-            ['Pump Stoichiometry', '3 Na⁺ out : 2 K⁺ in per ATP', String.raw`3\text{Na}^+ \text{ out} : 2\text{K}^+ \text{ in}`, 'The sodium-potassium pump uses one ATP for each cycle.'],
-            ['Water Potential', 'water moves toward lower water potential', String.raw`\text{water moves from high } \Psi \text{ to low } \Psi`, 'Water moves toward the side with lower water potential.']
+            ['Water Potential', 'Ψ = Ψₛ + Ψₚ', String.raw`\Psi = \Psi_s + \Psi_p`, 'Ψ = water potential, Ψₛ = solute potential, Ψₚ = pressure potential.'],
+            ['Solute Potential', 'Ψₛ = −iCRT', String.raw`\Psi_s = -iCRT`, 'i = ionization constant, C = molar concentration, R = pressure constant, T = temperature in K.']
           ],
           [
-            { title: 'Count Pump Cycles', prompt: 'How many Na⁺ ions are pumped out if a cell uses 4 ATP on the sodium-potassium pump?', steps: ['Each ATP pumps 3 Na⁺ out.', '4 × 3 = 12 Na⁺ ions pumped out.'], answer: '12 Na⁺ ions' },
-            { title: 'Compare Bulk Transport', prompt: 'A white blood cell engulfs a bacterium. Which process is this?', steps: ['The cell surrounds the particle with its membrane and forms a vesicle.', 'Taking large material into the cell is endocytosis (specifically phagocytosis).'], answer: 'Endocytosis' }
+            {
+              title: 'Calculate Water Potential',
+              prompt: 'A cell has Ψₛ = −0.6 MPa and Ψₚ = 0.3 MPa. Find its water potential.',
+              steps: ['Use Ψ = Ψₛ + Ψₚ.', 'Substitute: Ψ = −0.6 + 0.3 = −0.3 MPa.'],
+              answer: 'Ψ = −0.3 MPa'
+            },
+            {
+              title: 'Predict Water Movement',
+              prompt: 'Cell A has Ψ = −0.3 MPa and the solution outside has Ψ = −0.5 MPa. Which way does water move?',
+              steps: ['Water moves from higher Ψ to lower Ψ.', '−0.3 MPa is higher than −0.5 MPa, so water leaves the cell.'],
+              answer: 'Water moves out of the cell.'
+            }
           ],
           [
             { d: 'easy', t: 'multiple_choice', p: 'Which process requires ATP to move substances against a gradient?', c: ['A) Diffusion', 'B) Osmosis', 'C) Active transport', 'D) Facilitated diffusion'], a: 'C) Active transport', s: 'Active transport needs energy to move against the gradient.' },
-            { d: 'medium', t: 'calculation', p: 'A sodium-potassium pump uses 6 ATP. How many Na⁺ ions leave the cell?', a: '18 Na⁺ ions', s: '6 ATP × 3 Na⁺ per ATP = 18 Na⁺.' },
-            { d: 'hard', t: 'short_answer', p: 'Why is the sodium-potassium pump important for nerve signals?', a: 'It keeps Na⁺ high outside and K⁺ high inside, creating the gradient that nerve cells use to send electrical signals.', s: 'Nerve impulses depend on ion gradients maintained by the pump.' }
+            { d: 'easy', t: 'multiple_choice', p: 'Which protein moves water across the membrane quickly?', c: ['A) Aquaporin', 'B) Sodium-potassium pump', 'C) Receptor', 'D) Glycoprotein'], a: 'A) Aquaporin', s: 'Aquaporins are water channel proteins.' },
+            { d: 'medium', t: 'calculation', p: 'A cell has Ψₛ = −0.8 MPa and Ψₚ = 0.2 MPa. Find its water potential.', a: '−0.6 MPa', s: 'Ψ = −0.8 + 0.2 = −0.6 MPa.' },
+            { d: 'medium', t: 'short_answer', p: 'Why does a plant cell become turgid in a hypotonic solution?', a: 'Water enters the cell and pushes the membrane against the cell wall, creating pressure potential that stops more water from entering.', s: 'Turgor pressure builds as water enters.' },
+            { d: 'hard', t: 'short_answer', p: 'Explain how the sodium-potassium pump and cotransport work together.', a: 'The pump uses ATP to create a Na⁺ gradient; cotransport then uses the Na⁺ gradient to move another substance, such as glucose, into the cell.', s: 'The pump builds a gradient that cotransport uses.' }
           ],
-          ['cell-membrane-bilayer']
-        )
-      ]),
-      C('Photosynthesis (Light Reactions & Calvin Cycle)', [
-        S('Light Reactions & the Thylakoid',
-          [
-            'Photosynthesis has two stages: the light reactions in the thylakoid membrane and the Calvin cycle in the stroma.',
-            'In the light reactions, light energy splits water, releases O₂, and makes ATP and NADPH.',
-            'Chlorophyll absorbs red and blue light and reflects green, which is why plants look green.',
-            'The light reactions convert light energy into chemical energy stored in ATP and NADPH.'
-          ],
-          [
-            ['Light reactions', 'The light-dependent stage of photosynthesis that makes ATP and NADPH and releases O₂.'],
-            ['Thylakoid', 'A membrane sac inside a chloroplast where the light reactions take place.'],
-            ['Photolysis', 'The splitting of water by light energy in photosynthesis.'],
-            ['NADPH', 'An electron carrier made in the light reactions that supplies energy to the Calvin cycle.']
-          ],
-          [
-            ['Light Reactions', 'H₂O + light + NADP⁺ + ADP → O₂ + NADPH + ATP', String.raw`2\text{H}_2\text{O} + \text{light} \rightarrow \text{O}_2 + \text{NADPH} + \text{ATP}`, 'Water and light produce oxygen, NADPH, and ATP.'],
-            ['ATP Yield (per glucose)', '18 ATP + 12 NADPH used in Calvin cycle', String.raw`18\text{ATP} + 12\text{NADPH} \rightarrow 1\text{ glucose}`, 'The Calvin cycle uses 18 ATP and 12 NADPH to make one glucose.']
-          ],
-          [
-            { title: 'Track the Electrons and Oxygen', prompt: 'Where does the oxygen released in photosynthesis come from?', steps: ['In the light reactions, water is split by light energy.', 'The oxygen atoms from water combine to form O₂.'], answer: 'From the splitting of water (photolysis).' },
-            { title: 'Count ATP Needed for 2 Glucose', prompt: 'If one glucose needs 18 ATP, how many ATP are needed to make 2 glucose molecules?', steps: ['Multiply ATP per glucose by the number of glucose molecules.', '18 × 2 = 36 ATP.'], answer: '36 ATP' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Where do the light reactions of photosynthesis take place?', c: ['A) Stroma', 'B) Thylakoid membrane', 'C) Mitochondria', 'D) Cytoplasm'], a: 'B) Thylakoid membrane', s: 'Light reactions happen in the thylakoid membrane.' },
-            { d: 'medium', t: 'calculation', p: 'A leaf makes 3 glucose molecules. How many NADPH molecules were used?', a: '36 NADPH', s: 'Each glucose uses 12 NADPH; 3 × 12 = 36.' },
-            { d: 'medium', t: 'short_answer', p: 'Why does a plant release oxygen during the day?', a: 'Light reactions split water and release oxygen as a byproduct while producing ATP and NADPH.', s: 'Oxygen comes from water splitting in the light reactions.' }
-          ]
-        ),
-        S('The Calvin Cycle & Limiting Factors',
-          [
-            'The Calvin cycle uses ATP and NADPH to convert CO₂ into G3P, which is used to build glucose.',
-            'Carbon fixation is the step where CO₂ is attached to a five-carbon sugar (RuBP) by the enzyme RuBisCO.',
-            'The Calvin cycle does not need light directly, but it depends on the ATP and NADPH made by the light reactions.',
-            'Temperature, light intensity, and CO₂ concentration can limit the rate of photosynthesis.'
-          ],
-          [
-            ['Calvin cycle', 'The light-independent stage that fixes CO₂ into sugar using ATP and NADPH.'],
-            ['Carbon fixation', 'The attachment of CO₂ to a molecule so it can be used to build sugar.'],
-            ['RuBisCO', 'The enzyme that fixes carbon dioxide during the Calvin cycle.'],
-            ['Limiting factor', 'The factor in shortest supply that limits the rate of a process.']
-          ],
-          [
-            ['Carbon Fixation', '3 CO₂ + 9 ATP + 6 NADPH → 1 G3P', String.raw`3\text{CO}_2 + 9\text{ATP} + 6\text{NADPH} \rightarrow 1\text{G3P}`, 'Two G3P molecules are needed to make one glucose.'],
-            ['Net Photosynthesis', '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂', String.raw`6\text{CO}_2 + 6\text{H}_2\text{O} \xrightarrow{\text{light}} \text{C}_6\text{H}_{12}\text{O}_6 + 6\text{O}_2`, 'The overall equation for photosynthesis.']
-          ],
-          [
-            { title: 'Calculate CO₂ for Glucose', prompt: 'How many CO₂ molecules must be fixed to make one glucose molecule?', steps: ['Each turn of the Calvin cycle fixes 1 CO₂ and produces 1 G3P.', 'A glucose needs 2 G3P, so it needs 2 × 3 = 6 CO₂.'], answer: '6 CO₂ molecules' },
-            { title: 'Explain Limiting Factors', prompt: 'A plant in bright light and warm air still photosynthesizes slowly. What is a likely limiting factor?', steps: ['Light and temperature are already high.', 'If CO₂ is low, RuBisCO cannot fix carbon fast enough, so CO₂ limits the rate.'], answer: 'Low carbon dioxide concentration.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which molecule is fixed during the Calvin cycle?', c: ['A) Oxygen', 'B) Carbon dioxide', 'C) Water', 'D) Glucose'], a: 'B) Carbon dioxide', s: 'Carbon dioxide is fixed into sugar in the Calvin cycle.' },
-            { d: 'medium', t: 'calculation', p: 'One G3P needs 3 CO₂. How many CO₂ are fixed to produce 4 G3P?', a: '12 CO₂', s: '3 × 4 = 12 CO₂.' },
-            { d: 'medium', t: 'short_answer', p: 'Why does photosynthesis stop at night even though the Calvin cycle does not use light directly?', a: 'Without light, the light reactions stop making ATP and NADPH, so the Calvin cycle runs out of energy and stops.', s: 'The Calvin cycle depends on the light reactions for ATP and NADPH.' }
-          ]
-        )
-      ]),
-      C('Cellular Respiration & Fermentation', [
-        S('Glycolysis & Aerobic Respiration',
-          [
-            'Cellular respiration releases energy from glucose and stores it as ATP.',
-            'Glycolysis occurs in the cytoplasm and splits glucose into two pyruvate molecules, making a net 2 ATP and 2 NADH.',
-            'The Krebs cycle takes place in the mitochondrial matrix and makes CO₂, ATP, NADH, and FADH₂.',
-            'The electron transport chain in the inner mitochondrial membrane uses oxygen as the final electron acceptor and makes most of the ATP.'
-          ],
-          [
-            ['Glycolysis', 'The first stage of respiration that splits glucose into pyruvate in the cytoplasm.'],
-            ['Krebs cycle', 'The mitochondrial stage that finishes breaking down glucose and makes electron carriers.'],
-            ['Electron transport chain', 'The mitochondrial stage that uses electrons and oxygen to make most ATP.'],
-            ['ATP synthase', 'The enzyme that makes ATP as hydrogen ions flow through it.']
-          ],
-          [
-            ['Aerobic Respiration', 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ~32 ATP', String.raw`\text{C}_6\text{H}_{12}\text{O}_6 + 6\text{O}_2 \rightarrow 6\text{CO}_2 + 6\text{H}_2\text{O} + \sim 32\text{ATP}`, 'Complete breakdown of glucose with oxygen yields about 32 ATP.'],
-            ['ATP Yield', 'glycolysis 2 + Krebs 2 + ETC ~28', String.raw`\text{glycolysis: } 2 \quad \text{Krebs: } 2 \quad \text{ETC: } \sim 28`, 'Most ATP is made in the electron transport chain.']
-          ],
-          [
-            { title: 'Add Up the ATP', prompt: 'Glycolysis makes a net 2 ATP, the Krebs cycle makes 2 ATP, and the electron transport chain makes 28 ATP. What is the total?', steps: ['Add the ATP from all three stages.', '2 + 2 + 28 = 32 ATP.'], answer: '32 ATP' },
-            { title: 'Why Oxygen Matters', prompt: 'What role does oxygen play in the electron transport chain?', steps: ['Electrons move down the chain and hydrogen ions build up.', 'Oxygen accepts electrons and hydrogen at the end to form water, keeping the chain running.'], answer: 'Oxygen is the final electron acceptor and forms water.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Where does glycolysis happen?', c: ['A) Mitochondrial matrix', 'B) Cytoplasm', 'C) Thylakoid', 'D) Nucleus'], a: 'B) Cytoplasm', s: 'Glycolysis takes place in the cytoplasm.' },
-            { d: 'medium', t: 'calculation', p: 'Two glucose molecules are fully broken down by aerobic respiration. About how many ATP are made?', a: 'About 64 ATP', s: 'About 32 ATP per glucose × 2 = 64 ATP.' },
-            { d: 'medium', t: 'short_answer', p: 'Why is the electron transport chain the most productive stage of respiration?', a: 'It uses energy from many electron carriers to pump ions and drive ATP synthase, making most of the cell’s ATP.', s: 'The ETC produces the largest share of ATP.' }
-          ]
-        ),
-        S('Fermentation & Metabolic Comparisons',
-          [
-            'Fermentation makes ATP without oxygen by recycling NAD⁺ so glycolysis can keep going.',
-            'Lactic acid fermentation occurs in muscle cells and in bacteria used to make yogurt.',
-            'Alcoholic fermentation occurs in yeast and produces ethanol and CO₂.',
-            'Aerobic respiration makes much more ATP than fermentation but requires oxygen.'
-          ],
-          [
-            ['Fermentation', 'Anaerobic ATP production that recycles NAD⁺ without using oxygen.'],
-            ['Lactic acid fermentation', 'Fermentation that turns pyruvate into lactic acid and recycles NAD⁺.'],
-            ['Alcoholic fermentation', 'Fermentation that turns pyruvate into ethanol and CO₂.'],
-            ['Anaerobic', 'A process that happens without oxygen.']
-          ],
-          [
-            ['Fermentation', 'glucose → 2 ATP + lactate (or ethanol + CO₂)', String.raw`\text{glucose} \rightarrow 2\text{ATP} + \text{lactate}`, 'Fermentation makes only a net 2 ATP per glucose and regenerates NAD⁺.'],
-            ['ATP Efficiency', 'aerobic ÷ fermentation = ~32 ÷ 2 = 16×', String.raw`\dfrac{32}{2} = 16`, 'Aerobic respiration makes about 16 times more ATP than fermentation.']
-          ],
-          [
-            { title: 'Compare ATP Yield', prompt: 'How many times more ATP does aerobic respiration make than fermentation per glucose?', steps: ['Aerobic respiration makes about 32 ATP; fermentation makes 2 ATP.', 'Divide: 32 ÷ 2 = 16 times more.'], answer: 'About 16 times more' },
-            { title: 'Explain Muscle Fatigue', prompt: 'During hard exercise, muscles switch to lactic acid fermentation. Why do they feel sore?', steps: ['When oxygen runs short, muscle cells use fermentation to keep making ATP.', 'Lactic acid builds up, which contributes to muscle fatigue and soreness.'], answer: 'Lactic acid builds up when oxygen is limited.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which product is made during alcoholic fermentation?', c: ['A) Oxygen', 'B) Ethanol and CO₂', 'C) Glucose', 'D) Water'], a: 'B) Ethanol and CO₂', s: 'Yeast makes ethanol and carbon dioxide during alcoholic fermentation.' },
-            { d: 'medium', t: 'calculation', p: 'A yeast cell ferments 10 glucose molecules. How many net ATP does it make?', a: '20 ATP', s: 'Fermentation makes a net 2 ATP per glucose; 10 × 2 = 20 ATP.' },
-            { d: 'hard', t: 'short_answer', p: 'Why must fermentation recycle NAD⁺?', a: 'Glycolysis needs NAD⁺ to keep running; fermentation regenerates NAD⁺ so ATP production can continue without oxygen.', s: 'Without NAD⁺, glycolysis would stop.' }
-          ]
+          ['bio-hon-water-potential'],
+          {
+            overview: [
+              'Water moves by osmosis from high water potential to low water potential. Water potential is Ψ = Ψₛ + Ψₚ, where Ψₛ is solute potential and Ψₚ is pressure potential.',
+              'Tonicity describes how a solution affects a cell. Animal cells lyse in hypotonic solutions and shrink in hypertonic solutions; plant cells become turgid or plasmolyze.',
+              'Active transport moves substances against their gradient using ATP. The sodium-potassium pump moves 3 Na⁺ out and 2 K⁺ in per ATP, and cotransport uses that gradient to move other substances.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Water moves toward higher solute concentration because solute pulls water.', reality: 'Water moves toward lower water potential, which is usually the side with more solute.' },
+              { myth: 'Pressure potential is always zero.', reality: 'Pressure potential is positive in turgid plant cells and zero in open solutions.' }
+            ],
+            labOrDemo: {
+              title: 'Potato Water Potential',
+              time: '40 min',
+              materials: 'Potato cores, sucrose solutions of different molarity, balance, cork borer, beakers',
+              steps: [
+                'Cut equal potato cores and weigh each one.',
+                'Place cores in 0.0, 0.2, 0.4, 0.6, and 0.8 M sucrose solutions.',
+                'Wait 30 minutes, blot, and weigh each core again.',
+                'Calculate the percent change in mass for each solution.',
+                'Graph the results and estimate the sucrose concentration where mass change is zero.'
+              ],
+              takeaway: 'The solution with no mass change has the same water potential as the potato cells.'
+            }
+          }
         )
       ])
     ]

@@ -120,7 +120,7 @@ Blueprint as strict JSON only:
     notes: String(item?.notes || '').trim().slice(0, 100)
   }));
   return {
-    title: String(result.title || titleFromPrompt(prompt, type, defaultTopicFor('general'))).trim().slice(0, 60),
+    title: titleFromPrompt(prompt, type, defaultTopicFor('general')).trim().slice(0, 60),
     type,
     mode: PLAN_MODES.includes(result.mode) ? result.mode : 'PAPER',
     difficulty: String(result.difficulty || 'GRADE LEVEL').trim().slice(0, 16).toUpperCase(),

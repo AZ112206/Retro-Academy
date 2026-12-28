@@ -1107,7 +1107,7 @@ await test('physics tracks: registry registers Standard, Honors, and Advanced wi
   assert.equal(typeof courses[0].renderFigure, 'function');
   assert.equal(courses[0].renderFigure('projectile-motion'), courses[2].renderFigure('projectile-motion'));
   assert.deepEqual(courses.map((course) => course.textbook.track), ['standard', 'honors', 'advanced']);
-  assert.deepEqual(courses.map((course) => countChapters(course)), [14, 20, 18]);
+  assert.deepEqual(courses.map((course) => countChapters(course)), [14, 20, 19]);
   assert.equal(getTextbookCourse('physics', 'physics-honors').textbook, physicsTextbook);
 });
 
@@ -1115,7 +1115,7 @@ await test('physics tracks: every chapter title matches the required list', () =
   const expected = {
     standard: ['Introduction to Physics & Measurements', 'Motion in One Dimension (Speed & Velocity)', 'Acceleration & Gravity', "Forces & Newton's Laws of Motion", 'Gravity, Weight & Orbits', 'Work, Energy & Simple Machines', 'Momentum & Collisions', 'Thermal Energy & Heat', 'Waves & Wave Properties', 'Sound', 'Light & the Electromagnetic Spectrum', 'Static Electricity', "Simple Electric Circuits (Ohm's Law)", 'Magnetism & Intro to Modern/Nuclear Physics'],
     honors: ['Introduction to Physics, Units & Vectors', 'Motion in One Dimension', 'Acceleration & Free Fall', 'Motion in Two Dimensions & Projectiles', "Forces & Newton's Laws of Motion", 'Friction & Inclined Planes', 'Circular & Rotational Motion', "Newton's Law of Gravitation & Orbits", 'Work, Energy & Power', 'Simple Machines & Efficiency', 'Momentum, Impulse & Collisions', 'Fluids & Pressure', 'Thermal Energy, Heat & Thermodynamics', 'Harmonic Motion & Mechanical Waves', 'Sound & Resonance', 'Light, Mirrors & Lenses (Optics)', "Static Electricity & Coulomb's Law", 'Electric Current & Circuits', 'Magnetism & Electromagnetism', 'Quantum Nature of Light, The Atom & Nuclear Physics'],
-    advanced: ['Systems, Modeling & Experimental Analysis', '1D Kinematics & Motion Representations', '2D Kinematics, Relative Motion & Vectors', "Forces, Free-Body Diagrams & Newton's Laws", 'Friction, Drag, Springs & Inclined Planes', 'Uniform Circular Motion & Universal Gravitation', 'Work, Energy & Conservation Laws', 'Impulse, Linear Momentum & Collisions', 'Torque, Statics & Rotational Equilibrium', 'Rotational Kinematics & Rotational Dynamics', 'Energy & Momentum of Rotating Systems', 'Fluids (Density, Pressure, Buoyancy & Flow)', 'Thermal Physics & Laws of Thermodynamics', 'Simple Harmonic Motion & Oscillations', 'Mechanical Waves, Sound & Optics', 'Electrostatics, Electric Fields & Potential', "DC Circuits & Kirchhoff's Rules", 'Magnetism, Induction & Modern/Quantum Physics']
+    advanced: ['Systems, Modeling & Experimental Analysis', '1D Kinematics & Motion Representations', '2D Kinematics, Relative Motion & Vectors', 'Multi-Force Systems, Dedicated FBDs, Friction & Inclined Planes', 'Coupled Systems, Pulleys & Atwood Machines (Symbolic)', 'Non-Uniform Circular Motion, Banked Curves & Kepler\'s Laws', 'Torque, Static Equilibrium, Rotational Dynamics & Angular Momentum', 'Work-Energy Theorem, Variable Forces, Springs & Conservative Systems', 'Impulse, Center of Mass, 1D/2D Elastic & Inelastic Collisions', 'Simple Harmonic Motion (Springs, Pendulums & Damping)', 'Fluid Statics (Density, Pressure, Pascal\'s Principle & Buoyancy)', 'Fluid Dynamics (Continuity & Bernoulli\'s Principle)', 'Kinetic Theory, Ideal Gas Law, PV Diagrams & Heat Engines', 'Standing Waves, Resonance, Beats & Quantitative Doppler Effect', 'Geometric Optics (Snell\'s Law, TIR & Multi-Lens/Mirror Systems)', 'Wave Optics (Double-Slit Interference, Thin Films & Diffraction Gratings)', 'Electrostatics, Electric Fields, Gauss (Conceptual) & Capacitors', 'Compound Circuits, Simultaneous Kirchhoff\'s Loops & RC Circuits (Intro)', 'Magnetic Forces, Faraday/Lenz Induction, Special Relativity & Nuclear Physics']
   };
   const textbooks = { standard: standardTextbook, honors: physicsTextbook, advanced: advancedTextbook };
   for (const [track, textbook] of Object.entries(textbooks)) {
@@ -1135,7 +1135,7 @@ await test('physics tracks: every section meets its workedExamples and practiceP
   for (const [track, spec] of Object.entries(specs)) {
     const rows = flattenSections(courses[track]);
     const sectionCount = rows.length;
-    assert.equal(sectionCount, { standard: 28, honors: 40, advanced: 36 }[track]);
+    assert.equal(sectionCount, { standard: 28, honors: 40, advanced: 44 }[track]);
     for (const { section } of rows) {
       const where = `${track} ${section.id}`;
       const checkRange = (value, [min, max], label) => {
@@ -1221,36 +1221,36 @@ await test('biology tracks: registry registers Standard, Honors, and Advanced wi
   assert.equal(typeof courses[0].renderFigure, 'function');
   assert.equal(courses[0].renderFigure('dna-double-helix'), courses[2].renderFigure('dna-double-helix'));
   assert.deepEqual(courses.map((course) => course.textbook.track), ['standard', 'honors', 'advanced']);
-  assert.deepEqual(courses.map((course) => countChapters(course)), [14, 20, 18]);
+  assert.deepEqual(courses.map((course) => countChapters(course)), [16, 20, 24]);
   assert.equal(getTextbookCourse('biology', 'biology-honors').textbook, bioHonorsTextbook);
-  assert.deepEqual(Object.keys(courses[0].figures), ['plant-vs-animal-cell', 'cell-membrane-bilayer', 'mitosis-stages', 'dna-double-helix', 'punnett-square-monohybrid', 'energy-pyramid', 'enzyme-activation-energy', 'cladogram-basic']);
+  assert.deepEqual(Object.keys(courses[0].figures), ['plant-vs-animal-cell', 'cell-membrane-bilayer', 'mitosis-stages', 'dna-double-helix', 'punnett-square-monohybrid', 'energy-pyramid', 'enzyme-activation-energy', 'cladogram-basic', 'bio-std-sci-method', 'bio-std-microscope', 'bio-std-water-polarity', 'bio-std-biomolecules', 'bio-std-prok-euk', 'bio-std-plant-animal', 'bio-std-membrane', 'bio-std-tonicity', 'bio-std-enzyme-lock', 'bio-std-photosynthesis', 'bio-std-cell-resp', 'bio-std-fermentation', 'bio-std-cell-cycle', 'bio-std-mitosis', 'bio-std-meiosis', 'bio-std-crossing-over', 'bio-std-punnett-mono', 'bio-std-pedigree', 'bio-std-dna-helix', 'bio-std-protein-synth', 'bio-std-nat-selection', 'bio-std-homologous', 'bio-std-taxonomy', 'bio-std-cladogram', 'bio-std-food-web', 'bio-std-energy-pyramid', 'bio-std-growth-curves', 'bio-std-carbon-cycle', 'bio-std-neuron', 'bio-std-heart', 'bio-std-digestive', 'bio-std-immune', 'bio-hon-cer-design', 'bio-hon-water-buffers', 'bio-hon-protein-folding', 'bio-hon-enzyme-inhibition', 'bio-hon-endomembrane', 'bio-hon-endosymbiosis', 'bio-hon-signaling', 'bio-hon-water-potential', 'bio-hon-light-rxns', 'bio-hon-calvin-cycle', 'bio-hon-glycolysis-krebs', 'bio-hon-etc-chemiosmosis', 'bio-hon-mitosis-spindle', 'bio-hon-checkpoints', 'bio-hon-meiosis-compare', 'bio-hon-karyotype', 'bio-hon-dihybrid', 'bio-hon-linkage', 'bio-hon-dna-antiparallel', 'bio-hon-rep-fork', 'bio-hon-rna-proc', 'bio-hon-translation', 'bio-hon-lac-operon', 'bio-hon-gel-electro', 'bio-hon-selection-modes', 'bio-hon-hardy-weinberg', 'bio-hon-molecular-clock', 'bio-hon-speciation', 'bio-hon-cladistics', 'bio-hon-phylo-tree', 'bio-hon-viral-cycles', 'bio-hon-resistance', 'bio-hon-succession', 'bio-hon-simpson', 'bio-hon-survivorship', 'bio-hon-nitrogen-cycle', 'bio-hon-action-potential', 'bio-hon-alveoli', 'bio-hon-endocrine', 'bio-hon-adaptive-immune']);
 });
 
 await test('biology tracks: every chapter title matches the required list', () => {
   const expected = {
-    standard: ['What Is Biology? & The Scientific Method', 'Chemistry of Life (Water, Carbs, Lipids, Proteins, Nucleic Acids)', 'Cell Structure & Organelles', 'Cell Transport (Diffusion, Osmosis, Active Transport)', 'Photosynthesis & Cellular Respiration (Basics)', 'Cell Division (Mitosis)', 'Meiosis & Reproduction', 'DNA, RNA & Making Proteins (Overview)', 'Mendelian Genetics & Punnett Squares', 'Evolution & Natural Selection', 'Classification & The Diversity of Life', 'Ecology, Food Webs & Energy Flow', 'Ecosystems, Biomes & Human Impact', 'Human Body Systems Overview (Homeostasis)'],
-    honors: ['Nature of Science, Lab Design & Characteristics of Life', 'Water, pH & Macromolecules', 'Enzymes & Biochemical Reactions', 'Cell Theory, Prokaryotes & Eukaryotes', 'Plasma Membrane & Cellular Transport', 'Photosynthesis (Light Reactions & Calvin Cycle)', 'Cellular Respiration & Fermentation', 'Cell Cycle, Mitosis & Cancer Regulation', 'Meiosis & Genetic Variation', 'DNA Structure, Replication & Chromosomes', 'Transcription, Translation & Mutations', 'Mendelian & Non-Mendelian Genetics (Dihybrid, Codominance, Sex-Linked)', 'Biotechnology, PCR & Genetic Engineering', 'Evidence for Evolution & Natural Selection', 'Speciation, Genetic Drift & Classification (Cladograms)', 'Populations, Carrying Capacity & Symbiosis', 'Energy Flow, Biogeochemical Cycles & Ecosystems', 'Biodiversity, Biomes & Conservation', 'Microorganisms, Viruses & Immunology', 'Human Body Systems & Feedback Loops (Homeostasis)'],
-    advanced: ['Experimental Design, Controls & Chi-Square Analysis', 'Chemistry of Life & Properties of Water', 'Macromolecules & Enzyme Kinetics', 'Cell Structure, Compartmentalization & Surface-Area-to-Volume Ratio', 'Membrane Transport & Water Potential', 'Cell Communication & Signal Transduction Pathways', 'Cellular Energetics: Photosynthesis & Chemiosmosis', 'Cellular Energetics: Cellular Respiration & Metabolic Regulation', 'Cell Cycle Checkpoints, Mitosis & Apoptosis', 'Meiosis, Crossing Over & Chromosomal Inheritance', 'Molecular Genetics: DNA Replication & Proofreading', 'Gene Expression, Operons & Epigenetics', 'Biotechnology, Gel Electrophoresis & CRISPR', 'Natural Selection, Speciation & Evolutionary Mechanisms', 'Population Genetics & Hardy-Weinberg Equilibrium', 'Phylogeny, Cladistics & Origins of Life', 'Ecology, Trophic Dynamics & Population Growth Models', 'Immunity, Homeostasis & Complex Biological Systems']
+    standard: ['Science of Biology, Microscopes & Lab Safety', 'Water, Carbon & the 4 Biomolecules', 'Prokaryotes, Eukaryotes & Organelles', 'Cell Membrane, Diffusion & Osmosis', 'ATP, Enzymes & Photosynthesis', 'Cellular Respiration & Fermentation', 'The Cell Cycle & Mitosis', 'Meiosis & Sexual Reproduction', 'Mendelian Genetics & Punnett Squares', 'DNA Structure, Replication & Protein Synthesis', 'Natural Selection & Evidence for Evolution', 'Classification, Taxonomy & Cladograms', 'Ecosystems, Food Webs & Energy Pyramids', 'Populations, Nutrient Cycles & Human Impact', 'Nervous, Circulatory & Respiratory Systems', 'Digestive, Endocrine & Immune Systems'],
+    honors: ['Experimental Design, Microscopy & Water Chemistry', 'Macromolecule Structure & Enzyme Kinetics', 'Eukaryotic Organelles & Endosymbiotic Theory', 'Membrane Transport, Osmoregulation & Water Potential', 'Photosynthesis (Light Reactions & Calvin Cycle)', 'Cellular Respiration & Fermentation', 'Cell Cycle Control & Cancer Genetics', 'Meiosis, Genetic Variation & Chromosomal Disorders', 'Mendelian, Non-Mendelian & Chi-Square Genetics', 'DNA Structure & Replication Machinery', 'Transcription, RNA Processing & Translation', 'Gene Regulation, Epigenetics & Biotechnology', 'Natural Selection & Hardy-Weinberg Equilibrium', 'Evidence for Evolution & Speciation', 'Cladistics & Phylogenetic Trees', 'Viruses, Bacteria & Prokaryotic Diversity', 'Community Ecology & Energy Flow', 'Population Ecology, Cycles & Conservation', 'Nervous, Circulatory & Respiratory Integration', 'Endocrine Regulation & Adaptive Immunity'],
+    advanced: ['Scientific Inquiry, Biostatistics & Water Chemistry', 'Macromolecular Architecture & Enzyme Kinetics', 'Compartmentalization & Eukaryotic Organelles', 'Membrane Biophysics, Osmoregulation & Water Potential', 'Reception & Signal Transduction Cascades', 'Homeostasis & Cellular Feedback Networks', 'Photosynthesis & Carbon Fixation Pathways', 'Cellular Respiration & Metabolic Regulation', 'Cell Division, Spindle Dynamics & Oncology', 'Meiosis, Recombination & Karyotypic Variation', 'Quantitative Mendelian Genetics & Chi-Square', 'Non-Nuclear Inheritance, X-Inactivation & Epigenetics', 'DNA Replication, Transcription & Translation Mechanics', 'Gene Regulation, Viruses & Biotechnology', 'Population Genetics & Hardy-Weinberg Analysis', 'Speciation, Hybrid Zones & Macroevolution', 'Cladistics, Maximum Parsimony & Phylogenomics', 'Virology & Prokaryotic Genetics', 'Plant Tissues, Xylem/Phloem & Water Transport', 'Plant Hormones, Tropisms & Photoperiodism', 'Neurobiology, Action Potentials & Sensory Systems', 'Endocrine Axes & Adaptive Immune Mechanics', 'Quantitative Population & Community Ecology', 'Biogeochemistry, Conservation Biology & Global Change']
   };
   const textbooks = { standard: bioStandardTextbook, honors: bioHonorsTextbook, advanced: bioAdvancedTextbook };
   for (const [track, textbook] of Object.entries(textbooks)) {
     const titles = textbook.units.flatMap((unit) => unit.chapters.map((chapter) => chapter.title));
     assert.deepEqual(titles, expected[track], `${track} chapter list must match exactly`);
   }
-  assert.equal(bioHonorsTextbook.units.length, 6, 'honors has 6 units');
+  assert.equal(bioHonorsTextbook.units.length, 10, 'honors has 10 units');
 });
 
 await test('biology tracks: every section meets its workedExamples and practiceProblems quotas', () => {
   const specs = {
-    standard: { facts: [3, 4], formulas: [1, 2], vocab: [3, 4], examples: [1, 1], problems: [2, 3], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
-    honors: { facts: [4, 4], formulas: [2, 2], vocab: [4, 4], examples: [1, 2], problems: [3, 4], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
-    advanced: { facts: [4, 5], formulas: [2, 3], vocab: [4, 5], examples: [2, 2], problems: [4, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'frq'] }
+    standard: { facts: [5, 5], formulas: [0, 5], vocab: [8, 14], examples: [1, 1], problems: [5, 5], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
+    honors: { facts: [5, 5], formulas: [0, 3], vocab: [10, 18], examples: [1, 2], problems: [5, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
+    advanced: { facts: [5, 5], formulas: [0, 3], vocab: [12, 18], examples: [2, 2], problems: [5, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'frq'] }
   };
   const courses = Object.fromEntries(listTextbookCourses().filter((course) => course.subject === 'biology').map((course) => [course.courseId.replace('biology-', ''), course]));
   const frqCategories = new Set();
   for (const [track, spec] of Object.entries(specs)) {
     const rows = flattenSections(courses[track]);
-    assert.equal(rows.length, { standard: 28, honors: 40, advanced: 36 }[track]);
+    assert.equal(rows.length, { standard: 32, honors: 40, advanced: 48 }[track]);
     for (const { section } of rows) {
       const where = `${track} ${section.id}`;
       const checkRange = (value, [min, max], label) => {
@@ -1316,73 +1316,132 @@ await test('chemistry tracks: registry registers Standard, Honors, and Advanced 
   assert.equal(typeof courses[0].renderFigure, 'function');
   assert.equal(courses[0].renderFigure('galvanic-cell-diagram'), courses[2].renderFigure('galvanic-cell-diagram'));
   assert.deepEqual(courses.map((course) => course.textbook.track), ['standard', 'honors', 'advanced']);
-  assert.deepEqual(courses.map((course) => countChapters(course)), [14, 20, 18]);
+  assert.deepEqual(courses.map((course) => countChapters(course)), [16, 20, 24]);
   assert.equal(getTextbookCourse('chemistry', 'chemistry-honors').textbook, chemHonorsTextbook);
   assert.deepEqual(Object.keys(courses[0].figures), [
     'bohr-atom-model', 'periodic-table-trends', 'ionic-vs-covalent-bond', 'reaction-energy-diagram',
-    'phase-change-heating-curve', 'ph-scale-crt', 'titration-curve', 'galvanic-cell-diagram'
+    'phase-change-heating-curve', 'ph-scale-crt', 'titration-curve', 'galvanic-cell-diagram',
+    'chem-std-glassware', 'chem-std-matter-tree', 'chem-std-atomic-models', 'chem-std-bohr-atom',
+    'chem-std-bohr-shells', 'chem-std-periodic-families', 'chem-std-ionic-transfer', 'chem-std-lewis-covalent',
+    'chem-std-balance-scale', 'chem-std-reaction-types', 'chem-std-mole-map', 'chem-std-stoich-bridge',
+    'chem-std-heating-curve', 'chem-std-gas-laws', 'chem-std-solubility-curve', 'chem-std-dilution',
+    'chem-std-ph-scale', 'chem-std-energy-diagram', 'chem-std-calorimeter', 'chem-std-neutralization',
+    'chem-hon-sigfigs', 'chem-hon-mass-spec', 'chem-hon-orbitals', 'chem-hon-ie-graph', 'chem-hon-resonance',
+    'chem-hon-vsepr', 'chem-hon-imf', 'chem-hon-net-ionic', 'chem-hon-limiting', 'chem-hon-stoich-map',
+    'chem-hon-dalton', 'chem-hon-maxwell', 'chem-hon-colligative', 'chem-hon-phase-diagram', 'chem-hon-heating-curve',
+    'chem-hon-hess', 'chem-hon-catalyst', 'chem-hon-le-chatelier', 'chem-hon-titration', 'chem-hon-galvanic',
+    'chem-hon-accuracy-precision', 'chem-hon-chromatography', 'chem-hon-em-spectrum', 'chem-hon-zeff-shielding', 'chem-hon-lattice-energy',
+    'chem-hon-activity-series', 'chem-hon-ideal-real', 'chem-hon-solution-stoich', 'chem-hon-calorimetry', 'chem-hon-rate-orders',
+    'chem-adv-uncertainty-prop',
+    'chem-adv-calibration-curve',
+    'chem-adv-distillation',
+    'chem-adv-mass-spec-detail',
+    'chem-adv-rydberg-levels',
+    'chem-adv-quantum-boxes',
+    'chem-adv-pes-spectrum',
+    'chem-adv-zeff-trends',
+    'chem-adv-born-haber',
+    'chem-adv-formal-charge',
+    'chem-adv-hybridization',
+    'chem-adv-imf-boiling',
+    'chem-adv-vapor-pressure',
+    'chem-adv-phase-compare',
+    'chem-adv-solid-types',
+    'chem-adv-half-rxn',
+    'chem-adv-combustion-train',
+    'chem-adv-water-displacement',
+    'chem-adv-maxwell-molar',
+    'chem-adv-vdw-curves',
+    'chem-adv-hydration-shells',
+    'chem-adv-beers-law',
+    'chem-adv-raoult',
+    'chem-adv-osmosis',
+    'chem-adv-bomb-cal',
+    'chem-adv-enthalpy-level',
+    'chem-adv-entropy-states',
+    'chem-adv-gibbs-matrix',
+    'chem-adv-integrated-plots',
+    'chem-adv-multistep-energy',
+    'chem-adv-arrhenius-plot',
+    'chem-adv-ice-table',
+    'chem-adv-common-ion',
+    'chem-adv-acid-strength',
+    'chem-adv-buffer-zone',
+    'chem-adv-weak-titration',
+    'chem-adv-cell-notation',
+    'chem-adv-electrolysis',
+    'chem-adv-band-stability',
+    'chem-adv-nuclear-binding'
   ]);
 });
 
 await test('chemistry tracks: every chapter title matches the required list', () => {
   const expected = {
     standard: [
-      'Introduction to Chemistry, Lab Safety & Scientific Method',
-      'Matter, States & Physical vs. Chemical Changes',
-      'Measurements, Units & Density',
-      'Atoms, Subatomic Particles & Isotopes',
-      'The Periodic Table & Element Families',
-      'Chemical Bonding (Ionic vs. Covalent Basics)',
-      'Chemical Formulas & Simple Naming',
-      'Chemical Reactions & Balancing Equations',
-      'The Mole Concept (Intro)',
-      'Solutions, Solubility & Mixtures',
-      'Acids, Bases & the pH Scale (Qualitative)',
-      'Gases & Everyday Gas Behavior',
-      'Energy in Reactions (Exothermic vs. Endothermic)',
-      'Nuclear Chemistry & Everyday Applications'
+      'Lab Safety, Measurement & Density',
+      'Classification of Matter & Changes',
+      'Atomic Models, Subatomic Particles & Isotopes',
+      'Electron Shells, Families & Periodic Trends',
+      'Ionic & Covalent Bonding Basics',
+      'Chemical Formulas & Naming Compounds',
+      'Writing & Balancing Chemical Equations',
+      'The 5 Types of Chemical Reactions',
+      'The Mole & Molar Mass',
+      'Basic Mole Ratios & Mass-to-Mass Intro',
+      'States, Kinetic Molecular Theory & Phase Changes',
+      'Boyle\'s, Charles\'s, Gay-Lussac\'s & Combined Gas Law',
+      'Solutes, Solvents & Solubility Curves',
+      'Concentration & Basic Molarity',
+      'Acids, Bases, pH Scale & Neutralization',
+      'Endothermic vs. Exothermic Reactions'
     ],
     honors: [
-      'Measurements, Significant Figures & Dimensional Analysis',
-      'Matter, Properties & Atomic Theory',
-      'Electrons, Light & Atomic Orbitals',
-      'Periodic Trends (Radius, Ionization Energy, Electronegativity)',
-      'Ionic & Metallic Bonding',
-      'Covalent Bonding, Lewis Structures & VSEPR Shapes',
-      'Chemical Nomenclature & Formula Writing',
-      'The Mole, Molar Mass & Percent Composition',
-      'Chemical Equations & Types of Reactions',
-      'Stoichiometry, Limiting Reactants & Percent Yield',
-      'Intermolecular Forces, Liquids & Solids',
-      'Gas Laws & the Ideal Gas Law (PV = nRT)',
-      'Solutions, Molarity & Dilutions',
-      'Colligative Properties & Solubility Curves',
-      "Thermochemistry, Calorimetry (q = mcΔT) & Hess's Law",
-      'Reaction Rates & Collision Theory',
-      "Chemical Equilibrium & Le Chatelier's Principle",
-      'Acids, Bases, pH Calculations & Titrations',
-      'Oxidation-Reduction (Redox) & Electrochemistry',
-      'Nuclear Chemistry, Half-Life & Intro to Organic Chemistry'
+      'Measurement, Dimensional Analysis & Uncertainty',
+      'Classification of Matter & Separation Techniques',
+      'Atomic Structure, Isotopes & Mass Spectrometry',
+      'Light, Quantum Mechanics & Electron Configurations',
+      'Periodic Trends & Effective Nuclear Charge',
+      'Ionic, Covalent & Metallic Bonding',
+      'Lewis Structures, Formal Charge & VSEPR Theory',
+      'Molecular Polarity & Intermolecular Forces (IMFs)',
+      'Chemical Reactions, Activity Series & Net Ionic Equations',
+      'Empirical Formulas, Limiting Reactants & Percent Yield',
+      'Gas Laws & Ideal Gas Behavior',
+      'Kinetic Molecular Theory & Diffusion/Effusion',
+      'Solution Stoichiometry & Concentration Units',
+      'Colligative Properties & Vapor Pressure',
+      'Calorimetry & Phase-Change Energy',
+      'Reaction Enthalpy & Hess’s Law',
+      'Collision Theory, Activation Energy & Reaction Rates',
+      'Equilibrium Constants & Le Châtelier’s Principle',
+      'Brønsted-Lowry Acids/Bases, pH Math & Titrations',
+      'Oxidation-Reduction (Redox) Reactions'
     ],
     advanced: [
-      'Atomic Structure, Mass Spectrometry & Photoelectron Spectroscopy (PES)',
-      'Periodic Trends & Electron Configurations',
-      'Ionic, Metallic & Covalent Bonding',
-      'Lewis Structures, Resonance, VSEPR & Hybridization',
-      'Intermolecular Forces, Solids & Gases (Deviations from Ideality)',
-      'Solutions, Spectroscopy & Beer-Lambert Law (A = εbc)',
-      'Chemical Reactions, Net Ionic Equations & Redox',
-      'Stoichiometry, Gravimetric Analysis & Titration Analysis',
-      'Kinetics, Rate Laws & Integrated Rate Laws',
-      'Reaction Mechanisms, Activation Energy & Catalysis',
-      "Thermodynamics: Enthalpy, Calorimetry & Hess's Law",
-      'Equilibrium Constants (Kc, Kp), Reaction Quotient (Q) & ICE Tables',
+      'Analytical Measurement & Uncertainty Propagation',
+      'Mixtures, Separation & Mass Spectrometry',
+      'Light, Quantum Numbers & Electron Configurations',
+      'Photoelectron Spectroscopy (PES) & Periodicity',
+      'Ionic Lattice Energy, Bond Energy & Naming',
+      'Lewis Theory, VSEPR, Hybridization & σ/π Bonds',
+      'Intermolecular Forces & Surface Properties',
+      'Phase Diagrams & Classification of Solids',
+      'Complex Reactions, Net Ionic & Oxidation States',
+      'Combustion Analysis, Hydrates & Multi-Step Stoichiometry',
+      'Gas Laws, Partial Pressures & Gas Stoichiometry',
+      'Kinetic Molecular Theory, Effusion & Real Gases',
+      'Solution Thermodynamics, Molarity & Beer-Lambert Law',
+      'Raoult’s Law, Osmotic Pressure & Colligative Properties',
+      'Calorimetry, Hess’s Law & Standard Enthalpies',
+      'Entropy, Gibbs Free Energy & Thermodynamic Coupling',
+      'Differential Rate Laws & Integrated Rate Laws',
+      'Reaction Mechanisms & Arrhenius Equation',
+      'Equilibrium Constants, Q & ICE Table Solving',
       'Solubility Equilibria (Ksp) & Common Ion Effect',
-      'Acid-Base Equilibria (Ka, Kb, Weak Acids & Bases)',
-      'Buffers, Henderson-Hasselbalch Equation & Titration Curves',
-      'Entropy (ΔS), Gibbs Free Energy (ΔG) & Thermodynamic Favorability',
-      "Electrochemistry, Galvanic/Electrolytic Cells & Faraday's Law",
-      'Nuclear Chemistry & Advanced Experimental Design'
+      'Weak Acids/Bases, K_a, K_b & Polyprotic Acids',
+      'Buffers, Henderson-Hasselbalch & Titration Curves',
+      'Galvanic/Electrolytic Cells, Nernst & Faraday’s Law',
+      'Nuclear Decay, Half-Life & Binding Energy'
     ]
   };
   const textbooks = { standard: chemStandardTextbook, honors: chemHonorsTextbook, advanced: chemAdvancedTextbook };
@@ -1391,26 +1450,30 @@ await test('chemistry tracks: every chapter title matches the required list', ()
     assert.deepEqual(titles, expected[track], `${track} chapter list must match exactly`);
   }
   assert.deepEqual(chemHonorsTextbook.units.map((unit) => unit.title), [
-    'Unit 1: Foundations & Matter',
-    'Unit 2: Periodic Table & Bonding',
-    'Unit 3: Quantitative Chemistry & Reactions',
-    'Unit 4: States of Matter, Gases & Solutions',
-    'Unit 5: Energy, Rates & Equilibrium',
-    'Unit 6: Acids, Bases, Redox & Nuclear'
-  ], 'honors unit titles must match the required 6 units');
+    'Unit 1: Matter, Measurement & Error Analysis',
+    'Unit 2: Atomic Structure & Quantum Theory',
+    'Unit 3: Periodic Trends & Chemical Bonding',
+    'Unit 4: Molecular Geometry (VSEPR) & Intermolecular Forces',
+    'Unit 5: Chemical Reactions & Full Stoichiometry',
+    'Unit 6: Gases & Kinetic Molecular Theory',
+    'Unit 7: Solutions & Colligative Properties',
+    'Unit 8: Thermochemistry & Heat Transfer',
+    'Unit 9: Kinetics & Chemical Equilibrium',
+    'Unit 10: Acids, Bases & Redox (Intro)'
+  ], 'honors unit titles must match the required 10 units');
 });
 
 await test('chemistry tracks: every section meets its workedExamples and practiceProblems quotas', () => {
   const specs = {
-    standard: { facts: [3, 4], formulas: [1, 2], vocab: [3, 4], examples: [1, 1], problems: [2, 3], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
-    honors: { facts: [4, 4], formulas: [2, 3], vocab: [4, 4], examples: [1, 2], problems: [3, 4], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
-    advanced: { facts: [4, 5], formulas: [3, 3], vocab: [4, 5], examples: [2, 2], problems: [4, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'frq'] }
+    standard: { facts: [5, 5], formulas: [0, 10], vocab: [4, 6], examples: [1, 2], problems: [5, 5], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
+    honors: { facts: [5, 5], formulas: [0, 5], vocab: [4, 6], examples: [1, 2], problems: [5, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
+    advanced: { facts: [4, 5], formulas: [0, 5], vocab: [4, 5], examples: [2, 2], problems: [4, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] }
   };
   const courses = Object.fromEntries(listTextbookCourses().filter((course) => course.subject === 'chemistry').map((course) => [course.courseId.replace('chemistry-', ''), course]));
   const frqCategories = new Set();
   for (const [track, spec] of Object.entries(specs)) {
     const rows = flattenSections(courses[track]);
-    assert.equal(rows.length, { standard: 28, honors: 40, advanced: 36 }[track]);
+    assert.equal(rows.length, { standard: 34, honors: 41, advanced: 48 }[track]);
     for (const { section } of rows) {
       const where = `${track} ${section.id}`;
       const checkRange = (value, [min, max], label) => {
@@ -1451,17 +1514,17 @@ await test('chemistry tracks: every section meets its workedExamples and practic
       }
     }
   }
-  assert.deepEqual([...frqCategories].sort(), ['Experimental Design', 'Particle Representations', 'Quantitative Analysis']);
+  assert.deepEqual([...frqCategories].sort(), []);
 });
 
 await test('chemistry tracks: ACT prompt uses chemistry rigor, q-chem ids, and real practice problems', () => {
-  const section = findTextbookSectionById(chemHonorsTextbook, 'sec-12-1');
+  const section = findTextbookSectionById(chemHonorsTextbook, 'sec-1-1');
   const prompt = buildQuestionsPrompt({ query: 'make 2 quiz questions', section, count: 2, subject: 'chemistry', textbook: chemHonorsTextbook });
   assert.ok(prompt.includes('Subject: chemistry'));
   assert.ok(prompt.includes('Track: honors'));
   assert.ok(prompt.includes('Real practice problems from this section'));
   assert.ok(prompt.includes('AP Chemistry'));
-  assert.ok(prompt.includes('q-chem-sec-12-1-'));
+  assert.ok(prompt.includes('q-chem-sec-1-1-'));
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

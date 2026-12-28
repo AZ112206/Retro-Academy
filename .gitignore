@@ -27,3 +27,5 @@ Desktop.ini
 *.sw?
 .env
 .env.local
+# Local physics-book dev artifacts (not part of the repo)
+scripts/physics-books/chapter-*-sections.mjs

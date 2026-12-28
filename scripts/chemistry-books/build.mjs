@@ -21,19 +21,19 @@ const root = join(here, '..', '..', 'src', 'Game play', 'High School game play',
 
 const QUOTAS = {
   standard: {
-    chapters: 14, facts: [3, 4], formulas: [1, 2], vocab: [3, 4], examples: [1, 1], problems: [2, 3],
+    chapters: 16, facts: [5, 5], formulas: [0, 10], vocab: [4, 6], examples: [1, 2], problems: [5, 5],
     allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'],
     requiredTypes: ['multiple_choice', 'short_answer']
   },
   honors: {
-    chapters: 20, facts: [4, 4], formulas: [2, 3], vocab: [4, 4], examples: [1, 2], problems: [3, 4],
+    chapters: 20, facts: [5, 5], formulas: [0, 5], vocab: [4, 6], examples: [1, 2], problems: [5, 5],
     allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'],
     requiredTypes: ['multiple_choice', 'calculation', 'short_answer']
   },
   advanced: {
-    chapters: 18, facts: [4, 5], formulas: [3, 3], vocab: [4, 5], examples: [2, 2], problems: [4, 5],
-    allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'],
-    requiredTypes: ['multiple_choice', 'calculation', 'frq']
+    chapters: 24, facts: [4, 5], formulas: [0, 5], vocab: [4, 5], examples: [2, 2], problems: [4, 5],
+    allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'],
+    requiredTypes: ['multiple_choice', 'calculation', 'short_answer']
   }
 };
 
@@ -69,9 +69,10 @@ function buildTrack(track, data) {
         const where = `${track} ${sectionNumber}`;
         const facts = sec.facts || [];
         const vocab = (sec.vocab || []).map(([term, definition]) => ({ term, definition }));
-        const formulas = (sec.formulas || []).map(([name, equation, latex, variables]) => ({
+        const formulas = (sec.formulas || []).map(([name, equation, latex, variables, note]) => ({
           id: `form-chem-${chapterNumber}-${si + 1}-${slug(name)}`,
-          name, equation, latex, variables
+          name, equation, latex, variables,
+          ...(note ? { note } : null)
         }));
         const examples = (sec.examples || []).map((raw, ei) => {
           const ex = Array.isArray(raw)
@@ -83,9 +84,10 @@ function buildTrack(track, data) {
           };
         });
         const problems = (sec.problems || []).map((raw, pi) => {
-          const p = Array.isArray(raw)
-            ? { d: raw[0], t: raw[1], p: raw[2], c: raw[3] || undefined, a: raw[4], s: raw[5] }
-            : raw;
+          const r = Array.isArray(raw) && raw.length === 5 ? [raw[0], raw[1], raw[2], undefined, raw[3], raw[4]] : raw;
+        const p = Array.isArray(r)
+            ? { d: r[0], t: r[1], p: r[2], c: r[3] || undefined, a: r[4], s: r[5] }
+            : r;
           const out = {
             id: `pp-chem-${track}-${chapterNumber}-${si + 1}-${pi + 1}`,
             difficulty: p.d, type: p.t, prompt: p.p

@@ -1,319 +1,554 @@
-// advanced.part4.mjs — advanced unit 4 (chapters 14–18).
-const S = (title, facts, vocab, formulas, examples, problems, figures = []) => ({
-  title, facts, vocab, formulas, examples, problems, figures
+// advanced.part4.mjs — Advanced Biology Units 7–8 (Chapters 13–16, 8 sections).
+const S = (title, facts, vocab, formulas, examples, problems, figures = [], extra = {}) => ({
+  title, facts, vocab, formulas, examples, problems, figures, ...extra
 });
 const C = (title, sections) => ({ title, sections });
 
 export const unitsPart4 = [
   {
-    title: 'Unit 4: Evolution, Ecology & Systems',
-    summary: 'Model evolutionary mechanisms and population genetics, reconstruct phylogenies, and analyze ecosystems and immune homeostasis.',
+    title: 'Unit 7: Molecular Genetics, Gene Regulation & Biotechnology',
+    summary: 'Examine DNA replication, transcription, translation, operons, and recombinant DNA tools.',
     chapters: [
-      C('Natural Selection, Speciation & Evolutionary Mechanisms', [
-        S('Natural Selection & Modes of Selection',
+      C('DNA Replication, Transcription & Translation Mechanics', [
+        S('DNA Replication Enzymes, Telomeres & Proofreading',
           [
-            'Natural selection acts on phenotypic variation when traits affect survival and reproduction.',
-            'Directional selection shifts a trait toward one extreme, stabilizing selection favors the average, and disruptive selection favors both extremes.',
-            'Sexual selection favors traits that improve mating success even if they reduce survival.',
-            'Fitness is relative reproductive success, and adaptation is a heritable trait shaped by selection.'
+            'Hershey-Chase proved DNA is genetic material; Meselson-Stahl showed semi-conservative replication.',
+            'Helicase unwinds DNA, topoisomerase relieves supercoiling, and SSB proteins stabilize single strands.',
+            'Primase makes RNA primers; DNA polymerase III extends them; DNA polymerase I replaces primers; ligase joins Okazaki fragments.',
+            'Mismatch repair and nucleotide excision repair correct replication errors.',
+            'Telomerase extends telomeres and delays the Hayflick limit.'
           ],
           [
-            ['Directional selection', 'Selection that favors individuals at one extreme of a trait distribution.'],
-            ['Stabilizing selection', 'Selection that favors intermediate phenotypes and reduces variation.'],
-            ['Disruptive selection', 'Selection that favors both extremes and can lead to speciation.'],
-            ['Sexual selection', 'Selection based on success in obtaining mates.'],
-            ['Relative fitness', 'An organism’s reproductive success compared with other phenotypes in the population.']
+            ['semi-conservative replication', 'Each new DNA molecule has one old and one new strand.'],
+            ['Meselson-Stahl experiment', 'Experiment proving semi-conservative replication.'],
+            ['origin of replication', 'The site where replication begins.'],
+            ['topoisomerase', 'An enzyme that relieves DNA supercoiling.'],
+            ['helicase', 'An enzyme that unwinds DNA.'],
+            ['single-strand binding protein', 'A protein that stabilizes unwound DNA.'],
+            ['primase', 'An enzyme that makes RNA primers.'],
+            ['DNA polymerase III', 'The main enzyme that extends DNA strands.'],
+            ['DNA polymerase I', 'An enzyme that removes RNA primers and fills gaps.'],
+            ['sliding clamp', 'A protein that keeps polymerase on DNA.'],
+            ['Okazaki fragment', 'A short DNA fragment on the lagging strand.'],
+            ['DNA ligase', 'An enzyme that joins DNA fragments.'],
+            ['mismatch repair', 'Correction of base-pairing errors.'],
+            ['nucleotide excision repair', 'Removal of damaged DNA segments.'],
+            ['telomere', 'The end of a chromosome.'],
+            ['telomerase', 'An enzyme that extends telomeres.']
           ],
           [
-            ['Fitness', 'w = offspring surviving to reproduce ÷ maximum in population', String.raw`w = \dfrac{\text{offspring of genotype}}{\text{maximum offspring}}`, 'Relative fitness is scaled from 0 to 1.'],
-            ['Selection Coefficient', 's = 1 − w', String.raw`s = 1 - w`, 's measures the disadvantage of a genotype compared with the fittest.']
+            ['Chargaff Rule', '%A = %T, %C = %G', String.raw`\\%\\text{A} = \\%\\text{T}, \\quad \\%\\text{C} = \\%\\text{G}`, 'Base pairing rules.'],
+            ['Replication Outcome', '2n -> 2 DNA molecules', String.raw`2n \\rightarrow 2\\,\\text{DNA molecules}`, 'Each molecule is semi-conservative.']
           ],
           [
-            { title: 'Classify a Selection Mode', prompt: 'In a population of sparrows, very small and very large birds survive less well than medium-sized birds. Which mode of selection is acting?', steps: ['Medium-sized birds have the highest survival, so the average is favored.', 'Favoring the intermediate phenotype is stabilizing selection.'], answer: 'Stabilizing selection' },
-            { title: 'Calculate Relative Fitness', prompt: 'Genotype A leaves 20 offspring, genotype B leaves 10, and genotype C leaves 5. What is the relative fitness of each if A is fittest?', steps: ['Divide each by the maximum (20).', 'A = 20/20 = 1.0; B = 10/20 = 0.5; C = 5/20 = 0.25.'], answer: 'A = 1.0, B = 0.5, C = 0.25' }
+            { title: 'Order Replication Enzymes', prompt: 'List the main enzymes in order at the replication fork.', steps: ['Helicase unwinds, primase primes, Pol III extends, Pol I replaces primers, ligase joins.'], answer: 'Helicase, primase, Pol III, Pol I, ligase' },
+            { title: 'Explain Telomerase', prompt: 'Why is telomerase important in stem cells?', steps: ['It extends telomeres.', 'This delays senescence and supports continued division.'], answer: 'It maintains telomere length.' }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which selection favors both extremes of a trait?', c: ['A) Stabilizing', 'B) Directional', 'C) Disruptive', 'D) Artificial'], a: 'C) Disruptive', s: 'Disruptive selection favors both extremes over the middle.' },
-            { d: 'medium', t: 'calculation', p: 'If the fittest genotype leaves 50 offspring and another leaves 35, what is the relative fitness of the second genotype?', a: '0.70', s: '35 ÷ 50 = 0.70.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain why natural selection cannot produce a perfect organism.', a: 'Selection acts on existing variation and trade-offs; traits are constrained by history, genetic correlations, and environments that change, and some traits improve survival while reducing reproduction; therefore organisms are adapted to past conditions, not perfectly designed.', s: 'Use trade-offs, constraints, and changing environments.' },
-            { d: 'medium', t: 'short_answer', p: 'Why does natural selection act on phenotypes rather than directly on genotypes?', a: 'Selection sees the visible traits that affect survival and reproduction; differences in survival change which alleles get passed on.', s: 'Phenotypes interact with the environment; alleles follow through reproduction.' }
-          ]
+            { d: 'easy', t: 'multiple_choice', p: 'Which enzyme unwinds DNA?', c: ['A) Ligase', 'B) Helicase', 'C) Primase', 'D) Polymerase'], a: 'B) Helicase', s: 'Helicase unwinds the double helix.' },
+            { d: 'medium', t: 'calculation', p: 'A DNA strand has 30% A. What percent is C?', a: '20%', s: '%T = 30%, so A+T = 60%; C+G = 40%; C = 20%.' },
+            { d: 'medium', t: 'short_answer', p: 'What is an Okazaki fragment?', a: 'A short DNA fragment synthesized on the lagging strand.', s: 'Lagging strand is made in pieces.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how proofreading and repair maintain genetic fidelity.', a: 'Polymerase proofreads during replication; mismatch and excision repair fix later errors; telomerase protects chromosome ends.', s: 'Multiple layers of fidelity.' },
+            { d: 'medium', t: 'short_answer', p: 'Why is the lagging strand discontinuous?', a: 'DNA polymerase only adds in the 5 to 3 direction, opposite to fork movement.', s: 'Directionality forces fragments.' }
+          ],
+          ['bio-adv-rep-complex'],
+          {
+            overview: [
+              'DNA replication is semi-conservative and requires helicase, primase, polymerases, and ligase.',
+              'Proofreading and repair correct errors.',
+              'Telomeres and telomerase protect chromosome ends.'
+            ],
+            commonMisconceptions: [
+              { myth: 'DNA polymerase synthesizes in both directions.', reality: 'It only adds nucleotides in the 5 to 3 direction.' },
+              { myth: 'All DNA strands are made continuously.', reality: 'The lagging strand is made in Okazaki fragments.' }
+            ],
+            labOrDemo: {
+              title: 'DNA Replication Model',
+              time: '30 min',
+              materials: 'Beads, string, paper, markers',
+              steps: [
+                'Model a replication fork.',
+                'Show leading and lagging strands.',
+                'Add RNA primers and fragments.',
+                'Join fragments with ligase.',
+                'Explain telomere protection.'
+              ],
+              takeaway: 'Replication uses coordinated enzymes.'
+            }
+          }
         ),
-        S('Speciation & Macroevolution',
+        S('Transcription, RNA Processing & Ribosomal Translation',
           [
-            'Speciation occurs when gene flow stops and populations become reproductively isolated.',
-            'Allopatric speciation involves geographic separation; sympatric speciation occurs without geographic separation, often through polyploidy or habitat/mate preferences.',
-            'Prezygotic barriers prevent mating or fertilization, while postzygotic barriers produce inviable or sterile offspring.',
-            'Macroevolution is large-scale change above the species level, including adaptive radiation and mass extinctions.'
+            'Transcription makes RNA from a DNA template using RNA polymerase.',
+            'Eukaryotic promoters include TATA boxes and transcription factors.',
+            'RNA processing adds a 5 cap and poly-A tail and splices introns via the spliceosome.',
+            'Alternative splicing increases protein diversity.',
+            'Translation uses A, P, and E sites, and wobble allows flexible codon-anticodon pairing.'
           ],
           [
-            ['Allopatric speciation', 'Speciation after populations are separated by a geographic barrier.'],
-            ['Sympatric speciation', 'Speciation without geographic separation, often from polyploidy or behavioral isolation.'],
-            ['Prezygotic barrier', 'A reproductive barrier that prevents fertilization from happening.'],
-            ['Postzygotic barrier', 'A barrier that acts after fertilization, such as sterile hybrids.'],
-            ['Adaptive radiation', 'Rapid evolution of many species from one ancestor filling different niches.']
+            ['promoter', 'A DNA sequence where transcription begins.'],
+            ['TATA box', 'A common eukaryotic promoter element.'],
+            ['transcription factor', 'A protein that helps RNA polymerase bind.'],
+            ['RNA polymerase II', 'The enzyme that transcribes eukaryotic mRNA.'],
+            ['template strand', 'The DNA strand used to make RNA.'],
+            ['5 cap', 'A modified guanine added to mRNA.'],
+            ['poly-A tail', 'A string of adenines added to mRNA.'],
+            ['spliceosome', 'A complex that removes introns.'],
+            ['snRNP', 'Small nuclear RNA-protein complex.'],
+            ['intron', 'A noncoding sequence removed from pre-mRNA.'],
+            ['exon', 'A coding sequence retained in mRNA.'],
+            ['alternative RNA splicing', 'Different exon combinations from one gene.'],
+            ['wobble hypothesis', 'Flexible pairing at the third codon position.'],
+            ['aminoacyl-tRNA synthetase', 'An enzyme that attaches amino acids to tRNA.'],
+            ['A/P/E sites', 'Ribosomal sites for tRNA.'],
+            ['polysome', 'Multiple ribosomes on one mRNA.'],
+            ['silent/missense/nonsense mutation', 'Mutation types that do not change, change, or stop amino acids.']
           ],
           [
-            ['Reproductive Isolation', 'no gene flow → divergence → isolation', String.raw`\text{isolation} \rightarrow \text{divergence} \rightarrow \text{reproductive isolation}`, 'Without gene flow, populations can become separate species.'],
-            ['Hybrid Viability', 'hybrid fertile = same species under biological species concept', String.raw`\text{fertile hybrid} \rightarrow \text{same biological species}`, 'The biological species concept depends on fertile offspring.']
+            ['Transcription', 'DNA -> pre-mRNA -> mature mRNA', String.raw`\\text{DNA} \\rightarrow \\text{pre-mRNA} \\rightarrow \\text{mature mRNA}`, 'Processing produces mature mRNA.'],
+            ['Translation', 'mRNA -> protein', String.raw`\\text{mRNA} \\rightarrow \\text{protein}`, 'Ribosomes read codons.']
           ],
           [
-            { title: 'Classify a Reproductive Barrier', prompt: 'Two frog species live in the same pond but breed in different months. What type of barrier is this?', steps: ['They cannot mate because their breeding times do not overlap.', 'A barrier that prevents mating before fertilization is prezygotic (temporal isolation).'], answer: 'Prezygotic barrier (temporal isolation)' },
-            { title: 'Explain Adaptive Radiation', prompt: 'Why do many new species often appear after a mass extinction?', steps: ['A mass extinction removes many competitors and predators.', 'Surviving lineages can spread into empty niches and diversify rapidly, which is adaptive radiation.'], answer: 'Vacant niches allow surviving species to diversify rapidly.' }
+            { title: 'Explain Splicing', prompt: 'Why does splicing increase protein diversity?', steps: ['The spliceosome removes introns.', 'Alternative splicing can include different exons.'], answer: 'Different exon combinations yield different proteins.' },
+            { title: 'Explain Wobble', prompt: 'How does wobble reduce the number of tRNAs needed?', steps: ['The third codon position can pair flexibly.', 'One tRNA can recognize multiple codons.'], answer: 'Flexible third-position pairing.' }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which barrier prevents fertilization from occurring?', c: ['A) Prezygotic barrier', 'B) Postzygotic barrier', 'C) Gene flow', 'D) Genetic drift'], a: 'A) Prezygotic barrier', s: 'Prezygotic barriers block mating or fertilization before a zygote forms.' },
-            { d: 'medium', t: 'calculation', p: 'A new species appears in 200,000 years, and 20 species form from one ancestor in the same time. If speciation is evenly spaced, how many years per species?', a: '10,000 years per species', s: '200,000 ÷ 20 = 10,000 years.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how sympatric speciation can occur and give one example from plants.', a: 'Sympatric speciation occurs without a geographic barrier when reproductive isolation develops in the same area; in plants, polyploidy during meiosis or mitosis can create offspring with extra chromosome sets that cannot interbreed with diploid parents, instantly forming a new species.', s: 'Explain polyploidy causing instant reproductive isolation.' },
-            { d: 'medium', t: 'short_answer', p: 'Why do mules count as evidence that horses and donkeys are different species?', a: 'Mules are sterile, so horses and donkeys cannot produce fertile offspring together, which means they are different biological species.', s: 'Sterile hybrids fail the biological species definition.' }
+            { d: 'easy', t: 'multiple_choice', p: 'Which sequence is removed during RNA processing?', c: ['A) Exons', 'B) Introns', 'C) Codons', 'D) Promoters'], a: 'B) Introns', s: 'Introns are spliced out.' },
+            { d: 'medium', t: 'calculation', p: 'A gene has 8 exons. If alternative splicing skips one exon, how many exons remain?', a: '7', s: '8 - 1 = 7.' },
+            { d: 'medium', t: 'short_answer', p: 'What does the 5 cap do?', a: 'It protects mRNA and helps ribosome binding.', s: 'The cap aids stability and initiation.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how RNA processing and translation produce functional proteins.', a: 'Capping, tailing, and splicing create mature mRNA; ribosomes read codons at A/P/E sites; tRNAs deliver amino acids to build the polypeptide.', s: 'Connect processing to translation.' },
+            { d: 'medium', t: 'short_answer', p: 'What is a polysome?', a: 'Multiple ribosomes translating one mRNA.', s: 'It increases protein output.' }
           ],
-          ['cladogram-basic']
+          ['bio-adv-spliceosome'],
+          {
+            overview: [
+              'Transcription and RNA processing produce mature mRNA.',
+              'Splicing and alternative splicing increase diversity.',
+              'Translation decodes mRNA into protein using ribosomal sites and tRNA.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Introns are translated into protein.', reality: 'Introns are removed before translation.' },
+              { myth: 'One gene makes only one protein.', reality: 'Alternative splicing can produce multiple proteins.' }
+            ],
+            labOrDemo: {
+              title: 'Splicing Model',
+              time: '25 min',
+              materials: 'Paper strips, scissors, markers',
+              steps: [
+                'Model pre-mRNA with exons and introns.',
+                'Cut out introns.',
+                'Join exons in different combinations.',
+                'Explain protein diversity.',
+                'Discuss mutations in splice sites.'
+              ],
+              takeaway: 'Splicing creates mature mRNA.'
+            }
+          }
         )
       ]),
-      C('Population Genetics & Hardy-Weinberg Equilibrium', [
-        S('Hardy-Weinberg Principle & Allele Frequencies',
+      C('Gene Regulation, Viruses & Biotechnology', [
+        S('Operons (lac & trp), Enhancers & ncRNAs',
           [
-            'Hardy-Weinberg equilibrium describes allele and genotype frequencies in a population that is not evolving.',
-            'The five conditions for equilibrium are no mutation, random mating, no gene flow, infinite population size, and no natural selection.',
-            'Allele frequencies p and q add to 1, and genotype frequencies are p² + 2pq + q² = 1.',
-            'Departures from Hardy-Weinberg expectations show that evolution is occurring.'
+            'Operons allow coordinated regulation of related genes in prokaryotes.',
+            'The lac operon is inducible: allolactose inactivates the repressor.',
+            'The trp operon is repressible: tryptophan acts as a corepressor.',
+            'CAP-cAMP provides positive control when glucose is low.',
+            'Eukaryotic enhancers, activators, and ncRNAs such as miRNA and siRNA regulate expression.'
           ],
           [
-            ['Hardy-Weinberg equilibrium', 'A model population in which allele and genotype frequencies stay constant.'],
-            ['Gene pool', 'All the alleles for all genes in a population.'],
-            ['Allele frequency', 'The proportion of one allele in a gene pool.'],
-            ['Genotype frequency', 'The proportion of individuals with a particular genotype.'],
-            ['Random mating', 'Mating in which individuals choose partners without regard to genotype.']
+            ['operon', 'A cluster of genes regulated together.'],
+            ['operator', 'The DNA site where a repressor binds.'],
+            ['repressor', 'A protein that blocks transcription.'],
+            ['corepressor', 'A molecule that helps a repressor bind.'],
+            ['inducer', 'A molecule that inactivates a repressor.'],
+            ['allolactose', 'The inducer of the lac operon.'],
+            ['trp operon', 'A repressible operon for tryptophan synthesis.'],
+            ['lac operon', 'An inducible operon for lactose metabolism.'],
+            ['CAP (catabolite activator protein)', 'A positive regulator activated by cAMP.'],
+            ['cAMP', 'A signal molecule that activates CAP.'],
+            ['enhancer', 'A distal DNA element that increases transcription.'],
+            ['activator', 'A protein that helps transcription.'],
+            ['mediator complex', 'A complex that links activators to RNA polymerase.'],
+            ['microRNA (miRNA)', 'A small RNA that regulates gene expression.'],
+            ['siRNA', 'Small interfering RNA.'],
+            ['RNA interference', 'Gene silencing by small RNAs.']
           ],
           [
-            ['Hardy-Weinberg Equation', 'p² + 2pq + q² = 1', String.raw`p^2 + 2pq + q^2 = 1`, 'p² = AA, 2pq = Aa, q² = aa frequencies.'],
-            ['Allele Sum', 'p + q = 1', String.raw`p + q = 1`, 'p = dominant allele frequency, q = recessive allele frequency.'],
-            ['Recessive Frequency', 'q = √q²', String.raw`q = \sqrt{q^2}`, 'The square root of the recessive genotype frequency gives q.']
+            ['lac Operon', 'lactose present -> repressor off -> transcription on', String.raw`\\text{lactose present} \\rightarrow \\text{repressor off} \\rightarrow \\text{transcription on}`, 'Inducible operon.'],
+            ['trp Operon', 'tryptophan present -> corepressor on -> transcription off', String.raw`\\text{tryptophan present} \\rightarrow \\text{corepressor on} \\rightarrow \\text{transcription off}`, 'Repressible operon.']
           ],
           [
-            { title: 'Find Allele Frequencies', prompt: 'In a population at Hardy-Weinberg equilibrium, 16% of individuals show the recessive trait. Find q, p, and the genotype frequencies.', steps: ['q² = 0.16, so q = √0.16 = 0.40.', 'p = 1 − 0.40 = 0.60.', 'AA = p² = 0.36; Aa = 2pq = 2(0.60)(0.40) = 0.48; aa = q² = 0.16.'], answer: 'q = 0.40, p = 0.60; AA = 36%, Aa = 48%, aa = 16%' },
-            { title: 'Test for Evolution', prompt: 'A population starts with p = 0.5, q = 0.5. After selection, q falls to 0.3. Is the population at Hardy-Weinberg equilibrium? Explain.', steps: ['Hardy-Weinberg equilibrium requires allele frequencies to stay constant.', 'Because q changed from 0.5 to 0.3, the population is evolving.'], answer: 'No — allele frequencies changed, so the population is evolving.' }
+            { title: 'Predict lac Operon State', prompt: 'If lactose is present and glucose is low, what happens to lac transcription?', steps: ['Allolactose inactivates the repressor.', 'CAP-cAMP activates transcription.'], answer: 'Transcription is high.' },
+            { title: 'Predict trp Operon State', prompt: 'If tryptophan is abundant, what happens to trp transcription?', steps: ['Tryptophan acts as a corepressor.', 'The repressor binds the operator and stops transcription.'], answer: 'Transcription is off.' }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which equation represents Hardy-Weinberg genotype frequencies?', c: ['A) p + q = 1', 'B) p² + 2pq + q² = 1', 'C) F = ma', 'D) E = mc²'], a: 'B) p² + 2pq + q² = 1', s: 'That equation gives AA, Aa, and aa frequencies.' },
-            { d: 'medium', t: 'calculation', p: 'In a Hardy-Weinberg population, 25% of individuals are homozygous recessive. Find p and q.', a: 'q = 0.5, p = 0.5', s: 'q² = 0.25 → q = 0.5; p = 1 − 0.5 = 0.5.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Data Analysis: A population of 1,000 beetles has 360 red (dominant) and 640 black (recessive) individuals. Assuming Hardy-Weinberg equilibrium, calculate allele and genotype frequencies and predict the number of heterozygous beetles.', a: 'q² = 640/1000 = 0.64, so q = 0.8 and p = 0.2; AA = p² = 0.04 → 40 beetles; Aa = 2pq = 2(0.2)(0.8) = 0.32 → 320 beetles; aa = 0.64 → 640 beetles.', s: 'Start from q², take the root for q, then compute p², 2pq, and q² counts.' },
-            { d: 'medium', t: 'short_answer', p: 'Name the five conditions required for Hardy-Weinberg equilibrium.', a: 'No mutation, random mating, no gene flow, large population size, and no natural selection.', s: 'All five must hold for allele frequencies to remain constant.' }
-          ]
+            { d: 'easy', t: 'multiple_choice', p: 'Which operon is inducible?', c: ['A) trp', 'B) lac', 'C) Both', 'D) Neither'], a: 'B) lac', s: 'The lac operon is inducible.' },
+            { d: 'medium', t: 'calculation', p: 'If CAP increases transcription 50-fold and basal rate is 2 units, what is the activated rate?', a: '100 units', s: '2 x 50 = 100.' },
+            { d: 'medium', t: 'short_answer', p: 'What is RNA interference?', a: 'Gene silencing by small RNAs such as miRNA and siRNA.', s: 'Small RNAs target mRNA.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Compare negative and positive control in operons.', a: 'Negative control uses repressors to block transcription; positive control uses activators such as CAP to increase transcription; lac uses both.', s: 'Explain repressor and activator roles.' },
+            { d: 'medium', t: 'short_answer', p: 'What is an enhancer?', a: 'A distal DNA element that increases transcription.', s: 'Enhancers bind activators.' }
+          ],
+          ['bio-adv-trp-lac'],
+          {
+            overview: [
+              'Operons coordinate gene expression in prokaryotes.',
+              'The lac and trp operons show inducible and repressible control.',
+              'Eukaryotic regulation uses enhancers, activators, and small RNAs.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Operons are found in eukaryotes.', reality: 'Operons are mainly prokaryotic.' },
+              { myth: 'Repressors always need a corepressor.', reality: 'Some repressors bind DNA alone.' }
+            ],
+            labOrDemo: {
+              title: 'Operon Model',
+              time: '30 min',
+              materials: 'Paper, markers, beads',
+              steps: [
+                'Model the lac operon with operator and repressor.',
+                'Show allolactose inactivating the repressor.',
+                'Model trp corepressor binding.',
+                'Compare with enhancer regulation.',
+                'Explain RNA interference.'
+              ],
+              takeaway: 'Operons coordinate expression.'
+            }
+          }
         ),
-        S('Mechanisms of Microevolution',
+        S('Recombinant DNA, PCR, Sequencing & CRISPR-Cas9',
           [
-            'Mutation creates new alleles and is the original source of all genetic variation.',
-            'Gene flow moves alleles between populations and can reduce differences between them.',
-            'Genetic drift is random change in allele frequency, especially strong in small populations through bottleneck and founder effects.',
-            'Natural selection changes allele frequencies when genotypes differ in survival or reproduction.'
+            'Restriction enzymes cut DNA at palindromic sequences, producing sticky ends.',
+            'Vectors carry foreign DNA into host cells.',
+            'PCR amplifies DNA using Taq polymerase and thermal cycling.',
+            'Gel electrophoresis separates DNA by size.',
+            'Sanger sequencing uses ddNTPs, and CRISPR-Cas9 creates targeted double-strand breaks.'
           ],
           [
-            ['Genetic drift', 'Random change in allele frequencies due to chance sampling.'],
-            ['Bottleneck effect', 'A sharp reduction in population size that leaves a random subset of alleles.'],
-            ['Founder effect', 'Reduced genetic variation when a small group starts a new population.'],
-            ['Gene flow', 'Movement of alleles between populations through migration and reproduction.'],
-            ['Mutation', 'A change in DNA that creates new alleles.']
+            ['restriction enzyme', 'An enzyme that cuts DNA at specific sequences.'],
+            ['palindrome', 'A DNA sequence that reads the same on both strands.'],
+            ['sticky end', 'A single-stranded overhang after restriction digestion.'],
+            ['vector', 'A DNA molecule used to carry foreign DNA.'],
+            ['plasmid', 'A small circular DNA molecule.'],
+            ['bacterial transformation', 'Uptake of foreign DNA by bacteria.'],
+            ['cDNA', 'DNA made from RNA by reverse transcriptase.'],
+            ['reverse transcriptase', 'An enzyme that makes DNA from RNA.'],
+            ['PCR', 'Polymerase chain reaction; amplifies DNA.'],
+            ['Taq polymerase', 'A heat-stable DNA polymerase.'],
+            ['gel electrophoresis', 'Separation of DNA by size.'],
+            ['ddNTP', 'A chain-terminating nucleotide.'],
+            ['Sanger sequencing', 'Sequencing using ddNTPs.'],
+            ['CRISPR-Cas9', 'A system for targeted DNA editing.'],
+            ['guide RNA (gRNA)', 'An RNA that guides Cas9 to target DNA.'],
+            ['PAM sequence', 'A short sequence required for Cas9 binding.']
           ],
           [
-            ['Allele Frequency Change', 'Δp = change due to selection, drift, or flow', String.raw`\Delta p = p_{\text{after}} - p_{\text{before}}`, 'A change in allele frequency shows microevolution.'],
-            ['Drift Variance', 'Var(p) ∝ p(1 − p) ÷ (2N)', String.raw`\text{Var}(p) \propto \dfrac{p(1-p)}{2N}`, 'Genetic drift is stronger in small populations (small N).']
+            ['PCR Cycle', 'denature -> anneal -> extend', String.raw`\\text{denature} \\rightarrow \\text{anneal} \\rightarrow \\text{extend}`, 'Repeated cycles amplify DNA.'],
+            ['CRISPR Cut', 'gRNA + Cas9 -> double-strand break', String.raw`\\text{gRNA} + \\text{Cas9} \\rightarrow \\text{double-strand break}`, 'Targeted editing.']
           ],
           [
-            { title: 'Explain the Bottleneck Effect', prompt: 'A hurricane leaves only 10 survivors from a population of 1,000 birds. Why does genetic diversity drop?', steps: ['The survivors are a small random sample of the original gene pool.', 'Many alleles from the original population are lost, so the surviving population has less genetic diversity.'], answer: 'A small random subset of alleles survives, lowering genetic diversity.' },
-            { title: 'Compare Drift and Selection', prompt: 'A tornado randomly kills half a population of beetles. Is this genetic drift or natural selection?', steps: ['The tornado kills beetles by chance, not because of their traits.', 'Random change from chance events is genetic drift, not selection.'], answer: 'Genetic drift' }
+            { title: 'Explain PCR', prompt: 'What are the three steps of PCR?', steps: ['Denaturation separates strands.', 'Annealing binds primers.', 'Extension synthesizes new DNA.'], answer: 'Denature, anneal, extend' },
+            { title: 'Explain CRISPR', prompt: 'How does CRISPR-Cas9 find its target?', steps: ['Guide RNA matches the target sequence.', 'Cas9 also requires a PAM sequence.'], answer: 'gRNA and PAM sequence' }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which mechanism is the original source of new alleles?', c: ['A) Mutation', 'B) Gene flow', 'C) Genetic drift', 'D) Natural selection'], a: 'A) Mutation', s: 'Mutation creates new alleles in the gene pool.' },
-            { d: 'medium', t: 'calculation', p: 'A population of 50 has 30 A alleles and 20 a alleles. What is the allele frequency p of A?', a: 'p = 0.60', s: 'p = 30 ÷ 50 = 0.60.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how the founder effect can lead to a high frequency of a rare genetic disorder in an isolated community.', a: 'A small group colonizes a new area carrying only a subset of the original gene pool; if one founder carries a rare recessive allele, that allele becomes common through drift and inbreeding in the isolated population; consequently the disorder appears more often than in the larger original population.', s: 'Connect small founder sample → allele frequency shift → higher disorder frequency.' },
-            { d: 'medium', t: 'short_answer', p: 'How does gene flow affect the genetic differences between two populations?', a: 'Migration and interbreeding move alleles between populations, making them more genetically similar.', s: 'Gene flow reduces differences between populations.' }
-          ]
+            { d: 'easy', t: 'multiple_choice', p: 'What does Taq polymerase do?', c: ['A) Cuts DNA', 'B) Synthesizes DNA', 'C) Joins DNA', 'D) Unwinds DNA'], a: 'B) Synthesizes DNA', s: 'Taq polymerase extends primers.' },
+            { d: 'medium', t: 'calculation', p: 'PCR doubles DNA each cycle. Starting with 1 molecule, how many after 10 cycles?', a: '1,024 molecules', s: '2^10 = 1,024.' },
+            { d: 'medium', t: 'short_answer', p: 'Why are sticky ends useful?', a: 'They allow complementary foreign DNA to base-pair before ligation.', s: 'Sticky ends aid cloning.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how PCR, gel electrophoresis, and CRISPR are used together in genetic analysis.', a: 'PCR amplifies target DNA, gel electrophoresis checks size, and CRISPR can edit the target; together they allow detection and modification of genes.', s: 'Connect amplification, sizing, and editing.' },
+            { d: 'medium', t: 'short_answer', p: 'What is a PAM sequence?', a: 'A short sequence required for Cas9 to bind target DNA.', s: 'PAM is essential for CRISPR targeting.' }
+          ],
+          ['bio-adv-crispr'],
+          {
+            overview: [
+              'Recombinant DNA technology combines DNA from different sources.',
+              'PCR amplifies DNA, and gel electrophoresis separates it by size.',
+              'CRISPR-Cas9 enables precise genome editing.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Restriction enzymes cut randomly.', reality: 'They cut at specific palindromic sequences.' },
+              { myth: 'CRISPR works without a guide RNA.', reality: 'Guide RNA is required for targeting.' }
+            ],
+            labOrDemo: {
+              title: 'PCR and Gel Model',
+              time: '40 min',
+              materials: 'Paper DNA strips, markers, gel model',
+              steps: [
+                'Model DNA amplification over cycles.',
+                'Load model DNA into gel lanes.',
+                'Separate by size.',
+                'Identify target bands.',
+                'Explain CRISPR editing.'
+              ],
+              takeaway: 'PCR amplifies and gels separate DNA.'
+            }
+          }
+        )
+      ])
+    ]
+  },
+  {
+    title: 'Unit 8: Evolution, Population Genetics & Speciation',
+    summary: 'Use allele frequencies, selection, species concepts, and macroevolutionary patterns.',
+    chapters: [
+      C('Population Genetics & Hardy-Weinberg Analysis', [
+        S('Allele Frequencies, Hardy-Weinberg & Chi-Square',
+          [
+            'A gene pool contains all alleles in a population.',
+            'Hardy-Weinberg equilibrium predicts genotype frequencies from allele frequencies.',
+            'Violations include mutation, gene flow, nonrandom mating, genetic drift, and selection.',
+            'Chi-square tests whether observed genotype frequencies fit Hardy-Weinberg predictions.',
+            'Heterozygote advantage can maintain genetic variation.'
+          ],
+          [
+            ['gene pool', 'All alleles in a population.'],
+            ['allele frequency', 'The proportion of an allele in a population.'],
+            ['genotype frequency', 'The proportion of a genotype in a population.'],
+            ['Hardy-Weinberg equilibrium', 'A state where allele and genotype frequencies do not change.'],
+            ['genetic equilibrium', 'No evolution is occurring.'],
+            ['random mating', 'Mating without genotype preference.'],
+            ['genetic drift', 'Random changes in allele frequencies.'],
+            ['bottleneck effect', 'Loss of variation after a population crash.'],
+            ['founder effect', 'Reduced variation in a new population.'],
+            ['gene flow', 'Movement of alleles between populations.'],
+            ['heterozygote advantage', 'Higher fitness of heterozygotes.'],
+            ['frequency-dependent selection', 'Fitness depends on allele frequency.'],
+            ['balancing selection', 'Selection that maintains variation.']
+          ],
+          [
+            ['Hardy-Weinberg', 'p + q = 1; p² + 2pq + q² = 1', String.raw`p + q = 1 \\quad p^2 + 2pq + q^2 = 1`, 'Allele and genotype frequencies.'],
+            ['Chi-Square', 'χ² = Σ (O - E)^2 / E', String.raw`\\chi^2 = \\sum \\dfrac{(O - E)^2}{E}`, 'Tests fit to Hardy-Weinberg.']
+          ],
+          [
+            { title: 'Calculate Genotype Frequencies', prompt: 'If p = 0.6 and q = 0.4, find p², 2pq, and q².', steps: ['p² = 0.36.', '2pq = 0.48.', 'q² = 0.16.'], answer: '0.36, 0.48, 0.16' },
+            { title: 'Test Hardy-Weinberg', prompt: 'Observed genotypes are 36 AA, 48 Aa, 16 aa in a sample of 100. Expected are 36, 48, 16. What is χ²?', steps: ['Each observed equals expected.', 'χ² = 0.'], answer: 'χ² = 0' }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'What does Hardy-Weinberg describe?', c: ['A) Mutation rate', 'B) Genotype frequencies at equilibrium', 'C) Cell division', 'D) Protein folding'], a: 'B) Genotype frequencies at equilibrium', s: 'It predicts frequencies if no evolution occurs.' },
+            { d: 'medium', t: 'calculation', p: 'In a population, p = 0.7. Find q and the heterozygote frequency.', a: 'q = 0.3; 2pq = 0.42', s: 'q = 1 - 0.7 = 0.3; 2 x 0.7 x 0.3 = 0.42.' },
+            { d: 'medium', t: 'short_answer', p: 'How does gene flow affect allele frequencies?', a: 'It moves alleles between populations and can reduce differences.', s: 'Gene flow homogenizes populations.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Data Analysis: A population has 100 individuals: 25 AA, 50 Aa, 25 aa. Test Hardy-Weinberg.', a: 'p = (50 + 2x25)/200 = 0.5, q = 0.5; expected 25, 50, 25; χ² = 0; population is in equilibrium.', s: 'Calculate allele frequencies and expected counts.' },
+            { d: 'medium', t: 'short_answer', p: 'What is the bottleneck effect?', a: 'A sharp population reduction that lowers genetic variation.', s: 'Bottlenecks reduce diversity.' }
+          ],
+          ['bio-adv-hw-deviation'],
+          {
+            overview: [
+              'Population genetics tracks allele and genotype frequencies.',
+              'Hardy-Weinberg provides a null model of no evolution.',
+              'Chi-square tests whether a population deviates from equilibrium.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Hardy-Weinberg means evolution is happening.', reality: 'It describes a non-evolving population.' },
+              { myth: 'Genetic drift is adaptive.', reality: 'Genetic drift is random, not adaptive.' }
+            ],
+            labOrDemo: {
+              title: 'Hardy-Weinberg Simulation',
+              time: '30 min',
+              materials: 'Colored beads, cups, data table',
+              steps: [
+                'Use beads to represent alleles.',
+                'Draw pairs to form genotypes.',
+                'Calculate allele frequencies.',
+                'Compare with Hardy-Weinberg expectations.',
+                'Discuss violations.'
+              ],
+              takeaway: 'Hardy-Weinberg is a null model.'
+            }
+          }
+        ),
+        S('Natural Selection Modes, Sexual Selection & Neutral Theory',
+          [
+            'Directional selection shifts the mean trait value.',
+            'Stabilizing selection reduces variation around an intermediate value.',
+            'Disruptive selection favors extremes and can split a population.',
+            'Sexual selection includes intrasexual competition and intersexual choice.',
+            'Relative fitness and neutral mutations help explain molecular clocks.'
+          ],
+          [
+            ['relative fitness', 'The contribution of a genotype to the next generation.'],
+            ['directional selection', 'Selection that favors one extreme phenotype.'],
+            ['stabilizing selection', 'Selection that favors intermediate phenotypes.'],
+            ['disruptive selection', 'Selection that favors extreme phenotypes.'],
+            ['sexual dimorphism', 'Differences between sexes.'],
+            ['intrasexual selection', 'Competition among same-sex individuals.'],
+            ['intersexual selection', 'Mate choice by one sex.'],
+            ['adaptive evolution', 'Evolution that increases fitness.'],
+            ['neutral variation', 'Genetic variation with no fitness effect.'],
+            ['molecular clock', 'Using mutation rates to estimate divergence times.'],
+            ['purifying selection', 'Selection that removes harmful mutations.'],
+            ['heritability', 'The proportion of phenotypic variation due to genetic differences.']
+          ],
+          [
+            ['Selection Modes', 'directional, stabilizing, disruptive', String.raw`\\text{directional, stabilizing, disruptive}`, 'Different selection patterns.'],
+            ['Fitness', 'w = relative reproductive success', String.raw`w = \\text{relative reproductive success}`, 'Fitness is relative.']
+          ],
+          [
+            { title: 'Classify Selection', prompt: 'A drought favors larger beak size and the mean beak size increases. What selection is this?', steps: ['The mean shifts toward one extreme.', 'This is directional selection.'], answer: 'Directional selection' },
+            { title: 'Explain Stabilizing Selection', prompt: 'Human birth weight is highest at intermediate values. What selection is this?', steps: ['Extremes have lower survival.', 'Intermediate values are favored.'], answer: 'Stabilizing selection' }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'Which selection favors intermediate phenotypes?', c: ['A) Directional', 'B) Stabilizing', 'C) Disruptive', 'D) Sexual'], a: 'B) Stabilizing', s: 'Stabilizing selection favors the middle.' },
+            { d: 'medium', t: 'calculation', p: 'If a population mean beak size is 10 mm and increases by 2 mm, what is the new mean?', a: '12 mm', s: '10 + 2 = 12.' },
+            { d: 'medium', t: 'short_answer', p: 'What is sexual dimorphism?', a: 'Differences between males and females of a species.', s: 'Dimorphism can result from sexual selection.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how disruptive selection can lead to speciation.', a: 'Disruptive selection favors extremes; if extremes mate assortatively and gene flow drops, the population can split into two species.', s: 'Selection plus assortative mating.' },
+            { d: 'medium', t: 'short_answer', p: 'What is a molecular clock?', a: 'A method using mutation rates to estimate divergence times.', s: 'Clocks estimate evolutionary time.' }
+          ],
+          ['bio-adv-selection-curves'],
+          {
+            overview: [
+              'Natural selection can be directional, stabilizing, or disruptive.',
+              'Sexual selection can produce dimorphism.',
+              'Neutral theory and molecular clocks estimate evolutionary time.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Natural selection always favors the strongest.', reality: 'It favors traits that increase reproductive success.' },
+              { myth: 'Disruptive selection always creates new species.', reality: 'It can, but only with reduced gene flow.' }
+            ],
+            labOrDemo: {
+              title: 'Selection Curve Model',
+              time: '25 min',
+              materials: 'Beads, cups, graph paper',
+              steps: [
+                'Model a trait distribution.',
+                'Remove individuals based on selection.',
+                'Graph before and after distributions.',
+                'Identify selection type.',
+                'Explain fitness.'
+              ],
+              takeaway: 'Selection changes trait distributions.'
+            }
+          }
         )
       ]),
-      C('Phylogeny, Cladistics & Origins of Life', [
-        S('Phylogenetic Trees & Cladistics',
+      C('Speciation, Hybrid Zones & Macroevolution', [
+        S('Species Concepts, Isolating Barriers & Speciation',
           [
-            'Phylogeny is the evolutionary history of a group and is represented by branching trees.',
-            'Cladistics groups organisms by shared derived characters and builds clades containing an ancestor and all descendants.',
-            'A monophyletic group includes an ancestor and all its descendants; paraphyletic and polyphyletic groups leave out members or mix lineages.',
-            'Molecular data and shared derived traits are used to revise traditional classification.'
+            'Species concepts include biological, morphological, ecological, and phylogenetic definitions.',
+            'Prezygotic barriers prevent mating or fertilization; postzygotic barriers affect hybrids.',
+            'Allopatric speciation occurs when populations are separated geographically.',
+            'Sympatric speciation occurs without geographic separation.',
+            'Hybrid zones can show reinforcement, fusion, or stability.'
           ],
           [
-            ['Clade', 'An ancestor and all of its descendants.'],
-            ['Monophyletic', 'A group that includes a common ancestor and all of its descendants.'],
-            ['Synapomorphy', 'A shared derived trait that defines a clade.'],
-            ['Outgroup', 'A species outside the group being studied used to root a tree.'],
-            ['Molecular phylogeny', 'A tree built from comparing DNA, RNA, or protein sequences.']
+            ['biological species concept', 'Species defined by reproductive isolation.'],
+            ['morphological species concept', 'Species defined by physical traits.'],
+            ['prezygotic barrier', 'A barrier before fertilization.'],
+            ['postzygotic barrier', 'A barrier after fertilization.'],
+            ['habitat isolation', 'Species live in different habitats.'],
+            ['temporal isolation', 'Species breed at different times.'],
+            ['behavioral isolation', 'Different mating behaviors.'],
+            ['mechanical isolation', 'Incompatible reproductive structures.'],
+            ['gametic isolation', 'Gametes cannot fuse.'],
+            ['reduced hybrid viability', 'Hybrids do not survive well.'],
+            ['hybrid breakdown', 'Hybrid offspring are weak or sterile.'],
+            ['allopatric speciation', 'Speciation with geographic separation.'],
+            ['sympatric speciation', 'Speciation without geographic separation.'],
+            ['autopolyploid', 'Polyploid from one species.'],
+            ['allopolyploid', 'Polyploid from two species.'],
+            ['hybrid zone', 'A region where species interbreed.'],
+            ['reinforcement', 'Selection strengthens reproductive barriers.']
           ],
           [
-            ['Tree Reading', 'closer branch point = more recent common ancestor', String.raw`\text{shared branch point} \rightarrow \text{recent common ancestor}`, 'Two taxa are more closely related when they share a more recent common ancestor.'],
-            ['Clade Rule', 'ancestor + ALL descendants = clade', String.raw`\text{ancestor} + \text{all descendants} = \text{clade}`, 'A clade is monophyletic only if it includes every descendant.']
+            ['Species Formation', 'isolation -> divergence -> reproductive isolation', String.raw`\\text{isolation} \\rightarrow \\text{divergence} \\rightarrow \\text{reproductive isolation}`, 'Speciation process.'],
+            ['Hybrid Zone Outcomes', 'reinforcement, fusion, stability', String.raw`\\text{reinforcement, fusion, stability}`, 'Possible hybrid zone outcomes.']
           ],
           [
-            { title: 'Interpret a Phylogenetic Tree', prompt: 'On a tree, species A and B share a more recent common ancestor than A and C. Which pair is more closely related?', steps: ['Relatedness is determined by how recently two taxa share a common ancestor.', 'A and B share a more recent common ancestor, so they are more closely related.'], answer: 'A and B are more closely related.' },
-            { title: 'Identify a Monophyletic Group', prompt: 'A clade contains a common ancestor with descendants 1, 2, 3, and 4, but one classification includes only descendants 1, 2, and 3. What kind of group is that?', steps: ['A monophyletic group must include the ancestor and ALL its descendants.', 'Because descendant 4 is left out, the group is paraphyletic.'], answer: 'Paraphyletic' }
+            { title: 'Classify a Barrier', prompt: 'Two frog species breed in different seasons. What barrier is this?', steps: ['Breeding time differs.', 'This is temporal isolation.'], answer: 'Temporal isolation' },
+            { title: 'Compare Speciation Modes', prompt: 'A mountain range splits a population. What speciation mode is this?', steps: ['Geographic separation is present.', 'This is allopatric speciation.'], answer: 'Allopatric speciation' }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which group includes an ancestor and all its descendants?', c: ['A) Paraphyletic', 'B) Polyphyletic', 'C) Monophyletic', 'D) Analogous'], a: 'C) Monophyletic', s: 'A monophyletic group includes the ancestor and all descendants.' },
-            { d: 'medium', t: 'calculation', p: 'A phylogeny shows 5 speciation events creating 6 species. If each event takes about 2 million years, how old is the clade?', a: 'About 10 million years', s: '5 events × 2 million years = 10 million years.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how shared derived traits are used to build a cladogram and why a trait shared by all organisms in a clade is useful.', a: 'Biologists identify derived traits that evolved in a recent ancestor and are shared by its descendants; each shared derived trait marks a branch point defining a clade; species sharing more recent derived traits are grouped together, and the pattern shows evolutionary relationships.', s: 'Explain derived traits marking clades and branch points.' },
-            { d: 'medium', t: 'short_answer', p: 'Why might DNA evidence change a classification based only on physical traits?', a: 'Physical traits can evolve separately through convergent evolution, while DNA similarities reveal true shared ancestry.', s: 'Molecular data track ancestry more directly than appearance.' }
+            { d: 'easy', t: 'multiple_choice', p: 'Which is a postzygotic barrier?', c: ['A) Habitat isolation', 'B) Temporal isolation', 'C) Hybrid breakdown', 'D) Behavioral isolation'], a: 'C) Hybrid breakdown', s: 'Hybrid breakdown occurs after fertilization.' },
+            { d: 'medium', t: 'calculation', p: 'If 20% of matings produce hybrids and only 5% survive, what percent of all matings yield surviving hybrids?', a: '1%', s: '0.20 x 0.05 = 0.01 = 1%.' },
+            { d: 'medium', t: 'short_answer', p: 'What is reinforcement?', a: 'Selection that strengthens reproductive barriers.', s: 'Reinforcement reduces hybridization.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how prezygotic and postzygotic barriers maintain species boundaries.', a: 'Prezygotic barriers prevent hybrid formation; postzygotic barriers reduce hybrid fitness; together they limit gene flow.', s: 'Both barrier types reduce gene flow.' },
+            { d: 'medium', t: 'short_answer', p: 'What is sympatric speciation?', a: 'Speciation without geographic separation.', s: 'It can involve polyploidy or habitat differentiation.' }
           ],
-          ['cladogram-basic']
+          ['bio-adv-hybrid-zones'],
+          {
+            overview: [
+              'Species are defined by different concepts and maintained by isolating barriers.',
+              'Speciation can be allopatric or sympatric.',
+              'Hybrid zones show reinforcement, fusion, or stability.'
+            ],
+            commonMisconceptions: [
+              { myth: 'All species are defined by appearance.', reality: 'The biological species concept uses reproductive isolation.' },
+              { myth: 'Hybrids are always sterile.', reality: 'Some hybrids are fertile and can merge species.' }
+            ],
+            labOrDemo: {
+              title: 'Speciation Model',
+              time: '25 min',
+              materials: 'Beads, cups, paper, markers',
+              steps: [
+                'Model two populations.',
+                'Introduce a geographic barrier.',
+                'Allow divergence.',
+                'Test hybrid fitness.',
+                'Explain speciation outcome.'
+              ],
+              takeaway: 'Isolation drives speciation.'
+            }
+          }
         ),
-        S('Origins of Life & Early Earth',
+        S('Evo-Devo, Hox Genes & Mass Extinctions',
           [
-            'Earth formed about 4.6 billion years ago, and the earliest evidence of life dates to about 3.5–3.8 billion years ago.',
-            'The Miller-Urey experiment showed that organic molecules can form from simple gases and energy.',
-            'RNA is thought to be an early information and catalyst molecule because it can both store information and catalyze reactions.',
-            'Endosymbiosis and multicellularity were major transitions in the history of life.'
+            'Macroevolution includes patterns above the species level.',
+            'Heterochrony changes developmental timing and can produce paedomorphosis.',
+            'Hox genes control body plan along the head-to-tail axis.',
+            'Exaptation co-opts structures for new functions.',
+            'Mass extinctions can trigger adaptive radiations.'
           ],
           [
-            ['Abiogenesis', 'The origin of life from nonliving matter.'],
-            ['Protocell', 'A simple membrane-bound compartment that may have preceded true cells.'],
-            ['RNA world hypothesis', 'The idea that early life used RNA as both genetic material and catalyst.'],
-            ['Endosymbiosis', 'One cell living inside another, which led to mitochondria and chloroplasts.'],
-            ['Stromatolite', 'Layered rock structures formed by ancient microbial mats.']
+            ['macroevolution', 'Evolution above the species level.'],
+            ['gradualism', 'Slow, steady evolutionary change.'],
+            ['punctuated equilibrium', 'Long stability interrupted by rapid change.'],
+            ['evo-devo', 'Evolutionary developmental biology.'],
+            ['heterochrony', 'Change in developmental timing.'],
+            ['paedomorphosis', 'Retention of juvenile traits in adults.'],
+            ['homeotic gene', 'A gene that controls body plan.'],
+            ['Hox gene', 'A homeotic gene controlling segment identity.'],
+            ['exaptation', 'A trait co-opted for a new function.'],
+            ['adaptive radiation', 'Rapid diversification into new niches.'],
+            ['mass extinction', 'Widespread loss of species.'],
+            ['transitional fossil', 'A fossil showing intermediate traits.'],
+            ['endosymbiosis', 'Symbiotic origin of organelles.']
           ],
           [
-            ['Geologic Time', '4.6 billion years ago → Earth forms', String.raw`4.6 \times 10^9 \text{ years ago} \rightarrow \text{Earth forms}`, 'Earth formed about 4.6 billion years ago.'],
-            ['Early Life', 'about 3.5–3.8 billion years ago', String.raw`3.5\text{–}3.8 \times 10^9 \text{ years ago}`, 'The earliest evidence of life dates to about 3.5–3.8 billion years ago.']
+            ['Hox Genes', 'control body plan along head-tail axis', String.raw`\\text{Hox genes control body plan along head-tail axis}`, 'Developmental regulators.'],
+            ['Adaptive Radiation', 'rapid diversification after extinction', String.raw`\\text{rapid diversification after extinction}`, 'New niches open.']
           ],
           [
-            { title: 'Explain the Miller-Urey Result', prompt: 'Why was the Miller-Urey experiment important for ideas about the origin of life?', steps: ['It combined simple gases with electrical sparks in a closed apparatus.', 'It produced amino acids and other organic molecules, showing that the building blocks of life can form from nonliving chemicals.'], answer: 'It showed organic molecules can form from simple gases and energy.' },
-            { title: 'Explain Why RNA Could Be First', prompt: 'Why is RNA a good candidate for the first genetic material?', steps: ['RNA can store genetic information in its base sequence.', 'Some RNA molecules can also catalyze chemical reactions, so RNA could have acted as both gene and enzyme.'], answer: 'RNA can both store information and catalyze reactions.' }
+            { title: 'Explain Hox Genes', prompt: 'What happens if a Hox gene is mutated?', steps: ['Body segments can develop the wrong structures.', 'This shows Hox genes control segment identity.'], answer: 'Homeotic transformation' },
+            { title: 'Explain Paedomorphosis', prompt: 'Give an example of paedomorphosis.', steps: ['An adult retains juvenile traits.', 'Axolotls retain larval gills as adults.'], answer: 'Axolotl retains gills' }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which experiment showed that organic molecules can form from simple gases and energy?', c: ['A) Miller-Urey', 'B) Mendel’s pea cross', 'C) Griffith’s transformation', 'D) Meselson-Stahl'], a: 'A) Miller-Urey', s: 'Miller-Urey produced amino acids from simple gases and sparks.' },
-            { d: 'medium', t: 'calculation', p: 'If Earth formed 4.6 billion years ago and life appeared 3.8 billion years ago, how many billion years passed before life appeared?', a: '0.8 billion years', s: '4.6 − 3.8 = 0.8 billion years.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how the RNA world hypothesis accounts for both genetic information and catalysis in early life.', a: 'Early life needed a molecule that could store information and speed reactions before proteins and DNA evolved; RNA can store information in its nucleotide sequence and some RNA molecules (ribozymes) can catalyze reactions, so RNA could have served both roles, with DNA later replacing it for stable storage and proteins for more efficient catalysis.', s: 'Explain dual roles of RNA and later replacement by DNA/proteins.' },
-            { d: 'medium', t: 'short_answer', p: 'What is a protocell and why was it important?', a: 'A protocell is a membrane-bound compartment that keeps molecules together, which is important because it allows chemical reactions to happen in a concentrated space.', s: 'Compartmentalization concentrated molecules before true cells.' }
-          ]
-        )
-      ]),
-      C('Ecology, Trophic Dynamics & Population Growth Models', [
-        S('Trophic Dynamics & Energy Flow',
-          [
-            'Energy flows through ecosystems from producers to consumers and is lost as heat at each trophic level.',
-            'The 10% rule says only about 10% of energy passes to the next trophic level, so energy pyramids are broad at the base.',
-            'Trophic cascades occur when a change at one level affects other levels throughout the food web.',
-            'Net primary productivity (NPP) is the energy left for consumers after producers use some for respiration.'
+            { d: 'easy', t: 'multiple_choice', p: 'What do Hox genes control?', c: ['A) Blood type', 'B) Body plan', 'C) Cell division', 'D) Photosynthesis'], a: 'B) Body plan', s: 'Hox genes regulate segment identity.' },
+            { d: 'medium', t: 'calculation', p: 'If 5% of species survive a mass extinction, how many of 10,000 species survive?', a: '500 species', s: '10,000 x 0.05 = 500.' },
+            { d: 'medium', t: 'short_answer', p: 'What is exaptation?', a: 'A trait co-opted for a new function.', s: 'Feathers originally for insulation.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how mass extinctions can lead to adaptive radiation.', a: 'Mass extinctions remove dominant competitors and open niches; surviving lineages diversify to fill them.', s: 'Extinction opens ecological opportunity.' },
+            { d: 'medium', t: 'short_answer', p: 'What is punctuated equilibrium?', a: 'Long periods of stability interrupted by rapid change.', s: 'It contrasts with gradualism.' }
           ],
-          [
-            ['Net primary productivity', 'The energy captured by producers minus the energy they use in respiration.'],
-            ['Trophic cascade', 'A chain of effects across trophic levels caused by a change in one level.'],
-            ['Biomass', 'The total mass of living organisms in an area.'],
-            ['Keystone species', 'A species whose presence has a large effect on the structure of its community.'],
-            ['Detritivore', 'An organism that eats dead organic matter and recycles nutrients.']
-          ],
-          [
-            ['10% Rule', 'E_next = 0.10 × E_current', String.raw`E_{\text{next}} = 0.10\,E_{\text{current}}`, 'About 10% of energy transfers to the next trophic level.'],
-            ['NPP', 'NPP = GPP − R', String.raw`NPP = GPP - R`, 'Net primary productivity = gross primary productivity minus respiration.'],
-            ['Energy Pyramid', 'E_producers > E_primary > E_secondary > E_tertiary', String.raw`E_1 > E_2 > E_3 > E_4`, 'Available energy decreases at each higher trophic level.']
-          ],
-          [
-            { title: 'Apply the 10% Rule to a Food Chain', prompt: 'Producers fix 20,000 kJ of energy. How much energy reaches tertiary consumers (fourth level)?', steps: ['Primary consumers: 20,000 × 0.10 = 2,000 kJ.', 'Secondary consumers: 2,000 × 0.10 = 200 kJ.', 'Tertiary consumers: 200 × 0.10 = 20 kJ.'], answer: '20 kJ' },
-            { title: 'Explain a Trophic Cascade', prompt: 'When sea otters are removed, sea urchins increase and kelp forests shrink. Why is this a trophic cascade?', steps: ['Sea otters eat sea urchins, keeping the urchin population in check.', 'Without otters, urchins overgraze kelp, so a change at the top level affects the producer level.'], answer: 'Removing a top predator lets herbivores increase and overconsume producers.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'What is net primary productivity?', c: ['A) Energy captured by producers minus respiration', 'B) Energy lost as heat', 'C) Total biomass of consumers', 'D) Energy in detritus'], a: 'A) Energy captured by producers minus respiration', s: 'NPP is the energy available to consumers after producer respiration.' },
-            { d: 'medium', t: 'calculation', p: 'Gross primary productivity is 30,000 kJ and plant respiration uses 12,000 kJ. Find NPP.', a: '18,000 kJ', s: 'NPP = 30,000 − 12,000 = 18,000 kJ.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Data Analysis: A graph shows energy decreasing from 10,000 kJ at producers to 1,000 kJ at primary consumers to 100 kJ at secondary consumers. Explain what this pattern shows and why top predators are few.', a: 'Energy drops by about 90% at each step, fitting the 10% rule; most energy is lost as heat during metabolism and transfer; only about 1% of producer energy reaches the third level, so there is too little energy to support many top predators.', s: 'Calculate the 10% transfer and explain energy limits on top predators.' },
-            { d: 'medium', t: 'short_answer', p: 'Why are decomposers important to energy and matter in ecosystems?', a: 'Decomposers break down dead material and release nutrients back to producers, recycling matter even though energy is lost as heat.', s: 'Decomposers recycle matter and return nutrients to producers.' }
-          ],
-          ['energy-pyramid']
-        ),
-        S('Population Growth Models & Regulation',
-          [
-            'Exponential growth occurs when resources are unlimited and is described by dN/dt = rN.',
-            'Logistic growth slows as population approaches carrying capacity K and is described by dN/dt = rN((K − N) ÷ K).',
-            'Density-dependent factors such as food, disease, and competition slow growth as population density rises.',
-            'Density-independent factors such as storms, fires, and droughts affect populations regardless of density.'
-          ],
-          [
-            ['Carrying capacity (K)', 'The maximum population size an environment can sustain.'],
-            ['Exponential growth', 'Population growth with unlimited resources where rate increases with population size.'],
-            ['Logistic growth', 'Growth that slows as a population approaches carrying capacity.'],
-            ['Density-dependent factor', 'A factor whose effect on population changes with population density.'],
-            ['Density-independent factor', 'A factor whose effect does not depend on population density.']
-          ],
-          [
-            ['Exponential Growth', 'dN/dt = rN', String.raw`\dfrac{dN}{dt} = rN`, 'Unlimited growth where r = per capita growth rate and N = population size.'],
-            ['Logistic Growth', 'dN/dt = rN((K − N) ÷ K)', String.raw`\dfrac{dN}{dt} = rN \dfrac{K - N}{K}`, 'Growth slows as N approaches K.'],
-            ['Doubling Time', 't_double = ln(2) ÷ r', String.raw`t_{\text{double}} = \dfrac{\ln 2}{r}`, 'Time for an exponentially growing population to double.']
-          ],
-          [
-            { title: 'Calculate Logistic Growth', prompt: 'A population has N = 100, r = 0.2 per year, and K = 500. Find dN/dt.', steps: ['Use dN/dt = rN(K − N)/K.', 'dN/dt = 0.2 × 100 × (500 − 100)/500 = 20 × 0.8 = 16 per year.'], answer: '16 individuals per year' },
-            { title: 'Find Doubling Time', prompt: 'A population grows exponentially at r = 0.05 per year. What is its doubling time?', steps: ['Use t_double = ln(2) ÷ r.', 'ln 2 ≈ 0.693; 0.693 ÷ 0.05 ≈ 13.9 years.'], answer: 'About 13.9 years' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which equation describes logistic population growth?', c: ['A) dN/dt = rN', 'B) dN/dt = rN(K − N)/K', 'C) p² + 2pq + q² = 1', 'D) Ψ = Ψs + Ψp'], a: 'B) dN/dt = rN(K − N)/K', s: 'Logistic growth includes the carrying capacity K.' },
-            { d: 'medium', t: 'calculation', p: 'A population has N = 200, r = 0.1, and K = 1,000. Calculate dN/dt.', a: '16 individuals per year', s: '0.1 × 200 × (800/1000) = 20 × 0.8 = 16.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Experimental Design: Describe an experiment using Paramecium cultures to test how food availability affects carrying capacity.', a: 'Set up identical cultures with different fixed food concentrations, keep temperature and volume constant, count cells daily over several days, plot population growth curves, and compare the plateau (carrying capacity) across treatments; repeat trials and identify density-dependent slowing.', s: 'Include treatments, controlled variables, daily counts, and comparison of growth plateaus.' },
-            { d: 'medium', t: 'short_answer', p: 'Give one density-dependent and one density-independent factor that can limit a population.', a: 'Density-dependent: competition for food or disease spread. Density-independent: a drought or hurricane.', s: 'Density-dependent factors change with crowding; density-independent factors do not.' }
-          ]
-        )
-      ]),
-      C('Immunity, Homeostasis & Complex Biological Systems', [
-        S('Immune System & Adaptive Immunity',
-          [
-            'The innate immune system is a fast, nonspecific defense that includes skin barriers, inflammation, phagocytes, and natural killer cells.',
-            'The adaptive immune system is slower, specific, and has memory; it includes B cells and T cells.',
-            'B cells make antibodies that bind antigens; helper T cells activate B cells and cytotoxic T cells destroy infected cells.',
-            'Memory cells provide faster and stronger protection after a second exposure to the same antigen.'
-          ],
-          [
-            ['Innate immunity', 'A fast, nonspecific defense against pathogens.'],
-            ['Adaptive immunity', 'A specific immune response that develops memory after exposure.'],
-            ['Antibody', 'A protein made by plasma cells that binds a specific antigen.'],
-            ['Cytotoxic T cell', 'A T cell that kills infected or abnormal cells.'],
-            ['Helper T cell', 'A T cell that activates B cells and cytotoxic T cells.']
-          ],
-          [
-            ['Antibody Structure', '2 antigen-binding sites per antibody monomer', String.raw`\text{IgG}: 2 \text{ binding sites}`, 'Each antibody has two antigen-binding sites.'],
-            ['Immunization Threshold', 'herd immunity = 1 − 1/R₀', String.raw`\text{threshold} = 1 - \dfrac{1}{R_0}`, 'The fraction immune needed to stop sustained spread.']
-          ],
-          [
-            { title: 'Compare Innate and Adaptive Immunity', prompt: 'Why does a second case of chickenpox usually not happen?', steps: ['The first infection activates adaptive immunity and creates memory B and T cells.', 'Memory cells respond quickly and strongly to chickenpox virus on a second exposure, stopping it before disease develops.'], answer: 'Memory cells from the first infection give fast, strong protection.' },
-            { title: 'Explain Antibody Specificity', prompt: 'Why can an antibody against one virus usually not neutralize a very different virus?', steps: ['Antibodies bind specific antigens determined by their binding site shape.', 'A different virus has different antigens, so the antibody does not fit its surface molecules.'], answer: 'The antibody’s binding site only matches its specific antigen.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which cells produce antibodies?', c: ['A) Red blood cells', 'B) Plasma cells (from B cells)', 'C) Neurons', 'D) Platelets'], a: 'B) Plasma cells (from B cells)', s: 'Activated B cells become plasma cells that make antibodies.' },
-            { d: 'medium', t: 'calculation', p: 'If a disease has R₀ = 3, what fraction of a population must be immune to reach herd immunity?', a: 'About 67% (2/3)', s: '1 − 1/3 = 2/3 ≈ 67%.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Compare innate and adaptive immunity in terms of speed, specificity, and memory.', a: 'Innate immunity acts within hours, is nonspecific, and has no memory; adaptive immunity takes days to develop the first time, is highly specific to antigens, and produces memory cells that make later responses faster and stronger.', s: 'Contrast speed, specificity, and memory between the two systems.' },
-            { d: 'medium', t: 'short_answer', p: 'Why do vaccines protect against future infections?', a: 'Vaccines teach the immune system to recognize an antigen and create memory cells that respond quickly to the real pathogen.', s: 'Vaccines create immune memory without causing disease.' }
-          ]
-        ),
-        S('Homeostasis Across Organ Systems',
-          [
-            'Homeostasis keeps internal conditions stable through feedback loops involving receptors, control centers, and effectors.',
-            'Negative feedback reverses changes, such as insulin lowering blood glucose after a meal.',
-            'Positive feedback amplifies a change until a process ends, such as oxytocin increasing contractions during birth.',
-            'Organ systems integrate to regulate temperature, blood glucose, water balance, and blood pressure.'
-          ],
-          [
-            ['Homeostasis', 'The maintenance of stable internal conditions in an organism.'],
-            ['Negative feedback', 'A feedback loop that reverses a change to restore a set point.'],
-            ['Positive feedback', 'A feedback loop that increases a change until a process finishes.'],
-            ['Insulin', 'A hormone that lowers blood glucose by promoting glucose uptake and storage.'],
-            ['Glucagon', 'A hormone that raises blood glucose by promoting glycogen breakdown.']
-          ],
-          [
-            ['Blood Glucose Loop', 'glucose high → insulin → glucose lower', String.raw`\text{glucose} \uparrow \rightarrow \text{insulin} \uparrow \rightarrow \text{glucose} \downarrow`, 'Insulin restores blood glucose toward its set point.'],
-            ['Positive Feedback', 'oxytocin → stronger contractions → more oxytocin', String.raw`\text{oxytocin} \uparrow \rightarrow \text{contractions} \uparrow \rightarrow \text{oxytocin} \uparrow`, 'Positive feedback amplifies a process until completion.'],
-            ['Set Point Range', 'condition must stay within a narrow range', String.raw`\text{homeostasis keeps variables near a set point}`, 'Receptors detect deviations from the set point and trigger corrections.']
-          ],
-          [
-            { title: 'Trace Blood Glucose Regulation', prompt: 'After a meal, blood glucose rises. Explain the negative feedback loop that lowers it.', steps: ['The pancreas detects high blood glucose and releases insulin.', 'Insulin signals cells to take in glucose and the liver to store it as glycogen, so blood glucose falls back toward the set point.'], answer: 'Insulin release increases glucose uptake and storage, lowering blood glucose.' },
-            { title: 'Compare Feedback Types', prompt: 'Give one example of negative feedback and one of positive feedback in the human body.', steps: ['Negative feedback: sweating when body temperature rises cools the body back to normal.', 'Positive feedback: oxytocin strengthens contractions during childbirth until the baby is born.'], answer: 'Negative: sweating lowers high temperature. Positive: oxytocin strengthens contractions until birth.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which hormone lowers blood glucose?', c: ['A) Insulin', 'B) Glucagon', 'C) Adrenaline', 'D) Thyroxine'], a: 'A) Insulin', s: 'Insulin lowers blood glucose by promoting uptake and storage.' },
-            { d: 'medium', t: 'calculation', p: 'A person’s blood glucose is 140 mg/dL and the set point is 90 mg/dL. By how many mg/dL does it deviate?', a: '50 mg/dL above set point', s: '140 − 90 = 50 mg/dL.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how negative feedback helps maintain homeostasis using a specific example and describe what happens when the feedback fails.', a: 'In temperature regulation, receptors detect a rise above the set point, the hypothalamus triggers sweating and blood vessel dilation, and body temperature falls; if feedback fails, such as in diabetes when insulin signaling fails, blood glucose stays high and damages organs.', s: 'Use a specific loop with receptor, control center, effector, and a failure consequence.' },
-            { d: 'medium', t: 'short_answer', p: 'Why are positive feedback loops less common than negative feedback loops in the body?', a: 'Positive feedback amplifies changes away from a set point, so it is only useful for short processes that need to finish quickly; negative feedback maintains stability.', s: 'Positive feedback is for brief processes; negative feedback keeps stability.' }
-          ]
+          ['bio-adv-hox-genes'],
+          {
+            overview: [
+              'Macroevolution includes large-scale patterns such as adaptive radiation.',
+              'Developmental genes such as Hox genes shape body plans.',
+              'Mass extinctions can reset ecosystems and trigger diversification.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Macroevolution is different from microevolution.', reality: 'Macroevolution is the accumulation of microevolutionary changes.' },
+              { myth: 'Hox genes are only in insects.', reality: 'Hox genes are widespread in animals.' }
+            ],
+            labOrDemo: {
+              title: 'Hox Gene Model',
+              time: '25 min',
+              materials: 'Paper strips, markers, beads',
+              steps: [
+                'Model body segments.',
+                'Assign Hox gene expression.',
+                'Show mutation effects.',
+                'Explain paedomorphosis.',
+                'Discuss adaptive radiation.'
+              ],
+              takeaway: 'Developmental genes shape evolution.'
+            }
+          }
         )
       ])
     ]

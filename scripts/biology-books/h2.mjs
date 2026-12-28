@@ -1,351 +1,622 @@
-// honors.part2.mjs — honors unit 3 (chapters 8–13).
-const S = (title, facts, vocab, formulas, examples, problems, figures = []) => ({
-  title, facts, vocab, formulas, examples, problems, figures
+// honors.part2.mjs — Biology [Honors] Units 3–4 (Chapters 5–8, 8 sections).
+const S = (title, facts, vocab, formulas, examples, problems, figures = [], extra = {}) => ({
+  title, facts, vocab, formulas, examples, problems, figures, ...extra
 });
 const C = (title, sections) => ({ title, sections });
 
 export const unitsPart2 = [
   {
-    title: 'Unit 3: Cell Cycle & Genetics',
-    summary: 'Control the cell cycle, make gametes, read DNA, build proteins, solve inheritance crosses, and use biotechnology.',
+    title: 'Unit 3: Cellular Energy & Metabolic Pathways',
+    summary: 'Trace photosynthesis and cellular respiration, and compare aerobic and anaerobic ATP production.',
     chapters: [
-      C('Cell Cycle, Mitosis & Cancer Regulation', [
-        S('The Cell Cycle & Checkpoints',
+      C('Photosynthesis (Light Reactions & Calvin Cycle)', [
+        S('Pigments, Photosystems & Light-Dependent Reactions',
+          [
+            'Photoautotrophs capture light energy and store it as chemical energy in glucose.',
+            'Chlorophyll a absorbs blue and red light and reflects green; chlorophyll b and carotenoids absorb other wavelengths.',
+            'Photosystem II splits water (photolysis), releasing O₂, electrons, and H⁺; electrons travel through an electron transport chain.',
+            'Electrons from the chain reduce NADP⁺ to NADPH, and the proton gradient drives ATP synthase by chemiosmosis.',
+            'The light reactions convert light energy into ATP and NADPH and release O₂ as a byproduct.'
+          ],
+          [
+            ['autotroph', 'An organism that makes its own food from inorganic sources.'],
+            ['photoautotroph', 'An organism that uses light energy to make its own food.'],
+            ['chlorophyll a', 'The main photosynthetic pigment that absorbs blue and red light.'],
+            ['chlorophyll b', 'An accessory pigment that absorbs blue and orange light and passes energy to chlorophyll a.'],
+            ['carotenoid', 'An accessory pigment that absorbs blue-green light and protects chlorophyll from excess light.'],
+            ['absorption spectrum', 'The range of wavelengths of light that a pigment absorbs.'],
+            ['photosystem II', 'The first photosystem, which splits water and starts the electron transport chain.'],
+            ['photosystem I', 'The second photosystem, which re-energizes electrons to reduce NADP⁺ to NADPH.'],
+            ['photolysis', 'The splitting of water by light energy, releasing O₂, electrons, and H⁺.'],
+            ['NADP⁺', 'An electron carrier that accepts electrons to become NADPH.'],
+            ['NADPH', 'An electron carrier made in the light reactions that supplies energy to the Calvin cycle.'],
+            ['proton gradient', 'A difference in H⁺ concentration across a membrane that stores energy.'],
+            ['ATP synthase', 'An enzyme that makes ATP as H⁺ ions flow through it.'],
+            ['chemiosmosis', 'The process of making ATP using the energy of a proton gradient.']
+          ],
+          [
+            ['Photosynthesis Equation', '6 CO₂ + 6 H₂O + Light → C₆H₁₂O₆ + 6 O₂', String.raw`6\,\text{CO}_2 + 6\,\text{H}_2\text{O} + \text{Light} \rightarrow \text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2`, 'Carbon dioxide and water plus light produce glucose and oxygen.']
+          ],
+          [
+            {
+              title: 'Track Electrons and Oxygen',
+              prompt: 'Where does the oxygen released in photosynthesis come from?',
+              steps: ['In the light reactions, water is split by light energy (photolysis).', 'The oxygen atoms from water combine to form O₂.'],
+              answer: 'From the splitting of water (photolysis).'
+            },
+            {
+              title: 'Count ATP and NADPH',
+              prompt: 'The Calvin cycle uses 18 ATP and 12 NADPH to make one glucose. How many ATP and NADPH are needed for 2 glucose molecules?',
+              steps: ['Multiply by 2: 18 × 2 = 36 ATP.', 'Multiply by 2: 12 × 2 = 24 NADPH.'],
+              answer: '36 ATP and 24 NADPH'
+            }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'Where do the light reactions of photosynthesis take place?', c: ['A) Stroma', 'B) Thylakoid membrane', 'C) Mitochondrial matrix', 'D) Cytoplasm'], a: 'B) Thylakoid membrane', s: 'Light reactions happen in the thylakoid membrane.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which molecule is split to release oxygen?', c: ['A) Carbon dioxide', 'B) Glucose', 'C) Water', 'D) NADPH'], a: 'C) Water', s: 'Water is split during photolysis.' },
+            { d: 'medium', t: 'calculation', p: 'A leaf makes 3 glucose molecules. How many NADPH molecules were used in the Calvin cycle?', a: '36 NADPH', s: 'Each glucose uses 12 NADPH; 3 × 12 = 36.' },
+            { d: 'medium', t: 'short_answer', p: 'Why do plants look green?', a: 'Chlorophyll absorbs red and blue light and reflects green light.', s: 'Green light is reflected, not absorbed.' },
+            { d: 'hard', t: 'short_answer', p: 'Explain how chemiosmosis in the thylakoid makes ATP.', a: 'Electrons moving through the chain pump H⁺ into the thylakoid space; H⁺ flows back through ATP synthase, which spins and makes ATP from ADP and Pᵢ.', s: 'The proton gradient drives ATP synthase.' }
+          ],
+          ['bio-hon-light-rxns'],
+          {
+            overview: [
+              'Photoautotrophs use light energy to make glucose. Chlorophyll a is the main pigment; chlorophyll b and carotenoids absorb additional wavelengths.',
+              'In the light reactions, photosystem II splits water and starts an electron transport chain. The chain makes a proton gradient that drives ATP synthase, producing ATP and NADPH and releasing O₂.',
+              'The light reactions store light energy as chemical energy in ATP and NADPH for the Calvin cycle.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Oxygen comes from carbon dioxide.', reality: 'Oxygen comes from the splitting of water during photolysis.' },
+              { myth: 'Chlorophyll absorbs green light best.', reality: 'Chlorophyll absorbs blue and red light and reflects green.' }
+            ],
+            labOrDemo: {
+              title: 'Leaf Disc Photosynthesis',
+              time: '45 min',
+              materials: 'Leaf discs, syringe, baking soda solution, light source, beakers',
+              steps: [
+                'Cut leaf discs and remove air from them with a syringe so they sink.',
+                'Place discs in baking soda solution to supply CO₂.',
+                'Expose one group to bright light and keep one in the dark.',
+                'Count how many discs float after 10 minutes.',
+                'Explain why floating indicates photosynthesis and O₂ production.'
+              ],
+              takeaway: 'Oxygen from photosynthesis makes leaf discs float.'
+            }
+          }
+        ),
+        S('The Calvin Cycle & C3/C4/CAM Adaptations',
+          [
+            'The Calvin cycle fixes CO₂ into organic molecules in the stroma using ATP and NADPH from the light reactions.',
+            'RuBisCO fixes CO₂ onto RuBP, forming a 3-carbon compound; the cycle then reduces it to G3P and regenerates RuBP.',
+            'Three turns of the cycle fix 3 CO₂ and make 1 G3P; two G3P make one glucose.',
+            'C3 plants use the Calvin cycle directly and are common in cool, moist climates.',
+            'C4 and CAM plants reduce photorespiration: C4 plants separate fixation and the Calvin cycle in space, while CAM plants separate them in time.'
+          ],
+          [
+            ['Calvin cycle', 'The light-independent stage that fixes CO₂ into sugar using ATP and NADPH.'],
+            ['carbon fixation', 'The attachment of CO₂ to an organic molecule so it can be used to build sugar.'],
+            ['RuBisCO', 'The enzyme that fixes carbon dioxide during the Calvin cycle.'],
+            ['RuBP', 'Ribulose bisphosphate, the 5-carbon molecule that accepts CO₂.'],
+            ['G3P', 'Glyceraldehyde-3-phosphate, a 3-carbon sugar made in the Calvin cycle.'],
+            ['reduction phase', 'The stage of the Calvin cycle that uses ATP and NADPH to make G3P.'],
+            ['regeneration phase', 'The stage of the Calvin cycle that rebuilds RuBP from G3P.'],
+            ['stomata', 'Tiny pores on leaves that let CO₂ in and O₂ and water out.'],
+            ['guard cells', 'Cells that open and close stomata.'],
+            ['photorespiration', 'A wasteful process in which RuBisCO fixes O₂ instead of CO₂.'],
+            ['C3 plant', 'A plant that fixes CO₂ directly into the Calvin cycle.'],
+            ['C4 plant', 'A plant that first fixes CO₂ in mesophyll cells and then runs the Calvin cycle in bundle-sheath cells.'],
+            ['CAM plant', 'A plant that opens stomata at night to fix CO₂ and runs the Calvin cycle during the day.']
+          ],
+          [
+            ['Calvin Cycle Carbon Fixation', '3 CO₂ + 9 ATP + 6 NADPH → 1 G3P', String.raw`3\,\text{CO}_2 + 9\,\text{ATP} + 6\,\text{NADPH} \rightarrow 1\,\text{G3P}`, 'Three CO₂ are fixed to make one G3P.'],
+            ['Overall Photosynthesis', '6 CO₂ + 6 H₂O + Light → C₆H₁₂O₆ + 6 O₂', String.raw`6\,\text{CO}_2 + 6\,\text{H}_2\text{O} + \text{Light} \rightarrow \text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2`, 'The net equation for photosynthesis.']
+          ],
+          [
+            {
+              title: 'Calculate CO₂ for Glucose',
+              prompt: 'How many CO₂ molecules must be fixed to make one glucose molecule?',
+              steps: ['Each G3P needs 3 CO₂.', 'A glucose needs 2 G3P, so 2 × 3 = 6 CO₂.'],
+              answer: '6 CO₂ molecules'
+            },
+            {
+              title: 'Explain CAM Adaptation',
+              prompt: 'Why does a cactus open its stomata at night?',
+              steps: ['Opening stomata at night reduces water loss in hot, dry air.', 'CO₂ is fixed into a storage molecule at night and released to the Calvin cycle during the day.'],
+              answer: 'To fix CO₂ while losing less water.'
+            }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'Which enzyme fixes carbon dioxide in the Calvin cycle?', c: ['A) ATP synthase', 'B) RuBisCO', 'C) Catalase', 'D) Helicase'], a: 'B) RuBisCO', s: 'RuBisCO fixes CO₂ onto RuBP.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which plant type fixes CO₂ at night?', c: ['A) C3 plant', 'B) C4 plant', 'C) CAM plant', 'D) Moss'], a: 'C) CAM plant', s: 'CAM plants open stomata at night.' },
+            { d: 'medium', t: 'calculation', p: 'One G3P needs 3 CO₂. How many CO₂ are fixed to produce 4 G3P?', a: '12 CO₂', s: '3 × 4 = 12 CO₂.' },
+            { d: 'medium', t: 'short_answer', p: 'Why does photosynthesis slow at night even though the Calvin cycle does not use light directly?', a: 'Without light, the light reactions stop making ATP and NADPH, so the Calvin cycle runs out of energy and stops.', s: 'The Calvin cycle depends on ATP and NADPH from the light reactions.' },
+            { d: 'hard', t: 'short_answer', p: 'Explain why photorespiration reduces photosynthetic efficiency.', a: 'When RuBisCO fixes O₂ instead of CO₂, the plant wastes energy and carbon, so less sugar is made.', s: 'Oxygen fixation wastes resources.' }
+          ],
+          ['bio-hon-calvin-cycle'],
+          {
+            overview: [
+              'The Calvin cycle fixes CO₂ into sugar in the stroma. RuBisCO attaches CO₂ to RuBP, and the cycle uses ATP and NADPH to make G3P.',
+              'Three CO₂ make one G3P, and two G3P make one glucose. The cycle also regenerates RuBP so it can keep fixing carbon.',
+              'C3, C4, and CAM plants adapt to different climates. C4 and CAM plants reduce photorespiration by separating carbon fixation from the Calvin cycle.'
+            ],
+            commonMisconceptions: [
+              { myth: 'The Calvin cycle only happens at night.', reality: 'The Calvin cycle runs during the day and depends on ATP and NADPH from the light reactions.' },
+              { myth: 'All plants fix CO₂ the same way.', reality: 'C4 and CAM plants use different strategies to reduce photorespiration.' }
+            ],
+            labOrDemo: {
+              title: 'Stomata and Water Loss',
+              time: '30 min',
+              materials: 'Leaves from C3 and CAM plants, petroleum jelly, balance, light source',
+              steps: [
+                'Weigh equal leaves from a C3 plant and a CAM plant.',
+                'Coat the stomata of one leaf from each plant with petroleum jelly.',
+                'Expose all leaves to light for 30 minutes.',
+                'Weigh the leaves again and compare mass loss.',
+                'Explain how stomatal behavior affects water loss.'
+              ],
+              takeaway: 'Stomata control both gas exchange and water loss.'
+            }
+          }
+        )
+      ]),
+      C('Cellular Respiration & Fermentation', [
+        S('Glycolysis, Pyruvate Oxidation & Krebs Cycle',
+          [
+            'Cellular respiration breaks down glucose and stores energy as ATP; the overall equation is C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ~30–32 ATP.',
+            'Glycolysis in the cytoplasm splits glucose into 2 pyruvate, yielding a net 2 ATP and 2 NADH.',
+            'Pyruvate oxidation converts each pyruvate to acetyl-CoA, releasing CO₂ and making NADH.',
+            'The Krebs cycle in the mitochondrial matrix breaks down acetyl-CoA, making CO₂, ATP, NADH, and FADH₂.',
+            'Substrate-level phosphorylation makes a small amount of ATP in glycolysis and the Krebs cycle.'
+          ],
+          [
+            ['cellular respiration', 'The process that releases energy from glucose and stores it as ATP.'],
+            ['redox reaction', 'A reaction in which electrons are transferred from one molecule to another.'],
+            ['oxidation', 'The loss of electrons.'],
+            ['reduction', 'The gain of electrons.'],
+            ['NAD⁺', 'An electron carrier that accepts electrons to become NADH.'],
+            ['NADH', 'An electron carrier that donates electrons to the electron transport chain.'],
+            ['FAD', 'An electron carrier that accepts electrons to become FADH₂.'],
+            ['FADH₂', 'An electron carrier that donates electrons to the electron transport chain.'],
+            ['glycolysis', 'The first stage of respiration that splits glucose into pyruvate in the cytoplasm.'],
+            ['substrate-level phosphorylation', 'Making ATP by transferring a phosphate group directly to ADP.'],
+            ['pyruvate', 'A 3-carbon molecule made from glucose during glycolysis.'],
+            ['acetyl-CoA', 'A 2-carbon molecule that enters the Krebs cycle.'],
+            ['citric acid cycle (Krebs)', 'The mitochondrial cycle that breaks down acetyl-CoA and makes electron carriers.'],
+            ['oxaloacetate', 'A 4-carbon molecule that combines with acetyl-CoA to start the Krebs cycle.']
+          ],
+          [
+            ['Aerobic Respiration', 'C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ~30–32 ATP', String.raw`\text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2 \rightarrow 6\,\text{CO}_2 + 6\,\text{H}_2\text{O} + \sim 30\text{–}32\,\text{ATP}`, 'Complete breakdown of glucose with oxygen yields about 30–32 ATP.'],
+            ['ATP Yield', 'glycolysis 2 + Krebs 2 + ETC ~26–28', String.raw`\text{glycolysis: } 2 \quad \text{Krebs: } 2 \quad \text{ETC: } \sim 26\text{–}28`, 'Most ATP is made in the electron transport chain.']
+          ],
+          [
+            {
+              title: 'Add Up the ATP',
+              prompt: 'Glycolysis makes a net 2 ATP, the Krebs cycle makes 2 ATP, and the electron transport chain makes 28 ATP. What is the total?',
+              steps: ['Add the ATP from all three stages.', '2 + 2 + 28 = 32 ATP.'],
+              answer: '32 ATP'
+            },
+            {
+              title: 'Track Carbon Through Respiration',
+              prompt: 'How many CO₂ molecules are released when one glucose is fully respired?',
+              steps: ['Glycolysis releases no CO₂.', 'Pyruvate oxidation releases 2 CO₂, and the Krebs cycle releases 4 CO₂.', 'Total = 2 + 4 = 6 CO₂.'],
+              answer: '6 CO₂ molecules'
+            }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'Where does glycolysis happen?', c: ['A) Mitochondrial matrix', 'B) Cytoplasm', 'C) Thylakoid', 'D) Nucleus'], a: 'B) Cytoplasm', s: 'Glycolysis takes place in the cytoplasm.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which stage of respiration releases the most ATP?', c: ['A) Glycolysis', 'B) Krebs cycle', 'C) Electron transport chain', 'D) Fermentation'], a: 'C) Electron transport chain', s: 'The ETC makes most of the ATP.' },
+            { d: 'medium', t: 'calculation', p: 'Two glucose molecules are fully broken down by aerobic respiration. About how many ATP are made?', a: 'About 64 ATP', s: 'About 32 ATP per glucose × 2 = 64 ATP.' },
+            { d: 'medium', t: 'short_answer', p: 'Why is cellular respiration a redox process?', a: 'Glucose is oxidized (loses electrons) and oxygen is reduced (gains electrons), with NAD⁺ and FAD carrying the electrons.', s: 'Electrons move from glucose to oxygen through carriers.' },
+            { d: 'hard', t: 'short_answer', p: 'Explain why pyruvate oxidation links glycolysis to the Krebs cycle.', a: 'Pyruvate oxidation converts pyruvate to acetyl-CoA, which is the molecule that enters the Krebs cycle, and it releases CO₂ and makes NADH.', s: 'Acetyl-CoA is the bridge between glycolysis and the Krebs cycle.' }
+          ],
+          ['bio-hon-glycolysis-krebs'],
+          {
+            overview: [
+              'Cellular respiration releases energy from glucose and stores it as ATP. Glycolysis splits glucose into pyruvate in the cytoplasm and makes 2 ATP and 2 NADH.',
+              'Pyruvate oxidation and the Krebs cycle in the mitochondria break down carbon and make more electron carriers and a little ATP.',
+              'The electron transport chain uses those carriers to make most of the ATP, with oxygen as the final electron acceptor.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Glycolysis needs oxygen.', reality: 'Glycolysis is anaerobic and happens with or without oxygen.' },
+              { myth: 'The Krebs cycle makes the most ATP.', reality: 'The Krebs cycle makes only 2 ATP; the electron transport chain makes most of the ATP.' }
+            ],
+            labOrDemo: {
+              title: 'Respiration Rate with Seeds',
+              time: '40 min',
+              materials: 'Germinating seeds, non-germinating seeds, respirometer tubes, dye, warm water bath',
+              steps: [
+                'Set up respirometers with germinating and non-germinating seeds.',
+                'Seal the tubes and place them in a warm water bath.',
+                'Record the movement of the dye over 10 minutes.',
+                'Compare the respiration rates of the two groups.',
+                'Explain why germinating seeds respire faster.'
+              ],
+              takeaway: 'Germinating seeds have a higher respiration rate because they are metabolically active.'
+            }
+          }
+        ),
+        S('Electron Transport Chain, Chemiosmosis & Fermentation',
+          [
+            'The electron transport chain (ETC) in the inner mitochondrial membrane passes electrons from NADH and FADH₂ to oxygen.',
+            'As electrons move through complexes I–IV, H⁺ is pumped into the intermembrane space, creating a proton motive force.',
+            'ATP synthase uses the proton motive force to make ATP by chemiosmosis.',
+            'Oxygen is the final electron acceptor and forms water; without oxygen the ETC stops.',
+            'Fermentation regenerates NAD⁺ so glycolysis can keep making ATP without oxygen: lactic acid fermentation in muscle cells and alcoholic fermentation in yeast.'
+          ],
+          [
+            ['electron transport chain', 'The mitochondrial stage that passes electrons and makes most ATP.'],
+            ['oxidative phosphorylation', 'The process of making ATP using the electron transport chain and chemiosmosis.'],
+            ['proton motive force', 'The stored energy of a proton gradient across a membrane.'],
+            ['ATP synthase', 'The enzyme that makes ATP as H⁺ ions flow through it.'],
+            ['chemiosmosis', 'The process of making ATP using the energy of a proton gradient.'],
+            ['oxygen (final electron acceptor)', 'The last molecule to accept electrons in the ETC, forming water.'],
+            ['inner mitochondrial membrane', 'The membrane that holds the electron transport chain and ATP synthase.'],
+            ['intermembrane space', 'The space between the inner and outer mitochondrial membranes where H⁺ builds up.'],
+            ['anaerobic respiration', 'ATP production without oxygen.'],
+            ['lactic acid fermentation', 'Fermentation that turns pyruvate into lactic acid and recycles NAD⁺.'],
+            ['alcoholic fermentation', 'Fermentation that turns pyruvate into ethanol and CO₂ and recycles NAD⁺.'],
+            ['oxygen debt', 'The extra oxygen needed after exercise to clear lactic acid and restore normal levels.']
+          ],
+          [
+            ['ETC ATP Yield', 'NADH ≈ 2.5 ATP, FADH₂ ≈ 1.5 ATP', String.raw`\text{NADH} \approx 2.5\,\text{ATP}, \quad \text{FADH}_2 \approx 1.5\,\text{ATP}`, 'Each carrier contributes a different amount of ATP.'],
+            ['Fermentation Yield', 'glucose → 2 ATP + lactate (or ethanol + CO₂)', String.raw`\text{glucose} \rightarrow 2\,\text{ATP} + \text{lactate}`, 'Fermentation makes only a net 2 ATP per glucose.']
+          ],
+          [
+            {
+              title: 'Compare ATP Yield',
+              prompt: 'How many times more ATP does aerobic respiration make than fermentation per glucose?',
+              steps: ['Aerobic respiration makes about 32 ATP; fermentation makes 2 ATP.', 'Divide: 32 / 2 = 16 times more.'],
+              answer: 'About 16 times more'
+            },
+            {
+              title: 'Explain Muscle Fatigue',
+              prompt: 'During hard exercise, muscles switch to lactic acid fermentation. Why do they feel sore?',
+              steps: ['When oxygen runs short, muscle cells use fermentation to keep making ATP.', 'Lactic acid builds up, contributing to muscle fatigue and soreness.'],
+              answer: 'Lactic acid builds up when oxygen is limited.'
+            }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'Which molecule is the final electron acceptor in the ETC?', c: ['A) Carbon dioxide', 'B) Oxygen', 'C) Glucose', 'D) NADH'], a: 'B) Oxygen', s: 'Oxygen accepts electrons at the end of the chain.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which product is made during alcoholic fermentation?', c: ['A) Oxygen', 'B) Ethanol and CO₂', 'C) Glucose', 'D) Water'], a: 'B) Ethanol and CO₂', s: 'Yeast makes ethanol and carbon dioxide.' },
+            { d: 'medium', t: 'calculation', p: 'A yeast cell ferments 10 glucose molecules. How many net ATP does it make?', a: '20 ATP', s: 'Fermentation makes a net 2 ATP per glucose; 10 × 2 = 20 ATP.' },
+            { d: 'medium', t: 'short_answer', p: 'Why must fermentation regenerate NAD⁺?', a: 'Glycolysis needs NAD⁺ to keep running; fermentation regenerates NAD⁺ so ATP production can continue without oxygen.', s: 'Without NAD⁺, glycolysis would stop.' },
+            { d: 'hard', t: 'short_answer', p: 'Explain why the inner mitochondrial membrane must be intact for the ETC to work.', a: 'The membrane must hold H⁺ in the intermembrane space; if it leaks, the proton motive force collapses and ATP synthase stops.', s: 'A leaky membrane destroys the proton gradient.' }
+          ],
+          ['bio-hon-etc-chemiosmosis'],
+          {
+            overview: [
+              'The electron transport chain passes electrons from NADH and FADH₂ to oxygen, pumping H⁺ into the intermembrane space. The proton motive force drives ATP synthase by chemiosmosis.',
+              'Oxygen is the final electron acceptor and forms water. Without oxygen, the chain stops and cells rely on fermentation.',
+              'Fermentation regenerates NAD⁺ so glycolysis can keep making ATP. Lactic acid fermentation occurs in muscle cells, and alcoholic fermentation occurs in yeast.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Fermentation makes a lot of ATP.', reality: 'Fermentation makes only 2 net ATP per glucose, far less than aerobic respiration.' },
+              { myth: 'The ETC directly makes ATP.', reality: 'The ETC makes a proton gradient; ATP synthase uses that gradient to make ATP.' }
+            ],
+            labOrDemo: {
+              title: 'Fermentation in Yeast',
+              time: '40 min',
+              materials: 'Yeast, sugar, warm water, balloons, flasks, thermometer',
+              steps: [
+                'Mix yeast and sugar in warm water in a flask.',
+                'Cover the flask with a balloon.',
+                'Keep one flask with yeast but no sugar as a control.',
+                'Observe balloon inflation over 30 minutes.',
+                'Explain why CO₂ from alcoholic fermentation inflates the balloon.'
+              ],
+              takeaway: 'Yeast produces CO₂ during alcoholic fermentation.'
+            }
+          }
+        )
+      ])
+    ]
+  },
+  {
+    title: 'Unit 4: Cell Cycle, Regulation & Meiosis',
+    summary: 'Control the cell cycle, explain cancer genetics, and compare meiosis with mitosis and nondisjunction.',
+    chapters: [
+      C('Cell Cycle Control & Cancer Genetics', [
+        S('Interphase, Mitosis (PMAT) & Cytokinesis',
           [
             'The cell cycle has interphase (G1, S, G2) and the mitotic phase (mitosis and cytokinesis).',
-            'DNA is copied during S phase, so each chromosome has two sister chromatids before division.',
-            'Checkpoints at G1, G2, and the spindle checkpoint verify cell size, DNA integrity, and chromosome attachment before the cell continues.',
-            'Cyclins and CDKs control the cell cycle by turning checkpoint signals on and off.'
+            'During S phase, DNA is copied so each chromosome has two sister chromatids.',
+            'Mitosis has four stages: prophase, metaphase, anaphase, and telophase.',
+            'In metaphase, chromosomes align at the metaphase plate; in anaphase, sister chromatids separate.',
+            'Cytokinesis divides the cytoplasm: animal cells use a cleavage furrow, and plant cells build a cell plate.'
           ],
           [
-            ['Interphase', 'The growth and DNA-copying stage of the cell cycle.'],
+            ['cell cycle', 'The series of phases a cell goes through as it grows and divides.'],
+            ['interphase', 'The growth and DNA-copying stage of the cell cycle.'],
+            ['G0 phase', 'A resting state in which a cell has exited the cell cycle.'],
+            ['G1 phase', 'The first growth phase of interphase.'],
             ['S phase', 'The part of interphase when DNA is replicated.'],
-            ['Checkpoint', 'A control point where the cell checks conditions before moving to the next stage.'],
-            ['Cyclin', 'A protein that regulates the cell cycle by activating CDKs.']
+            ['G2 phase', 'The second growth phase of interphase, after DNA replication.'],
+            ['chromatin', 'The loose form of DNA and protein in the nucleus.'],
+            ['chromatid', 'One of two identical copies of a replicated chromosome.'],
+            ['centromere', 'The region where two sister chromatids are joined.'],
+            ['kinetochore', 'The protein structure on a centromere where spindle fibers attach.'],
+            ['centrosome', 'The organelle that organizes the microtubules of the spindle.'],
+            ['mitotic spindle', 'The array of microtubules that moves chromosomes during mitosis.'],
+            ['prophase', 'The stage in which chromatin condenses into chromosomes and the spindle forms.'],
+            ['metaphase', 'The stage in which chromosomes align at the metaphase plate.'],
+            ['anaphase', 'The stage in which sister chromatids separate and move to opposite poles.'],
+            ['telophase', 'The stage in which two new nuclei form.'],
+            ['cytokinesis', 'The division of the cytoplasm to make two daughter cells.']
           ],
           [
-            ['Chromosome Doubling', '1 chromosome → 2 sister chromatids after S phase', String.raw`1\text{ chromosome} \xrightarrow{S} 2\text{ sister chromatids}`, 'DNA replication doubles the DNA content before mitosis.'],
-            ['Mitosis Outcome', '1 diploid cell → 2 identical diploid cells', String.raw`2n \rightarrow 2 \times 2n`, 'Mitosis preserves chromosome number in daughter cells.']
+            ['Mitosis Outcome', '1 diploid cell (2n) → 2 identical diploid cells (2n)', String.raw`2n \rightarrow 2 \times 2n`, 'Mitosis preserves chromosome number.'],
+            ['Chromosome Doubling', '1 chromosome → 2 sister chromatids after S phase', String.raw`1\,\text{chromosome} \xrightarrow{S} 2\,\text{sister chromatids}`, 'DNA replication doubles the DNA content before division.']
           ],
           [
-            { title: 'Track DNA Through the Cycle', prompt: 'A cell has 8 chromosomes in G1. How many chromosomes and chromatids does it have after S phase?', steps: ['After S phase each chromosome is copied into two sister chromatids, but they stay joined.', 'The cell still has 8 chromosomes, now with 16 chromatids.'], answer: '8 chromosomes and 16 chromatids' },
-            { title: 'Explain the G1 Checkpoint', prompt: 'Why does the cell stop at the G1 checkpoint if DNA is damaged?', steps: ['The G1 checkpoint checks cell size, nutrients, and DNA damage.', 'If damage is detected, the cell pauses for repair or starts apoptosis so damaged DNA is not copied.'], answer: 'To prevent damaged DNA from being replicated and passed on.' }
+            {
+              title: 'Track DNA Through the Cycle',
+              prompt: 'A cell has 8 chromosomes in G1. How many chromosomes and chromatids does it have after S phase?',
+              steps: ['After S phase each chromosome is copied into two sister chromatids, but they stay joined.', 'The cell still has 8 chromosomes, now with 16 chromatids.'],
+              answer: '8 chromosomes and 16 chromatids'
+            },
+            {
+              title: 'Explain the Metaphase Plate',
+              prompt: 'Why is it important that chromosomes align at the metaphase plate before anaphase?',
+              steps: ['Alignment ensures each daughter cell receives one copy of each chromosome.', 'If a chromosome is misplaced, a daughter cell may gain or lose a chromosome.'],
+              answer: 'Alignment ensures equal chromosome distribution.'
+            }
           ],
           [
             { d: 'easy', t: 'multiple_choice', p: 'During which phase of the cell cycle is DNA replicated?', c: ['A) G1', 'B) S', 'C) G2', 'D) M'], a: 'B) S', s: 'DNA replication occurs in S phase.' },
-            { d: 'medium', t: 'calculation', p: 'A cell has 12 chromosomes in G1. How many chromatids does it have after S phase?', a: '24 chromatids', s: 'Each of the 12 chromosomes is copied into 2 chromatids: 12 × 2 = 24.' },
-            { d: 'medium', t: 'short_answer', p: 'What is the role of cyclins in the cell cycle?', a: 'Cyclins bind and activate CDKs, which trigger the next stage of the cell cycle.', s: 'Cyclin-CDK pairs control cell cycle progress.' }
-          ]
-        ),
-        S('Mitosis, Cytokinesis & Cancer',
-          [
-            'Mitosis has four stages: prophase, metaphase, anaphase, and telophase.',
-            'In prophase, chromatin condenses into chromosomes and the spindle forms; in metaphase, chromosomes align on the metaphase plate.',
-            'In anaphase, sister chromatids separate; in telophase, nuclei reform, and cytokinesis divides the cytoplasm.',
-            'Cancer results when mutations cause cells to ignore cell cycle controls and divide uncontrollably.'
-          ],
-          [
-            ['Metaphase plate', 'The middle line of a dividing cell where chromosomes align during metaphase.'],
-            ['Sister chromatid', 'One of two identical copies of a replicated chromosome.'],
-            ['Apoptosis', 'Programmed cell death that removes damaged or unnecessary cells.'],
-            ['Tumor suppressor gene', 'A gene that normally stops cells from dividing too fast; when mutated, cancer can result.']
-          ],
-          [
-            ['Mitosis Stages', 'P → M → A → T', String.raw`\text{Prophase} \rightarrow \text{Metaphase} \rightarrow \text{Anaphase} \rightarrow \text{Telophase}`, 'PMAT is the order of mitosis.'],
-            ['Cytokinesis', 'animal: cleavage furrow · plant: cell plate', String.raw`\text{animal: cleavage furrow} \quad \text{plant: cell plate}`, 'Animal cells pinch inward; plant cells build a new cell plate.']
-          ],
-          [
-            { title: 'Why Check the Spindle at Metaphase?', prompt: 'What would happen if a cell skipped the spindle checkpoint?', steps: ['The spindle checkpoint makes sure all chromosomes are attached to spindle fibers.', 'Skipping it causes uneven chromosome separation, so daughter cells get wrong chromosome numbers.'], answer: 'Daughter cells could receive the wrong number of chromosomes (aneuploidy).' },
-            { title: 'Explain Contact Inhibition', prompt: 'Normal cells stop dividing when they touch neighboring cells, but cancer cells do not. What does this show?', steps: ['Contact inhibition is a normal control that limits division when cells are crowded.', 'Cancer cells have lost that control and pile up instead of stopping.'], answer: 'Cancer cells have lost normal regulation of cell division.' }
-          ],
-          [
             { d: 'easy', t: 'multiple_choice', p: 'In which mitotic stage do sister chromatids separate?', c: ['A) Prophase', 'B) Metaphase', 'C) Anaphase', 'D) Telophase'], a: 'C) Anaphase', s: 'Sister chromatids pull apart during anaphase.' },
-            { d: 'medium', t: 'calculation', p: 'A cell has 10 chromosomes before mitosis. How many chromosomes does each daughter cell have after mitosis and cytokinesis?', a: '10 chromosomes', s: 'Mitosis makes genetically identical cells with the same chromosome number.' },
-            { d: 'hard', t: 'short_answer', p: 'Why are mutated tumor suppressor genes dangerous?', a: 'Tumor suppressor genes normally stop division when DNA is damaged; without them, cells divide with errors and can form cancer.', s: 'Loss of tumor suppressor genes removes a brake on division.' }
+            { d: 'medium', t: 'calculation', p: 'A cell has 12 chromosomes in G1. How many chromatids does it have after S phase?', a: '24 chromatids', s: 'Each of the 12 chromosomes is copied into 2 chromatids: 12 × 2 = 24.' },
+            { d: 'medium', t: 'short_answer', p: 'What is the difference between chromatin and a chromosome?', a: 'Chromatin is the loose DNA-protein form during interphase; a chromosome is the condensed form during cell division.', s: 'Chromatin condenses into chromosomes.' },
+            { d: 'hard', t: 'short_answer', p: 'How does cytokinesis differ in animal and plant cells?', a: 'Animal cells pinch inward with a cleavage furrow; plant cells build a cell plate that becomes a new wall.', s: 'Animals pinch; plants build a plate.' }
           ],
-          ['mitosis-stages']
+          ['bio-hon-mitosis-spindle'],
+          {
+            overview: [
+              'The cell cycle has interphase (G1, S, G2) and the mitotic phase. DNA is copied in S phase, so each chromosome has two sister chromatids.',
+              'Mitosis has four stages: prophase, metaphase, anaphase, and telophase. Cytokinesis then divides the cytoplasm.',
+              'Mitosis produces two genetically identical diploid daughter cells, preserving chromosome number.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Mitosis and cytokinesis are the same process.', reality: 'Mitosis divides the nucleus; cytokinesis divides the cytoplasm.' },
+              { myth: 'Chromosomes are always visible in the nucleus.', reality: 'Chromosomes condense from chromatin only during cell division.' }
+            ],
+            labOrDemo: {
+              title: 'Mitosis Slide Review',
+              time: '25 min',
+              materials: 'Prepared slides of whitefish or onion root tip, microscope',
+              steps: [
+                'Scan the slide at low power to find the meristem region.',
+                'Switch to high power and identify cells in each stage of mitosis.',
+                'Draw and label one cell in prophase, metaphase, anaphase, and telophase.',
+                'Compare the stages and explain the order of events.',
+                'Summarize how mitosis maintains chromosome number.'
+              ],
+              takeaway: 'Mitosis produces two identical daughter cells.'
+            }
+          }
+        ),
+        S('Cyclins, CDKs, Checkpoints & Cancer',
+          [
+            'Checkpoints at G1, G2, and the M phase verify cell size, DNA integrity, and chromosome attachment before the cell continues.',
+            'Cyclins rise and fall in concentration; they bind and activate cyclin-dependent kinases (CDKs) to trigger the next stage.',
+            'MPF (maturation-promoting factor) is a cyclin-CDK complex that triggers entry into mitosis.',
+            'Proto-oncogenes promote normal cell division; when mutated into oncogenes they drive cancer. Tumor suppressor genes such as p53 stop division or trigger apoptosis.',
+            'Cancer cells ignore density-dependent inhibition and anchorage dependence, form tumors, and can metastasize.'
+          ],
+          [
+            ['checkpoint', 'A control point where the cell checks conditions before moving to the next stage.'],
+            ['cyclin', 'A protein that regulates the cell cycle by activating CDKs.'],
+            ['cyclin-dependent kinase (CDK)', 'An enzyme activated by cyclin that triggers cell cycle events.'],
+            ['MPF', 'Maturation-promoting factor, a cyclin-CDK complex that triggers mitosis.'],
+            ['apoptosis', 'Programmed cell death that removes damaged or unnecessary cells.'],
+            ['density-dependent inhibition', 'The stopping of cell division when cells become crowded.'],
+            ['anchorage dependence', 'The need for cells to be attached to a surface in order to divide.'],
+            ['proto-oncogene', 'A normal gene that promotes cell division and can become an oncogene if mutated.'],
+            ['oncogene', 'A mutated gene that drives uncontrolled cell division.'],
+            ['tumor suppressor gene', 'A gene that normally stops cells from dividing too fast; when mutated, cancer can result.'],
+            ['p53', 'A tumor suppressor protein that stops the cell cycle or triggers apoptosis when DNA is damaged.'],
+            ['benign tumor', 'A noncancerous tumor that does not spread.'],
+            ['malignant tumor', 'A cancerous tumor that can invade tissues and spread.'],
+            ['metastasis', 'The spread of cancer cells from one part of the body to another.']
+          ],
+          [
+            ['Checkpoint Control', 'G1, G2, and M checkpoints verify conditions', String.raw`\text{G1} \rightarrow \text{G2} \rightarrow \text{M checkpoints}`, 'Each checkpoint guards a transition in the cell cycle.'],
+            ['Cyclin-CDK', 'cyclin + CDK → active complex → next stage', String.raw`\text{cyclin} + \text{CDK} \rightarrow \text{active complex}`, 'Rising cyclin activates CDK to trigger the next stage.']
+          ],
+          [
+            {
+              title: 'Explain the G1 Checkpoint',
+              prompt: 'Why does the cell stop at the G1 checkpoint if DNA is damaged?',
+              steps: ['The G1 checkpoint checks cell size, nutrients, and DNA damage.', 'If damage is detected, the cell pauses for repair or starts apoptosis so damaged DNA is not copied.'],
+              answer: 'To prevent damaged DNA from being replicated and passed on.'
+            },
+            {
+              title: 'Explain Contact Inhibition',
+              prompt: 'Normal cells stop dividing when they touch neighboring cells, but cancer cells do not. What does this show?',
+              steps: ['Contact inhibition is a normal control that limits division when cells are crowded.', 'Cancer cells have lost that control and pile up instead of stopping.'],
+              answer: 'Cancer cells have lost normal regulation of cell division.'
+            }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'Which protein stops the cell cycle when DNA is damaged?', c: ['A) Cyclin', 'B) p53', 'C) CDK', 'D) MPF'], a: 'B) p53', s: 'p53 is a tumor suppressor that can halt the cell cycle.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which gene mutation can lead to cancer by removing a brake on division?', c: ['A) Proto-oncogene', 'B) Tumor suppressor gene', 'C) Housekeeping gene', 'D) Structural gene'], a: 'B) Tumor suppressor gene', s: 'Tumor suppressor genes normally stop division.' },
+            { d: 'medium', t: 'calculation', p: 'A cell has 10 chromosomes before mitosis. How many chromosomes does each daughter cell have after mitosis and cytokinesis?', a: '10 chromosomes', s: 'Mitosis makes genetically identical cells with the same chromosome number.' },
+            { d: 'medium', t: 'short_answer', p: 'What is the role of cyclins in the cell cycle?', a: 'Cyclins bind and activate CDKs, which trigger the next stage of the cell cycle.', s: 'Cyclin-CDK pairs control cell cycle progress.' },
+            { d: 'hard', t: 'short_answer', p: 'Compare benign and malignant tumors.', a: 'Benign tumors are noncancerous and do not spread; malignant tumors are cancerous and can invade tissues and metastasize.', s: 'Malignant tumors spread; benign tumors do not.' }
+          ],
+          ['bio-hon-checkpoints'],
+          {
+            overview: [
+              'Checkpoints at G1, G2, and M guard the cell cycle. Cyclins activate CDKs to trigger each stage, and MPF triggers mitosis.',
+              'Cancer results when mutations break these controls. Proto-oncogenes become oncogenes, and tumor suppressor genes such as p53 stop working.',
+              'Cancer cells ignore normal controls, divide without limits, and can metastasize through the body.'
+            ],
+            commonMisconceptions: [
+              { myth: 'All tumors are cancerous.', reality: 'Benign tumors are noncancerous and do not spread.' },
+              { myth: 'Cancer is caused only by inherited genes.', reality: 'Most cancers arise from mutations caused by environmental factors or errors in replication.' }
+            ],
+            labOrDemo: {
+              title: 'Cell Cycle Model',
+              time: '25 min',
+              materials: 'Paper plates, markers, string, beads',
+              steps: [
+                'Draw a cell cycle wheel with G1, S, G2, and M phases.',
+                'Add checkpoints and label what each checks.',
+                'Show cyclin levels rising and falling around the wheel.',
+                'Add a p53 stop sign at the G1 checkpoint.',
+                'Explain how a mutation could remove the stop sign and cause cancer.'
+              ],
+              takeaway: 'Checkpoints and cyclins work together to control division.'
+            }
+          }
         )
       ]),
-      C('Meiosis & Genetic Variation', [
-        S('Meiosis I & Meiosis II',
+      C('Meiosis, Genetic Variation & Chromosomal Disorders', [
+        S('Meiosis I & II vs. Mitosis',
           [
             'Meiosis produces four haploid gametes from one diploid cell through two rounds of division.',
             'Meiosis I separates homologous chromosomes; meiosis II separates sister chromatids.',
             'Prophase I includes synapsis and crossing over, where homologous chromatids exchange DNA segments.',
-            'Independent assortment in metaphase I randomly lines up homologous pairs, creating many possible gamete combinations.'
+            'Independent assortment in metaphase I randomly lines up homologous pairs, creating many possible gamete combinations.',
+            'Meiosis makes genetically varied gametes, while mitosis makes genetically identical diploid cells.'
           ],
           [
-            ['Homologous chromosomes', 'A pair of chromosomes with the same genes, one from each parent.'],
-            ['Synapsis', 'The pairing of homologous chromosomes during prophase I.'],
-            ['Crossing over', 'The exchange of DNA between homologous chromatids during prophase I.'],
-            ['Independent assortment', 'The random alignment of homologous pairs in metaphase I.']
+            ['diploid (2n)', 'Having two sets of chromosomes, one from each parent.'],
+            ['haploid (n)', 'Having one set of chromosomes.'],
+            ['homologous chromosomes', 'A pair of chromosomes with the same genes, one from each parent.'],
+            ['autosome', 'A chromosome that is not a sex chromosome.'],
+            ['sex chromosome', 'A chromosome that determines biological sex (X or Y).'],
+            ['synapsis', 'The pairing of homologous chromosomes during prophase I.'],
+            ['tetrad', 'A group of four chromatids formed when homologous chromosomes pair.'],
+            ['chiasmata', 'The points where homologous chromatids cross over.'],
+            ['crossing-over', 'The exchange of DNA between homologous chromatids during prophase I.'],
+            ['recombinant chromosome', 'A chromosome with a new combination of alleles after crossing over.'],
+            ['independent assortment', 'The random alignment of homologous pairs in metaphase I.'],
+            ['random fertilization', 'The chance fusion of any sperm with any egg.'],
+            ['reduction division', 'The first meiotic division that halves the chromosome number.']
           ],
           [
-            ['Meiosis Outcome', '1 diploid cell (2n) → 4 haploid cells (n)', String.raw`2n \rightarrow 4n \text{? no: } 2n \rightarrow 4 \times n`, 'One diploid cell makes four haploid gametes.'],
-            ['Gamete Variety', '2ⁿ possible combinations from independent assortment', String.raw`2^n \text{ possible gamete combinations}`, 'n = number of homologous pairs; crossing over adds even more variety.']
+            ['Meiosis Outcome', '1 diploid cell (2n) → 4 haploid cells (n)', String.raw`2n \rightarrow 4 \times n`, 'One diploid cell makes four haploid gametes.'],
+            ['Gamete Variety', '2ⁿ possible combinations from independent assortment', String.raw`2^n \text{ possible gamete combinations}`, 'n = number of homologous pairs.']
           ],
           [
-            { title: 'Count Possible Gametes', prompt: 'An organism has 4 pairs of chromosomes. How many gamete chromosome combinations are possible from independent assortment alone?', steps: ['Use 2ⁿ where n = number of pairs.', '2⁴ = 16 combinations.'], answer: '16 combinations' },
-            { title: 'Compare Meiosis I and II', prompt: 'Which division separates homologous chromosomes, and which separates sister chromatids?', steps: ['Meiosis I separates the homologous pairs.', 'Meiosis II separates the sister chromatids, similar to mitosis.'], answer: 'Meiosis I separates homologs; meiosis II separates sister chromatids.' }
+            {
+              title: 'Count Possible Gametes',
+              prompt: 'An organism has 4 pairs of chromosomes. How many gamete chromosome combinations are possible from independent assortment alone?',
+              steps: ['Use 2ⁿ where n = number of pairs.', '2⁴ = 16 combinations.'],
+              answer: '16 combinations'
+            },
+            {
+              title: 'Compare Meiosis and Mitosis',
+              prompt: 'How many cells does each process produce, and what is their chromosome number?',
+              steps: ['Mitosis makes 2 diploid (2n) cells.', 'Meiosis makes 4 haploid (n) cells.'],
+              answer: 'Mitosis: 2 diploid cells; Meiosis: 4 haploid cells.'
+            }
           ],
           [
             { d: 'easy', t: 'multiple_choice', p: 'Which process produces genetic variation by exchanging DNA between homologous chromatids?', c: ['A) Crossing over', 'B) Glycolysis', 'C) Osmosis', 'D) Transcription'], a: 'A) Crossing over', s: 'Crossing over swaps DNA segments between homologous chromatids.' },
+            { d: 'easy', t: 'multiple_choice', p: 'Which division separates homologous chromosomes?', c: ['A) Meiosis I', 'B) Meiosis II', 'C) Mitosis', 'D) Cytokinesis'], a: 'A) Meiosis I', s: 'Meiosis I separates homologous chromosomes.' },
             { d: 'medium', t: 'calculation', p: 'An organism has 5 pairs of homologous chromosomes. How many gamete combinations can independent assortment produce?', a: '32 combinations', s: '2⁵ = 32.' },
-            { d: 'hard', t: 'short_answer', p: 'Why does meiosis make offspring genetically different from both parents?', a: 'Crossing over and independent assortment mix alleles, and random fertilization combines two different gametes.', s: 'Three sources of variation: crossing over, independent assortment, random fertilization.' }
-          ]
+            { d: 'medium', t: 'short_answer', p: 'Why does meiosis make offspring genetically different from both parents?', a: 'Crossing over and independent assortment mix alleles, and random fertilization combines two different gametes.', s: 'Three sources of variation: crossing over, independent assortment, random fertilization.' },
+            { d: 'hard', t: 'short_answer', p: 'Explain why meiosis must reduce chromosome number.', a: 'If gametes were diploid, fertilization would double the chromosome number each generation; meiosis halves it so the species keeps a constant number.', s: 'Reduction division prevents chromosome doubling.' }
+          ],
+          ['bio-hon-meiosis-compare'],
+          {
+            overview: [
+              'Meiosis makes four haploid gametes from one diploid cell through two divisions. Meiosis I separates homologous chromosomes, and meiosis II separates sister chromatids.',
+              'Crossing over and independent assortment create genetic variation in gametes.',
+              'Meiosis differs from mitosis: mitosis makes two identical diploid cells, while meiosis makes four varied haploid cells.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Meiosis makes genetically identical cells.', reality: 'Crossing over and independent assortment make each gamete genetically unique.' },
+              { myth: 'Meiosis II is the reduction division.', reality: 'Meiosis I is the reduction division; meiosis II separates sister chromatids like mitosis.' }
+            ],
+            labOrDemo: {
+              title: 'Meiosis vs. Mitosis Comparison',
+              time: '30 min',
+              materials: 'Colored beads, string, paper plates',
+              steps: [
+                'Model a diploid cell with two pairs of homologous chromosomes using colored beads.',
+                'Show mitosis: one division producing two identical diploid cells.',
+                'Show meiosis I: homologous chromosomes separate.',
+                'Show meiosis II: sister chromatids separate.',
+                'Compare the number and chromosome content of the final cells.'
+              ],
+              takeaway: 'Meiosis halves chromosome number and creates genetic variation.'
+            }
+          }
         ),
-        S('Meiosis & Genetic Variation in Gametes',
+        S('Nondisjunction, Karyotypes & Chromosomal Mutations',
           [
-            'Fertilization joins two haploid gametes and restores the diploid chromosome number in the zygote.',
-            'Nondisjunction is the failure of chromosomes to separate correctly, and it produces gametes with too many or too few chromosomes.',
-            'A zygote with an abnormal chromosome number may have a genetic disorder such as trisomy 21.',
-            'Meiosis creates genetic variation, which is important for natural selection and evolution.'
+            'Nondisjunction is the failure of chromosomes or chromatids to separate properly during meiosis.',
+            'Nondisjunction produces gametes with an abnormal chromosome number, which can lead to aneuploidy after fertilization.',
+            'A karyotype is an ordered display of chromosomes used to detect abnormalities.',
+            'Trisomy 21 (Down syndrome) results from an extra copy of chromosome 21.',
+            'Chromosomal mutations include deletion, duplication, inversion, and translocation.'
           ],
           [
-            ['Nondisjunction', 'The failure of chromosomes or chromatids to separate properly during meiosis.'],
-            ['Aneuploidy', 'An abnormal number of chromosomes in a cell.'],
-            ['Zygote', 'A diploid cell formed when two gametes fuse.'],
-            ['Gametogenesis', 'The production of gametes through meiosis.']
+            ['karyotype', 'An ordered display of the chromosomes in a cell.'],
+            ['nondisjunction', 'The failure of chromosomes or chromatids to separate properly during meiosis.'],
+            ['aneuploidy', 'An abnormal number of chromosomes in a cell.'],
+            ['trisomy', 'Having three copies of a chromosome.'],
+            ['monosomy', 'Having only one copy of a chromosome.'],
+            ['polyploidy', 'Having more than two complete sets of chromosomes.'],
+            ['deletion', 'The loss of a chromosome segment.'],
+            ['duplication', 'The repetition of a chromosome segment.'],
+            ['inversion', 'A chromosome segment that is reversed end to end.'],
+            ['translocation', 'A chromosome segment moved to a nonhomologous chromosome.'],
+            ['amniocentesis', 'A procedure that samples amniotic fluid to examine fetal chromosomes.'],
+            ['Down syndrome (Trisomy 21)', 'A condition caused by an extra copy of chromosome 21.']
           ],
           [
             ['Fertilization', 'n + n → 2n', String.raw`n + n \rightarrow 2n`, 'Two haploid gametes combine to make a diploid zygote.'],
             ['Trisomy', '2n + 1', String.raw`2n + 1`, 'Three copies of a chromosome, as in trisomy 21.']
           ],
           [
-            { title: 'Trace Nondisjunction', prompt: 'A gamete receives two copies of chromosome 21. What happens when it is fertilized by a normal gamete?', steps: ['The abnormal gamete has 2 copies of chromosome 21; the normal gamete has 1.', 'The zygote has 3 copies (trisomy 21).'], answer: 'The zygote has three copies of chromosome 21 (trisomy 21).' },
-            { title: 'Restore the Chromosome Number', prompt: 'A species has diploid number 24. How many chromosomes are in a gamete, and what is the number in the zygote?', steps: ['Gametes are haploid: 24 ÷ 2 = 12.', 'Fertilization restores diploid number: 12 + 12 = 24.'], answer: 'Gamete: 12; zygote: 24' }
+            {
+              title: 'Trace Nondisjunction',
+              prompt: 'A gamete receives two copies of chromosome 21. What happens when it is fertilized by a normal gamete?',
+              steps: ['The abnormal gamete has 2 copies of chromosome 21; the normal gamete has 1.', 'The zygote has 3 copies (trisomy 21).'],
+              answer: 'The zygote has three copies of chromosome 21 (trisomy 21).'
+            },
+            {
+              title: 'Restore the Chromosome Number',
+              prompt: 'A species has diploid number 24. How many chromosomes are in a gamete, and what is the number in the zygote?',
+              steps: ['Gametes are haploid: 24 / 2 = 12.', 'Fertilization restores diploid number: 12 + 12 = 24.'],
+              answer: 'Gamete: 12; zygote: 24'
+            }
           ],
           [
             { d: 'easy', t: 'multiple_choice', p: 'What is nondisjunction?', c: ['A) Normal crossing over', 'B) Failure of chromosomes to separate properly', 'C) DNA replication', 'D) Cytokinesis'], a: 'B) Failure of chromosomes to separate properly', s: 'Nondisjunction gives gametes the wrong chromosome number.' },
-            { d: 'medium', t: 'calculation', p: 'A species has 2n = 36. How many chromosomes are in a normal gamete?', a: '18 chromosomes', s: 'Gamete number n = 36 ÷ 2 = 18.' },
-            { d: 'hard', t: 'short_answer', p: 'How does meiosis contribute to evolution?', a: 'Meiosis creates genetically varied gametes through crossing over and independent assortment, giving natural selection variation to act on.', s: 'Variation from meiosis is raw material for evolution.' }
-          ]
-        )
-      ]),
-      C('DNA Structure, Replication & Chromosomes', [
-        S('DNA Structure & Base Pairing',
-          [
-            'DNA is a double helix made of two antiparallel sugar-phosphate backbones held together by hydrogen-bonded base pairs.',
-            'Nucleotides contain deoxyribose, a phosphate group, and one of four bases: A, T, G, or C.',
-            'A pairs with T using two hydrogen bonds, and G pairs with C using three hydrogen bonds.',
-            'Chargaff’s rules note that in DNA, the amount of A equals T and the amount of G equals C.'
+            { d: 'easy', t: 'multiple_choice', p: 'Which condition results from an extra copy of chromosome 21?', c: ['A) Turner syndrome', 'B) Down syndrome', 'C) Klinefelter syndrome', 'D) Cystic fibrosis'], a: 'B) Down syndrome', s: 'Trisomy 21 causes Down syndrome.' },
+            { d: 'medium', t: 'calculation', p: 'A species has 2n = 36. How many chromosomes are in a normal gamete?', a: '18 chromosomes', s: 'Gamete number n = 36 / 2 = 18.' },
+            { d: 'medium', t: 'short_answer', p: 'How does a karyotype help diagnose genetic disorders?', a: 'It displays chromosomes in pairs so extra, missing, or rearranged chromosomes can be seen.', s: 'A karyotype reveals chromosome number and structure.' },
+            { d: 'hard', t: 'short_answer', p: 'Compare deletion and translocation.', a: 'Deletion loses a chromosome segment; translocation moves a segment to a nonhomologous chromosome.', s: 'Deletion removes; translocation moves.' }
           ],
-          [
-            ['Deoxyribose', 'The five-carbon sugar in DNA nucleotides.'],
-            ['Antiparallel', 'The two DNA strands run in opposite directions.'],
-            ['Hydrogen bond', 'The weak bond between complementary DNA bases.'],
-            ['Chargaff’s rule', 'The rule that A = T and G = C in a DNA molecule.']
-          ],
-          [
-            ['Base Pairing', 'A = T · G ≡ C', String.raw`A = T \quad G \equiv C`, 'A pairs with T, and G pairs with C in DNA.'],
-            ['Chargaff’s Rule', 'A = T and G = C', String.raw`\%A = \%T \quad \%G = \%C`, 'The percentages of A and T match, and G and C match.']
-          ],
-          [
-            { title: 'Find the Missing Base Percentage', prompt: 'A DNA sample is 30% adenine. What percentage is thymine, guanine, and cytosine?', steps: ['A = T, so thymine is also 30%.', 'A + T = 60%, leaving 40% for G + C; since G = C, each is 20%.'], answer: 'T = 30%, G = 20%, C = 20%' },
-            { title: 'Count Hydrogen Bonds', prompt: 'How many hydrogen bonds hold together a DNA segment with 5 A–T pairs and 4 G–C pairs?', steps: ['Each A–T pair has 2 hydrogen bonds: 5 × 2 = 10.', 'Each G–C pair has 3 hydrogen bonds: 4 × 3 = 12.', 'Total = 10 + 12 = 22.'], answer: '22 hydrogen bonds' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which base pairs with guanine in DNA?', c: ['A) Adenine', 'B) Thymine', 'C) Cytosine', 'D) Uracil'], a: 'C) Cytosine', s: 'G pairs with C through three hydrogen bonds.' },
-            { d: 'medium', t: 'calculation', p: 'A DNA sample is 22% cytosine. What percentage is guanine and adenine?', a: 'G = 22%; A = 28%', s: 'G = C = 22%, so G + C = 44%; A + T = 56%, so A = T = 28%.' },
-            { d: 'hard', t: 'short_answer', p: 'Why does the antiparallel structure matter for replication?', a: 'DNA polymerase builds new strands only in one direction, so the antiparallel strands are copied as a leading strand and a lagging strand in fragments.', s: 'Opposite strand directions force continuous and discontinuous synthesis.' }
-          ],
-          ['dna-double-helix']
-        ),
-        S('DNA Replication & Chromosome Structure',
-          [
-            'DNA replication is semi-conservative: each new DNA molecule keeps one old strand and one new strand.',
-            'Helicase unwinds the double helix, DNA polymerase adds complementary nucleotides, and ligase joins fragments.',
-            'The leading strand is made continuously, while the lagging strand is made in fragments called Okazaki fragments.',
-            'In eukaryotes, DNA is packaged with histone proteins into chromatin and condenses into chromosomes during cell division.'
-          ],
-          [
-            ['Semi-conservative replication', 'Replication in which each new DNA molecule has one old and one new strand.'],
-            ['DNA polymerase', 'The enzyme that adds complementary nucleotides to a growing DNA strand.'],
-            ['Helicase', 'The enzyme that unwinds the DNA double helix.'],
-            ['Okazaki fragment', 'A short piece of DNA made on the lagging strand during replication.']
-          ],
-          [
-            ['Replication Rule', 'A→T · T→A · G→C · C→G', String.raw`\text{template } A \rightarrow T, \; G \rightarrow C`, 'Each template base dictates the base added to the new strand.'],
-            ['Chromosome Packing', 'DNA + histones → chromatin → chromosome', String.raw`\text{DNA} + \text{histones} \rightarrow \text{chromatin} \rightarrow \text{chromosome}`, 'DNA wraps around histones and condenses for cell division.']
-          ],
-          [
-            { title: 'Predict the New Strand', prompt: 'A template strand reads 5′–A T G C C A–3′. What is the complementary strand?', steps: ['Pair each base: A→T, T→A, G→C, C→G, C→G, A→T.', 'The complementary strand is T A C G G T, written antiparallel as 3′–T A C G G T–5′.'], answer: '3′–T A C G G T–5′' },
-            { title: 'Use Semi-Conservative Replication', prompt: 'After one round of replication, how many of the two DNA molecules contain an original strand?', steps: ['Each old strand serves as a template for one new strand.', 'Both molecules keep one original strand and one new strand.'], answer: 'Both molecules (each has one original and one new strand).' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which enzyme unwinds the DNA double helix?', c: ['A) DNA polymerase', 'B) Helicase', 'C) Ligase', 'D) Amylase'], a: 'B) Helicase', s: 'Helicase separates the two DNA strands.' },
-            { d: 'medium', t: 'calculation', p: 'A DNA molecule with 100 base pairs is replicated. How many new nucleotides are needed for one new DNA molecule?', a: '100 new nucleotides', s: 'One new strand is built for each of the 100 bases.' },
-            { d: 'medium', t: 'short_answer', p: 'Why is the lagging strand made in short fragments?', a: 'DNA polymerase can only add nucleotides in one direction, so the lagging strand must be built backward in short Okazaki fragments.', s: 'The antiparallel strands force discontinuous synthesis on the lagging strand.' }
-          ]
-        )
-      ]),
-      C('Transcription, Translation & Mutations', [
-        S('Transcription & RNA Processing',
-          [
-            'Transcription makes mRNA from a DNA template in the nucleus.',
-            'RNA polymerase reads the template strand and builds mRNA using uracil (U) instead of thymine (T).',
-            'In eukaryotes, mRNA is processed: introns are removed, exons are joined, and a cap and poly-A tail are added.',
-            'The genetic code is read in three-base units called codons, and each codon specifies one amino acid or a stop signal.'
-          ],
-          [
-            ['Transcription', 'The process of making RNA from a DNA template.'],
-            ['RNA polymerase', 'The enzyme that builds RNA from a DNA template.'],
-            ['Codon', 'A three-base sequence in mRNA that codes for an amino acid or stop signal.'],
-            ['Intron', 'A noncoding part of a gene that is removed from mRNA before translation.']
-          ],
-          [
-            ['Transcription Rule', 'DNA A→U · T→A · G→C · C→G', String.raw`\text{template } A \rightarrow U, \; T \rightarrow A`, 'RNA uses U instead of T when copied from DNA.'],
-            ['Codon Table', '3 bases = 1 amino acid', String.raw`3\text{ bases} \rightarrow 1\text{ amino acid}`, 'Every codon of three mRNA bases codes for one amino acid or a stop.']
-          ],
-          [
-            { title: 'Transcribe a DNA Template', prompt: 'A DNA template reads T A C G G A. What mRNA strand is made?', steps: ['Apply the transcription rules: T→A, A→U, C→G, G→C, G→C, A→U.', 'The mRNA is A U G C C U.'], answer: 'A U G C C U' },
-            { title: 'Count Amino Acids', prompt: 'An mRNA has 24 coding bases. How many amino acids does it code for (assuming no stop codon in the count)?', steps: ['Each amino acid is coded by 3 bases.', '24 ÷ 3 = 8 amino acids.'], answer: '8 amino acids' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which base replaces thymine in RNA?', c: ['A) Adenine', 'B) Uracil', 'C) Guanine', 'D) Cytosine'], a: 'B) Uracil', s: 'RNA uses uracil instead of thymine.' },
-            { d: 'medium', t: 'calculation', p: 'An mRNA sequence has 30 bases before a stop codon. How many amino acids will be translated?', a: '10 amino acids', s: '30 ÷ 3 = 10 codons, so 10 amino acids.' },
-            { d: 'medium', t: 'short_answer', p: 'Why is mRNA processing important in eukaryotes?', a: 'Removing introns and adding a cap and tail makes a stable mRNA that can leave the nucleus and be translated correctly.', s: 'Processing protects mRNA and removes noncoding sequences.' }
-          ]
-        ),
-        S('Translation & Mutations',
-          [
-            'Translation reads mRNA codons at the ribosome and links amino acids into a polypeptide.',
-            'Transfer RNA (tRNA) carries amino acids and pairs its anticodon with the mRNA codon.',
-            'A point mutation changes one base; silent mutations do not change the amino acid, missense changes one amino acid, and nonsense creates a stop codon.',
-            'Insertions and deletions can cause frameshift mutations that change every codon after the mutation.'
-          ],
-          [
-            ['Translation', 'The process of building a protein from mRNA at a ribosome.'],
-            ['tRNA', 'A molecule that carries an amino acid and matches its anticodon to an mRNA codon.'],
-            ['Point mutation', 'A change in a single DNA base.'],
-            ['Frameshift mutation', 'A mutation from an insertion or deletion that shifts the reading frame.']
-          ],
-          [
-            ['Mutation Types', 'silent · missense · nonsense · frameshift', String.raw`\text{silent}, \; \text{missense}, \; \text{nonsense}, \; \text{frameshift}`, 'Point mutations change one base; frameshifts change the reading frame.'],
-            ['Reading Frame', 'non-overlapping triplets', String.raw`\text{codons are read in non-overlapping groups of 3}`, 'The ribosome reads mRNA three bases at a time.']
-          ],
-          [
-            { title: 'Predict the Effect of a Mutation', prompt: 'A base change turns a codon for leucine into a stop codon. What kind of mutation is this?', steps: ['A change from an amino-acid codon to a stop codon is a nonsense mutation.', 'The protein will stop early and likely not work.'], answer: 'Nonsense mutation' },
-            { title: 'Compare Silent and Missense', prompt: 'Why might a silent mutation cause no change in the protein?', steps: ['The genetic code is redundant: more than one codon can code for the same amino acid.', 'If the new codon codes for the same amino acid, the protein sequence stays the same.'], answer: 'The mutated codon still codes for the same amino acid.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which mutation changes one amino acid but does not create a stop codon?', c: ['A) Silent', 'B) Missense', 'C) Nonsense', 'D) Frameshift'], a: 'B) Missense', s: 'A missense mutation substitutes one amino acid for another.' },
-            { d: 'medium', t: 'calculation', p: 'A frameshift deletion of 1 base occurs near the start of a 90-base coding sequence. About how many codons are changed after the mutation?', a: 'Nearly all codons after the deletion (about 29–30 codons)', s: 'Deleting one base shifts every later triplet, changing the entire downstream reading frame.' },
-            { d: 'hard', t: 'short_answer', p: 'Why is a frameshift mutation usually more harmful than a point substitution?', a: 'A frameshift changes every codon after the mutation, so most of the protein sequence becomes different or stops early.', s: 'Frameshifts alter all downstream codons.' }
-          ]
-        )
-      ]),
-      C('Mendelian & Non-Mendelian Genetics (Dihybrid, Codominance, Sex-Linked)', [
-        S('Dihybrid Crosses & Probability',
-          [
-            'A dihybrid cross follows two traits at once, such as seed color and seed shape.',
-            'When genes are on different chromosomes and assort independently, a heterozygous dihybrid cross gives a 9:3:3:1 phenotype ratio.',
-            'The multiplication rule gives the probability of two independent events by multiplying their individual probabilities.',
-            'Test crosses are used to determine an unknown genotype by crossing it with a homozygous recessive individual.'
-          ],
-          [
-            ['Dihybrid cross', 'A cross that follows the inheritance of two different genes.'],
-            ['Independent assortment', 'The random distribution of different gene pairs into gametes.'],
-            ['Test cross', 'A cross of an unknown genotype with a homozygous recessive individual to reveal that genotype.'],
-            ['Pedigree', 'A chart that tracks a trait through several generations of a family.']
-          ],
-          [
-            ['Dihybrid Ratio', '9:3:3:1', String.raw`9:3:3:1`, 'Phenotype ratio from a cross of two heterozygous dihybrids.'],
-            ['Multiplication Rule', 'P(A and B) = P(A) × P(B)', String.raw`P(A \cap B) = P(A) \times P(B)`, 'For independent events, multiply the separate probabilities.']
-          ],
-          [
-            { title: 'Use the Multiplication Rule', prompt: 'Two heterozygous plants (BbSs × BbSs) are crossed. What is the probability an offspring is bbss?', steps: ['Probability of bb from Bb × Bb is 1/4.', 'Probability of ss from Ss × Ss is 1/4.', 'Multiply: 1/4 × 1/4 = 1/16.'], answer: '1/16' },
-            { title: 'Count Phenotypes', prompt: 'In a 9:3:3:1 dihybrid ratio out of 160 offspring, how many show the double-dominant phenotype?', steps: ['The double-dominant phenotype is 9/16 of the total.', '160 × 9 ÷ 16 = 90.'], answer: '90 offspring' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'What phenotype ratio comes from a heterozygous dihybrid cross of two independently assorting genes?', c: ['A) 1:2:1', 'B) 3:1', 'C) 9:3:3:1', 'D) 1:1'], a: 'C) 9:3:3:1', s: 'A dihybrid heterozygous cross gives 9:3:3:1.' },
-            { d: 'medium', t: 'calculation', p: 'In a BbSs × BbSs cross, what is the probability of a B_S_ offspring?', a: '9/16', s: '3/4 for B_ × 3/4 for S_ = 9/16.' },
-            { d: 'hard', t: 'short_answer', p: 'Why is a test cross useful in plant breeding?', a: 'Crossing a dominant plant with a homozygous recessive plant shows whether the dominant parent is homozygous or heterozygous.', s: 'Any recessive offspring prove the unknown parent carried the recessive allele.' }
-          ],
-          ['punnett-square-monohybrid']
-        ),
-        S('Non-Mendelian Patterns & Sex-Linked Traits',
-          [
-            'Incomplete dominance makes a blended phenotype, such as red and white flowers producing pink offspring.',
-            'Codominance shows both alleles at once, such as AB blood type.',
-            'Multiple alleles and polygenic traits produce a wider range of phenotypes, such as human blood types and height.',
-            'Sex-linked traits are carried on sex chromosomes; X-linked recessive traits appear more often in males because males have only one X.'
-          ],
-          [
-            ['Incomplete dominance', 'Inheritance where the heterozygote shows a blended phenotype.'],
-            ['Codominance', 'Inheritance where both alleles show fully at the same time.'],
-            ['Sex-linked trait', 'A trait controlled by a gene on a sex chromosome.'],
-            ['Polygenic trait', 'A trait controlled by more than one gene.']
-          ],
-          [
-            ['Incomplete Dominance', 'RR red × rr white → Rr pink', String.raw`RR \times rr \rightarrow Rr \text{ (pink)}`, 'The heterozygote has a blended phenotype.'],
-            ['X-linked Cross', 'carrier mother × normal father → 1/2 sons affected? (carrier XᶜX × XY)', String.raw`X^C X^c \times X^C Y \rightarrow 50\% \text{ carrier daughters, } 0\% \text{ affected daughters, } 50\% \text{ affected sons? no: } 0\%`, 'A carrier mother can pass the X-linked allele to half her sons and half her daughters.']
-          ],
-          [
-            { title: 'Solve a Codominance Cross', prompt: 'Cross two heterozygous AB blood type parents. What blood types can the children have?', steps: ['AB × AB gives AA, AB, AB, BB in the Punnett square.', 'AA → type A, AB → type AB, BB → type B.'], answer: 'Type A, type AB, or type B (1:2:1)' },
-            { title: 'Trace an X-Linked Trait', prompt: 'A carrier mother (XᶜX) and an unaffected father (XY) have children. What fraction of sons are expected to have the trait?', steps: ['Sons receive Y from the father and either X or Xᶜ from the mother.', 'Half the sons receive Xᶜ, so 1/2 of sons are affected.'], answer: '1/2 of the sons' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'A red flower crossed with a white flower gives pink flowers. What pattern is this?', c: ['A) Codominance', 'B) Incomplete dominance', 'C) Sex-linked', 'D) Polygenic'], a: 'B) Incomplete dominance', s: 'The heterozygote has a blended pink phenotype.' },
-            { d: 'medium', t: 'calculation', p: 'An AB × OO cross produces children. What percent are type A and what percent are type B?', a: '50% type A and 50% type B', s: 'The AB parent gives A or B; the OO parent gives O, so children are AO (type A) or BO (type B) in equal numbers.' },
-            { d: 'hard', t: 'short_answer', p: 'Why do X-linked recessive traits show up more often in males than females?', a: 'Males have only one X chromosome, so a single recessive allele on the X is expressed, while females need two copies.', s: 'Males are hemizygous for X-linked genes.' }
-          ]
-        )
-      ]),
-      C('Biotechnology, PCR & Genetic Engineering', [
-        S('PCR, Gel Electrophoresis & DNA Tools',
-          [
-            'PCR (polymerase chain reaction) copies a specific DNA sequence many times using cycling temperatures.',
-            'PCR uses templates, primers, DNA polymerase, and nucleotides; each cycle doubles the DNA made.',
-            'Gel electrophoresis separates DNA fragments by size because smaller fragments move farther through the gel.',
-            'Restriction enzymes cut DNA at specific recognition sequences and can create sticky ends for joining DNA pieces.'
-          ],
-          [
-            ['PCR', 'A technique that copies a target DNA sequence billions of times.'],
-            ['Primer', 'A short piece of DNA that marks the starting point for DNA synthesis.'],
-            ['Gel electrophoresis', 'A method that separates DNA fragments by size using an electric field.'],
-            ['Restriction enzyme', 'An enzyme that cuts DNA at a specific sequence.']
-          ],
-          [
-            ['PCR Amplification', 'copies after n cycles = starting copies × 2ⁿ', String.raw`N = N_0 \times 2^n`, 'Each PCR cycle doubles the number of target DNA copies.'],
-            ['DNA Separation', 'smaller fragments → move farther', String.raw`\text{smaller DNA fragments move farther in the gel}`, 'Shorter DNA travels farther toward the positive pole.']
-          ],
-          [
-            { title: 'Calculate PCR Copies', prompt: 'Starting with 1 copy of DNA, how many copies are present after 5 PCR cycles?', steps: ['Each cycle doubles the copies.', 'After 5 cycles: 2⁵ = 32 copies.'], answer: '32 copies' },
-            { title: 'Read a Gel', prompt: 'In a gel, fragment A is near the bottom and fragment B is near the top. Which fragment is smaller?', steps: ['Smaller fragments move faster and farther through the gel.', 'Fragment A traveled farther, so A is smaller.'], answer: 'Fragment A' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'What is the purpose of primers in PCR?', c: ['A) Cut DNA', 'B) Provide a starting point for DNA synthesis', 'C) Color the DNA', 'D) Cool the reaction'], a: 'B) Provide a starting point for DNA synthesis', s: 'Primers bind the target and let DNA polymerase begin.' },
-            { d: 'medium', t: 'calculation', p: 'Starting with 4 DNA copies, how many copies are present after 3 PCR cycles?', a: '32 copies', s: '4 × 2³ = 4 × 8 = 32.' },
-            { d: 'medium', t: 'short_answer', p: 'How does gel electrophoresis separate DNA fragments?', a: 'An electric field pulls DNA toward the positive side; smaller fragments move farther and faster through the gel.', s: 'DNA is negatively charged and separates by size.' }
-          ]
-        ),
-        S('Genetic Engineering & Ethics',
-          [
-            'Recombinant DNA is made by combining DNA from two different sources, often using plasmids as vectors.',
-            'Genetic engineering can produce human insulin in bacteria and improve crops.',
-            'CRISPR-Cas9 can edit genes by cutting DNA at a chosen sequence and letting the cell repair it.',
-            'Biotechnology raises ethical questions about safety, consent, equity, and effects on ecosystems.'
-          ],
-          [
-            ['Recombinant DNA', 'DNA made by combining genetic material from different organisms.'],
-            ['Plasmid', 'A small circular DNA molecule used as a vector to carry genes into bacteria.'],
-            ['CRISPR-Cas9', 'A gene-editing tool that targets and cuts specific DNA sequences.'],
-            ['GMO', 'A genetically modified organism whose DNA has been changed by engineering.']
-          ],
-          [
-            ['Recombinant DNA', 'gene + plasmid → recombinant plasmid → transformed bacterium', String.raw`\text{gene} + \text{plasmid} \rightarrow \text{recombinant plasmid} \rightarrow \text{bacterium}`, 'A gene is inserted into a plasmid and taken up by a bacterial cell.'],
-            ['Gene Editing', 'CRISPR cuts target DNA → cell repairs it', String.raw`\text{CRISPR} \rightarrow \text{cut target DNA} \rightarrow \text{repair}`, 'Gene editing relies on the cell’s own repair mechanisms after a targeted cut.']
-          ],
-          [
-            { title: 'Explain How Insulin Is Made', prompt: 'How do bacteria produce human insulin?', steps: ['The human insulin gene is inserted into a bacterial plasmid.', 'The recombinant plasmid is put into bacteria, which use their ribosomes to make human insulin protein.'], answer: 'Bacteria carrying a plasmid with the human insulin gene translate it into insulin.' },
-            { title: 'Discuss a Bioethics Question', prompt: 'Give one benefit and one concern of editing a human gene with CRISPR.', steps: ['A benefit could be correcting a genetic disease.', 'A concern could be unintended changes to other genes or inequality of access.'], answer: 'Benefit: could fix a disease-causing mutation. Concern: off-target edits or ethical/access issues.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'What is a plasmid?', c: ['A) A small circular DNA vector', 'B) A type of enzyme', 'C) A protein', 'D) A virus'], a: 'A) A small circular DNA vector', s: 'Plasmids carry inserted genes into bacteria.' },
-            { d: 'medium', t: 'calculation', p: 'A plasmid has one cut site for a restriction enzyme and is cut into 1 fragment. How many sticky ends does the linear fragment have?', a: '2 sticky ends', s: 'One cut in a circle opens it into a linear piece with a sticky end at each end.' },
-            { d: 'hard', t: 'short_answer', p: 'Why is CRISPR described as more precise than older gene-editing methods?', a: 'CRISPR uses a guide RNA that matches a target sequence, so Cas9 cuts at a chosen spot rather than at many random places.', s: 'Guide RNA gives sequence-specific targeting.' }
-          ]
+          ['bio-hon-karyotype'],
+          {
+            overview: [
+              'Nondisjunction is the failure of chromosomes to separate properly during meiosis, producing gametes with an abnormal chromosome number.',
+              'A karyotype displays chromosomes in pairs and can reveal aneuploidy such as trisomy 21 and chromosomal mutations such as deletion or translocation.',
+              'Amniocentesis is one way to obtain fetal cells for karyotyping.'
+            ],
+            commonMisconceptions: [
+              { myth: 'All genetic disorders are caused by nondisjunction.', reality: 'Some disorders come from gene mutations, not chromosome number errors.' },
+              { myth: 'A karyotype shows gene sequences.', reality: 'A karyotype shows chromosome number and large structural changes, not individual genes.' }
+            ],
+            labOrDemo: {
+              title: 'Karyotype Puzzle',
+              time: '25 min',
+              materials: 'Printed chromosome cutouts, glue, karyotype template',
+              steps: [
+                'Cut out chromosome pairs from a printed karyotype.',
+                'Arrange them in order from largest to smallest.',
+                'Identify the sex chromosomes.',
+                'Compare a normal karyotype with one showing trisomy 21.',
+                'Explain how the extra chromosome causes Down syndrome.'
+              ],
+              takeaway: 'Karyotypes reveal extra or missing chromosomes.'
+            }
+          }
         )
       ])
     ]

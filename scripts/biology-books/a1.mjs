@@ -1,199 +1,554 @@
-// advanced.part1.mjs — advanced unit 1 (chapters 1–3).
-const S = (title, facts, vocab, formulas, examples, problems, figures = []) => ({
-  title, facts, vocab, formulas, examples, problems, figures
+// advanced.part1.mjs — Advanced Biology Units 1–2 (Chapters 1–4, 8 sections).
+const S = (title, facts, vocab, formulas, examples, problems, figures = [], extra = {}) => ({
+  title, facts, vocab, formulas, examples, problems, figures, ...extra
 });
 const C = (title, sections) => ({ title, sections });
 
 export const unitsPart1 = [
   {
-    title: 'Unit 1: Foundations & Cell Biology',
-    summary: 'Use statistics and sound controls, apply chemistry to life, and model enzyme kinetics and cell structure.',
+    title: 'Unit 1: Biomolecules, Thermodynamics & Enzyme Kinetics',
+    summary: 'Use statistics and water chemistry to study macromolecular architecture, free energy, and enzyme kinetics.',
     chapters: [
-      C('Experimental Design, Controls & Chi-Square Analysis', [
-        S('Experimental Design, Controls & Uncertainty',
+      C('Scientific Inquiry, Biostatistics & Water Chemistry', [
+        S('Experimental Design, Null Hypotheses & Biostatistics',
           [
-            'A strong experiment tests one independent variable, keeps control variables constant, includes a control group, and repeats trials.',
-            'Random assignment and adequate sample size reduce bias and the effect of chance variation.',
-            'Reliable measurements are precise and accurate; uncertainty can be reported as a margin or percent.',
-            'Data tables should include units, repeated trials, and calculated means before graphing.',
-            'A hypothesis is supported when predictions match data, but data never prove a hypothesis absolutely.'
+            'A strong experiment tests one independent variable, keeps control variables constant, includes positive and negative controls, and repeats trials to reduce random error.',
+            'The null hypothesis states there is no effect or no difference; the alternative hypothesis states there is an effect or a difference.',
+            'Standard deviation measures spread around the mean, while the standard error of the mean (SEM) measures how precisely the sample mean estimates the true mean.',
+            'A 95% confidence interval is approximately the sample mean plus or minus two SEMs, and it shows the range likely to contain the true mean.',
+            'Statistical significance and p-values help decide whether observed differences are unlikely under the null hypothesis; falsifiability and emergent properties are central to scientific reasoning.'
           ],
           [
-            ['Independent variable', 'The factor changed on purpose by the experimenter.'],
-            ['Dependent variable', 'The measured outcome that responds to the independent variable.'],
-            ['Control group', 'A baseline group used to compare against the experimental treatment.'],
-            ['Standard deviation', 'A measure of how spread out data values are around the mean.'],
-            ['Null hypothesis', 'A statement that there is no real difference or effect.']
+            ['null hypothesis', 'A statement that there is no real difference or effect between groups.'],
+            ['alternative hypothesis', 'A statement that there is a real difference or effect.'],
+            ['positive control', 'A group that should give a known positive result, proving the test works.'],
+            ['negative control', 'A group that should give no result, proving the test does not react to the wrong thing.'],
+            ['confounding variable', 'An extra factor that changes with the independent variable and can distort the result.'],
+            ['sample size', 'The number of individuals or replicates used in a study.'],
+            ['mean', 'The sum of values divided by the number of values.'],
+            ['standard deviation', 'A measure of how spread out data are around the mean.'],
+            ['standard error of the mean (SEM)', 's divided by the square root of n; it estimates how far the sample mean may be from the true mean.'],
+            ['95% confidence interval', 'Approximately the mean plus or minus two SEMs; the range likely to contain the true mean.'],
+            ['statistical significance', 'A result unlikely enough under the null hypothesis to be considered real.'],
+            ['p-value', 'The probability of seeing the data if the null hypothesis were true.'],
+            ['falsifiability', 'The ability of a hypothesis to be tested and possibly shown false.'],
+            ['emergent properties', 'New properties that appear when parts combine into a larger system.']
           ],
           [
-            ['Mean', 'x̄ = Σx ÷ n', String.raw`\bar{x} = \dfrac{\sum x}{n}`, 'Sum of values divided by the number of measurements.'],
-            ['Percent Error', '% error = |measured − accepted| ÷ accepted × 100%', String.raw`\%\,\text{error} = \dfrac{|\text{measured} - \text{accepted}|}{\text{accepted}} \times 100\%`, 'Compares a measurement with a known value.'],
-            ['Range', 'range = max − min', String.raw`\text{range} = x_{\max} - x_{\min}`, 'The spread from the lowest to the highest value.']
+            ['Mean', 'x̄ = Σx / n', String.raw`\\bar{x} = \\dfrac{\\sum x_i}{n}`, 'x_i = each measurement, n = sample size.'],
+            ['Sample Standard Deviation', 's = sqrt(Σ(x_i - x̄)^2 / (n - 1))', String.raw`s = \\sqrt{\\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}}`, 'Measures spread around the mean.'],
+            ['SEM and 95% CI', 'SEM = s / sqrt(n); 95% CI ≈ x̄ ± 2 SEM', String.raw`\\text{SEM} = \\dfrac{s}{\\sqrt{n}}, \\quad \\text{95\\% CI} \\approx \\bar{x} \\pm 2\\,\\text{SEM}`, 'SEM = standard error, CI = confidence interval.']
           ],
           [
-            { title: 'Design a Controlled Enzyme Experiment', prompt: 'Design an experiment to test how pH affects catalase activity. Identify variables and a control.', steps: ['Independent variable: pH of the solution. Dependent variable: rate of oxygen gas production from H₂O₂.', 'Control variables: temperature, H₂O₂ concentration, enzyme amount, and reaction time.', 'Control group or baseline: run the reaction at a standard pH (such as pH 7) for comparison; repeat trials and measure gas volume over time.'], answer: 'Change pH, measure O₂ production, keep temperature/enzyme/substrate constant, compare with pH 7 baseline and repeat trials.' },
-            { title: 'Calculate Percent Error', prompt: 'A student measures a plant’s transpiration rate as 4.2 mL/h, but the accepted value is 4.0 mL/h. Find the percent error.', steps: ['Difference = |4.2 − 4.0| = 0.2 mL/h.', 'Percent error = (0.2 ÷ 4.0) × 100% = 5%.'], answer: '5% error' }
+            { title: 'Calculate SEM and 95% CI', prompt: 'A sample of 16 plants has mean height 12 cm and standard deviation 4 cm. Find SEM and the 95% CI.', steps: ['SEM = 4 / sqrt(16) = 4 / 4 = 1 cm.', '95% CI ≈ 12 ± 2(1) = 10 to 14 cm.'], answer: 'SEM = 1 cm; 95% CI = 10–14 cm' },
+            { title: 'Interpret Overlapping Error Bars', prompt: 'Group A has mean 12 ± 1 cm and Group B has mean 14 ± 1 cm. Do the groups clearly differ?', steps: ['The error bars are 12 ± 1 and 14 ± 1, so they overlap from 13 to 13.', 'Overlapping ± SEM bars suggest the difference may not be statistically significant.'], answer: 'The groups may not differ significantly because the error bars overlap.' }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Why should an experiment include repeated trials?', c: ['A) To increase bias', 'B) To reduce the effect of random error', 'C) To change the hypothesis', 'D) To remove the control'], a: 'B) To reduce the effect of random error', s: 'Repeated trials improve reliability by averaging out chance variation.' },
-            { d: 'medium', t: 'calculation', p: 'A student measures a reaction rate three times: 12, 14, and 16 mL/min. Find the mean.', a: '14 mL/min', s: '(12 + 14 + 16) ÷ 3 = 42 ÷ 3 = 14.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Experimental Design: Design an experiment to test whether light intensity affects the rate of photosynthesis in Elodea. Describe your setup, variables, data collection, and how you will analyze the results.', a: 'Place Elodea in water with sodium bicarbonate and count oxygen bubbles at several light intensities (distances), keeping temperature and plant mass constant; repeat each trial, plot bubble rate vs. light intensity, and identify any saturation plateau.', s: 'A full design names the independent and dependent variables, controlled variables, repeated trials, a data table, and a graph showing the expected rise and plateau.' },
-            { d: 'medium', t: 'short_answer', p: 'Why is a null hypothesis useful in statistical testing?', a: 'It gives a clear “no effect” baseline that a statistical test can support or reject.', s: 'Statistical tests measure the probability of observing the data if the null hypothesis were true.' }
-          ]
+            { d: 'easy', t: 'multiple_choice', p: 'What does the null hypothesis state?', c: ['A) There is a large effect', 'B) There is no effect or difference', 'C) The experiment failed', 'D) The sample size is too small'], a: 'B) There is no effect or difference', s: 'The null hypothesis is the no-effect baseline.' },
+            { d: 'medium', t: 'calculation', p: 'A sample of 25 cells has standard deviation 5 µm. Find the SEM.', a: '1 µm', s: 'SEM = 5 / sqrt(25) = 5 / 5 = 1 µm.' },
+            { d: 'medium', t: 'short_answer', p: 'Why does a larger sample size make SEM smaller?', a: 'Because SEM = s / sqrt(n), so increasing n increases the denominator and decreases the error.', s: 'More replicates improve precision.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Data Analysis: A treatment group has mean 18 ± 2 units and a control group has mean 12 ± 2 units. Explain how to interpret these data and whether the groups likely differ.', a: 'The means differ by 6 units, but the ± 2 SEM intervals overlap (16–20 vs 10–14 do not overlap), so the groups likely differ; calculate exact p-values for a formal test.', s: 'Compare means and error bars, then note that formal p-value testing confirms significance.' },
+            { d: 'medium', t: 'short_answer', p: 'What does falsifiability mean for a hypothesis?', a: 'A hypothesis must be testable in a way that could show it is wrong.', s: 'Untestable claims are not scientific hypotheses.' }
+          ],
+          ['bio-adv-ci-bars'],
+          {
+            overview: [
+              'Advanced experiments test one independent variable at a time and use controls to make results trustworthy. A positive control proves the test can detect an effect, while a negative control proves it does not react to the wrong factor.',
+              'Biostatistics turns raw data into evidence. The mean summarizes central tendency, standard deviation shows spread, SEM shows precision, and a 95% confidence interval shows the range likely to contain the true mean.',
+              'Scientists use the null and alternative hypotheses to ask whether a difference is real. Error bars of about two SEMs help judge whether groups differ, and p-values measure how surprising the data would be if the null hypothesis were true.'
+            ],
+            commonMisconceptions: [
+              { myth: 'A hypothesis is just a guess.', reality: 'A hypothesis is a testable prediction based on observations and prior knowledge.' },
+              { myth: 'Overlapping error bars always prove no difference.', reality: 'Overlapping bars suggest caution, but a formal statistical test is needed to decide significance.' }
+            ],
+            labOrDemo: {
+              title: 'Catalase Rate with Error Bars',
+              time: '45 min',
+              materials: 'Hydrogen peroxide, potato discs, test tubes, stopwatch, ruler, graph paper',
+              steps: [
+                'Measure foam height every 10 seconds for three trials at two pH values.',
+                'Calculate the mean and SEM for each group at each time.',
+                'Graph mean foam height with ± 2 SEM error bars.',
+                'Compare the bars and write a CER argument about pH and enzyme activity.',
+                'Explain how larger sample size would change the error bars.'
+              ],
+              takeaway: 'Error bars show precision and help judge whether groups truly differ.'
+            }
+          }
         ),
-        S('Chi-Square Goodness-of-Fit Analysis',
+        S('Water Chemistry, Carbon Skeletons & Functional Groups',
           [
-            'A chi-square goodness-of-fit test compares observed counts with expected counts from a hypothesis.',
-            'The chi-square statistic sums (O − E)²/E across all categories.',
-            'Degrees of freedom equal the number of categories minus one for a goodness-of-fit test.',
-            'If chi-square is larger than the critical value at the chosen significance level, the null hypothesis is rejected.'
+            'Water is polar because oxygen is more electronegative than hydrogen, so water molecules form hydrogen bonds that give cohesion, adhesion, high specific heat, and evaporative cooling.',
+            'The carbonic acid-bicarbonate system (H2CO3 ⇌ H+ + HCO3-) buffers blood and keeps pH near 7.4.',
+            'Carbon skeletons vary in length, branching, rings, and double bonds, producing structural, cis-trans, and enantiomer isomers.',
+            'The seven biological functional groups are hydroxyl (-OH), carbonyl (C=O), carboxyl (-COOH), amino (-NH2), sulfhydryl (-SH), phosphate (-PO4), and methyl (-CH3).',
+            'pH = -log[H+] and pH + pOH = 14, so each pH unit is a tenfold change in hydrogen ion concentration.'
           ],
           [
-            ['Chi-square statistic', 'A value that measures how far observed counts differ from expected counts.'],
-            ['Observed (O)', 'The actual count recorded in an experiment.'],
-            ['Expected (E)', 'The count predicted by the hypothesis or model.'],
-            ['Null hypothesis', 'The hypothesis that observed results match the expected model.'],
-            ['Significance level', 'The probability threshold (often 0.05) used to decide whether to reject the null hypothesis.']
+            ['electronegativity', 'The tendency of an atom to pull shared electrons toward itself.'],
+            ['hydrogen bond', 'A weak attraction between a slightly positive hydrogen atom and a slightly negative atom such as oxygen or nitrogen.'],
+            ['cohesion', 'The attraction between water molecules.'],
+            ['adhesion', 'The attraction between water and other surfaces.'],
+            ['evaporative cooling', 'The removal of heat when water evaporates from a surface.'],
+            ['heat of vaporization', 'The heat energy needed to convert liquid water to gas.'],
+            ['molarity', 'Moles of solute per liter of solution.'],
+            ['buffer', 'A substance that resists changes in pH when acid or base is added.'],
+            ['structural isomer', 'Compounds with the same formula but different carbon skeletons.'],
+            ['cis-trans isomer', 'Compounds with the same formula but different arrangement around a double bond.'],
+            ['enantiomer', 'Mirror-image molecules that cannot be superimposed.'],
+            ['hydroxyl', 'The -OH functional group.'],
+            ['carbonyl', 'The C=O functional group.'],
+            ['carboxyl', 'The -COOH functional group.'],
+            ['amino', 'The -NH2 functional group.'],
+            ['sulfhydryl', 'The -SH functional group.'],
+            ['phosphate', 'The -PO4 functional group.'],
+            ['methyl', 'The -CH3 functional group.']
           ],
           [
-            ['Chi-Square', 'χ² = Σ(O − E)² ÷ E', String.raw`\chi^2 = \sum \dfrac{(O - E)^2}{E}`, 'O = observed count, E = expected count.'],
-            ['Degrees of Freedom', 'df = n − 1', String.raw`df = n - 1`, 'For goodness of fit, n = number of categories.'],
-            ['Expected Counts', 'E = total × expected proportion', String.raw`E = N \times p`, 'Expected count equals total number of trials times the predicted probability.']
+            ['pH', 'pH = -log[H+]', String.raw`\\text{pH} = -\\log[\\text{H}^+]`, 'Each pH unit is a tenfold change in H+ concentration.'],
+            ['pH and pOH', 'pH + pOH = 14', String.raw`\\text{pH} + \\text{pOH} = 14`, 'At 25 °C the two values always sum to 14.']
           ],
           [
-            { title: 'Run a Chi-Square Test', prompt: 'A monohybrid cross predicts 75 purple and 25 white offspring out of 100. Observed: 82 purple, 18 white. Calculate χ².', steps: ['For purple: (82 − 75)² ÷ 75 = 49 ÷ 75 = 0.653.', 'For white: (18 − 25)² ÷ 25 = 49 ÷ 25 = 1.96.', 'χ² = 0.653 + 1.96 = 2.61.'], answer: 'χ² ≈ 2.61' },
-            { title: 'Decide to Reject or Fail to Reject', prompt: 'With df = 1 and critical value 3.84 at p = 0.05, your χ² = 2.61. What conclusion do you draw?', steps: ['Compare χ² with the critical value: 2.61 < 3.84.', 'Since the calculated value is below the critical value, fail to reject the null hypothesis.'], answer: 'Fail to reject the null hypothesis; observed data are consistent with the 3:1 prediction.' }
+            { title: 'Compare H+ Concentration', prompt: 'Solution A has pH 4 and solution B has pH 6. How many times more H+ does A have?', steps: ['Each pH unit is a 10-fold change.', 'The difference is 2 units, so the factor is 10^2 = 100.'], answer: '100 times more H+' },
+            { title: 'Buffer a pH Shift', prompt: 'Why does blood use the carbonic acid-bicarbonate buffer instead of plain water?', steps: ['Plain water changes pH sharply when acid or base is added.', 'The buffer pair H2CO3/HCO3- absorbs or releases H+ to keep pH near 7.4.'], answer: 'The buffer resists pH change far better than water.' }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'What does the chi-square statistic measure?', c: ['A) The average of the data', 'B) The difference between observed and expected counts', 'C) The range of the data', 'D) The slope of a graph'], a: 'B) The difference between observed and expected counts', s: 'Chi-square sums the squared deviations from expected counts.' },
-            { d: 'medium', t: 'calculation', p: 'Observed: 45 dominant, 15 recessive. Expected: 45 dominant, 15 recessive. Compute χ².', a: 'χ² = 0', s: 'Each (O − E) = 0, so χ² = 0.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Data Analysis: A cross of two heterozygous pea plants gives 268 tall and 92 short offspring. Test whether these data fit the expected 3:1 ratio using chi-square.', a: 'Total = 360; expected tall = 270, short = 90; χ² = (2²/270) + (2²/90) = 0.0148 + 0.0444 = 0.059; df = 1; critical value at p = 0.05 is 3.84; 0.059 < 3.84 so fail to reject the 3:1 model.', s: 'Show expected counts, χ² calculation, df = 1, compare with 3.84, and conclude the data fit the 3:1 ratio.' },
-            { d: 'medium', t: 'short_answer', p: 'How many degrees of freedom are used in a chi-square goodness-of-fit test with 4 categories?', a: 'df = 3', s: 'df = n − 1 = 4 − 1 = 3.' }
-          ]
+            { d: 'easy', t: 'multiple_choice', p: 'Which atom makes water polar?', c: ['A) Hydrogen', 'B) Oxygen', 'C) Carbon', 'D) Nitrogen'], a: 'B) Oxygen', s: 'Oxygen is more electronegative and pulls electrons toward itself.' },
+            { d: 'medium', t: 'calculation', p: 'A solution has pH 3. What is its pOH?', a: '11', s: 'pH + pOH = 14, so pOH = 14 - 3 = 11.' },
+            { d: 'medium', t: 'short_answer', p: 'Why do enantiomers matter in biology?', a: 'Mirror-image molecules can have different biological effects because enzymes and receptors are shape-specific.', s: 'Shape-specific binding makes enantiomers biologically distinct.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how the seven functional groups give biological molecules their chemical properties.', a: 'Hydroxyl and carboxyl groups make molecules polar and acidic; amino groups are basic; sulfhydryl forms disulfide bridges; phosphate carries energy and negative charge; carbonyl and methyl groups affect shape and hydrophobicity.', s: 'Connect each functional group to a chemical property or biological role.' },
+            { d: 'medium', t: 'short_answer', p: 'What is the difference between cohesion and adhesion?', a: 'Cohesion is water sticking to water; adhesion is water sticking to other surfaces.', s: 'Cohesion is water-water attraction; adhesion is water-surface attraction.' }
+          ],
+          ['bio-adv-functional-groups'],
+          {
+            overview: [
+              'Water is polar because oxygen is more electronegative than hydrogen. This polarity lets water form hydrogen bonds, giving cohesion, adhesion, high specific heat, and evaporative cooling.',
+              'Carbon skeletons and functional groups determine the properties of biological molecules. Isomers show that the same formula can have different structures and functions.',
+              'Blood pH stays near 7.4 because the carbonic acid-bicarbonate buffer absorbs or releases H+. pH and pOH are logarithmic, so small pH changes represent large H+ changes.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Water is nonpolar.', reality: 'Water is polar because oxygen pulls shared electrons toward itself.' },
+              { myth: 'Buffers stop all pH change.', reality: 'Buffers resist pH change but cannot prevent it completely.' }
+            ],
+            labOrDemo: {
+              title: 'Buffer Capacity Test',
+              time: '30 min',
+              materials: 'pH meter or pH paper, water, buffer solution, 0.1 M HCl, 0.1 M NaOH, beakers, droppers',
+              steps: [
+                'Measure the pH of 20 mL of water and 20 mL of buffer.',
+                'Add one drop of HCl to each and record the pH change.',
+                'Repeat with one drop of NaOH on fresh samples.',
+                'Compare how much each solution resists pH change.',
+                'Explain how buffers protect cells from pH swings.'
+              ],
+              takeaway: 'A buffer resists pH change far better than plain water.'
+            }
+          }
         )
       ]),
-      C('Chemistry of Life & Properties of Water', [
-        S('Atoms, Bonds & Polar Molecules',
+      C('Macromolecular Architecture & Enzyme Kinetics', [
+        S('Macromolecules, Stereochemistry & Protein Folding',
           [
-            'Atoms bond by sharing electrons (covalent bonds) or by transferring electrons (ionic bonds).',
-            'Polar covalent bonds form when electrons are shared unequally because atoms differ in electronegativity.',
-            'Hydrogen bonds form between a slightly positive hydrogen atom and a slightly negative atom such as oxygen or nitrogen.',
-            'The structure of a molecule determines its chemical properties and its interactions in water.'
+            'Carbohydrates are built from monosaccharides joined by glycosidic bonds; starch and glycogen store energy, while cellulose and chitin give structure.',
+            'Alpha glycosidic linkages in starch are digestible by humans, but beta linkages in cellulose are not, even though both are glucose polymers.',
+            'Lipids include triacylglycerols for energy storage, phospholipids for membranes, and steroids for signaling; cis and trans fatty acids differ in shape and packing.',
+            'Protein folding depends on R-group chemistry: nonpolar, polar, acidic, and basic side chains interact through hydrophobic interactions, ionic bonds, and disulfide bridges, often assisted by chaperonins.',
+            'Nucleic acids are polymers of nucleotides joined by phosphodiester linkages, and antiparallel strands make complementary base pairing possible.'
           ],
           [
-            ['Electronegativity', 'The tendency of an atom to pull shared electrons toward itself.'],
-            ['Covalent bond', 'A bond formed when two atoms share electrons.'],
-            ['Ionic bond', 'A bond formed by the attraction between oppositely charged ions.'],
-            ['Polar molecule', 'A molecule with an uneven electron distribution that gives it partial charges.'],
-            ['Van der Waals forces', 'Weak attractions between molecules that are close together.']
+            ['alpha-glycosidic linkage', 'A glycosidic bond with alpha stereochemistry, as in starch.'],
+            ['beta-glycosidic linkage', 'A glycosidic bond with beta stereochemistry, as in cellulose.'],
+            ['triacylglycerol', 'A lipid made of glycerol and three fatty acids used for energy storage.'],
+            ['phospholipid', 'An amphipathic lipid with a phosphate head and two fatty acid tails.'],
+            ['amphipathic', 'Having both a hydrophilic and a hydrophobic part.'],
+            ['steroid', 'A lipid with four fused carbon rings, such as cholesterol.'],
+            ['peptide bond', 'The covalent bond that joins amino acids in a polypeptide.'],
+            ['R-group (side chain)', 'The variable part of an amino acid that determines its chemical properties.'],
+            ['disulfide bridge', 'A covalent bond between two cysteine side chains that stabilizes protein shape.'],
+            ['alpha-helix', 'A coiled secondary structure stabilized by hydrogen bonds.'],
+            ['beta-pleated sheet', 'A sheet-like secondary structure stabilized by hydrogen bonds.'],
+            ['hydrophobic interaction', 'The clustering of nonpolar groups away from water.'],
+            ['chaperonin', 'A protein complex that helps other proteins fold correctly.'],
+            ['antiparallel', 'Running in opposite directions, as in DNA strands.'],
+            ['phosphodiester linkage', 'The covalent bond that joins nucleotides in a nucleic acid.']
           ],
           [
-            ['Covalent Bond', 'shared electrons between atoms', String.raw`\text{atoms share electron pairs}`, 'Covalent bonds form when atoms share electrons.'],
-            ['Hydrogen Bond', 'Hδ⁺ ··· Oδ⁻ / Nδ⁻', String.raw`H^{\delta+} \cdots O^{\delta-}`, 'A weak attraction between a slightly positive H and a slightly negative O or N.'],
-            ['Polarity', 'unequal sharing → partial charges', String.raw`\Delta\text{EN} > 0.4 \rightarrow \text{polar bond}`, 'A bond is polar when the electronegativity difference is large enough.']
+            ['Peptide Bond Count', 'bonds = amino acids - 1', String.raw`\\text{bonds} = n - 1`, 'n = number of amino acids in one chain.'],
+            ['Protein Structure Levels', 'primary -> secondary -> tertiary -> quaternary', String.raw`1^\\circ \\rightarrow 2^\\circ \\rightarrow 3^\\circ \\rightarrow 4^\\circ`, 'Sequence folds into local structures, 3D shape, and multi-chain complexes.']
           ],
           [
-            { title: 'Predict Molecular Polarity', prompt: 'Carbon dioxide is linear and symmetrical with polar bonds. Why is CO₂ overall nonpolar, while water is polar?', steps: ['In CO₂ the two bond dipoles point in opposite directions and cancel.', 'Water is bent, so its bond dipoles do not cancel and the molecule has a net dipole.'], answer: 'CO₂ is nonpolar because its dipoles cancel; bent water has a net dipole and is polar.' },
-            { title: 'Compare Bond Strength', prompt: 'Which is stronger, a covalent O–H bond or a hydrogen bond between water molecules?', steps: ['Covalent bonds share electron pairs and are very strong.', 'Hydrogen bonds are weak attractions between molecules, so they break more easily.'], answer: 'The covalent O–H bond is much stronger.' }
+            { title: 'Compare Starch and Cellulose', prompt: 'Both starch and cellulose are glucose polymers. Why can humans digest starch but not cellulose?', steps: ['Starch has alpha-glycosidic linkages that human enzymes can break.', 'Cellulose has beta-glycosidic linkages that human digestive enzymes cannot cleave.'], answer: 'The alpha vs beta linkage geometry differs.' },
+            { title: 'Explain Chaperonin Function', prompt: 'A misfolded protein is trapped inside a chaperonin barrel. What happens next?', steps: ['The barrel provides a protected space for folding.', 'The protein folds into its native shape and is released.'], answer: 'The protein folds correctly and is released.' }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Which type of bond forms when electrons are shared unequally?', c: ['A) Nonpolar covalent', 'B) Polar covalent', 'C) Ionic', 'D) Hydrogen'], a: 'B) Polar covalent', s: 'Unequal sharing creates a polar covalent bond.' },
-            { d: 'medium', t: 'calculation', p: 'An O–H bond has an electronegativity difference of 1.4. Is it nonpolar, polar, or ionic if polar bonds have ΔEN > 0.4 and < 1.7?', a: 'Polar covalent', s: 'ΔEN = 1.4 is between 0.4 and 1.7, so the bond is polar covalent.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how the polar nature of water produces cohesion, adhesion, and a high specific heat capacity, and why each property matters to living things.', a: 'Polar water molecules form hydrogen bonds with each other (cohesion) and with other surfaces (adhesion); cohesion gives surface tension and allows transpiration in plants; adhesion helps water climb xylem; hydrogen bonds absorb heat when broken, giving high specific heat that buffers organisms and habitats from temperature change.', s: 'Connect polarity → hydrogen bonding → each property → biological consequence.' },
-            { d: 'medium', t: 'short_answer', p: 'Why does ice float on liquid water?', a: 'Hydrogen bonds hold water molecules in a crystal lattice in ice with more space between them, so ice is less dense than liquid water.', s: 'Ice is less dense because of its open hydrogen-bonded lattice.' }
-          ]
+            { d: 'easy', t: 'multiple_choice', p: 'Which linkage makes cellulose indigestible to humans?', c: ['A) Alpha-glycosidic', 'B) Beta-glycosidic', 'C) Peptide', 'D) Phosphodiester'], a: 'B) Beta-glycosidic', s: 'Beta linkages cannot be cleaved by human enzymes.' },
+            { d: 'medium', t: 'calculation', p: 'A polypeptide has 80 amino acids. How many peptide bonds does it contain?', a: '79', s: 'Bonds = n - 1 = 80 - 1 = 79.' },
+            { d: 'medium', t: 'short_answer', p: 'Why are disulfide bridges stronger than hydrogen bonds?', a: 'Disulfide bridges are covalent bonds, while hydrogen bonds are weaker noncovalent attractions.', s: 'Covalent bonds are much stronger than hydrogen bonds.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how R-group chemistry drives protein folding and why a single amino acid change can cause disease.', a: 'R groups differ in polarity, charge, and size; hydrophobic R groups cluster inward, ionic and hydrogen bonds form, and disulfide bridges lock shape; changing one R group can disrupt these interactions and misfold the protein.', s: 'Connect R-group properties to folding interactions and functional shape.' },
+            { d: 'medium', t: 'short_answer', p: 'What is the role of a chaperonin?', a: 'It provides a protected chamber that helps a polypeptide fold into its functional shape.', s: 'Chaperonins assist folding and prevent aggregation.' }
+          ],
+          ['bio-adv-chaperonin'],
+          {
+            overview: [
+              'Macromolecular architecture depends on monomer chemistry and bond type. Carbohydrates, lipids, proteins, and nucleic acids are built from monomers joined by dehydration synthesis.',
+              'Stereochemistry matters: alpha and beta glycosidic linkages give starch and cellulose different properties, and cis-trans fatty acids pack differently.',
+              'Protein function depends on folding. R-group interactions, disulfide bridges, and chaperonins guide a polypeptide from a linear chain to a functional 3D shape.'
+            ],
+            commonMisconceptions: [
+              { myth: 'All glucose polymers are digestible.', reality: 'Humans digest alpha linkages in starch but not beta linkages in cellulose.' },
+              { myth: 'Proteins fold by themselves without help.', reality: 'Many proteins require chaperonins to fold correctly and avoid aggregation.' }
+            ],
+            labOrDemo: {
+              title: 'Protein Folding and Denaturation',
+              time: '30 min',
+              materials: 'Egg white, heat source, vinegar, test tubes, stirring rod',
+              steps: [
+                'Place egg white in three test tubes.',
+                'Heat one tube, add vinegar to another, and leave the third as a control.',
+                'Observe changes in texture and opacity.',
+                'Explain which bonds were broken in each case.',
+                'Relate denaturation to loss of protein function.'
+              ],
+              takeaway: 'Heat and acid break bonds that maintain protein shape, causing denaturation.'
+            }
+          }
         ),
-        S('Water Potential & Aqueous Solutions',
+        S('Free Energy (ΔG), Coupling & Michaelis-Menten Kinetics',
           [
-            'Water potential (Ψ) measures the tendency of water to move; water moves from higher to lower water potential.',
-            'Water potential has a pressure potential (Ψp) and a solute potential (Ψs): Ψ = Ψs + Ψp.',
+            'Exergonic reactions have negative ΔG and release free energy; endergonic reactions have positive ΔG and require energy input.',
+            'ATP coupling links an exergonic reaction to an endergonic one so cells can build molecules and move substances.',
+            'Activation energy is the energy barrier to reach the transition state; enzymes lower this barrier but do not change ΔG.',
+            'Michaelis-Menten kinetics describes how reaction rate rises with substrate concentration toward Vmax, with Km as the substrate concentration at half Vmax.',
+            'Competitive inhibitors raise Km, noncompetitive inhibitors lower Vmax, uncompetitive inhibitors lower both, and cooperativity produces sigmoid curves.'
+          ],
+          [
+            ['free energy (G)', 'The energy available to do work in a system.'],
+            ['exergonic', 'A reaction that releases free energy and has negative ΔG.'],
+            ['endergonic', 'A reaction that requires free energy input and has positive ΔG.'],
+            ['energy coupling', 'Using an exergonic reaction to drive an endergonic one.'],
+            ['activation energy (Ea)', 'The minimum energy needed to start a reaction.'],
+            ['transition state', 'The high-energy, unstable arrangement of atoms during a reaction.'],
+            ['Vmax', 'The maximum reaction rate when all enzyme active sites are saturated.'],
+            ['Km (Michaelis constant)', 'The substrate concentration at which reaction rate is half of Vmax.'],
+            ['competitive inhibitor', 'A molecule that competes with substrate for the active site.'],
+            ['noncompetitive inhibitor', 'A molecule that binds an allosteric site and lowers Vmax.'],
+            ['allosteric regulation', 'Regulation of an enzyme by binding at a site other than the active site.'],
+            ['cooperativity', 'Binding at one subunit increases activity at other subunits.'],
+            ['feedback inhibition', 'A product inhibits an earlier enzyme in its own pathway.'],
+            ['cofactor', 'A nonprotein helper, often a metal ion, needed for enzyme activity.'],
+            ['coenzyme', 'An organic helper molecule, often derived from a vitamin, needed for enzyme activity.']
+          ],
+          [
+            ['Gibbs Free Energy', 'ΔG = ΔH - TΔS', String.raw`\\Delta G = \\Delta H - T\\Delta S`, 'ΔH = enthalpy change, T = temperature in K, ΔS = entropy change.'],
+            ['Michaelis-Menten Equation', 'v0 = Vmax[S] / (Km + [S])', String.raw`v_0 = \\dfrac{V_{\\max}[S]}{K_m + [S]}`, 'v0 = initial rate, [S] = substrate concentration.']
+          ],
+          [
+            { title: 'Calculate Reaction Rate', prompt: 'An enzyme has Vmax = 80 µmol/min and Km = 4 mM. Find v0 at [S] = 4 mM.', steps: ['Use v0 = Vmax[S] / (Km + [S]).', 'v0 = 80 × 4 / (4 + 4) = 320 / 8 = 40 µmol/min.'], answer: '40 µmol/min' },
+            { title: 'Classify Inhibition', prompt: 'An inhibitor raises Km but leaves Vmax unchanged. What type is it?', steps: ['The inhibitor competes for the active site.', 'It can be overcome by high substrate, so Km rises but Vmax stays the same.'], answer: 'Competitive inhibitor' }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'What does a negative ΔG indicate?', c: ['A) The reaction requires energy', 'B) The reaction releases free energy', 'C) The reaction is at equilibrium', 'D) The reaction cannot occur'], a: 'B) The reaction releases free energy', s: 'Negative ΔG means exergonic and spontaneous.' },
+            { d: 'medium', t: 'calculation', p: 'An enzyme has Vmax = 60 µmol/min and Km = 2 mM. Calculate v0 at [S] = 4 mM.', a: '40 µmol/min', s: 'v0 = 60 × 4 / (2 + 4) = 240 / 6 = 40 µmol/min.' },
+            { d: 'medium', t: 'short_answer', p: 'Why does a noncompetitive inhibitor lower Vmax?', a: 'It binds an allosteric site and changes the active site shape, so fewer functional enzymes are available at saturation.', s: 'Vmax falls because some active sites are disabled.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Data Analysis: Explain how a Michaelis-Menten curve changes when a competitive inhibitor is added.', a: 'The curve still reaches the same Vmax at high substrate, but it rises more slowly and Km increases because more substrate is needed for half-maximal rate.', s: 'Competitive inhibition raises Km but not Vmax.' },
+            { d: 'medium', t: 'short_answer', p: 'How can an endergonic reaction occur in a cell?', a: 'It is coupled to an exergonic reaction, such as ATP hydrolysis, that provides the needed free energy.', s: 'Energy coupling drives unfavorable reactions.' }
+          ],
+          ['bio-adv-michaelis-menten'],
+          {
+            overview: [
+              'Free energy determines whether a reaction can do work. Exergonic reactions release energy, endergonic reactions require energy, and ATP coupling connects the two.',
+              'Enzymes lower activation energy but do not change ΔG. They speed reactions by stabilizing the transition state.',
+              'Michaelis-Menten kinetics links substrate concentration to reaction rate. Vmax and Km describe saturation and affinity, while inhibitors and cooperativity modify the curve.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Enzymes make endergonic reactions spontaneous.', reality: 'Enzymes lower activation energy but cannot change ΔG; coupling to ATP makes endergonic reactions possible.' },
+              { myth: 'Km is the same as Vmax.', reality: 'Km is a substrate concentration, while Vmax is a maximum rate.' }
+            ],
+            labOrDemo: {
+              title: 'Enzyme Kinetics with Catalase',
+              time: '40 min',
+              materials: 'Hydrogen peroxide, catalase or potato extract, buffer solutions, spectrophotometer or ruler, timer',
+              steps: [
+                'Measure product formation at several substrate concentrations.',
+                'Plot initial rate against substrate concentration.',
+                'Estimate Vmax and Km from the curve.',
+                'Repeat with a competitive inhibitor and compare curves.',
+                'Explain why Vmax stays the same but Km rises.'
+              ],
+              takeaway: 'Michaelis-Menten curves show saturation, affinity, and inhibition effects.'
+            }
+          }
+        )
+      ])
+    ]
+  },
+  {
+    title: 'Unit 2: Cell Structure, Membrane Biophysics & Water Potential',
+    summary: 'Analyze compartmentalization, organelle scaling, membrane biophysics, and quantitative water potential.',
+    chapters: [
+      C('Compartmentalization & Eukaryotic Organelles', [
+        S('Endomembrane Trafficking & Cytoskeletal Motors',
+          [
+            'Cotranslational translocation sends proteins with signal peptides into the rough ER, where they fold and are modified.',
+            'Vesicles bud from the ER, travel to the Golgi, and are modified by glycosylation before sorting to lysosomes, membranes, or secretion.',
+            'The cytoskeleton contains microtubules, actin microfilaments, and intermediate filaments that support shape and move cargo.',
+            'Kinesin and dynein are motor proteins that walk along microtubules; myosin walks along actin filaments.',
+            'Lysosomes, peroxisomes, and the endomembrane system allow incompatible reactions to occur in separate compartments.'
+          ],
+          [
+            ['endomembrane system', 'The network of membranes that makes, modifies, and ships proteins and lipids.'],
+            ['signal peptide', 'A short amino acid sequence that directs a protein to the rough ER.'],
+            ['rough ER', 'Endoplasmic reticulum with ribosomes that folds and modifies proteins.'],
+            ['smooth ER', 'Endoplasmic reticulum without ribosomes that makes lipids and detoxifies.'],
+            ['cisternal maturation', 'The idea that Golgi cisternae mature and move cargo forward.'],
+            ['glycosylation', 'The addition of carbohydrate groups to proteins.'],
+            ['lysosome', 'A vesicle with digestive enzymes.'],
+            ['autophagy', 'The breakdown of a cell’s own components by lysosomes.'],
+            ['peroxisome', 'An organelle that breaks down fatty acids and hydrogen peroxide.'],
+            ['microtubule', 'A hollow cytoskeletal fiber made of tubulin.'],
+            ['tubulin', 'The protein subunit of microtubules.'],
+            ['centrosome', 'The microtubule-organizing center near the nucleus.'],
+            ['actin microfilament', 'A thin cytoskeletal fiber made of actin.'],
+            ['intermediate filament', 'A cytoskeletal fiber that provides mechanical strength.'],
+            ['kinesin', 'A motor protein that moves cargo toward the plus end of microtubules.'],
+            ['dynein', 'A motor protein that moves cargo toward the minus end of microtubules.']
+          ],
+          [
+            ['Vesicle Trafficking', 'Rough ER -> Golgi -> Target membrane', String.raw`\\text{Rough ER} \\rightarrow \\text{Golgi} \\rightarrow \\text{Target}`, 'Proteins move through the endomembrane system in this order.'],
+            ['Motor Protein Step', 'ATP hydrolysis drives conformational change', String.raw`\\text{ATP} \\rightarrow \\text{ADP} + P_i \\rightarrow \\text{step}`, 'Motor proteins use ATP to walk along cytoskeletal tracks.']
+          ],
+          [
+            { title: 'Trace a Secreted Protein', prompt: 'Put these in order: Golgi, rough ER, ribosome, vesicle, plasma membrane.', steps: ['Ribosomes on the rough ER make the protein.', 'The rough ER folds it and a vesicle carries it to the Golgi.', 'The Golgi modifies and sorts it, and a vesicle carries it to the plasma membrane.'], answer: 'Ribosome -> rough ER -> vesicle -> Golgi -> vesicle -> plasma membrane' },
+            { title: 'Predict Motor Protein Direction', prompt: 'A vesicle must move from the cell center to the periphery along a microtubule. Which motor is most likely used?', steps: ['Kinesin moves cargo toward the plus end, usually outward.', 'Dynein moves cargo inward toward the center.'], answer: 'Kinesin' }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'Which organelle modifies proteins with carbohydrates?', c: ['A) Lysosome', 'B) Golgi apparatus', 'C) Peroxisome', 'D) Smooth ER'], a: 'B) Golgi apparatus', s: 'The Golgi glycosylates proteins.' },
+            { d: 'medium', t: 'calculation', p: 'If a motor protein takes 8 nm steps and moves 400 nm, how many steps did it take?', a: '50 steps', s: '400 / 8 = 50 steps.' },
+            { d: 'medium', t: 'short_answer', p: 'Why does cotranslational translocation improve efficiency?', a: 'The ribosome docks on the ER so the growing protein enters the ER while it is still being made.', s: 'Translation and translocation happen together.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how compartmentalization and cytoskeletal motors work together to secrete a protein.', a: 'The rough ER folds the protein, vesicles carry it to the Golgi, glycosylation occurs, and motor proteins move vesicles along microtubules to the plasma membrane for exocytosis.', s: 'Trace ER -> Golgi -> vesicle -> motor -> membrane.' },
+            { d: 'medium', t: 'short_answer', p: 'What is the difference between kinesin and dynein?', a: 'Kinesin usually moves cargo outward, while dynein moves cargo inward along microtubules.', s: 'They walk in opposite directions.' }
+          ],
+          ['bio-adv-motor-protein'],
+          {
+            overview: [
+              'Compartmentalization separates cell processes into membrane-bound organelles. The endomembrane system makes, modifies, and ships proteins and lipids.',
+              'Cytoskeletal motors move vesicles and organelles. Kinesin and dynein walk along microtubules, while myosin walks along actin.',
+              'Signal peptides, glycosylation, and vesicular budding ensure that proteins reach the correct destination.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Vesicles move randomly through the cytoplasm.', reality: 'Motor proteins carry vesicles along cytoskeletal tracks to specific destinations.' },
+              { myth: 'The Golgi only packages proteins.', reality: 'The Golgi also modifies proteins, especially by glycosylation.' }
+            ],
+            labOrDemo: {
+              title: 'Model Vesicle Trafficking',
+              time: '30 min',
+              materials: 'Colored beads, string, paper organelle cutouts, tape, markers',
+              steps: [
+                'Build paper models of the rough ER, Golgi, and plasma membrane.',
+                'Use beads as cargo moving between compartments.',
+                'Use string to represent microtubule tracks.',
+                'Move beads with a small model motor or fingers to show direction.',
+                'Explain how a secreted protein reaches the cell surface.'
+              ],
+              takeaway: 'Vesicular trafficking is directed by motors and tracks.'
+            }
+          }
+        ),
+        S('Semiautonomous Organelles & Membrane-to-Volume Scaling',
+          [
+            'Mitochondria and chloroplasts are semiautonomous organelles with double membranes, circular DNA, and 70S ribosomes.',
+            'Endosymbiotic theory is supported by their own genomes, ribosomes, binary fission, and double membranes.',
+            'Mitochondrial cristae and chloroplast thylakoids increase membrane surface area for respiration and photosynthesis.',
+            'Microvilli and other folds increase surface area without greatly increasing volume.',
+            'For a sphere, SA:V = 4πr^2 / (4/3 πr^3) = 3/r, so smaller spheres have higher ratios.'
+          ],
+          [
+            ['endosymbiotic theory', 'The theory that mitochondria and chloroplasts evolved from engulfed prokaryotes.'],
+            ['horizontal gene transfer', 'Movement of genetic material between organisms other than by reproduction.'],
+            ['cristae', 'The folded inner mitochondrial membrane that increases surface area.'],
+            ['mitochondrial matrix', 'The fluid inside the inner mitochondrial membrane.'],
+            ['intermembrane space', 'The space between the two mitochondrial membranes.'],
+            ['thylakoid lumen', 'The space inside a thylakoid.'],
+            ['stroma', 'The fluid inside a chloroplast.'],
+            ['nucleoid', 'The region in a prokaryote where DNA is located.'],
+            ['70S ribosome', 'The smaller ribosome found in prokaryotes and in mitochondria and chloroplasts.'],
+            ['80S ribosome', 'The larger ribosome found in the eukaryotic cytoplasm.'],
+            ['microvilli', 'Small membrane folds that increase surface area for absorption.'],
+            ['extracellular matrix (ECM)', 'The material outside animal cells that supports and connects them.'],
+            ['collagen', 'A strong protein fiber in the extracellular matrix.'],
+            ['integrin', 'A membrane protein that connects the ECM to the cytoskeleton.']
+          ],
+          [
+            ['SA:V for a Sphere', 'SA:V = 3 / r', String.raw`\\text{SA:V}_{\\text{sphere}} = \\dfrac{4\\pi r^2}{\\frac{4}{3}\\pi r^3} = \\dfrac{3}{r}`, 'r = radius of the sphere.'],
+            ['SA:V for a Cube', 'SA:V = 6 / s', String.raw`\\text{SA:V}_{\\text{cube}} = \\dfrac{6s^2}{s^3} = \\dfrac{6}{s}`, 's = side length of the cube.']
+          ],
+          [
+            { title: 'Compare Spheres', prompt: 'Sphere A has radius 1 µm and sphere B has radius 3 µm. Compare their SA:V ratios.', steps: ['Sphere A: 3 / 1 = 3:1.', 'Sphere B: 3 / 3 = 1:1.', 'The smaller sphere has three times the ratio.'], answer: 'A = 3:1; B = 1:1' },
+            { title: 'Explain Microvilli', prompt: 'Why do intestinal cells have microvilli?', steps: ['Microvilli increase membrane surface area.', 'More surface area allows faster nutrient absorption.'], answer: 'Microvilli increase SA:V for absorption.' }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'Which organelle has its own circular DNA?', c: ['A) Golgi apparatus', 'B) Mitochondrion', 'C) Lysosome', 'D) Peroxisome'], a: 'B) Mitochondrion', s: 'Mitochondria contain circular DNA.' },
+            { d: 'medium', t: 'calculation', p: 'A sphere has radius 2 µm. Find its SA:V ratio.', a: '1.5:1', s: 'SA:V = 3 / 2 = 1.5:1.' },
+            { d: 'medium', t: 'short_answer', p: 'Why do mitochondria have cristae?', a: 'Cristae increase inner membrane surface area for cellular respiration.', s: 'Folding increases area for enzymes.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how endosymbiotic theory and SA:V scaling both relate to organelle structure.', a: 'Endosymbiosis gave mitochondria and chloroplasts double membranes and their own DNA, while SA:V scaling explains why their inner membranes are folded into cristae and thylakoids to increase reaction surface area.', s: 'Connect evolutionary origin to structural folding.' },
+            { d: 'medium', t: 'short_answer', p: 'What evidence supports endosymbiotic theory?', a: 'Double membranes, circular DNA, 70S ribosomes, and binary fission.', s: 'These features resemble prokaryotes.' }
+          ],
+          ['bio-adv-sav-villi'],
+          {
+            overview: [
+              'Mitochondria and chloroplasts are semiautonomous organelles with their own DNA and ribosomes. Their double membranes and binary fission support endosymbiotic theory.',
+              'Folds such as cristae, thylakoids, and microvilli increase surface area without greatly increasing volume.',
+              'Surface-area-to-volume ratio limits cell size. Smaller cells and folded membranes maintain efficient exchange.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Only animal cells have mitochondria.', reality: 'Plant cells also have mitochondria for cellular respiration.' },
+              { myth: 'Larger cells are always more efficient.', reality: 'Larger cells have lower SA:V ratios and slower exchange.' }
+            ],
+            labOrDemo: {
+              title: 'SA:V Diffusion Model',
+              time: '30 min',
+              materials: 'Agar cubes with indicator, acid solution, knife, ruler',
+              steps: [
+                'Cut agar cubes of side 1 cm, 2 cm, and 3 cm.',
+                'Place them in acid solution for 10 minutes.',
+                'Cut each cube and measure diffusion depth.',
+                'Calculate SA:V for each cube.',
+                'Explain why the smallest cube has the highest percentage of diffusion.'
+              ],
+              takeaway: 'Smaller cubes have higher SA:V ratios and diffuse more completely.'
+            }
+          }
+        )
+      ]),
+      C('Membrane Biophysics, Osmoregulation & Water Potential', [
+        S('Membrane Fluidity, Lipid Rafts & Passive/Active Transport',
+          [
+            'Unsaturated fatty acid tails have kinks that keep membranes fluid, while cholesterol buffers fluidity across temperatures.',
+            'Lipid rafts are ordered membrane regions that concentrate signaling proteins.',
+            'Aquaporins are channel proteins that let water cross membranes rapidly.',
+            'Electrogenic pumps such as the Na+/K+ ATPase and H+ proton pump create membrane potential and electrochemical gradients.',
+            'Secondary active transport uses one gradient to move another substance, as in the sucrose-H+ cotransporter.'
+          ],
+          [
+            ['fluid mosaic model', 'The model of the membrane as a flexible bilayer with moving proteins.'],
+            ['unsaturated tail', 'A fatty acid tail with double bonds that create kinks.'],
+            ['cholesterol buffer', 'Cholesterol that stabilizes membrane fluidity across temperatures.'],
+            ['lipid raft', 'An ordered membrane region that concentrates certain proteins.'],
+            ['aquaporin', 'A channel protein that lets water cross the membrane quickly.'],
+            ['gated channel', 'A channel that opens or closes in response to a signal.'],
+            ['electrogenic pump', 'A pump that generates voltage across a membrane.'],
+            ['membrane potential', 'The voltage difference across a membrane.'],
+            ['electrochemical gradient', 'The combined effect of concentration and charge differences.'],
+            ['sodium-potassium pump', 'A pump that moves 3 Na+ out and 2 K+ in per ATP.'],
+            ['proton pump', 'A pump that moves H+ across a membrane.'],
+            ['cotransport', 'Coupled movement of two substances across a membrane.'],
+            ['receptor-mediated endocytosis', 'Uptake of specific molecules by receptor binding.'],
+            ['pinocytosis', 'Cell drinking; uptake of fluid.'],
+            ['phagocytosis', 'Cell eating; uptake of large particles.']
+          ],
+          [
+            ['Membrane Potential Energy', 'ΔG = RT ln(C2 / C1)', String.raw`\\Delta G = RT \\ln\\dfrac{C_2}{C_1}`, 'Free energy change for moving a substance between concentrations.'],
+            ['Nernst Equation', 'E = (RT / zF) ln([ion]out / [ion]in)', String.raw`E = \\dfrac{RT}{zF}\\ln\\dfrac{[\\text{ion}]_{\\text{out}}}{[\\text{ion}]_{\\text{in}}}`, 'Equilibrium potential for an ion across a membrane.']
+          ],
+          [
+            { title: 'Distinguish Transport Types', prompt: 'The sodium-glucose cotransporter moves Na+ down its gradient and glucose against its gradient. What type is this?', steps: ['Direct ATP is not used by the cotransporter.', 'It uses the Na+ gradient made by the Na+/K+ pump.'], answer: 'Secondary active transport (cotransport)' },
+            { title: 'Explain Lipid Rafts', prompt: 'Why are lipid rafts important for signaling?', steps: ['They concentrate signaling proteins in one membrane region.', 'This makes signal reception and transduction faster and more efficient.'], answer: 'They cluster signaling proteins for efficient transduction.' }
+          ],
+          [
+            { d: 'easy', t: 'multiple_choice', p: 'Which pump is electrogenic?', c: ['A) Aquaporin', 'B) Sodium-potassium pump', 'C) Channel protein', 'D) Carrier protein'], a: 'B) Sodium-potassium pump', s: 'The Na+/K+ pump generates voltage.' },
+            { d: 'medium', t: 'calculation', p: 'The Na+/K+ pump uses 1 ATP per cycle and moves 3 Na+ out. How many ATP are needed to move 15 Na+ out?', a: '5 ATP', s: '15 / 3 = 5 cycles = 5 ATP.' },
+            { d: 'medium', t: 'short_answer', p: 'How does cholesterol buffer membrane fluidity?', a: 'At low temperatures it prevents tight packing; at high temperatures it limits excessive fluidity.', s: 'Cholesterol stabilizes fluidity across temperatures.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Data Analysis: Explain how a sucrose-H+ cotransporter can move sucrose against its gradient without directly using ATP.', a: 'The proton pump uses ATP to move H+ out, creating a proton gradient; the cotransporter lets H+ flow back in and couples that energy to sucrose uptake.', s: 'Secondary active transport uses the proton gradient.' },
+            { d: 'medium', t: 'short_answer', p: 'What is a lipid raft?', a: 'An ordered membrane microdomain that concentrates signaling molecules.', s: 'Rafts cluster proteins for signaling.' }
+          ],
+          ['bio-adv-cotransport'],
+          {
+            overview: [
+              'Membrane fluidity depends on fatty acid saturation and cholesterol. Unsaturated tails create kinks, and cholesterol buffers fluidity across temperatures.',
+              'Transport can be passive or active. Channels and carriers allow facilitated diffusion, while pumps use ATP to move substances against gradients.',
+              'Electrochemical gradients store energy. The Na+/K+ pump and proton pump create membrane potential, and cotransport uses those gradients to move other molecules.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Cholesterol only makes membranes rigid.', reality: 'Cholesterol buffers fluidity, increasing it when cold and decreasing it when hot.' },
+              { myth: 'Active transport always moves substances out of the cell.', reality: 'Active transport can move substances in or out, depending on the pump.' }
+            ],
+            labOrDemo: {
+              title: 'Osmosis and Membrane Transport Model',
+              time: '35 min',
+              materials: 'Dialysis tubing, starch solution, iodine, beakers, salt solutions',
+              steps: [
+                'Fill dialysis tubing with starch solution and place it in iodine.',
+                'Observe color change inside the tubing.',
+                'Repeat with salt solutions of different concentrations.',
+                'Explain selective permeability and osmosis.',
+                'Discuss how aquaporins speed water movement.'
+              ],
+              takeaway: 'Membranes are selectively permeable and water moves down its water potential gradient.'
+            }
+          }
+        ),
+        S('Water Potential (Ψ) Quantitative Analysis',
+          [
+            'Water potential (Ψ) predicts the direction of water movement: water moves from higher (less negative) to lower (more negative) Ψ.',
+            'Total water potential is the sum of solute potential (Ψs) and pressure potential (Ψp): Ψ = Ψs + Ψp.',
+            'Solute potential is Ψs = -iCRT, where i is the ionization constant, C is molarity, R = 0.0831 L·bar/(mol·K), and T is temperature in kelvin.',
             'Pure water at standard pressure has Ψ = 0, and adding solutes makes Ψs negative.',
-            'Turgor pressure in plant cells is a positive pressure potential that pushes water potential up.'
+            'Turgor pressure in plant cells is a positive Ψp; in hypertonic solutions cells lose water and may plasmolyze.'
           ],
           [
-            ['Water potential', 'The combined effect of solute concentration and pressure on the movement of water.'],
-            ['Solute potential', 'The part of water potential caused by dissolved particles; always zero or negative.'],
-            ['Pressure potential', 'The part of water potential caused by physical pressure on a solution.'],
-            ['Turgor pressure', 'The outward pressure of the central vacuole against the plant cell wall.'],
-            ['Plasmolysis', 'The shrinking of the cytoplasm away from the cell wall when a plant cell loses water.']
+            ['water potential (Ψ)', 'The potential energy of water per unit volume that drives its movement.'],
+            ['solute potential (Ψs)', 'The component of water potential caused by dissolved particles; always zero or negative.'],
+            ['pressure potential (Ψp)', 'The component of water potential caused by physical pressure.'],
+            ['ionization constant (i)', 'The number of particles a solute produces in solution.'],
+            ['osmotic pressure', 'The pressure needed to stop osmosis.'],
+            ['turgid', 'Firm because of high turgor pressure.'],
+            ['flaccid', 'Limp because of low turgor pressure.'],
+            ['plasmolysis', 'Shrinking of the cytoplasm away from the cell wall.'],
+            ['crenation', 'Shrinking of an animal cell in a hypertonic solution.'],
+            ['hemolysis', 'Bursting of an animal cell in a hypotonic solution.'],
+            ['contractile vacuole', 'An organelle that pumps out excess water.'],
+            ['osmoregulation', 'Control of water and solute balance.']
           ],
           [
-            ['Water Potential', 'Ψ = Ψs + Ψp', String.raw`\Psi = \Psi_s + \Psi_p`, 'Ψ = water potential, Ψs = solute potential, Ψp = pressure potential.'],
-            ['Solute Potential', 'Ψs = −iCRT', String.raw`\Psi_s = -iCRT`, 'i = ionization constant, C = molarity, R = pressure constant, T = temperature in kelvin.'],
-            ['Pressure Constant', 'R = 0.0831 L·bar/(mol·K)', String.raw`R = 0.0831\,\text{L}\cdot\text{bar}/(\text{mol}\cdot\text{K})`, 'Used when solute concentration is in mol/L and temperature is in kelvin.']
+            ['Water Potential', 'Ψ = Ψs + Ψp', String.raw`\\Psi = \\Psi_s + \\Psi_p`, 'Ψ = water potential, Ψs = solute potential, Ψp = pressure potential.'],
+            ['Solute Potential', 'Ψs = -iCRT', String.raw`\\Psi_s = -iCRT`, 'i = ionization constant, C = molarity, R = 0.0831 L·bar/(mol·K), T = kelvin.']
           ],
           [
-            { title: 'Calculate Solute Potential', prompt: 'A 0.2 M solution of a non-ionizing sugar is at 27 °C (300 K). Calculate Ψs. (Use i = 1, R = 0.0831 L·bar/mol·K)', steps: ['Write Ψs = −iCRT.', 'Ψs = −(1)(0.2)(0.0831)(300) = −4.986 bar.'], answer: 'Ψs ≈ −4.99 bar' },
-            { title: 'Predict Water Movement Between Cells', prompt: 'Cell A has Ψ = −2.0 bar and Cell B has Ψ = −5.0 bar. Which way does water move?', steps: ['Water moves from higher (less negative) to lower (more negative) water potential.', '−2.0 bar is higher than −5.0 bar, so water moves from Cell A to Cell B.'], answer: 'From Cell A to Cell B' }
+            { title: 'Calculate Solute Potential', prompt: 'A 0.2 M sugar solution is at 300 K. Calculate Ψs (i = 1).', steps: ['Ψs = -iCRT.', 'Ψs = -(1)(0.2)(0.0831)(300) = -4.986 bar.'], answer: 'Ψs ≈ -4.99 bar' },
+            { title: 'Predict Water Movement', prompt: 'Cell A has Ψ = -2.0 bar and Cell B has Ψ = -5.0 bar. Which way does water move?', steps: ['Water moves from higher to lower water potential.', '-2.0 bar is higher than -5.0 bar.'], answer: 'From Cell A to Cell B' }
           ],
           [
-            { d: 'easy', t: 'multiple_choice', p: 'Water moves from a region of ____ water potential to a region of ____ water potential.', c: ['A) lower; higher', 'B) higher; lower', 'C) zero; zero', 'D) negative; positive'], a: 'B) higher; lower', s: 'Water moves down the water potential gradient.' },
-            { d: 'medium', t: 'calculation', p: 'A cell has Ψs = −6.0 bar and Ψp = 2.0 bar. Calculate its water potential Ψ.', a: 'Ψ = −4.0 bar', s: 'Ψ = Ψs + Ψp = −6.0 + 2.0 = −4.0 bar.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Data Analysis: A student places potato cylinders in 0.0, 0.2, 0.4, 0.6, and 0.8 M sucrose solutions for 30 minutes and measures mass change. Explain how to determine the solution concentration equal to the potato cells’ water potential and describe what happens at that point.', a: 'Plot percent mass change vs. sucrose concentration; the x-intercept where mass change is 0% is the isotonic concentration, where net water movement is zero and Ψ inside cells equals Ψ of the solution; at higher concentrations cells lose water and shrink; at lower concentrations they gain water and become turgid.', s: 'The isotonic point (zero mass change) equals the potato water potential; graph the data and interpolate.' },
-            { d: 'medium', t: 'short_answer', p: 'Why do plant cells not burst in pure water?', a: 'The cell wall resists expansion and creates turgor pressure that stops further water entry.', s: 'Turgor pressure balances the osmotic gain of water.' }
-          ]
-        )
-      ]),
-      C('Macromolecules & Enzyme Kinetics', [
-        S('Macromolecule Structure & Function',
-          [
-            'Carbohydrates are built from monosaccharides joined by glycosidic bonds and function in energy storage and structure.',
-            'Lipids are mostly hydrocarbon chains; saturated fats have no double bonds, while unsaturated fats have C=C double bonds that create kinks.',
-            'Proteins are polymers of amino acids joined by peptide bonds; their shape is stabilized by hydrogen bonds, ionic interactions, hydrophobic effects, and disulfide bridges.',
-            'Nucleic acids are polymers of nucleotides held together by phosphodiester bonds.'
+            { d: 'easy', t: 'multiple_choice', p: 'Water moves from ____ water potential to ____ water potential.', c: ['A) lower; higher', 'B) higher; lower', 'C) zero; zero', 'D) negative; positive'], a: 'B) higher; lower', s: 'Water moves down the water potential gradient.' },
+            { d: 'medium', t: 'calculation', p: 'A cell has Ψs = -6.0 bar and Ψp = 2.0 bar. Find Ψ.', a: '-4.0 bar', s: 'Ψ = -6.0 + 2.0 = -4.0 bar.' },
+            { d: 'medium', t: 'short_answer', p: 'Why do plant cells not burst in pure water?', a: 'The cell wall resists expansion and creates turgor pressure that stops further water entry.', s: 'Turgor pressure balances water entry.' },
+            { d: 'hard', t: 'frq', p: 'FRQ — Experimental Design: A student places potato cylinders in sucrose solutions and measures mass change. Explain how to determine the tissue water potential.', a: 'Plot percent mass change vs. solution water potential; the zero mass change point is where tissue and solution water potentials are equal; read that value as the tissue water potential.', s: 'The x-intercept represents equal water potential.' },
+            { d: 'medium', t: 'short_answer', p: 'What happens to a plant cell in a hypertonic solution?', a: 'Water leaves the cell, turgor pressure falls, and the cell may plasmolyze.', s: 'Hypertonic solutions draw water out.' }
           ],
-          [
-            ['Glycosidic bond', 'The covalent bond joining two monosaccharides in a carbohydrate.'],
-            ['Saturated fatty acid', 'A fatty acid with only single bonds between carbons, making it straight and solid at room temperature.'],
-            ['Disulfide bridge', 'A strong covalent bond between cysteine side chains that stabilizes protein shape.'],
-            ['Phosphodiester bond', 'The covalent bond linking nucleotides in a nucleic acid strand.'],
-            ['Denaturation', 'The loss of a protein’s shape and function due to heat or pH change.']
-          ],
-          [
-            ['Dehydration Synthesis', 'monomer − H₂O → polymer', String.raw`\text{monomer} - \text{H}_2\text{O} \rightarrow \text{polymer}`, 'Joining monomers removes water; hydrolysis adds water to break bonds.'],
-            ['Protein Levels', 'primary → secondary → tertiary → quaternary', String.raw`1^\circ \rightarrow 2^\circ \rightarrow 3^\circ \rightarrow 4^\circ`, 'Protein structure builds from amino acid sequence to multi-subunit complexes.'],
-            ['Peptide Bonds', 'bonds = amino acids − chains', String.raw`\text{bonds} = n - \text{chains}`, 'A linear chain of n amino acids has n − 1 peptide bonds.']
-          ],
-          [
-            { title: 'Explain Protein Denaturation', prompt: 'Why does boiling an egg turn egg white firm and opaque?', steps: ['Egg white proteins are normally folded in a clear, soluble shape.', 'Heat breaks weak bonds that hold the folded shape, so proteins unfold and clump together, scattering light.'], answer: 'Heat denatures the proteins, causing them to unfold and clump.' },
-            { title: 'Calculate Peptide Bonds in a Dimer', prompt: 'A protein has 2 polypeptides, each with 40 amino acids. How many peptide bonds are in the whole protein?', steps: ['Each chain has 40 − 1 = 39 peptide bonds.', 'Two chains: 2 × 39 = 78 peptide bonds.'], answer: '78 peptide bonds' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'Which bond joins amino acids in a protein?', c: ['A) Glycosidic bond', 'B) Peptide bond', 'C) Hydrogen bond', 'D) Ionic bond'], a: 'B) Peptide bond', s: 'Peptide bonds link amino acids in proteins.' },
-            { d: 'medium', t: 'calculation', p: 'A single polypeptide has 250 amino acids. How many peptide bonds does it contain?', a: '249 peptide bonds', s: '250 − 1 = 249.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Conceptual Analysis: Explain how the sequence of amino acids in a protein ultimately determines its three-dimensional shape and function.', a: 'The primary sequence places R groups with different properties along the chain; hydrogen bonds form secondary structures, R-group interactions drive folding into tertiary shape, and subunits assemble into quaternary structure; the final shape creates active sites or binding sites that determine function.', s: 'Trace sequence → R-group interactions → folding levels → shape → function.' },
-            { d: 'medium', t: 'short_answer', p: 'Why do unsaturated fats stay liquid at room temperature?', a: 'Double bonds create kinks that keep the fatty acid chains from packing tightly together.', s: 'Kinks prevent tight packing, lowering the melting point.' }
-          ]
-        ),
-        S('Enzyme Kinetics & Regulation',
-          [
-            'Enzymes speed reactions by lowering activation energy and stabilizing the transition state.',
-            'The Michaelis-Menten constant (Km) is the substrate concentration at which reaction rate is half of Vmax.',
-            'Vmax is reached when all enzyme active sites are saturated with substrate.',
-            'Competitive inhibitors raise Km, while noncompetitive inhibitors lower Vmax; allosteric regulation changes enzyme shape at a site away from the active site.'
-          ],
-          [
-            ['Vmax', 'The maximum reaction rate when all enzyme active sites are occupied.'],
-            ['Km', 'The substrate concentration at half of Vmax; a lower Km means higher affinity.'],
-            ['Competitive inhibitor', 'A molecule that competes with the substrate for the active site.'],
-            ['Allosteric site', 'A regulatory site on an enzyme separate from the active site.'],
-            ['Feedback inhibition', 'A product of a pathway inhibits an earlier enzyme in the same pathway.']
-          ],
-          [
-            ['Michaelis-Menten', 'v = Vmax[S] ÷ (Km + [S])', String.raw`v = \dfrac{V_{\max}[S]}{K_m + [S]}`, 'v = reaction rate, [S] = substrate concentration.'],
-            ['Lineweaver-Burk', '1/v = (Km/Vmax)(1/[S]) + 1/Vmax', String.raw`\dfrac{1}{v} = \dfrac{K_m}{V_{\max}}\dfrac{1}{[S]} + \dfrac{1}{V_{\max}}`, 'A double-reciprocal line used to find Km and Vmax.'],
-            ['Turnover Number', 'kcat = Vmax ÷ [E]total', String.raw`k_{\text{cat}} = \dfrac{V_{\max}}{[E]_{\text{total}}}`, 'The number of substrate molecules converted per enzyme active site per unit time.']
-          ],
-          [
-            { title: 'Find Km From Half-Maximal Rate', prompt: 'An enzyme has Vmax = 100 µmol/min. At what substrate concentration does the rate reach 50 µmol/min?', steps: ['The rate is half of Vmax when [S] = Km.', 'So the substrate concentration must equal Km.'], answer: 'At [S] = Km' },
-            { title: 'Distinguish Inhibitor Types', prompt: 'Adding a competitive inhibitor doubles Km but leaves Vmax unchanged. Explain why.', steps: ['The inhibitor binds the active site reversibly and can be outcompeted by higher substrate concentrations.', 'At saturating substrate the enzyme still reaches the same Vmax, but more substrate is needed to get half-maximal rate, so Km rises.'], answer: 'The inhibitor competes for active sites, so Km rises, but high substrate restores Vmax.' }
-          ],
-          [
-            { d: 'easy', t: 'multiple_choice', p: 'What does a low Km value indicate about an enzyme?', c: ['A) Low affinity for substrate', 'B) High affinity for substrate', 'C) No activity', 'D) Denaturation'], a: 'B) High affinity for substrate', s: 'A small Km means the enzyme reaches half-maximal rate at low substrate concentration.' },
-            { d: 'medium', t: 'calculation', p: 'An enzyme has Vmax = 60 µmol/min and Km = 2 mM. Calculate v at [S] = 4 mM.', a: '40 µmol/min', s: 'v = 60 × 4 ÷ (2 + 4) = 240 ÷ 6 = 40 µmol/min.' },
-            { d: 'hard', t: 'frq', p: 'FRQ — Data Analysis: Explain how a graph of reaction rate vs. substrate concentration changes when a noncompetitive inhibitor is added.', a: 'The curve still rises toward saturation but levels off at a lower Vmax because fewer active enzymes are available; Km may stay the same because substrate binding affinity of remaining active enzymes is unchanged; the maximum rate cannot be restored by adding more substrate.', s: 'Noncompetitive inhibitor lowers Vmax but does not raise Km; label both curves and explain.' },
-            { d: 'medium', t: 'short_answer', p: 'Why is feedback inhibition useful in metabolic pathways?', a: 'When enough product builds up, it shuts down its own production, saving energy and preventing waste.', s: 'Feedback inhibition balances supply with demand.' }
-          ]
+          ['bio-adv-water-pot-calc'],
+          {
+            overview: [
+              'Water potential combines solute and pressure effects to predict osmosis. Water moves from higher (less negative) to lower (more negative) Ψ.',
+              'Solute potential is always zero or negative and is calculated with Ψs = -iCRT. Pressure potential is positive in turgid plant cells.',
+              'These calculations explain turgor, plasmolysis, and osmoregulation in plants and animals.'
+            ],
+            commonMisconceptions: [
+              { myth: 'Water moves toward higher solute concentration because solutes attract water.', reality: 'Water moves toward lower water potential, which is usually more negative due to solutes.' },
+              { myth: 'Pure water has a negative water potential.', reality: 'Pure water at standard pressure has Ψ = 0.' }
+            ],
+            labOrDemo: {
+              title: 'Potato Water Potential Lab',
+              time: '45 min',
+              materials: 'Potato cylinders, sucrose solutions, balance, timer, graph paper',
+              steps: [
+                'Weigh potato cylinders and place them in sucrose solutions.',
+                'Incubate for 30 minutes and reweigh.',
+                'Calculate percent mass change for each solution.',
+                'Graph mass change vs. solution water potential.',
+                'Find the water potential where mass change is zero.'
+              ],
+              takeaway: 'The zero mass change point equals the tissue water potential.'
+            }
+          }
         )
       ])
     ]
