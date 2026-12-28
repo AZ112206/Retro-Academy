@@ -4776,7 +4776,8 @@
                   "title": "Order Replication Enzymes",
                   "prompt": "List the main enzymes in order at the replication fork.",
                   "steps": [
-                    "Helicase unwinds, primase primes, Pol III extends, Pol I replaces primers, ligase joins."
+                    "Helicase unwinds the DNA.",
+                    "Primase primes, Pol III extends, Pol I replaces primers, and ligase joins."
                   ],
                   "answer": "Helicase, primase, Pol III, Pol I, ligase"
                 },

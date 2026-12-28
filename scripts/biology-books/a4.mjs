@@ -41,7 +41,7 @@ export const unitsPart4 = [
             ['Replication Outcome', '2n -> 2 DNA molecules', String.raw`2n \\rightarrow 2\\,\\text{DNA molecules}`, 'Each molecule is semi-conservative.']
           ],
           [
-            { title: 'Order Replication Enzymes', prompt: 'List the main enzymes in order at the replication fork.', steps: ['Helicase unwinds, primase primes, Pol III extends, Pol I replaces primers, ligase joins.'], answer: 'Helicase, primase, Pol III, Pol I, ligase' },
+            { title: 'Order Replication Enzymes', prompt: 'List the main enzymes in order at the replication fork.', steps: ['Helicase unwinds the DNA.', 'Primase primes, Pol III extends, Pol I replaces primers, and ligase joins.'], answer: 'Helicase, primase, Pol III, Pol I, ligase' },
             { title: 'Explain Telomerase', prompt: 'Why is telomerase important in stem cells?', steps: ['It extends telomeres.', 'This delays senescence and supports continued division.'], answer: 'It maintains telomere length.' }
           ],
           [
