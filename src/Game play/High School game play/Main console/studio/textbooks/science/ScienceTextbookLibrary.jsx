@@ -142,7 +142,7 @@ export default function ScienceTextbookLibrary({
         </button>
         <div style={styles.brandBlock}>
           <span style={styles.brandTitle}>SCIENCE TEXTBOOK LIBRARY</span>
-          <span style={styles.brandSub}>9 BOOKS · PHYSICS · CHEMISTRY · BIOLOGY</span>
+          <span style={styles.brandSub}>9 BOOKS · BIOLOGY · CHEMISTRY · PHYSICS</span>
         </div>
         <span style={styles.topHint}>
           {activePeriod ? `COURSE LINK · PERIOD ${activePeriod}` : 'COURSE LINK · NO ACTIVE PERIOD'}
@@ -221,7 +221,7 @@ export default function ScienceTextbookLibrary({
                     OPEN TEXTBOOK
                   </button>
                   <button type="button" style={styles.buildBtn} onClick={() => openAssessment(course)}>
-                    ⚡ BUILD TEST / QUIZ
+                    ⚡ BUILD ASSIGNMENT
                   </button>
                 </div>
               </div>

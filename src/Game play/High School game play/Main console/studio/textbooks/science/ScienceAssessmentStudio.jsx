@@ -45,16 +45,18 @@ import {
 // Constants
 // ---------------------------------------------------------------------------
 
-const SECTION_IDS = ['mcq', 'short_answer', 'true_false', 'matching', 'fill_in_blank', 'passage_quote_id', 'essay_prompt'];
+const SECTION_IDS = ['mcq', 'true_false', 'matching', 'fill_in_blank', 'calculation', 'diagram_id', 'short_answer', 'frq', 'lab_analysis'];
 
 const SECTION_META = {
   mcq: { label: 'MCQ (MULTIPLE CHOICE)', title: 'MULTIPLE CHOICE', cap: 50 },
-  short_answer: { label: 'SHORT ANSWER', title: 'SHORT ANSWER', cap: 20 },
   true_false: { label: 'TRUE / FALSE', title: 'TRUE / FALSE', cap: 20 },
   matching: { label: 'MATCHING', title: 'MATCHING', cap: 20 },
   fill_in_blank: { label: 'FILL-IN-THE-BLANK', title: 'FILL-IN-THE-BLANK', cap: 20 },
-  passage_quote_id: { label: 'PASSAGE / QUOTE ID', title: 'PASSAGE / QUOTE IDENTIFICATION', cap: 20 },
-  essay_prompt: { label: 'ESSAY PROMPT', title: 'ESSAY', cap: 20 }
+  calculation: { label: 'CALCULATION', title: 'CALCULATION', cap: 20 },
+  diagram_id: { label: 'DIAGRAM IDENTIFICATION', title: 'DIAGRAM IDENTIFICATION', cap: 20 },
+  short_answer: { label: 'SHORT ANSWER', title: 'SHORT ANSWER', cap: 20 },
+  frq: { label: 'FREE RESPONSE (FRQ)', title: 'FREE RESPONSE', cap: 10 },
+  lab_analysis: { label: 'LAB ANALYSIS', title: 'LAB ANALYSIS', cap: 10 }
 };
 
 const MAX_ITEMS = 60;
@@ -63,20 +65,97 @@ const MAX_POINTS_EACH = 10;
 const EMPTY_FORMAT_ROWS = [];
 
 const DEFAULT_TYPES = {
-  mcq: true, short_answer: false, true_false: false, matching: false,
-  fill_in_blank: false, passage_quote_id: false, essay_prompt: false
+  mcq: true, true_false: false, matching: false, fill_in_blank: false,
+  calculation: false, diagram_id: false, short_answer: false, frq: false, lab_analysis: false
 };
 const DEFAULT_COUNTS = {
-  mcq: 5, short_answer: 3, true_false: 5, matching: 5,
-  fill_in_blank: 5, passage_quote_id: 3, essay_prompt: 1
+  mcq: 5, true_false: 5, matching: 5, fill_in_blank: 5,
+  calculation: 3, diagram_id: 3, short_answer: 3, frq: 1, lab_analysis: 1
 };
 const DEFAULT_POINTS = {
-  mcq: 2, short_answer: 5, true_false: 1, matching: 2,
-  fill_in_blank: 2, passage_quote_id: 3, essay_prompt: 10
+  mcq: 2, true_false: 1, matching: 2, fill_in_blank: 2,
+  calculation: 3, diagram_id: 3, short_answer: 5, frq: 10, lab_analysis: 10
 };
 
 const SHORT_ANSWER_LINES = { compact: 2, standard: 3, extended: 5 };
+const romanNumeral = (n) => {
+  const map = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+  return map[n - 1] || String(n);
+};
 const ESSAY_LINES = 8;
+
+// Textbook sections may repeat a formula that was already taught in an earlier
+// section. Keep all of those in the textbook, but show each formula only once
+// on the formula sheet.
+function normalizeFormulaPart(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\dfrac|\\tfrac/g, '\\frac')
+    .replace(/\\[,;!: ]/g, '')
+    .replace(/\\text/g, '')
+    .replace(/\s+/g, '')
+    .replace(/[–—−]/g, '-')
+    .replace(/[×·⋅*]/g, '')
+    .replace(/÷/g, '/')
+    .replace(/₀/g, '0')
+    .replace(/₁/g, '1')
+    .replace(/₂/g, '2')
+    .replace(/²/g, '^2')
+    .replace(/³/g, '^3')
+    .replace(/[{}]/g, '')
+    .replace(/\\/g, '')
+    .trim();
+}
+
+function formulaKeyList(formula) {
+  if (!formula) return [];
+  const keys = [];
+  const equation = normalizeFormulaPart(formula.equation);
+  const latex = normalizeFormulaPart(formula.latex);
+  if (equation) keys.push(`eq:${equation}`);
+  if (latex) keys.push(`lx:${latex}`);
+  if (!keys.length) {
+    const fallback = formula.id || formula.name || '';
+    if (fallback) keys.push(`id:${String(fallback).toLowerCase()}`);
+  }
+  return keys;
+}
+
+function createFormulaSheetDeduper() {
+  const seenParts = new Set();
+  const canonicalByPart = new Map();
+  const aliases = new Map();
+  return {
+    accept(formula) {
+      const parts = formulaKeyList(formula);
+      if (!parts.length) return { key: '', duplicate: true };
+      const canonical = parts.map((part) => canonicalByPart.get(part)).find(Boolean) || parts[0];
+      parts.forEach((part) => {
+        if (!canonicalByPart.has(part)) canonicalByPart.set(part, canonical);
+      });
+      [formula?.id, formula?.name, formula?.equation, formula?.latex].forEach((alias) => {
+        if (alias && !aliases.has(alias)) aliases.set(alias, canonical);
+      });
+      if (parts.some((part) => seenParts.has(part))) return { key: canonical, duplicate: true };
+      parts.forEach((part) => seenParts.add(part));
+      return { key: canonical, duplicate: false };
+    },
+    aliases
+  };
+}
+
+function remapSavedFormulaIds(savedIds, course) {
+  const deduper = createFormulaSheetDeduper();
+  (course?.textbook?.units || []).forEach((unit) => {
+    (unit.chapters || []).forEach((chapter) => {
+      (chapter.sections || []).forEach((section) => {
+        (section.formulas || []).forEach((formula) => deduper.accept(formula));
+      });
+    });
+  });
+  return savedIds.map((id) => deduper.aliases.get(id) || id);
+}
 
 
 const TIER_KEYS = ['standard', 'honors', 'advanced'];
@@ -190,8 +269,9 @@ function fitCounts(order, types, counts, pointsEach) {
       out[id] = 0;
       return;
     }
+    const sid = sectionIdOnly(id);
     const pts = pointsEach[id] || 1;
-    let n = clamp(toInt(counts[id], 0), 0, SECTION_META[id].cap);
+    let n = clamp(toInt(counts[id], 0), 0, SECTION_META[sid]?.cap || 20);
     n = Math.min(n, MAX_ITEMS - items, Math.floor((MAX_POINTS - points) / pts));
     n = Math.max(0, n);
     out[id] = n;
@@ -403,15 +483,18 @@ const SECTION_INSTRUCTIONS = {
   true_false: () => 'Circle TRUE or FALSE for each statement.',
   matching: () => 'Write the letter of the correct definition on the line next to each term.',
   fill_in_blank: (opts) => (opts.wordBank ? 'Complete each sentence using a word from the word bank.' : 'Complete each sentence with the correct word.'),
-  passage_quote_id: (opts) => (opts.openBook ? 'Read each passage. You may use your book.' : 'Read each passage and answer from memory.'),
-  essay_prompt: () => 'Write a well-organized response. Use evidence from the text.'
+  calculation: () => 'Show all work. Include units in your final answer.',
+  diagram_id: () => 'Identify the labeled parts of the diagram.',
+  short_answer: () => 'Answer each question in complete sentences on the lines provided.',
+  frq: () => 'Write a well-organized response. Show reasoning and use evidence from the text.',
+  lab_analysis: () => 'Analyze the data and answer the questions that follow.'
 };
 
 // ---------------------------------------------------------------------------
 // Section list model (types + formats in one ordered list)
 // ---------------------------------------------------------------------------
 
-function sectionIdOnly(id) { return id; }
+function sectionIdOnly(id) { return String(id || '').split('#')[0]; }
 const fmtId = (id) => id;
 
 // Build the full ordered section list: types (honoring DEFAULT_TYPES/DEFAULT_COUNTS/DEFAULT_POINTS)
@@ -420,7 +503,7 @@ function buildSectionList(saved = null) {
   const list = [];
   const byId = {};
   const apply = (id, enabled, count, pts) => {
-    const row = { id, enabled: Boolean(enabled), count: Math.max(0, toInt(count, 0)), pts: clamp(toInt(pts, 1), 1, MAX_POINTS_EACH) };
+    const row = { id, type: sectionIdOnly(id), enabled: Boolean(enabled), count: Math.max(0, toInt(count, 0)), pts: clamp(toInt(pts, 1), 1, MAX_POINTS_EACH) };
     list.push(row);
     byId[id] = row;
   };
@@ -451,6 +534,7 @@ function buildSectionList(saved = null) {
 // ---------------------------------------------------------------------------
 
 function emptyItemEdit(sectionId, item) {
+  sectionId = sectionIdOnly(sectionId);
   const base = {
     prompt: item.prompt ?? '',
     answer: item.answer ?? ''
@@ -496,6 +580,7 @@ function applyItemEdit(baseItem, sectionId, edit) {
 // ---------------------------------------------------------------------------
 
 function itemCost(sectionId, item, opts) {
+  sectionId = sectionIdOnly(sectionId);
   const keyExtra = opts.teacherKey && sectionId !== 'matching' ? 1 : 0;
   switch (sectionId) {
     case 'mcq': return 1.4 + (item.options?.length || 4) * 0.9 + keyExtra;
@@ -503,8 +588,11 @@ function itemCost(sectionId, item, opts) {
     case 'true_false': return 2.2 + keyExtra;
     case 'matching': return 1.2 + Math.ceil(String(item.definition || '').length / 40) * 0.6;
     case 'fill_in_blank': return 2 + keyExtra;
-    case 'passage_quote_id': return 2.4 + Math.ceil(String(item.quote || '').length / 70) * 0.9 + 2.2 + keyExtra;
-    case 'essay_prompt': return 2 + ESSAY_LINES * 1.1 + keyExtra;
+    case 'calculation': return 2.2 + keyExtra;
+    case 'diagram_id': return 2.4 + keyExtra;
+    case 'short_answer': return 1.4 + opts.saLines * 1.1 + keyExtra;
+    case 'frq': return 2 + (opts.saLines || 3) * 1.1 + keyExtra;
+    case 'lab_analysis': return 2.2 + keyExtra;
     // Question formats
     case 'multipleChoice': return 1.4 + (item.options?.length || 4) * 0.9 + keyExtra;
     case 'fillBlank': return 2 + keyExtra;
@@ -521,7 +609,7 @@ function itemCost(sectionId, item, opts) {
 // page; overflow moves to the next page). Each question item stays whole;
 // section headers ride with their first question; long sections continue on
 // subsequent pages. Scrap pages are appended at the end.
-function buildAssessmentPages({ sections, stackSections = true, wordBankTerms, scrapPaper, extraBlankPages, teacherKey, showScore, saLines, seed }) {
+function buildAssessmentPages({ sections, stackSections = true, wordBankTerms, scrapPaper, extraBlankPages, teacherKey, showScore, saLines, seed, formulaSheet = false, formulaSheetPlacement = 'first_page', formulaSheetBoxed = true, checkedFormulas = [] }) {
   const pages = [];
   const opts = { teacherKey, saLines };
   let current = null;
@@ -559,6 +647,43 @@ function buildAssessmentPages({ sections, stackSections = true, wordBankTerms, s
     if (wordBankTerms.length) {
       current.wordBankTerms = wordBankTerms;
       current.used += WORD_BANK_UNITS;
+    }
+    if (formulaSheet && formulaSheetPlacement === 'first_page' && checkedFormulas.length) {
+      const perItem = 1.5;
+      const titleUnits = 1.2;
+      let used = current.used + titleUnits;
+      const chunk = [];
+      for (const f of checkedFormulas) {
+        if (used + perItem > current.cap && chunk.length) break;
+        chunk.push(f);
+        used += perItem;
+      }
+      if (chunk.length) {
+        current.formulaSheetTerms = chunk;
+        current.formulaSheetBoxed = formulaSheetBoxed;
+      }
+      const rest = checkedFormulas.slice(chunk.length);
+      let remaining = rest;
+      while (remaining.length) {
+        newPage();
+        current.kind = 'formula';
+        const pageCap = PAGE_UNITS;
+        let pageUsed = titleUnits;
+        const pageChunk = [];
+        for (const f of remaining) {
+          if (pageUsed + perItem > pageCap && pageChunk.length) break;
+          pageChunk.push(f);
+          pageUsed += perItem;
+        }
+        if (!pageChunk.length && remaining.length) {
+          pageChunk.push(remaining[0]);
+          remaining = remaining.slice(1);
+        } else {
+          remaining = remaining.slice(pageChunk.length);
+        }
+        current.formulaSheetTerms = pageChunk;
+        current.formulaSheetBoxed = formulaSheetBoxed;
+      }
     }
 
     sections.forEach((section) => {
@@ -602,6 +727,31 @@ function buildAssessmentPages({ sections, stackSections = true, wordBankTerms, s
     });
   });
 
+  if (formulaSheet && formulaSheetPlacement === 'last_page' && checkedFormulas.length) {
+    const perItem = 1.5;
+    const titleUnits = 1.2;
+    let remaining = [...checkedFormulas];
+    while (remaining.length) {
+      newPage();
+      current.kind = 'formula';
+      const pageCap = PAGE_UNITS;
+      let pageUsed = titleUnits;
+      const pageChunk = [];
+      for (const f of remaining) {
+        if (pageUsed + perItem > pageCap && pageChunk.length) break;
+        pageChunk.push(f);
+        pageUsed += perItem;
+      }
+      if (!pageChunk.length && remaining.length) {
+        pageChunk.push(remaining[0]);
+        remaining = remaining.slice(1);
+      } else {
+        remaining = remaining.slice(pageChunk.length);
+      }
+      current.formulaSheetTerms = pageChunk;
+      current.formulaSheetBoxed = formulaSheetBoxed;
+    }
+  }
   if (scrapPaper) {
     const scrapCount = 1 + clampExtraBlankPages(extraBlankPages);
     for (let i = 0; i < scrapCount; i += 1) pages.push({ kind: 'scrap', blocks: [] });
@@ -655,11 +805,34 @@ export default function ScienceAssessmentStudio({
   const [cwHwMode, setCwHwMode] = useState('cw');
   const [scope, setScope] = useState('current');
   const [checkedSections, setCheckedSections] = useState(initialCheckedSections);
+  const [checkedFormulaIds, setCheckedFormulaIds] = useState(() => {
+    const ids = new Set();
+    if (!safeSections.length) return ids;
+    const deduper = createFormulaSheetDeduper();
+    (course?.textbook?.units || []).forEach((unit) => {
+      (unit.chapters || []).forEach((chapter) => {
+        (chapter.sections || []).forEach((section) => {
+          (section.formulas || []).forEach((f) => {
+            const { key, duplicate } = deduper.accept(f);
+            if (key && !duplicate) ids.add(key);
+          });
+        });
+      });
+    });
+    return ids;
+  });
   const [rigor, setRigor] = useState('balanced');
-  const [track, setTrack] = useState('standard');
-  const [tierMix, setTierMix] = useState({ standard: 100, honors: 0, advanced: 0 });
+  const initialTrack = initialCourse?.textbook?.track || 'standard';
+  const initialTierMix = initialTrack === 'honors'
+    ? { standard: 0, honors: 100, advanced: 0 }
+    : initialTrack === 'advanced'
+      ? { standard: 0, honors: 0, advanced: 100 }
+      : { standard: 100, honors: 0, advanced: 0 };
+  const [track, setTrack] = useState(initialTrack);
+  const [tierMix, setTierMix] = useState(initialTierMix);
   const [agentItems, setAgentItems] = useState({});
   const [agentStatus, setAgentStatus] = useState(null);
+  const [sourceStatus, setSourceStatus] = useState(null);
   const [generating, setGenerating] = useState(false);
   const [genProgress, setGenProgress] = useState(0);
 
@@ -670,6 +843,56 @@ export default function ScienceAssessmentStudio({
     if (track === 'advanced' && (tierMix.standard + tierMix.honors) > 0) return 'Lower-tier questions dialed into an Advanced class — grade-inflation risk.';
     return null;
   }, [track, tierMix]);
+  const normalizeSubMix = (next, changedKey = null) => {
+    const keys = ['concept', 'vocab', 'calculation', 'misconception'];
+    const clean = {};
+    keys.forEach((k) => { clean[k] = clamp(Math.round(Number(next?.[k]) || 0), 0, 100); });
+    if (changedKey) {
+      const others = keys.filter((k) => k !== changedKey);
+      const remaining = 100 - clean[changedKey];
+      const otherSum = others.reduce((s, k) => s + clean[k], 0);
+      if (otherSum <= 0) {
+        const base = Math.floor(remaining / others.length);
+        others.forEach((k, i) => { clean[k] = base + (i === 0 ? remaining - base * others.length : 0); });
+      } else {
+        let assigned = 0;
+        others.forEach((k, i) => {
+          if (i === others.length - 1) clean[k] = remaining - assigned;
+          else {
+            const share = Math.round((clean[k] / otherSum) * remaining);
+            clean[k] = share;
+            assigned += share;
+          }
+        });
+      }
+    }
+    return clean;
+  };
+  const normalizeCalcMix = (next, changedKey = null) => {
+    const keys = ['onestep', 'multistep', 'wordproblem'];
+    const clean = {};
+    keys.forEach((k) => { clean[k] = clamp(Math.round(Number(next?.[k]) || 0), 0, 100); });
+    if (changedKey) {
+      const others = keys.filter((k) => k !== changedKey);
+      const remaining = 100 - clean[changedKey];
+      const otherSum = others.reduce((s, k) => s + clean[k], 0);
+      if (otherSum <= 0) {
+        const base = Math.floor(remaining / others.length);
+        others.forEach((k, i) => { clean[k] = base + (i === 0 ? remaining - base * others.length : 0); });
+      } else {
+        let assigned = 0;
+        others.forEach((k, i) => {
+          if (i === others.length - 1) clean[k] = remaining - assigned;
+          else {
+            const share = Math.round((clean[k] / otherSum) * remaining);
+            clean[k] = share;
+            assigned += share;
+          }
+        });
+      }
+    }
+    return clean;
+  };
   const [sections, setSections] = useState(() => buildSectionList().list);
   // sectionsById is derived from `sections` so toggles/counts/points stay in sync
   // (a separate state copy here was going stale after every setSectionField).
@@ -678,7 +901,44 @@ export default function ScienceAssessmentStudio({
   const [mcqStyle, setMcqStyle] = useState('circle');
   const [shortAnswerLines, setShortAnswerLines] = useState('standard');
   const [wordBank, setWordBank] = useState(false);
-  const [formulaSheet, setFormulaSheet] = useState(false);
+  const [printOptions, setPrintOptions] = useState({ formulaSheet: false, formulaSheetPlacement: 'first_page', formulaSheetBoxed: true });
+  const formulaSheet = printOptions.formulaSheet;
+  const formulaSheetPlacement = printOptions.formulaSheetPlacement;
+  const formulaSheetBoxed = printOptions.formulaSheetBoxed;
+  const [mcqSubMix, setMcqSubMix] = useState({ concept: 25, vocab: 25, calculation: 25, misconception: 25 });
+  const [tfCorrectIfFalse, setTfCorrectIfFalse] = useState(false);
+  const [saMode, setSaMode] = useState('single');
+  const [saParts, setSaParts] = useState(2);
+  const [matchingChips, setMatchingChips] = useState({ vocab: true, formulas: false, units: false, process: false });
+  const [matchingCounts, setMatchingCounts] = useState({ vocab: 5, formulas: 3, units: 3, process: 3 });
+  const [matchingDistractors, setMatchingDistractors] = useState(0);
+  const [collapsedCards, setCollapsedCards] = useState({});
+  const [mcqStyleById, setMcqStyleById] = useState({});
+  const [mcqChoicesById, setMcqChoicesById] = useState({});
+  const [mcqSubMixById, setMcqSubMixById] = useState({});
+  const [mcqAutoMixById, setMcqAutoMixById] = useState({});
+  const [tfCorrectIfFalseById, setTfCorrectIfFalseById] = useState({});
+  const [shortAnswerLinesById, setShortAnswerLinesById] = useState({});
+  const [saModeById, setSaModeById] = useState({});
+  const [saPartsById, setSaPartsById] = useState({});
+  const [matchingChipsById, setMatchingChipsById] = useState({});
+  const [matchingCountsById, setMatchingCountsById] = useState({});
+  const [matchingDistractorsById, setMatchingDistractorsById] = useState({});
+  const [fibSourceById, setFibSourceById] = useState({});
+  const [fibWordBankById, setFibWordBankById] = useState({});
+  const [fibBlankStyleById, setFibBlankStyleById] = useState({});
+  const [calcSubMixById, setCalcSubMixById] = useState({});
+  const [calcAutoMixById, setCalcAutoMixById] = useState({});
+  const [calcShowWorkById, setCalcShowWorkById] = useState({});
+  const [calcRequireUnitsById, setCalcRequireUnitsById] = useState({});
+  const [diagramModeById, setDiagramModeById] = useState({});
+  const [diagramLabelBankById, setDiagramLabelBankById] = useState({});
+  const [frqPartsById, setFrqPartsById] = useState({});
+  const [frqScenarioById, setFrqScenarioById] = useState({});
+  const [frqLinesById, setFrqLinesById] = useState({});
+  const [labFocusById, setLabFocusById] = useState({});
+  const [labLengthById, setLabLengthById] = useState({});
+  const [drawingToggles, setDrawingToggles] = useState({});
   const [openBook, setOpenBook] = useState(true);
   const [scrapPaper, setScrapPaper] = useState(false);
   const [extraBlankPages, setExtraBlankPages] = useState(0);
@@ -729,6 +989,7 @@ export default function ScienceAssessmentStudio({
     setCwHwMode(saved.cwHwMode === 'hw' ? 'hw' : 'cw');
     setScope(saved.scope === 'all' ? 'all' : 'current');
     setCheckedSections(new Set(Array.isArray(saved.checkedSections) ? saved.checkedSections : []));
+    setCheckedFormulaIds(new Set(remapSavedFormulaIds(Array.isArray(saved.checkedFormulaIds) ? saved.checkedFormulaIds : [], course)));
     setRigor(['easy', 'balanced', 'brutal'].includes(saved.rigor) ? saved.rigor : 'balanced');
     setTrack(TRACK_ORDER.includes(saved.track) ? saved.track : 'standard');
     if (saved.tierMix) setTierMix(normalizeTierMix(saved.tierMix));
@@ -790,31 +1051,101 @@ export default function ScienceAssessmentStudio({
   const poolCounts = useMemo(() => {
     const vocabSet = new Set();
     const formulaSet = new Set();
+    const deduper = createFormulaSheetDeduper();
     let figures = 0;
     let problems = 0;
     selectedSections.forEach((ref) => {
       const s = ref.section;
       (s.vocab || []).forEach((v) => vocabSet.add((typeof v === 'string' ? v : (v?.term || v?.word || '')).toLowerCase()));
-      (s.formulas || []).forEach((f) => formulaSet.add(f.id || f.name));
+      (s.formulas || []).forEach((f) => {
+        const { key, duplicate } = deduper.accept(f);
+        if (key && !duplicate) formulaSet.add(key);
+      });
       figures += (s.figureIds || []).length;
       problems += (s.practiceProblems || []).length;
     });
     return { vocab: vocabSet.size, formulas: formulaSet.size, figures, problems };
   }, [selectedSections]);
+  const checkedFormulas = useMemo(() => {
+    const deduper = createFormulaSheetDeduper();
+    const out = [];
+    (course?.textbook?.units || []).forEach((unit) => {
+      (unit.chapters || []).forEach((chapter) => {
+        (chapter.sections || []).forEach((section) => {
+          (section.formulas || []).forEach((f) => {
+            const { key, duplicate } = deduper.accept(f);
+            if (!key || duplicate || !checkedFormulaIds.has(key)) return;
+            out.push(f);
+          });
+        });
+      });
+    });
+    return out;
+  }, [course, checkedFormulaIds]);
+  const formulaSheetUnits = useMemo(() => {
+    const deduper = createFormulaSheetDeduper();
+    return (course?.textbook?.units || []).map((unit) => ({
+      ...unit,
+      chapters: (unit.chapters || []).map((chapter) => ({
+        ...chapter,
+        sections: (chapter.sections || []).map((section) => ({
+          ...section,
+          uniqueFormulaEntries: (section.formulas || []).reduce((acc, formula) => {
+            const { key, duplicate } = deduper.accept(formula);
+            if (!key || duplicate) return acc;
+            acc.push({ key, formula });
+            return acc;
+          }, [])
+        }))
+      }))
+    }));
+  }, [course]);
   const unassigned = selectedSections.length === 0;
+  const drawingOptions = course?.subject === 'physics'
+    ? ['FBD', 'RAY', 'CIRCUIT', 'MOTION/VECTOR SKETCH']
+    : course?.subject === 'chemistry'
+      ? ['LEWIS DOT', 'EQUATION BALANCING', 'ELECTRON/ORBITAL DIAGRAM']
+      : course?.subject === 'biology'
+        ? ['PUNNETT GRID', 'PROCESS ORDERING']
+        : [];
 
   const isQuiz = assignmentType === 'quiz' || assignmentType === 'test';
   const enabledRows = sections.filter((row) => row.enabled);
   const typeRows = enabledRows;
+  const getRowMcqStyle = (id) => mcqStyleById[id] || 'circle';
+  const getRowMcqChoices = (id) => mcqChoicesById[id] || 4;
+  const getRowMcqSubMix = (id) => mcqSubMixById[id] || { concept: 25, vocab: 25, calculation: 25, misconception: 25 };
+  const getRowMcqAutoMix = (id) => mcqAutoMixById[id] !== false;
+  const getRowTfCorrectIfFalse = (id) => Boolean(tfCorrectIfFalseById[id]);
+  const getRowShortAnswerLines = (id) => shortAnswerLinesById[id] || 'standard';
+  const getRowSaMode = (id) => saModeById[id] || 'single';
+  const getRowSaParts = (id) => saPartsById[id] || 2;
+  const getRowMatchingChips = (id) => matchingChipsById[id] || { vocab: true, formulas: false, units: false, process: false };
+  const getRowMatchingCounts = (id) => matchingCountsById[id] || { vocab: 5, formulas: 3, units: 3, process: 3 };
+  const getRowMatchingDistractors = (id) => matchingDistractorsById[id] || 0;
+  const getRowFibSource = (id) => fibSourceById[id] || { vocab: true, keyFacts: false, formulaVars: false, autoMix: true };
+  const getRowFibWordBank = (id) => Boolean(fibWordBankById[id]);
+  const getRowFibBlankStyle = (id) => fibBlankStyleById[id] || 'inline';
+  const getRowCalcSubMix = (id) => calcSubMixById[id] || { onestep: 34, multistep: 33, wordproblem: 33 };
+  const getRowCalcAutoMix = (id) => calcAutoMixById[id] !== false;
+  const getRowCalcShowWork = (id) => calcShowWorkById[id] !== false;
+  const getRowCalcRequireUnits = (id) => calcRequireUnitsById[id] !== false;
+  const getRowDiagramMode = (id) => diagramModeById[id] || 'label';
+  const getRowDiagramLabelBank = (id) => diagramLabelBankById[id] !== false;
+  const getRowFrqParts = (id) => frqPartsById[id] || 1;
+  const getRowFrqScenario = (id) => Boolean(frqScenarioById[id]);
+  const getRowFrqLines = (id) => frqLinesById[id] || 'standard';
+  const getRowLabFocus = (id) => labFocusById[id] || { variables: true, procedure: true, error: true, data: true };
+  const getRowLabLength = (id) => labLengthById[id] || 'brief';
   const formatRows = EMPTY_FORMAT_ROWS;
 
   // Clamped per-type counts, distributed in the sections order so reordering
   // changes how the 60-item / 200-point budget is consumed.
-  const typeOrder = typeRows.map((row) => sectionIdOnly(row.id));
+  const typeOrder = typeRows.map((row) => row.id);
   const effectiveCounts = useMemo(() => {
-    const types = Object.fromEntries(typeRows.map((row) => [sectionIdOnly(row.id), true]));
-    const counts = Object.fromEntries(typeRows.map((row) => [sectionIdOnly(row.id), row.count]));
-    const pts = Object.fromEntries(typeRows.map((row) => [sectionIdOnly(row.id), row.pts]));
+    const types = Object.fromEntries(typeRows.map((row) => [row.id, true]));
+    const counts = Object.fromEntries(typeRows.map((row) => [row.id, row.count]));
+    const pts = Object.fromEntries(typeRows.map((row) => [row.id, row.pts]));
     return fitCounts(typeOrder, types, counts, pts);
   }, [typeOrder, typeRows]);
 
@@ -837,7 +1168,7 @@ export default function ScienceAssessmentStudio({
     const row = sectionsById[id];
     return Boolean(row && row.enabled && (effectiveCounts[id] || 0) > 0);
   };
-  const hasBankSections = sectionsById.matching?.enabled || sectionsById.fill_in_blank?.enabled;
+  const hasBankSections = sections.some((row) => (sectionIdOnly(row.id) === 'matching' || sectionIdOnly(row.id) === 'fill_in_blank') && row.enabled);
 
   // Part label for an order row — inactive / 0-count sections are skipped on
   // the paper, so printed parts renumber Part I, II... from the first printed.
@@ -907,7 +1238,7 @@ export default function ScienceAssessmentStudio({
       const sourceId = sectionIdOnly(sectionId);
       return {
         ...section,
-        items: section.items.map((item, index) => applyItemEdit(item, sourceId, itemEdits[itemEditKey(sourceId, index)]))
+        items: section.items.map((item, index) => applyItemEdit(item, sourceId, itemEdits[itemEditKey(sectionId, index)]))
       };
     });
   }, [sections, sectionsById, pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, choiceSeed, effectiveCounts, itemEdits, agentItems]);
@@ -935,8 +1266,12 @@ export default function ScienceAssessmentStudio({
     teacherKey,
     showScore,
     saLines,
-    seed: `${choiceSeed}|${formKey}|${shuffleSeed}`
-  }), [printedSections, stackSections, wordBankTerms, scrapPaper, extraBlankPages, teacherKey, showScore, saLines, choiceSeed, formKey, shuffleSeed]);
+    seed: `${choiceSeed}|${formKey}|${shuffleSeed}`,
+    formulaSheet,
+    formulaSheetPlacement,
+    formulaSheetBoxed,
+    checkedFormulas
+  }), [printedSections, stackSections, wordBankTerms, scrapPaper, extraBlankPages, teacherKey, showScore, saLines,     choiceSeed, formKey, shuffleSeed, formulaSheet, formulaSheetPlacement, formulaSheetBoxed, checkedFormulas]);
 
   const safeIndex = Math.min(Math.max(0, pageIndex), Math.max(0, pages.length - 1));
 
@@ -989,6 +1324,16 @@ export default function ScienceAssessmentStudio({
       const next = new Set(prev);
       if (next.has(sectionId)) next.delete(sectionId);
       else next.add(sectionId);
+      return next;
+    });
+    resetDocCopy();
+  };
+
+  const toggleFormula = (formulaId) => {
+    setCheckedFormulaIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(formulaId)) next.delete(formulaId);
+      else next.add(formulaId);
       return next;
     });
     resetDocCopy();
@@ -1140,6 +1485,40 @@ export default function ScienceAssessmentStudio({
       [next[index], next[target]] = [next[target], next[index]];
       return next;
     });
+  };
+
+  const duplicateSection = (index) => {
+    const row = sections[index];
+    if (!row) return;
+    const type = row.type || sectionIdOnly(row.id);
+    const usedNumbers = sections
+      .filter((entry) => (entry.type || sectionIdOnly(entry.id)) === type)
+      .map((entry) => {
+        const match = String(entry.id).match(/#(\d+)$/);
+        return match ? Number(match[1]) : 1;
+      });
+    const nextNumber = Math.max(0, ...usedNumbers) + 1;
+    const newId = nextNumber <= 1 ? `${type}#2` : `${type}#${nextNumber}`;
+    const wouldExceedItems = totalItems + (row.enabled ? row.count : 0) > MAX_ITEMS;
+    const wouldExceedPoints = totalPoints + (row.enabled ? row.count * row.pts : 0) > MAX_POINTS;
+    const clone = {
+      id: newId,
+      type,
+      enabled: row.enabled && !wouldExceedItems && !wouldExceedPoints,
+      count: row.count,
+      pts: row.pts
+    };
+    setSections((current) => {
+      const next = [...current];
+      next.splice(index + 1, 0, clone);
+      return next;
+    });
+  };
+
+  const removeSection = (index) => {
+    const row = sections[index];
+    if (!row || !String(row.id).includes('#')) return;
+    setSections((current) => current.filter((_, i) => i !== index));
   };
 
   async function runGenerate(manual = false) {
@@ -1329,6 +1708,7 @@ export default function ScienceAssessmentStudio({
         sectionCounts: {},
         sectionPoints: {},
         checkedSections: Array.from(checkedSections),
+        checkedFormulaIds: Array.from(checkedFormulaIds),
         insertedQuotes,
         insertedPassages,
         itemEdits,
@@ -1378,7 +1758,7 @@ export default function ScienceAssessmentStudio({
     setAssignmentType('reading_sheet');
     setCwHwMode('cw');
     setScope('current');
-    setCheckedUnits(initialChecked());
+    setCheckedSections(initialCheckedSections());
     setRigor('balanced');
     setTrack('standard');
     setTierMix({ standard: 100, honors: 0, advanced: 0 });
@@ -1495,6 +1875,13 @@ export default function ScienceAssessmentStudio({
               const secs = flattenSections(next);
               setCheckedSections(secs.length ? new Set([secs[0].section.id]) : new Set());
               setScope('current');
+              const nextTrack = next?.textbook?.track || 'standard';
+              setTrack(nextTrack);
+              setTierMix(nextTrack === 'honors'
+                ? { standard: 0, honors: 100, advanced: 0 }
+                : nextTrack === 'advanced'
+                  ? { standard: 0, honors: 0, advanced: 100 }
+                  : { standard: 100, honors: 0, advanced: 0 });
             }}
           >
             {scienceCourses.map((c) => (
@@ -1754,6 +2141,10 @@ export default function ScienceAssessmentStudio({
                     <div style={{ ...styles.sectionStepper, ...local.arrowGroup }}>
                       <button type="button" style={styles.tinyButton} disabled={index === 0} onClick={() => moveSection(index, -1)}>↑</button>
                       <button type="button" style={styles.tinyButton} disabled={index === sections.length - 1} onClick={() => moveSection(index, 1)}>↓</button>
+                      <button type="button" style={styles.tinyButton} onClick={() => duplicateSection(index)} title="DUPLICATE THIS PART">⧉</button>
+                      {String(row.id).includes('#') && (
+                        <button type="button" style={styles.tinyButton} onClick={() => removeSection(index)} title="REMOVE THIS PART">×</button>
+                      )}
                     </div>
                     {!isActive && (
                       <span style={local.skippedChip}>SKIPPED ON PAPER</span>
@@ -1776,32 +2167,6 @@ export default function ScienceAssessmentStudio({
               </div>
             </div>
 
-            {/* Per-section options opening under each enabled row */}
-            {sectionsById.mcq?.enabled && (
-              <>
-                <div style={styles.subLabel}>MCQ STYLE · CHOICES</div>
-                <div style={styles.chipRow}>
-                  <Chip active={mcqStyle === 'circle'} onClick={() => setMcqStyle('circle')}>CIRCLE</Chip>
-                  <Chip active={mcqStyle === 'bubble'} onClick={() => setMcqStyle('bubble')}>BUBBLE</Chip>
-                  {[3, 4, 5].map((n) => (
-                    <Chip key={n} active={mcqChoices === n} onClick={() => setMcqChoices(n)}>{`${n} CHOICES`}</Chip>
-                  ))}
-                </div>
-              </>
-            )}
-            {sectionsById.short_answer?.enabled && (
-              <>
-                <div style={styles.subLabel}>SHORT ANSWER LINES</div>
-                <div style={styles.chipRow}>
-                  {Object.keys(SHORT_ANSWER_LINES).map((key) => (
-                    <Chip key={key} active={shortAnswerLines === key} onClick={() => setShortAnswerLines(key)}>
-                      {`${key.toUpperCase()} (${SHORT_ANSWER_LINES[key]})`}
-                    </Chip>
-                  ))}
-                </div>
-              </>
-            )}
-
             <div style={styles.subLabel}>SECTION LAYOUT</div>
             <div style={styles.chipRow}>
               <Chip active={stackSections} onClick={() => setStackSections((on) => !on)}>
@@ -1817,6 +2182,23 @@ export default function ScienceAssessmentStudio({
               {`PARTS RENUMBER AUTOMATICALLY: ${enabledRows.map((row) => `${partLabelAt(sections.findIndex((r) => r.id === row.id))} ${sectionIdOnly(row.id) === 'matching' ? 'MATCHING' : SECTION_META[sectionIdOnly(row.id)]?.title}`).join(' · ') || 'NONE'}`}
             </div>
 
+            {drawingOptions.length > 0 && (
+              <>
+                <div style={styles.subLabel}>DRAWING / WRITING TOGGLES (OFF BY DEFAULT)</div>
+                <div style={styles.chipRow}>
+                  {drawingOptions.map((opt) => (
+                    <Chip
+                      key={opt}
+                      active={Boolean(drawingToggles[opt])}
+                      onClick={() => setDrawingToggles((prev) => ({ ...prev, [opt]: !prev[opt] }))}
+                    >
+                      {`${opt}: ${drawingToggles[opt] ? 'ON' : 'OFF'}`}
+                    </Chip>
+                  ))}
+                </div>
+                <div style={styles.panelSub}>VISIBLE ONLY WHEN CHECKED SCOPE SUPPORTS THEM; OMITTED WHEN OFF.</div>
+              </>
+            )}
             {/* PRINT OPTIONS — Vocab chip bar */}
             <div style={styles.subLabel}>PRINT OPTIONS</div>
             <div style={styles.chipRow}>
@@ -1825,9 +2207,6 @@ export default function ScienceAssessmentStudio({
                   {`WORD BANK: ${wordBank ? 'ON' : 'OFF'}`}
                 </Chip>
               )}
-              <Chip active={formulaSheet} onClick={() => setFormulaSheet((on) => !on)}>
-                {`FORMULA SHEET: ${formulaSheet ? 'ON' : 'OFF'}`}
-              </Chip>
               <Chip active={openBook} onClick={() => { setOpenBook((on) => !on); setCustomInstructions(null); }}>
                 {openBook ? 'OPEN BOOK' : 'CLOSED BOOK'}
               </Chip>
@@ -1853,9 +2232,372 @@ export default function ScienceAssessmentStudio({
             </div>
           </div>
 
-          {/* 5 · GENERATE & SHUFFLE (GENERATE / SHUFFLE / FORM A / B live on the totals line) */}
+          {/* 5 · FORMULA SHEET */}
           <div style={styles.panel}>
-            <div style={styles.panelTitle}>5 · GENERATE &amp; SHUFFLE</div>
+            <div style={styles.panelTitle}>5 · FORMULA SHEET</div>
+            <div style={styles.chipRow}>
+              <Chip active={printOptions.formulaSheet} onClick={() => setPrintOptions((prev) => ({ ...prev, formulaSheet: !prev.formulaSheet }))}>
+                {`FORMULA SHEET: ${printOptions.formulaSheet ? 'ON' : 'OFF'}`}
+              </Chip>
+            </div>
+            {printOptions.formulaSheet && (
+              <>
+                <div style={styles.subLabel}>PLACEMENT</div>
+                <div style={styles.chipRow}>
+                  <Chip active={printOptions.formulaSheetPlacement === 'first_page'} onClick={() => setPrintOptions((prev) => ({ ...prev, formulaSheetPlacement: 'first_page' }))}>
+                    FIRST PAGE
+                  </Chip>
+                  <Chip active={printOptions.formulaSheetPlacement === 'last_page'} onClick={() => setPrintOptions((prev) => ({ ...prev, formulaSheetPlacement: 'last_page' }))}>
+                    LAST PAGE
+                  </Chip>
+                  <Chip active={printOptions.formulaSheetPlacement === 'inline'} onClick={() => setPrintOptions((prev) => ({ ...prev, formulaSheetPlacement: 'inline' }))}>
+                    INLINE (WITH QUESTIONS)
+                  </Chip>
+                </div>
+                <div style={styles.chipRow}>
+                  <Chip active={printOptions.formulaSheetBoxed} onClick={() => setPrintOptions((prev) => ({ ...prev, formulaSheetBoxed: !prev.formulaSheetBoxed }))}>
+                    {`BOX STYLE: ${printOptions.formulaSheetBoxed ? 'ON' : 'OFF'}`}
+                  </Chip>
+                </div>
+                <div style={styles.panelSub}>
+                  {`${checkedFormulas.length} FORMULAS SELECTED`}
+                </div>
+                <div style={styles.chipRow}>
+                  <Chip active={false} onClick={() => {
+                    const all = new Set();
+                    const deduper = createFormulaSheetDeduper();
+                    (course?.textbook?.units || []).forEach((unit) => {
+                      (unit.chapters || []).forEach((chapter) => {
+                        (chapter.sections || []).forEach((section) => {
+                          (section.formulas || []).forEach((f) => {
+                            const { key, duplicate } = deduper.accept(f);
+                            if (key && !duplicate) all.add(key);
+                          });
+                        });
+                      });
+                    });
+                    setCheckedFormulaIds(all);
+                    resetDocCopy();
+                  }}>ALL</Chip>
+                  <Chip active={false} onClick={() => { setCheckedFormulaIds(new Set()); resetDocCopy(); }}>NONE</Chip>
+                </div>
+                <div className="no-scrollbar" style={local.scopeList}>
+                  {formulaSheetUnits.map((unit) => {
+                    const unitOpen = expandedUnits.has(unit.id);
+                    return (
+                      <div key={unit.id} style={{ marginBottom: '4px' }}>
+                        <button type="button" style={{ ...local.scopeItem, fontWeight: 'bold', border: 'none', background: 'transparent', cursor: 'pointer', width: '100%', textAlign: 'left' }} onClick={() => toggleUnitExpand(unit.id)}>
+                          <span style={{ marginRight: '6px' }}>{unitOpen ? '▾' : '▸'}</span>
+                          {`UNIT ${unit.unitNumber} · ${unit.title}`}
+                        </button>
+                        {unitOpen && (unit.chapters || []).map((chapter) => {
+                          const chapterOpen = expandedChapters.has(chapter.id);
+                          return (
+                            <div key={chapter.id} style={{ marginLeft: '14px', marginBottom: '2px' }}>
+                              <button type="button" style={{ ...local.scopeItem, border: 'none', background: 'transparent', cursor: 'pointer', width: '100%', textAlign: 'left' }} onClick={() => toggleChapterExpand(chapter.id)}>
+                                <span style={{ marginRight: '6px' }}>{chapterOpen ? '▾' : '▸'}</span>
+                                {`CH. ${chapter.chapterNumber} · ${chapter.title}`}
+                              </button>
+                              {chapterOpen && (chapter.sections || []).map((section) => (
+                                <div key={section.id} style={{ marginLeft: '14px' }}>
+                                  {(section.uniqueFormulaEntries || []).map(({ key, formula: f }) => (
+                                    <label key={key} style={{ ...local.scopeItem, marginLeft: '14px' }}>
+                                      <input type="checkbox" checked={checkedFormulaIds.has(key)} onChange={() => toggleFormula(key)} />
+                                      {f.name}
+                                    </label>
+                                  ))}
+                                </div>
+                              ))}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  })}
+                </div>
+
+              </>
+            )}
+          </div>
+
+          {/* Dynamic cards: one per enabled row in Card 4 */}
+          {enabledRows.map((row, idx) => {
+            const type = sectionIdOnly(row.id);
+            const cardNum = 6 + idx;
+            const collapsed = Boolean(collapsedCards[row.id]);
+            const title = SECTION_META[type]?.title || type.toUpperCase();
+            const summary = `${row.count} ITEMS · ${row.pts * row.count} PTS`;
+            const header = (
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                <span>{`${cardNum} · PART ${romanNumeral(idx + 1)} — ${title}`}</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={styles.generateMeta}>{summary}</span>
+                  <button type="button" style={styles.tinyButton} onClick={() => setCollapsedCards((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                    {collapsed ? '▸' : '▾'}
+                  </button>
+                </span>
+              </div>
+            );
+            let body = null;
+            if (type === 'mcq') {
+              const styleVal = getRowMcqStyle(row.id);
+              const choicesVal = getRowMcqChoices(row.id);
+              const mixVal = getRowMcqSubMix(row.id);
+              const autoOn = getRowMcqAutoMix(row.id);
+              const displayMix = autoOn ? { concept: 25, vocab: 25, calculation: 25, misconception: 25 } : mixVal;
+              body = (
+                <>
+                  <div style={styles.subLabel}>MCQ STYLE · CHOICES</div>
+                  <div style={styles.chipRow}>
+                    <Chip active={styleVal === 'circle'} onClick={() => setMcqStyleById((prev) => ({ ...prev, [row.id]: 'circle' }))}>CIRCLE</Chip>
+                    <Chip active={styleVal === 'bubble'} onClick={() => setMcqStyleById((prev) => ({ ...prev, [row.id]: 'bubble' }))}>BUBBLE</Chip>
+                    {[3, 4, 5].map((n) => (
+                      <Chip key={n} active={choicesVal === n} onClick={() => setMcqChoicesById((prev) => ({ ...prev, [row.id]: n }))}>{`${n} CHOICES`}</Chip>
+                    ))}
+                  </div>
+                  <div style={styles.subLabel}>MCQ SUB-TYPES (AUTO-BALANCES TO 100%)</div>
+                  {['concept', 'vocab', 'calculation', 'misconception'].map((key) => (
+                    <div key={key} style={styles.sliderRow}>
+                      <span style={styles.smallLabel}>{key.toUpperCase()} %</span>
+                      <input type="number" min="0" max="100" style={styles.countInput} value={displayMix[key]} disabled={autoOn} onChange={(event) => { setMcqAutoMixById((prev) => ({ ...prev, [row.id]: false })); setMcqSubMixById((prev) => ({ ...prev, [row.id]: normalizeSubMix({ ...displayMix, [key]: event.target.value }, key) })); }} />
+                      <input type="range" min="0" max="100" step="1" style={styles.range} value={displayMix[key]} disabled={autoOn} onChange={(event) => { setMcqAutoMixById((prev) => ({ ...prev, [row.id]: false })); setMcqSubMixById((prev) => ({ ...prev, [row.id]: normalizeSubMix({ ...displayMix, [key]: event.target.value }, key) })); }} />
+                      <span style={styles.smallLabel}>{`${displayMix[key]}%`}</span>
+                    </div>
+                  ))}
+                  <div style={styles.chipRow}>
+                    <Chip active={autoOn} onClick={() => {
+                      if (autoOn) {
+                        setMcqAutoMixById((prev) => ({ ...prev, [row.id]: false }));
+                      } else {
+                        setMcqAutoMixById((prev) => ({ ...prev, [row.id]: true }));
+                        setMcqSubMixById((prev) => ({ ...prev, [row.id]: { concept: 25, vocab: 25, calculation: 25, misconception: 25 } }));
+                      }
+                    }}>AUTO MIX</Chip>
+                  </div>
+                </>
+              );
+            } else if (type === 'true_false') {
+              const tfVal = getRowTfCorrectIfFalse(row.id);
+              body = (
+                <>
+                  <div style={styles.subLabel}>TRUE / FALSE MODE</div>
+                  <div style={styles.chipRow}>
+                    <Chip active>RANDOM MIX</Chip>
+                    <Chip active={tfVal} onClick={() => setTfCorrectIfFalseById((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                      {`CORRECT-IF-FALSE: ${tfVal ? 'ON' : 'OFF'}`}
+                    </Chip>
+                  </div>
+                  <div style={styles.panelSub}>Randomly mixes facts, misconceptions, and rules.</div>
+                </>
+              );
+            } else if (type === 'short_answer') {
+              const linesVal = getRowShortAnswerLines(row.id);
+              const modeVal = getRowSaMode(row.id);
+              const partsVal = getRowSaParts(row.id);
+              body = (
+                <>
+                  <div style={styles.subLabel}>SHORT ANSWER LINES</div>
+                  <div style={styles.chipRow}>
+                    {Object.keys(SHORT_ANSWER_LINES).map((key) => (
+                      <Chip key={key} active={linesVal === key} onClick={() => setShortAnswerLinesById((prev) => ({ ...prev, [row.id]: key }))}>
+                        {`${key.toUpperCase()} (${SHORT_ANSWER_LINES[key]})`}
+                      </Chip>
+                    ))}
+                  </div>
+                  <div style={styles.subLabel}>SHORT ANSWER MODE</div>
+                  <div style={styles.chipRow}>
+                    <Chip active={modeVal === 'single'} onClick={() => setSaModeById((prev) => ({ ...prev, [row.id]: 'single' }))}>SINGLE</Chip>
+                    <Chip active={modeVal === 'multi'} onClick={() => setSaModeById((prev) => ({ ...prev, [row.id]: 'multi' }))}>MULTI-PART</Chip>
+                    {modeVal === 'multi' && (
+                      <div style={styles.extraBlankRow}>
+                        <span style={styles.smallLabel}>PARTS</span>
+                        {stepper(partsVal, 2, 5, (raw) => setSaPartsById((prev) => ({ ...prev, [row.id]: clamp(toInt(raw, 2), 2, 5) })), 'Short answer parts')}
+                      </div>
+                    )}
+                  </div>
+                </>
+              );
+            } else if (type === 'matching') {
+              const chipsVal = getRowMatchingChips(row.id);
+              const countsVal = getRowMatchingCounts(row.id);
+              const distVal = getRowMatchingDistractors(row.id);
+              body = (
+                <>
+                  <div style={styles.subLabel}>MATCHING CHIPS</div>
+                  <div style={styles.chipRow}>
+                    {['vocab', 'formulas', 'units', 'process'].map((key) => (
+                      <Chip key={key} active={chipsVal[key]} onClick={() => setMatchingChipsById((prev) => ({ ...prev, [row.id]: { ...chipsVal, [key]: !chipsVal[key] } }))}>
+                        {key === 'process' ? 'PROCESS / EXAMPLE' : key.toUpperCase()}
+                      </Chip>
+                    ))}
+                  </div>
+                  <div style={styles.chipRow}>
+                    {['vocab', 'formulas', 'units', 'process'].map((key) => (
+                      chipsVal[key] ? (
+                        <div key={key} style={styles.extraBlankRow}>
+                          <span style={styles.smallLabel}>{key === 'process' ? 'PROCESS / EXAMPLE' : key.toUpperCase()} COUNT</span>
+                          {stepper(countsVal[key], 1, 20, (raw) => setMatchingCountsById((prev) => ({ ...prev, [row.id]: { ...countsVal, [key]: clamp(toInt(raw, 1), 1, 20) } })), `${key} count`)}
+                        </div>
+                      ) : null
+                    ))}
+                  </div>
+                  <div style={styles.chipRow}>
+                    <span style={styles.smallLabel}>EXTRA DISTRACTORS</span>
+                    {stepper(distVal, 0, 10, (raw) => setMatchingDistractorsById((prev) => ({ ...prev, [row.id]: clamp(toInt(raw, 0), 0, 10) })), 'Extra distractors')}
+                  </div>
+                </>
+              );
+            } else if (type === 'fill_in_blank') {
+              const fibSrc = getRowFibSource(row.id);
+              const fibAuto = fibSrc.autoMix;
+              const displaySrc = fibAuto ? { vocab: true, keyFacts: true, formulaVars: true, autoMix: true } : fibSrc;
+              const wbVal = getRowFibWordBank(row.id);
+              const bsVal = getRowFibBlankStyle(row.id);
+              body = (
+                <>
+                  <div style={styles.subLabel}>FILL-IN-BLANK SOURCES</div>
+                  <div style={styles.chipRow}>
+                    {['vocab', 'keyFacts', 'formulaVars'].map((key) => (
+                      <Chip key={key} active={displaySrc[key]} disabled={fibAuto} onClick={() => {
+                        if (fibAuto) return;
+                        setFibSourceById((prev) => ({ ...prev, [row.id]: { ...displaySrc, [key]: !displaySrc[key], autoMix: false } }));
+                      }}>
+                        {key === 'vocab' ? 'VOCAB TERMS' : key === 'keyFacts' ? 'KEY FACTS' : 'FORMULA VARIABLES'}
+                      </Chip>
+                    ))}
+                    <Chip active={fibAuto} onClick={() => {
+                      if (fibAuto) setFibSourceById((prev) => ({ ...prev, [row.id]: { vocab: displaySrc.vocab, keyFacts: displaySrc.keyFacts, formulaVars: displaySrc.formulaVars, autoMix: false } }));
+                      else setFibSourceById((prev) => ({ ...prev, [row.id]: { vocab: true, keyFacts: true, formulaVars: true, autoMix: true } }));
+                    }}>AUTO MIX</Chip>
+                  </div>
+                  <div style={styles.chipRow}>
+                    <Chip active={wbVal} onClick={() => setFibWordBankById((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                      {`WORD BANK: ${wbVal ? 'ON' : 'OFF'}`}
+                    </Chip>
+                  </div>
+                  <div style={styles.subLabel}>BLANK STYLE</div>
+                  <div style={styles.chipRow}>
+                    <Chip active={bsVal === 'inline'} onClick={() => setFibBlankStyleById((prev) => ({ ...prev, [row.id]: 'inline' }))}>INLINE LINE (____)</Chip>
+                    <Chip active={bsVal === 'numbered'} onClick={() => setFibBlankStyleById((prev) => ({ ...prev, [row.id]: 'numbered' }))}>NUMBERED LIST</Chip>
+                  </div>
+                </>
+              );
+            } else if (type === 'calculation') {
+              const calcMix = getRowCalcSubMix(row.id);
+              const calcAuto = getRowCalcAutoMix(row.id);
+              const displayCalc = calcAuto ? { onestep: 34, multistep: 33, wordproblem: 33 } : calcMix;
+              const swVal = getRowCalcShowWork(row.id);
+              const ruVal = getRowCalcRequireUnits(row.id);
+              body = (
+                <>
+                  <div style={styles.subLabel}>CALCULATION SUB-TYPES (AUTO-BALANCES TO 100%)</div>
+                  {['onestep', 'multistep', 'wordproblem'].map((key) => (
+                    <div key={key} style={styles.sliderRow}>
+                      <span style={styles.smallLabel}>{key === 'onestep' ? '1-STEP' : key === 'multistep' ? 'MULTI-STEP' : 'WORD PROBLEM'} %</span>
+                      <input type="number" min="0" max="100" style={styles.countInput} value={displayCalc[key]} disabled={calcAuto} onChange={(event) => { setCalcAutoMixById((prev) => ({ ...prev, [row.id]: false })); setCalcSubMixById((prev) => ({ ...prev, [row.id]: normalizeCalcMix({ ...displayCalc, [key]: event.target.value }, key) })); }} />
+                      <input type="range" min="0" max="100" step="1" style={styles.range} value={displayCalc[key]} disabled={calcAuto} onChange={(event) => { setCalcAutoMixById((prev) => ({ ...prev, [row.id]: false })); setCalcSubMixById((prev) => ({ ...prev, [row.id]: normalizeCalcMix({ ...displayCalc, [key]: event.target.value }, key) })); }} />
+                      <span style={styles.smallLabel}>{`${displayCalc[key]}%`}</span>
+                    </div>
+                  ))}
+                  <div style={styles.chipRow}>
+                    <Chip active={calcAuto} onClick={() => {
+                      if (calcAuto) setCalcAutoMixById((prev) => ({ ...prev, [row.id]: false }));
+                      else { setCalcAutoMixById((prev) => ({ ...prev, [row.id]: true })); setCalcSubMixById((prev) => ({ ...prev, [row.id]: { onestep: 34, multistep: 33, wordproblem: 33 } })); }
+                    }}>AUTO MIX</Chip>
+                  </div>
+                  <div style={styles.chipRow}>
+                    <Chip active={swVal} onClick={() => setCalcShowWorkById((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                      {`SHOW WORK BOX: ${swVal ? 'ON' : 'OFF'}`}
+                    </Chip>
+                    <Chip active={ruVal} onClick={() => setCalcRequireUnitsById((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                      {`REQUIRE UNITS: ${ruVal ? 'ON' : 'OFF'}`}
+                    </Chip>
+                  </div>
+                </>
+              );
+            } else if (type === 'diagram_id') {
+              const dMode = getRowDiagramMode(row.id);
+              const lbVal = getRowDiagramLabelBank(row.id);
+              const figCount = (selectedSections || []).reduce((acc, ref) => acc + ((ref.section?.figureIds || []).length), 0);
+              body = (
+                <>
+                  <div style={styles.subLabel}>DIAGRAM MODE</div>
+                  <div style={styles.chipRow}>
+                    <Chip active={dMode === 'label'} onClick={() => setDiagramModeById((prev) => ({ ...prev, [row.id]: 'label' }))}>LABEL PARTS</Chip>
+                    <Chip active={dMode === 'interpret'} onClick={() => setDiagramModeById((prev) => ({ ...prev, [row.id]: 'interpret' }))}>INTERPRET TREND / READ VALUE</Chip>
+                    <Chip active={dMode === 'both'} onClick={() => setDiagramModeById((prev) => ({ ...prev, [row.id]: 'both' }))}>BOTH</Chip>
+                  </div>
+                  <div style={styles.chipRow}>
+                    <Chip active={lbVal} onClick={() => setDiagramLabelBankById((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                      {`LABEL BANK: ${lbVal ? 'ON' : 'OFF'}`}
+                    </Chip>
+                  </div>
+                  <div style={styles.panelSub}>{`${figCount} figures in checked scope`}</div>
+                </>
+              );
+            } else if (type === 'frq') {
+              const partsVal = getRowFrqParts(row.id);
+              const scenVal = getRowFrqScenario(row.id);
+              const linesVal = getRowFrqLines(row.id);
+              body = (
+                <>
+                  <div style={styles.subLabel}>PARTS PER QUESTION</div>
+                  <div style={styles.extraBlankRow}>
+                    <span style={styles.smallLabel}>PARTS</span>
+                    {stepper(partsVal, 1, 5, (raw) => setFrqPartsById((prev) => ({ ...prev, [row.id]: clamp(toInt(raw, 1), 1, 5) })), 'FRQ parts')}
+                  </div>
+                  <div style={styles.chipRow}>
+                    <Chip active={scenVal} onClick={() => setFrqScenarioById((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                      {`INCLUDE DATA TABLE / SCENARIO: ${scenVal ? 'ON' : 'OFF'}`}
+                    </Chip>
+                  </div>
+                  <div style={styles.subLabel}>LINE COUNT</div>
+                  <div style={styles.chipRow}>
+                    <Chip active={linesVal === 'standard'} onClick={() => setFrqLinesById((prev) => ({ ...prev, [row.id]: 'standard' }))}>STANDARD (3)</Chip>
+                    <Chip active={linesVal === 'extended'} onClick={() => setFrqLinesById((prev) => ({ ...prev, [row.id]: 'extended' }))}>EXTENDED (5)</Chip>
+                  </div>
+                </>
+              );
+            } else if (type === 'lab_analysis') {
+              const focusVal = getRowLabFocus(row.id);
+              const lenVal = getRowLabLength(row.id);
+              body = (
+                <>
+                  <div style={styles.subLabel}>LAB FOCUS</div>
+                  <div style={styles.chipRow}>
+                    {['variables', 'procedure', 'error', 'data'].map((key) => (
+                      <Chip key={key} active={focusVal[key]} onClick={() => setLabFocusById((prev) => ({ ...prev, [row.id]: { ...focusVal, [key]: !focusVal[key] } }))}>
+                        {key === 'variables' ? 'VARIABLES (IV / DV / CONTROL)' : key === 'procedure' ? 'PROCEDURE & SAFETY' : key === 'error' ? 'ERROR ANALYSIS' : 'DATA / CONCLUSION'}
+                      </Chip>
+                    ))}
+                  </div>
+                  <div style={styles.subLabel}>SCENARIO LENGTH</div>
+                  <div style={styles.chipRow}>
+                    <Chip active={lenVal === 'brief'} onClick={() => setLabLengthById((prev) => ({ ...prev, [row.id]: 'brief' }))}>BRIEF</Chip>
+                    <Chip active={lenVal === 'full'} onClick={() => setLabLengthById((prev) => ({ ...prev, [row.id]: 'full' }))}>FULL LAB</Chip>
+                  </div>
+                </>
+              );
+            } else {
+              body = (
+                <div style={styles.panelSub}>
+                  {`${row.count} ITEMS · ${row.pts} PTS EACH — Detailed options coming in agent pass.`}
+                </div>
+              );
+            }
+            return (
+              <div key={row.id} style={styles.panel}>
+                <div style={{ ...styles.panelTitle, cursor: 'pointer' }} onClick={() => setCollapsedCards((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                  {header}
+                </div>
+                {!collapsed && body}
+              </div>
+            );
+          })}
+
+          {/* 6 · GENERATE & SHUFFLE (GENERATE / SHUFFLE / FORM A / B live on the totals line) */}
+          <div style={styles.panel}>
+            <div style={styles.panelTitle}>{`${6 + enabledRows.length} · GENERATE & SHUFFLE`}</div>
             <div style={styles.generateRow}>
               <button type="button" style={{ ...styles.generateBtn, ...(generating ? styles.actionDisabled : {}) }} disabled={generating} onClick={generate}>
                 {generating ? 'GENERATING...' : '⚡ GENERATE'}
@@ -1995,30 +2737,6 @@ export default function ScienceAssessmentStudio({
             </div>
           )}
 
-          {formulaSheet && !generating && (
-            <div style={{ padding: '8px 10px', marginBottom: '8px', border: '1px solid #3a4a2a', borderRadius: '6px', backgroundColor: '#0d130d' }}>
-              <div style={{ color: '#39FF14', fontSize: '0.6rem', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '4px' }}>FORMULA SHEET</div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                {(() => {
-                  const seen = new Set();
-                  const out = [];
-                  selectedSections.forEach((ref) => {
-                    (ref.section.formulas || []).forEach((f) => {
-                      if (seen.has(f.id)) return;
-                      seen.add(f.id);
-                      out.push(f);
-                    });
-                  });
-                  return out.map((f) => (
-                    <div key={f.id} style={{ minWidth: '120px' }}>
-                      <div style={{ color: '#f6d365', fontSize: '0.56rem', fontWeight: 'bold' }}>{f.name}</div>
-                      <MathFormula latex={f.latex || f.equation} />
-                    </div>
-                  ));
-                })()}
-              </div>
-            </div>
-          )}
 
           {generating ? (
             <div style={{ padding: '40px 20px', textAlign: 'center', color: '#9acb92', fontFamily: 'inherit', letterSpacing: '0.08em' }}>
@@ -2171,10 +2889,11 @@ function buildPrintedSections({ sections, pools, seed, mcqChoices, bookTitle, ri
   sections.forEach((row) => {
     const id = row.id;
     const sourceId = sectionIdOnly(id);
-    const count = row.enabled ? (effectiveCounts[sourceId] || 0) : 0;
+    const count = row.enabled ? (effectiveCounts[id] || 0) : 0;
     if (count <= 0) return;
 
-    const ctx = { pools, seed, mcqChoices, bookTitle, rigor, quoteList, matchingCount: (effectiveCounts?.matching || 0), agentItems };
+    const matchingCount = sections.filter((r) => sectionIdOnly(r.id) === 'matching').reduce((sum, r) => sum + (effectiveCounts[r.id] || 0), 0);
+    const ctx = { pools, seed, mcqChoices, bookTitle, rigor, quoteList, matchingCount, agentItems };
 
     let items = buildSectionItems(id, count, ctx);
     {
@@ -2186,7 +2905,7 @@ function buildPrintedSections({ sections, pools, seed, mcqChoices, bookTitle, ri
           return { ...item, options, answer: String.fromCharCode(65 + correctIndex) };
         });
       }
-      emitSection(id, SECTION_META[id].title, SECTION_INSTRUCTIONS[id](instructionOpts), row.pts, items);
+      emitSection(id, SECTION_META[sourceId].title, (SECTION_INSTRUCTIONS[sourceId] || (() => ''))(instructionOpts), row.pts, items);
     }
   });
 
@@ -2633,14 +3352,14 @@ function BookPaperView({
             <span style={styles.itemNo}>{`${item.number}.`}</span>
             <span style={styles.matchTerm}>
               <EditableText
-                value={itemEdits[itemEditKey('matching', index)]?.prompt ?? item.prompt}
-                onCommit={(next) => onEditItem('matching', index, 'prompt', next)}
+                value={itemEdits[itemEditKey(block.id, index)]?.prompt ?? item.prompt}
+                onCommit={(next) => onEditItem(block.id, index, 'prompt', next)}
               />
             </span>
             <span style={styles.matchDef}>
               <EditableText
-                value={itemEdits[itemEditKey('matching', index)]?.definition ?? item.definition}
-                onCommit={(next) => onEditItem('matching', index, 'definition', next)}
+                value={itemEdits[itemEditKey(block.id, index)]?.definition ?? item.definition}
+                onCommit={(next) => onEditItem(block.id, index, 'definition', next)}
                 multiline
               />
             </span>
@@ -2706,8 +3425,39 @@ function BookPaperView({
           </div>
         )}
 
+        {page.kind === 'formula' && (
+          <div style={page.formulaSheetBoxed ? { padding: '8px', border: '1.5px solid #222', borderRadius: '4px', backgroundColor: '#ffffff' } : { padding: '8px' }}>
+            <div style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '1px', marginBottom: '8px', borderBottom: page.formulaSheetBoxed ? '1.5px solid #222' : '1px solid #222', paddingBottom: '4px' }}>FORMULA SHEET</div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+              {(page.formulaSheetTerms || []).map((f) => (
+                <div key={f.id} style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                  <div style={{ fontSize: '0.68rem', fontWeight: 'bold', color: '#222' }}>{f.name}</div>
+                  <div style={{ fontSize: '0.75rem', color: '#000' }}>
+                    <MathFormula latex={f.latex || f.equation || ''} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {page.kind === 'content' && (
           <div>
+            {page.formulaSheetTerms && (
+              <div style={{ marginTop: '10px', marginBottom: '10px', padding: '8px', border: page.formulaSheetBoxed ? '1.5px solid #222' : 'none', borderRadius: page.formulaSheetBoxed ? '4px' : '0', backgroundColor: page.formulaSheetBoxed ? '#ffffff' : 'transparent' }}>
+                <div style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '0.72rem', letterSpacing: '1px', marginBottom: '6px', borderBottom: '1px solid #222', paddingBottom: '4px' }}>FORMULA SHEET</div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                  {page.formulaSheetTerms.map((f) => (
+                    <div key={f.id} style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                      <div style={{ fontSize: '0.62rem', fontWeight: 'bold', color: '#222' }}>{f.name}</div>
+                      <div style={{ fontSize: '0.7rem', color: '#000' }}>
+                        <MathFormula latex={f.latex || f.equation || ''} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             {page.wordBankTerms && <WordBankBox terms={page.wordBankTerms} />}
             {(page.blocks || []).map((block, blockIndex) => {
               const sectionId = block.id;

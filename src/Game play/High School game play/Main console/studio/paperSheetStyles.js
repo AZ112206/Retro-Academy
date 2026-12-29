@@ -3,7 +3,7 @@
 
 export const paperSheetStyles = {
   paper: {
-    backgroundColor: '#f2eddf',
+    backgroundColor: '#ffffff',
     color: '#1c1c1c',
     borderRadius: '2px',
     padding: '18px 22px',

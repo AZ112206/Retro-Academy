@@ -33,6 +33,7 @@ import { paperSheetStyles } from './paperSheetStyles.js';
 import { extraTypesFor, findExtraType } from './subjectTypes';
 import TextbookView from './textbooks/TextbookView.jsx';
 import ScienceTextbookLibrary from './textbooks/science/ScienceTextbookLibrary.jsx';
+import ScienceAssessmentStudio from './textbooks/science/ScienceAssessmentStudio.jsx';
 import VocabListsStudio from './VocabListsStudio.jsx';
 import BookClosetStudio from './book_closet/BookClosetStudio.jsx';
 import { MathText } from './MathFormula.jsx';

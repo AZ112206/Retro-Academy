@@ -47,11 +47,25 @@
                 {
                   "term": "Scientific notation",
                   "definition": "A compact way to write numbers using a power of ten."
+                },
+                {
+                  "term": "Independent variable",
+                  "definition": "The quantity changed or controlled in an experiment."
+                },
+                {
+                  "term": "Dependent variable",
+                  "definition": "The quantity measured as the outcome in an experiment."
+                },
+                {
+                  "term": "Control variable",
+                  "definition": "A quantity kept constant so it does not affect the result."
+                },
+                {
+                  "term": "Significant figures",
+                  "definition": "The digits in a measurement that carry meaningful precision."
                 }
               ],
-              "figureIds": [
-                "position-time-graph"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-1-1-density",
@@ -140,11 +154,13 @@
                 {
                   "term": "Resultant",
                   "definition": "The single vector sum of two or more vectors."
+                },
+                {
+                  "term": "Vector resolution",
+                  "definition": "Breaking a vector into perpendicular components."
                 }
               ],
-              "figureIds": [
-                "projectile-motion"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-1-2-vector-components",
@@ -248,6 +264,18 @@
                 {
                   "term": "Acceleration",
                   "definition": "The rate at which velocity changes (a = Δv / Δt), measured in m/s²."
+                },
+                {
+                  "term": "Constant velocity",
+                  "definition": "Motion at an unchanging speed in a straight line."
+                },
+                {
+                  "term": "Initial velocity",
+                  "definition": "The velocity of an object at the start of a time interval."
+                },
+                {
+                  "term": "Final velocity",
+                  "definition": "The velocity of an object at the end of a time interval."
                 }
               ],
               "figureIds": [
@@ -356,22 +384,29 @@
               ],
               "formulas": [
                 {
-                  "id": "form-phys-2-2-velocity-time",
-                  "name": "Velocity–Time",
-                  "equation": "v = v₀ + a t",
+                  "id": "form-phys-2-2-kinematic-1",
+                  "name": "Kinematic Equation 1 — Velocity–Time",
+                  "equation": "v = v₀ + a × t",
                   "latex": "v = v_0 + a t",
                   "variables": "v = final velocity (m/s), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)"
                 },
                 {
-                  "id": "form-phys-2-2-displacement-time",
-                  "name": "Displacement–Time",
-                  "equation": "Δx = v₀t + ½ a t²",
+                  "id": "form-phys-2-2-kinematic-2",
+                  "name": "Kinematic Equation 2 — Displacement–Time",
+                  "equation": "Δx = v₀ × t + ½ × a × t²",
                   "latex": "\\Delta x = v_0 t + \\tfrac{1}{2} a t^2",
                   "variables": "Δx = displacement (m), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)"
                 },
                 {
-                  "id": "form-phys-2-2-average-velocity",
-                  "name": "Average Velocity",
+                  "id": "form-phys-2-2-kinematic-3",
+                  "name": "Kinematic Equation 3 — Time-Free Velocity",
+                  "equation": "v² = v₀² + 2 × a × Δx",
+                  "latex": "v^2 = v_0^2 + 2 a \\Delta x",
+                  "variables": "v = final velocity (m/s), v₀ = initial velocity (m/s), a = acceleration (m/s²), Δx = displacement (m)"
+                },
+                {
+                  "id": "form-phys-2-2-kinematic-4",
+                  "name": "Kinematic Equation 4 — Average Velocity",
                   "equation": "v_avg = (v₀ + v) ÷ 2",
                   "latex": "v_{\\text{avg}} = \\dfrac{v_0 + v}{2}",
                   "variables": "v_avg = average velocity (m/s), v₀ = initial velocity (m/s), v = final velocity (m/s)"
@@ -457,6 +492,10 @@
                 {
                   "term": "Constant acceleration",
                   "definition": "Acceleration that stays the same in size and direction, so the kinematic equations apply."
+                },
+                {
+                  "term": "Kinematic equations",
+                  "definition": "Equations relating displacement, velocity, acceleration, and time for constant acceleration."
                 }
               ],
               "figureIds": [
@@ -464,25 +503,32 @@
               ],
               "formulas": [
                 {
-                  "id": "form-phys-3-1-velocity-time",
-                  "name": "Velocity–Time",
+                  "id": "form-phys-3-1-kinematic-1",
+                  "name": "Kinematic Equation 1 — Velocity–Time",
                   "equation": "v = v₀ + a × t",
                   "latex": "v = v_0 + a t",
                   "variables": "v = final velocity (m/s), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)"
                 },
                 {
-                  "id": "form-phys-3-1-displacement-time",
-                  "name": "Displacement–Time",
+                  "id": "form-phys-3-1-kinematic-2",
+                  "name": "Kinematic Equation 2 — Displacement–Time",
                   "equation": "Δx = v₀ × t + ½ × a × t²",
                   "latex": "\\Delta x = v_0 t + \\tfrac{1}{2} a t^2",
                   "variables": "Δx = displacement (m), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)"
                 },
                 {
-                  "id": "form-phys-3-1-time-free-velocity",
-                  "name": "Time-Free Velocity",
+                  "id": "form-phys-3-1-kinematic-3",
+                  "name": "Kinematic Equation 3 — Time-Free Velocity",
                   "equation": "v² = v₀² + 2 × a × Δx",
                   "latex": "v^2 = v_0^2 + 2 a \\Delta x",
                   "variables": "v = final velocity (m/s), v₀ = initial velocity (m/s), a = acceleration (m/s²), Δx = displacement (m)"
+                },
+                {
+                  "id": "form-phys-3-1-kinematic-4",
+                  "name": "Kinematic Equation 4 — Average Velocity",
+                  "equation": "Δx = ((v₀ + v) ÷ 2) × t",
+                  "latex": "\\Delta x = \\left(\\dfrac{v_0 + v}{2}\\right) t",
+                  "variables": "Δx = displacement (m), v₀ = initial velocity (m/s), v = final velocity (m/s), t = time (s)"
                 }
               ],
               "workedExamples": [
@@ -691,6 +737,13 @@
                   "equation": "R = v₀² × sin(2θ) ÷ g",
                   "latex": "R = \\dfrac{v_0^2 \\sin(2\\theta)}{g}",
                   "variables": "R = horizontal range (m), v₀ = launch speed (m/s), θ = launch angle (°), g = gravitational acceleration (m/s²)"
+                },
+                {
+                  "id": "form-phys-4-1-relative-velocity",
+                  "name": "Relative Velocity",
+                  "equation": "v_A rel B = v_A − v_B",
+                  "latex": "v_{A\\,\\text{rel}\\,B} = v_A - v_B",
+                  "variables": "v_A = velocity of object A (m/s), v_B = velocity of observer B (m/s), result = relative velocity (m/s)"
                 }
               ],
               "workedExamples": [
@@ -791,6 +844,13 @@
                   "equation": "R = v₀² sin(2θ) ÷ g",
                   "latex": "R = \\dfrac{v_0^2 \\sin(2\\theta)}{g}",
                   "variables": "R = range (m), v₀ = launch speed (m/s), θ = launch angle, g = 9.8 m/s²"
+                },
+                {
+                  "id": "form-phys-4-2-max-height",
+                  "name": "Projectile Maximum Height",
+                  "equation": "H = (v₀² × sin²θ) ÷ (2 × g)",
+                  "latex": "H = \\dfrac{v_0^2 \\sin^2\\theta}{2g}",
+                  "variables": "H = maximum height (m), v₀ = launch speed (m/s), θ = launch angle, g = 9.8 m/s²"
                 }
               ],
               "workedExamples": [
@@ -881,6 +941,18 @@
                 {
                   "term": "Friction",
                   "definition": "A force opposing sliding between two surfaces in contact."
+                },
+                {
+                  "term": "Free-body diagram",
+                  "definition": "A sketch showing all forces acting on one object as labeled arrows."
+                },
+                {
+                  "term": "Action–reaction pair",
+                  "definition": "Two equal and opposite forces exerted on different objects."
+                },
+                {
+                  "term": "Equilibrium",
+                  "definition": "A state where net force is zero and motion does not change."
                 }
               ],
               "figureIds": [
@@ -981,6 +1053,10 @@
                 {
                   "term": "Newton's third law",
                   "definition": "For every action force there is an equal and opposite reaction force on another object."
+                },
+                {
+                  "term": "Equilibrium",
+                  "definition": "A state where net force = 0 N and acceleration = 0 m/s²."
                 }
               ],
               "figureIds": [
@@ -1089,6 +1165,10 @@
                 {
                   "term": "Tension",
                   "definition": "The pulling force carried along a rope, string, or cable."
+                },
+                {
+                  "term": "Coefficient of friction (μ)",
+                  "definition": "A dimensionless number comparing friction force to normal force for a pair of surfaces."
                 }
               ],
               "figureIds": [
@@ -1115,6 +1195,13 @@
                   "equation": "f_k = μ_k × N",
                   "latex": "f_k = \\mu_k N",
                   "variables": "f_k = kinetic friction (N), μ_k = kinetic coefficient (unitless), N = normal force (N)"
+                },
+                {
+                  "id": "form-phys-6-1-connected-objects",
+                  "name": "Connected Objects",
+                  "equation": "a = F_net ÷ (m₁ + m₂)",
+                  "latex": "a = \\dfrac{F_{\\text{net}}}{m_1 + m_2}",
+                  "variables": "a = shared acceleration (m/s²), F_net = net external force (N), m₁, m₂ = masses (kg)"
                 }
               ],
               "workedExamples": [
@@ -1298,6 +1385,10 @@
                 {
                   "term": "Period (T)",
                   "definition": "The time for one complete revolution or cycle, measured in seconds."
+                },
+                {
+                  "term": "Gravitational constant (G)",
+                  "definition": "The universal constant 6.67 × 10⁻¹¹ N·m²/kg² in Newton's gravitation law."
                 }
               ],
               "figureIds": [
@@ -1324,6 +1415,13 @@
                   "equation": "F = G × m₁ × m₂ ÷ r²",
                   "latex": "F = G \\dfrac{m_1 m_2}{r^2}",
                   "variables": "F = gravitational force (N), G = 6.67 × 10⁻¹¹ N·m²/kg², m₁, m₂ = masses (kg), r = center-to-center distance (m)"
+                },
+                {
+                  "id": "form-phys-7-1-circular-speed-period",
+                  "name": "Circular Speed & Period",
+                  "equation": "v = 2π × r ÷ T",
+                  "latex": "v = \\dfrac{2\\pi r}{T}",
+                  "variables": "v = circular speed (m/s), r = radius (m), T = period for one revolution (s)"
                 }
               ],
               "workedExamples": [
@@ -1398,6 +1496,22 @@
                 {
                   "term": "Centripetal acceleration",
                   "definition": "The inward acceleration that keeps an object on a circular path."
+                },
+                {
+                  "term": "Torque",
+                  "definition": "A twisting force that causes rotation about an axis."
+                },
+                {
+                  "term": "Moment of inertia",
+                  "definition": "A measure of how mass is distributed relative to the rotation axis."
+                },
+                {
+                  "term": "Angular acceleration",
+                  "definition": "The rate of change of angular velocity."
+                },
+                {
+                  "term": "Angular momentum",
+                  "definition": "The rotational motion of an object, equal to Iω."
                 }
               ],
               "figureIds": [
@@ -1424,6 +1538,27 @@
                   "equation": "a_c = v² ÷ r",
                   "latex": "a_c = \\dfrac{v^2}{r}",
                   "variables": "a_c = centripetal acceleration (m/s²), v = speed (m/s), r = radius (m)"
+                },
+                {
+                  "id": "form-phys-7-2-angular-accel",
+                  "name": "Angular Acceleration",
+                  "equation": "α = Δω ÷ Δt",
+                  "latex": "\\alpha = \\dfrac{\\Delta \\omega}{\\Delta t}",
+                  "variables": "α = angular acceleration (rad/s²), Δω = change in angular velocity (rad/s), Δt = time (s)"
+                },
+                {
+                  "id": "form-phys-7-2-torque",
+                  "name": "Torque",
+                  "equation": "τ = r × F × sin θ",
+                  "latex": "\\tau = r F \\sin\\theta",
+                  "variables": "τ = torque (N·m), r = lever arm (m), F = force (N), θ = angle between r and F"
+                },
+                {
+                  "id": "form-phys-7-2-rotational-ke",
+                  "name": "Rotational Kinetic Energy",
+                  "equation": "KE_rot = ½ × I × ω²",
+                  "latex": "KE_{\\text{rot}} = \\tfrac{1}{2} I \\omega^2",
+                  "variables": "KE_rot = rotational kinetic energy (J), I = moment of inertia (kg·m²), ω = angular velocity (rad/s)"
                 }
               ],
               "workedExamples": [
@@ -1508,9 +1643,7 @@
                   "definition": "A curved path around a larger mass under gravity."
                 }
               ],
-              "figureIds": [
-                "circular-motion"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-8-1-newton-s-law-of-gravitatio",
@@ -1632,6 +1765,13 @@
                   "equation": "v_esc = √(2 G M ÷ r)",
                   "latex": "v_{\\text{esc}} = \\sqrt{\\dfrac{2 G M}{r}}",
                   "variables": "v_esc = escape speed (m/s), G = 6.67 × 10⁻¹¹ N·m²/kg², M = mass (kg), r = distance from center (m)"
+                },
+                {
+                  "id": "form-phys-8-2-kepler-third",
+                  "name": "Kepler's Third Law",
+                  "equation": "T² = (4π² × r³) ÷ (G × M)",
+                  "latex": "T^2 = \\dfrac{4\\pi^2 r^3}{GM}",
+                  "variables": "T = orbital period (s), r = orbit radius (m), G = 6.67 × 10⁻¹¹ N·m²/kg², M = central mass (kg)"
                 }
               ],
               "workedExamples": [
@@ -1822,6 +1962,10 @@
                 {
                   "term": "Conservation of energy",
                   "definition": "The total energy of an isolated system stays constant; energy only transforms."
+                },
+                {
+                  "term": "Spring constant (k)",
+                  "definition": "A measure of spring stiffness in newtons per meter (N/m); larger k means a stiffer spring."
                 }
               ],
               "figureIds": [
@@ -1930,11 +2074,13 @@
                 {
                   "term": "Simple machine",
                   "definition": "A device like a lever, pulley, or ramp that changes the size or direction of a force."
+                },
+                {
+                  "term": "Mechanical advantage",
+                  "definition": "The ratio of output force to input force for a machine."
                 }
               ],
-              "figureIds": [
-                "energy-conservation"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-10-1-power",
@@ -1956,6 +2102,13 @@
                   "equation": "Efficiency = (useful output energy ÷ total input energy) × 100%",
                   "latex": "\\text{Efficiency} = \\dfrac{\\text{useful output energy}}{\\text{total input energy}} \\times 100\\%",
                   "variables": "useful output energy = work the machine delivers (J), total input energy = energy put in (J), result = efficiency (%)"
+                },
+                {
+                  "id": "form-phys-10-1-mechanical-advantage",
+                  "name": "Mechanical Advantage",
+                  "equation": "MA = output force ÷ input force",
+                  "latex": "MA = \\dfrac{\\text{output force}}{\\text{input force}}",
+                  "variables": "MA = mechanical advantage (unitless), output force = load force (N), input force = effort force (N)"
                 }
               ],
               "workedExamples": [
@@ -2033,9 +2186,7 @@
                   "definition": "A grooved wheel that changes the direction or size of a rope force."
                 }
               ],
-              "figureIds": [
-                "energy-conservation"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-10-2-mechanical-advantage",
@@ -2165,6 +2316,13 @@
                   "equation": "J = Δp = m × v_f − m × v_i",
                   "latex": "J = \\Delta p = m v_f - m v_i",
                   "variables": "J = impulse (N·s), Δp = change in momentum (kg·m/s), m = mass (kg), v_f = final velocity (m/s), v_i = initial velocity (m/s)"
+                },
+                {
+                  "id": "form-phys-11-1-newton-s-second-law-moment",
+                  "name": "Newton’s Second Law (momentum form)",
+                  "equation": "F_net = Δp ÷ Δt",
+                  "latex": "F_{\\text{net}} = \\dfrac{\\Delta p}{\\Delta t}",
+                  "variables": "F_net = net force (N), Δp = change in momentum (kg·m/s), Δt = time interval (s)"
                 }
               ],
               "workedExamples": [
@@ -2357,11 +2515,17 @@
                 {
                   "term": "Pascal",
                   "definition": "The SI unit of pressure; 1 Pa = 1 N/m²."
+                },
+                {
+                  "term": "Gauge pressure",
+                  "definition": "Pressure measured relative to atmospheric pressure."
+                },
+                {
+                  "term": "Continuity equation",
+                  "definition": "The relation A₁v₁ = A₂v₂ for fluid flow in a pipe."
                 }
               ],
-              "figureIds": [
-                "momentum-collision"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-12-1-density",
@@ -2459,9 +2623,7 @@
                   "definition": "A faster-moving fluid has lower pressure than a slower one."
                 }
               ],
-              "figureIds": [
-                "momentum-collision"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-12-2-buoyant-force",
@@ -2565,11 +2727,21 @@
                 {
                   "term": "Internal energy",
                   "definition": "The total energy of the particles inside a substance."
+                },
+                {
+                  "term": "Latent heat",
+                  "definition": "Heat absorbed or released during a phase change without temperature change."
+                },
+                {
+                  "term": "Heat of fusion",
+                  "definition": "The heat needed to change a solid into a liquid at its melting point."
+                },
+                {
+                  "term": "Heat of vaporization",
+                  "definition": "The heat needed to change a liquid into a gas at its boiling point."
                 }
               ],
-              "figureIds": [
-                "transverse-wave"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-13-1-heat-exchange",
@@ -2591,6 +2763,20 @@
                   "equation": "T_C = T_K − 273.15",
                   "latex": "T_C = T_K - 273.15",
                   "variables": "T_C = temperature in °C, T_K = temperature in kelvin"
+                },
+                {
+                  "id": "form-phys-13-1-heat-fusion",
+                  "name": "Heat of Fusion",
+                  "equation": "Q = m × L_f",
+                  "latex": "Q = m L_f",
+                  "variables": "Q = heat (J), m = mass (kg), L_f = heat of fusion (J/kg)"
+                },
+                {
+                  "id": "form-phys-13-1-heat-vaporization",
+                  "name": "Heat of Vaporization",
+                  "equation": "Q = m × L_v",
+                  "latex": "Q = m L_v",
+                  "variables": "Q = heat (J), m = mass (kg), L_v = heat of vaporization (J/kg)"
                 }
               ],
               "workedExamples": [
@@ -2665,11 +2851,13 @@
                 {
                   "term": "Entropy",
                   "definition": "A measure of the disorder or spread-out energy in a system."
+                },
+                {
+                  "term": "Carnot efficiency",
+                  "definition": "The maximum possible efficiency of a heat engine between two temperatures."
                 }
               ],
-              "figureIds": [
-                "transverse-wave"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-13-2-first-law-of-thermodynamic",
@@ -2781,6 +2969,10 @@
                 {
                   "term": "Frequency (f)",
                   "definition": "The number of complete cycles that pass a point each second, measured in hertz (Hz)."
+                },
+                {
+                  "term": "Period (T)",
+                  "definition": "The time for one complete wave cycle; T = 1/f."
                 }
               ],
               "figureIds": [
@@ -2881,6 +3073,10 @@
                 {
                   "term": "Interference",
                   "definition": "The combining of two or more waves; in phase adds, out of phase cancels."
+                },
+                {
+                  "term": "Diffraction",
+                  "definition": "The spreading of waves as they pass around obstacles or through openings."
                 }
               ],
               "figureIds": [
@@ -2989,6 +3185,10 @@
                 {
                   "term": "Doppler effect",
                   "definition": "The apparent frequency change caused by relative motion between a wave source and an observer."
+                },
+                {
+                  "term": "Decibel (dB)",
+                  "definition": "A logarithmic unit used to measure sound intensity level."
                 }
               ],
               "figureIds": [
@@ -3015,6 +3215,20 @@
                   "equation": "f′ = f (v ÷ (v ∓ v_s))",
                   "latex": "f' = f \\dfrac{v}{v \\mp v_s}",
                   "variables": "f′ = observed frequency (Hz), f = source frequency (Hz), v = sound speed (m/s), v_s = source speed (m/s)"
+                },
+                {
+                  "id": "form-phys-15-1-intensity",
+                  "name": "Sound Intensity",
+                  "equation": "I = P ÷ A",
+                  "latex": "I = \\dfrac{P}{A}",
+                  "variables": "I = intensity (W/m²), P = power (W), A = area (m²)"
+                },
+                {
+                  "id": "form-phys-15-1-decibel",
+                  "name": "Sound Intensity Level (dB)",
+                  "equation": "β = 10 × log₁₀(I ÷ I₀)",
+                  "latex": "\\beta = 10 \\log_{10}\\!\\left(\\dfrac{I}{I_0}\\right)",
+                  "variables": "β = sound level (dB), I = intensity (W/m²), I₀ = reference intensity (W/m²)"
                 }
               ],
               "workedExamples": [
@@ -3197,6 +3411,30 @@
                 {
                   "term": "Index of refraction (n)",
                   "definition": "The ratio n = c/v of light's speed in vacuum to its speed in a material."
+                },
+                {
+                  "term": "Focal point",
+                  "definition": "The point where parallel rays of light converge after passing through a converging lens or mirror."
+                },
+                {
+                  "term": "Focal length",
+                  "definition": "The distance from a lens or mirror to its focal point."
+                },
+                {
+                  "term": "Critical angle",
+                  "definition": "The angle of incidence that produces a 90° refracted ray."
+                },
+                {
+                  "term": "Total internal reflection",
+                  "definition": "Reflection that occurs when light hits a boundary at an angle greater than the critical angle."
+                },
+                {
+                  "term": "Converging lens",
+                  "definition": "A lens that brings parallel rays together."
+                },
+                {
+                  "term": "Diverging lens",
+                  "definition": "A lens that spreads parallel rays apart."
                 }
               ],
               "figureIds": [
@@ -3223,6 +3461,13 @@
                   "equation": "n = c ÷ v",
                   "latex": "n = \\dfrac{c}{v}",
                   "variables": "n = index of refraction (unitless), c = speed of light in vacuum (m/s), v = speed of light in the material (m/s)"
+                },
+                {
+                  "id": "form-phys-16-1-wave-speed-of-light",
+                  "name": "Wave Speed of Light",
+                  "equation": "c = f × λ",
+                  "latex": "c = f \\lambda",
+                  "variables": "c = speed of light (m/s), f = frequency (Hz), λ = wavelength (m)"
                 }
               ],
               "workedExamples": [
@@ -3413,11 +3658,13 @@
                 {
                   "term": "Electric potential difference",
                   "definition": "Voltage — the energy transferred per unit charge (V = W/q), measured in volts (V)."
+                },
+                {
+                  "term": "Elementary charge",
+                  "definition": "The smallest known unit of free charge, e ≈ 1.60 × 10⁻¹⁹ C (electron is -e, proton is +e)."
                 }
               ],
-              "figureIds": [
-                "circuit-series-parallel"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-17-1-coulomb-s-law",
@@ -3439,6 +3686,13 @@
                   "equation": "V = W ÷ q",
                   "latex": "V = \\dfrac{W}{q}",
                   "variables": "V = voltage (V), W = energy transferred (J), q = charge (C)"
+                },
+                {
+                  "id": "form-phys-17-1-elementary-charge",
+                  "name": "Elementary Charge",
+                  "equation": "e ≈ 1.60 × 10⁻¹⁹ C",
+                  "latex": "e \\approx 1.60 \\times 10^{-19}\\ \\text{C}",
+                  "variables": "e = charge magnitude of one electron or proton (C); electron is −e, proton is +e"
                 }
               ],
               "workedExamples": [
@@ -3515,9 +3769,7 @@
                   "definition": "Connecting an object to Earth so extra charge can flow away."
                 }
               ],
-              "figureIds": [
-                "circuit-series-parallel"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-17-2-electric-field-from-force",
@@ -3621,6 +3873,22 @@
                 {
                   "term": "Resistor",
                   "definition": "A circuit component with a fixed or adjustable resistance used to control current."
+                },
+                {
+                  "term": "Electric power",
+                  "definition": "The rate of electrical energy transfer, P = IV, measured in watts (W)."
+                },
+                {
+                  "term": "Conventional current",
+                  "definition": "The flow of positive charge from high to low potential."
+                },
+                {
+                  "term": "Ammeter",
+                  "definition": "A device that measures electric current."
+                },
+                {
+                  "term": "Voltmeter",
+                  "definition": "A device that measures potential difference."
                 }
               ],
               "figureIds": [
@@ -3647,6 +3915,34 @@
                   "equation": "P = I × V",
                   "latex": "P = I V",
                   "variables": "P = power (W), I = current (A), V = voltage (V)"
+                },
+                {
+                  "id": "form-phys-18-1-power-dissipated-by-a-resi",
+                  "name": "Power Dissipated by a Resistor",
+                  "equation": "P = I² × R",
+                  "latex": "P = I^2 R",
+                  "variables": "P = power (W), I = current (A), R = resistance (Ω)"
+                },
+                {
+                  "id": "form-phys-18-1-resistance-of-a-wire",
+                  "name": "Resistance of a Wire",
+                  "equation": "R = ρ × L ÷ A",
+                  "latex": "R = \\dfrac{\\rho L}{A}",
+                  "variables": "R = resistance (Ω), ρ = resistivity (Ω·m), L = length (m), A = cross-sectional area (m²)"
+                },
+                {
+                  "id": "form-phys-18-1-power-i2r",
+                  "name": "Electric Power (Current & Resistance)",
+                  "equation": "P = I² × R",
+                  "latex": "P = I^2 R",
+                  "variables": "P = power (W), I = current (A), R = resistance (Ω)"
+                },
+                {
+                  "id": "form-phys-18-1-power-v2r",
+                  "name": "Electric Power (Voltage & Resistance)",
+                  "equation": "P = V² ÷ R",
+                  "latex": "P = \\dfrac{V^2}{R}",
+                  "variables": "P = power (W), V = voltage (V), R = resistance (Ω)"
                 }
               ],
               "workedExamples": [
@@ -3721,6 +4017,14 @@
                 {
                   "term": "Kirchhoff's junction rule",
                   "definition": "The total current entering a junction equals the total current leaving it (charge conservation)."
+                },
+                {
+                  "term": "Voltmeter",
+                  "definition": "An instrument that measures voltage across a component and is connected in parallel."
+                },
+                {
+                  "term": "Kirchhoff's loop rule",
+                  "definition": "The sum of potential changes around any closed loop is zero."
                 }
               ],
               "figureIds": [
@@ -3747,6 +4051,13 @@
                   "equation": "V_total = V₁ + V₂ + V₃ + …",
                   "latex": "V_{\\text{total}} = V_1 + V_2 + V_3 + \\cdots",
                   "variables": "V_total = total voltage (V), V₁, V₂, V₃ = voltage drops across components (V)"
+                },
+                {
+                  "id": "form-phys-18-2-kirchhoff-s-junction-rule",
+                  "name": "Kirchhoff’s Junction Rule",
+                  "equation": "ΣI_in = ΣI_out",
+                  "latex": "\\Sigma I_{\\text{in}} = \\Sigma I_{\\text{out}}",
+                  "variables": "ΣI_in = total current entering a junction (A), ΣI_out = total current leaving (A)"
                 }
               ],
               "workedExamples": [
@@ -3829,6 +4140,10 @@
                 {
                   "term": "Electromagnet",
                   "definition": "A magnet made from a current-carrying coil, often with an iron core; its magnetism can be switched off."
+                },
+                {
+                  "term": "Right-hand rule",
+                  "definition": "A hand orientation rule that predicts the direction of magnetic force, field, or induced current."
                 }
               ],
               "figureIds": [
@@ -3922,6 +4237,10 @@
                 {
                   "term": "Lenz's law",
                   "definition": "An induced current flows in the direction that opposes the change in magnetic flux that produced it."
+                },
+                {
+                  "term": "Transformer",
+                  "definition": "A device with two coils that steps AC voltage up or down using electromagnetic induction."
                 }
               ],
               "figureIds": [
@@ -4038,11 +4357,25 @@
                 {
                   "term": "Planck's constant (h)",
                   "definition": "The fundamental constant h ≈ 6.63 × 10⁻³⁴ J·s relating photon energy to frequency."
+                },
+                {
+                  "term": "de Broglie wavelength",
+                  "definition": "The wavelength λ = h/(mv) associated with a particle of momentum mv."
+                },
+                {
+                  "term": "Work function",
+                  "definition": "The minimum energy needed to remove an electron from a metal."
+                },
+                {
+                  "term": "Threshold frequency",
+                  "definition": "The minimum light frequency that can eject electrons in the photoelectric effect."
+                },
+                {
+                  "term": "Wave-particle duality",
+                  "definition": "The idea that light and matter show both wave and particle properties."
                 }
               ],
-              "figureIds": [
-                "refraction-lens"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-phys-20-1-photon-energy",
@@ -4064,6 +4397,13 @@
                   "equation": "λ = h ÷ (m × v)",
                   "latex": "\\lambda = \\dfrac{h}{m v}",
                   "variables": "λ = matter wavelength (m), h = Planck’s constant (J·s), m = mass (kg), v = speed (m/s)"
+                },
+                {
+                  "id": "form-phys-20-1-photoelectric",
+                  "name": "Photoelectric Maximum KE",
+                  "equation": "KE_max = h × f − φ",
+                  "latex": "KE_{\\max} = h f - \\phi",
+                  "variables": "KE_max = maximum electron kinetic energy (J), h = Planck’s constant (J·s), f = light frequency (Hz), φ = work function (J)"
                 }
               ],
               "workedExamples": [
@@ -4138,6 +4478,30 @@
                 {
                   "term": "Fission",
                   "definition": "The splitting of a heavy nucleus into lighter nuclei, releasing energy and neutrons."
+                },
+                {
+                  "term": "Fusion",
+                  "definition": "The joining of light nuclei into a heavier nucleus, releasing energy — the process powering stars."
+                },
+                {
+                  "term": "Alpha decay",
+                  "definition": "Emission of a helium nucleus from a radioactive nucleus."
+                },
+                {
+                  "term": "Beta decay",
+                  "definition": "Emission of an electron or positron from a radioactive nucleus."
+                },
+                {
+                  "term": "Gamma decay",
+                  "definition": "Emission of high-energy photons from an excited nucleus."
+                },
+                {
+                  "term": "Mass defect",
+                  "definition": "The difference between the mass of a nucleus and its separate nucleons."
+                },
+                {
+                  "term": "Binding energy",
+                  "definition": "The energy required to break a nucleus into its nucleons."
                 }
               ],
               "figureIds": [

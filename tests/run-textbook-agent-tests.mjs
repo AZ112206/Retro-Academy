@@ -1107,7 +1107,7 @@ await test('physics tracks: registry registers Standard, Honors, and Advanced wi
   assert.equal(typeof courses[0].renderFigure, 'function');
   assert.equal(courses[0].renderFigure('projectile-motion'), courses[2].renderFigure('projectile-motion'));
   assert.deepEqual(courses.map((course) => course.textbook.track), ['standard', 'honors', 'advanced']);
-  assert.deepEqual(courses.map((course) => countChapters(course)), [14, 20, 19]);
+  assert.deepEqual(courses.map((course) => countChapters(course)), [14, 20, 20]);
   assert.equal(getTextbookCourse('physics', 'physics-honors').textbook, physicsTextbook);
 });
 
@@ -1115,7 +1115,7 @@ await test('physics tracks: every chapter title matches the required list', () =
   const expected = {
     standard: ['Introduction to Physics & Measurements', 'Motion in One Dimension (Speed & Velocity)', 'Acceleration & Gravity', "Forces & Newton's Laws of Motion", 'Gravity, Weight & Orbits', 'Work, Energy & Simple Machines', 'Momentum & Collisions', 'Thermal Energy & Heat', 'Waves & Wave Properties', 'Sound', 'Light & the Electromagnetic Spectrum', 'Static Electricity', "Simple Electric Circuits (Ohm's Law)", 'Magnetism & Intro to Modern/Nuclear Physics'],
     honors: ['Introduction to Physics, Units & Vectors', 'Motion in One Dimension', 'Acceleration & Free Fall', 'Motion in Two Dimensions & Projectiles', "Forces & Newton's Laws of Motion", 'Friction & Inclined Planes', 'Circular & Rotational Motion', "Newton's Law of Gravitation & Orbits", 'Work, Energy & Power', 'Simple Machines & Efficiency', 'Momentum, Impulse & Collisions', 'Fluids & Pressure', 'Thermal Energy, Heat & Thermodynamics', 'Harmonic Motion & Mechanical Waves', 'Sound & Resonance', 'Light, Mirrors & Lenses (Optics)', "Static Electricity & Coulomb's Law", 'Electric Current & Circuits', 'Magnetism & Electromagnetism', 'Quantum Nature of Light, The Atom & Nuclear Physics'],
-    advanced: ['Systems, Modeling & Experimental Analysis', '1D Kinematics & Motion Representations', '2D Kinematics, Relative Motion & Vectors', 'Multi-Force Systems, Dedicated FBDs, Friction & Inclined Planes', 'Coupled Systems, Pulleys & Atwood Machines (Symbolic)', 'Non-Uniform Circular Motion, Banked Curves & Kepler\'s Laws', 'Torque, Static Equilibrium, Rotational Dynamics & Angular Momentum', 'Work-Energy Theorem, Variable Forces, Springs & Conservative Systems', 'Impulse, Center of Mass, 1D/2D Elastic & Inelastic Collisions', 'Simple Harmonic Motion (Springs, Pendulums & Damping)', 'Fluid Statics (Density, Pressure, Pascal\'s Principle & Buoyancy)', 'Fluid Dynamics (Continuity & Bernoulli\'s Principle)', 'Kinetic Theory, Ideal Gas Law, PV Diagrams & Heat Engines', 'Standing Waves, Resonance, Beats & Quantitative Doppler Effect', 'Geometric Optics (Snell\'s Law, TIR & Multi-Lens/Mirror Systems)', 'Wave Optics (Double-Slit Interference, Thin Films & Diffraction Gratings)', 'Electrostatics, Electric Fields, Gauss (Conceptual) & Capacitors', 'Compound Circuits, Simultaneous Kirchhoff\'s Loops & RC Circuits (Intro)', 'Magnetic Forces, Faraday/Lenz Induction, Special Relativity & Nuclear Physics']
+    advanced: ['Systems, Modeling & Experimental Analysis', '1D Kinematics & Motion Representations', '2D Kinematics, Relative Motion & Vectors', 'Multi-Force Systems, Dedicated FBDs, Friction & Inclined Planes', 'Coupled Systems, Pulleys & Atwood Machines (Symbolic)', 'Non-Uniform Circular Motion, Banked Curves & Kepler\'s Laws', 'Work-Energy Theorem, Variable Forces, Springs & Conservative Systems', 'Impulse, Center of Mass, 1D/2D Elastic & Inelastic Collisions', 'Torque, Static Equilibrium, Rotational Dynamics & Angular Momentum', 'Simple Harmonic Motion (Springs, Pendulums & Damping)', 'Standing Waves, Resonance, Beats & Quantitative Doppler Effect', 'Fluid Statics (Density, Pressure, Pascal\'s Principle & Buoyancy)', 'Fluid Dynamics (Continuity & Bernoulli\'s Principle)', 'Kinetic Theory, Ideal Gas Law, PV Diagrams & Heat Engines', 'Electrostatics, Electric Fields, Gauss (Conceptual) & Capacitors', 'Compound Circuits, Simultaneous Kirchhoff\'s Loops & RC Circuits (Intro)', 'Magnetic Forces, Faraday/Lenz Induction & Electromagnetism', 'Geometric Optics: Reflection, Refraction, Mirrors & Lenses', 'Wave Optics: Interference, Diffraction & Thin Films', 'Modern Physics: Quantum, Atomic & Nuclear Physics']
   };
   const textbooks = { standard: standardTextbook, honors: physicsTextbook, advanced: advancedTextbook };
   for (const [track, textbook] of Object.entries(textbooks)) {
@@ -1126,16 +1126,16 @@ await test('physics tracks: every chapter title matches the required list', () =
 
 await test('physics tracks: every section meets its workedExamples and practiceProblems quotas', () => {
   const specs = {
-    standard: { track: 'standard', facts: [3, 4], formulas: [1, 2], vocab: [3, 4], examples: [1, 1], problems: [2, 3], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
-    honors: { track: 'honors', facts: [4, 4], formulas: [2, 3], vocab: [4, 4], examples: [1, 2], problems: [3, 4], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
-    advanced: { track: 'advanced', facts: [4, 5], formulas: [3, 3], vocab: [4, 5], examples: [2, 2], problems: [4, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'frq'] }
+    standard: { track: 'standard', facts: [3, 4], formulas: [1, 5], vocab: [3, 9], examples: [1, 1], problems: [2, 3], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
+    honors: { track: 'honors', facts: [4, 4], formulas: [2, 7], vocab: [4, 10], examples: [1, 2], problems: [3, 4], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
+    advanced: { track: 'advanced', facts: [4, 5], formulas: [3, 8], vocab: [4, 10], examples: [2, 2], problems: [4, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'frq'] }
   };
   const courses = Object.fromEntries(listTextbookCourses().filter((course) => course.subject === 'physics').map((course) => [course.courseId.replace('physics-', ''), course]));
   const frqCategories = new Set();
   for (const [track, spec] of Object.entries(specs)) {
     const rows = flattenSections(courses[track]);
     const sectionCount = rows.length;
-    assert.equal(sectionCount, { standard: 28, honors: 40, advanced: 44 }[track]);
+    assert.equal(sectionCount, { standard: 28, honors: 40, advanced: 38 }[track]);
     for (const { section } of rows) {
       const where = `${track} ${section.id}`;
       const checkRange = (value, [min, max], label) => {

@@ -17,8 +17,8 @@ const OLD = (oldId, extra = {}) => {
   return {
     title: extra.title || s.title,
     facts: extra.facts || s.keyFacts,
-    vocab: (extra.vocab || s.vocab.map((v) => [v.term, v.definition])).slice(0, 4),
-    formulas: (extra.formulas || s.formulas.map((f) => [f.name, f.equation, f.latex, f.variables])).slice(0, 3),
+    vocab: (extra.vocab ? [...s.vocab.map((v) => [v.term, v.definition]), ...extra.vocab] : s.vocab.map((v) => [v.term, v.definition])).slice(0, 10),
+    formulas: (extra.formulas ? (extra.replaceFormulas ? extra.formulas : [...s.formulas.map((f) => [f.name, f.equation, f.latex, f.variables]), ...extra.formulas]) : s.formulas.map((f) => [f.name, f.equation, f.latex, f.variables])).slice(0, 7),
     figures: extra.figures || s.figureIds || [],
     examples: extra.examples || [],
     problems: extra.problems || []
@@ -53,7 +53,11 @@ export default {
               ['SI unit', 'A standard measurement unit used in science, such as the meter or kilogram.'],
               ['Accuracy', 'How close a measurement is to the true value.'],
               ['Precision', 'How close repeated measurements are to each other.'],
-              ['Scientific notation', 'A compact way to write numbers using a power of ten.']
+              ['Scientific notation', 'A compact way to write numbers using a power of ten.'],
+              ['Independent variable', 'The quantity changed or controlled in an experiment.'],
+              ['Dependent variable', 'The quantity measured as the outcome in an experiment.'],
+              ['Control variable', 'A quantity kept constant so it does not affect the result.'],
+              ['Significant figures', 'The digits in a measurement that carry meaningful precision.']
             ],
             [
               ['Density', 'D = m ÷ V', 'D = \\dfrac{m}{V}', 'D = density (kg/m³), m = mass (kg), V = volume (m³)'],
@@ -70,6 +74,9 @@ export default {
             []
           ),
           OLD('sec-2-1', {
+            vocab: [
+              ['Vector resolution', 'Breaking a vector into perpendicular components.']
+            ],
             examples: [
               ['Resolve a Force Vector', 'A 50 N force points at 37° above the horizontal. Find its horizontal and vertical components.', ['Horizontal: Fx = F cos θ = 50 cos 37° ≈ 39.9 N.', 'Vertical: Fy = F sin θ = 50 sin 37° ≈ 30.1 N.'], 'Fx ≈ 39.9 N, Fy ≈ 30.1 N']
             ],
@@ -82,6 +89,11 @@ export default {
         ]),
         C('Motion in One Dimension', [
           OLD('sec-1-1', {
+            vocab: [
+              ['Constant velocity', 'Motion at an unchanging speed in a straight line.'],
+              ['Initial velocity', 'The velocity of an object at the start of a time interval.'],
+              ['Final velocity', 'The velocity of an object at the end of a time interval.']
+            ],
             examples: [
               ['Average Speed vs. Velocity', 'A cyclist rides 120 m east in 20 s, then 40 m west in 10 s. Find average speed and average displacement velocity.', ['Distance = 160 m; speed = 160 ÷ 30 ≈ 5.3 m/s.', 'Displacement = 120 − 40 = 80 m east; velocity = 80 ÷ 30 ≈ 2.7 m/s east.'], 'Speed ≈ 5.3 m/s; velocity ≈ 2.7 m/s east']
             ],
@@ -105,9 +117,10 @@ export default {
               ['Constant acceleration', 'Acceleration that does not change in size or direction.']
             ],
             [
-              ['Velocity–Time', 'v = v₀ + a t', 'v = v_0 + a t', 'v = final velocity (m/s), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)'],
-              ['Displacement–Time', 'Δx = v₀t + ½ a t²', '\\Delta x = v_0 t + \\tfrac{1}{2} a t^2', 'Δx = displacement (m), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)'],
-              ['Average Velocity', 'v_avg = (v₀ + v) ÷ 2', 'v_{\\text{avg}} = \\dfrac{v_0 + v}{2}', 'v_avg = average velocity (m/s), v₀ = initial velocity (m/s), v = final velocity (m/s)']
+              ['Kinematic Equation 1 — Velocity–Time', 'v = v₀ + a × t', 'v = v_0 + a t', 'v = final velocity (m/s), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)', 'form-phys-2-2-kinematic-1'],
+              ['Kinematic Equation 2 — Displacement–Time', 'Δx = v₀ × t + ½ × a × t²', '\\Delta x = v_0 t + \\tfrac{1}{2} a t^2', 'Δx = displacement (m), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)', 'form-phys-2-2-kinematic-2'],
+              ['Kinematic Equation 3 — Time-Free Velocity', 'v² = v₀² + 2 × a × Δx', 'v^2 = v_0^2 + 2 a \\Delta x', 'v = final velocity (m/s), v₀ = initial velocity (m/s), a = acceleration (m/s²), Δx = displacement (m)', 'form-phys-2-2-kinematic-3'],
+              ['Kinematic Equation 4 — Average Velocity', 'v_avg = (v₀ + v) ÷ 2', 'v_{\\text{avg}} = \\dfrac{v_0 + v}{2}', 'v_avg = average velocity (m/s), v₀ = initial velocity (m/s), v = final velocity (m/s)', 'form-phys-2-2-kinematic-4']
             ],
             [
               ['Displacement From a Velocity Graph', 'A cart starts at 4 m/s and speeds up steadily to 12 m/s in 5 s. Find its displacement.', ['Use the trapezoid area: average velocity = (4 + 12) ÷ 2 = 8 m/s.', 'Δx = 8 m/s × 5 s = 40 m.'], '40 m']
@@ -122,6 +135,16 @@ export default {
         ]),
         C('Acceleration & Free Fall', [
           OLD('sec-1-2', {
+            vocab: [
+              ['Kinematic equations', 'Equations relating displacement, velocity, acceleration, and time for constant acceleration.']
+            ],
+            replaceFormulas: true,
+            formulas: [
+              ['Kinematic Equation 1 — Velocity–Time', 'v = v₀ + a × t', 'v = v_0 + a t', 'v = final velocity (m/s), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)', 'form-phys-3-1-kinematic-1'],
+              ['Kinematic Equation 2 — Displacement–Time', 'Δx = v₀ × t + ½ × a × t²', '\\Delta x = v_0 t + \\tfrac{1}{2} a t^2', 'Δx = displacement (m), v₀ = initial velocity (m/s), a = acceleration (m/s²), t = time (s)', 'form-phys-3-1-kinematic-2'],
+              ['Kinematic Equation 3 — Time-Free Velocity', 'v² = v₀² + 2 × a × Δx', 'v^2 = v_0^2 + 2 a \\Delta x', 'v = final velocity (m/s), v₀ = initial velocity (m/s), a = acceleration (m/s²), Δx = displacement (m)', 'form-phys-3-1-kinematic-3'],
+              ['Kinematic Equation 4 — Average Velocity', 'Δx = ((v₀ + v) ÷ 2) × t', '\\Delta x = \\left(\\dfrac{v_0 + v}{2}\\right) t', 'Δx = displacement (m), v₀ = initial velocity (m/s), v = final velocity (m/s), t = time (s)', 'form-phys-3-1-kinematic-4']
+            ],
             examples: [
               ['Drop From a Cliff', 'A stone is dropped from a 45 m cliff. How long does it take to hit the ground? Use g = 9.8 m/s².', ['Use Δy = ½ g t² with v₀ = 0.', 't = √(2 × 45 ÷ 9.8) = √9.18 ≈ 3.0 s.'], 'About 3.0 s']
             ],
@@ -187,7 +210,8 @@ export default {
             [
               ['Horizontal Motion', 'x = vₓ t', 'x = v_x t', 'x = horizontal displacement (m), vₓ = horizontal velocity (m/s), t = time (s)'],
               ['Vertical Motion', 'y = v₀ᵧ t − ½ g t²', 'y = v_{0y} t - \\tfrac{1}{2} g t^2', 'y = vertical displacement (m), v₀ᵧ = initial vertical velocity (m/s), g = 9.8 m/s², t = time (s)'],
-              ['Range on Level Ground', 'R = v₀² sin(2θ) ÷ g', 'R = \\dfrac{v_0^2 \\sin(2\\theta)}{g}', 'R = range (m), v₀ = launch speed (m/s), θ = launch angle, g = 9.8 m/s²']
+              ['Range on Level Ground', 'R = v₀² sin(2θ) ÷ g', 'R = \\dfrac{v_0^2 \\sin(2\\theta)}{g}', 'R = range (m), v₀ = launch speed (m/s), θ = launch angle, g = 9.8 m/s²'],
+              ['Projectile Maximum Height', 'H = (v₀² × sin²θ) ÷ (2 × g)', 'H = \\dfrac{v_0^2 \\sin^2\\theta}{2g}', 'H = maximum height (m), v₀ = launch speed (m/s), θ = launch angle, g = 9.8 m/s²', 'form-phys-4-2-max-height']
             ],
             [
               ['Range of a Kicked Ball', 'A ball leaves the ground at 20 m/s at 30°. Find its range on level ground.', ['Use R = v₀² sin(2θ) ÷ g.', 'sin 60° ≈ 0.866, so R = 400(0.866) ÷ 9.8 ≈ 35.3 m.'], 'About 35.3 m']
@@ -208,6 +232,10 @@ export default {
       chapters: [
         C('Forces & Newton\'s Laws of Motion', [
           OLD('sec-3-1', {
+            vocab: [
+              ['Action–reaction pair', 'Two equal and opposite forces exerted on different objects.'],
+              ['Equilibrium', 'A state where net force is zero and motion does not change.']
+            ],
             examples: [
               ['Normal Force on a Table', 'A 10 kg box rests on a level table. Draw its vertical forces and find the normal force.', ['Weight acts down: w = mg = 10 × 9.8 = 98 N.', 'Vertical acceleration is zero, so N = w = 98 N upward.'], 'N = 98 N upward']
             ],
@@ -290,12 +318,19 @@ export default {
               ['Angular displacement', 'The angle through which an object rotates, measured in radians.'],
               ['Angular velocity', 'The rate of change of angular displacement, measured in rad/s.'],
               ['Radian', 'The angle that subtends an arc equal to the radius; 2π radians = 360°.'],
-              ['Centripetal acceleration', 'The inward acceleration that keeps an object on a circular path.']
+              ['Centripetal acceleration', 'The inward acceleration that keeps an object on a circular path.'],
+              ['Torque', 'A twisting force that causes rotation about an axis.'],
+              ['Moment of inertia', 'A measure of how mass is distributed relative to the rotation axis.'],
+              ['Angular acceleration', 'The rate of change of angular velocity.'],
+              ['Angular momentum', 'The rotational motion of an object, equal to Iω.']
             ],
             [
               ['Angular Velocity', 'ω = Δθ ÷ Δt', '\\omega = \\dfrac{\\Delta \\theta}{\\Delta t}', 'ω = angular velocity (rad/s), Δθ = angle turned (rad), Δt = time (s)'],
               ['Tangential Speed', 'v = r ω', 'v = r \\omega', 'v = speed at the rim (m/s), r = radius (m), ω = angular velocity (rad/s)'],
-              ['Centripetal Acceleration', 'a_c = v² ÷ r', 'a_c = \\dfrac{v^2}{r}', 'a_c = centripetal acceleration (m/s²), v = speed (m/s), r = radius (m)']
+              ['Centripetal Acceleration', 'a_c = v² ÷ r', 'a_c = \\dfrac{v^2}{r}', 'a_c = centripetal acceleration (m/s²), v = speed (m/s), r = radius (m)'],
+              ['Angular Acceleration', 'α = Δω ÷ Δt', '\\alpha = \\dfrac{\\Delta \\omega}{\\Delta t}', 'α = angular acceleration (rad/s²), Δω = change in angular velocity (rad/s), Δt = time (s)', 'form-phys-7-2-angular-accel'],
+              ['Torque', 'τ = r × F × sin θ', '\\tau = r F \\sin\\theta', 'τ = torque (N·m), r = lever arm (m), F = force (N), θ = angle between r and F', 'form-phys-7-2-torque'],
+              ['Rotational Kinetic Energy', 'KE_rot = ½ × I × ω²', 'KE_{\\text{rot}} = \\tfrac{1}{2} I \\omega^2', 'KE_rot = rotational kinetic energy (J), I = moment of inertia (kg·m²), ω = angular velocity (rad/s)', 'form-phys-7-2-rotational-ke']
             ],
             [
               ['Speed of a Spinning Wheel', 'A wheel of radius 0.30 m spins at 10 rad/s. Find the tangential speed of its rim and its centripetal acceleration.', ['v = rω = 0.30 × 10 = 3.0 m/s.', 'a_c = v² ÷ r = 9 ÷ 0.30 = 30 m/s².'], 'v = 3.0 m/s; a_c = 30 m/s²']
@@ -353,7 +388,8 @@ export default {
             [
               ['Orbital Speed', 'v = √(G M ÷ r)', 'v = \\sqrt{\\dfrac{G M}{r}}', 'v = orbital speed (m/s), G = 6.67 × 10⁻¹¹ N·m²/kg², M = central mass (kg), r = orbit radius (m)'],
               ['Orbital Period', 'T = 2π r ÷ v', 'T = \\dfrac{2 \\pi r}{v}', 'T = orbital period (s), r = orbit radius (m), v = orbital speed (m/s)'],
-              ['Escape Velocity', 'v_esc = √(2 G M ÷ r)', 'v_{\\text{esc}} = \\sqrt{\\dfrac{2 G M}{r}}', 'v_esc = escape speed (m/s), G = 6.67 × 10⁻¹¹ N·m²/kg², M = mass (kg), r = distance from center (m)']
+              ['Escape Velocity', 'v_esc = √(2 G M ÷ r)', 'v_{\\text{esc}} = \\sqrt{\\dfrac{2 G M}{r}}', 'v_esc = escape speed (m/s), G = 6.67 × 10⁻¹¹ N·m²/kg², M = mass (kg), r = distance from center (m)'],
+              ["Kepler's Third Law", 'T² = (4π² × r³) ÷ (G × M)', 'T^2 = \\dfrac{4\\pi^2 r^3}{GM}', 'T = orbital period (s), r = orbit radius (m), G = 6.67 × 10⁻¹¹ N·m²/kg², M = central mass (kg)', 'form-phys-8-2-kepler-third']
             ],
             [
               ['Low-Earth Orbit Speed', 'A satellite orbits at 7.0 × 10⁶ m from Earth\'s center. Find its orbital speed using GM = 3.99 × 10¹⁴.', ['Use v = √(GM ÷ r).', 'v = √(3.99 × 10¹⁴ ÷ 7.0 × 10⁶) ≈ √(5.70 × 10⁷) ≈ 7,550 m/s.'], 'About 7,550 m/s']
@@ -474,7 +510,9 @@ export default {
               ['Fluid', 'A material that flows, such as a liquid or a gas.'],
               ['Density', 'The mass per unit volume of a substance.'],
               ['Pressure', 'The force acting per unit area on a surface.'],
-              ['Pascal', 'The SI unit of pressure; 1 Pa = 1 N/m².']
+              ['Pascal', 'The SI unit of pressure; 1 Pa = 1 N/m².'],
+              ['Gauge pressure', 'Pressure measured relative to atmospheric pressure.'],
+              ['Continuity equation', 'The relation A₁v₁ = A₂v₂ for fluid flow in a pipe.']
             ],
             [
               ['Density', 'ρ = m ÷ V', '\\rho = \\dfrac{m}{V}', 'ρ = density (kg/m³), m = mass (kg), V = volume (m³)'],
@@ -531,12 +569,17 @@ export default {
               ['Temperature', 'A measure of the average kinetic energy of particles.'],
               ['Thermal equilibrium', 'The state where two touching objects have the same temperature.'],
               ['Specific heat', 'The heat needed to raise 1 kg of a substance by 1°C.'],
-              ['Internal energy', 'The total energy of the particles inside a substance.']
+              ['Internal energy', 'The total energy of the particles inside a substance.'],
+              ['Latent heat', 'Heat absorbed or released during a phase change without temperature change.'],
+              ['Heat of fusion', 'The heat needed to change a solid into a liquid at its melting point.'],
+              ['Heat of vaporization', 'The heat needed to change a liquid into a gas at its boiling point.']
             ],
             [
               ['Heat Exchange', 'Q = m c ΔT', 'Q = m c \\Delta T', 'Q = heat (J), m = mass (kg), c = specific heat (J/kg·°C), ΔT = temperature change (°C)'],
               ['Temperature Change', 'ΔT = Q ÷ (m c)', '\\Delta T = \\dfrac{Q}{m c}', 'ΔT = temperature change (°C), Q = heat (J), m = mass (kg), c = specific heat (J/kg·°C)'],
-              ['Kelvin to Celsius', 'T_C = T_K − 273.15', 'T_C = T_K - 273.15', 'T_C = temperature in °C, T_K = temperature in kelvin']
+              ['Kelvin to Celsius', 'T_C = T_K − 273.15', 'T_C = T_K - 273.15', 'T_C = temperature in °C, T_K = temperature in kelvin'],
+              ['Heat of Fusion', 'Q = m × L_f', 'Q = m L_f', 'Q = heat (J), m = mass (kg), L_f = heat of fusion (J/kg)', 'form-phys-13-1-heat-fusion'],
+              ['Heat of Vaporization', 'Q = m × L_v', 'Q = m L_v', 'Q = heat (J), m = mass (kg), L_v = heat of vaporization (J/kg)', 'form-phys-13-1-heat-vaporization']
             ],
             [
               ['Heating Aluminum', 'How much heat warms 2 kg of aluminum by 30°C? Use c = 900 J/kg·°C.', ['Use Q = mcΔT.', 'Q = 2 × 900 × 30 = 54,000 J.'], '54,000 J']
@@ -559,7 +602,8 @@ export default {
               ['Conduction', 'Heat transfer by direct contact between particles.'],
               ['Convection', 'Heat transfer by the movement of a fluid.'],
               ['Radiation', 'Heat transfer by electromagnetic waves.'],
-              ['Entropy', 'A measure of the disorder or spread-out energy in a system.']
+              ['Entropy', 'A measure of the disorder or spread-out energy in a system.'],
+              ['Carnot efficiency', 'The maximum possible efficiency of a heat engine between two temperatures.']
             ],
             [
               ['First Law of Thermodynamics', 'ΔU = Q − W', '\\Delta U = Q - W', 'ΔU = change in internal energy (J), Q = heat added (J), W = work done by the system (J)'],
@@ -610,7 +654,9 @@ export default {
             formulas: [
               ['Wave Speed', 'v = f λ', 'v = f \\lambda', 'v = sound speed (m/s), f = frequency (Hz), λ = wavelength (m)'],
               ['Beat Frequency', 'f_beat = |f₁ − f₂|', 'f_{\\text{beat}} = |f_1 - f_2|', 'f_beat = beats per second (Hz), f₁ and f₂ = two close frequencies (Hz)'],
-              ['Doppler Shift', 'f′ = f (v ÷ (v ∓ v_s))', 'f\' = f \\dfrac{v}{v \\mp v_s}', 'f′ = observed frequency (Hz), f = source frequency (Hz), v = sound speed (m/s), v_s = source speed (m/s)']
+              ['Doppler Shift', 'f′ = f (v ÷ (v ∓ v_s))', 'f\' = f \\dfrac{v}{v \\mp v_s}', 'f′ = observed frequency (Hz), f = source frequency (Hz), v = sound speed (m/s), v_s = source speed (m/s)'],
+              ['Sound Intensity', 'I = P ÷ A', 'I = \\dfrac{P}{A}', 'I = intensity (W/m²), P = power (W), A = area (m²)', 'form-phys-15-1-intensity'],
+              ['Sound Intensity Level (dB)', 'β = 10 × log₁₀(I ÷ I₀)', '\\beta = 10 \\log_{10}\\!\\left(\\dfrac{I}{I_0}\\right)', 'β = sound level (dB), I = intensity (W/m²), I₀ = reference intensity (W/m²)', 'form-phys-15-1-decibel']
             ],
             examples: [
               ['Beat Frequency of Two Tuning Forks', 'Tuning forks at 440 Hz and 444 Hz sound together. How many beats per second are heard?', ['Use f_beat = |f₁ − f₂|.', 'f_beat = |440 − 444| = 4 Hz, so 4 beats each second.'], '4 beats per second']
@@ -652,6 +698,13 @@ export default {
         ]),
         C('Light, Mirrors & Lenses (Optics)', [
           OLD('sec-8-2', {
+            vocab: [
+              ['Focal length', 'The distance from a lens or mirror to its focal point.'],
+              ['Critical angle', 'The angle of incidence that produces a 90° refracted ray.'],
+              ['Total internal reflection', 'Reflection that occurs when light hits a boundary at an angle greater than the critical angle.'],
+              ['Converging lens', 'A lens that brings parallel rays together.'],
+              ['Diverging lens', 'A lens that spreads parallel rays apart.']
+            ],
             examples: [
               ['Image Formed by a Converging Lens', 'An object sits 30 cm from a converging lens with f = 10 cm. Find the image distance and magnification.', ['Use 1/f = 1/do + 1/di: 1/10 = 1/30 + 1/di, so 1/di = 1/15 and di = 15 cm.', 'm = −di ÷ do = −15 ÷ 30 = −0.5.'], 'di = 15 cm; m = −0.5']
             ],
@@ -738,6 +791,15 @@ export default {
         ]),
         C('Electric Current & Circuits', [
           OLD('sec-9-2', {
+            vocab: [
+              ['Conventional current', 'The flow of positive charge from high to low potential.'],
+              ['Ammeter', 'A device that measures electric current.'],
+              ['Voltmeter', 'A device that measures potential difference.']
+            ],
+            formulas: [
+              ['Electric Power (Current & Resistance)', 'P = I² × R', 'P = I^2 R', 'P = power (W), I = current (A), R = resistance (Ω)', 'form-phys-18-1-power-i2r'],
+              ['Electric Power (Voltage & Resistance)', 'P = V² ÷ R', 'P = \\dfrac{V^2}{R}', 'P = power (W), V = voltage (V), R = resistance (Ω)', 'form-phys-18-1-power-v2r']
+            ],
             examples: [
               ['Current and Power', 'A 12 V battery is connected to a 4 Ω resistor. Find the current and the power used.', ['I = V ÷ R = 12 ÷ 4 = 3 A.', 'P = VI = 12 × 3 = 36 W.'], 'I = 3 A; P = 36 W']
             ],
@@ -748,6 +810,9 @@ export default {
             ]
           }),
           OLD('sec-9-3', {
+            vocab: [
+              ["Kirchhoff's loop rule", 'The sum of potential changes around any closed loop is zero.']
+            ],
             examples: [
               ['Series Circuit Voltages', 'A 12 V battery drives a series circuit with 2 Ω and 4 Ω resistors. Find the current and each resistor voltage.', ['Total R = 2 + 4 = 6 Ω; I = 12 ÷ 6 = 2 A.', 'V across 2 Ω = 2 × 2 = 4 V; V across 4 Ω = 2 × 4 = 8 V.'], 'I = 2 A; V = 4 V and 8 V']
             ],
@@ -788,6 +853,18 @@ export default {
       chapters: [
         C('Quantum Nature of Light, The Atom & Nuclear Physics', [
           OLD('sec-11-1', {
+            vocab: [
+              ['Work function', 'The minimum energy needed to remove an electron from a metal.'],
+              ['Threshold frequency', 'The minimum light frequency that can eject electrons in the photoelectric effect.'],
+              ['Wave-particle duality', 'The idea that light and matter show both wave and particle properties.']
+            ],
+            replaceFormulas: true,
+            formulas: [
+              ['Photon Energy', 'E = h × f', 'E = h f', 'E = photon energy (J), h = Planck’s constant 6.63 × 10⁻³⁴ J·s, f = frequency (Hz)', 'form-phys-20-1-photon-energy'],
+              ['Photon Energy from Wavelength', 'E = h × c ÷ λ', 'E = \\dfrac{h c}{\\lambda}', 'E = photon energy (J), h = Planck’s constant (J·s), c = speed of light (m/s), λ = wavelength (m)', 'form-phys-20-1-photon-energy-from-wavelen'],
+              ['de Broglie Wavelength', 'λ = h ÷ (m × v)', '\\lambda = \\dfrac{h}{m v}', 'λ = matter wavelength (m), h = Planck’s constant (J·s), m = mass (kg), v = speed (m/s)', 'form-phys-20-1-de-broglie-wavelength'],
+              ['Photoelectric Maximum KE', 'KE_max = h × f − φ', 'KE_{\\max} = h f - \\phi', 'KE_max = maximum electron kinetic energy (J), h = Planck’s constant (J·s), f = light frequency (Hz), φ = work function (J)', 'form-phys-20-1-photoelectric']
+            ],
             examples: [
               ['Energy of a Photon', 'Find the energy of a photon with frequency 5 × 10¹⁴ Hz. Use h = 6.63 × 10⁻³⁴ J·s.', ['Use E = h f.', 'E = (6.63 × 10⁻³⁴)(5 × 10¹⁴) ≈ 3.32 × 10⁻¹⁹ J.'], 'About 3.32 × 10⁻¹⁹ J']
             ],
@@ -798,6 +875,13 @@ export default {
             ]
           }),
           OLD('sec-11-2', {
+            vocab: [
+              ['Alpha decay', 'Emission of a helium nucleus from a radioactive nucleus.'],
+              ['Beta decay', 'Emission of an electron or positron from a radioactive nucleus.'],
+              ['Gamma decay', 'Emission of high-energy photons from an excited nucleus.'],
+              ['Mass defect', 'The difference between the mass of a nucleus and its separate nucleons.'],
+              ['Binding energy', 'The energy required to break a nucleus into its nucleons.']
+            ],
             examples: [
               ['Remaining Carbon-14', 'Carbon-14 has a half-life of 5,730 years. What fraction remains after two half-lives?', ['After one half-life, 1/2 remains.', 'After two half-lives, (1/2)² = 1/4 remains.'], '1/4 remains']
             ],

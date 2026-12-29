@@ -17,18 +17,18 @@ const QUOTAS = {
   // four constant-acceleration kinematic equations plus three average-rate formulas,
   // and an extra worked example, so its relaxed quotas apply track-wide without
   // affecting Honors/Advanced. Chapter count is a minimum during the rebuild.
-  standard: {
-    chapters: 14, facts: [3, 4], formulas: [1, 2], vocab: [3, 4], examples: [1, 1], problems: [2, 3],
+      standard: {
+    chapters: 14, facts: [3, 4], formulas: [1, 5], vocab: [3, 9], examples: [1, 1], problems: [2, 3],
     allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'],
     requiredTypes: ['multiple_choice', 'short_answer']
   },
   honors: {
-    chapters: 20, facts: [4, 4], formulas: [2, 3], vocab: [4, 4], examples: [1, 2], problems: [3, 4],
+    chapters: 20, facts: [4, 4], formulas: [2, 7], vocab: [4, 10], examples: [1, 2], problems: [3, 4],
     allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'],
     requiredTypes: ['multiple_choice', 'calculation', 'short_answer']
   },
   advanced: {
-    chapters: 19, facts: [4, 5], formulas: [3, 3], vocab: [4, 5], examples: [2, 2], problems: [4, 5],
+    chapters: 20, facts: [4, 5], formulas: [3, 8], vocab: [4, 10], examples: [2, 2], problems: [4, 5],
     allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'],
     requiredTypes: ['multiple_choice', 'calculation', 'frq']
   }
@@ -58,8 +58,8 @@ function buildTrack(track, data) {
         const where = `${track} ${sectionNumber}`;
         const facts = sec.facts || [];
         const vocab = (sec.vocab || []).map(([term, definition]) => ({ term, definition }));
-        const formulas = (sec.formulas || []).map(([name, equation, latex, variables, note]) => ({
-          id: `form-phys-${chapterNumber}-${si + 1}-${slug(name)}`,
+        const formulas = (sec.formulas || []).map(([name, equation, latex, variables, id, note]) => ({
+          id: id || `form-phys-${chapterNumber}-${si + 1}-${slug(name)}`,
           name, equation, latex, variables,
           ...(note ? { note } : null)
         }));

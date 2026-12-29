@@ -202,7 +202,7 @@ function scoreSection(section, chapter, unit, queryTokens, queryPhrase) {
  */
 export function keywordSectionMatch({ query = '', textbook = null } = {}) {
   const cleanQuery = String(query ?? '').replace(/\s+/g, ' ').trim();
-  const queryTokens = tokenize(cleanQuery).filter((token) => !REQUEST_FILLER.has(token));
+  const queryTokens = tokenize(cleanQuery).filter((token) => !isNoiseToken(token));
   const queryPhrase = queryTokens.join(' ');
   const shortQuery = cleanQuery.slice(0, 80);
 

@@ -26,7 +26,10 @@ export default {
             [
               ['Physics', 'The science that explains matter, energy, motion, and forces.'],
               ['Hypothesis', 'A testable prediction made before an experiment.'],
-              ['Scientific method', 'The orderly steps used to investigate a question and check an answer.']
+              ['Scientific method', 'The orderly steps used to investigate a question and check an answer.'],
+              ["Control variable", "A factor kept unchanged during an experiment so it cannot skew the results."],
+              ["Dependent variable", "The factor measured as the outcome in an experiment."],
+              ["Independent variable", "The factor changed on purpose by the experimenter."]
             ],
             [
               ['Percent Error', 'percent error = (|measured − accepted| ÷ accepted) × 100%', '\\text{percent error} = \\dfrac{|\\text{measured} - \\text{accepted}|}{\\text{accepted}} \\times 100\\%', 'measured = your experimental value, accepted = known value']
@@ -48,7 +51,9 @@ export default {
             [
               ['SI unit', 'A standard unit used in science, such as the meter or kilogram.'],
               ['Accuracy', 'How close a measurement is to the true or accepted value.'],
-              ['Precision', 'How close repeated measurements are to one another.']
+              ['Precision', 'How close repeated measurements are to one another.'],
+              ["Significant figures", "The digits in a measurement that carry meaningful precision, including one estimated digit."],
+              ["Uncertainty", "The estimated range within which a true measurement is expected to lie."]
             ],
             [
               ['Density', 'D = m ÷ V', 'D = \\dfrac{m}{V}', 'D = density (kg/m³), m = mass (kg), V = volume (m³)']
@@ -73,7 +78,11 @@ export default {
               ['Distance', 'The total length of the path traveled.'],
               ['Displacement', 'The straight-line change in position from start to finish, with direction.'],
               ['Speed', 'Distance traveled per unit of time.'],
-              ['Velocity', 'Displacement per unit of time, including direction.']
+              ['Velocity', 'Displacement per unit of time, including direction.'],
+              ["Scalar", "A physical quantity described by magnitude alone, with no direction."],
+              ["Vector", "A physical quantity that has both magnitude and direction."],
+              ["Average speed", "Total distance traveled divided by total elapsed time."],
+              ["Average velocity", "Total displacement divided by total elapsed time, including direction."]
             ],
             [
               ['Average Speed', 'v = d ÷ t', 'v = \\dfrac{d}{t}', 'v = speed (m/s), d = distance (m), t = time (s)'],
@@ -97,7 +106,8 @@ export default {
             [
               ['Position–time graph', 'A graph that shows where an object is at each time.'],
               ['Slope', 'The rise of a graph line divided by its run.'],
-              ['Reference point', 'The fixed point you measure position from.']
+              ['Reference point', 'The fixed point you measure position from.'],
+              ["Constant velocity", "Motion in a straight line at an unchanging speed and direction."]
             ],
             [
               ['Slope', 'slope = rise ÷ run', '\\text{slope} = \\dfrac{\\text{rise}}{\\text{run}}', 'rise = change in position (m), run = change in time (s)']
@@ -117,15 +127,24 @@ export default {
             [
               'Acceleration is how quickly velocity changes; it happens when an object speeds up, slows down, or turns.',
               'Acceleration equals the change in velocity divided by the time taken.',
-              'The unit of acceleration is meters per second squared (m/s²).'
+              'The unit of acceleration is meters per second squared (m/s²).',
+              "The four kinematic equations relate displacement, velocity, acceleration, and time for motion with constant acceleration."
             ],
             [
               ['Acceleration', 'The rate at which velocity changes.'],
               ['Deceleration', 'Acceleration that slows an object down.'],
-              ['Velocity–time graph', 'A graph of velocity against time; its slope is acceleration.']
+              ['Velocity–time graph', 'A graph of velocity against time; its slope is acceleration.'],
+              ["Constant acceleration", "Acceleration that stays unchanged in magnitude and direction over time."],
+              ["Initial velocity", "The velocity of an object at the start of a time interval."],
+              ["Final velocity", "The velocity of an object at the end of a time interval."],
+              ["Kinematic equations", "Equations relating displacement, initial velocity, final velocity, acceleration, and time under constant acceleration."]
             ],
             [
-              ['Average Acceleration', 'a = (v_f − v_i) ÷ t', 'a = \\dfrac{v_f - v_i}{t}', 'a = acceleration (m/s²), v_f = final velocity (m/s), v_i = initial velocity (m/s), t = time (s)']
+              ['Average Acceleration', 'a = (v_f − v_i) ÷ t', 'a = \\dfrac{v_f - v_i}{t}', 'a = acceleration (m/s²), v_f = final velocity (m/s), v_i = initial velocity (m/s), t = time (s)'],
+              ["Kinematic Equation 1 — Velocity–Time", "v_f = v_i + a × t", "v_f = v_i + a t", "v_f = final velocity (m/s), v_i = initial velocity (m/s), a = acceleration (m/s²), t = time (s)", "form-phys-3-1-kinematic-1"],
+              ["Kinematic Equation 2 — Displacement–Time", "Δx = v_i × t + ½ × a × t²", "\\Delta x = v_i t + \\tfrac{1}{2} a t^2", "Δx = displacement (m), v_i = initial velocity (m/s), a = acceleration (m/s²), t = time (s)", "form-phys-3-1-kinematic-2"],
+              ["Kinematic Equation 3 — Time-Free Velocity", "v_f² = v_i² + 2 × a × Δx", "v_f^2 = v_i^2 + 2 a \\Delta x", "v_f = final velocity (m/s), v_i = initial velocity (m/s), a = acceleration (m/s²), Δx = displacement (m)", "form-phys-3-1-kinematic-3"],
+              ["Kinematic Equation 4 — Average Velocity", "Δx = ((v_i + v_f) ÷ 2) × t", "\\Delta x = \\left(\\dfrac{v_i + v_f}{2}\\right) t", "Δx = displacement (m), v_i = initial velocity (m/s), v_f = final velocity (m/s), t = time (s)", "form-phys-3-1-kinematic-4"]
             ],
             [
               { title: 'Find Acceleration', prompt: 'A bicycle speeds up from 2 m/s to 10 m/s in 4 s. What is its acceleration?', steps: ['Find the change in velocity: 10 − 2 = 8 m/s.', 'Divide by time: 8 m/s ÷ 4 s = 2 m/s².'], answer: '2 m/s²' }
@@ -171,15 +190,21 @@ export default {
             [
               'A force is a push or a pull that can start, stop, or change the motion of an object.',
               'Balanced forces cancel out, so the net force is zero and motion does not change.',
-              'Unbalanced forces leave a net force and cause an object to speed up, slow down, or turn.'
+              'Unbalanced forces leave a net force and cause an object to speed up, slow down, or turn.',
+              "Friction force equals the coefficient of friction times the normal force: f = μN."
             ],
             [
               ['Force', 'A push or a pull on an object.'],
               ['Net force', 'The total force left after all forces are combined.'],
-              ['Newton', 'The SI unit of force; 1 N is the force that gives 1 kg an acceleration of 1 m/s².']
+              ['Newton', 'The SI unit of force; 1 N is the force that gives 1 kg an acceleration of 1 m/s².'],
+              ["Balanced forces", "Equal and opposite forces acting on an object that produce a net force of zero."],
+              ["Unbalanced forces", "Forces whose vector sum is nonzero, causing a change in motion."],
+              ["Friction", "A contact force that opposes relative sliding between surfaces."],
+              ["Normal force", "The support force exerted perpendicular to a surface in contact with an object."]
             ],
             [
-              ['Net Force', 'F_net = F_applied − F_friction', 'F_{\\text{net}} = F_{\\text{applied}} - F_{\\text{friction}}', 'F_net = net force (N), F_applied = push or pull (N), F_friction = opposing force (N)']
+              ['Net Force', 'F_net = F_applied − F_friction', 'F_{\\text{net}} = F_{\\text{applied}} - F_{\\text{friction}}', 'F_net = net force (N), F_applied = push or pull (N), F_friction = opposing force (N)'],
+              ["Friction Force", "f = μ × N", "f = \\mu N", "f = friction force (N), μ = coefficient of friction, N = normal force (N)", "form-phys-4-1-friction"]
             ],
             [
               { title: 'Net Force in a Tug-of-War', prompt: 'Team A pulls with 50 N to the right and Team B pulls with 30 N to the left. What is the net force?', steps: ['Subtract the opposite forces: 50 − 30 = 20 N.', 'The larger force points right, so the net force points right.'], answer: '20 N to the right' }
@@ -199,7 +224,9 @@ export default {
             [
               ['Inertia', 'The tendency of an object to resist a change in its motion.'],
               ['Newton\'s first law', 'An object keeps its state of motion unless a net force acts on it.'],
-              ['Newton\'s third law', 'For every action force there is an equal and opposite reaction force.']
+              ['Newton\'s third law', 'For every action force there is an equal and opposite reaction force.'],
+              ["Action–reaction pair", "Two equal and opposite forces exerted on two different objects by each other."],
+              ["Tension", "The pulling force transmitted along a taut rope, string, or cable."]
             ],
             [
               ['Newton\'s Second Law', 'F = m × a', 'F = m \\times a', 'F = net force (N), m = mass (kg), a = acceleration (m/s²)']
@@ -242,15 +269,21 @@ export default {
             [
               'An orbit is a curved path that one object takes around a larger object because of gravity.',
               'A satellite stays in orbit when its forward speed balances the inward pull of gravity.',
-              'Centripetal force is the inward force that keeps an object moving in a circle.'
+              'Centripetal force is the inward force that keeps an object moving in a circle.',
+              "Universal gravitation and centripetal formulas describe the forces and accelerations in orbital motion."
             ],
             [
               ['Orbit', 'A curved path around a larger object caused by gravity.'],
               ['Satellite', 'An object that orbits a planet or star.'],
-              ['Centripetal force', 'The inward force that keeps an object moving in a circle.']
+              ['Centripetal force', 'The inward force that keeps an object moving in a circle.'],
+              ["Universal gravitation", "The attractive force acting between every pair of masses in the universe."],
+              ["Centripetal acceleration", "Inward acceleration directed toward the center of a circular path."]
             ],
             [
-              ['Orbital Speed', 'v = (2πr) ÷ T', 'v = \\dfrac{2 \\pi r}{T}', 'v = orbital speed (m/s), r = orbit radius (m), T = time for one orbit (s)']
+              ['Orbital Speed', 'v = (2πr) ÷ T', 'v = \\dfrac{2 \\pi r}{T}', 'v = orbital speed (m/s), r = orbit radius (m), T = time for one orbit (s)'],
+              ["Universal Gravitation", "F = G × m₁ × m₂ ÷ d²", "F = G \\dfrac{m_1 m_2}{d^2}", "F = gravitational force (N), G = gravitational constant, m₁, m₂ = masses (kg), d = distance between centers (m)", "form-phys-5-2-universal-gravitation"],
+              ["Centripetal Acceleration", "a_c = v² ÷ r", "a_c = \\dfrac{v^2}{r}", "a_c = centripetal acceleration (m/s²), v = speed (m/s), r = radius (m)", "form-phys-5-2-centripetal-accel"],
+              ["Centripetal Force", "F_c = m × v² ÷ r", "F_c = \\dfrac{m v^2}{r}", "F_c = centripetal force (N), m = mass (kg), v = speed (m/s), r = radius (m)", "form-phys-5-2-centripetal-force"]
             ],
             [
               { title: 'Speed of a Satellite', prompt: 'A satellite orbits at radius 7,000,000 m and takes 5,800 s for one orbit. What is its speed?', steps: ['Find the orbit distance: 2 × 3.14 × 7,000,000 ≈ 43,960,000 m.', 'Divide by the time: 43,960,000 ÷ 5,800 ≈ 7,580 m/s.'], answer: 'About 7,580 m/s' }
@@ -272,7 +305,9 @@ export default {
             [
               ['Work', 'The energy transferred when a force moves an object through a distance.'],
               ['Power', 'The rate at which work is done or energy is transferred.'],
-              ['Joule', 'The SI unit of work and energy.']
+              ['Joule', 'The SI unit of work and energy.'],
+              ["Efficiency", "The ratio of useful energy or work output to total energy or work input, often expressed as a percent."],
+              ["Watt", "The SI unit of power, equal to one joule per second."]
             ],
             [
               ['Work', 'W = F × d', 'W = F \\times d', 'W = work (J), F = force (N), d = distance (m)'],
@@ -291,16 +326,23 @@ export default {
             [
               'Kinetic energy is the energy of motion, and it depends on mass and speed.',
               'Potential energy is stored energy due to an object\'s height above the ground.',
-              'A simple machine makes work easier by changing the size or direction of a force.'
+              'A simple machine makes work easier by changing the size or direction of a force.',
+              "Conservation of mechanical energy means initial kinetic plus potential energy equals final kinetic plus potential energy."
             ],
             [
               ['Kinetic energy', 'Energy that an object has because it is moving.'],
               ['Potential energy', 'Stored energy that an object has because of its position or height.'],
-              ['Simple machine', 'A tool such as a lever, pulley, or ramp that makes work easier.']
+              ['Simple machine', 'A tool such as a lever, pulley, or ramp that makes work easier.'],
+              ["Conservation of mechanical energy", "The principle that total mechanical energy stays constant when only conservative forces do work."],
+              ["Mechanical energy", "The sum of kinetic energy and potential energy in a system."],
+              ["Inclined plane", "A sloped surface used to raise loads with less input force over a longer distance."],
+              ["Lever", "A rigid bar that pivots around a fulcrum to multiply force or change direction."],
+              ["Pulley", "A grooved wheel that changes the direction or mechanical advantage of a rope force."]
             ],
             [
               ['Kinetic Energy', 'KE = ½ × m × v²', 'KE = \\tfrac{1}{2} m v^2', 'KE = kinetic energy (J), m = mass (kg), v = speed (m/s)'],
-              ['Potential Energy', 'PE = m × g × h', 'PE = m g h', 'PE = potential energy (J), m = mass (kg), g = 9.8 m/s², h = height (m)']
+              ['Potential Energy', 'PE = m × g × h', 'PE = m g h', 'PE = potential energy (J), m = mass (kg), g = 9.8 m/s², h = height (m)'],
+              ["Conservation of Mechanical Energy", "KE_i + PE_i = KE_f + PE_f", "KE_i + PE_i = KE_f + PE_f", "KE_i, PE_i = initial kinetic/potential energy (J); KE_f, PE_f = final kinetic/potential energy (J)", "form-phys-6-2-mech-energy-cons"]
             ],
             [
               { title: 'Potential Energy on a Shelf', prompt: 'A 2 kg book sits on a shelf 3 m above the floor. What is its potential energy?', steps: ['Use PE = m × g × h.', 'Multiply: 2 kg × 9.8 m/s² × 3 m = 58.8 J.'], answer: '58.8 J' }
@@ -322,7 +364,9 @@ export default {
             [
               ['Momentum', 'The product of an object\'s mass and velocity.'],
               ['Impulse', 'The product of force and the time over which it acts.'],
-              ['Collision', 'An event where two or more objects push on each other.']
+              ['Collision', 'An event where two or more objects push on each other.'],
+              ["Impulse–momentum theorem", "The principle that the impulse applied to an object equals its change in momentum."],
+              ["Isolated system", "A system experiencing no net external force."]
             ],
             [
               ['Momentum', 'p = m × v', 'p = m \\times v', 'p = momentum (kg·m/s), m = mass (kg), v = velocity (m/s)'],
@@ -377,7 +421,9 @@ export default {
             [
               ['Temperature', 'A measure of the average kinetic energy of particles.'],
               ['Thermal energy', 'The total kinetic energy of all particles in a substance.'],
-              ['Heat', 'Energy that moves from a hotter object to a cooler object.']
+              ['Heat', 'Energy that moves from a hotter object to a cooler object.'],
+              ["Specific heat capacity", "The heat required to raise the temperature of one kilogram of a substance by one degree Celsius or kelvin."],
+              ["Thermal equilibrium", "The state in which two objects in thermal contact have the same temperature and no net heat flows."]
             ],
             [
               ['Heat Gained or Lost', 'Q = m × c × ΔT', 'Q = m c \\Delta T', 'Q = heat (J), m = mass (kg), c = specific heat (J/kg·°C), ΔT = temperature change (°C)']
@@ -395,15 +441,19 @@ export default {
             [
               'Conduction moves heat through direct contact between particles.',
               'Convection moves heat by the flow of a liquid or gas, and radiation moves heat by electromagnetic waves.',
-              'Melting and boiling take in energy without changing temperature until the change of state is complete.'
+              'Melting and boiling take in energy without changing temperature until the change of state is complete.',
+              "Heat of vaporization is the heat needed to change a unit mass from liquid to gas at its boiling point."
             ],
             [
               ['Conduction', 'Heat transfer by direct contact between particles.'],
               ['Convection', 'Heat transfer by the movement of a liquid or gas.'],
-              ['Radiation', 'Heat transfer by waves that can travel through empty space.']
+              ['Radiation', 'Heat transfer by waves that can travel through empty space.'],
+              ["Heat of fusion", "The heat required to melt (or released when freezing) a unit mass of a substance at its melting point."],
+              ["Heat of vaporization", "The heat required to vaporize (or released when condensing) a unit mass of a substance at its boiling point."]
             ],
             [
-              ['Heat of Fusion', 'Q = m × L_f', 'Q = m \\times L_f', 'Q = heat to melt (J), m = mass (kg), L_f = heat of fusion (J/kg)']
+              ['Heat of Fusion', 'Q = m × L_f', 'Q = m \\times L_f', 'Q = heat to melt (J), m = mass (kg), L_f = heat of fusion (J/kg)'],
+              ["Heat of Vaporization", "Q = m × L_v", "Q = m L_v", "Q = heat (J), m = mass (kg), L_v = heat of vaporization (J/kg)", "form-phys-8-2-heat-of-vaporization"]
             ],
             [
               { title: 'Melt Ice', prompt: 'How much heat melts 0.5 kg of ice at 0°C? Use L_f = 334,000 J/kg.', steps: ['Use Q = m × L_f.', 'Multiply: 0.5 kg × 334,000 J/kg = 167,000 J.'], answer: '167,000 J' }
@@ -425,7 +475,10 @@ export default {
             [
               ['Wave', 'A disturbance that carries energy through space or matter.'],
               ['Medium', 'The material a wave travels through.'],
-              ['Transverse wave', 'A wave where particles move across the direction the wave travels.']
+              ['Transverse wave', 'A wave where particles move across the direction the wave travels.'],
+              ["Amplitude", "The maximum displacement of a wave from its equilibrium position."],
+              ["Wavelength", "The distance between two consecutive matching points on a wave, such as crest to crest."],
+              ["Longitudinal wave", "A wave in which particles oscillate parallel to the direction of wave propagation."]
             ],
             [
               ['Wave Speed', 'v = f × λ', 'v = f \\lambda', 'v = wave speed (m/s), f = frequency (Hz), λ = wavelength (m)']
@@ -448,7 +501,12 @@ export default {
             [
               ['Reflection', 'The bouncing of a wave off a surface.'],
               ['Refraction', 'The bending of a wave when its speed changes in a new medium.'],
-              ['Diffraction', 'The spreading of a wave around an edge or through a gap.']
+              ['Diffraction', 'The spreading of a wave around an edge or through a gap.'],
+              ["Period", "The time required for one complete wave cycle."],
+              ["Frequency", "The number of complete wave cycles passing a point per second, measured in hertz."],
+              ["Standing wave", "A wave pattern formed by interference that appears to oscillate in place with fixed nodes and antinodes."],
+              ["Node", "A point of zero displacement along a standing wave."],
+              ["Antinode", "A point of maximum displacement along a standing wave."]
             ],
             [
               ['Frequency and Period', 'f = 1 ÷ T', 'f = \\dfrac{1}{T}', 'f = frequency (Hz), T = period (s)']
@@ -516,15 +574,20 @@ export default {
             [
               'Light is an electromagnetic wave that travels in straight lines through a uniform material.',
               'Reflection follows the rule that the angle of incidence equals the angle of reflection.',
-              'Refraction happens when light enters a new material, changes speed, and bends.'
+              'Refraction happens when light enters a new material, changes speed, and bends.',
+              "The law of reflection states that the angle of incidence equals the angle of reflection."
             ],
             [
               ['Reflection', 'The bouncing of light off a surface.'],
               ['Refraction', 'The bending of light when it changes speed in a new material.'],
-              ['Electromagnetic wave', 'A wave made of vibrating electric and magnetic fields.']
+              ['Electromagnetic wave', 'A wave made of vibrating electric and magnetic fields.'],
+              ["Angle of incidence", "The angle between an incoming ray and the normal line perpendicular to the surface."],
+              ["Angle of reflection", "The angle between a reflected ray and the normal line perpendicular to the surface."],
+              ["Refractive index", "The ratio of the speed of light in a vacuum to its speed in a medium."]
             ],
             [
-              ['Index of Refraction', 'n = c ÷ v', 'n = \\dfrac{c}{v}', 'n = index of refraction, c = speed of light in vacuum (3 × 10⁸ m/s), v = speed in material (m/s)']
+              ['Index of Refraction', 'n = c ÷ v', 'n = \\dfrac{c}{v}', 'n = index of refraction, c = speed of light in vacuum (3 × 10⁸ m/s), v = speed in material (m/s)'],
+              ["Law of Reflection", "θ_i = θ_r", "\\theta_i = \\theta_r", "θ_i = angle of incidence, θ_r = angle of reflection", "form-phys-11-1-law-of-reflection"]
             ],
             [
               { title: 'Index of Refraction of Glass', prompt: 'Light travels at 2 × 10⁸ m/s in glass. What is the index of refraction?', steps: ['Use n = c ÷ v.', 'Divide: (3 × 10⁸) ÷ (2 × 10⁸) = 1.5.'], answer: '1.5' }
@@ -544,7 +607,8 @@ export default {
             [
               ['Electromagnetic spectrum', 'The full range of electromagnetic waves arranged by wavelength and frequency.'],
               ['Wavelength', 'The distance between two matching points on a wave.'],
-              ['Visible light', 'The small range of electromagnetic waves that human eyes can see.']
+              ['Visible light', 'The small range of electromagnetic waves that human eyes can see.'],
+              ["Focal point", "The point where parallel light rays converge (or appear to diverge from) after passing a lens or mirror."]
             ],
             [
               ['Wave Speed', 'v = f × λ', 'v = f \\lambda', 'v = speed (m/s), f = frequency (Hz), λ = wavelength (m)']
@@ -598,7 +662,9 @@ export default {
             [
               ['Conductor', 'A material that lets electric charge move through it easily.'],
               ['Insulator', 'A material that does not let electric charge move easily.'],
-              ['Grounding', 'Connecting an object to Earth to remove extra charge.']
+              ['Grounding', 'Connecting an object to Earth to remove extra charge.'],
+              ["Capacitor", "A circuit component that stores electric charge and electrical energy."],
+              ["Electric potential", "Electric potential energy per unit charge."]
             ],
             [
               ['Electric Force', 'F = q × E', 'F = q \\times E', 'F = force (N), q = charge (C), E = electric field (N/C)']
@@ -618,15 +684,18 @@ export default {
             [
               'Electric current is the flow of electric charge and is measured in amperes.',
               'Voltage is the energy per charge that pushes current through a circuit.',
-              'Resistance is how strongly a material opposes current and is measured in ohms.'
+              'Resistance is how strongly a material opposes current and is measured in ohms.',
+              "Electric current is charge divided by time, and related power formulas describe circuit energy use."
             ],
             [
               ['Electric current', 'The flow of electric charge, measured in amperes.'],
               ['Voltage', 'The energy per unit charge that drives current, measured in volts.'],
-              ['Resistance', 'The opposition to current flow, measured in ohms.']
+              ['Resistance', 'The opposition to current flow, measured in ohms.'],
+              ["Potential difference", "The difference in electric potential between two points in a circuit, measured in volts."]
             ],
             [
-              ['Ohm\'s Law', 'V = I × R', 'V = I \\times R', 'V = voltage (V), I = current (A), R = resistance (Ω)']
+              ['Ohm\'s Law', 'V = I × R', 'V = I \\times R', 'V = voltage (V), I = current (A), R = resistance (Ω)'],
+              ["Electric Current", "I = q ÷ t", "I = \\dfrac{q}{t}", "I = electric current (A), q = charge (C), t = time (s)", "form-phys-13-1-electric-current"]
             ],
             [
               { title: 'Voltage Across a Resistor', prompt: 'A 2 A current passes through a 6 Ω resistor. What voltage is across it?', steps: ['Use V = I × R.', 'Multiply: 2 A × 6 Ω = 12 V.'], answer: '12 V' }
@@ -641,16 +710,22 @@ export default {
             [
               'A series circuit has one path, so the same current flows through every part and resistances add.',
               'A parallel circuit has branches, so each branch gets the same voltage and the currents add.',
-              'Electric power equals voltage times current and is measured in watts.'
+              'Electric power equals voltage times current and is measured in watts.',
+              "Parallel resistance and power formulas (P = I²R, P = V²/R) describe multi-resistor circuits."
             ],
             [
               ['Series circuit', 'A circuit with one path for current.'],
               ['Parallel circuit', 'A circuit with more than one branch for current.'],
-              ['Electric power', 'The rate at which a circuit uses or delivers electrical energy.']
+              ['Electric power', 'The rate at which a circuit uses or delivers electrical energy.'],
+              ["Closed circuit", "A complete, unbroken conducting path that allows electric current to flow."],
+              ["Open circuit", "A broken conducting path in which current cannot flow."]
             ],
             [
               ['Electric Power', 'P = V × I', 'P = V \\times I', 'P = power (W), V = voltage (V), I = current (A)'],
-              ['Series Resistance', 'R_eq = R₁ + R₂', 'R_{\\text{eq}} = R_1 + R_2', 'R_eq = total resistance (Ω), R₁ and R₂ = branch resistances (Ω)']
+              ['Series Resistance', 'R_eq = R₁ + R₂', 'R_{\\text{eq}} = R_1 + R_2', 'R_eq = total resistance (Ω), R₁ and R₂ = branch resistances (Ω)'],
+              ["Parallel Resistance", "1 ÷ R_eq = 1 ÷ R₁ + 1 ÷ R₂", "\\dfrac{1}{R_{\\text{eq}}} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2}", "R_eq = equivalent resistance (Ω), R₁, R₂ = individual resistances (Ω)", "form-phys-13-2-parallel-resistance"],
+              ["Electric Power (Current & Resistance)", "P = I² × R", "P = I^2 R", "P = power (W), I = current (A), R = resistance (Ω)", "form-phys-13-2-power-i2r"],
+              ["Electric Power (Voltage & Resistance)", "P = V² ÷ R", "P = \\dfrac{V^2}{R}", "P = power (W), V = voltage (V), R = resistance (Ω)", "form-phys-13-2-power-v2r"]
             ],
             [
               { title: 'Bulb Power and Series Resistance', prompt: 'A bulb uses 12 V and 2 A. What is its power? Two 2 Ω and 3 Ω resistors sit in series; what is the total resistance?', steps: ['Power: P = V × I = 12 V × 2 A = 24 W.', 'Series resistance: R_eq = 2 Ω + 3 Ω = 5 Ω.'], answer: '24 W and 5 Ω' }
@@ -672,7 +747,8 @@ export default {
             [
               ['Magnetic field', 'The region around a magnet or current where magnetic forces act.'],
               ['Electromagnet', 'A coil of wire that becomes a magnet when current flows through it.'],
-              ['Electromagnetic induction', 'Making a current appear by changing the magnetic field through a wire.']
+              ['Electromagnetic induction', 'Making a current appear by changing the magnetic field through a wire.'],
+              ["Magnetic pole", "A region on a magnet where magnetic force is strongest; opposite poles attract and like poles repel."]
             ],
             [
               ['Force on a Current-Carrying Wire', 'F = B × I × L', 'F = B I L', 'F = force (N), B = magnetic field (T), I = current (A), L = wire length (m)']
@@ -696,7 +772,13 @@ export default {
             [
               ['Atom', 'The smallest unit of an element, made of a nucleus and electrons.'],
               ['Isotope', 'A form of an element with the same protons but a different number of neutrons.'],
-              ['Half-life', 'The time it takes for half of a radioactive sample to decay.']
+              ['Half-life', 'The time it takes for half of a radioactive sample to decay.'],
+              ["Alpha decay", "Radioactive decay in which a nucleus emits an alpha particle (two protons and two neutrons)."],
+              ["Beta decay", "Radioactive decay in which a nucleus emits a beta particle (an electron or positron)."],
+              ["Gamma decay", "Radioactive decay in which a nucleus emits high-energy gamma radiation."],
+              ["Nuclear fission", "The splitting of a heavy atomic nucleus into lighter nuclei, releasing energy."],
+              ["Nuclear fusion", "The joining of light atomic nuclei into a heavier nucleus, releasing energy."],
+              ["Binding energy", "The energy required to separate a nucleus into its individual protons and neutrons."]
             ],
             [
               ['Mass–Energy Equivalence', 'E = m × c²', 'E = m c^2', 'E = energy (J), m = mass (kg), c = speed of light (3 × 10⁸ m/s)']

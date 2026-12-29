@@ -711,9 +711,9 @@ export default function TextbookView({
                 type="button"
                 style={{ ...styles.actionButton, backgroundColor: '#f6d365', color: '#0c0c0c', borderColor: '#f6d365' }}
                 onClick={() => setShowScienceAssessment(true)}
-                title="Build a Science test / quiz from this textbook"
+                title="Build a Science assignment from this textbook"
               >
-                ⚡ BUILD SCIENCE TEST / QUIZ
+                ⚡ BUILD SCIENCE ASSIGNMENT
               </button>
             )}
           </div>

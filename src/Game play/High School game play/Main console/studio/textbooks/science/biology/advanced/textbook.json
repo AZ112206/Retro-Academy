@@ -103,21 +103,21 @@
                   "id": "form-bio-1-1-mean",
                   "name": "Mean",
                   "equation": "x̄ = Σx / n",
-                  "latex": "\\\\bar{x} = \\\\dfrac{\\\\sum x_i}{n}",
+                  "latex": "\\bar{x} = \\dfrac{\\sum x_i}{n}",
                   "variables": "x_i = each measurement, n = sample size."
                 },
                 {
                   "id": "form-bio-1-1-sample-standard-deviation",
                   "name": "Sample Standard Deviation",
                   "equation": "s = sqrt(Σ(x_i - x̄)^2 / (n - 1))",
-                  "latex": "s = \\\\sqrt{\\\\dfrac{\\\\sum (x_i - \\\\bar{x})^2}{n - 1}}",
+                  "latex": "s = \\sqrt{\\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}}",
                   "variables": "Measures spread around the mean."
                 },
                 {
                   "id": "form-bio-1-1-sem-and-95-ci",
                   "name": "SEM and 95% CI",
                   "equation": "SEM = s / sqrt(n); 95% CI ≈ x̄ ± 2 SEM",
-                  "latex": "\\\\text{SEM} = \\\\dfrac{s}{\\\\sqrt{n}}, \\\\quad \\\\text{95\\\\% CI} \\\\approx \\\\bar{x} \\\\pm 2\\\\,\\\\text{SEM}",
+                  "latex": "\\text{SEM} = \\dfrac{s}{\\sqrt{n}}, \\quad \\text{95\\% CI} \\approx \\bar{x} \\pm 2\\,\\text{SEM}",
                   "variables": "SEM = standard error, CI = confidence interval."
                 }
               ],
@@ -314,14 +314,14 @@
                   "id": "form-bio-1-2-ph",
                   "name": "pH",
                   "equation": "pH = -log[H+]",
-                  "latex": "\\\\text{pH} = -\\\\log[\\\\text{H}^+]",
+                  "latex": "\\text{pH} = -\\log[\\text{H}^+]",
                   "variables": "Each pH unit is a tenfold change in H+ concentration."
                 },
                 {
                   "id": "form-bio-1-2-ph-and-poh",
                   "name": "pH and pOH",
                   "equation": "pH + pOH = 14",
-                  "latex": "\\\\text{pH} + \\\\text{pOH} = 14",
+                  "latex": "\\text{pH} + \\text{pOH} = 14",
                   "variables": "At 25 °C the two values always sum to 14."
                 }
               ],
@@ -514,14 +514,14 @@
                   "id": "form-bio-2-1-peptide-bond-count",
                   "name": "Peptide Bond Count",
                   "equation": "bonds = amino acids - 1",
-                  "latex": "\\\\text{bonds} = n - 1",
+                  "latex": "\\text{bonds} = n - 1",
                   "variables": "n = number of amino acids in one chain."
                 },
                 {
                   "id": "form-bio-2-1-protein-structure-levels",
                   "name": "Protein Structure Levels",
                   "equation": "primary -> secondary -> tertiary -> quaternary",
-                  "latex": "1^\\\\circ \\\\rightarrow 2^\\\\circ \\\\rightarrow 3^\\\\circ \\\\rightarrow 4^\\\\circ",
+                  "latex": "1^\\circ \\rightarrow 2^\\circ \\rightarrow 3^\\circ \\rightarrow 4^\\circ",
                   "variables": "Sequence folds into local structures, 3D shape, and multi-chain complexes."
                 }
               ],
@@ -706,14 +706,14 @@
                   "id": "form-bio-2-2-gibbs-free-energy",
                   "name": "Gibbs Free Energy",
                   "equation": "ΔG = ΔH - TΔS",
-                  "latex": "\\\\Delta G = \\\\Delta H - T\\\\Delta S",
+                  "latex": "\\Delta G = \\Delta H - T\\Delta S",
                   "variables": "ΔH = enthalpy change, T = temperature in K, ΔS = entropy change."
                 },
                 {
                   "id": "form-bio-2-2-michaelis-menten-equation",
                   "name": "Michaelis-Menten Equation",
                   "equation": "v0 = Vmax[S] / (Km + [S])",
-                  "latex": "v_0 = \\\\dfrac{V_{\\\\max}[S]}{K_m + [S]}",
+                  "latex": "v_0 = \\dfrac{V_{\\max}[S]}{K_m + [S]}",
                   "variables": "v0 = initial rate, [S] = substrate concentration."
                 }
               ],
@@ -918,14 +918,14 @@
                   "id": "form-bio-3-1-vesicle-trafficking",
                   "name": "Vesicle Trafficking",
                   "equation": "Rough ER -> Golgi -> Target membrane",
-                  "latex": "\\\\text{Rough ER} \\\\rightarrow \\\\text{Golgi} \\\\rightarrow \\\\text{Target}",
+                  "latex": "\\text{Rough ER} \\rightarrow \\text{Golgi} \\rightarrow \\text{Target}",
                   "variables": "Proteins move through the endomembrane system in this order."
                 },
                 {
                   "id": "form-bio-3-1-motor-protein-step",
                   "name": "Motor Protein Step",
                   "equation": "ATP hydrolysis drives conformational change",
-                  "latex": "\\\\text{ATP} \\\\rightarrow \\\\text{ADP} + P_i \\\\rightarrow \\\\text{step}",
+                  "latex": "\\text{ATP} \\rightarrow \\text{ADP} + P_i \\rightarrow \\text{step}",
                   "variables": "Motor proteins use ATP to walk along cytoskeletal tracks."
                 }
               ],
@@ -1107,14 +1107,14 @@
                   "id": "form-bio-3-2-sa-v-for-a-sphere",
                   "name": "SA:V for a Sphere",
                   "equation": "SA:V = 3 / r",
-                  "latex": "\\\\text{SA:V}_{\\\\text{sphere}} = \\\\dfrac{4\\\\pi r^2}{\\\\frac{4}{3}\\\\pi r^3} = \\\\dfrac{3}{r}",
+                  "latex": "\\text{SA:V}_{\\text{sphere}} = \\dfrac{4\\pi r^2}{\\frac{4}{3}\\pi r^3} = \\dfrac{3}{r}",
                   "variables": "r = radius of the sphere."
                 },
                 {
                   "id": "form-bio-3-2-sa-v-for-a-cube",
                   "name": "SA:V for a Cube",
                   "equation": "SA:V = 6 / s",
-                  "latex": "\\\\text{SA:V}_{\\\\text{cube}} = \\\\dfrac{6s^2}{s^3} = \\\\dfrac{6}{s}",
+                  "latex": "\\text{SA:V}_{\\text{cube}} = \\dfrac{6s^2}{s^3} = \\dfrac{6}{s}",
                   "variables": "s = side length of the cube."
                 }
               ],
@@ -1308,14 +1308,14 @@
                   "id": "form-bio-4-1-membrane-potential-energy",
                   "name": "Membrane Potential Energy",
                   "equation": "ΔG = RT ln(C2 / C1)",
-                  "latex": "\\\\Delta G = RT \\\\ln\\\\dfrac{C_2}{C_1}",
+                  "latex": "\\Delta G = RT \\ln\\dfrac{C_2}{C_1}",
                   "variables": "Free energy change for moving a substance between concentrations."
                 },
                 {
                   "id": "form-bio-4-1-nernst-equation",
                   "name": "Nernst Equation",
                   "equation": "E = (RT / zF) ln([ion]out / [ion]in)",
-                  "latex": "E = \\\\dfrac{RT}{zF}\\\\ln\\\\dfrac{[\\\\text{ion}]_{\\\\text{out}}}{[\\\\text{ion}]_{\\\\text{in}}}",
+                  "latex": "E = \\dfrac{RT}{zF}\\ln\\dfrac{[\\text{ion}]_{\\text{out}}}{[\\text{ion}]_{\\text{in}}}",
                   "variables": "Equilibrium potential for an ion across a membrane."
                 }
               ],
@@ -1488,14 +1488,14 @@
                   "id": "form-bio-4-2-water-potential",
                   "name": "Water Potential",
                   "equation": "Ψ = Ψs + Ψp",
-                  "latex": "\\\\Psi = \\\\Psi_s + \\\\Psi_p",
+                  "latex": "\\Psi = \\Psi_s + \\Psi_p",
                   "variables": "Ψ = water potential, Ψs = solute potential, Ψp = pressure potential."
                 },
                 {
                   "id": "form-bio-4-2-solute-potential",
                   "name": "Solute Potential",
                   "equation": "Ψs = -iCRT",
-                  "latex": "\\\\Psi_s = -iCRT",
+                  "latex": "\\Psi_s = -iCRT",
                   "variables": "i = ionization constant, C = molarity, R = 0.0831 L·bar/(mol·K), T = kelvin."
                 }
               ],
@@ -1688,7 +1688,7 @@
                   "id": "form-bio-5-1-signal-cascade",
                   "name": "Signal Cascade",
                   "equation": "ligand -> receptor -> relay -> response",
-                  "latex": "\\\\text{ligand} \\\\rightarrow \\\\text{receptor} \\\\rightarrow \\\\text{relay} \\\\rightarrow \\\\text{response}",
+                  "latex": "\\text{ligand} \\rightarrow \\text{receptor} \\rightarrow \\text{relay} \\rightarrow \\text{response}",
                   "variables": "Each step passes and often amplifies the signal."
                 }
               ],
@@ -1869,14 +1869,14 @@
                   "id": "form-bio-5-2-signal-amplification",
                   "name": "Signal Amplification",
                   "equation": "1 ligand -> many second messengers -> massive response",
-                  "latex": "1\\\\,\\\\text{ligand} \\\\rightarrow \\\\text{many cAMP} \\\\rightarrow \\\\text{massive response}",
+                  "latex": "1\\,\\text{ligand} \\rightarrow \\text{many cAMP} \\rightarrow \\text{massive response}",
                   "variables": "Cascades amplify small signals."
                 },
                 {
                   "id": "form-bio-5-2-phosphorylation",
                   "name": "Phosphorylation",
                   "equation": "protein + ATP -> phosphoprotein + ADP",
-                  "latex": "\\\\text{protein} + \\\\text{ATP} \\\\xrightarrow{\\\\text{kinase}} \\\\text{phosphoprotein} + \\\\text{ADP}",
+                  "latex": "\\text{protein} + \\text{ATP} \\xrightarrow{\\text{kinase}} \\text{phosphoprotein} + \\text{ADP}",
                   "variables": "Kinases use ATP to phosphorylate targets."
                 }
               ],
@@ -2065,14 +2065,14 @@
                   "id": "form-bio-6-1-negative-feedback",
                   "name": "Negative Feedback",
                   "equation": "change -> response opposes change",
-                  "latex": "\\\\text{change} \\\\rightarrow \\\\text{response opposes change}",
+                  "latex": "\\text{change} \\rightarrow \\text{response opposes change}",
                   "variables": "Negative feedback restores the set point."
                 },
                 {
                   "id": "form-bio-6-1-positive-feedback",
                   "name": "Positive Feedback",
                   "equation": "change -> response amplifies change",
-                  "latex": "\\\\text{change} \\\\rightarrow \\\\text{response amplifies change}",
+                  "latex": "\\text{change} \\rightarrow \\text{response amplifies change}",
                   "variables": "Positive feedback drives a process to completion."
                 }
               ],
@@ -2245,14 +2245,14 @@
                   "id": "form-bio-6-2-g-protein-switch",
                   "name": "G Protein Switch",
                   "equation": "GTP bound = ON; GDP bound = OFF",
-                  "latex": "\\\\text{GTP-bound} = \\\\text{ON} \\\\quad \\\\text{GDP-bound} = \\\\text{OFF}",
+                  "latex": "\\text{GTP-bound} = \\text{ON} \\quad \\text{GDP-bound} = \\text{OFF}",
                   "variables": "G proteins toggle between active and inactive states."
                 },
                 {
                   "id": "form-bio-6-2-signal-termination",
                   "name": "Signal Termination",
                   "equation": "phosphodiesterase breaks cAMP",
-                  "latex": "\\\\text{cAMP} \\\\xrightarrow{\\\\text{phosphodiesterase}} \\\\text{AMP}",
+                  "latex": "\\text{cAMP} \\xrightarrow{\\text{phosphodiesterase}} \\text{AMP}",
                   "variables": "Breaking down cAMP stops the signal."
                 }
               ],
@@ -2449,14 +2449,14 @@
                   "id": "form-bio-7-1-photosynthesis-equation",
                   "name": "Photosynthesis Equation",
                   "equation": "6 CO2 + 6 H2O + light -> C6H12O6 + 6 O2",
-                  "latex": "6\\\\,\\\\text{CO}_2 + 6\\\\,\\\\text{H}_2\\\\text{O} + \\\\text{Light} \\\\rightarrow \\\\text{C}_6\\\\text{H}_{12}\\\\text{O}_6 + 6\\\\,\\\\text{O}_2",
+                  "latex": "6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} + \\text{Light} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2",
                   "variables": "Overall photosynthesis equation."
                 },
                 {
                   "id": "form-bio-7-1-light-reactions",
                   "name": "Light Reactions",
                   "equation": "2 H2O + 2 NADP+ + ~3 ADP -> O2 + 2 NADPH + ~3 ATP",
-                  "latex": "2\\\\,\\\\text{H}_2\\\\text{O} + 2\\\\,\\\\text{NADP}^+ \\\\rightarrow \\\\text{O}_2 + 2\\\\,\\\\text{NADPH}",
+                  "latex": "2\\,\\text{H}_2\\text{O} + 2\\,\\text{NADP}^+ \\rightarrow \\text{O}_2 + 2\\,\\text{NADPH}",
                   "variables": "Water splitting releases oxygen."
                 }
               ],
@@ -2637,14 +2637,14 @@
                   "id": "form-bio-7-2-calvin-cycle",
                   "name": "Calvin Cycle",
                   "equation": "3 CO2 + 9 ATP + 6 NADPH -> 1 G3P",
-                  "latex": "3\\\\,\\\\text{CO}_2 + 9\\\\,\\\\text{ATP} + 6\\\\,\\\\text{NADPH} \\\\rightarrow 1\\\\,\\\\text{G3P}",
+                  "latex": "3\\,\\text{CO}_2 + 9\\,\\text{ATP} + 6\\,\\text{NADPH} \\rightarrow 1\\,\\text{G3P}",
                   "variables": "Three turns produce one G3P."
                 },
                 {
                   "id": "form-bio-7-2-overall-photosynthesis",
                   "name": "Overall Photosynthesis",
                   "equation": "6 CO2 + 6 H2O -> C6H12O6 + 6 O2",
-                  "latex": "6\\\\,\\\\text{CO}_2 + 6\\\\,\\\\text{H}_2\\\\text{O} \\\\rightarrow \\\\text{C}_6\\\\text{H}_{12}\\\\text{O}_6 + 6\\\\,\\\\text{O}_2",
+                  "latex": "6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2",
                   "variables": "Light energy drives the reaction."
                 }
               ],
@@ -2833,14 +2833,14 @@
                   "id": "form-bio-8-1-respiration-equation",
                   "name": "Respiration Equation",
                   "equation": "C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O + ATP",
-                  "latex": "\\\\text{C}_6\\\\text{H}_{12}\\\\text{O}_6 + 6\\\\,\\\\text{O}_2 \\\\rightarrow 6\\\\,\\\\text{CO}_2 + 6\\\\,\\\\text{H}_2\\\\text{O} + \\\\text{ATP}",
+                  "latex": "\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2 \\rightarrow 6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} + \\text{ATP}",
                   "variables": "Complete oxidation of glucose."
                 },
                 {
                   "id": "form-bio-8-1-atp-accounting",
                   "name": "ATP Accounting",
                   "equation": "2 + 2 + ~26-28 = ~30-32 ATP",
-                  "latex": "2 + 2 + \\\\sim 28 \\\\approx 32\\\\,\\\\text{ATP}",
+                  "latex": "2 + 2 + \\sim 28 \\approx 32\\,\\text{ATP}",
                   "variables": "Aerobic respiration yield per glucose."
                 }
               ],
@@ -3014,14 +3014,14 @@
                   "id": "form-bio-8-2-proton-motive-force",
                   "name": "Proton-Motive Force",
                   "equation": "Δp = ΔpH + ΔΨ",
-                  "latex": "\\\\Delta p = \\\\Delta \\\\text{pH} + \\\\Delta \\\\Psi",
+                  "latex": "\\Delta p = \\Delta \\text{pH} + \\Delta \\Psi",
                   "variables": "Combines pH and electrical gradients."
                 },
                 {
                   "id": "form-bio-8-2-fermentation",
                   "name": "Fermentation",
                   "equation": "glucose -> 2 ATP + 2 lactate",
-                  "latex": "\\\\text{glucose} \\\\rightarrow 2\\\\,\\\\text{ATP} + 2\\\\,\\\\text{lactate}",
+                  "latex": "\\text{glucose} \\rightarrow 2\\,\\text{ATP} + 2\\,\\text{lactate}",
                   "variables": "Fermentation makes 2 ATP per glucose."
                 }
               ],
@@ -3226,14 +3226,14 @@
                   "id": "form-bio-9-1-mitosis-outcome",
                   "name": "Mitosis Outcome",
                   "equation": "2n -> 2 x 2n",
-                  "latex": "2n \\\\rightarrow 2 \\\\times 2n",
+                  "latex": "2n \\rightarrow 2 \\times 2n",
                   "variables": "Mitosis produces two diploid daughter cells."
                 },
                 {
                   "id": "form-bio-9-1-chromosome-segregation",
                   "name": "Chromosome Segregation",
                   "equation": "sister chromatids separate equally",
-                  "latex": "\\\\text{sister chromatids} \\\\rightarrow \\\\text{equal sets}",
+                  "latex": "\\text{sister chromatids} \\rightarrow \\text{equal sets}",
                   "variables": "Each daughter cell receives a complete set."
                 }
               ],
@@ -3418,14 +3418,14 @@
                   "id": "form-bio-9-2-cyclin-cdk-activation",
                   "name": "Cyclin-CDK Activation",
                   "equation": "cyclin + CDK -> active complex",
-                  "latex": "\\\\text{cyclin} + \\\\text{CDK} \\\\rightarrow \\\\text{active complex}",
+                  "latex": "\\text{cyclin} + \\text{CDK} \\rightarrow \\text{active complex}",
                   "variables": "Cyclin binding activates CDK."
                 },
                 {
                   "id": "form-bio-9-2-mitosis-outcome",
                   "name": "Mitosis Outcome",
                   "equation": "2n -> 2 x 2n",
-                  "latex": "2n \\\\rightarrow 2 \\\\times 2n",
+                  "latex": "2n \\rightarrow 2 \\times 2n",
                   "variables": "Mitosis produces two diploid cells."
                 }
               ],
@@ -3606,14 +3606,14 @@
                   "id": "form-bio-10-1-gamete-combinations",
                   "name": "Gamete Combinations",
                   "equation": "Combinations = 2^n",
-                  "latex": "\\\\text{Combinations} = 2^n",
+                  "latex": "\\text{Combinations} = 2^n",
                   "variables": "n = number of homologous pairs."
                 },
                 {
                   "id": "form-bio-10-1-meiosis-divisions",
                   "name": "Meiosis Divisions",
                   "equation": "Meiosis I: 2n -> n; Meiosis II: chromatids separate",
-                  "latex": "\\\\text{I: } 2n \\\\rightarrow n \\\\quad \\\\text{II: chromatids separate}",
+                  "latex": "\\text{I: } 2n \\rightarrow n \\quad \\text{II: chromatids separate}",
                   "variables": "Two divisions halve chromosome number."
                 }
               ],
@@ -3794,14 +3794,14 @@
                   "id": "form-bio-10-2-nondisjunction-outcomes",
                   "name": "Nondisjunction Outcomes",
                   "equation": "trisomy 2n+1; monosomy 2n-1",
-                  "latex": "2n+1 \\\\text{ (trisomy)} \\\\quad 2n-1 \\\\text{ (monosomy)}",
+                  "latex": "2n+1 \\text{ (trisomy)} \\quad 2n-1 \\text{ (monosomy)}",
                   "variables": "Wrong segregation changes chromosome number."
                 },
                 {
                   "id": "form-bio-10-2-effective-population-size",
                   "name": "Effective Population Size",
                   "equation": "Ne = 4NfNm / (Nf + Nm)",
-                  "latex": "N_e = \\\\dfrac{4 N_f N_m}{N_f + N_m}",
+                  "latex": "N_e = \\dfrac{4 N_f N_m}{N_f + N_m}",
                   "variables": "Effective population size formula."
                 }
               ],
@@ -3994,7 +3994,7 @@
                   "id": "form-bio-11-1-chi-square",
                   "name": "Chi-Square",
                   "equation": "χ² = Σ (O - E)^2 / E",
-                  "latex": "\\\\chi^2 = \\\\sum \\\\dfrac{(O - E)^2}{E}",
+                  "latex": "\\chi^2 = \\sum \\dfrac{(O - E)^2}{E}",
                   "variables": "O = observed, E = expected."
                 },
                 {
@@ -4179,14 +4179,14 @@
                   "id": "form-bio-11-2-recombination-frequency",
                   "name": "Recombination Frequency",
                   "equation": "RF (%) = (Recombinants / Total) x 100%",
-                  "latex": "\\\\text{RF (\\\\%)} = \\\\dfrac{\\\\text{Recombinants}}{\\\\text{Total}} \\\\times 100\\\\%",
+                  "latex": "\\text{RF (\\%)} = \\dfrac{\\text{Recombinants}}{\\text{Total}} \\times 100\\%",
                   "variables": "Measures crossing over between genes."
                 },
                 {
                   "id": "form-bio-11-2-map-units",
                   "name": "Map Units",
                   "equation": "1% recombination = 1 cM",
-                  "latex": "1\\\\% \\\\text{ recombination} = 1\\\\,\\\\text{cM}",
+                  "latex": "1\\% \\text{ recombination} = 1\\,\\text{cM}",
                   "variables": "Centimorgans measure genetic distance."
                 }
               ],
@@ -4367,14 +4367,14 @@
                   "id": "form-bio-12-1-x-linked-cross",
                   "name": "X-Linked Cross",
                   "equation": "carrier mother X^C X^c x normal father X^C Y -> 1/2 sons affected",
-                  "latex": "X^C X^c \\\\times X^C Y \\\\rightarrow \\\\tfrac{1}{2} \\\\text{ sons affected}",
+                  "latex": "X^C X^c \\times X^C Y \\rightarrow \\tfrac{1}{2} \\text{ sons affected}",
                   "variables": "Half of sons inherit the recessive allele."
                 },
                 {
                   "id": "form-bio-12-1-barr-body",
                   "name": "Barr Body",
                   "equation": "one active X + one Barr body in female cells",
-                  "latex": "\\\\text{one active X} + \\\\text{one Barr body}",
+                  "latex": "\\text{one active X} + \\text{one Barr body}",
                   "variables": "Females inactivate one X."
                 }
               ],
@@ -4547,14 +4547,14 @@
                   "id": "form-bio-12-2-imprinting",
                   "name": "Imprinting",
                   "equation": "maternal allele silenced, paternal allele expressed",
-                  "latex": "\\\\text{maternal silenced} \\\\rightarrow \\\\text{paternal expressed}",
+                  "latex": "\\text{maternal silenced} \\rightarrow \\text{paternal expressed}",
                   "variables": "Imprinting depends on parental origin."
                 },
                 {
                   "id": "form-bio-12-2-epigenetic-tag",
                   "name": "Epigenetic Tag",
                   "equation": "methylation silences; acetylation activates",
-                  "latex": "\\\\text{methylation} \\\\rightarrow \\\\text{silence} \\\\quad \\\\text{acetylation} \\\\rightarrow \\\\text{activate}",
+                  "latex": "\\text{methylation} \\rightarrow \\text{silence} \\quad \\text{acetylation} \\rightarrow \\text{activate}",
                   "variables": "Chemical tags regulate expression."
                 }
               ],
@@ -4759,14 +4759,14 @@
                   "id": "form-bio-13-1-chargaff-rule",
                   "name": "Chargaff Rule",
                   "equation": "%A = %T, %C = %G",
-                  "latex": "\\\\%\\\\text{A} = \\\\%\\\\text{T}, \\\\quad \\\\%\\\\text{C} = \\\\%\\\\text{G}",
+                  "latex": "\\%\\text{A} = \\%\\text{T}, \\quad \\%\\text{C} = \\%\\text{G}",
                   "variables": "Base pairing rules."
                 },
                 {
                   "id": "form-bio-13-1-replication-outcome",
                   "name": "Replication Outcome",
                   "equation": "2n -> 2 DNA molecules",
-                  "latex": "2n \\\\rightarrow 2\\\\,\\\\text{DNA molecules}",
+                  "latex": "2n \\rightarrow 2\\,\\text{DNA molecules}",
                   "variables": "Each molecule is semi-conservative."
                 }
               ],
@@ -4959,14 +4959,14 @@
                   "id": "form-bio-13-2-transcription",
                   "name": "Transcription",
                   "equation": "DNA -> pre-mRNA -> mature mRNA",
-                  "latex": "\\\\text{DNA} \\\\rightarrow \\\\text{pre-mRNA} \\\\rightarrow \\\\text{mature mRNA}",
+                  "latex": "\\text{DNA} \\rightarrow \\text{pre-mRNA} \\rightarrow \\text{mature mRNA}",
                   "variables": "Processing produces mature mRNA."
                 },
                 {
                   "id": "form-bio-13-2-translation",
                   "name": "Translation",
                   "equation": "mRNA -> protein",
-                  "latex": "\\\\text{mRNA} \\\\rightarrow \\\\text{protein}",
+                  "latex": "\\text{mRNA} \\rightarrow \\text{protein}",
                   "variables": "Ribosomes read codons."
                 }
               ],
@@ -5163,14 +5163,14 @@
                   "id": "form-bio-14-1-lac-operon",
                   "name": "lac Operon",
                   "equation": "lactose present -> repressor off -> transcription on",
-                  "latex": "\\\\text{lactose present} \\\\rightarrow \\\\text{repressor off} \\\\rightarrow \\\\text{transcription on}",
+                  "latex": "\\text{lactose present} \\rightarrow \\text{repressor off} \\rightarrow \\text{transcription on}",
                   "variables": "Inducible operon."
                 },
                 {
                   "id": "form-bio-14-1-trp-operon",
                   "name": "trp Operon",
                   "equation": "tryptophan present -> corepressor on -> transcription off",
-                  "latex": "\\\\text{tryptophan present} \\\\rightarrow \\\\text{corepressor on} \\\\rightarrow \\\\text{transcription off}",
+                  "latex": "\\text{tryptophan present} \\rightarrow \\text{corepressor on} \\rightarrow \\text{transcription off}",
                   "variables": "Repressible operon."
                 }
               ],
@@ -5359,14 +5359,14 @@
                   "id": "form-bio-14-2-pcr-cycle",
                   "name": "PCR Cycle",
                   "equation": "denature -> anneal -> extend",
-                  "latex": "\\\\text{denature} \\\\rightarrow \\\\text{anneal} \\\\rightarrow \\\\text{extend}",
+                  "latex": "\\text{denature} \\rightarrow \\text{anneal} \\rightarrow \\text{extend}",
                   "variables": "Repeated cycles amplify DNA."
                 },
                 {
                   "id": "form-bio-14-2-crispr-cut",
                   "name": "CRISPR Cut",
                   "equation": "gRNA + Cas9 -> double-strand break",
-                  "latex": "\\\\text{gRNA} + \\\\text{Cas9} \\\\rightarrow \\\\text{double-strand break}",
+                  "latex": "\\text{gRNA} + \\text{Cas9} \\rightarrow \\text{double-strand break}",
                   "variables": "Targeted editing."
                 }
               ],
@@ -5560,14 +5560,14 @@
                   "id": "form-bio-15-1-hardy-weinberg",
                   "name": "Hardy-Weinberg",
                   "equation": "p + q = 1; p² + 2pq + q² = 1",
-                  "latex": "p + q = 1 \\\\quad p^2 + 2pq + q^2 = 1",
+                  "latex": "p + q = 1 \\quad p^2 + 2pq + q^2 = 1",
                   "variables": "Allele and genotype frequencies."
                 },
                 {
                   "id": "form-bio-15-1-chi-square",
                   "name": "Chi-Square",
                   "equation": "χ² = Σ (O - E)^2 / E",
-                  "latex": "\\\\chi^2 = \\\\sum \\\\dfrac{(O - E)^2}{E}",
+                  "latex": "\\chi^2 = \\sum \\dfrac{(O - E)^2}{E}",
                   "variables": "Tests fit to Hardy-Weinberg."
                 }
               ],
@@ -5741,14 +5741,14 @@
                   "id": "form-bio-15-2-selection-modes",
                   "name": "Selection Modes",
                   "equation": "directional, stabilizing, disruptive",
-                  "latex": "\\\\text{directional, stabilizing, disruptive}",
+                  "latex": "\\text{directional, stabilizing, disruptive}",
                   "variables": "Different selection patterns."
                 },
                 {
                   "id": "form-bio-15-2-fitness",
                   "name": "Fitness",
                   "equation": "w = relative reproductive success",
-                  "latex": "w = \\\\text{relative reproductive success}",
+                  "latex": "w = \\text{relative reproductive success}",
                   "variables": "Fitness is relative."
                 }
               ],
@@ -5949,14 +5949,14 @@
                   "id": "form-bio-16-1-species-formation",
                   "name": "Species Formation",
                   "equation": "isolation -> divergence -> reproductive isolation",
-                  "latex": "\\\\text{isolation} \\\\rightarrow \\\\text{divergence} \\\\rightarrow \\\\text{reproductive isolation}",
+                  "latex": "\\text{isolation} \\rightarrow \\text{divergence} \\rightarrow \\text{reproductive isolation}",
                   "variables": "Speciation process."
                 },
                 {
                   "id": "form-bio-16-1-hybrid-zone-outcomes",
                   "name": "Hybrid Zone Outcomes",
                   "equation": "reinforcement, fusion, stability",
-                  "latex": "\\\\text{reinforcement, fusion, stability}",
+                  "latex": "\\text{reinforcement, fusion, stability}",
                   "variables": "Possible hybrid zone outcomes."
                 }
               ],
@@ -6133,14 +6133,14 @@
                   "id": "form-bio-16-2-hox-genes",
                   "name": "Hox Genes",
                   "equation": "control body plan along head-tail axis",
-                  "latex": "\\\\text{Hox genes control body plan along head-tail axis}",
+                  "latex": "\\text{Hox genes control body plan along head-tail axis}",
                   "variables": "Developmental regulators."
                 },
                 {
                   "id": "form-bio-16-2-adaptive-radiation",
                   "name": "Adaptive Radiation",
                   "equation": "rapid diversification after extinction",
-                  "latex": "\\\\text{rapid diversification after extinction}",
+                  "latex": "\\text{rapid diversification after extinction}",
                   "variables": "New niches open."
                 }
               ],
@@ -6341,14 +6341,14 @@
                   "id": "form-bio-17-1-parsimony",
                   "name": "Parsimony",
                   "equation": "fewest changes = best tree",
-                  "latex": "\\\\text{fewest changes} = \\\\text{best tree}",
+                  "latex": "\\text{fewest changes} = \\text{best tree}",
                   "variables": "Maximum parsimony."
                 },
                 {
                   "id": "form-bio-17-1-clade-types",
                   "name": "Clade Types",
                   "equation": "monophyletic, paraphyletic, polyphyletic",
-                  "latex": "\\\\text{monophyletic, paraphyletic, polyphyletic}",
+                  "latex": "\\text{monophyletic, paraphyletic, polyphyletic}",
                   "variables": "Group classifications."
                 }
               ],
@@ -6529,14 +6529,14 @@
                   "id": "form-bio-17-2-gene-types",
                   "name": "Gene Types",
                   "equation": "orthologs = speciation; paralogs = duplication",
-                  "latex": "\\\\text{orthologs} = \\\\text{speciation}; \\\\text{paralogs} = \\\\text{duplication}",
+                  "latex": "\\text{orthologs} = \\text{speciation}; \\text{paralogs} = \\text{duplication}",
                   "variables": "Different origins."
                 },
                 {
                   "id": "form-bio-17-2-three-domains",
                   "name": "Three Domains",
                   "equation": "Bacteria, Archaea, Eukarya",
-                  "latex": "\\\\text{Bacteria, Archaea, Eukarya}",
+                  "latex": "\\text{Bacteria, Archaea, Eukarya}",
                   "variables": "Domains of life."
                 }
               ],
@@ -6733,14 +6733,14 @@
                   "id": "form-bio-18-1-lytic-cycle",
                   "name": "Lytic Cycle",
                   "equation": "infection -> replication -> lysis",
-                  "latex": "\\\\text{infection} \\\\rightarrow \\\\text{replication} \\\\rightarrow \\\\text{lysis}",
+                  "latex": "\\text{infection} \\rightarrow \\text{replication} \\rightarrow \\text{lysis}",
                   "variables": "Host is destroyed."
                 },
                 {
                   "id": "form-bio-18-1-retrovirus",
                   "name": "Retrovirus",
                   "equation": "RNA -> DNA -> integration",
-                  "latex": "\\\\text{RNA} \\\\rightarrow \\\\text{DNA} \\\\rightarrow \\\\text{integration}",
+                  "latex": "\\text{RNA} \\rightarrow \\text{DNA} \\rightarrow \\text{integration}",
                   "variables": "Reverse transcription."
                 }
               ],
@@ -6921,14 +6921,14 @@
                   "id": "form-bio-18-2-hgt-modes",
                   "name": "HGT Modes",
                   "equation": "transformation, transduction, conjugation",
-                  "latex": "\\\\text{transformation, transduction, conjugation}",
+                  "latex": "\\text{transformation, transduction, conjugation}",
                   "variables": "Three DNA transfer modes."
                 },
                 {
                   "id": "form-bio-18-2-conjugation",
                   "name": "Conjugation",
                   "equation": "F+ -> F- via pilus",
-                  "latex": "F^+ \\\\rightarrow F^- \\\\text{ via pilus}",
+                  "latex": "F^+ \\rightarrow F^- \\text{ via pilus}",
                   "variables": "Plasmid transfer."
                 }
               ],
@@ -7133,14 +7133,14 @@
                   "id": "form-bio-19-1-growth-types",
                   "name": "Growth Types",
                   "equation": "primary vs secondary",
-                  "latex": "\\\\text{primary vs secondary}",
+                  "latex": "\\text{primary vs secondary}",
                   "variables": "Primary increases length; secondary increases girth."
                 },
                 {
                   "id": "form-bio-19-1-tissue-types",
                   "name": "Tissue Types",
                   "equation": "dermal, vascular, ground",
-                  "latex": "\\\\text{dermal, vascular, ground}",
+                  "latex": "\\text{dermal, vascular, ground}",
                   "variables": "Three plant tissue systems."
                 }
               ],
@@ -7325,14 +7325,14 @@
                   "id": "form-bio-19-2-water-potential",
                   "name": "Water Potential",
                   "equation": "Ψ = Ψs + Ψp",
-                  "latex": "\\\\Psi = \\\\Psi_s + \\\\Psi_p",
+                  "latex": "\\Psi = \\Psi_s + \\Psi_p",
                   "variables": "Water potential."
                 },
                 {
                   "id": "form-bio-19-2-pressure-flow",
                   "name": "Pressure Flow",
                   "equation": "source -> sink",
-                  "latex": "\\\\text{source} \\\\rightarrow \\\\text{sink}",
+                  "latex": "\\text{source} \\rightarrow \\text{sink}",
                   "variables": "Sugar transport direction."
                 }
               ],
@@ -7517,14 +7517,14 @@
                   "id": "form-bio-20-1-auxin-transport",
                   "name": "Auxin Transport",
                   "equation": "shaded side -> more auxin -> more elongation",
-                  "latex": "\\\\text{shaded side} \\\\rightarrow \\\\text{more auxin} \\\\rightarrow \\\\text{more elongation}",
+                  "latex": "\\text{shaded side} \\rightarrow \\text{more auxin} \\rightarrow \\text{more elongation}",
                   "variables": "Phototropism."
                 },
                 {
                   "id": "form-bio-20-1-hormone-balance",
                   "name": "Hormone Balance",
                   "equation": "auxin/cytokinin ratio controls growth",
-                  "latex": "\\\\text{auxin}/\\\\text{cytokinin ratio controls growth}",
+                  "latex": "\\text{auxin}/\\text{cytokinin ratio controls growth}",
                   "variables": "Hormone interactions."
                 }
               ],
@@ -7701,14 +7701,14 @@
                   "id": "form-bio-20-2-phytochrome-switch",
                   "name": "Phytochrome Switch",
                   "equation": "Pr <-> Pfr",
-                  "latex": "P_r \\\\leftrightarrow P_{fr}",
+                  "latex": "P_r \\leftrightarrow P_{fr}",
                   "variables": "Red/far-red conversion."
                 },
                 {
                   "id": "form-bio-20-2-photoperiodism",
                   "name": "Photoperiodism",
                   "equation": "night length controls flowering",
-                  "latex": "\\\\text{night length controls flowering}",
+                  "latex": "\\text{night length controls flowering}",
                   "variables": "Critical night length."
                 }
               ],
@@ -7909,14 +7909,14 @@
                   "id": "form-bio-21-1-equilibrium-potential",
                   "name": "Equilibrium Potential",
                   "equation": "E = (RT / zF) ln([ion]out / [ion]in)",
-                  "latex": "E = \\\\dfrac{RT}{zF}\\\\ln\\\\dfrac{[\\\\text{ion}]_{\\\\text{out}}}{[\\\\text{ion}]_{\\\\text{in}}}",
+                  "latex": "E = \\dfrac{RT}{zF}\\ln\\dfrac{[\\text{ion}]_{\\text{out}}}{[\\text{ion}]_{\\text{in}}}",
                   "variables": "Nernst equation."
                 },
                 {
                   "id": "form-bio-21-1-action-potential",
                   "name": "Action Potential",
                   "equation": "Na+ influx -> K+ efflux",
-                  "latex": "\\\\text{Na}^+ \\\\text{ influx} \\\\rightarrow \\\\text{K}^+ \\\\text{ efflux}",
+                  "latex": "\\text{Na}^+ \\text{ influx} \\rightarrow \\text{K}^+ \\text{ efflux}",
                   "variables": "Depolarization then repolarization."
                 }
               ],
@@ -8105,14 +8105,14 @@
                   "id": "form-bio-21-2-bohr-shift",
                   "name": "Bohr Shift",
                   "equation": "low pH / high CO2 -> right shift",
-                  "latex": "\\\\text{low pH / high CO}_2 \\\\rightarrow \\\\text{right shift}",
+                  "latex": "\\text{low pH / high CO}_2 \\rightarrow \\text{right shift}",
                   "variables": "Facilitates oxygen unloading."
                 },
                 {
                   "id": "form-bio-21-2-countercurrent",
                   "name": "Countercurrent",
                   "equation": "opposite flow maximizes gradient",
-                  "latex": "\\\\text{opposite flow maximizes gradient}",
+                  "latex": "\\text{opposite flow maximizes gradient}",
                   "variables": "Efficient exchange."
                 }
               ],
@@ -8293,14 +8293,14 @@
                   "id": "form-bio-22-1-hpa-axis",
                   "name": "HPA Axis",
                   "equation": "hypothalamus -> pituitary -> target gland",
-                  "latex": "\\\\text{hypothalamus} \\\\rightarrow \\\\text{pituitary} \\\\rightarrow \\\\text{target gland}",
+                  "latex": "\\text{hypothalamus} \\rightarrow \\text{pituitary} \\rightarrow \\text{target gland}",
                   "variables": "Tropic cascade."
                 },
                 {
                   "id": "form-bio-22-1-calcium-regulation",
                   "name": "Calcium Regulation",
                   "equation": "calcitonin lowers; PTH raises",
-                  "latex": "\\\\text{calcitonin lowers; PTH raises}",
+                  "latex": "\\text{calcitonin lowers; PTH raises}",
                   "variables": "Opposing hormones."
                 }
               ],
@@ -8486,14 +8486,14 @@
                   "id": "form-bio-22-2-mhc-presentation",
                   "name": "MHC Presentation",
                   "equation": "MHC I -> CD8+; MHC II -> CD4+",
-                  "latex": "\\\\text{MHC I} \\\\rightarrow \\\\text{CD8}^+ \\\\quad \\\\text{MHC II} \\\\rightarrow \\\\text{CD4}^+",
+                  "latex": "\\text{MHC I} \\rightarrow \\text{CD8}^+ \\quad \\text{MHC II} \\rightarrow \\text{CD4}^+",
                   "variables": "Antigen presentation."
                 },
                 {
                   "id": "form-bio-22-2-clonal-selection",
                   "name": "Clonal Selection",
                   "equation": "antigen -> specific lymphocyte expansion",
-                  "latex": "\\\\text{antigen} \\\\rightarrow \\\\text{specific lymphocyte expansion}",
+                  "latex": "\\text{antigen} \\rightarrow \\text{specific lymphocyte expansion}",
                   "variables": "Memory formation."
                 }
               ],
@@ -8690,21 +8690,21 @@
                   "id": "form-bio-23-1-exponential-growth",
                   "name": "Exponential Growth",
                   "equation": "dN/dt = rmax N",
-                  "latex": "\\\\dfrac{\\\\Delta N}{\\\\Delta t} = r_{\\\\max} N",
+                  "latex": "\\dfrac{\\Delta N}{\\Delta t} = r_{\\max} N",
                   "variables": "Unlimited growth."
                 },
                 {
                   "id": "form-bio-23-1-logistic-growth",
                   "name": "Logistic Growth",
                   "equation": "dN/dt = rmax N ((K - N)/K)",
-                  "latex": "\\\\dfrac{\\\\Delta N}{\\\\Delta t} = r_{\\\\max} N \\\\left(\\\\dfrac{K - N}{K}\\\\right)",
+                  "latex": "\\dfrac{\\Delta N}{\\Delta t} = r_{\\max} N \\left(\\dfrac{K - N}{K}\\right)",
                   "variables": "Growth limited by K."
                 },
                 {
                   "id": "form-bio-23-1-mark-recapture",
                   "name": "Mark-Recapture",
                   "equation": "N = (M x n) / m",
-                  "latex": "N = \\\\dfrac{M \\\\times n}{m}",
+                  "latex": "N = \\dfrac{M \\times n}{m}",
                   "variables": "Lincoln-Petersen estimate."
                 }
               ],
@@ -8881,14 +8881,14 @@
                   "id": "form-bio-23-2-npp",
                   "name": "NPP",
                   "equation": "NPP = GPP - R",
-                  "latex": "\\\\text{NPP} = \\\\text{GPP} - R",
+                  "latex": "\\text{NPP} = \\text{GPP} - R",
                   "variables": "Net primary productivity."
                 },
                 {
                   "id": "form-bio-23-2-simpson-s-index",
                   "name": "Simpson’s Index",
                   "equation": "D = 1 - Σ(n/N)^2",
-                  "latex": "D = 1 - \\\\sum \\\\left(\\\\dfrac{n}{N}\\\\right)^2",
+                  "latex": "D = 1 - \\sum \\left(\\dfrac{n}{N}\\right)^2",
                   "variables": "Diversity measure."
                 }
               ],
@@ -9077,14 +9077,14 @@
                   "id": "form-bio-24-1-nitrogen-cycle",
                   "name": "Nitrogen Cycle",
                   "equation": "fixation -> nitrification -> assimilation -> denitrification",
-                  "latex": "\\\\text{fixation} \\\\rightarrow \\\\text{nitrification} \\\\rightarrow \\\\text{assimilation} \\\\rightarrow \\\\text{denitrification}",
+                  "latex": "\\text{fixation} \\rightarrow \\text{nitrification} \\rightarrow \\text{assimilation} \\rightarrow \\text{denitrification}",
                   "variables": "Nitrogen transformations."
                 },
                 {
                   "id": "form-bio-24-1-eutrophication",
                   "name": "Eutrophication",
                   "equation": "excess nutrients -> algal bloom -> hypoxia",
-                  "latex": "\\\\text{excess nutrients} \\\\rightarrow \\\\text{algal bloom} \\\\rightarrow \\\\text{hypoxia}",
+                  "latex": "\\text{excess nutrients} \\rightarrow \\text{algal bloom} \\rightarrow \\text{hypoxia}",
                   "variables": "Nutrient pollution."
                 }
               ],
@@ -9261,14 +9261,14 @@
                   "id": "form-bio-24-2-effective-population-size",
                   "name": "Effective Population Size",
                   "equation": "Ne = 4NfNm / (Nf + Nm)",
-                  "latex": "N_e = \\\\dfrac{4 N_f N_m}{N_f + N_m}",
+                  "latex": "N_e = \\dfrac{4 N_f N_m}{N_f + N_m}",
                   "variables": "Accounts for sex ratio."
                 },
                 {
                   "id": "form-bio-24-2-ocean-acidification",
                   "name": "Ocean Acidification",
                   "equation": "CO2 + H2O -> H2CO3",
-                  "latex": "\\\\text{CO}_2 + \\\\text{H}_2\\\\text{O} \\\\rightarrow \\\\text{H}_2\\\\text{CO}_3",
+                  "latex": "\\text{CO}_2 + \\text{H}_2\\text{O} \\rightarrow \\text{H}_2\\text{CO}_3",
                   "variables": "Forms carbonic acid."
                 }
               ],

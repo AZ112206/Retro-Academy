@@ -42,6 +42,18 @@
                 {
                   "term": "Scientific method",
                   "definition": "The orderly steps used to investigate a question and check an answer."
+                },
+                {
+                  "term": "Control variable",
+                  "definition": "A factor kept unchanged during an experiment so it cannot skew the results."
+                },
+                {
+                  "term": "Dependent variable",
+                  "definition": "The factor measured as the outcome in an experiment."
+                },
+                {
+                  "term": "Independent variable",
+                  "definition": "The factor changed on purpose by the experimenter."
                 }
               ],
               "figureIds": [
@@ -115,6 +127,14 @@
                 {
                   "term": "Precision",
                   "definition": "How close repeated measurements are to one another."
+                },
+                {
+                  "term": "Significant figures",
+                  "definition": "The digits in a measurement that carry meaningful precision, including one estimated digit."
+                },
+                {
+                  "term": "Uncertainty",
+                  "definition": "The estimated range within which a true measurement is expected to lie."
                 }
               ],
               "figureIds": [
@@ -200,6 +220,22 @@
                 {
                   "term": "Velocity",
                   "definition": "Displacement per unit of time, including direction."
+                },
+                {
+                  "term": "Scalar",
+                  "definition": "A physical quantity described by magnitude alone, with no direction."
+                },
+                {
+                  "term": "Vector",
+                  "definition": "A physical quantity that has both magnitude and direction."
+                },
+                {
+                  "term": "Average speed",
+                  "definition": "Total distance traveled divided by total elapsed time."
+                },
+                {
+                  "term": "Average velocity",
+                  "definition": "Total displacement divided by total elapsed time, including direction."
                 }
               ],
               "figureIds": [
@@ -280,6 +316,10 @@
                 {
                   "term": "Reference point",
                   "definition": "The fixed point you measure position from."
+                },
+                {
+                  "term": "Constant velocity",
+                  "definition": "Motion in a straight line at an unchanging speed and direction."
                 }
               ],
               "figureIds": [
@@ -348,7 +388,8 @@
               "keyFacts": [
                 "Acceleration is how quickly velocity changes; it happens when an object speeds up, slows down, or turns.",
                 "Acceleration equals the change in velocity divided by the time taken.",
-                "The unit of acceleration is meters per second squared (m/s²)."
+                "The unit of acceleration is meters per second squared (m/s²).",
+                "The four kinematic equations relate displacement, velocity, acceleration, and time for motion with constant acceleration."
               ],
               "vocab": [
                 {
@@ -362,6 +403,22 @@
                 {
                   "term": "Velocity–time graph",
                   "definition": "A graph of velocity against time; its slope is acceleration."
+                },
+                {
+                  "term": "Constant acceleration",
+                  "definition": "Acceleration that stays unchanged in magnitude and direction over time."
+                },
+                {
+                  "term": "Initial velocity",
+                  "definition": "The velocity of an object at the start of a time interval."
+                },
+                {
+                  "term": "Final velocity",
+                  "definition": "The velocity of an object at the end of a time interval."
+                },
+                {
+                  "term": "Kinematic equations",
+                  "definition": "Equations relating displacement, initial velocity, final velocity, acceleration, and time under constant acceleration."
                 }
               ],
               "figureIds": [
@@ -374,6 +431,34 @@
                   "equation": "a = (v_f − v_i) ÷ t",
                   "latex": "a = \\dfrac{v_f - v_i}{t}",
                   "variables": "a = acceleration (m/s²), v_f = final velocity (m/s), v_i = initial velocity (m/s), t = time (s)"
+                },
+                {
+                  "id": "form-phys-3-1-kinematic-1",
+                  "name": "Kinematic Equation 1 — Velocity–Time",
+                  "equation": "v_f = v_i + a × t",
+                  "latex": "v_f = v_i + a t",
+                  "variables": "v_f = final velocity (m/s), v_i = initial velocity (m/s), a = acceleration (m/s²), t = time (s)"
+                },
+                {
+                  "id": "form-phys-3-1-kinematic-2",
+                  "name": "Kinematic Equation 2 — Displacement–Time",
+                  "equation": "Δx = v_i × t + ½ × a × t²",
+                  "latex": "\\Delta x = v_i t + \\tfrac{1}{2} a t^2",
+                  "variables": "Δx = displacement (m), v_i = initial velocity (m/s), a = acceleration (m/s²), t = time (s)"
+                },
+                {
+                  "id": "form-phys-3-1-kinematic-3",
+                  "name": "Kinematic Equation 3 — Time-Free Velocity",
+                  "equation": "v_f² = v_i² + 2 × a × Δx",
+                  "latex": "v_f^2 = v_i^2 + 2 a \\Delta x",
+                  "variables": "v_f = final velocity (m/s), v_i = initial velocity (m/s), a = acceleration (m/s²), Δx = displacement (m)"
+                },
+                {
+                  "id": "form-phys-3-1-kinematic-4",
+                  "name": "Kinematic Equation 4 — Average Velocity",
+                  "equation": "Δx = ((v_i + v_f) ÷ 2) × t",
+                  "latex": "\\Delta x = \\left(\\dfrac{v_i + v_f}{2}\\right) t",
+                  "variables": "Δx = displacement (m), v_i = initial velocity (m/s), v_f = final velocity (m/s), t = time (s)"
                 }
               ],
               "workedExamples": [
@@ -510,7 +595,8 @@
               "keyFacts": [
                 "A force is a push or a pull that can start, stop, or change the motion of an object.",
                 "Balanced forces cancel out, so the net force is zero and motion does not change.",
-                "Unbalanced forces leave a net force and cause an object to speed up, slow down, or turn."
+                "Unbalanced forces leave a net force and cause an object to speed up, slow down, or turn.",
+                "Friction force equals the coefficient of friction times the normal force: f = μN."
               ],
               "vocab": [
                 {
@@ -524,6 +610,22 @@
                 {
                   "term": "Newton",
                   "definition": "The SI unit of force; 1 N is the force that gives 1 kg an acceleration of 1 m/s²."
+                },
+                {
+                  "term": "Balanced forces",
+                  "definition": "Equal and opposite forces acting on an object that produce a net force of zero."
+                },
+                {
+                  "term": "Unbalanced forces",
+                  "definition": "Forces whose vector sum is nonzero, causing a change in motion."
+                },
+                {
+                  "term": "Friction",
+                  "definition": "A contact force that opposes relative sliding between surfaces."
+                },
+                {
+                  "term": "Normal force",
+                  "definition": "The support force exerted perpendicular to a surface in contact with an object."
                 }
               ],
               "figureIds": [
@@ -536,6 +638,13 @@
                   "equation": "F_net = F_applied − F_friction",
                   "latex": "F_{\\text{net}} = F_{\\text{applied}} - F_{\\text{friction}}",
                   "variables": "F_net = net force (N), F_applied = push or pull (N), F_friction = opposing force (N)"
+                },
+                {
+                  "id": "form-phys-4-1-friction",
+                  "name": "Friction Force",
+                  "equation": "f = μ × N",
+                  "latex": "f = \\mu N",
+                  "variables": "f = friction force (N), μ = coefficient of friction, N = normal force (N)"
                 }
               ],
               "workedExamples": [
@@ -597,6 +706,14 @@
                 {
                   "term": "Newton's third law",
                   "definition": "For every action force there is an equal and opposite reaction force."
+                },
+                {
+                  "term": "Action–reaction pair",
+                  "definition": "Two equal and opposite forces exerted on two different objects by each other."
+                },
+                {
+                  "term": "Tension",
+                  "definition": "The pulling force transmitted along a taut rope, string, or cable."
                 }
               ],
               "figureIds": [
@@ -737,7 +854,8 @@
               "keyFacts": [
                 "An orbit is a curved path that one object takes around a larger object because of gravity.",
                 "A satellite stays in orbit when its forward speed balances the inward pull of gravity.",
-                "Centripetal force is the inward force that keeps an object moving in a circle."
+                "Centripetal force is the inward force that keeps an object moving in a circle.",
+                "Universal gravitation and centripetal formulas describe the forces and accelerations in orbital motion."
               ],
               "vocab": [
                 {
@@ -751,6 +869,14 @@
                 {
                   "term": "Centripetal force",
                   "definition": "The inward force that keeps an object moving in a circle."
+                },
+                {
+                  "term": "Universal gravitation",
+                  "definition": "The attractive force acting between every pair of masses in the universe."
+                },
+                {
+                  "term": "Centripetal acceleration",
+                  "definition": "Inward acceleration directed toward the center of a circular path."
                 }
               ],
               "figureIds": [
@@ -763,6 +889,27 @@
                   "equation": "v = (2πr) ÷ T",
                   "latex": "v = \\dfrac{2 \\pi r}{T}",
                   "variables": "v = orbital speed (m/s), r = orbit radius (m), T = time for one orbit (s)"
+                },
+                {
+                  "id": "form-phys-5-2-universal-gravitation",
+                  "name": "Universal Gravitation",
+                  "equation": "F = G × m₁ × m₂ ÷ d²",
+                  "latex": "F = G \\dfrac{m_1 m_2}{d^2}",
+                  "variables": "F = gravitational force (N), G = gravitational constant, m₁, m₂ = masses (kg), d = distance between centers (m)"
+                },
+                {
+                  "id": "form-phys-5-2-centripetal-accel",
+                  "name": "Centripetal Acceleration",
+                  "equation": "a_c = v² ÷ r",
+                  "latex": "a_c = \\dfrac{v^2}{r}",
+                  "variables": "a_c = centripetal acceleration (m/s²), v = speed (m/s), r = radius (m)"
+                },
+                {
+                  "id": "form-phys-5-2-centripetal-force",
+                  "name": "Centripetal Force",
+                  "equation": "F_c = m × v² ÷ r",
+                  "latex": "F_c = \\dfrac{m v^2}{r}",
+                  "variables": "F_c = centripetal force (N), m = mass (kg), v = speed (m/s), r = radius (m)"
                 }
               ],
               "workedExamples": [
@@ -832,6 +979,14 @@
                 {
                   "term": "Joule",
                   "definition": "The SI unit of work and energy."
+                },
+                {
+                  "term": "Efficiency",
+                  "definition": "The ratio of useful energy or work output to total energy or work input, often expressed as a percent."
+                },
+                {
+                  "term": "Watt",
+                  "definition": "The SI unit of power, equal to one joule per second."
                 }
               ],
               "figureIds": [
@@ -898,7 +1053,8 @@
               "keyFacts": [
                 "Kinetic energy is the energy of motion, and it depends on mass and speed.",
                 "Potential energy is stored energy due to an object's height above the ground.",
-                "A simple machine makes work easier by changing the size or direction of a force."
+                "A simple machine makes work easier by changing the size or direction of a force.",
+                "Conservation of mechanical energy means initial kinetic plus potential energy equals final kinetic plus potential energy."
               ],
               "vocab": [
                 {
@@ -912,6 +1068,26 @@
                 {
                   "term": "Simple machine",
                   "definition": "A tool such as a lever, pulley, or ramp that makes work easier."
+                },
+                {
+                  "term": "Conservation of mechanical energy",
+                  "definition": "The principle that total mechanical energy stays constant when only conservative forces do work."
+                },
+                {
+                  "term": "Mechanical energy",
+                  "definition": "The sum of kinetic energy and potential energy in a system."
+                },
+                {
+                  "term": "Inclined plane",
+                  "definition": "A sloped surface used to raise loads with less input force over a longer distance."
+                },
+                {
+                  "term": "Lever",
+                  "definition": "A rigid bar that pivots around a fulcrum to multiply force or change direction."
+                },
+                {
+                  "term": "Pulley",
+                  "definition": "A grooved wheel that changes the direction or mechanical advantage of a rope force."
                 }
               ],
               "figureIds": [
@@ -931,6 +1107,13 @@
                   "equation": "PE = m × g × h",
                   "latex": "PE = m g h",
                   "variables": "PE = potential energy (J), m = mass (kg), g = 9.8 m/s², h = height (m)"
+                },
+                {
+                  "id": "form-phys-6-2-mech-energy-cons",
+                  "name": "Conservation of Mechanical Energy",
+                  "equation": "KE_i + PE_i = KE_f + PE_f",
+                  "latex": "KE_i + PE_i = KE_f + PE_f",
+                  "variables": "KE_i, PE_i = initial kinetic/potential energy (J); KE_f, PE_f = final kinetic/potential energy (J)"
                 }
               ],
               "workedExamples": [
@@ -1000,6 +1183,14 @@
                 {
                   "term": "Collision",
                   "definition": "An event where two or more objects push on each other."
+                },
+                {
+                  "term": "Impulse–momentum theorem",
+                  "definition": "The principle that the impulse applied to an object equals its change in momentum."
+                },
+                {
+                  "term": "Isolated system",
+                  "definition": "A system experiencing no net external force."
                 }
               ],
               "figureIds": [
@@ -1170,6 +1361,14 @@
                 {
                   "term": "Heat",
                   "definition": "Energy that moves from a hotter object to a cooler object."
+                },
+                {
+                  "term": "Specific heat capacity",
+                  "definition": "The heat required to raise the temperature of one kilogram of a substance by one degree Celsius or kelvin."
+                },
+                {
+                  "term": "Thermal equilibrium",
+                  "definition": "The state in which two objects in thermal contact have the same temperature and no net heat flows."
                 }
               ],
               "figureIds": [
@@ -1229,7 +1428,8 @@
               "keyFacts": [
                 "Conduction moves heat through direct contact between particles.",
                 "Convection moves heat by the flow of a liquid or gas, and radiation moves heat by electromagnetic waves.",
-                "Melting and boiling take in energy without changing temperature until the change of state is complete."
+                "Melting and boiling take in energy without changing temperature until the change of state is complete.",
+                "Heat of vaporization is the heat needed to change a unit mass from liquid to gas at its boiling point."
               ],
               "vocab": [
                 {
@@ -1243,6 +1443,14 @@
                 {
                   "term": "Radiation",
                   "definition": "Heat transfer by waves that can travel through empty space."
+                },
+                {
+                  "term": "Heat of fusion",
+                  "definition": "The heat required to melt (or released when freezing) a unit mass of a substance at its melting point."
+                },
+                {
+                  "term": "Heat of vaporization",
+                  "definition": "The heat required to vaporize (or released when condensing) a unit mass of a substance at its boiling point."
                 }
               ],
               "figureIds": [
@@ -1255,6 +1463,13 @@
                   "equation": "Q = m × L_f",
                   "latex": "Q = m \\times L_f",
                   "variables": "Q = heat to melt (J), m = mass (kg), L_f = heat of fusion (J/kg)"
+                },
+                {
+                  "id": "form-phys-8-2-heat-of-vaporization",
+                  "name": "Heat of Vaporization",
+                  "equation": "Q = m × L_v",
+                  "latex": "Q = m L_v",
+                  "variables": "Q = heat (J), m = mass (kg), L_v = heat of vaporization (J/kg)"
                 }
               ],
               "workedExamples": [
@@ -1324,6 +1539,18 @@
                 {
                   "term": "Transverse wave",
                   "definition": "A wave where particles move across the direction the wave travels."
+                },
+                {
+                  "term": "Amplitude",
+                  "definition": "The maximum displacement of a wave from its equilibrium position."
+                },
+                {
+                  "term": "Wavelength",
+                  "definition": "The distance between two consecutive matching points on a wave, such as crest to crest."
+                },
+                {
+                  "term": "Longitudinal wave",
+                  "definition": "A wave in which particles oscillate parallel to the direction of wave propagation."
                 }
               ],
               "figureIds": [
@@ -1397,6 +1624,26 @@
                 {
                   "term": "Diffraction",
                   "definition": "The spreading of a wave around an edge or through a gap."
+                },
+                {
+                  "term": "Period",
+                  "definition": "The time required for one complete wave cycle."
+                },
+                {
+                  "term": "Frequency",
+                  "definition": "The number of complete wave cycles passing a point per second, measured in hertz."
+                },
+                {
+                  "term": "Standing wave",
+                  "definition": "A wave pattern formed by interference that appears to oscillate in place with fixed nodes and antinodes."
+                },
+                {
+                  "term": "Node",
+                  "definition": "A point of zero displacement along a standing wave."
+                },
+                {
+                  "term": "Antinode",
+                  "definition": "A point of maximum displacement along a standing wave."
                 }
               ],
               "figureIds": [
@@ -1618,7 +1865,8 @@
               "keyFacts": [
                 "Light is an electromagnetic wave that travels in straight lines through a uniform material.",
                 "Reflection follows the rule that the angle of incidence equals the angle of reflection.",
-                "Refraction happens when light enters a new material, changes speed, and bends."
+                "Refraction happens when light enters a new material, changes speed, and bends.",
+                "The law of reflection states that the angle of incidence equals the angle of reflection."
               ],
               "vocab": [
                 {
@@ -1632,6 +1880,18 @@
                 {
                   "term": "Electromagnetic wave",
                   "definition": "A wave made of vibrating electric and magnetic fields."
+                },
+                {
+                  "term": "Angle of incidence",
+                  "definition": "The angle between an incoming ray and the normal line perpendicular to the surface."
+                },
+                {
+                  "term": "Angle of reflection",
+                  "definition": "The angle between a reflected ray and the normal line perpendicular to the surface."
+                },
+                {
+                  "term": "Refractive index",
+                  "definition": "The ratio of the speed of light in a vacuum to its speed in a medium."
                 }
               ],
               "figureIds": [
@@ -1644,6 +1904,13 @@
                   "equation": "n = c ÷ v",
                   "latex": "n = \\dfrac{c}{v}",
                   "variables": "n = index of refraction, c = speed of light in vacuum (3 × 10⁸ m/s), v = speed in material (m/s)"
+                },
+                {
+                  "id": "form-phys-11-1-law-of-reflection",
+                  "name": "Law of Reflection",
+                  "equation": "θ_i = θ_r",
+                  "latex": "\\theta_i = \\theta_r",
+                  "variables": "θ_i = angle of incidence, θ_r = angle of reflection"
                 }
               ],
               "workedExamples": [
@@ -1705,6 +1972,10 @@
                 {
                   "term": "Visible light",
                   "definition": "The small range of electromagnetic waves that human eyes can see."
+                },
+                {
+                  "term": "Focal point",
+                  "definition": "The point where parallel light rays converge (or appear to diverge from) after passing a lens or mirror."
                 }
               ],
               "figureIds": [
@@ -1867,6 +2138,14 @@
                 {
                   "term": "Grounding",
                   "definition": "Connecting an object to Earth to remove extra charge."
+                },
+                {
+                  "term": "Capacitor",
+                  "definition": "A circuit component that stores electric charge and electrical energy."
+                },
+                {
+                  "term": "Electric potential",
+                  "definition": "Electric potential energy per unit charge."
                 }
               ],
               "figureIds": [
@@ -1934,7 +2213,8 @@
               "keyFacts": [
                 "Electric current is the flow of electric charge and is measured in amperes.",
                 "Voltage is the energy per charge that pushes current through a circuit.",
-                "Resistance is how strongly a material opposes current and is measured in ohms."
+                "Resistance is how strongly a material opposes current and is measured in ohms.",
+                "Electric current is charge divided by time, and related power formulas describe circuit energy use."
               ],
               "vocab": [
                 {
@@ -1948,6 +2228,10 @@
                 {
                   "term": "Resistance",
                   "definition": "The opposition to current flow, measured in ohms."
+                },
+                {
+                  "term": "Potential difference",
+                  "definition": "The difference in electric potential between two points in a circuit, measured in volts."
                 }
               ],
               "figureIds": [
@@ -1960,6 +2244,13 @@
                   "equation": "V = I × R",
                   "latex": "V = I \\times R",
                   "variables": "V = voltage (V), I = current (A), R = resistance (Ω)"
+                },
+                {
+                  "id": "form-phys-13-1-electric-current",
+                  "name": "Electric Current",
+                  "equation": "I = q ÷ t",
+                  "latex": "I = \\dfrac{q}{t}",
+                  "variables": "I = electric current (A), q = charge (C), t = time (s)"
                 }
               ],
               "workedExamples": [
@@ -2007,7 +2298,8 @@
               "keyFacts": [
                 "A series circuit has one path, so the same current flows through every part and resistances add.",
                 "A parallel circuit has branches, so each branch gets the same voltage and the currents add.",
-                "Electric power equals voltage times current and is measured in watts."
+                "Electric power equals voltage times current and is measured in watts.",
+                "Parallel resistance and power formulas (P = I²R, P = V²/R) describe multi-resistor circuits."
               ],
               "vocab": [
                 {
@@ -2021,6 +2313,14 @@
                 {
                   "term": "Electric power",
                   "definition": "The rate at which a circuit uses or delivers electrical energy."
+                },
+                {
+                  "term": "Closed circuit",
+                  "definition": "A complete, unbroken conducting path that allows electric current to flow."
+                },
+                {
+                  "term": "Open circuit",
+                  "definition": "A broken conducting path in which current cannot flow."
                 }
               ],
               "figureIds": [
@@ -2040,6 +2340,27 @@
                   "equation": "R_eq = R₁ + R₂",
                   "latex": "R_{\\text{eq}} = R_1 + R_2",
                   "variables": "R_eq = total resistance (Ω), R₁ and R₂ = branch resistances (Ω)"
+                },
+                {
+                  "id": "form-phys-13-2-parallel-resistance",
+                  "name": "Parallel Resistance",
+                  "equation": "1 ÷ R_eq = 1 ÷ R₁ + 1 ÷ R₂",
+                  "latex": "\\dfrac{1}{R_{\\text{eq}}} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2}",
+                  "variables": "R_eq = equivalent resistance (Ω), R₁, R₂ = individual resistances (Ω)"
+                },
+                {
+                  "id": "form-phys-13-2-power-i2r",
+                  "name": "Electric Power (Current & Resistance)",
+                  "equation": "P = I² × R",
+                  "latex": "P = I^2 R",
+                  "variables": "P = power (W), I = current (A), R = resistance (Ω)"
+                },
+                {
+                  "id": "form-phys-13-2-power-v2r",
+                  "name": "Electric Power (Voltage & Resistance)",
+                  "equation": "P = V² ÷ R",
+                  "latex": "P = \\dfrac{V^2}{R}",
+                  "variables": "P = power (W), V = voltage (V), R = resistance (Ω)"
                 }
               ],
               "workedExamples": [
@@ -2109,6 +2430,10 @@
                 {
                   "term": "Electromagnetic induction",
                   "definition": "Making a current appear by changing the magnetic field through a wire."
+                },
+                {
+                  "term": "Magnetic pole",
+                  "definition": "A region on a magnet where magnetic force is strongest; opposite poles attract and like poles repel."
                 }
               ],
               "figureIds": [
@@ -2183,6 +2508,30 @@
                 {
                   "term": "Half-life",
                   "definition": "The time it takes for half of a radioactive sample to decay."
+                },
+                {
+                  "term": "Alpha decay",
+                  "definition": "Radioactive decay in which a nucleus emits an alpha particle (two protons and two neutrons)."
+                },
+                {
+                  "term": "Beta decay",
+                  "definition": "Radioactive decay in which a nucleus emits a beta particle (an electron or positron)."
+                },
+                {
+                  "term": "Gamma decay",
+                  "definition": "Radioactive decay in which a nucleus emits high-energy gamma radiation."
+                },
+                {
+                  "term": "Nuclear fission",
+                  "definition": "The splitting of a heavy atomic nucleus into lighter nuclei, releasing energy."
+                },
+                {
+                  "term": "Nuclear fusion",
+                  "definition": "The joining of light atomic nuclei into a heavier nucleus, releasing energy."
+                },
+                {
+                  "term": "Binding energy",
+                  "definition": "The energy required to separate a nucleus into its individual protons and neutrons."
                 }
               ],
               "figureIds": [

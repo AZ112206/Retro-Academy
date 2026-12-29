@@ -4076,7 +4076,7 @@
                   "id": "form-bio-11-1-transcription-rate",
                   "name": "Transcription Rate",
                   "equation": "mRNA is built 5 prime to 3 prime from a template read 3 prime to 5 prime.",
-                  "latex": "\\\\text{template: } 3' \\\\rightarrow 5' \\\\quad \\\\text{mRNA: } 5' \\\\rightarrow 3'",
+                  "latex": "\\text{template: } 3' \\rightarrow 5' \\quad \\text{mRNA: } 5' \\rightarrow 3'",
                   "variables": "RNA polymerase moves along the template strand in the 3 prime to 5 prime direction."
                 }
               ],
@@ -4271,7 +4271,7 @@
                   "id": "form-bio-11-2-codon-chart",
                   "name": "Codon Chart",
                   "equation": "mRNA codon -> amino acid",
-                  "latex": "\\\\text{codon} \\\\rightarrow \\\\text{amino acid}",
+                  "latex": "\\text{codon} \\rightarrow \\text{amino acid}",
                   "variables": "Use a codon chart to translate each three-base codon."
                 }
               ],
@@ -6428,14 +6428,14 @@
                   "id": "form-bio-17-2-net-primary-productivity",
                   "name": "Net Primary Productivity",
                   "equation": "NPP = GPP - R",
-                  "latex": "\\\\text{NPP} = \\\\text{GPP} - R",
+                  "latex": "\\text{NPP} = \\text{GPP} - R",
                   "variables": "R = plant cellular respiration."
                 },
                 {
                   "id": "form-bio-17-2-simpson-s-diversity-index",
                   "name": "Simpson's Diversity Index",
                   "equation": "D = 1 - Σ(n/N)²",
-                  "latex": "D = 1 - \\\\sum \\\\left(\\\\dfrac{n}{N}\\\\right)^2",
+                  "latex": "D = 1 - \\sum \\left(\\dfrac{n}{N}\\right)^2",
                   "variables": "n = individuals of a species, N = total individuals."
                 }
               ],
@@ -6623,21 +6623,21 @@
                   "id": "form-bio-18-1-exponential-growth",
                   "name": "Exponential Growth",
                   "equation": "ΔN/Δt = r_max N",
-                  "latex": "\\\\dfrac{\\\\Delta N}{\\\\Delta t} = r_{\\\\max} N",
+                  "latex": "\\dfrac{\\Delta N}{\\Delta t} = r_{\\max} N",
                   "variables": "r_max = intrinsic growth rate, N = population size."
                 },
                 {
                   "id": "form-bio-18-1-logistic-growth",
                   "name": "Logistic Growth",
                   "equation": "ΔN/Δt = r_max N ((K-N)/K)",
-                  "latex": "\\\\dfrac{\\\\Delta N}{\\\\Delta t} = r_{\\\\max} N \\\\left(\\\\dfrac{K - N}{K}\\\\right)",
+                  "latex": "\\dfrac{\\Delta N}{\\Delta t} = r_{\\max} N \\left(\\dfrac{K - N}{K}\\right)",
                   "variables": "K = carrying capacity."
                 },
                 {
                   "id": "form-bio-18-1-lincoln-petersen",
                   "name": "Lincoln-Petersen",
                   "equation": "N = (M × n) / m",
-                  "latex": "N = \\\\dfrac{M \\\\times n}{m}",
+                  "latex": "N = \\dfrac{M \\times n}{m}",
                   "variables": "M = marked, n = captured, m = marked recaptures."
                 }
               ],
@@ -7015,7 +7015,7 @@
                   "id": "form-bio-19-1-resting-potential",
                   "name": "Resting Potential",
                   "equation": "Resting potential ≈ -70 mV",
-                  "latex": "\\\\text{resting potential} \\\\approx -70\\\\,\\\\text{mV}",
+                  "latex": "\\text{resting potential} \\approx -70\\,\\text{mV}",
                   "variables": "Maintained by the sodium-potassium pump."
                 }
               ],

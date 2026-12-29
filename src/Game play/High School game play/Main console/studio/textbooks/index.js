@@ -58,11 +58,6 @@ const chemistryCourse = (courseId, textbook) => ({
 
 // subject -> courseId -> course entry
 export const TEXTBOOK_REGISTRY = {
-  physics: {
-    'physics-standard': physicsCourse('physics-standard', physicsStandard),
-    'physics-honors': physicsCourse('physics-honors', physicsHonors),
-    'physics-advanced': physicsCourse('physics-advanced', physicsAdvanced)
-  },
   biology: {
     'biology-standard': biologyCourse('biology-standard', biologyStandard),
     'biology-honors': biologyCourse('biology-honors', biologyHonors),
@@ -72,6 +67,11 @@ export const TEXTBOOK_REGISTRY = {
     'chemistry-standard': chemistryCourse('chemistry-standard', chemistryStandard),
     'chemistry-honors': chemistryCourse('chemistry-honors', chemistryHonors),
     'chemistry-advanced': chemistryCourse('chemistry-advanced', chemistryAdvanced)
+  },
+  physics: {
+    'physics-standard': physicsCourse('physics-standard', physicsStandard),
+    'physics-honors': physicsCourse('physics-honors', physicsHonors),
+    'physics-advanced': physicsCourse('physics-advanced', physicsAdvanced)
   }
 };
 

@@ -255,7 +255,7 @@
                   "id": "form-bio-1-2-total-magnification",
                   "name": "Total Magnification",
                   "equation": "M_total = M_ocular x M_objective",
-                  "latex": "\\\\text{Total Magnification} = M_{\\\\text{ocular}} \\\\times M_{\\\\text{objective}}",
+                  "latex": "\\text{Total Magnification} = M_{\\text{ocular}} \\times M_{\\text{objective}}",
                   "variables": "M_ocular = eyepiece magnification, M_objective = objective magnification"
                 }
               ],
@@ -440,7 +440,7 @@
                   "id": "form-bio-2-1-ph-and-poh",
                   "name": "pH and pOH",
                   "equation": "pH + pOH = 14",
-                  "latex": "\\\\text{pH} + \\\\text{pOH} = 14",
+                  "latex": "\\text{pH} + \\text{pOH} = 14",
                   "variables": "pH = acidity, pOH = basicity measure"
                 }
               ],
@@ -1476,7 +1476,7 @@
                   "id": "form-bio-5-1-atp-cycle",
                   "name": "ATP Cycle",
                   "equation": "ATP <=> ADP + Pi + Energy",
-                  "latex": "\\\\text{ATP} \\\\rightleftharpoons \\\\text{ADP} + \\\\text{P}_i + \\\\text{Energy}",
+                  "latex": "\\text{ATP} \\rightleftharpoons \\text{ADP} + \\text{P}_i + \\text{Energy}",
                   "variables": "ATP = energy carrier, ADP = lower-energy form, Pi = phosphate"
                 }
               ],
@@ -1643,7 +1643,7 @@
                   "id": "form-bio-5-2-photosynthesis",
                   "name": "Photosynthesis",
                   "equation": "6CO2 + 6H2O + Light -> C6H12O6 + 6O2",
-                  "latex": "6\\\\,\\\\text{CO}_2 + 6\\\\,\\\\text{H}_2\\\\text{O} + \\\\text{Light} \\\\rightarrow \\\\text{C}_6\\\\text{H}_{12}\\\\text{O}_6 + 6\\\\,\\\\text{O}_2",
+                  "latex": "6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} + \\text{Light} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2",
                   "variables": "CO2 = carbon dioxide, H2O = water, C6H12O6 = glucose, O2 = oxygen"
                 }
               ],
@@ -1818,7 +1818,7 @@
                   "id": "form-bio-6-1-cellular-respiration",
                   "name": "Cellular Respiration",
                   "equation": "C6H12O6 + 6O2 -> 6CO2 + 6H2O + ATP",
-                  "latex": "\\\\text{C}_6\\\\text{H}_{12}\\\\text{O}_6 + 6\\\\,\\\\text{O}_2 \\\\rightarrow 6\\\\,\\\\text{CO}_2 + 6\\\\,\\\\text{H}_2\\\\text{O} + \\\\text{ATP}",
+                  "latex": "\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2 \\rightarrow 6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} + \\text{ATP}",
                   "variables": "C6H12O6 = glucose, O2 = oxygen, CO2 = carbon dioxide, H2O = water, ATP = energy"
                 }
               ],
@@ -2160,7 +2160,7 @@
                   "id": "form-bio-7-1-sa-v-ratio",
                   "name": "SA:V Ratio",
                   "equation": "SA:V = 6 / s",
-                  "latex": "\\\\text{SA:V Ratio} = \\\\dfrac{6 s^2}{s^3} = \\\\dfrac{6}{s}",
+                  "latex": "\\text{SA:V Ratio} = \\dfrac{6 s^2}{s^3} = \\dfrac{6}{s}",
                   "variables": "s = side length of a cube-shaped cell"
                 }
               ],
@@ -4398,7 +4398,7 @@
                 {
                   "id": "form-bio-13-2-10-rule",
                   "name": "10% Rule",
-                  "equation": "E_{\\text{next}}=0.10\\times E_{\\text{current}}",
+                  "equation": "E_next = 0.10 x E_current",
                   "latex": "E_{\\text{next level}} = 0.10 \\times E_{\\text{current level}}",
                   "variables": "E = energy"
                 }

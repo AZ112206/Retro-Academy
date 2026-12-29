@@ -864,9 +864,10 @@ export const studioStyles = {
   wordBank: {
     border: '2px solid #1c1c1c',
     borderRadius: '4px',
-    backgroundColor: '#fdf7e2',
-    padding: '8px 12px',
-    marginTop: '10px'
+    backgroundColor: '#ffffff',
+    padding: '8px',
+    marginTop: '10px',
+    marginBottom: '10px'
   },
   wordBankTitle: {
     fontSize: '0.6rem',

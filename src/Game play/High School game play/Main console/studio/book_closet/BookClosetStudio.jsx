@@ -415,7 +415,7 @@ export default function BookClosetStudio({
             {drawerOpen ? 'CLOSE CHECK OUT' : 'CHECK OUT'}
           </button>
           <button type="button" style={{...styles.checkoutBtn, backgroundColor: '#39FF14', color: '#0c0c0c'}} onClick={openAssessmentBuilder}>
-            MAKE QUIZ / TEST / HW
+            MAKE ASSIGNMENT
           </button>
         </header>
 
@@ -470,7 +470,7 @@ export default function BookClosetStudio({
             <div style={styles.sideToggle}>
               <Chip active={sideMode === 'chapters'} onClick={() => setSideMode('chapters')}>CHAPTERS</Chip>
               <button type="button" style={{...styles.chip, color: '#f6d365', backgroundColor: '#1a1608', border: '1px dashed #7a5f1d', fontWeight: 'bold'}} onClick={openAssessmentBuilder}>
-                MAKE QUIZ / TEST / HW
+                MAKE ASSIGNMENT
               </button>
               <Chip active={sideMode === 'agent'} onClick={() => setSideMode('agent')}>AI AGENT</Chip>
             </div>

@@ -614,7 +614,7 @@ export default function VocabListsStudio({
         <button type="button" style={styles.backButton} onClick={onBackToHub}>&larr; BACK TO STUDIO</button>
         <div style={styles.brandBlock}>
           <span style={styles.brandTitle}>VOCAB LISTS</span>
-          <span style={styles.brandSub}>ENGLISH EXCLUSIVE · WEEKLY VOCAB BOOKS · PACKETS · QUIZZES</span>
+          <span style={styles.brandSub}>ENGLISH EXCLUSIVE · WEEKLY VOCAB BOOKS · PACKETS · ASSIGNMENTS</span>
         </div>
         <div style={styles.topField}>
           <label style={styles.topLabel} htmlFor="vocab-course-link">COURSE LINK</label>
@@ -864,7 +864,7 @@ export default function VocabListsStudio({
             <div style={styles.panelTitle}>4 · MODE</div>
             <div style={styles.chipRow}>
               <Chip active={mode === 'handout'} onClick={() => switchMode('handout')}>HANDOUT PACKET</Chip>
-              <Chip active={mode === 'quiz'} onClick={() => switchMode('quiz')}>QUIZ / TEST</Chip>
+              <Chip active={mode === 'quiz'} onClick={() => switchMode('quiz')}>ASSIGNMENT</Chip>
             </div>
 
             {mode === 'handout' ? (
@@ -1311,7 +1311,7 @@ function VocabPaperView({
   const kindChip = [
     mode === 'handout'
       ? (handoutStyle === 'blank' ? 'BLANK FILL-IN PACKET' : 'STUDY SHEET')
-      : 'VOCAB QUIZ / TEST',
+      : 'VOCAB ASSIGNMENT',
     `${wordCount} WORDS`,
     `PAGE ${index + 1} OF ${Math.max(1, pages.length)}`,
     teacherKey ? 'ANSWER KEY' : 'STUDENT COPY',
