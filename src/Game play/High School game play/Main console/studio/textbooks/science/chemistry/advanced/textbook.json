@@ -1382,7 +1382,9 @@
                   "definition": "A prefix such as mono-, di-, or tri- that gives the number of atoms in a molecular compound."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-adv-formal-charge"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-5-2-charge-balance",
@@ -2354,7 +2356,9 @@
                   "definition": "A reaction that produces a gas such as CO₂ or H₂S."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-adv-common-ion"
+              ],
               "formulas": [],
               "workedExamples": [
                 {
@@ -2762,7 +2766,9 @@
                   "definition": "A method that reacts an analyte with excess reagent, then titrates the leftover."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-adv-multistep-energy"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-10-2-excess-remaining",
@@ -2920,7 +2926,9 @@
                   "definition": "R = 0.08206 L·atm/(mol·K) for pressure in atm and volume in L."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-adv-maxwell-molar"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-11-1-ideal-gas-law",
@@ -4742,7 +4750,9 @@
                   "definition": "The reaction rate measured at the start, before concentrations change much."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-adv-arrhenius-plot"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-17-1-rate-law",
@@ -5339,7 +5349,9 @@
                   "definition": "A system at equilibrium shifts to counteract a disturbance."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-adv-ice-table"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-19-1-k-p-from-k-c",
@@ -5633,7 +5645,9 @@
                   "definition": "The same product as K_sp but using current ion concentrations."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-adv-buffer-zone"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-20-1-solubility-product",
@@ -5913,7 +5927,9 @@
                   "definition": "The fraction of weak acid that dissociates, times 100%."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-adv-acid-strength"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-21-1-ion-product-of-water",

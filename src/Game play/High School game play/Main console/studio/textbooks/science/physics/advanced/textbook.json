@@ -167,7 +167,9 @@
                   "definition": "An estimate of how far a measurement may be from the true value."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-piecewise-motion"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-1-2-percent-uncertainty",
@@ -1153,7 +1155,9 @@
                   "definition": "The rule that spring force equals −k times displacement from rest length."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-two-cable-tension"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-5-2-drag-force",
@@ -2266,7 +2270,9 @@
                   "definition": "The angle where arc length equals radius; 2π radians = 360°."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-shm-kinematics"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-10-1-angular-velocity",
@@ -2383,7 +2389,9 @@
                   "definition": "The total torque from all forces about the rotation axis."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-conical-pendulum"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-10-2-newton-s-second-law-for-ro",
@@ -2634,7 +2642,9 @@
                   "definition": "The perpendicular distance from the axis to a force line of action."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-center-of-mass"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-11-2-angular-momentum",
@@ -3002,7 +3012,9 @@
                   "definition": "The state where two touching objects have the same temperature and no net heat flows."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-torricelli-tank"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-13-1-heat-exchange",
@@ -3118,7 +3130,9 @@
                   "definition": "A measure of disorder or spread-out energy in a system."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-pv-diagram"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-13-2-first-law",
@@ -3368,7 +3382,9 @@
                   "definition": "The fraction of a cycle completed at a given moment."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-shm-kinematics"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-14-2-total-energy-in-shm",
@@ -3737,7 +3753,9 @@
                   "definition": "A small positive charge used to measure an electric field without disturbing it much."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "adv-equipotentials"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-16-1-coulomb-s-law",

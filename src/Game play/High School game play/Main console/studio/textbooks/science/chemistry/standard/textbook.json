@@ -159,7 +159,9 @@
                   "definition": "The curved liquid surface read at its bottom for an accurate volume."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-glassware"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-1-2-density",
@@ -448,7 +450,9 @@
                   "definition": "A solid that forms from a solution during a chemical reaction."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-matter-tree"
+              ],
               "formulas": [],
               "workedExamples": [
                 {
@@ -802,7 +806,9 @@
                   "definition": "Percent abundance divided by 100."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-atomic-models"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-3-3-average-atomic-mass",
@@ -1160,7 +1166,9 @@
                   "definition": "A vertical column of the periodic table."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-periodic-families"
+              ],
               "formulas": [],
               "workedExamples": [
                 {
@@ -1521,7 +1529,9 @@
                   "definition": "A number in a name showing the metal ion charge."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-ionic-transfer"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-6-1-total-charge-balance",
@@ -1630,7 +1640,9 @@
                   "definition": "A small number showing how many atoms of that element are present."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-lewis-covalent"
+              ],
               "formulas": [],
               "workedExamples": [
                 {
@@ -1750,7 +1762,9 @@
                   "definition": "Dissolved in water."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-balance-scale"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-7-1-conservation-of-mass",
@@ -1979,7 +1993,9 @@
                   "definition": "A compound containing only hydrogen and carbon."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-reaction-types"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-8-1-synthesis",
@@ -2385,7 +2401,9 @@
                   "definition": "Amount of substance; moles connect grams and particles."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-mole-map"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-9-2-molar-mass",
@@ -2545,7 +2563,9 @@
                   "definition": "Substance formed in a reaction."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-stoich-bridge"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-10-1-mole-ratio-conversion",
@@ -2819,7 +2839,9 @@
                   "definition": "SI unit of pressure; 1 kPa = 1000 Pa."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-gas-laws"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-11-1-pressure-units",
@@ -3239,7 +3261,9 @@
                   "definition": "Amount of gas in moles."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-gas-laws"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-12-2-combined-gas-law",
@@ -3399,7 +3423,9 @@
                   "definition": "Maximum amount of solute that can dissolve."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-solubility-curve"
+              ],
               "formulas": [],
               "workedExamples": [
                 {
@@ -3642,7 +3668,9 @@
                   "definition": "Mass of solute divided by total mass times 100%."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-std-dilution"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-14-1-molarity",

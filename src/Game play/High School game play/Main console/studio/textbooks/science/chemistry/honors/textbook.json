@@ -193,7 +193,9 @@
                   "definition": "Temperature scale based on water freezing at 0 and boiling at 100."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-sigfigs"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-1-2-density",
@@ -337,7 +339,9 @@
                   "definition": "A quick comparison of a result with physical expectations."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-accuracy-precision"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-1-3-absolute-uncertainty",
@@ -605,7 +609,9 @@
                   "definition": "An insoluble solid formed in a solution during a reaction."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-chromatography"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-2-2-density-intensive",
@@ -744,7 +750,9 @@
                   "definition": "Negatively charged ion formed by gaining electrons."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-mass-spec"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-3-1-mass-number",
@@ -1666,7 +1674,9 @@
                   "definition": "Acid containing hydrogen, oxygen, and another element."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-net-ionic"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-6-2-charge-balance",
@@ -2077,7 +2087,9 @@
                   "definition": "Spatial arrangement that can cancel bond dipoles."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-resonance"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-8-1-electronegativity-differen",
@@ -2341,7 +2353,9 @@
                   "definition": "One compound breaks into simpler substances."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-stoich-map"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-9-1-hydrocarbon-combustion",
@@ -2903,7 +2917,9 @@
                   "definition": "Mass of one mole of a gas."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-ideal-real"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-11-1-combined-gas-law",
@@ -3333,7 +3349,9 @@
                   "definition": "Mass of one mole of a gas."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-maxwell"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-12-2-graham-s-law",
@@ -3488,7 +3506,9 @@
                   "definition": "Amount of solute in a given amount of solution."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-solution-stoich"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-13-1-molarity",
@@ -4337,7 +4357,9 @@
                   "definition": "Energy released."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-calorimetry"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-16-1-reaction-enthalpy-from-bon",
@@ -4923,7 +4945,9 @@
                   "definition": "Same expression using current concentrations."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-le-chatelier"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-18-1-k-c-expression",
@@ -5220,7 +5244,9 @@
                   "definition": "Negative log of [H+]."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-titration"
+              ],
               "formulas": [
                 {
                   "id": "form-chem-19-1-water-ion-product",
@@ -5516,7 +5542,9 @@
                   "definition": "Species that is oxidized."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "chem-hon-galvanic"
+              ],
               "formulas": [],
               "workedExamples": [
                 {

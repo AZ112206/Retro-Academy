@@ -68,10 +68,13 @@ function frame(title, body, viewBox = '0 0 360 200') {
 }
 
 function axes(x0, y0, x1, y1, xLabel, yLabel) {
+  // If the caller omitted the vertical extent, draw a sensible upward axis.
+  let yTop = y1;
+  if (Math.abs(y1 - y0) < 5) yTop = y0 - 90;
   return [
     `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="${CRT.green}" stroke-width="1.6"/>`,
-    `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="${CRT.green}" stroke-width="1.6"/>`,
-    label(x0 - 2, y1 - 10, yLabel, { size: 8.5 }),
+    `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${yTop}" stroke="${CRT.green}" stroke-width="1.6"/>`,
+    label(x0 - 2, (yTop - 10 < 8 ? 8 : yTop - 10), yLabel, { size: 8.5 }),
     label(x1, y0 + 15, xLabel, { size: 8.5, anchor: 'end' })
   ].join('');
 }

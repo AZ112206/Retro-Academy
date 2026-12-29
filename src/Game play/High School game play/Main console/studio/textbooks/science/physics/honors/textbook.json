@@ -49,7 +49,9 @@
                   "definition": "A compact way to write numbers using a power of ten."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "position-time-graph"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-1-1-density",
@@ -140,7 +142,9 @@
                   "definition": "The single vector sum of two or more vectors."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "projectile-motion"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-1-2-vector-components",
@@ -1504,7 +1508,9 @@
                   "definition": "A curved path around a larger mass under gravity."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "circular-motion"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-8-1-newton-s-law-of-gravitatio",
@@ -1926,7 +1932,9 @@
                   "definition": "A device like a lever, pulley, or ramp that changes the size or direction of a force."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "energy-conservation"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-10-1-power",
@@ -2025,7 +2033,9 @@
                   "definition": "A grooved wheel that changes the direction or size of a rope force."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "energy-conservation"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-10-2-mechanical-advantage",
@@ -2349,7 +2359,9 @@
                   "definition": "The SI unit of pressure; 1 Pa = 1 N/m²."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "momentum-collision"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-12-1-density",
@@ -2447,7 +2459,9 @@
                   "definition": "A faster-moving fluid has lower pressure than a slower one."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "momentum-collision"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-12-2-buoyant-force",
@@ -2553,7 +2567,9 @@
                   "definition": "The total energy of the particles inside a substance."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "transverse-wave"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-13-1-heat-exchange",
@@ -2651,7 +2667,9 @@
                   "definition": "A measure of the disorder or spread-out energy in a system."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "transverse-wave"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-13-2-first-law-of-thermodynamic",
@@ -3397,7 +3415,9 @@
                   "definition": "Voltage — the energy transferred per unit charge (V = W/q), measured in volts (V)."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "circuit-series-parallel"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-17-1-coulomb-s-law",
@@ -3495,7 +3515,9 @@
                   "definition": "Connecting an object to Earth so extra charge can flow away."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "circuit-series-parallel"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-17-2-electric-field-from-force",
@@ -4018,7 +4040,9 @@
                   "definition": "The fundamental constant h ≈ 6.63 × 10⁻³⁴ J·s relating photon energy to frequency."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "refraction-lens"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-20-1-photon-energy",

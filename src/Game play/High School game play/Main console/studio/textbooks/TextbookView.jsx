@@ -4,6 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import MathFormula from '../MathFormula.jsx';
+import ScienceAssessmentStudio from './science/ScienceAssessmentStudio.jsx';
 import { askTextbook } from '../../../../../services/agents/textbookAgent/index.js';
 import {
   listTextbookCourses,
@@ -30,7 +31,10 @@ export default function TextbookView({
   activePeriod = null,
   library = [],
   focus = null,
+  budget = 500,
+  schoolType = null,
   onBackToHub,
+  onBackToLibrary,
   onSaveToLibrary,
   onUseIn,
   onToast
@@ -53,7 +57,7 @@ export default function TextbookView({
       || null
     : null;
 
-  const [courseKey, setCourseKey] = useState(() => (initialCourse ? textbookCourseKey(initialCourse) : ''));
+  const [courseKey] = useState(() => (initialCourse ? textbookCourseKey(initialCourse) : ''));
   const [selection, setSelection] = useState(() => ({
     unitId: initialRef?.unit.id || '',
     chapterId: initialRef?.chapter.id || '',
@@ -65,6 +69,7 @@ export default function TextbookView({
   const [agentMatch, setAgentMatch] = useState(null); // last assistant match: { sectionId, matchedSectionIds }
   const [shownSolutions, setShownSolutions] = useState(() => new Set());
   const [copiedCard, setCopiedCard] = useState('');
+  const [showScienceAssessment, setShowScienceAssessment] = useState(false);
   const viewerRef = useRef(null);
 
   const entry = courses.find((course) => textbookCourseKey(course) === courseKey) || initialCourse;
@@ -131,7 +136,7 @@ export default function TextbookView({
     return (
       <div style={styles.root}>
         <div style={styles.topBar}>
-          <button type="button" style={styles.backButton} onClick={onBackToHub}>&larr; BACK TO STUDIO</button>
+          <button type="button" style={styles.backButton} onClick={onBackToLibrary || onBackToHub}>&larr; {onBackToLibrary ? 'BACK TO LIBRARY' : 'BACK TO STUDIO'}</button>
           <span style={styles.brandTitle}>TEXTBOOK</span>
         </div>
         <div style={styles.emptyState}>NO TEXTBOOK REGISTERED YET.</div>
@@ -144,27 +149,6 @@ export default function TextbookView({
   const sectionFigures = (current.section.figureIds || [])
     .map((figureId) => entry.figures?.[figureId])
     .filter(Boolean);
-  const optionLabel = (course) => {
-    const period = findPeriodForSubject(schedule, course.subject, activePeriod);
-    return `${course.textbook.title.toUpperCase()}${period ? ` · P${period}` : ''}`;
-  };
-
-  const changeCourse = (nextKey) => {
-    const next = courses.find((course) => textbookCourseKey(course) === nextKey);
-    if (!next) return;
-    const ref = flattenSections(next)[0] || null;
-    setCourseKey(nextKey);
-    setSelection({
-      unitId: ref?.unit.id || '',
-      chapterId: ref?.chapter.id || '',
-      sectionId: ref?.section.id || ''
-    });
-    setExpandedUnits(new Set(ref ? [ref.unit.id] : []));
-    setExpandedChapters(new Set(ref ? [ref.chapter.id] : []));
-    setQuery('');
-    setAgentMatch(null);
-  };
-
   const selectSection = (unit, chapter, section) => {
     setSelection({ unitId: unit.id, chapterId: chapter.id, sectionId: section.id });
     setExpandedUnits((existing) => new Set(existing).add(unit.id));
@@ -301,29 +285,36 @@ export default function TextbookView({
     problem.solution ? `SOLUTION: ${problem.solution}` : ''
   ].filter(Boolean).join('\n');
 
+  if (showScienceAssessment && entry) {
+    return (
+      <ScienceAssessmentStudio
+        subject={entry.subject}
+        courseId={entry.courseId}
+        course={entry}
+        selectedSectionId={current?.section?.id || selection.sectionId}
+        schedule={schedule}
+        activePeriod={activePeriod}
+        budget={budget}
+        schoolType={schoolType}
+        onSaveToLibrary={onSaveToLibrary}
+        onToast={onToast}
+        onClose={() => setShowScienceAssessment(false)}
+      />
+    );
+  }
+
   return (
     <div style={styles.root}>
       <header style={styles.topBar}>
-        <button type="button" style={styles.backButton} onClick={onBackToHub}>&larr; BACK TO STUDIO</button>
+        {onBackToLibrary ? (
+          <button type="button" style={styles.backButton} onClick={onBackToLibrary}>&larr; BACK TO LIBRARY</button>
+        ) : (
+          <button type="button" style={styles.backButton} onClick={onBackToHub}>&larr; BACK TO STUDIO</button>
+        )}
         <div style={styles.brandBlock}>
           <span style={styles.brandTitle}>TEXTBOOK</span>
           <span style={styles.brandSub}>{entry.textbook.edition}</span>
         </div>
-        <label style={styles.topField}>
-          <span style={styles.topLabel}>COURSE</span>
-          <select
-            style={styles.courseSelect}
-            value={textbookCourseKey(entry)}
-            onChange={(event) => changeCourse(event.target.value)}
-            aria-label="Course selector"
-          >
-            {courses.map((course) => (
-              <option key={textbookCourseKey(course)} value={textbookCourseKey(course)}>
-                {optionLabel(course)}
-              </option>
-            ))}
-          </select>
-        </label>
         <label style={{ ...styles.topField, ...styles.searchField }}>
           <span style={styles.topLabel}>SECTION SEARCH</span>
           <span style={styles.searchWrap}>
@@ -715,6 +706,16 @@ export default function TextbookView({
             >
               &rarr; USE IN QUIZ / TEST
             </button>
+            {['physics', 'chemistry', 'biology'].includes(entry?.subject) && (
+              <button
+                type="button"
+                style={{ ...styles.actionButton, backgroundColor: '#f6d365', color: '#0c0c0c', borderColor: '#f6d365' }}
+                onClick={() => setShowScienceAssessment(true)}
+                title="Build a Science test / quiz from this textbook"
+              >
+                ⚡ BUILD SCIENCE TEST / QUIZ
+              </button>
+            )}
           </div>
         </section>
       </div>

@@ -32,6 +32,7 @@ import PaperSheetHeader from './paperSheet.jsx';
 import { paperSheetStyles } from './paperSheetStyles.js';
 import { extraTypesFor, findExtraType } from './subjectTypes';
 import TextbookView from './textbooks/TextbookView.jsx';
+import ScienceTextbookLibrary from './textbooks/science/ScienceTextbookLibrary.jsx';
 import VocabListsStudio from './VocabListsStudio.jsx';
 import BookClosetStudio from './book_closet/BookClosetStudio.jsx';
 import { MathText } from './MathFormula.jsx';
@@ -130,8 +131,8 @@ const TOOLS = {
   textbook: {
     box: '[TXT]',
     icon: 'textbook',
-    label: 'TEXTBOOK',
-    sub: 'Units · Chapters · Reference Charts',
+    label: 'TEXTBOOK / SCIENCE LIBRARY',
+    sub: 'Science Textbooks · Units · Chapters · Reference Charts',
     kind: 'textbook',
     specTool: false,
     pushDefaultCategory: null, // placeholder shell — not wired to a builder yet
@@ -198,6 +199,8 @@ export default function StudioTab({
   // Steam-sim tone controls (quiz difficulty / open-note shaping).
   const [controls, setControls] = useState(DEFAULT_CONTROLS);
   const [textbookTarget, setTextbookTarget] = useState(null); // saved textbook figure → open its section
+  const [scienceTextbookOpenedFromLibrary, setScienceTextbookOpenedFromLibrary] = useState(false);
+  const [scienceAssessmentCourse, setScienceAssessmentCourse] = useState(null);
   const [vocabOpenDoc, setVocabOpenDoc] = useState(null); // saved vocab list opened from the library
   const [vocabBookPayload, setVocabBookPayload] = useState(null); // Book Closet → Vocab BY THE BOOK payload
   const [bookClosetOpenDoc, setBookClosetOpenDoc] = useState(null); // saved book assessment opened from the library
@@ -679,6 +682,8 @@ export default function StudioTab({
   const isTextbookView = activeTool?.kind === 'textbook';
   const isVocabView = activeTool?.kind === 'vocab';
   const isBookClosetView = activeTool?.kind === 'book_closet';
+  const isScienceLibraryView = view === 'science_textbook_library';
+  const isScienceAssessmentView = view === 'science_assessment';
   const prepItems = toolsIsQuiz(view)
     ? countItems(spec)
     : view === 'hw'
@@ -688,7 +693,7 @@ export default function StudioTab({
         : 0;
 
   return (
-    <div className="no-scrollbar" style={(isHandoutView || isTextbookView || isVocabView || isBookClosetView) ? styles.tabLocked : styles.tab}>
+    <div className="no-scrollbar" style={(isHandoutView || isTextbookView || isVocabView || isBookClosetView || isScienceLibraryView || isScienceAssessmentView) ? styles.tabLocked : styles.tab}>
       {/* Top bar */}
       {isHandoutView ? (
         <div style={styles.handoutHeader}>
@@ -722,7 +727,7 @@ export default function StudioTab({
             <span style={styles.courseLayout}>{`LAYOUT: ${layout.toUpperCase()}`}</span>
           </div>
         </div>
-      ) : (isTextbookView || isVocabView || isBookClosetView) ? null : (
+      ) : (isTextbookView || isVocabView || isBookClosetView || isScienceLibraryView || isScienceAssessmentView) ? null : (
         <div style={styles.topBar}>
           {activeTool ? (
             <button style={styles.backButton} onClick={() => { setPreview(null); setView('hub'); }}>&larr; BACK TO STUDIO</button>
@@ -737,7 +742,7 @@ export default function StudioTab({
       {view === 'hub' && (
         <div style={styles.hub}>
           <div style={styles.hubGrid}>
-            {TOOL_ORDER.filter((key) => !TOOLS[key].hiddenInHub && !(key === 'vocab' && subjectKey !== 'english') && !(key === 'book_closet' && subjectKey !== 'english')).map((key) => {
+            {TOOL_ORDER.filter((key) => !TOOLS[key].hiddenInHub && !(key === 'vocab' && subjectKey !== 'english') && !(key === 'book_closet' && subjectKey !== 'english') && !(key === 'textbook' && !isScienceSubject)).map((key) => {
               const hovered = hoverCard === key;
               return (
                 <button
@@ -750,7 +755,13 @@ export default function StudioTab({
                   onClick={() => {
                     setPreview(null);
                     setBanner(null);
-                    if (key === 'textbook') setTextbookTarget(null);
+                    if (key === 'textbook') {
+                      setTextbookTarget(null);
+                      setScienceTextbookOpenedFromLibrary(false);
+                      setScienceAssessmentCourse(null);
+                      setView('science_textbook_library');
+                      return;
+                    }
                     if (key === 'vocab') setVocabOpenDoc(null);
                     if (key === 'book_closet') setBookClosetOpenDoc(null);
                     setView(key);
@@ -849,6 +860,47 @@ export default function StudioTab({
         />
       )}
 
+      {view === 'science_textbook_library' && isScienceSubject && (
+        <ScienceTextbookLibrary
+          schedule={schedule}
+          activePeriod={activePeriod}
+          coursePeriod={coursePeriod}
+          budget={budget}
+          schoolType={schoolType}
+          onSaveToLibrary={onSaveToLibrary}
+          onToast={onToast}
+          onBackToHub={() => { setView('hub'); }}
+          onOpenTextbook={(course) => {
+            setTextbookTarget({ subject: course.subject, courseId: course.courseId });
+            setScienceTextbookOpenedFromLibrary(true);
+            setView('textbook');
+          }}
+          onBuildAssessment={(course) => {
+            setScienceAssessmentCourse(course);
+            setView('science_assessment');
+          }}
+        />
+      )}
+
+      {view === 'science_assessment' && scienceAssessmentCourse && isScienceSubject && (
+        <ScienceAssessmentStudio
+          subject={scienceAssessmentCourse.subject}
+          courseId={scienceAssessmentCourse.courseId}
+          course={scienceAssessmentCourse}
+          schedule={schedule}
+          activePeriod={activePeriod}
+          coursePeriod={coursePeriod}
+          budget={budget}
+          schoolType={schoolType}
+          onSaveToLibrary={onSaveToLibrary}
+          onToast={onToast}
+          onClose={() => {
+            setScienceAssessmentCourse(null);
+            setView('science_textbook_library');
+          }}
+        />
+      )}
+
       {activeTool && view !== 'vocab' && view !== 'book_closet' && (
         <ToolWorkspace
           tool={activeTool}
@@ -896,6 +948,10 @@ export default function StudioTab({
           library={library}
           activePeriod={activePeriod}
           textbookTarget={textbookTarget}
+          onBackToLibrary={scienceTextbookOpenedFromLibrary ? () => {
+            setScienceTextbookOpenedFromLibrary(false);
+            setView('science_textbook_library');
+          } : undefined}
           onSaveTextbookItem={saveTextbookItem}
           onUseTextbookIn={useTextbookIn}
           onToast={onToast}
@@ -1101,6 +1157,7 @@ function ToolWorkspace({
   library,
   activePeriod,
   textbookTarget,
+  onBackToLibrary,
   onSaveTextbookItem,
   onUseTextbookIn,
   onToast
@@ -1120,7 +1177,10 @@ function ToolWorkspace({
         activePeriod={activePeriod}
         library={library}
         focus={textbookTarget}
+        budget={budget}
+        schoolType={schoolType}
         onBackToHub={onBackToHub}
+        onBackToLibrary={onBackToLibrary}
         onSaveToLibrary={onSaveTextbookItem}
         onUseIn={onUseTextbookIn}
         onToast={onToast}

@@ -44,7 +44,9 @@
                   "definition": "The orderly steps used to investigate a question and check an answer."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "projectile-motion"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-1-1-percent-error",
@@ -115,7 +117,9 @@
                   "definition": "How close repeated measurements are to one another."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "position-time-graph"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-1-2-density",
@@ -595,7 +599,9 @@
                   "definition": "For every action force there is an equal and opposite reaction force."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "free-body-incline"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-4-2-newton-s-second-law",
@@ -674,7 +680,9 @@
                   "definition": "The gravity force on each kilogram of mass, about 9.8 N/kg on Earth."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "circular-motion"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-5-1-weight",
@@ -826,7 +834,9 @@
                   "definition": "The SI unit of work and energy."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "energy-conservation"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-6-1-work",
@@ -1162,7 +1172,9 @@
                   "definition": "Energy that moves from a hotter object to a cooler object."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "transverse-wave"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-8-1-heat-gained-or-lost",
@@ -1233,7 +1245,9 @@
                   "definition": "Heat transfer by waves that can travel through empty space."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "transverse-wave"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-8-2-heat-of-fusion",
@@ -1539,7 +1553,9 @@
                   "definition": "The unit used to measure sound loudness."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "transverse-wave"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-10-2-echo-distance",
@@ -1780,7 +1796,9 @@
                   "definition": "The region around a charge where another charge feels a force."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "circuit-series-parallel"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-12-1-coulomb-s-law",
@@ -1851,7 +1869,9 @@
                   "definition": "Connecting an object to Earth to remove extra charge."
                 }
               ],
-              "figureIds": [],
+              "figureIds": [
+                "circuit-series-parallel"
+              ],
               "formulas": [
                 {
                   "id": "form-phys-12-2-electric-force",
