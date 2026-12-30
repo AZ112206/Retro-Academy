@@ -1,0 +1,434 @@
+{
+  "biology": {
+    "standard": {
+      "bio_punnett": [
+        "sec-9-1",
+        "sec-9-2"
+      ],
+      "bio_pedigree": [
+        "sec-9-2"
+      ],
+      "bio_dna_pipeline": [
+        "sec-10-1",
+        "sec-10-2"
+      ],
+      "bio_process_order": [
+        "sec-6-1",
+        "sec-6-2",
+        "sec-7-1",
+        "sec-7-2",
+        "sec-8-1",
+        "sec-10-2"
+      ],
+      "bio_cladogram": [
+        "sec-12-2"
+      ],
+      "bio_food_web": [
+        "sec-13-1",
+        "sec-13-2"
+      ],
+      "bio_graph_error": [],
+      "bio_cer": [
+        "sec-1-1"
+      ]
+    },
+    "honors": {
+      "bio_punnett": [
+        "sec-9-1",
+        "sec-9-2"
+      ],
+      "bio_pedigree": [
+        "sec-9-2"
+      ],
+      "bio_dna_pipeline": [
+        "sec-10-1",
+        "sec-10-2",
+        "sec-11-1",
+        "sec-11-2"
+      ],
+      "bio_process_order": [
+        "sec-3-1",
+        "sec-4-1",
+        "sec-6-1",
+        "sec-6-2",
+        "sec-7-1",
+        "sec-8-1",
+        "sec-11-1",
+        "sec-11-2"
+      ],
+      "bio_cladogram": [
+        "sec-15-1",
+        "sec-15-2"
+      ],
+      "bio_food_web": [
+        "sec-17-1",
+        "sec-17-2"
+      ],
+      "bio_graph_error": [
+        "sec-1-1",
+        "sec-18-1"
+      ],
+      "bio_cer": [
+        "sec-1-1"
+      ]
+    },
+    "advanced": {
+      "bio_punnett": [
+        "sec-11-1",
+        "sec-11-2"
+      ],
+      "bio_pedigree": [
+        "sec-12-1"
+      ],
+      "bio_dna_pipeline": [
+        "sec-13-1",
+        "sec-13-2"
+      ],
+      "bio_process_order": [
+        "sec-3-1",
+        "sec-5-1",
+        "sec-5-2",
+        "sec-8-1",
+        "sec-8-2",
+        "sec-9-1",
+        "sec-10-1",
+        "sec-13-2"
+      ],
+      "bio_cladogram": [
+        "sec-17-1",
+        "sec-17-2"
+      ],
+      "bio_food_web": [
+        "sec-23-2"
+      ],
+      "bio_graph_error": [
+        "sec-1-1",
+        "sec-23-1"
+      ],
+      "bio_cer": [
+        "sec-1-1"
+      ]
+    }
+  },
+  "chemistry": {
+    "standard": {
+      "chem_bohr_orbital": [
+        "sec-3-2",
+        "sec-4-1"
+      ],
+      "chem_lewis_vsepr": [
+        "sec-5-2"
+      ],
+      "chem_nomenclature": [
+        "sec-6-1",
+        "sec-6-2"
+      ],
+      "chem_equation_balance": [
+        "sec-7-1",
+        "sec-7-2",
+        "sec-8-1",
+        "sec-8-2"
+      ],
+      "chem_stoich_bridge": [
+        "sec-9-1",
+        "sec-9-2",
+        "sec-10-1",
+        "sec-10-2"
+      ],
+      "chem_particulate": [
+        "sec-2-1",
+        "sec-11-1",
+        "sec-13-1"
+      ],
+      "chem_curve_graph": [
+        "sec-11-2",
+        "sec-13-2",
+        "sec-16-1"
+      ],
+      "chem_ice_table": [],
+      "chem_redox_cell": [],
+      "chem_nuclear_decay": [],
+      "chem_cer": [
+        "sec-1-1",
+        "sec-1-2"
+      ]
+    },
+    "honors": {
+      "chem_bohr_orbital": [
+        "sec-3-1",
+        "sec-4-2"
+      ],
+      "chem_lewis_vsepr": [
+        "sec-7-1",
+        "sec-7-2",
+        "sec-8-1"
+      ],
+      "chem_nomenclature": [
+        "sec-6-2"
+      ],
+      "chem_equation_balance": [
+        "sec-9-1",
+        "sec-9-2",
+        "sec-20-2"
+      ],
+      "chem_stoich_bridge": [
+        "sec-10-1",
+        "sec-10-2",
+        "sec-13-2"
+      ],
+      "chem_particulate": [
+        "sec-2-1",
+        "sec-9-2",
+        "sec-12-1"
+      ],
+      "chem_curve_graph": [
+        "sec-14-2",
+        "sec-15-2",
+        "sec-17-1",
+        "sec-19-2"
+      ],
+      "chem_ice_table": [
+        "sec-18-1",
+        "sec-18-2"
+      ],
+      "chem_redox_cell": [
+        "sec-20-1",
+        "sec-20-2"
+      ],
+      "chem_nuclear_decay": [],
+      "chem_cer": [
+        "sec-1-1",
+        "sec-1-3"
+      ]
+    },
+    "advanced": {
+      "chem_bohr_orbital": [
+        "sec-3-2",
+        "sec-4-1"
+      ],
+      "chem_lewis_vsepr": [
+        "sec-6-1",
+        "sec-6-2"
+      ],
+      "chem_nomenclature": [
+        "sec-5-2"
+      ],
+      "chem_equation_balance": [
+        "sec-9-1",
+        "sec-9-2"
+      ],
+      "chem_stoich_bridge": [
+        "sec-10-1",
+        "sec-10-2"
+      ],
+      "chem_particulate": [
+        "sec-9-1",
+        "sec-12-1",
+        "sec-13-1",
+        "sec-13-2"
+      ],
+      "chem_curve_graph": [
+        "sec-7-2",
+        "sec-8-1",
+        "sec-13-2",
+        "sec-17-2",
+        "sec-22-2"
+      ],
+      "chem_ice_table": [
+        "sec-19-1",
+        "sec-19-2",
+        "sec-20-1",
+        "sec-20-2",
+        "sec-21-1",
+        "sec-22-1"
+      ],
+      "chem_redox_cell": [
+        "sec-9-2",
+        "sec-23-1",
+        "sec-23-2"
+      ],
+      "chem_nuclear_decay": [
+        "sec-24-1",
+        "sec-24-2"
+      ],
+      "chem_cer": [
+        "sec-1-1"
+      ]
+    }
+  },
+  "physics": {
+    "standard": {
+      "phys_motion_graph": [
+        "sec-2-2",
+        "sec-3-1",
+        "sec-3-2"
+      ],
+      "phys_vector_canvas": [
+        "sec-2-1",
+        "sec-4-1"
+      ],
+      "phys_fbd": [
+        "sec-4-1",
+        "sec-4-2",
+        "sec-5-1"
+      ],
+      "phys_energy_bar": [
+        "sec-6-1",
+        "sec-6-2"
+      ],
+      "phys_momentum_vec": [
+        "sec-7-1",
+        "sec-7-2"
+      ],
+      "phys_torque_rigid": [],
+      "phys_wave_sketch": [
+        "sec-9-1",
+        "sec-9-2",
+        "sec-10-2"
+      ],
+      "phys_pv_diagram": [],
+      "phys_field_diagram": [
+        "sec-12-2",
+        "sec-14-1"
+      ],
+      "phys_circuit": [
+        "sec-13-1",
+        "sec-13-2"
+      ],
+      "phys_ray_diagram": [
+        "sec-11-1"
+      ],
+      "phys_modern_energy": [
+        "sec-14-2"
+      ],
+      "phys_cer": [
+        "sec-1-1",
+        "sec-1-2"
+      ]
+    },
+    "honors": {
+      "phys_motion_graph": [
+        "sec-2-2",
+        "sec-3-1",
+        "sec-3-2"
+      ],
+      "phys_vector_canvas": [
+        "sec-1-2",
+        "sec-4-1",
+        "sec-4-2"
+      ],
+      "phys_fbd": [
+        "sec-5-1",
+        "sec-5-2",
+        "sec-6-1",
+        "sec-6-2",
+        "sec-7-1"
+      ],
+      "phys_energy_bar": [
+        "sec-9-1",
+        "sec-9-2"
+      ],
+      "phys_momentum_vec": [
+        "sec-11-1",
+        "sec-11-2"
+      ],
+      "phys_torque_rigid": [
+        "sec-7-2"
+      ],
+      "phys_wave_sketch": [
+        "sec-14-1",
+        "sec-14-2",
+        "sec-15-2"
+      ],
+      "phys_pv_diagram": [
+        "sec-13-2"
+      ],
+      "phys_field_diagram": [
+        "sec-17-1",
+        "sec-17-2",
+        "sec-19-1",
+        "sec-19-2"
+      ],
+      "phys_circuit": [
+        "sec-18-1",
+        "sec-18-2"
+      ],
+      "phys_ray_diagram": [
+        "sec-16-1",
+        "sec-16-2"
+      ],
+      "phys_modern_energy": [
+        "sec-20-1",
+        "sec-20-2"
+      ],
+      "phys_cer": [
+        "sec-1-1"
+      ]
+    },
+    "advanced": {
+      "phys_motion_graph": [
+        "sec-1-2",
+        "sec-2-1",
+        "sec-2-2",
+        "sec-10-2"
+      ],
+      "phys_vector_canvas": [
+        "sec-3-1",
+        "sec-3-2"
+      ],
+      "phys_fbd": [
+        "sec-4-1",
+        "sec-4-2",
+        "sec-5-1",
+        "sec-6-1",
+        "sec-9-2"
+      ],
+      "phys_energy_bar": [
+        "sec-7-2",
+        "sec-7-3",
+        "sec-9-5",
+        "sec-10-2"
+      ],
+      "phys_momentum_vec": [
+        "sec-8-1",
+        "sec-8-2",
+        "sec-9-6"
+      ],
+      "phys_torque_rigid": [
+        "sec-9-1",
+        "sec-9-2",
+        "sec-9-3",
+        "sec-9-4",
+        "sec-9-5"
+      ],
+      "phys_wave_sketch": [
+        "sec-10-1",
+        "sec-11-1",
+        "sec-11-2",
+        "sec-19-1"
+      ],
+      "phys_pv_diagram": [
+        "sec-14-2"
+      ],
+      "phys_field_diagram": [
+        "sec-15-1",
+        "sec-15-2",
+        "sec-17-1"
+      ],
+      "phys_circuit": [
+        "sec-16-1",
+        "sec-16-2"
+      ],
+      "phys_ray_diagram": [
+        "sec-18-1"
+      ],
+      "phys_modern_energy": [
+        "sec-20-1"
+      ],
+      "phys_cer": [
+        "sec-1-1",
+        "sec-1-2"
+      ]
+    }
+  }
+}

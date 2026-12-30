@@ -1,73 +1,88 @@
-// index.js — public entry point for bookAssessmentAgent. Reads the active book and
-// ONLY the chapters/acts/scenes selected in SCOPE, then generates grounded questions
-// AND complete Teacher Answer Key entries for all enabled question types.
-// Never throws; never invents unit ids.
+// index.js — public entry point for scienceAssessmentAgent (qwen3.5:4b).
+// Reads the active subject/track and ONLY the checked section slice, then generates
+// grounded questions AND complete Teacher Answer Key entries for every enabled row.
+// Rows are keyed by row.id so duplicate rows (e.g. bio_process_order#2 [Meiosis])
+// generate independently and store under result.itemsBySection[row.id].
+// Never throws; never invents figure ids.
 
 import { getAIMode, generateRaw, TEXTBOOK_AGENT_MODEL } from '../../../../../../services/localLLM.js';
 import { systemPrompt, buildTypePrompt, buildRegeneratePrompt } from './prompts.js';
 import {
   SECTION_IDS,
-  sanitizeBookQuestions,
+  sanitizeScienceQuestions,
   topUpItems,
   offlineItemsForType,
   loadUnitText,
   windowText,
   buildTierSequence,
   normalizeTier,
-  stripCodeFences
+  stripCodeFences,
+  resolveFigureId,
+  maxTokensFor
 } from './validator.js';
 
 const MODEL = TEXTBOOK_AGENT_MODEL;
 const THINK = false;
 const TYPE_TIMEOUT_MS = 120000;
 
-// Scale maxTokens so longer question types (short answer, essay, matching)
-// never get cut off mid-JSON by the 4B model.
-export function maxTokensFor(type, count = 1) {
-  const perItem = {
-    mcq: 320,
-    true_false: 240,
-    fill_in_blank: 240,
-    matching: 300,
-    passage_quote_id: 420,
-    short_answer: 520,
-    essay_prompt: 760
-  }[type] || 320;
-  const n = Math.max(1, Math.round(Number(count) || 1));
-  return Math.min(4096, Math.max(512, perItem * n + 256));
-}
-
 function labelFor(type) {
   return (type || '').replace(/_/g, ' ').toUpperCase();
 }
 
-function requestedCount(itemCounts, type) {
-  const raw = itemCounts && (itemCounts[type] ?? itemCounts[type.replace(/_/g, '')]);
-  const n = Math.round(Number(raw));
-  return Number.isFinite(n) && n > 0 ? n : 0;
+function sectionIdOnly(id) {
+  return String(id || '').split('#')[0];
 }
 
-async function loadUnits(units, checkedUnitIds, onStatus) {
-  const checked = Array.isArray(checkedUnitIds) ? checkedUnitIds.map(String) : [];
-  const selected = (Array.isArray(units) ? units : []).filter((unit) => {
-    if (!checked.length) return true;
-    return checked.includes(String(unit?.unitId ?? ''));
+// Build a single grounded excerpt + the set of valid figureIds from the checked
+// section slice only (subject/track/sectionId discipline keeps qwen3.5:4b compact).
+function buildScope(checkedSections = []) {
+  const parts = [];
+  const figureIds = [];
+  const seenFigures = new Set();
+  checkedSections.forEach((ref) => {
+    const section = ref.section || ref;
+    const title = section.title || section.id || 'section';
+    const textBits = [];
+    if (typeof section.text === 'string' && section.text.trim()) textBits.push(section.text);
+    if (Array.isArray(section.overview)) textBits.push(...section.overview);
+    if (Array.isArray(section.keyFacts)) textBits.push(...section.keyFacts);
+    if (Array.isArray(section.vocab)) {
+      section.vocab.forEach((v) => {
+        const term = typeof v === 'string' ? v : (v?.term || v?.word || '');
+        if (term) textBits.push(`${term}: ${typeof v === 'string' ? '' : (v.definition || '')}`);
+      });
+    }
+    if (Array.isArray(section.formulas)) {
+      section.formulas.forEach((f) => textBits.push(`${f.name}: ${f.equation || f.latex || ''}`));
+    }
+    const sectionText = textBits.filter(Boolean).join(' ');
+    if (sectionText.trim()) parts.push(`[${title}]\n${sectionText}`);
+    (section.figureIds || []).forEach((fid) => { if (fid && !seenFigures.has(fid)) { seenFigures.add(fid); figureIds.push(fid); } });
   });
-      const out = [];
-  for (const unit of selected) {
-    if (onStatus) onStatus(`Reading ${unit.label || unit.unitId}...`);
-    const text = await loadUnitText(unit);
-    console.log(`[bookAssessment] unit=${unit.unitId} textFile=${unit.textFile} chars=${String(text || '').length}`);
-    out.push({ ...unit, text });
+  return { text: parts.join('\n\n'), figureIds };
+}
+
+async function loadSections(checkedSections, onStatus) {
+  const out = [];
+  for (const ref of checkedSections) {
+    const section = ref.section || ref;
+    if (onStatus) onStatus(`Reading ${section.title || section.id}...`);
+    let text = typeof section.text === 'string' && section.text.trim() ? section.text : '';
+    if (!text && section.textFile) {
+      text = await loadUnitText(section);
+    }
+    out.push({ ...ref, section: { ...section, text } });
+    console.log(`[scienceAssessment] section=${section.id} textFile=${section.textFile} chars=${String(text || '').length}`);
   }
   return out;
 }
 
 export async function generateScienceAssessment({
+  subject = null,
+  track = 'standard',
   bookTitle = null,
-  units = [],
-  checkedUnitIds = [],
-  itemCounts = {},
+  checkedSections = [],
+  rows = [],
   tierMix = { standard: 100, honors: 0, advanced: 0 },
   mcqChoices = 4,
   onStatus = null,
@@ -76,30 +91,22 @@ export async function generateScienceAssessment({
 } = {}) {
   const result = { itemsBySection: {}, source: 'fallback', sourceByType: {}, status: 'done', error: null, reason: null };
   try {
-    const selectedUnits = await loadUnits(units, checkedUnitIds, onStatus);
-    const checked = Array.isArray(checkedUnitIds) && checkedUnitIds.length
-      ? checkedUnitIds.map(String)
-      : selectedUnits.map((u) => String(u.unitId));
+    const sections = await loadSections(checkedSections, onStatus);
+    const { text: allText, figureIds: scopeFigureIds } = buildScope(sections);
+    const hasText = sections.some((s) => String(s.section.text || '').trim().length > 0);
 
-    if (!selectedUnits.length) {
-      result.status = 'no-units';
-      result.reason = 'Empty .txt excerpt';
+    if (!sections.length) {
+      result.status = 'no-sections';
+      result.reason = 'No sections checked';
+    } else if (!hasText) {
+      result.reason = 'Empty section text';
     }
-    const hasText = selectedUnits.some((u) => String(u.text || '').trim().length > 0);
-    if (selectedUnits.length && !hasText) {
-      result.reason = 'Empty .txt excerpt';
-    }
-
-    const allText = selectedUnits.map((u) => `[${u.label || u.unitId}]\n${windowText(u.text, 1400)}`).join('\n\n');
-    const primaryUnit = selectedUnits[0] || null;
-    const primaryLabel = primaryUnit ? (primaryUnit.label || primaryUnit.unitId) : (bookTitle || 'the text');
-    const primaryText = primaryUnit ? primaryUnit.text : '';
 
     const isLocal = getAIMode() === 'local';
 
-    const enabledTypes = SECTION_IDS.filter((t) => requestedCount(itemCounts, t) > 0);
-    const unitCount = Math.max(1, selectedUnits.length || 1);
-    const totalSteps = Math.max(1, (selectedUnits.length ? selectedUnits.length : 1) + enabledTypes.length * (unitCount + 1));
+    // Rows keyed by row.id; only enabled rows with count > 0 are generated.
+    const enabledRows = Array.isArray(rows) ? rows.filter((row) => row && row.enabled && (row.count || 0) > 0) : [];
+    const totalSteps = Math.max(1, enabledRows.length);
     let completedSteps = 0;
     const bumpProgress = (label) => {
       completedSteps += 1;
@@ -107,38 +114,53 @@ export async function generateScienceAssessment({
       if (onProgress) onProgress(pct, label || null);
     };
     if (onProgress) onProgress(0, 'Starting...');
-    if (onProgress) onProgress(5, 'Reading text...');
+    if (onProgress) onProgress(5, 'Reading sections...');
 
-    for (const type of SECTION_IDS) {
-      const count = requestedCount(itemCounts, type);
+    for (const row of enabledRows) {
+      const rowId = String(row.id);
+      const type = row.type || sectionIdOnly(rowId);
+      const count = Math.max(0, Math.round(Number(row.count) || 0));
       if (count <= 0) continue;
-      if (onStatus) onStatus(`Generating ${labelFor(type)}...`);
+      if (!SECTION_IDS.includes(type)) continue;
+      if (onStatus) onStatus(`Generating ${labelFor(type)} (${rowId})...`);
+
+      const tiers = buildTierSequence(count, tierMix);
+      const maxTokens = maxTokensFor(type, count);
+      const rowVariant = row.variant || null;
+      const rowPartCount = row.partCount != null ? row.partCount : 1;
+      const rowHelper = row.helperToggle !== undefined ? Boolean(row.helperToggle) : false;
+
+      // diagram_id: restrict figureIds to the single selected figure if it's in scope,
+      // otherwise expose all valid figureIds in scope.
+      let rowFigureIds = [...scopeFigureIds];
+      if (type === 'diagram_id') {
+        const selected = row.diagramFigure || 'auto';
+        if (selected && selected !== 'auto' && scopeFigureIds.includes(selected)) {
+          rowFigureIds = [selected];
+        }
+      }
 
       let collected = [];
       let source = 'fallback';
 
-      // tier for this type's items: distribute mix across count
-      const tiers = buildTierSequence(count, tierMix);
-      const maxTokens = maxTokensFor(type, count);
-
-      if (isLocal && selectedUnits.length) {
-        // Chunk per unit to stay grounded. Within each unit chunk, split items
-        // into consecutive tier runs so the 3-track mix (Standard/Honors/Advanced)
-        // is actually requested from the model for every question type.
-        const perUnit = Math.max(1, Math.ceil(count / selectedUnits.length));
+      if (isLocal && sections.length) {
+        // Chunk items across checked sections to stay grounded; group into tier runs.
+        const perUnit = Math.max(1, Math.ceil(count / sections.length));
         let globalOffset = 0;
         let remaining = count;
-        for (const unit of selectedUnits) {
+        for (const ref of sections) {
           if (remaining <= 0) break;
+          const section = ref.section;
           const want = Math.min(perUnit, remaining);
           const sliceTiers = tiers.slice(globalOffset, globalOffset + want);
-          // group consecutive identical tiers into runs
           const runs = [];
           for (let k = 0; k < sliceTiers.length; k++) {
             const t = sliceTiers[k] || 'standard';
             if (k === 0 || t !== runs[runs.length - 1].tier) runs.push({ tier: t, n: 1, start: k });
             else runs[runs.length - 1].n += 1;
           }
+          const sectionText = [section.text, ...(section.overview || []), ...(section.keyFacts || [])].filter(Boolean).join(' ');
+          const unitLabel = section.title || section.id;
           for (const run of runs) {
             const tier = run.tier;
             const runWant = run.n;
@@ -146,10 +168,14 @@ export async function generateScienceAssessment({
             const prompt = buildTypePrompt({
               type,
               tier,
-              unitLabel: unit.label || unit.unitId,
-              text: unit.text || '',
+              unitLabel,
+              text: sectionText || allText,
               count: runWant,
-              mcqChoices
+              mcqChoices,
+              variant: rowVariant,
+              partCount: rowPartCount,
+              helperToggle: rowHelper,
+              figureIds: rowFigureIds
             });
             let raw = null;
             try {
@@ -165,7 +191,7 @@ export async function generateScienceAssessment({
                 maxTokens
               });
             } catch (e) { raw = { ok: false, reason: e?.message || 'unreachable' }; }
-            console.log(`[bookAssessment] type=${type} unit=${unit.unitId} tier=${tier} raw.ok=${raw?.ok} raw.text=${String(raw?.text || raw?.reason || '').slice(0, 120)}`);
+            console.log(`[scienceAssessment] type=${type} row=${rowId} section=${section.id} tier=${tier} raw.ok=${raw?.ok}`);
 
             if (raw && !raw.ok && !result.reason) {
               const r = raw.reason;
@@ -185,18 +211,18 @@ export async function generateScienceAssessment({
                 if (!result.error) result.error = String(raw.text || '').slice(0, 200);
               }
               const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : []);
-              const sanitized = sanitizeBookQuestions(list, {
+              const sanitized = sanitizeScienceQuestions(list, {
                 type,
-                checkedUnitIds: checked,
-                unitId: unit.unitId,
+                unitId: section.id,
                 tier,
                 mcqChoices,
                 limit: runWant,
-                text: unit.text || ''
+                text: sectionText || allText,
+                figureIds: rowFigureIds
               });
-              console.log(`[bookAssessment] type=${type} unit=${unit.unitId} tier=${tier} parsed=${list.length} sanitized=${sanitized.length}`);
+              console.log(`[scienceAssessment] type=${type} row=${rowId} section=${section.id} parsed=${list.length} sanitized=${sanitized.length}`);
               sanitized.forEach((item, idx) => {
-                if (!item.unitId) item.unitId = unit.unitId;
+                if (!item.unitId) item.unitId = section.id;
                 item.tier = tiers[runOffset + idx] || item.tier || tier;
               });
               collected.push(...sanitized);
@@ -205,32 +231,31 @@ export async function generateScienceAssessment({
           }
           globalOffset += want;
           remaining -= want;
-          bumpProgress(`Generating ${labelFor(type)}...`);
         }
       }
 
-      // top up with offline
-      const fallbackLabel = primaryLabel;
-      const fallbackText = primaryText || allText;
-      let tierForFallback = tiers[collected.length] || 'standard';
+      // top up with offline builders scoped to this row's settings
       collected = topUpItems(collected, {
         type,
         count,
-        unitLabel: fallbackLabel,
-        text: fallbackText,
-        tier: tierForFallback,
+        unitLabel: bookTitle || (sections[0]?.section?.title || 'the text'),
+        text: allText,
+        tier: tiers[collected.length] || 'standard',
         mcqChoices,
-        checkedUnitIds: checked
+        variant: rowVariant,
+        partCount: rowPartCount,
+        helperToggle: rowHelper,
+        figureIds: rowFigureIds
       });
 
-      // ensure keys
       collected = collected.slice(0, count).map((item, i) => ({
         ...item,
         key: item.key || `${type}-${i + 1}`,
+        sectionId: rowId,
         tier: normalizeTier(tiers[i] || item.tier || 'standard')
       }));
 
-      result.itemsBySection[type] = collected;
+      result.itemsBySection[rowId] = collected;
       result.sourceByType[type] = source;
       bumpProgress(`Generating ${labelFor(type)}...`);
       if (source === 'llm') result.source = 'llm';
@@ -253,21 +278,24 @@ export async function generateScienceAssessment({
 }
 
 export async function regenerateSingleScienceQuestion({
-  sectionId = null,
+  rowId = null,
   type = null,
   unitLabel = 'the text',
   text = '',
   tier = 'standard',
   mcqChoices = 4,
+  variant = null,
+  partCount = 1,
+  helperToggle = false,
+  figureIds = [],
   checkedUnitIds = [],
   unitId = null
 } = {}) {
-  const resolvedType = type || sectionId;
+  const resolvedType = type || (rowId ? sectionIdOnly(rowId) : null);
   if (!resolvedType) return null;
   const t = normalizeTier(tier);
-  // try LLM
   if (getAIMode() === 'local') {
-    const prompt = buildRegeneratePrompt({ type: resolvedType, tier: t, unitLabel, text, mcqChoices });
+    const prompt = buildRegeneratePrompt({ type: resolvedType, tier: t, unitLabel, text, mcqChoices, variant, partCount, helperToggle, figureIds });
     try {
       const raw = await generateRaw({
         system: systemPrompt(),
@@ -283,37 +311,38 @@ export async function regenerateSingleScienceQuestion({
         let parsed = null;
         try { parsed = JSON.parse(stripCodeFences(raw.text)); } catch { parsed = null; }
         const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : (parsed ? [parsed] : []));
-        const sanitized = sanitizeBookQuestions(list, {
+        const sanitized = sanitizeScienceQuestions(list, {
           type: resolvedType,
           checkedUnitIds,
           unitId,
           tier: t,
           mcqChoices,
           limit: 1,
-          text
+          text,
+          figureIds
         });
         if (sanitized.length) {
-          const item = sanitized[0];
+          let item = sanitized[0];
           item.key = item.key || `${resolvedType}-reroll`;
           item.tier = normalizeTier(item.tier || t);
+          if (resolvedType === 'diagram_id') item = { ...item, ...resolveFigureId(item.figureId, figureIds) };
           return item;
         }
       }
     } catch { /* fall through */ }
   }
-  const fallback = offlineItemsForType({ type: resolvedType, count: 1, unitLabel, text, tier: t, mcqChoices });
-  const item = fallback[0] || { prompt: `Question about ${unitLabel}.`, answer: 'Answer', tier: t };
+  const fallback = offlineItemsForType({ type: resolvedType, count: 1, unitLabel, text, tier: t, mcqChoices, variant, partCount, helperToggle, figureIds });
+  let item = fallback[0] || { prompt: `Question about ${unitLabel}.`, answer: 'Answer', tier: t };
   item.key = item.key || `${resolvedType}-reroll`;
+  if (resolvedType === 'diagram_id') item = { ...item, ...resolveFigureId(item.figureId, figureIds) };
   return item;
 }
 
-// Convenience alias used by some callers.
-export async function generateBookQuestions(options) {
-  return generateScienceAssessment(options);
-}
+// Convenience aliases used by some callers.
 export async function generateScienceQuestions(options) {
   return generateScienceAssessment(options);
 }
-// Aliases
-export const generateBookAssessment = generateScienceAssessment;
+export async function generateBookAssessment(options) {
+  return generateScienceAssessment(options);
+}
 export const regenerateSingleBookQuestion = regenerateSingleScienceQuestion;

@@ -1,0 +1,2729 @@
+{
+  "biology": {
+    "standard": {
+      "sec-1-1": {
+        "title": "Characteristics of Life & the Scientific Method",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "bio-std-sci-method"
+        ]
+      },
+      "sec-1-2": {
+        "title": "Compound Microscopes & Magnification",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "bio-std-microscope"
+        ]
+      },
+      "sec-2-1": {
+        "title": "Properties of Water & the pH Scale",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "bio-std-water-polarity"
+        ]
+      },
+      "sec-2-2": {
+        "title": "The 4 Biomolecules (Carbs, Lipids, Proteins, Nucleic Acids)",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "bio-std-biomolecules"
+        ]
+      },
+      "sec-3-1": {
+        "title": "Prokaryotic vs. Eukaryotic Cells",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "bio-std-prok-euk"
+        ]
+      },
+      "sec-3-2": {
+        "title": "Plant vs. Animal Cell Organelles",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "bio-std-plant-animal"
+        ]
+      },
+      "sec-4-1": {
+        "title": "Fluid Mosaic Cell Membrane",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "bio-std-membrane"
+        ]
+      },
+      "sec-4-2": {
+        "title": "Passive Transport, Osmosis & Active Transport",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "bio-std-tonicity"
+        ]
+      },
+      "sec-5-1": {
+        "title": "ATP Energy Cycle & Enzymes",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "bio-std-enzyme-lock"
+        ]
+      },
+      "sec-5-2": {
+        "title": "Chloroplasts & Photosynthesis",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "bio-std-photosynthesis"
+        ]
+      },
+      "sec-6-1": {
+        "title": "Mitochondria & Aerobic Cellular Respiration",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "bio-std-cell-resp"
+        ]
+      },
+      "sec-6-2": {
+        "title": "Anaerobic Respiration & Fermentation",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "bio-std-fermentation"
+        ]
+      },
+      "sec-7-1": {
+        "title": "Cell Size Limits & Interphase (G1, S, G2)",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "bio-std-cell-cycle"
+        ]
+      },
+      "sec-7-2": {
+        "title": "Mitosis (PMAT) & Cytokinesis",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "bio-std-mitosis"
+        ]
+      },
+      "sec-8-1": {
+        "title": "Diploid vs. Haploid & Meiosis I/II",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "bio-std-meiosis"
+        ]
+      },
+      "sec-8-2": {
+        "title": "Crossing-Over & Genetic Variation",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "bio-std-crossing-over"
+        ]
+      },
+      "sec-9-1": {
+        "title": "Mendel’s Laws, Alleles & Monohybrid Punnett Squares",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "bio-std-punnett-mono"
+        ]
+      },
+      "sec-9-2": {
+        "title": "Non-Mendelian Genetics & Pedigrees",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "bio-std-pedigree"
+        ]
+      },
+      "sec-10-1": {
+        "title": "DNA Structure & Semi-Conservative Replication",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "bio-std-dna-helix"
+        ]
+      },
+      "sec-10-2": {
+        "title": "Transcription, Translation & Mutations",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "bio-std-protein-synth"
+        ]
+      },
+      "sec-11-1": {
+        "title": "Darwin & Natural Selection",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "bio-std-nat-selection"
+        ]
+      },
+      "sec-11-2": {
+        "title": "Evidence for Evolution",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "bio-std-homologous"
+        ]
+      },
+      "sec-12-1": {
+        "title": "Linnaean Taxonomy & the 3 Domains",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "bio-std-taxonomy"
+        ]
+      },
+      "sec-12-2": {
+        "title": "Phylogeny & Reading Cladograms",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "bio-std-cladogram"
+        ]
+      },
+      "sec-13-1": {
+        "title": "Biotic/Abiotic Factors, Food Chains & Food Webs",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "bio-std-food-web"
+        ]
+      },
+      "sec-13-2": {
+        "title": "Energy Pyramids & the 10% Rule",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "bio-std-energy-pyramid"
+        ]
+      },
+      "sec-14-1": {
+        "title": "Population Growth, Carrying Capacity & Limiting Factors",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "bio-std-growth-curves"
+        ]
+      },
+      "sec-14-2": {
+        "title": "Biogeochemical Cycles & Human Impact",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "bio-std-carbon-cycle"
+        ]
+      },
+      "sec-15-1": {
+        "title": "The Nervous System & Feedback Loops",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "bio-std-neuron"
+        ]
+      },
+      "sec-15-2": {
+        "title": "Circulatory & Respiratory Systems",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "bio-std-heart"
+        ]
+      },
+      "sec-16-1": {
+        "title": "Digestive & Endocrine Systems",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "bio-std-digestive"
+        ]
+      },
+      "sec-16-2": {
+        "title": "The Immune System & Disease",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "bio-std-immune"
+        ]
+      }
+    },
+    "honors": {
+      "sec-1-1": {
+        "title": "Experimental Design, CER & Standard Error",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "bio-hon-cer-design"
+        ]
+      },
+      "sec-1-2": {
+        "title": "Water Chemistry, Buffers & Macromolecule Synthesis",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "bio-hon-water-buffers"
+        ]
+      },
+      "sec-2-1": {
+        "title": "Carbohydrates, Lipids, Proteins & Nucleic Acids",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "bio-hon-protein-folding"
+        ]
+      },
+      "sec-2-2": {
+        "title": "Enzymes, Allosteric Regulation & Inhibition",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "bio-hon-enzyme-inhibition"
+        ]
+      },
+      "sec-3-1": {
+        "title": "Endomembrane System & Cytoskeleton",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "bio-hon-endomembrane"
+        ]
+      },
+      "sec-3-2": {
+        "title": "Mitochondria, Chloroplasts & Endosymbiotic Theory",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "bio-hon-endosymbiosis"
+        ]
+      },
+      "sec-4-1": {
+        "title": "Fluid Mosaic Membrane & Cell Signaling (Intro)",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "bio-hon-signaling"
+        ]
+      },
+      "sec-4-2": {
+        "title": "Osmosis, Water Potential (Ψ) & Active Transport",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "bio-hon-water-potential"
+        ]
+      },
+      "sec-5-1": {
+        "title": "Pigments, Photosystems & Light-Dependent Reactions",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "bio-hon-light-rxns"
+        ]
+      },
+      "sec-5-2": {
+        "title": "The Calvin Cycle & C3/C4/CAM Adaptations",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "bio-hon-calvin-cycle"
+        ]
+      },
+      "sec-6-1": {
+        "title": "Glycolysis, Pyruvate Oxidation & Krebs Cycle",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "bio-hon-glycolysis-krebs"
+        ]
+      },
+      "sec-6-2": {
+        "title": "Electron Transport Chain, Chemiosmosis & Fermentation",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "bio-hon-etc-chemiosmosis"
+        ]
+      },
+      "sec-7-1": {
+        "title": "Interphase, Mitosis (PMAT) & Cytokinesis",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "bio-hon-mitosis-spindle"
+        ]
+      },
+      "sec-7-2": {
+        "title": "Cyclins, CDKs, Checkpoints & Cancer",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "bio-hon-checkpoints"
+        ]
+      },
+      "sec-8-1": {
+        "title": "Meiosis I & II vs. Mitosis",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "bio-hon-meiosis-compare"
+        ]
+      },
+      "sec-8-2": {
+        "title": "Nondisjunction, Karyotypes & Chromosomal Mutations",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "bio-hon-karyotype"
+        ]
+      },
+      "sec-9-1": {
+        "title": "Dihybrid Crosses, Probability Rules & Chi-Square Intro",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "bio-hon-dihybrid"
+        ]
+      },
+      "sec-9-2": {
+        "title": "Epistasis, Gene Linkage, Pedigrees & Sex-Linked Traits",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "bio-hon-linkage"
+        ]
+      },
+      "sec-10-1": {
+        "title": "Historical DNA Experiments & Double-Helix Chemistry",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "bio-hon-dna-antiparallel"
+        ]
+      },
+      "sec-10-2": {
+        "title": "Enzymes of Semi-Conservative DNA Replication",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "bio-hon-rep-fork"
+        ]
+      },
+      "sec-11-1": {
+        "title": "Transcription & Eukaryotic RNA Processing",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "bio-hon-rna-proc"
+        ]
+      },
+      "sec-11-2": {
+        "title": "Translation, Codon Charts & Mutation Effects",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "bio-hon-translation"
+        ]
+      },
+      "sec-12-1": {
+        "title": "Prokaryotic Operons (lac & trp) & Eukaryotic Epigenetics",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "bio-hon-lac-operon"
+        ]
+      },
+      "sec-12-2": {
+        "title": "PCR, Gel Electrophoresis, Recombinant DNA & CRISPR",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "bio-hon-gel-electro"
+        ]
+      },
+      "sec-13-1": {
+        "title": "Mechanisms of Evolution & Natural Selection Modes",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "bio-hon-selection-modes"
+        ]
+      },
+      "sec-13-2": {
+        "title": "Hardy-Weinberg Equilibrium & Allele Frequency Math",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "bio-hon-hardy-weinberg"
+        ]
+      },
+      "sec-14-1": {
+        "title": "Comparative Anatomy, Molecular Clocks & Biogeography",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "bio-hon-molecular-clock"
+        ]
+      },
+      "sec-14-2": {
+        "title": "Reproductive Isolation & Speciation",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "bio-hon-speciation"
+        ]
+      },
+      "sec-15-1": {
+        "title": "3 Domains, 6 Kingdoms & Cladogram Construction",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "bio-hon-cladistics"
+        ]
+      },
+      "sec-15-2": {
+        "title": "Reading Branch Lengths & Molecular Phylogeny",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "bio-hon-phylo-tree"
+        ]
+      },
+      "sec-16-1": {
+        "title": "Viral Structure & Lytic vs. Lysogenic Cycles",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "bio-hon-viral-cycles"
+        ]
+      },
+      "sec-16-2": {
+        "title": "Bacterial Genetics & Antibiotic Resistance",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "bio-hon-resistance"
+        ]
+      },
+      "sec-17-1": {
+        "title": "Interspecific Interactions, Niches & Succession",
+        "unitId": "unit-9",
+        "chapterId": "ch-17",
+        "figureIds": [
+          "bio-hon-succession"
+        ]
+      },
+      "sec-17-2": {
+        "title": "Primary Productivity, Trophic Pyramids & Biodiversity",
+        "unitId": "unit-9",
+        "chapterId": "ch-17",
+        "figureIds": [
+          "bio-hon-simpson"
+        ]
+      },
+      "sec-18-1": {
+        "title": "Population Growth Models & Survivorship Curves",
+        "unitId": "unit-9",
+        "chapterId": "ch-18",
+        "figureIds": [
+          "bio-hon-survivorship"
+        ]
+      },
+      "sec-18-2": {
+        "title": "Biogeochemical Cycles & Anthropogenic Impact",
+        "unitId": "unit-9",
+        "chapterId": "ch-18",
+        "figureIds": [
+          "bio-hon-nitrogen-cycle"
+        ]
+      },
+      "sec-19-1": {
+        "title": "Neurons, Action Potentials & Synaptic Transmission",
+        "unitId": "unit-10",
+        "chapterId": "ch-19",
+        "figureIds": [
+          "bio-hon-action-potential"
+        ]
+      },
+      "sec-19-2": {
+        "title": "Cardiac Cycle, Gas Exchange & Bohr Shift",
+        "unitId": "unit-10",
+        "chapterId": "ch-19",
+        "figureIds": [
+          "bio-hon-alveoli"
+        ]
+      },
+      "sec-20-1": {
+        "title": "Endocrine Glands & Hormonal Feedback Loops",
+        "unitId": "unit-10",
+        "chapterId": "ch-20",
+        "figureIds": [
+          "bio-hon-endocrine"
+        ]
+      },
+      "sec-20-2": {
+        "title": "Innate vs. Adaptive Immunity (Humoral & Cell-Mediated)",
+        "unitId": "unit-10",
+        "chapterId": "ch-20",
+        "figureIds": [
+          "bio-hon-adaptive-immune"
+        ]
+      }
+    },
+    "advanced": {
+      "sec-1-1": {
+        "title": "Experimental Design, Null Hypotheses & Biostatistics",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "bio-adv-ci-bars"
+        ]
+      },
+      "sec-1-2": {
+        "title": "Water Chemistry, Carbon Skeletons & Functional Groups",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "bio-adv-functional-groups"
+        ]
+      },
+      "sec-2-1": {
+        "title": "Macromolecules, Stereochemistry & Protein Folding",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "bio-adv-chaperonin"
+        ]
+      },
+      "sec-2-2": {
+        "title": "Free Energy (ΔG), Coupling & Michaelis-Menten Kinetics",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "bio-adv-michaelis-menten"
+        ]
+      },
+      "sec-3-1": {
+        "title": "Endomembrane Trafficking & Cytoskeletal Motors",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "bio-adv-motor-protein"
+        ]
+      },
+      "sec-3-2": {
+        "title": "Semiautonomous Organelles & Membrane-to-Volume Scaling",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "bio-adv-sav-villi"
+        ]
+      },
+      "sec-4-1": {
+        "title": "Membrane Fluidity, Lipid Rafts & Passive/Active Transport",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "bio-adv-cotransport"
+        ]
+      },
+      "sec-4-2": {
+        "title": "Water Potential (Ψ) Quantitative Analysis",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "bio-adv-water-pot-calc"
+        ]
+      },
+      "sec-5-1": {
+        "title": "Local vs. Long-Distance Signaling & Receptor Classes",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "bio-adv-gpcr-rtk"
+        ]
+      },
+      "sec-5-2": {
+        "title": "Phosphorylation Cascades, Second Messengers & Specificity",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "bio-adv-camp-cascade"
+        ]
+      },
+      "sec-6-1": {
+        "title": "Negative & Positive Feedback Loops",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "bio-adv-feedback-loops"
+        ]
+      },
+      "sec-6-2": {
+        "title": "Disruption of Signaling, Toxins & Cancer",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "bio-adv-cholera-signal"
+        ]
+      },
+      "sec-7-1": {
+        "title": "Photosystems, Linear vs. Cyclic Electron Flow",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "bio-adv-z-scheme"
+        ]
+      },
+      "sec-7-2": {
+        "title": "Calvin Cycle Stoichiometry & C3/C4/CAM Evolution",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "bio-adv-c4-cam"
+        ]
+      },
+      "sec-8-1": {
+        "title": "Glycolysis, Pyruvate Oxidation & Citric Acid Cycle",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "bio-adv-krebs-detail"
+        ]
+      },
+      "sec-8-2": {
+        "title": "Oxidative Phosphorylation, Uncoupling & Anaerobic Pathways",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "bio-adv-uncoupler"
+        ]
+      },
+      "sec-9-1": {
+        "title": "Mitotic Apparatus & Chromosome Segregation",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "bio-adv-kinetochore"
+        ]
+      },
+      "sec-9-2": {
+        "title": "Cyclin-CDK Oscillators, p53 & Oncogenesis",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "bio-adv-p53-pathway"
+        ]
+      },
+      "sec-10-1": {
+        "title": "Meiosis I Reduction & Synaptonemal Complex",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "bio-adv-synapsis"
+        ]
+      },
+      "sec-10-2": {
+        "title": "Nondisjunction, Structural Rearrangements & Ploidy",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "bio-adv-chrom-mut"
+        ]
+      },
+      "sec-11-1": {
+        "title": "Probability Laws, Dihybrid Crosses & Chi-Square Testing",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "bio-adv-chi-square"
+        ]
+      },
+      "sec-11-2": {
+        "title": "Gene Mapping, Linkage & Recombination Frequency",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "bio-adv-gene-map"
+        ]
+      },
+      "sec-12-1": {
+        "title": "Sex-Linked Inheritance, X-Inactivation & Pedigree Analysis",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "bio-adv-x-inactivation"
+        ]
+      },
+      "sec-12-2": {
+        "title": "Extranuclear Inheritance & Genomic Imprinting",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "bio-adv-imprinting"
+        ]
+      },
+      "sec-13-1": {
+        "title": "DNA Replication Enzymes, Telomeres & Proofreading",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "bio-adv-rep-complex"
+        ]
+      },
+      "sec-13-2": {
+        "title": "Transcription, RNA Processing & Ribosomal Translation",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "bio-adv-spliceosome"
+        ]
+      },
+      "sec-14-1": {
+        "title": "Operons (lac & trp), Enhancers & ncRNAs",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "bio-adv-trp-lac"
+        ]
+      },
+      "sec-14-2": {
+        "title": "Recombinant DNA, PCR, Sequencing & CRISPR-Cas9",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "bio-adv-crispr"
+        ]
+      },
+      "sec-15-1": {
+        "title": "Allele Frequencies, Hardy-Weinberg & Chi-Square",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "bio-adv-hw-deviation"
+        ]
+      },
+      "sec-15-2": {
+        "title": "Natural Selection Modes, Sexual Selection & Neutral Theory",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "bio-adv-selection-curves"
+        ]
+      },
+      "sec-16-1": {
+        "title": "Species Concepts, Isolating Barriers & Speciation",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "bio-adv-hybrid-zones"
+        ]
+      },
+      "sec-16-2": {
+        "title": "Evo-Devo, Hox Genes & Mass Extinctions",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "bio-adv-hox-genes"
+        ]
+      },
+      "sec-17-1": {
+        "title": "Cladograms, Synapomorphies & Maximum Parsimony",
+        "unitId": "unit-9",
+        "chapterId": "ch-17",
+        "figureIds": [
+          "bio-adv-parsimony"
+        ]
+      },
+      "sec-17-2": {
+        "title": "Molecular Phylogeny, Orthologs vs. Paralogs & Three Domains",
+        "unitId": "unit-9",
+        "chapterId": "ch-17",
+        "figureIds": [
+          "bio-adv-three-domains"
+        ]
+      },
+      "sec-18-1": {
+        "title": "Viral Replication, Retroviruses & Emerging Pathogens",
+        "unitId": "unit-9",
+        "chapterId": "ch-18",
+        "figureIds": [
+          "bio-adv-hiv-retrovirus"
+        ]
+      },
+      "sec-18-2": {
+        "title": "Bacterial Operons, Horizontal Transfer & Quorum Sensing",
+        "unitId": "unit-9",
+        "chapterId": "ch-18",
+        "figureIds": [
+          "bio-adv-hgt-bacteria"
+        ]
+      },
+      "sec-19-1": {
+        "title": "Plant Tissues, Apical/Lateral Meristems & Growth",
+        "unitId": "unit-10",
+        "chapterId": "ch-19",
+        "figureIds": [
+          "bio-adv-leaf-cross"
+        ]
+      },
+      "sec-19-2": {
+        "title": "Cohesion-Tension Theory & Pressure-Flow Hypothesis",
+        "unitId": "unit-10",
+        "chapterId": "ch-19",
+        "figureIds": [
+          "bio-adv-xylem-phloem"
+        ]
+      },
+      "sec-20-1": {
+        "title": "Auxin, Gibberellin, Cytokinin, ABA & Ethylene",
+        "unitId": "unit-10",
+        "chapterId": "ch-20",
+        "figureIds": [
+          "bio-adv-auxin-tropism"
+        ]
+      },
+      "sec-20-2": {
+        "title": "Phytochromes, Circadian Rhythms & Photoperiodism",
+        "unitId": "unit-10",
+        "chapterId": "ch-20",
+        "figureIds": [
+          "bio-adv-phytochrome"
+        ]
+      },
+      "sec-21-1": {
+        "title": "Membrane Potentials, Nernst Concept & Action Potentials",
+        "unitId": "unit-11",
+        "chapterId": "ch-21",
+        "figureIds": [
+          "bio-adv-synapse-nt"
+        ]
+      },
+      "sec-21-2": {
+        "title": "Gas Exchange, Countercurrent Loops & Circulatory Systems",
+        "unitId": "unit-11",
+        "chapterId": "ch-21",
+        "figureIds": [
+          "bio-adv-bohr-shift"
+        ]
+      },
+      "sec-22-1": {
+        "title": "Hypothalamic-Pituitary Axes & Osmoregulation",
+        "unitId": "unit-11",
+        "chapterId": "ch-22",
+        "figureIds": [
+          "bio-adv-hpa-axis"
+        ]
+      },
+      "sec-22-2": {
+        "title": "MHC Classes, V(D)J Diversity & Immunological Memory",
+        "unitId": "unit-11",
+        "chapterId": "ch-22",
+        "figureIds": [
+          "bio-adv-mhc-compare"
+        ]
+      },
+      "sec-23-1": {
+        "title": "Population Models, Life Tables & Metapopulations",
+        "unitId": "unit-12",
+        "chapterId": "ch-23",
+        "figureIds": [
+          "bio-adv-log-growth-rate"
+        ]
+      },
+      "sec-23-2": {
+        "title": "Trophic Cascades, Primary Productivity & Island Biogeography",
+        "unitId": "unit-12",
+        "chapterId": "ch-23",
+        "figureIds": [
+          "bio-adv-island-bio"
+        ]
+      },
+      "sec-24-1": {
+        "title": "Carbon, Nitrogen & Phosphorus Biogeochemical Cycling",
+        "unitId": "unit-12",
+        "chapterId": "ch-24",
+        "figureIds": [
+          "bio-adv-carbon-flux"
+        ]
+      },
+      "sec-24-2": {
+        "title": "Conservation Genetics, Extinction Vortex & Climate Feedbacks",
+        "unitId": "unit-12",
+        "chapterId": "ch-24",
+        "figureIds": [
+          "bio-adv-extinction-vortex"
+        ]
+      }
+    }
+  },
+  "chemistry": {
+    "standard": {
+      "sec-1-1": {
+        "title": "Lab Safety, Glassware & the Scientific Method",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "chem-std-glassware"
+        ]
+      },
+      "sec-1-2": {
+        "title": "SI Units, Density & Percent Error",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": []
+      },
+      "sec-2-1": {
+        "title": "Pure Substances vs. Mixtures",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "chem-std-matter-tree"
+        ]
+      },
+      "sec-2-2": {
+        "title": "Physical vs. Chemical Properties & Changes",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": []
+      },
+      "sec-3-1": {
+        "title": "History of Atomic Models",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "chem-std-atomic-models"
+        ]
+      },
+      "sec-3-2": {
+        "title": "Protons, Neutrons, Electrons & Simple Ions",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "chem-std-bohr-atom"
+        ]
+      },
+      "sec-3-3": {
+        "title": "Isotopes & Average Atomic Mass",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": []
+      },
+      "sec-4-1": {
+        "title": "Bohr Energy Levels & Light Emission",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "chem-std-bohr-shells"
+        ]
+      },
+      "sec-4-2": {
+        "title": "Groups, Periods & Periodic Families",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "chem-std-periodic-families"
+        ]
+      },
+      "sec-4-3": {
+        "title": "Core Periodic Trends",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": []
+      },
+      "sec-5-1": {
+        "title": "Octet Rule & Ionic Bonding",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "chem-std-ionic-transfer"
+        ]
+      },
+      "sec-5-2": {
+        "title": "Covalent Bonding & Basic Lewis Dot Structures",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "chem-std-lewis-covalent"
+        ]
+      },
+      "sec-6-1": {
+        "title": "Writing & Naming Ionic Compounds",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": []
+      },
+      "sec-6-2": {
+        "title": "Naming Covalent (Molecular) Compounds",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": []
+      },
+      "sec-7-1": {
+        "title": "Law of Conservation of Mass & Equation Symbols",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": []
+      },
+      "sec-7-2": {
+        "title": "Balancing Chemical Equations (Coefficients vs. Subscripts)",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "chem-std-balance-scale"
+        ]
+      },
+      "sec-8-1": {
+        "title": "Synthesis, Decomposition & Combustion",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": []
+      },
+      "sec-8-2": {
+        "title": "Single & Double Replacement Reactions",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "chem-std-reaction-types"
+        ]
+      },
+      "sec-9-1": {
+        "title": "Avogadro's Number & the Mole",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "chem-std-mole-map"
+        ]
+      },
+      "sec-9-2": {
+        "title": "Molar Mass & Mole-Gram Conversions",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": []
+      },
+      "sec-10-1": {
+        "title": "Balanced Coefficients as Mole Ratios",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": []
+      },
+      "sec-10-2": {
+        "title": "Basic Mass-to-Mass & Percent Yield",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "chem-std-stoich-bridge"
+        ]
+      },
+      "sec-11-1": {
+        "title": "Kinetic Molecular Theory (KMT) & Gas Pressure",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": []
+      },
+      "sec-11-2": {
+        "title": "Phase Changes & Heating Curves",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "chem-std-heating-curve"
+        ]
+      },
+      "sec-12-1": {
+        "title": "Boyle's, Charles's & Gay-Lussac's Laws",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "chem-std-gas-laws"
+        ]
+      },
+      "sec-12-2": {
+        "title": "Combined Gas Law & Ideal Gas Law (Intro)",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": []
+      },
+      "sec-13-1": {
+        "title": "Solutions, \"Like Dissolves Like\" & Rates of Dissolving",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": []
+      },
+      "sec-13-2": {
+        "title": "Solubility Curves (Unsaturated, Saturated & Supersaturated)",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "chem-std-solubility-curve"
+        ]
+      },
+      "sec-14-1": {
+        "title": "Molarity (M) & Percent Concentration",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": []
+      },
+      "sec-14-2": {
+        "title": "Simple Dilutions",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "chem-std-dilution"
+        ]
+      },
+      "sec-15-1": {
+        "title": "Properties of Acids, Bases & the pH Scale",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "chem-std-ph-scale"
+        ]
+      },
+      "sec-15-2": {
+        "title": "Neutralization Reactions",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "chem-std-neutralization"
+        ]
+      },
+      "sec-16-1": {
+        "title": "Exothermic vs. Endothermic & Energy Diagrams",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "chem-std-energy-diagram"
+        ]
+      },
+      "sec-16-2": {
+        "title": "Specific Heat (q = mcΔT) Basics",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "chem-std-calorimeter"
+        ]
+      }
+    },
+    "honors": {
+      "sec-1-1": {
+        "title": "Significant Figures, Scientific Notation & Accuracy vs. Precision",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "chem-hon-sigfigs",
+          "chem-hon-accuracy-precision"
+        ]
+      },
+      "sec-1-2": {
+        "title": "Multi-Step Dimensional Analysis, Density & Temperature Scales",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": []
+      },
+      "sec-1-3": {
+        "title": "Accuracy, Precision & Experimental Error Analysis",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": []
+      },
+      "sec-2-1": {
+        "title": "Pure Substances, Mixtures & Phase Separations",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "chem-hon-chromatography"
+        ]
+      },
+      "sec-2-2": {
+        "title": "Intensive vs. Extensive Properties & Chemical Evidence",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": []
+      },
+      "sec-3-1": {
+        "title": "Subatomic Particles, Nuclear Notation & Ions",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": []
+      },
+      "sec-3-2": {
+        "title": "Isotopes, Average Atomic Mass & Mass Spectrometry",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "chem-hon-mass-spec"
+        ]
+      },
+      "sec-4-1": {
+        "title": "Electromagnetic Radiation, Photoelectric Effect & Atomic Spectra",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "chem-hon-em-spectrum"
+        ]
+      },
+      "sec-4-2": {
+        "title": "Orbitals, Quantum Numbers & Aufbau Diagrams",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "chem-hon-orbitals"
+        ]
+      },
+      "sec-5-1": {
+        "title": "Shielding & Effective Nuclear Charge (Z_eff)",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "chem-hon-zeff-shielding"
+        ]
+      },
+      "sec-5-2": {
+        "title": "Atomic/Ionic Radius, Ionization Energy & Electronegativity",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "chem-hon-ie-graph"
+        ]
+      },
+      "sec-6-1": {
+        "title": "Ionic Lattice Energy & Coulombic Strength",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "chem-hon-lattice-energy"
+        ]
+      },
+      "sec-6-2": {
+        "title": "Naming Ionic, Covalent & Acidic Compounds",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": []
+      },
+      "sec-7-1": {
+        "title": "Lewis Structures, Resonance & Formal Charge",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "chem-hon-resonance"
+        ]
+      },
+      "sec-7-2": {
+        "title": "VSEPR Molecular Geometry, Bond Angles & Hybridization",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "chem-hon-vsepr"
+        ]
+      },
+      "sec-8-1": {
+        "title": "Bond Polarity vs. Molecular Polarity",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": []
+      },
+      "sec-8-2": {
+        "title": "London Dispersion, Dipole-Dipole & Hydrogen Bonding",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "chem-hon-imf"
+        ]
+      },
+      "sec-9-1": {
+        "title": "Balancing Complex Equations & Combustion Analysis",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": []
+      },
+      "sec-9-2": {
+        "title": "Solubility Rules, Complete & Net Ionic Equations",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "chem-hon-net-ionic",
+          "chem-hon-activity-series"
+        ]
+      },
+      "sec-10-1": {
+        "title": "The Mole, Percent Composition, Empirical & Molecular Formulas",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "chem-hon-stoich-map"
+        ]
+      },
+      "sec-10-2": {
+        "title": "Full Mass-to-Mass Stoichiometry, Limiting & Excess Reactants",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "chem-hon-limiting"
+        ]
+      },
+      "sec-11-1": {
+        "title": "Combined Gas Law & Ideal Gas Law (PV = nRT)",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": []
+      },
+      "sec-11-2": {
+        "title": "Gas Stoichiometry & Dalton’s Law of Partial Pressures",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "chem-hon-dalton"
+        ]
+      },
+      "sec-12-1": {
+        "title": "KMT, Maxwell-Boltzmann Distributions & Real Gases",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "chem-hon-maxwell",
+          "chem-hon-ideal-real"
+        ]
+      },
+      "sec-12-2": {
+        "title": "Graham’s Law of Effusion & Diffusion",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": []
+      },
+      "sec-13-1": {
+        "title": "Molarity, Molality, Mole Fraction & Dilutions",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": []
+      },
+      "sec-13-2": {
+        "title": "Solution Stoichiometry & Precipitation Calculations",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "chem-hon-solution-stoich"
+        ]
+      },
+      "sec-14-1": {
+        "title": "van ’t Hoff Factor (i), Boiling Point Elevation & Freezing Point Depression",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "chem-hon-colligative"
+        ]
+      },
+      "sec-14-2": {
+        "title": "Phase Diagrams & Triple Point",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "chem-hon-phase-diagram"
+        ]
+      },
+      "sec-15-1": {
+        "title": "Calorimetry, Specific Heat & Thermal Equilibrium",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "chem-hon-calorimetry"
+        ]
+      },
+      "sec-15-2": {
+        "title": "Heating Curves & Multi-Step Enthalpy Changes",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "chem-hon-heating-curve"
+        ]
+      },
+      "sec-16-1": {
+        "title": "Thermochemical Equations, Stoichiometry & Bond Energies",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": []
+      },
+      "sec-16-2": {
+        "title": "Hess’s Law & Standard Enthalpies of Formation (ΔH°_f)",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "chem-hon-hess"
+        ]
+      },
+      "sec-17-1": {
+        "title": "Collision Theory, Catalysts & Potential Energy Profiles",
+        "unitId": "unit-9",
+        "chapterId": "ch-17",
+        "figureIds": [
+          "chem-hon-catalyst"
+        ]
+      },
+      "sec-17-2": {
+        "title": "Rate Laws (Intro)",
+        "unitId": "unit-9",
+        "chapterId": "ch-17",
+        "figureIds": [
+          "chem-hon-rate-orders"
+        ]
+      },
+      "sec-18-1": {
+        "title": "Dynamic Equilibrium & Writing K_eq / K_c Expressions",
+        "unitId": "unit-9",
+        "chapterId": "ch-18",
+        "figureIds": []
+      },
+      "sec-18-2": {
+        "title": "Reaction Quotient (Q) & Le Châtelier’s Principle",
+        "unitId": "unit-9",
+        "chapterId": "ch-18",
+        "figureIds": [
+          "chem-hon-le-chatelier"
+        ]
+      },
+      "sec-19-1": {
+        "title": "Brønsted-Lowry Theory, Conjugate Pairs & Full pH/pOH Calculations",
+        "unitId": "unit-10",
+        "chapterId": "ch-19",
+        "figureIds": []
+      },
+      "sec-19-2": {
+        "title": "Acid-Base Titrations & Equivalence Points",
+        "unitId": "unit-10",
+        "chapterId": "ch-19",
+        "figureIds": [
+          "chem-hon-titration"
+        ]
+      },
+      "sec-20-1": {
+        "title": "Oxidation Numbers & Identifying Redox Agents",
+        "unitId": "unit-10",
+        "chapterId": "ch-20",
+        "figureIds": []
+      },
+      "sec-20-2": {
+        "title": "Balancing Simple Redox Half-Reactions & Galvanic Cells (Intro)",
+        "unitId": "unit-10",
+        "chapterId": "ch-20",
+        "figureIds": [
+          "chem-hon-galvanic"
+        ]
+      }
+    },
+    "advanced": {
+      "sec-1-1": {
+        "title": "Significant Figures, Systematic Error & Uncertainty Propagation",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "chem-adv-uncertainty-prop"
+        ]
+      },
+      "sec-1-2": {
+        "title": "Multi-Step Dimensional Analysis, Density & Thermal Scales",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "chem-adv-calibration-curve"
+        ]
+      },
+      "sec-2-1": {
+        "title": "Separation Science & Chromatography (R_f)",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "chem-adv-distillation"
+        ]
+      },
+      "sec-2-2": {
+        "title": "Isotopes, Mass Spectrometry & Weighted Averages",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "chem-adv-mass-spec-detail"
+        ]
+      },
+      "sec-3-1": {
+        "title": "Wave-Particle Duality, Rydberg Transitions & Photoelectric Effect",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "chem-adv-rydberg-levels"
+        ]
+      },
+      "sec-3-2": {
+        "title": "Quantum Numbers & Anomalous Configurations",
+        "unitId": "unit-2",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "chem-adv-quantum-boxes"
+        ]
+      },
+      "sec-4-1": {
+        "title": "Photoelectron Spectroscopy (PES) Reading",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "chem-adv-pes-spectrum"
+        ]
+      },
+      "sec-4-2": {
+        "title": "Effective Nuclear Charge (Z_eff), Ionization Jumps & Electronegativity",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "chem-adv-zeff-trends"
+        ]
+      },
+      "sec-5-1": {
+        "title": "Coulomb’s Law, Lattice Energy & Born-Haber Concept",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "chem-adv-born-haber"
+        ]
+      },
+      "sec-5-2": {
+        "title": "Comprehensive Inorganic & Acid Nomenclature",
+        "unitId": "unit-3",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "chem-adv-nomenclature"
+        ]
+      },
+      "sec-6-1": {
+        "title": "Expanded Octets, Formal Charge & Resonance Hybrids",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "chem-adv-formal-charge"
+        ]
+      },
+      "sec-6-2": {
+        "title": "Complete VSEPR (Up to Steric #6), Hybridization & Sigma/Pi Bonds",
+        "unitId": "unit-3",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "chem-adv-hybridization"
+        ]
+      },
+      "sec-7-1": {
+        "title": "Polarizability, London Dispersion, Dipole-Dipole & H-Bonding",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "chem-adv-imf-boiling"
+        ]
+      },
+      "sec-7-2": {
+        "title": "Vapor Pressure, Clausius-Clapeyron (Concept) & Capillary Action",
+        "unitId": "unit-4",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "chem-adv-vapor-pressure"
+        ]
+      },
+      "sec-8-1": {
+        "title": "Phase Diagrams (H₂O vs CO₂) & Supercritical Fluids",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "chem-adv-phase-compare"
+        ]
+      },
+      "sec-8-2": {
+        "title": "Ionic, Molecular, Metallic & Covalent-Network Solids",
+        "unitId": "unit-4",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "chem-adv-solid-types"
+        ]
+      },
+      "sec-9-1": {
+        "title": "Solubility Rules, Precipitation & Net Ionic Equations",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "chem-adv-solubility-net-ionic"
+        ]
+      },
+      "sec-9-2": {
+        "title": "Activity Series & Half-Reaction Balancing (Acidic Solution)",
+        "unitId": "unit-5",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "chem-adv-half-rxn"
+        ]
+      },
+      "sec-10-1": {
+        "title": "Empirical/Molecular Formulas, Hydrates & Combustion Analysis",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "chem-adv-combustion-train"
+        ]
+      },
+      "sec-10-2": {
+        "title": "Multi-Step Limiting Reactant, Excess & Percent Yield",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "chem-adv-limiting-excess"
+        ]
+      },
+      "sec-11-1": {
+        "title": "Ideal Gas Law, Gas Density & Molar Mass Derivations",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "chem-adv-ideal-gas"
+        ]
+      },
+      "sec-11-2": {
+        "title": "Dalton’s Partial Pressures & Mole Fractions",
+        "unitId": "unit-6",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "chem-adv-water-displacement"
+        ]
+      },
+      "sec-12-1": {
+        "title": "Maxwell-Boltzmann Distributions & v_rms Speed",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "chem-adv-maxwell-molar"
+        ]
+      },
+      "sec-12-2": {
+        "title": "Deviations from Ideality & van der Waals Equation (Intro)",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "chem-adv-vdw-curves"
+        ]
+      },
+      "sec-13-1": {
+        "title": "Enthalpy of Solution, Electrolytes & Concentration Conversions",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "chem-adv-hydration-shells"
+        ]
+      },
+      "sec-13-2": {
+        "title": "Spectrophotometry & Beer-Lambert Law (A = εbc)",
+        "unitId": "unit-7",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "chem-adv-beers-law"
+        ]
+      },
+      "sec-14-1": {
+        "title": "Raoult’s Law & Vapor Pressure Lowering",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "chem-adv-raoult"
+        ]
+      },
+      "sec-14-2": {
+        "title": "Boiling/Freezing Shifts, van ‘t Hoff Factor & Osmotic Pressure",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "chem-adv-osmosis"
+        ]
+      },
+      "sec-15-1": {
+        "title": "Coffee-Cup vs. Bomb Calorimetry & Heat Capacity",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "chem-adv-bomb-cal"
+        ]
+      },
+      "sec-15-2": {
+        "title": "Hess’s Law, Enthalpies of Formation & Bond Enthalpy",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "chem-adv-enthalpy-level"
+        ]
+      },
+      "sec-16-1": {
+        "title": "Entropy (ΔS), Microstates & Second/Third Laws",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "chem-adv-entropy-states"
+        ]
+      },
+      "sec-16-2": {
+        "title": "Gibbs Free Energy (ΔG), Temperature Crossover & K Link",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "chem-adv-gibbs-matrix"
+        ]
+      },
+      "sec-17-1": {
+        "title": "Method of Initial Rates & Rate Constant Units",
+        "unitId": "unit-9",
+        "chapterId": "ch-17",
+        "figureIds": [
+          "chem-adv-initial-rates"
+        ]
+      },
+      "sec-17-2": {
+        "title": "Integrated Rate Laws & Half-Life (0th, 1st, 2nd Order)",
+        "unitId": "unit-9",
+        "chapterId": "ch-17",
+        "figureIds": [
+          "chem-adv-integrated-plots"
+        ]
+      },
+      "sec-18-1": {
+        "title": "Elementary Steps, Intermediates & Rate-Determining Step",
+        "unitId": "unit-9",
+        "chapterId": "ch-18",
+        "figureIds": [
+          "chem-adv-multistep-energy"
+        ]
+      },
+      "sec-18-2": {
+        "title": "Collision Theory & Arrhenius Equation",
+        "unitId": "unit-9",
+        "chapterId": "ch-18",
+        "figureIds": [
+          "chem-adv-arrhenius-plot"
+        ]
+      },
+      "sec-19-1": {
+        "title": "K_c, K_p Conversion & Manipulating K Values",
+        "unitId": "unit-10",
+        "chapterId": "ch-19",
+        "figureIds": [
+          "chem-adv-kp-kc"
+        ]
+      },
+      "sec-19-2": {
+        "title": "ICE Tables, 5% Approximation Rule & Quadratic Solving",
+        "unitId": "unit-10",
+        "chapterId": "ch-19",
+        "figureIds": [
+          "chem-adv-ice-table"
+        ]
+      },
+      "sec-20-1": {
+        "title": "Molar Solubility, K_sp & Precipitation Prediction (Q_sp vs. K_sp)",
+        "unitId": "unit-10",
+        "chapterId": "ch-20",
+        "figureIds": [
+          "chem-adv-ksp-precip"
+        ]
+      },
+      "sec-20-2": {
+        "title": "Common Ion Effect & pH Effect on Solubility",
+        "unitId": "unit-10",
+        "chapterId": "ch-20",
+        "figureIds": [
+          "chem-adv-common-ion"
+        ]
+      },
+      "sec-21-1": {
+        "title": "Autoionization, Strong Acids/Bases & Weak-Acid ICE Tables",
+        "unitId": "unit-11",
+        "chapterId": "ch-21",
+        "figureIds": [
+          "chem-adv-autoionization-ice"
+        ]
+      },
+      "sec-21-2": {
+        "title": "Salt Hydrolysis & Polyprotic Acids (Intro)",
+        "unitId": "unit-11",
+        "chapterId": "ch-21",
+        "figureIds": [
+          "chem-adv-acid-strength"
+        ]
+      },
+      "sec-22-1": {
+        "title": "Buffers & Henderson-Hasselbalch Equation",
+        "unitId": "unit-11",
+        "chapterId": "ch-22",
+        "figureIds": [
+          "chem-adv-buffer-zone"
+        ]
+      },
+      "sec-22-2": {
+        "title": "Weak Acid–Strong Base Titrations & Half-Equivalence Point",
+        "unitId": "unit-11",
+        "chapterId": "ch-22",
+        "figureIds": [
+          "chem-adv-weak-titration"
+        ]
+      },
+      "sec-23-1": {
+        "title": "Standard Reduction Potentials, ΔG° & Nernst Equation",
+        "unitId": "unit-12",
+        "chapterId": "ch-23",
+        "figureIds": [
+          "chem-adv-cell-notation"
+        ]
+      },
+      "sec-23-2": {
+        "title": "Electrolytic Cells & Faraday’s Law of Electrolysis",
+        "unitId": "unit-12",
+        "chapterId": "ch-23",
+        "figureIds": [
+          "chem-adv-electrolysis"
+        ]
+      },
+      "sec-24-1": {
+        "title": "Nuclear Stability, Decay Modes & First-Order Half-Life",
+        "unitId": "unit-12",
+        "chapterId": "ch-24",
+        "figureIds": [
+          "chem-adv-band-stability"
+        ]
+      },
+      "sec-24-2": {
+        "title": "Mass Defect, Binding Energy, Fission & Fusion",
+        "unitId": "unit-12",
+        "chapterId": "ch-24",
+        "figureIds": [
+          "chem-adv-nuclear-binding"
+        ]
+      }
+    }
+  },
+  "physics": {
+    "standard": {
+      "sec-1-1": {
+        "title": "What Physics Studies & How Scientists Work",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "projectile-motion"
+        ]
+      },
+      "sec-1-2": {
+        "title": "Measurements, Units & Precision",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "position-time-graph"
+        ]
+      },
+      "sec-2-1": {
+        "title": "Distance, Displacement, Speed & Velocity",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "position-time-graph"
+        ]
+      },
+      "sec-2-2": {
+        "title": "Reading Position–Time Graphs",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "position-time-graph"
+        ]
+      },
+      "sec-3-1": {
+        "title": "Acceleration",
+        "unitId": "unit-1",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "velocity-time-graph"
+        ]
+      },
+      "sec-3-2": {
+        "title": "Gravity & Falling Objects",
+        "unitId": "unit-1",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "velocity-time-graph"
+        ]
+      },
+      "sec-4-1": {
+        "title": "What Is a Force? Balanced & Unbalanced Forces",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "free-body-incline"
+        ]
+      },
+      "sec-4-2": {
+        "title": "Newton's Three Laws of Motion",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "free-body-incline"
+        ]
+      },
+      "sec-5-1": {
+        "title": "Gravity & Weight",
+        "unitId": "unit-2",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "circular-motion"
+        ]
+      },
+      "sec-5-2": {
+        "title": "Orbits & Satellites",
+        "unitId": "unit-2",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "circular-motion"
+        ]
+      },
+      "sec-6-1": {
+        "title": "Work & Power",
+        "unitId": "unit-2",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "energy-conservation"
+        ]
+      },
+      "sec-6-2": {
+        "title": "Energy & Simple Machines",
+        "unitId": "unit-2",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "energy-conservation"
+        ]
+      },
+      "sec-7-1": {
+        "title": "Momentum & Impulse",
+        "unitId": "unit-2",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "momentum-collision"
+        ]
+      },
+      "sec-7-2": {
+        "title": "Conservation of Momentum",
+        "unitId": "unit-2",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "momentum-collision"
+        ]
+      },
+      "sec-8-1": {
+        "title": "Temperature & Thermal Energy",
+        "unitId": "unit-3",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "transverse-wave"
+        ]
+      },
+      "sec-8-2": {
+        "title": "Heat Transfer & Changes of State",
+        "unitId": "unit-3",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "transverse-wave"
+        ]
+      },
+      "sec-9-1": {
+        "title": "What Is a Wave?",
+        "unitId": "unit-3",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "transverse-wave"
+        ]
+      },
+      "sec-9-2": {
+        "title": "Wave Behaviors",
+        "unitId": "unit-3",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "transverse-wave"
+        ]
+      },
+      "sec-10-1": {
+        "title": "Sound Waves & Speed",
+        "unitId": "unit-3",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "transverse-wave"
+        ]
+      },
+      "sec-10-2": {
+        "title": "Echoes, Resonance & Hearing",
+        "unitId": "unit-3",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "transverse-wave"
+        ]
+      },
+      "sec-11-1": {
+        "title": "Light, Reflection & Refraction",
+        "unitId": "unit-3",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "refraction-lens"
+        ]
+      },
+      "sec-11-2": {
+        "title": "Electromagnetic Spectrum & Color",
+        "unitId": "unit-3",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "refraction-lens"
+        ]
+      },
+      "sec-12-1": {
+        "title": "Electric Charge & Forces",
+        "unitId": "unit-4",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "circuit-series-parallel"
+        ]
+      },
+      "sec-12-2": {
+        "title": "Charging & Electric Fields",
+        "unitId": "unit-4",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "circuit-series-parallel"
+        ]
+      },
+      "sec-13-1": {
+        "title": "Current, Voltage & Resistance",
+        "unitId": "unit-4",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "circuit-series-parallel"
+        ]
+      },
+      "sec-13-2": {
+        "title": "Series & Parallel Circuits",
+        "unitId": "unit-4",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "circuit-series-parallel"
+        ]
+      },
+      "sec-14-1": {
+        "title": "Magnetism & Electromagnetism",
+        "unitId": "unit-4",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "electromagnetic-induction"
+        ]
+      },
+      "sec-14-2": {
+        "title": "Intro to Modern & Nuclear Physics",
+        "unitId": "unit-4",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "half-life-decay"
+        ]
+      }
+    },
+    "honors": {
+      "sec-1-1": {
+        "title": "Physics, Measurement & Units",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": []
+      },
+      "sec-1-2": {
+        "title": "Vectors & Vector Components",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": []
+      },
+      "sec-2-1": {
+        "title": "Position, Distance, Speed & Velocity",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "position-time-graph",
+          "velocity-time-graph"
+        ]
+      },
+      "sec-2-2": {
+        "title": "Motion Graphs & Kinematic Equations",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "velocity-time-graph"
+        ]
+      },
+      "sec-3-1": {
+        "title": "Kinematic Equations & Free Fall",
+        "unitId": "unit-1",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "velocity-time-graph"
+        ]
+      },
+      "sec-3-2": {
+        "title": "Acceleration, g & Motion Graphs",
+        "unitId": "unit-1",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "velocity-time-graph"
+        ]
+      },
+      "sec-4-1": {
+        "title": "Projectile Motion & Relative Velocity",
+        "unitId": "unit-1",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "projectile-motion"
+        ]
+      },
+      "sec-4-2": {
+        "title": "Projectile Problem Solving & Relative Motion",
+        "unitId": "unit-1",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "projectile-motion"
+        ]
+      },
+      "sec-5-1": {
+        "title": "Types of Forces & Free-Body Diagrams",
+        "unitId": "unit-2",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "free-body-incline"
+        ]
+      },
+      "sec-5-2": {
+        "title": "Newton's Three Laws of Motion",
+        "unitId": "unit-2",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "free-body-incline"
+        ]
+      },
+      "sec-6-1": {
+        "title": "Friction, Inclines & Connected Objects",
+        "unitId": "unit-2",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "free-body-incline"
+        ]
+      },
+      "sec-6-2": {
+        "title": "Inclined Planes & Connected Systems",
+        "unitId": "unit-2",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "free-body-incline"
+        ]
+      },
+      "sec-7-1": {
+        "title": "Circular Motion & Universal Gravitation",
+        "unitId": "unit-2",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "circular-motion"
+        ]
+      },
+      "sec-7-2": {
+        "title": "Rotational Motion & Angular Quantities",
+        "unitId": "unit-2",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "circular-motion"
+        ]
+      },
+      "sec-8-1": {
+        "title": "Newton's Law of Gravitation",
+        "unitId": "unit-2",
+        "chapterId": "ch-8",
+        "figureIds": []
+      },
+      "sec-8-2": {
+        "title": "Satellites & Orbits",
+        "unitId": "unit-2",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "circular-motion"
+        ]
+      },
+      "sec-9-1": {
+        "title": "Work & Kinetic Energy",
+        "unitId": "unit-3",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "energy-conservation"
+        ]
+      },
+      "sec-9-2": {
+        "title": "Potential Energy & Conservation of Energy",
+        "unitId": "unit-3",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "energy-conservation"
+        ]
+      },
+      "sec-10-1": {
+        "title": "Power & Simple Machines",
+        "unitId": "unit-3",
+        "chapterId": "ch-10",
+        "figureIds": []
+      },
+      "sec-10-2": {
+        "title": "Machines, Efficiency & Mechanical Advantage",
+        "unitId": "unit-3",
+        "chapterId": "ch-10",
+        "figureIds": []
+      },
+      "sec-11-1": {
+        "title": "Impulse & Momentum",
+        "unitId": "unit-3",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "momentum-collision"
+        ]
+      },
+      "sec-11-2": {
+        "title": "Conservation of Momentum & Collision Types",
+        "unitId": "unit-3",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "momentum-collision"
+        ]
+      },
+      "sec-12-1": {
+        "title": "Fluids, Density & Pressure",
+        "unitId": "unit-4",
+        "chapterId": "ch-12",
+        "figureIds": []
+      },
+      "sec-12-2": {
+        "title": "Buoyancy, Pascal & Bernoulli",
+        "unitId": "unit-4",
+        "chapterId": "ch-12",
+        "figureIds": []
+      },
+      "sec-13-1": {
+        "title": "Temperature, Thermal Energy & Specific Heat",
+        "unitId": "unit-4",
+        "chapterId": "ch-13",
+        "figureIds": []
+      },
+      "sec-13-2": {
+        "title": "Heat Transfer & Thermodynamics",
+        "unitId": "unit-4",
+        "chapterId": "ch-13",
+        "figureIds": []
+      },
+      "sec-14-1": {
+        "title": "Waves & Wave Properties",
+        "unitId": "unit-5",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "transverse-wave"
+        ]
+      },
+      "sec-14-2": {
+        "title": "Simple Harmonic Motion & Wave Behaviors",
+        "unitId": "unit-5",
+        "chapterId": "ch-14",
+        "figureIds": [
+          "transverse-wave"
+        ]
+      },
+      "sec-15-1": {
+        "title": "Sound Waves & the Doppler Effect",
+        "unitId": "unit-5",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "transverse-wave"
+        ]
+      },
+      "sec-15-2": {
+        "title": "Resonance, Standing Waves & Hearing",
+        "unitId": "unit-5",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "transverse-wave"
+        ]
+      },
+      "sec-16-1": {
+        "title": "Light, Reflection, Refraction & Lenses",
+        "unitId": "unit-5",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "refraction-lens"
+        ]
+      },
+      "sec-16-2": {
+        "title": "Mirrors, Color & the Electromagnetic Spectrum",
+        "unitId": "unit-5",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "refraction-lens"
+        ]
+      },
+      "sec-17-1": {
+        "title": "Electric Charge, Force & Fields",
+        "unitId": "unit-6",
+        "chapterId": "ch-17",
+        "figureIds": []
+      },
+      "sec-17-2": {
+        "title": "Electric Fields, Potential & Charging",
+        "unitId": "unit-6",
+        "chapterId": "ch-17",
+        "figureIds": []
+      },
+      "sec-18-1": {
+        "title": "Current, Resistance & Ohm's Law",
+        "unitId": "unit-6",
+        "chapterId": "ch-18",
+        "figureIds": [
+          "circuit-series-parallel"
+        ]
+      },
+      "sec-18-2": {
+        "title": "Series & Parallel Circuits",
+        "unitId": "unit-6",
+        "chapterId": "ch-18",
+        "figureIds": [
+          "circuit-series-parallel"
+        ]
+      },
+      "sec-19-1": {
+        "title": "Magnetism & Magnetic Forces",
+        "unitId": "unit-6",
+        "chapterId": "ch-19",
+        "figureIds": [
+          "electromagnetic-induction"
+        ]
+      },
+      "sec-19-2": {
+        "title": "Electromagnetic Induction & Transformers",
+        "unitId": "unit-6",
+        "chapterId": "ch-19",
+        "figureIds": [
+          "electromagnetic-induction"
+        ]
+      },
+      "sec-20-1": {
+        "title": "Photons, the Photoelectric Effect & Atomic Models",
+        "unitId": "unit-7",
+        "chapterId": "ch-20",
+        "figureIds": []
+      },
+      "sec-20-2": {
+        "title": "The Nucleus, Radioactivity & Fission/Fusion",
+        "unitId": "unit-7",
+        "chapterId": "ch-20",
+        "figureIds": [
+          "half-life-decay"
+        ]
+      }
+    },
+    "advanced": {
+      "sec-1-1": {
+        "title": "Systems, Models & Dimensional Analysis",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": [
+          "adv-scaling-laws"
+        ]
+      },
+      "sec-1-2": {
+        "title": "Graphing, Uncertainty & Experimental Design",
+        "unitId": "unit-1",
+        "chapterId": "ch-1",
+        "figureIds": []
+      },
+      "sec-2-1": {
+        "title": "Position, Velocity & Acceleration in 1D",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "position-time-graph",
+          "adv-piecewise-motion"
+        ]
+      },
+      "sec-2-2": {
+        "title": "Kinematic Equations & Free Fall",
+        "unitId": "unit-1",
+        "chapterId": "ch-2",
+        "figureIds": [
+          "velocity-time-graph",
+          "adv-two-ball-freefall"
+        ]
+      },
+      "sec-3-1": {
+        "title": "Vectors, Components & Relative Motion",
+        "unitId": "unit-1",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "adv-vector-subtraction"
+        ]
+      },
+      "sec-3-2": {
+        "title": "Projectile Motion in Two Dimensions",
+        "unitId": "unit-1",
+        "chapterId": "ch-3",
+        "figureIds": [
+          "projectile-motion"
+        ]
+      },
+      "sec-4-1": {
+        "title": "Forces, Free-Body Diagrams & Equilibrium",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "free-body-incline",
+          "adv-two-cable-tension"
+        ]
+      },
+      "sec-4-2": {
+        "title": "Friction & Inclined Planes",
+        "unitId": "unit-2",
+        "chapterId": "ch-4",
+        "figureIds": [
+          "free-body-incline",
+          "adv-multi-block-train"
+        ]
+      },
+      "sec-5-1": {
+        "title": "Newton's Laws Applied & Systems",
+        "unitId": "unit-2",
+        "chapterId": "ch-5",
+        "figureIds": [
+          "adv-pendulum-train"
+        ]
+      },
+      "sec-6-1": {
+        "title": "Uniform Circular Motion",
+        "unitId": "unit-2",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "circular-motion",
+          "adv-conical-pendulum"
+        ]
+      },
+      "sec-6-2": {
+        "title": "Universal Gravitation & Orbits",
+        "unitId": "unit-2",
+        "chapterId": "ch-6",
+        "figureIds": [
+          "adv-escape-potential"
+        ]
+      },
+      "sec-7-1": {
+        "title": "Drag Forces & Springs",
+        "unitId": "unit-3",
+        "chapterId": "ch-7",
+        "figureIds": []
+      },
+      "sec-7-2": {
+        "title": "Work, Kinetic Energy & the Work–Energy Theorem",
+        "unitId": "unit-3",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "adv-variable-fx-graph"
+        ]
+      },
+      "sec-7-3": {
+        "title": "Potential Energy & Conservation of Energy",
+        "unitId": "unit-3",
+        "chapterId": "ch-7",
+        "figureIds": [
+          "energy-conservation"
+        ]
+      },
+      "sec-8-1": {
+        "title": "Impulse & Momentum",
+        "unitId": "unit-3",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "momentum-collision",
+          "adv-center-of-mass"
+        ]
+      },
+      "sec-8-2": {
+        "title": "Conservation of Momentum & Collisions",
+        "unitId": "unit-3",
+        "chapterId": "ch-8",
+        "figureIds": [
+          "momentum-collision"
+        ]
+      },
+      "sec-9-1": {
+        "title": "Torque & Rotational Equilibrium",
+        "unitId": "unit-4",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "free-body-incline"
+        ]
+      },
+      "sec-9-2": {
+        "title": "Statics of Beams, Ladders & Supports",
+        "unitId": "unit-4",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "adv-ladder-equilibrium"
+        ]
+      },
+      "sec-9-3": {
+        "title": "Rotational Kinematics",
+        "unitId": "unit-4",
+        "chapterId": "ch-9",
+        "figureIds": []
+      },
+      "sec-9-4": {
+        "title": "Torque, Rotational Inertia & Newton's Second Law for Rotation",
+        "unitId": "unit-4",
+        "chapterId": "ch-9",
+        "figureIds": []
+      },
+      "sec-9-5": {
+        "title": "Rotational Kinetic Energy & Rolling",
+        "unitId": "unit-4",
+        "chapterId": "ch-9",
+        "figureIds": [
+          "circular-motion"
+        ]
+      },
+      "sec-9-6": {
+        "title": "Angular Momentum & Conservation",
+        "unitId": "unit-4",
+        "chapterId": "ch-9",
+        "figureIds": []
+      },
+      "sec-10-1": {
+        "title": "Simple Harmonic Motion: Springs & Pendulums",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": [
+          "adv-shm-kinematics"
+        ]
+      },
+      "sec-10-2": {
+        "title": "Energy and Graphs in SHM",
+        "unitId": "unit-5",
+        "chapterId": "ch-10",
+        "figureIds": []
+      },
+      "sec-11-1": {
+        "title": "Mechanical Waves",
+        "unitId": "unit-5",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "transverse-wave",
+          "adv-pipe-harmonics"
+        ]
+      },
+      "sec-11-2": {
+        "title": "Sound, Light & Optics",
+        "unitId": "unit-5",
+        "chapterId": "ch-11",
+        "figureIds": [
+          "refraction-lens"
+        ]
+      },
+      "sec-12-1": {
+        "title": "Density, Pressure & Buoyancy",
+        "unitId": "unit-6",
+        "chapterId": "ch-12",
+        "figureIds": [
+          "adv-hydraulic-lift"
+        ]
+      },
+      "sec-13-1": {
+        "title": "Fluid Flow, Continuity & Bernoulli",
+        "unitId": "unit-6",
+        "chapterId": "ch-13",
+        "figureIds": [
+          "adv-torricelli-tank"
+        ]
+      },
+      "sec-14-1": {
+        "title": "Temperature, Heat & Thermal Energy Transfer",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": []
+      },
+      "sec-14-2": {
+        "title": "Thermodynamics: First Law, PV Diagrams & Entropy",
+        "unitId": "unit-7",
+        "chapterId": "ch-14",
+        "figureIds": []
+      },
+      "sec-15-1": {
+        "title": "Electric Charge, Coulomb's Law & Electric Fields",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": []
+      },
+      "sec-15-2": {
+        "title": "Electric Potential, Capacitance & Energy",
+        "unitId": "unit-8",
+        "chapterId": "ch-15",
+        "figureIds": [
+          "adv-thin-film"
+        ]
+      },
+      "sec-16-1": {
+        "title": "Current, Resistance & Ohm's Law",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "circuit-series-parallel"
+        ]
+      },
+      "sec-16-2": {
+        "title": "Series, Parallel, Kirchhoff's Rules & RC Circuits",
+        "unitId": "unit-8",
+        "chapterId": "ch-16",
+        "figureIds": [
+          "adv-rc-charging"
+        ]
+      },
+      "sec-17-1": {
+        "title": "Magnetism, Magnetic Forces & Induction",
+        "unitId": "unit-9",
+        "chapterId": "ch-17",
+        "figureIds": [
+          "electromagnetic-induction",
+          "adv-motional-emf"
+        ]
+      },
+      "sec-18-1": {
+        "title": "Geometric Optics: Reflection, Refraction, Mirrors & Lenses",
+        "unitId": "unit-10",
+        "chapterId": "ch-18",
+        "figureIds": []
+      },
+      "sec-19-1": {
+        "title": "Wave Optics: Interference, Diffraction & Thin Films",
+        "unitId": "unit-10",
+        "chapterId": "ch-19",
+        "figureIds": []
+      },
+      "sec-20-1": {
+        "title": "Quantum Physics, Atomic Models & Nuclear Physics",
+        "unitId": "unit-10",
+        "chapterId": "ch-20",
+        "figureIds": [
+          "half-life-decay",
+          "adv-binding-energy"
+        ]
+      }
+    }
+  }
+}

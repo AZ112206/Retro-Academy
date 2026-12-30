@@ -29,7 +29,10 @@ import { Chip, Stat, EditableText, WordBankBox, studioStyles as styles } from '.
 import { subjectKeyFromCourse } from '../../courseModel.js';
 import MathFormula from '../../MathFormula.jsx';
 import { listTextbookCourses, flattenSections, textbookCourseKey } from '../index.js';
-// (scienceAssessmentAgent will be wired in the next pass)
+import {
+  generateScienceAssessment,
+  regenerateSingleScienceQuestion
+} from '../../agents/scienceAssessmentAgent/index.js';
 import {
   TRACK_ORDER,
   TRACK_LABELS,
@@ -2524,17 +2527,71 @@ export default function ScienceAssessmentStudio({
     setSections((current) => current.filter((entry) => entry.id !== rowId));
   };
 
+  // Build the row configs (keyed by row.id) that the agent consumes. Each enabled
+  // row carries its type, count, variant, partCount, helperToggle and figure pick.
+  const buildGenerateRows = useMemo(() => {
+    const rows = [];
+    availableSections.forEach((row) => {
+      if (!row.enabled) return;
+      const type = sectionIdOnly(row.id);
+      const config = rowConfigById[row.id] || {};
+      let partCount = 1;
+      if (type === 'diagram_id') partCount = config.diagramParts ?? 6;
+      else if (type === 'frq') partCount = getRowFrqParts(row.id);
+      else if (config.bioCount != null) partCount = config.bioCount;
+      rows.push({
+        id: row.id,
+        type,
+        count: effectiveCounts[row.id] || row.count,
+        variant: config.bioVariant || '',
+        partCount,
+        helperToggle: config.bioHelper !== undefined ? config.bioHelper : true,
+        diagramFigure: config.diagramFigure || 'auto'
+      });
+    });
+    return rows;
+  }, [availableSections, effectiveCounts, rowConfigById]);
+
   async function runGenerate(manual = false) {
     setGenerating(true);
     setGenProgress(0);
-    setAgentStatus('BUILDING OFFLINE SCIENCE ITEMS...');
-    await new Promise((resolve) => setTimeout(resolve, 400));
+    setAgentStatus('GENERATING QUESTIONS WITH qwen3.5:4b...');
+    const abort = new AbortController();
+    abortRef.current = abort;
     setChoiceSeed((s) => s + 1);
-    setGenProgress(100);
-    setGenerating(false);
-    setAgentStatus(null);
-    if (manual) flash('GENERATE COMPLETE — OFFLINE BANKS RE-ROLLED ✓');
-    return;
+    try {
+      // Only the checked section slice — subject/track/sectionId discipline keeps
+      // qwen3.5:4b compact and fast.
+      const checkedSectionRefs = selectedSections.filter((ref) => checkedSections.has(ref.section.id));
+      const rows = buildGenerateRows;
+      const result = await generateScienceAssessment({
+        subject: course?.subject || subject,
+        track,
+        bookTitle: displayTitle,
+        checkedSections: checkedSectionRefs,
+        rows,
+        tierMix,
+        mcqChoices,
+        onStatus: setAgentStatus,
+        onProgress: setGenProgress,
+        signal: abort.signal
+      });
+      setAgentItems(result.itemsBySection || {});
+      if (result.error) {
+        setAgentStatus(`AGENT ERROR: ${result.error}`);
+        setSourceStatus(`SOURCE: ERROR — ${result.reason || ''}`);
+      } else {
+        const total = Object.values(result.itemsBySection || {}).flat().length;
+        setSourceStatus(result.source === 'llm' ? 'SOURCE: LLM (qwen3.5:4b)' : `SOURCE: OFFLINE BANKS — ${result.reason || ''}`);
+        if (manual) flash(`GENERATE COMPLETE — ${result.source.toUpperCase()} · ${total} ITEMS ✓`);
+      }
+    } catch (e) {
+      setAgentStatus(`AGENT ERROR: ${String(e?.message || e)}`);
+      setSourceStatus('SOURCE: ERROR');
+    } finally {
+      setGenerating(false);
+      abortRef.current = null;
+    }
   }
   const generate = () => runGenerate(true);
 
@@ -2628,9 +2685,41 @@ export default function ScienceAssessmentStudio({
     });
     setChoiceSeed((s) => s + 1);
     setSavedItem(null);
-    // Re-roll is a no-op stub until scienceAssessmentAgent is wired.
-    try { await Promise.resolve(); } catch { /* keep deterministic reroll */ }
-    flash('QUESTION RE-ROLLED ✓');
+    try {
+      const row = sectionsById[sectionId];
+      const type = sectionIdOnly(sectionId);
+      const config = rowConfigById[sectionId] || {};
+      const ref = selectedSections.find((r) => r.section.id === sectionId) || selectedSections[0] || safeSections[0];
+      const section = ref ? ref.section : {};
+      const text = [section.text, ...(section.overview || []), ...(section.keyFacts || [])].filter(Boolean).join(' ');
+      const figureIds = Array.isArray(section.figureIds) ? section.figureIds : [];
+      let partCount = 1;
+      if (type === 'diagram_id') partCount = config.diagramParts ?? 6;
+      else if (config.bioCount != null) partCount = config.bioCount;
+      const item = await regenerateSingleScienceQuestion({
+        rowId: sectionId,
+        type,
+        unitLabel: section.title || section.id,
+        text,
+        tier: 'standard',
+        mcqChoices: getRowMcqChoices(sectionId),
+        variant: config.bioVariant || '',
+        partCount,
+        helperToggle: config.bioHelper !== undefined ? config.bioHelper : true,
+        figureIds
+      });
+      if (item) {
+        setAgentItems((prev) => {
+          const src = Array.isArray(prev[sectionId]) ? [...prev[sectionId]] : [];
+          if (index < src.length) src[index] = item;
+          else src.push(item);
+          return { ...prev, [sectionId]: src };
+        });
+      }
+      flash('QUESTION RE-ROLLED ✓');
+    } catch (e) {
+      flash('RE-ROLL FAILED', 'bad');
+    }
   };
 
   const deleteItem = (sectionId) => {

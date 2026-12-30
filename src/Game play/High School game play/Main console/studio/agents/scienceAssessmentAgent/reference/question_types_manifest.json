@@ -1,0 +1,1149 @@
+{
+  "types": [
+    {
+      "id": "mcq",
+      "label": "MCQ (MULTIPLE CHOICE)",
+      "title": "MULTIPLE CHOICE",
+      "cap": 50,
+      "defaultCount": 5,
+      "defaultPts": 2,
+      "schemaFields": [
+        "prompt",
+        "options[{text, correct}]",
+        "answer (letter)",
+        "rationale (Teacher Key)"
+      ]
+    },
+    {
+      "id": "true_false",
+      "label": "TRUE / FALSE",
+      "title": "TRUE / FALSE",
+      "cap": 20,
+      "defaultCount": 5,
+      "defaultPts": 1,
+      "schemaFields": [
+        "prompt (statement)",
+        "answer (TRUE/FALSE)",
+        "justification (Teacher Key)"
+      ]
+    },
+    {
+      "id": "matching",
+      "label": "MATCHING",
+      "title": "MATCHING",
+      "cap": 20,
+      "defaultCount": 5,
+      "defaultPts": 2,
+      "schemaFields": [
+        "prompt (term)",
+        "term",
+        "definition",
+        "answer"
+      ]
+    },
+    {
+      "id": "fill_in_blank",
+      "label": "FILL-IN-THE-BLANK",
+      "title": "FILL-IN-THE-BLANK",
+      "cap": 20,
+      "defaultCount": 5,
+      "defaultPts": 2,
+      "schemaFields": [
+        "prompt (sentence w/ blank)",
+        "answer",
+        "term"
+      ]
+    },
+    {
+      "id": "calculation",
+      "label": "CALCULATION",
+      "title": "CALCULATION",
+      "cap": 20,
+      "defaultCount": 3,
+      "defaultPts": 3,
+      "schemaFields": [
+        "prompt",
+        "answer (numeric w/ units)",
+        "rationale"
+      ]
+    },
+    {
+      "id": "diagram_id",
+      "label": "DIAGRAM IDENTIFICATION",
+      "title": "DIAGRAM IDENTIFICATION",
+      "cap": 20,
+      "defaultCount": 3,
+      "defaultPts": 3,
+      "schemaFields": [
+        "prompt",
+        "figureId",
+        "answer"
+      ]
+    },
+    {
+      "id": "short_answer",
+      "label": "SHORT ANSWER",
+      "title": "SHORT ANSWER",
+      "cap": 20,
+      "defaultCount": 3,
+      "defaultPts": 5,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "keyPoints[]"
+      ]
+    },
+    {
+      "id": "frq",
+      "label": "FREE RESPONSE (FRQ)",
+      "title": "FREE RESPONSE",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 10,
+      "schemaFields": [
+        "prompt",
+        "parts",
+        "answer",
+        "keyPoints[]"
+      ]
+    },
+    {
+      "id": "lab_analysis",
+      "label": "LAB ANALYSIS",
+      "title": "LAB ANALYSIS",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 10,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "focus[]"
+      ]
+    },
+    {
+      "id": "bio_punnett",
+      "label": "PUNNETT GRID",
+      "title": "PUNNETT GRID",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "cross",
+        "gametes1",
+        "gametes2",
+        "gridSize"
+      ]
+    },
+    {
+      "id": "bio_pedigree",
+      "label": "PEDIGREE ANALYZER",
+      "title": "PEDIGREE ANALYZER",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "generations"
+      ]
+    },
+    {
+      "id": "bio_dna_pipeline",
+      "label": "DNA → mRNA → PROTEIN",
+      "title": "DNA → mRNA → PROTEIN",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "codons",
+        "dna",
+        "mrna",
+        "aminoAcids"
+      ]
+    },
+    {
+      "id": "bio_process_order",
+      "label": "PROCESS ORDERING",
+      "title": "PROCESS ORDERING",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "process",
+        "processLabel",
+        "steps",
+        "ordered",
+        "wordBank"
+      ]
+    },
+    {
+      "id": "bio_cladogram",
+      "label": "CLADOGRAM BUILDER",
+      "title": "CLADOGRAM BUILDER",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "taxa",
+        "taxaCount",
+        "traits",
+        "showMatrix"
+      ]
+    },
+    {
+      "id": "bio_food_web",
+      "label": "FOOD WEB / ARROWS",
+      "title": "FOOD WEB / ARROWS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "nodes",
+        "nodeCount"
+      ]
+    },
+    {
+      "id": "bio_graph_error",
+      "label": "GRAPH & ERROR BARS",
+      "title": "GRAPH & ERROR BARS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "groups",
+        "data",
+        "overlap"
+      ]
+    },
+    {
+      "id": "bio_cer",
+      "label": "CER RESPONSE",
+      "title": "CER RESPONSE",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "lines"
+      ]
+    },
+    {
+      "id": "chem_bohr_orbital",
+      "label": "BOHR / ORBITAL DIAGRAM",
+      "title": "BOHR / ORBITAL DIAGRAM",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "element",
+        "atomicNumber"
+      ]
+    },
+    {
+      "id": "chem_lewis_vsepr",
+      "label": "LEWIS DOT & VSEPR",
+      "title": "LEWIS DOT & VSEPR",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "molecule",
+        "shape"
+      ]
+    },
+    {
+      "id": "chem_nomenclature",
+      "label": "NOMENCLATURE (NAME ↔ FORMULA)",
+      "title": "NOMENCLATURE (NAME ↔ FORMULA)",
+      "cap": 12,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "name",
+        "formula"
+      ]
+    },
+    {
+      "id": "chem_equation_balance",
+      "label": "EQUATION BALANCER",
+      "title": "EQUATION BALANCER",
+      "cap": 12,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "equation",
+        "balanced"
+      ]
+    },
+    {
+      "id": "chem_stoich_bridge",
+      "label": "STOICHIOMETRY / UNIT BRIDGE",
+      "title": "STOICHIOMETRY / UNIT BRIDGE",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "steps"
+      ]
+    },
+    {
+      "id": "chem_particulate",
+      "label": "PARTICULATE BEAKER DRAWING",
+      "title": "PARTICULATE BEAKER DRAWING",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "scenario"
+      ]
+    },
+    {
+      "id": "chem_curve_graph",
+      "label": "CURVES & GRAPHS",
+      "title": "CURVES & GRAPHS",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "curveType"
+      ]
+    },
+    {
+      "id": "chem_ice_table",
+      "label": "ICE TABLE / EQUILIBRIUM",
+      "title": "ICE TABLE / EQUILIBRIUM",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "iceTable"
+      ]
+    },
+    {
+      "id": "chem_redox_cell",
+      "label": "REDOX / GALVANIC CELL",
+      "title": "REDOX / GALVANIC CELL",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "cellParts"
+      ]
+    },
+    {
+      "id": "chem_nuclear_decay",
+      "label": "NUCLEAR DECAY & HALF-LIFE",
+      "title": "NUCLEAR DECAY & HALF-LIFE",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "decayEquation"
+      ]
+    },
+    {
+      "id": "chem_cer",
+      "label": "CER & ERROR ANALYSIS",
+      "title": "CER & ERROR ANALYSIS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "lines"
+      ]
+    },
+    {
+      "id": "phys_motion_graph",
+      "label": "MOTION GRAPH SKETCHING",
+      "title": "MOTION GRAPH SKETCHING",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "segments"
+      ]
+    },
+    {
+      "id": "phys_vector_canvas",
+      "label": "VECTOR / COMPONENT CANVAS",
+      "title": "VECTOR / COMPONENT CANVAS",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "vectors"
+      ]
+    },
+    {
+      "id": "phys_fbd",
+      "label": "FREE-BODY DIAGRAM (FBD)",
+      "title": "FREE-BODY DIAGRAM (FBD)",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "forces"
+      ]
+    },
+    {
+      "id": "phys_energy_bar",
+      "label": "ENERGY BAR CHART (LOL)",
+      "title": "ENERGY BAR CHART (LOL)",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "snapshots"
+      ]
+    },
+    {
+      "id": "phys_momentum_vec",
+      "label": "MOMENTUM / COLLISION DIAGRAM",
+      "title": "MOMENTUM / COLLISION DIAGRAM",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "objects"
+      ]
+    },
+    {
+      "id": "phys_torque_rigid",
+      "label": "EXTENDED FBD / TORQUE & ROTATION",
+      "title": "EXTENDED FBD / TORQUE & ROTATION",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "forces"
+      ]
+    },
+    {
+      "id": "phys_wave_sketch",
+      "label": "WAVE / STANDING WAVE SKETCH",
+      "title": "WAVE / STANDING WAVE SKETCH",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "harmonics"
+      ]
+    },
+    {
+      "id": "phys_pv_diagram",
+      "label": "PV DIAGRAM / THERMO CURVES",
+      "title": "PV DIAGRAM / THERMO CURVES",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "processes"
+      ]
+    },
+    {
+      "id": "phys_field_diagram",
+      "label": "ELECTRIC / MAGNETIC FIELDS",
+      "title": "ELECTRIC / MAGNETIC FIELDS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "charges"
+      ]
+    },
+    {
+      "id": "phys_circuit",
+      "label": "CIRCUIT DIAGRAM BUILDER",
+      "title": "CIRCUIT DIAGRAM BUILDER",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "resistors"
+      ]
+    },
+    {
+      "id": "phys_ray_diagram",
+      "label": "OPTICS RAY DIAGRAM",
+      "title": "OPTICS RAY DIAGRAM",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "rays"
+      ]
+    },
+    {
+      "id": "phys_modern_energy",
+      "label": "ATOMIC ENERGY-LEVEL TRANSITIONS",
+      "title": "ATOMIC ENERGY-LEVEL TRANSITIONS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "energyLevels"
+      ]
+    },
+    {
+      "id": "phys_cer",
+      "label": "CER & ERROR ANALYSIS",
+      "title": "CER & ERROR ANALYSIS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "lines"
+      ]
+    }
+  ],
+  "base": [
+    {
+      "id": "mcq",
+      "label": "MCQ (MULTIPLE CHOICE)",
+      "title": "MULTIPLE CHOICE",
+      "cap": 50,
+      "defaultCount": 5,
+      "defaultPts": 2,
+      "schemaFields": [
+        "prompt",
+        "options[{text, correct}]",
+        "answer (letter)",
+        "rationale (Teacher Key)"
+      ]
+    },
+    {
+      "id": "true_false",
+      "label": "TRUE / FALSE",
+      "title": "TRUE / FALSE",
+      "cap": 20,
+      "defaultCount": 5,
+      "defaultPts": 1,
+      "schemaFields": [
+        "prompt (statement)",
+        "answer (TRUE/FALSE)",
+        "justification (Teacher Key)"
+      ]
+    },
+    {
+      "id": "matching",
+      "label": "MATCHING",
+      "title": "MATCHING",
+      "cap": 20,
+      "defaultCount": 5,
+      "defaultPts": 2,
+      "schemaFields": [
+        "prompt (term)",
+        "term",
+        "definition",
+        "answer"
+      ]
+    },
+    {
+      "id": "fill_in_blank",
+      "label": "FILL-IN-THE-BLANK",
+      "title": "FILL-IN-THE-BLANK",
+      "cap": 20,
+      "defaultCount": 5,
+      "defaultPts": 2,
+      "schemaFields": [
+        "prompt (sentence w/ blank)",
+        "answer",
+        "term"
+      ]
+    },
+    {
+      "id": "calculation",
+      "label": "CALCULATION",
+      "title": "CALCULATION",
+      "cap": 20,
+      "defaultCount": 3,
+      "defaultPts": 3,
+      "schemaFields": [
+        "prompt",
+        "answer (numeric w/ units)",
+        "rationale"
+      ]
+    },
+    {
+      "id": "diagram_id",
+      "label": "DIAGRAM IDENTIFICATION",
+      "title": "DIAGRAM IDENTIFICATION",
+      "cap": 20,
+      "defaultCount": 3,
+      "defaultPts": 3,
+      "schemaFields": [
+        "prompt",
+        "figureId",
+        "answer"
+      ]
+    },
+    {
+      "id": "short_answer",
+      "label": "SHORT ANSWER",
+      "title": "SHORT ANSWER",
+      "cap": 20,
+      "defaultCount": 3,
+      "defaultPts": 5,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "keyPoints[]"
+      ]
+    },
+    {
+      "id": "frq",
+      "label": "FREE RESPONSE (FRQ)",
+      "title": "FREE RESPONSE",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 10,
+      "schemaFields": [
+        "prompt",
+        "parts",
+        "answer",
+        "keyPoints[]"
+      ]
+    },
+    {
+      "id": "lab_analysis",
+      "label": "LAB ANALYSIS",
+      "title": "LAB ANALYSIS",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 10,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "focus[]"
+      ]
+    }
+  ],
+  "biology": [
+    {
+      "id": "bio_punnett",
+      "label": "PUNNETT GRID",
+      "title": "PUNNETT GRID",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "cross",
+        "gametes1",
+        "gametes2",
+        "gridSize"
+      ]
+    },
+    {
+      "id": "bio_pedigree",
+      "label": "PEDIGREE ANALYZER",
+      "title": "PEDIGREE ANALYZER",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "generations"
+      ]
+    },
+    {
+      "id": "bio_dna_pipeline",
+      "label": "DNA → mRNA → PROTEIN",
+      "title": "DNA → mRNA → PROTEIN",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "codons",
+        "dna",
+        "mrna",
+        "aminoAcids"
+      ]
+    },
+    {
+      "id": "bio_process_order",
+      "label": "PROCESS ORDERING",
+      "title": "PROCESS ORDERING",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "process",
+        "processLabel",
+        "steps",
+        "ordered",
+        "wordBank"
+      ]
+    },
+    {
+      "id": "bio_cladogram",
+      "label": "CLADOGRAM BUILDER",
+      "title": "CLADOGRAM BUILDER",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "taxa",
+        "taxaCount",
+        "traits",
+        "showMatrix"
+      ]
+    },
+    {
+      "id": "bio_food_web",
+      "label": "FOOD WEB / ARROWS",
+      "title": "FOOD WEB / ARROWS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "nodes",
+        "nodeCount"
+      ]
+    },
+    {
+      "id": "bio_graph_error",
+      "label": "GRAPH & ERROR BARS",
+      "title": "GRAPH & ERROR BARS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "groups",
+        "data",
+        "overlap"
+      ]
+    },
+    {
+      "id": "bio_cer",
+      "label": "CER RESPONSE",
+      "title": "CER RESPONSE",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "lines"
+      ]
+    }
+  ],
+  "chemistry": [
+    {
+      "id": "chem_bohr_orbital",
+      "label": "BOHR / ORBITAL DIAGRAM",
+      "title": "BOHR / ORBITAL DIAGRAM",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "element",
+        "atomicNumber"
+      ]
+    },
+    {
+      "id": "chem_lewis_vsepr",
+      "label": "LEWIS DOT & VSEPR",
+      "title": "LEWIS DOT & VSEPR",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "molecule",
+        "shape"
+      ]
+    },
+    {
+      "id": "chem_nomenclature",
+      "label": "NOMENCLATURE (NAME ↔ FORMULA)",
+      "title": "NOMENCLATURE (NAME ↔ FORMULA)",
+      "cap": 12,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "name",
+        "formula"
+      ]
+    },
+    {
+      "id": "chem_equation_balance",
+      "label": "EQUATION BALANCER",
+      "title": "EQUATION BALANCER",
+      "cap": 12,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "equation",
+        "balanced"
+      ]
+    },
+    {
+      "id": "chem_stoich_bridge",
+      "label": "STOICHIOMETRY / UNIT BRIDGE",
+      "title": "STOICHIOMETRY / UNIT BRIDGE",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "steps"
+      ]
+    },
+    {
+      "id": "chem_particulate",
+      "label": "PARTICULATE BEAKER DRAWING",
+      "title": "PARTICULATE BEAKER DRAWING",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "scenario"
+      ]
+    },
+    {
+      "id": "chem_curve_graph",
+      "label": "CURVES & GRAPHS",
+      "title": "CURVES & GRAPHS",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "curveType"
+      ]
+    },
+    {
+      "id": "chem_ice_table",
+      "label": "ICE TABLE / EQUILIBRIUM",
+      "title": "ICE TABLE / EQUILIBRIUM",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "iceTable"
+      ]
+    },
+    {
+      "id": "chem_redox_cell",
+      "label": "REDOX / GALVANIC CELL",
+      "title": "REDOX / GALVANIC CELL",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "cellParts"
+      ]
+    },
+    {
+      "id": "chem_nuclear_decay",
+      "label": "NUCLEAR DECAY & HALF-LIFE",
+      "title": "NUCLEAR DECAY & HALF-LIFE",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "decayEquation"
+      ]
+    },
+    {
+      "id": "chem_cer",
+      "label": "CER & ERROR ANALYSIS",
+      "title": "CER & ERROR ANALYSIS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "lines"
+      ]
+    }
+  ],
+  "physics": [
+    {
+      "id": "phys_motion_graph",
+      "label": "MOTION GRAPH SKETCHING",
+      "title": "MOTION GRAPH SKETCHING",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "segments"
+      ]
+    },
+    {
+      "id": "phys_vector_canvas",
+      "label": "VECTOR / COMPONENT CANVAS",
+      "title": "VECTOR / COMPONENT CANVAS",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "vectors"
+      ]
+    },
+    {
+      "id": "phys_fbd",
+      "label": "FREE-BODY DIAGRAM (FBD)",
+      "title": "FREE-BODY DIAGRAM (FBD)",
+      "cap": 10,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "forces"
+      ]
+    },
+    {
+      "id": "phys_energy_bar",
+      "label": "ENERGY BAR CHART (LOL)",
+      "title": "ENERGY BAR CHART (LOL)",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "snapshots"
+      ]
+    },
+    {
+      "id": "phys_momentum_vec",
+      "label": "MOMENTUM / COLLISION DIAGRAM",
+      "title": "MOMENTUM / COLLISION DIAGRAM",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "objects"
+      ]
+    },
+    {
+      "id": "phys_torque_rigid",
+      "label": "EXTENDED FBD / TORQUE & ROTATION",
+      "title": "EXTENDED FBD / TORQUE & ROTATION",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "forces"
+      ]
+    },
+    {
+      "id": "phys_wave_sketch",
+      "label": "WAVE / STANDING WAVE SKETCH",
+      "title": "WAVE / STANDING WAVE SKETCH",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "harmonics"
+      ]
+    },
+    {
+      "id": "phys_pv_diagram",
+      "label": "PV DIAGRAM / THERMO CURVES",
+      "title": "PV DIAGRAM / THERMO CURVES",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "processes"
+      ]
+    },
+    {
+      "id": "phys_field_diagram",
+      "label": "ELECTRIC / MAGNETIC FIELDS",
+      "title": "ELECTRIC / MAGNETIC FIELDS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "charges"
+      ]
+    },
+    {
+      "id": "phys_circuit",
+      "label": "CIRCUIT DIAGRAM BUILDER",
+      "title": "CIRCUIT DIAGRAM BUILDER",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "resistors"
+      ]
+    },
+    {
+      "id": "phys_ray_diagram",
+      "label": "OPTICS RAY DIAGRAM",
+      "title": "OPTICS RAY DIAGRAM",
+      "cap": 8,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "rays"
+      ]
+    },
+    {
+      "id": "phys_modern_energy",
+      "label": "ATOMIC ENERGY-LEVEL TRANSITIONS",
+      "title": "ATOMIC ENERGY-LEVEL TRANSITIONS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "energyLevels"
+      ]
+    },
+    {
+      "id": "phys_cer",
+      "label": "CER & ERROR ANALYSIS",
+      "title": "CER & ERROR ANALYSIS",
+      "cap": 6,
+      "defaultCount": 1,
+      "defaultPts": 4,
+      "schemaFields": [
+        "prompt",
+        "answer",
+        "variant",
+        "lines"
+      ]
+    }
+  ],
+  "counts": {
+    "base": 9,
+    "biology": 8,
+    "chemistry": 11,
+    "physics": 13,
+    "total": 41
+  }
+}
