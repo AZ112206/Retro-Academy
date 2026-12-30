@@ -1,0 +1,213 @@
+=== BIOLOGY [STANDARD] ===
+  Unit 1 (unit-1): Unit 1: The Nature of Life & Biomolecules
+    Ch 1 (ch-1): Science of Biology, Microscopes & Lab Safety
+      Sec 1.1 (sec-1-1): Characteristics of Life & the Scientific Method | F:0 V:14
+      Sec 1.2 (sec-1-2): Compound Microscopes & Magnification | F:1 V:10
+    Ch 2 (ch-2): Water, Carbon & the 4 Biomolecules
+      Sec 2.1 (sec-2-1): Properties of Water & the pH Scale | F:2 V:12
+      Sec 2.2 (sec-2-2): The 4 Biomolecules (Carbs, Lipids, Proteins, Nucleic Acids) | F:0 V:17
+  Unit 2 (unit-2): Unit 2: Cell Structure & Transport
+    Ch 3 (ch-3): Prokaryotes, Eukaryotes & Organelles
+      Sec 3.1 (sec-3-1): Prokaryotic vs. Eukaryotic Cells | F:0 V:13
+      Sec 3.2 (sec-3-2): Plant vs. Animal Cell Organelles | F:0 V:11
+    Ch 4 (ch-4): Cell Membrane, Diffusion & Osmosis
+      Sec 4.1 (sec-4-1): Fluid Mosaic Cell Membrane | F:0 V:10
+      Sec 4.2 (sec-4-2): Passive Transport, Osmosis & Active Transport | F:1 V:13
+  Unit 3 (unit-3): Unit 3: Cellular Energy (Photosynthesis & Respiration)
+    Ch 5 (ch-5): ATP, Enzymes & Photosynthesis
+      Sec 5.1 (sec-5-1): ATP Energy Cycle & Enzymes | F:1 V:10
+      Sec 5.2 (sec-5-2): Chloroplasts & Photosynthesis | F:1 V:10
+    Ch 6 (ch-6): Cellular Respiration & Fermentation
+      Sec 6.1 (sec-6-1): Mitochondria & Aerobic Cellular Respiration | F:1 V:10
+      Sec 6.2 (sec-6-2): Anaerobic Respiration & Fermentation | F:1 V:9
+  Unit 4 (unit-4): Unit 4: Cell Growth, Mitosis & Meiosis
+    Ch 7 (ch-7): The Cell Cycle & Mitosis
+      Sec 7.1 (sec-7-1): Cell Size Limits & Interphase (G1, S, G2) | F:1 V:11
+      Sec 7.2 (sec-7-2): Mitosis (PMAT) & Cytokinesis | F:0 V:13
+    Ch 8 (ch-8): Meiosis & Sexual Reproduction
+      Sec 8.1 (sec-8-1): Diploid vs. Haploid & Meiosis I/II | F:1 V:12
+      Sec 8.2 (sec-8-2): Crossing-Over & Genetic Variation | F:0 V:8
+  Unit 5 (unit-5): Unit 5: Genetics, DNA & Protein Synthesis
+    Ch 9 (ch-9): Mendelian Genetics & Punnett Squares
+      Sec 9.1 (sec-9-1): Mendel’s Laws, Alleles & Monohybrid Punnett Squares | F:2 V:13
+      Sec 9.2 (sec-9-2): Non-Mendelian Genetics & Pedigrees | F:0 V:10
+    Ch 10 (ch-10): DNA Structure, Replication & Protein Synthesis
+      Sec 10.1 (sec-10-1): DNA Structure & Semi-Conservative Replication | F:1 V:14
+      Sec 10.2 (sec-10-2): Transcription, Translation & Mutations | F:1 V:14
+  Unit 6 (unit-6): Unit 6: Evolution & Classification
+    Ch 11 (ch-11): Natural Selection & Evidence for Evolution
+      Sec 11.1 (sec-11-1): Darwin & Natural Selection | F:0 V:10
+      Sec 11.2 (sec-11-2): Evidence for Evolution | F:0 V:9
+    Ch 12 (ch-12): Classification, Taxonomy & Cladograms
+      Sec 12.1 (sec-12-1): Linnaean Taxonomy & the 3 Domains | F:0 V:14
+      Sec 12.2 (sec-12-2): Phylogeny & Reading Cladograms | F:0 V:9
+  Unit 7 (unit-7): Unit 7: Ecology & Human Impact
+    Ch 13 (ch-13): Ecosystems, Food Webs & Energy Pyramids
+      Sec 13.1 (sec-13-1): Biotic/Abiotic Factors, Food Chains & Food Webs | F:0 V:15
+      Sec 13.2 (sec-13-2): Energy Pyramids & the 10% Rule | F:1 V:11
+    Ch 14 (ch-14): Populations, Nutrient Cycles & Human Impact
+      Sec 14.1 (sec-14-1): Population Growth, Carrying Capacity & Limiting Factors | F:1 V:11
+      Sec 14.2 (sec-14-2): Biogeochemical Cycles & Human Impact | F:0 V:13
+  Unit 8 (unit-8): Unit 8: Human Body Systems & Homeostasis
+    Ch 15 (ch-15): Nervous, Circulatory & Respiratory Systems
+      Sec 15.1 (sec-15-1): The Nervous System & Feedback Loops | F:0 V:12
+      Sec 15.2 (sec-15-2): Circulatory & Respiratory Systems | F:0 V:13
+    Ch 16 (ch-16): Digestive, Endocrine & Immune Systems
+      Sec 16.1 (sec-16-1): Digestive & Endocrine Systems | F:0 V:13
+      Sec 16.2 (sec-16-2): The Immune System & Disease | F:0 V:12
+=== BIOLOGY [HONORS] ===
+  Unit 1 (unit-1): Unit 1: Biochemistry, Water & Enzyme Kinetics
+    Ch 1 (ch-1): Experimental Design, Microscopy & Water Chemistry
+      Sec 1.1 (sec-1-1): Experimental Design, CER & Standard Error | F:3 V:14
+      Sec 1.2 (sec-1-2): Water Chemistry, Buffers & Macromolecule Synthesis | F:2 V:13
+    Ch 2 (ch-2): Macromolecule Structure & Enzyme Kinetics
+      Sec 2.1 (sec-2-1): Carbohydrates, Lipids, Proteins & Nucleic Acids | F:2 V:14
+      Sec 2.2 (sec-2-2): Enzymes, Allosteric Regulation & Inhibition | F:2 V:13
+  Unit 2 (unit-2): Unit 2: Cell Structure, Specialization & Membrane Transport
+    Ch 3 (ch-3): Eukaryotic Organelles & Endosymbiotic Theory
+      Sec 3.1 (sec-3-1): Endomembrane System & Cytoskeleton | F:2 V:17
+      Sec 3.2 (sec-3-2): Mitochondria, Chloroplasts & Endosymbiotic Theory | F:1 V:12
+    Ch 4 (ch-4): Membrane Transport, Osmoregulation & Water Potential
+      Sec 4.1 (sec-4-1): Fluid Mosaic Membrane & Cell Signaling (Intro) | F:2 V:13
+      Sec 4.2 (sec-4-2): Osmosis, Water Potential (Ψ) & Active Transport | F:2 V:14
+  Unit 3 (unit-3): Unit 3: Cellular Energy & Metabolic Pathways
+    Ch 5 (ch-5): Photosynthesis (Light Reactions & Calvin Cycle)
+      Sec 5.1 (sec-5-1): Pigments, Photosystems & Light-Dependent Reactions | F:1 V:14
+      Sec 5.2 (sec-5-2): The Calvin Cycle & C3/C4/CAM Adaptations | F:2 V:13
+    Ch 6 (ch-6): Cellular Respiration & Fermentation
+      Sec 6.1 (sec-6-1): Glycolysis, Pyruvate Oxidation & Krebs Cycle | F:2 V:14
+      Sec 6.2 (sec-6-2): Electron Transport Chain, Chemiosmosis & Fermentation | F:2 V:12
+  Unit 4 (unit-4): Unit 4: Cell Cycle, Regulation & Meiosis
+    Ch 7 (ch-7): Cell Cycle Control & Cancer Genetics
+      Sec 7.1 (sec-7-1): Interphase, Mitosis (PMAT) & Cytokinesis | F:2 V:17
+      Sec 7.2 (sec-7-2): Cyclins, CDKs, Checkpoints & Cancer | F:2 V:14
+    Ch 8 (ch-8): Meiosis, Genetic Variation & Chromosomal Disorders
+      Sec 8.1 (sec-8-1): Meiosis I & II vs. Mitosis | F:2 V:13
+      Sec 8.2 (sec-8-2): Nondisjunction, Karyotypes & Chromosomal Mutations | F:2 V:12
+  Unit 5 (unit-5): Unit 5: Classical & Molecular Genetics
+    Ch 9 (ch-9): Mendelian, Non-Mendelian & Chi-Square Genetics
+      Sec 9.1 (sec-9-1): Dihybrid Crosses, Probability Rules & Chi-Square Intro | F:2 V:15
+      Sec 9.2 (sec-9-2): Epistasis, Gene Linkage, Pedigrees & Sex-Linked Traits | F:2 V:14
+    Ch 10 (ch-10): DNA Structure & Replication Machinery
+      Sec 10.1 (sec-10-1): Historical DNA Experiments & Double-Helix Chemistry | F:2 V:13
+      Sec 10.2 (sec-10-2): Enzymes of Semi-Conservative DNA Replication | F:2 V:15
+  Unit 6 (unit-6): Unit 6: Gene Expression & Biotechnology
+    Ch 11 (ch-11): Transcription, RNA Processing & Translation
+      Sec 11.1 (sec-11-1): Transcription & Eukaryotic RNA Processing | F:1 V:15
+      Sec 11.2 (sec-11-2): Translation, Codon Charts & Mutation Effects | F:1 V:16
+    Ch 12 (ch-12): Gene Regulation, Epigenetics & Biotechnology
+      Sec 12.1 (sec-12-1): Prokaryotic Operons (lac & trp) & Eukaryotic Epigenetics | F:0 V:15
+      Sec 12.2 (sec-12-2): PCR, Gel Electrophoresis, Recombinant DNA & CRISPR | F:1 V:13
+  Unit 7 (unit-7): Unit 7: Evolution & Population Genetics
+    Ch 13 (ch-13): Natural Selection & Hardy-Weinberg Equilibrium
+      Sec 13.1 (sec-13-1): Mechanisms of Evolution & Natural Selection Modes | F:0 V:12
+      Sec 13.2 (sec-13-2): Hardy-Weinberg Equilibrium & Allele Frequency Math | F:2 V:11
+    Ch 14 (ch-14): Evidence for Evolution & Speciation
+      Sec 14.1 (sec-14-1): Comparative Anatomy, Molecular Clocks & Biogeography | F:0 V:11
+      Sec 14.2 (sec-14-2): Reproductive Isolation & Speciation | F:0 V:12
+  Unit 8 (unit-8): Unit 8: Taxonomy, Phylogeny & Microorganisms
+    Ch 15 (ch-15): Cladistics & Phylogenetic Trees
+      Sec 15.1 (sec-15-1): 3 Domains, 6 Kingdoms & Cladogram Construction | F:0 V:15
+      Sec 15.2 (sec-15-2): Reading Branch Lengths & Molecular Phylogeny | F:0 V:11
+    Ch 16 (ch-16): Viruses, Bacteria & Prokaryotic Diversity
+      Sec 16.1 (sec-16-1): Viral Structure & Lytic vs. Lysogenic Cycles | F:0 V:12
+      Sec 16.2 (sec-16-2): Bacterial Genetics & Antibiotic Resistance | F:0 V:12
+  Unit 9 (unit-9): Unit 9: Ecology & Population Dynamics
+    Ch 17 (ch-17): Community Ecology & Energy Flow
+      Sec 17.1 (sec-17-1): Interspecific Interactions, Niches & Succession | F:0 V:13
+      Sec 17.2 (sec-17-2): Primary Productivity, Trophic Pyramids & Biodiversity | F:3 V:10
+    Ch 18 (ch-18): Population Ecology, Cycles & Conservation
+      Sec 18.1 (sec-18-1): Population Growth Models & Survivorship Curves | F:3 V:12
+      Sec 18.2 (sec-18-2): Biogeochemical Cycles & Anthropogenic Impact | F:0 V:12
+  Unit 10 (unit-10): Unit 10: Animal Physiology & Homeostasis
+    Ch 19 (ch-19): Nervous, Circulatory & Respiratory Integration
+      Sec 19.1 (sec-19-1): Neurons, Action Potentials & Synaptic Transmission | F:1 V:14
+      Sec 19.2 (sec-19-2): Cardiac Cycle, Gas Exchange & Bohr Shift | F:1 V:17
+    Ch 20 (ch-20): Endocrine Regulation & Adaptive Immunity
+      Sec 20.1 (sec-20-1): Endocrine Glands & Hormonal Feedback Loops | F:0 V:13
+      Sec 20.2 (sec-20-2): Innate vs. Adaptive Immunity (Humoral & Cell-Mediated) | F:0 V:14
+=== BIOLOGY [ADVANCED] ===
+  Unit 1 (unit-1): Unit 1: Biomolecules, Thermodynamics & Enzyme Kinetics
+    Ch 1 (ch-1): Scientific Inquiry, Biostatistics & Water Chemistry
+      Sec 1.1 (sec-1-1): Experimental Design, Null Hypotheses & Biostatistics | F:3 V:14
+      Sec 1.2 (sec-1-2): Water Chemistry, Carbon Skeletons & Functional Groups | F:2 V:18
+    Ch 2 (ch-2): Macromolecular Architecture & Enzyme Kinetics
+      Sec 2.1 (sec-2-1): Macromolecules, Stereochemistry & Protein Folding | F:2 V:15
+      Sec 2.2 (sec-2-2): Free Energy (ΔG), Coupling & Michaelis-Menten Kinetics | F:2 V:15
+  Unit 2 (unit-2): Unit 2: Cell Structure, Membrane Biophysics & Water Potential
+    Ch 3 (ch-3): Compartmentalization & Eukaryotic Organelles
+      Sec 3.1 (sec-3-1): Endomembrane Trafficking & Cytoskeletal Motors | F:2 V:16
+      Sec 3.2 (sec-3-2): Semiautonomous Organelles & Membrane-to-Volume Scaling | F:4 V:14
+    Ch 4 (ch-4): Membrane Biophysics, Osmoregulation & Water Potential
+      Sec 4.1 (sec-4-1): Membrane Fluidity, Lipid Rafts & Passive/Active Transport | F:2 V:15
+      Sec 4.2 (sec-4-2): Water Potential (Ψ) Quantitative Analysis | F:2 V:12
+  Unit 3 (unit-3): Unit 3: Cell Signaling, Signal Transduction & Feedback
+    Ch 5 (ch-5): Reception & Signal Transduction Cascades
+      Sec 5.1 (sec-5-1): Local vs. Long-Distance Signaling & Receptor Classes | F:1 V:13
+      Sec 5.2 (sec-5-2): Phosphorylation Cascades, Second Messengers & Specificity | F:2 V:14
+    Ch 6 (ch-6): Homeostasis & Cellular Feedback Networks
+      Sec 6.1 (sec-6-1): Negative & Positive Feedback Loops | F:2 V:14
+      Sec 6.2 (sec-6-2): Disruption of Signaling, Toxins & Cancer | F:2 V:12
+  Unit 4 (unit-4): Unit 4: Bioenergetics: Photosynthesis & Cellular Respiration
+    Ch 7 (ch-7): Photosynthesis & Carbon Fixation Pathways
+      Sec 7.1 (sec-7-1): Photosystems, Linear vs. Cyclic Electron Flow | F:2 V:14
+      Sec 7.2 (sec-7-2): Calvin Cycle Stoichiometry & C3/C4/CAM Evolution | F:2 V:14
+    Ch 8 (ch-8): Cellular Respiration & Metabolic Regulation
+      Sec 8.1 (sec-8-1): Glycolysis, Pyruvate Oxidation & Citric Acid Cycle | F:2 V:14
+      Sec 8.2 (sec-8-2): Oxidative Phosphorylation, Uncoupling & Anaerobic Pathways | F:2 V:12
+  Unit 5 (unit-5): Unit 5: Cell Cycle Control, Mitosis & Meiosis Mechanics
+    Ch 9 (ch-9): Cell Division, Spindle Dynamics & Oncology
+      Sec 9.1 (sec-9-1): Mitotic Apparatus & Chromosome Segregation | F:2 V:16
+      Sec 9.2 (sec-9-2): Cyclin-CDK Oscillators, p53 & Oncogenesis | F:2 V:15
+    Ch 10 (ch-10): Meiosis, Recombination & Karyotypic Variation
+      Sec 10.1 (sec-10-1): Meiosis I Reduction & Synaptonemal Complex | F:2 V:12
+      Sec 10.2 (sec-10-2): Nondisjunction, Structural Rearrangements & Ploidy | F:2 V:14
+  Unit 6 (unit-6): Unit 6: Classical, Quantitative & Epigenetic Genetics
+    Ch 11 (ch-11): Quantitative Mendelian Genetics & Chi-Square
+      Sec 11.1 (sec-11-1): Probability Laws, Dihybrid Crosses & Chi-Square Testing | F:2 V:13
+      Sec 11.2 (sec-11-2): Gene Mapping, Linkage & Recombination Frequency | F:2 V:13
+    Ch 12 (ch-12): Non-Nuclear Inheritance, X-Inactivation & Epigenetics
+      Sec 12.1 (sec-12-1): Sex-Linked Inheritance, X-Inactivation & Pedigree Analysis | F:2 V:12
+      Sec 12.2 (sec-12-2): Extranuclear Inheritance & Genomic Imprinting | F:2 V:12
+  Unit 7 (unit-7): Unit 7: Molecular Genetics, Gene Regulation & Biotechnology
+    Ch 13 (ch-13): DNA Replication, Transcription & Translation Mechanics
+      Sec 13.1 (sec-13-1): DNA Replication Enzymes, Telomeres & Proofreading | F:2 V:16
+      Sec 13.2 (sec-13-2): Transcription, RNA Processing & Ribosomal Translation | F:2 V:17
+    Ch 14 (ch-14): Gene Regulation, Viruses & Biotechnology
+      Sec 14.1 (sec-14-1): Operons (lac & trp), Enhancers & ncRNAs | F:2 V:16
+      Sec 14.2 (sec-14-2): Recombinant DNA, PCR, Sequencing & CRISPR-Cas9 | F:2 V:16
+  Unit 8 (unit-8): Unit 8: Evolution, Population Genetics & Speciation
+    Ch 15 (ch-15): Population Genetics & Hardy-Weinberg Analysis
+      Sec 15.1 (sec-15-1): Allele Frequencies, Hardy-Weinberg & Chi-Square | F:2 V:13
+      Sec 15.2 (sec-15-2): Natural Selection Modes, Sexual Selection & Neutral Theory | F:2 V:12
+    Ch 16 (ch-16): Speciation, Hybrid Zones & Macroevolution
+      Sec 16.1 (sec-16-1): Species Concepts, Isolating Barriers & Speciation | F:2 V:17
+      Sec 16.2 (sec-16-2): Evo-Devo, Hox Genes & Mass Extinctions | F:2 V:13
+  Unit 9 (unit-9): Unit 9: Systematics, Phylogeny & Microbiology
+    Ch 17 (ch-17): Cladistics, Maximum Parsimony & Phylogenomics
+      Sec 17.1 (sec-17-1): Cladograms, Synapomorphies & Maximum Parsimony | F:2 V:15
+      Sec 17.2 (sec-17-2): Molecular Phylogeny, Orthologs vs. Paralogs & Three Domains | F:2 V:14
+    Ch 18 (ch-18): Virology & Prokaryotic Genetics
+      Sec 18.1 (sec-18-1): Viral Replication, Retroviruses & Emerging Pathogens | F:2 V:16
+      Sec 18.2 (sec-18-2): Bacterial Operons, Horizontal Transfer & Quorum Sensing | F:2 V:14
+  Unit 10 (unit-10): Unit 10: Plant Form, Function & Transport
+    Ch 19 (ch-19): Plant Tissues, Xylem/Phloem & Water Transport
+      Sec 19.1 (sec-19-1): Plant Tissues, Apical/Lateral Meristems & Growth | F:2 V:16
+      Sec 19.2 (sec-19-2): Cohesion-Tension Theory & Pressure-Flow Hypothesis | F:2 V:15
+    Ch 20 (ch-20): Plant Hormones, Tropisms & Photoperiodism
+      Sec 20.1 (sec-20-1): Auxin, Gibberellin, Cytokinin, ABA & Ethylene | F:2 V:13
+      Sec 20.2 (sec-20-2): Phytochromes, Circadian Rhythms & Photoperiodism | F:2 V:13
+  Unit 11 (unit-11): Unit 11: Comparative Animal Physiology & Neurobiology
+    Ch 21 (ch-21): Neurobiology, Action Potentials & Sensory Systems
+      Sec 21.1 (sec-21-1): Membrane Potentials, Nernst Concept & Action Potentials | F:2 V:15
+      Sec 21.2 (sec-21-2): Gas Exchange, Countercurrent Loops & Circulatory Systems | F:2 V:16
+    Ch 22 (ch-22): Endocrine Axes & Adaptive Immune Mechanics
+      Sec 22.1 (sec-22-1): Hypothalamic-Pituitary Axes & Osmoregulation | F:2 V:12
+      Sec 22.2 (sec-22-2): MHC Classes, V(D)J Diversity & Immunological Memory | F:2 V:15
+  Unit 12 (unit-12): Unit 12: Quantitative Ecology, Conservation & Global Change
+    Ch 23 (ch-23): Quantitative Population & Community Ecology
+      Sec 23.1 (sec-23-1): Population Models, Life Tables & Metapopulations | F:4 V:14
+      Sec 23.2 (sec-23-2): Trophic Cascades, Primary Productivity & Island Biogeography | F:2 V:13
+    Ch 24 (ch-24): Biogeochemistry, Conservation Biology & Global Change
+      Sec 24.1 (sec-24-1): Carbon, Nitrogen & Phosphorus Biogeochemical Cycling | F:2 V:14
+      Sec 24.2 (sec-24-2): Conservation Genetics, Extinction Vortex & Climate Feedbacks | F:2 V:13

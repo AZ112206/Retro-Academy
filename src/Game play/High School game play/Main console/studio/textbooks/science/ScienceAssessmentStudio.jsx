@@ -45,7 +45,12 @@ import {
 // Constants
 // ---------------------------------------------------------------------------
 
-const SECTION_IDS = ['mcq', 'true_false', 'matching', 'fill_in_blank', 'calculation', 'diagram_id', 'short_answer', 'frq', 'lab_analysis'];
+const SECTION_IDS = [
+  'mcq', 'true_false', 'matching', 'fill_in_blank', 'calculation', 'diagram_id',
+  'short_answer', 'frq', 'lab_analysis',
+  'bio_punnett', 'bio_pedigree', 'bio_dna_pipeline', 'bio_process_order',
+  'bio_cladogram', 'bio_food_web', 'bio_graph_error', 'bio_cer'
+];
 
 const SECTION_META = {
   mcq: { label: 'MCQ (MULTIPLE CHOICE)', title: 'MULTIPLE CHOICE', cap: 50 },
@@ -56,8 +61,160 @@ const SECTION_META = {
   diagram_id: { label: 'DIAGRAM IDENTIFICATION', title: 'DIAGRAM IDENTIFICATION', cap: 20 },
   short_answer: { label: 'SHORT ANSWER', title: 'SHORT ANSWER', cap: 20 },
   frq: { label: 'FREE RESPONSE (FRQ)', title: 'FREE RESPONSE', cap: 10 },
-  lab_analysis: { label: 'LAB ANALYSIS', title: 'LAB ANALYSIS', cap: 10 }
+  lab_analysis: { label: 'LAB ANALYSIS', title: 'LAB ANALYSIS', cap: 10 },
+  bio_punnett: { label: 'PUNNETT GRID', title: 'PUNNETT GRID', cap: 10 },
+  bio_pedigree: { label: 'PEDIGREE ANALYZER', title: 'PEDIGREE ANALYZER', cap: 6 },
+  bio_dna_pipeline: { label: 'DNA → mRNA → PROTEIN', title: 'DNA → mRNA → PROTEIN', cap: 10 },
+  bio_process_order: { label: 'PROCESS ORDERING', title: 'PROCESS ORDERING', cap: 10 },
+  bio_cladogram: { label: 'CLADOGRAM BUILDER', title: 'CLADOGRAM BUILDER', cap: 6 },
+  bio_food_web: { label: 'FOOD WEB / ARROWS', title: 'FOOD WEB / ARROWS', cap: 6 },
+  bio_graph_error: { label: 'GRAPH & ERROR BARS', title: 'GRAPH & ERROR BARS', cap: 6 },
+  bio_cer: { label: 'CER RESPONSE', title: 'CER RESPONSE', cap: 6 }
 };
+
+const BIO_EXCLUSIVE_IDS = [
+  'bio_punnett', 'bio_pedigree', 'bio_dna_pipeline', 'bio_process_order',
+  'bio_cladogram', 'bio_food_web', 'bio_graph_error', 'bio_cer'
+];
+
+const BIO_EXCLUSIVE_SECTIONS = {
+  standard: {
+    bio_punnett: ['sec-9-1', 'sec-9-2'],
+    bio_pedigree: ['sec-9-2'],
+    bio_dna_pipeline: ['sec-10-1', 'sec-10-2'],
+    bio_process_order: ['sec-6-1', 'sec-6-2', 'sec-7-1', 'sec-7-2', 'sec-8-1', 'sec-10-2'],
+    bio_cladogram: ['sec-12-2'],
+    bio_food_web: ['sec-13-1', 'sec-13-2'],
+    bio_graph_error: [],
+    bio_cer: ['sec-1-1']
+  },
+  honors: {
+    bio_punnett: ['sec-9-1', 'sec-9-2'],
+    bio_pedigree: ['sec-9-2'],
+    bio_dna_pipeline: ['sec-10-1', 'sec-10-2', 'sec-11-1', 'sec-11-2'],
+    bio_process_order: ['sec-3-1', 'sec-4-1', 'sec-6-1', 'sec-6-2', 'sec-7-1', 'sec-8-1', 'sec-11-1', 'sec-11-2'],
+    bio_cladogram: ['sec-15-1', 'sec-15-2'],
+    bio_food_web: ['sec-17-1', 'sec-17-2'],
+    bio_graph_error: ['sec-1-1', 'sec-18-1'],
+    bio_cer: ['sec-1-1']
+  },
+  advanced: {
+    bio_punnett: ['sec-11-1', 'sec-11-2'],
+    bio_pedigree: ['sec-12-1'],
+    bio_dna_pipeline: ['sec-13-1', 'sec-13-2'],
+    bio_process_order: ['sec-3-1', 'sec-5-1', 'sec-5-2', 'sec-8-1', 'sec-8-2', 'sec-9-1', 'sec-10-1', 'sec-13-2'],
+    bio_cladogram: ['sec-17-1', 'sec-17-2'],
+    bio_food_web: ['sec-23-2'],
+    bio_graph_error: ['sec-1-1', 'sec-23-1'],
+    bio_cer: ['sec-1-1']
+  }
+};
+
+const BIO_VARIANT_OPTIONS = {
+  bio_punnett: [
+    { value: 'monohybrid', label: 'Monohybrid (2×2)' },
+    { value: 'dihybrid', label: 'Dihybrid (4×4)' },
+    { value: 'sex_linked', label: 'Sex-Linked (X-linked)' },
+    { value: 'incomplete', label: 'Incomplete / Codominance' }
+  ],
+  bio_pedigree: [
+    { value: 'random', label: 'Random Mix' },
+    { value: 'autosomal_recessive', label: 'Autosomal Recessive' },
+    { value: 'autosomal_dominant', label: 'Autosomal Dominant' },
+    { value: 'x_linked_recessive', label: 'X-Linked Recessive' }
+  ],
+  bio_dna_pipeline: [
+    { value: 'central_dogma', label: 'DNA → mRNA → Protein' },
+    { value: 'transcription', label: 'DNA → mRNA' },
+    { value: 'replication', label: 'DNA → DNA (Replication)' },
+    { value: 'mutation', label: 'Point / Frameshift Mutation' }
+  ],
+  bio_cladogram: [
+    { value: 'trait_table', label: 'Build from Trait Table' },
+    { value: 'label_nodes', label: 'Label Nodes & Outgroup' },
+    { value: 'parsimony', label: 'Sister Taxa / Parsimony' }
+  ],
+  bio_food_web: [
+    { value: 'arrows', label: 'Food Web Arrows' },
+    { value: 'pyramid', label: 'Energy Pyramid (10% Rule)' },
+    { value: 'feedback', label: 'Feedback Loop' }
+  ],
+  bio_graph_error: [
+    { value: 'bar_sem', label: 'Bar + ±SEM Error Bars' },
+    { value: 'line_scatter', label: 'Line / Scatter Plot' },
+    { value: 'box_whisker', label: 'Box-and-Whisker Overlap' }
+  ],
+  bio_cer: [
+    { value: 'cer', label: 'Claim–Evidence–Reasoning' },
+    { value: 'iv_dv', label: 'IV / DV / Controls' },
+    { value: 'null_error', label: 'Null Hypothesis + Error' }
+  ]
+};
+
+const BIO_PROCESS_OPTIONS = [
+  { value: 'mitosis', label: 'Mitosis (PMAT)', pattern: /mitosis|pmat|interphase|cell cycle/i },
+  { value: 'meiosis', label: 'Meiosis I & II', pattern: /meiosis|crossing[- ]over/i },
+  { value: 'cellular_respiration', label: 'Cellular Respiration', pattern: /cellular respiration|glycolysis|krebs|citric acid|oxidative phosphorylation|electron transport|fermentation/i },
+  { value: 'protein_secretion', label: 'Protein Secretion', pattern: /protein secretion|endomembrane|golgi|exocytosis|secretory|trafficking|transcription|translation/i },
+  { value: 'signal_transduction', label: 'Signal Transduction', pattern: /signal|receptor|transduction|signaling/i },
+  { value: 'nitrogen_cycle', label: 'Nitrogen Cycle', pattern: /nitrogen/i }
+];
+
+const BIO_EXCLUSIVE_META = {
+  bio_punnett: { selectLabel: 'PUNNETT MODE', helper: 'SHOW PARENT GAMETES', helperDefault: true },
+  bio_pedigree: { selectLabel: 'INHERITANCE PATTERN', countLabel: 'GENERATIONS', count: { min: 3, max: 4, default: 3 } },
+  bio_dna_pipeline: { selectLabel: 'PIPELINE MODE', countLabel: 'CODONS', count: { min: 3, max: 6, default: 4 }, helper: 'MINI CODON CHART', helperDefault: true },
+  bio_process_order: { selectLabel: 'PROCESS', countLabel: 'STEPS', count: { min: 4, max: 8, default: 5 }, helper: 'WORD BANK', helperDefault: true },
+  bio_cladogram: { selectLabel: 'CLADOGRAM TASK', countLabel: 'TAXA', count: { min: 4, max: 6, default: 4 }, helper: 'INCLUDE TRAIT MATRIX', helperDefault: true },
+  bio_food_web: { selectLabel: 'FOOD WEB MODE', countLabel: 'NODES / ORGANISMS', count: { min: 4, max: 8, default: 5 } },
+  bio_graph_error: { selectLabel: 'GRAPH TYPE', countLabel: 'GROUPS', count: { min: 3, max: 6, default: 4 }, helper: 'ASK OVERLAP', helperDefault: true },
+  bio_cer: { selectLabel: 'CER TASK', countLabel: 'LINES PER BOX', count: { min: 2, max: 5, default: 3 } }
+};
+
+function isLabOrDataSection(section) {
+  const text = `${section?.title || ''} ${(section?.keyFacts || []).join(' ')}`.toLowerCase();
+  return /\blab\b|laboratory|\bdata\b|experiment|statistic|standard error|biostat|life table|survivorship|inquiry|scientific method|error analysis/.test(text);
+}
+
+function bioProcessOptionsFor(selectedSections) {
+  const texts = (selectedSections || []).map((ref) => {
+    const section = ref.section || {};
+    const vocab = (section.vocab || []).map((entry) => (typeof entry === 'string' ? entry : (entry?.term || entry?.word || '')));
+    return `${section.title || ''} ${(section.keyFacts || []).join(' ')} ${vocab.join(' ')}`.toLowerCase();
+  });
+  const matches = BIO_PROCESS_OPTIONS.filter((option) => texts.some((text) => option.pattern.test(text)));
+  return (matches.length ? matches : BIO_PROCESS_OPTIONS).map(({ value, label }) => ({ value, label }));
+}
+
+function cladogramLayout(taxa) {
+  const labels = taxa && taxa.length ? taxa : ['Taxon 1', 'Taxon 2', 'Taxon 3', 'Taxon 4'];
+  const n = labels.length;
+  const width = 320;
+  const height = Math.max(98, n * 24 + 24);
+  const tipYs = labels.map((_, i) => 22 + (n > 1 ? i * ((height - 44) / (n - 1)) : (height - 44) / 2));
+  const maxDepth = Math.max(1, Math.ceil(Math.log2(n)));
+  const xAt = (depth) => 46 + (depth / maxDepth) * (width - 118);
+  const edges = [];
+  const tips = [];
+  const layout = (lo, hi, depth) => {
+    const x = xAt(depth);
+    const y = (tipYs[lo] + tipYs[hi]) / 2;
+    if (lo === hi) {
+      const tip = { x, y, taxon: labels[lo] };
+      tips.push(tip);
+      return tip;
+    }
+    const mid = Math.floor((lo + hi) / 2);
+    const left = layout(lo, mid, depth + 1);
+    const right = layout(mid + 1, hi, depth + 1);
+    edges.push({ x1: x, y1: y, x2: left.x, y2: left.y });
+    edges.push({ x1: x, y1: y, x2: right.x, y2: right.y });
+    return { x, y };
+  };
+  const root = layout(0, n - 1, 0);
+  edges.push({ x1: 14, y1: root.y, x2: root.x, y2: root.y });
+  return { width, height, edges, tips };
+}
 
 const MAX_ITEMS = 60;
 const MAX_POINTS = 200;
@@ -66,15 +223,21 @@ const EMPTY_FORMAT_ROWS = [];
 
 const DEFAULT_TYPES = {
   mcq: true, true_false: false, matching: false, fill_in_blank: false,
-  calculation: false, diagram_id: false, short_answer: false, frq: false, lab_analysis: false
+  calculation: false, diagram_id: false, short_answer: false, frq: false, lab_analysis: false,
+  bio_punnett: false, bio_pedigree: false, bio_dna_pipeline: false, bio_process_order: false,
+  bio_cladogram: false, bio_food_web: false, bio_graph_error: false, bio_cer: false
 };
 const DEFAULT_COUNTS = {
   mcq: 5, true_false: 5, matching: 5, fill_in_blank: 5,
-  calculation: 3, diagram_id: 3, short_answer: 3, frq: 1, lab_analysis: 1
+  calculation: 3, diagram_id: 3, short_answer: 3, frq: 1, lab_analysis: 1,
+  bio_punnett: 1, bio_pedigree: 1, bio_dna_pipeline: 1, bio_process_order: 1,
+  bio_cladogram: 1, bio_food_web: 1, bio_graph_error: 1, bio_cer: 1
 };
 const DEFAULT_POINTS = {
   mcq: 2, true_false: 1, matching: 2, fill_in_blank: 2,
-  calculation: 3, diagram_id: 3, short_answer: 5, frq: 10, lab_analysis: 10
+  calculation: 3, diagram_id: 3, short_answer: 5, frq: 10, lab_analysis: 10,
+  bio_punnett: 4, bio_pedigree: 4, bio_dna_pipeline: 4, bio_process_order: 4,
+  bio_cladogram: 4, bio_food_web: 4, bio_graph_error: 4, bio_cer: 4
 };
 
 const SHORT_ANSWER_LINES = { compact: 2, standard: 3, extended: 5 };
@@ -304,8 +467,258 @@ function sectionPools(selectedSections) {
   return { quotes, vocab, characters, labels };
 }
 
+function seededRng(seedText) {
+  let state = 2166136261;
+  const text = String(seedText || '');
+  for (let i = 0; i < text.length; i += 1) {
+    state ^= text.charCodeAt(i);
+    state = Math.imul(state, 16777619);
+  }
+  state >>>= 0;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+}
+
+const PUNNETT_BANK = {
+  monohybrid: [
+    { cross: 'Aa × Aa', gametes1: ['A', 'a'], gametes2: ['A', 'a'], answer: 'Genotypes 1 AA : 2 Aa : 1 aa; phenotypes 3 dominant : 1 recessive.' },
+    { cross: 'AA × aa', gametes1: ['A', 'A'], gametes2: ['a', 'a'], answer: 'All offspring Aa — 100% heterozygous dominant phenotype.' },
+    { cross: 'Aa × aa', gametes1: ['A', 'a'], gametes2: ['a', 'a'], answer: 'Genotypes 1 Aa : 1 aa; phenotypes 1 dominant : 1 recessive.' }
+  ],
+  dihybrid: [
+    { cross: 'AaBb × AaBb', gametes1: ['AB', 'Ab', 'aB', 'ab'], gametes2: ['AB', 'Ab', 'aB', 'ab'], answer: 'Phenotypes 9 A_B_ : 3 A_bb : 3 aaB_ : 1 aabb.' },
+    { cross: 'AaBb × aabb', gametes1: ['AB', 'Ab', 'aB', 'ab'], gametes2: ['ab', 'ab', 'ab', 'ab'], answer: 'Genotypes 1 AaBb : 1 Aabb : 1 aaBb : 1 aabb; phenotypes 1 : 1 : 1 : 1.' }
+  ],
+  sex_linked: [
+    { cross: 'X^A X^a × X^A Y', gametes1: ['X^A', 'X^a'], gametes2: ['X^A', 'Y'], answer: 'Females 1 X^A X^A : 1 X^A X^a; males 1 X^A Y : 1 X^a Y.' },
+    { cross: 'X^A X^A × X^a Y', gametes1: ['X^A', 'X^A'], gametes2: ['X^a', 'Y'], answer: 'Females all X^A X^a carriers; males all X^A Y unaffected.' }
+  ],
+  incomplete: [
+    { cross: 'C^R C^R × C^W C^W', gametes1: ['C^R', 'C^R'], gametes2: ['C^W', 'C^W'], answer: 'All offspring C^R C^W — intermediate or codominant phenotype.' },
+    { cross: 'C^R C^W × C^R C^W', gametes1: ['C^R', 'C^W'], gametes2: ['C^R', 'C^W'], answer: '1 C^R C^R : 2 C^R C^W : 1 C^W C^W — 1 : 2 : 1 phenotype ratio.' }
+  ]
+};
+
+const PEDIGREE_BANK = {
+  random: [
+    { prompt: 'The trait skips generations, and affected children can have unaffected parents.', answer: 'Most likely autosomal recessive: carriers are unaffected, and affected offspring can appear in any generation.' },
+    { prompt: 'Every affected child has at least one affected parent, and males and females are affected equally.', answer: 'Most likely autosomal dominant: the trait appears in every generation and does not skip generations.' },
+    { prompt: 'Mothers who are carriers pass the trait mostly to sons.', answer: 'Most likely X-linked recessive: no father-to-son transmission, and affected males are more common.' }
+  ],
+  autosomal_recessive: [{ prompt: 'Unaffected parents have an affected child, and the trait appears in both sexes.', answer: 'Autosomal recessive: both parents are carriers (Aa), and affected children are aa.' }],
+  autosomal_dominant: [{ prompt: 'The trait appears in every generation, with affected males and females having affected parents.', answer: 'Autosomal dominant: affected individuals have at least one dominant allele (A_).' }],
+  x_linked_recessive: [{ prompt: 'The trait appears mostly in males and is passed from carrier mothers to sons.', answer: 'X-linked recessive: carrier mothers are X^A X^a and affected males are X^a Y.' }]
+};
+
+const CODON_PAIRS = [
+  { dna: 'TAC', mrna: 'AUG', aa: 'Met' }, { dna: 'AAA', mrna: 'UUU', aa: 'Phe' },
+  { dna: 'TTT', mrna: 'AAA', aa: 'Lys' }, { dna: 'AAC', mrna: 'UUG', aa: 'Leu' },
+  { dna: 'ACC', mrna: 'UGG', aa: 'Trp' }, { dna: 'CGA', mrna: 'GCU', aa: 'Ala' },
+  { dna: 'GGA', mrna: 'CCU', aa: 'Pro' }, { dna: 'CTG', mrna: 'GAC', aa: 'Asp' },
+  { dna: 'CCG', mrna: 'GGC', aa: 'Gly' }, { dna: 'GAA', mrna: 'CUU', aa: 'Leu' },
+  { dna: 'TTG', mrna: 'AAC', aa: 'Asn' }, { dna: 'CAC', mrna: 'GUG', aa: 'Val' }
+];
+const MINI_CODON_CHART_NOTE = 'AUG = Met · UUU = Phe · AAA = Lys · UUG = Leu · UGG = Trp · GCU = Ala · CCU = Pro · GAC = Asp · GGC = Gly · CUU = Leu · AAC = Asn · GUG = Val';
+
+const PROCESS_BANK = {
+  mitosis: ['G1 — cell grows and prepares for DNA replication', 'S — DNA replicates', 'G2 — cell prepares for division', 'Prophase — chromosomes condense, spindle forms', 'Metaphase — chromosomes align at the equator', 'Anaphase — sister chromatids separate', 'Telophase — nuclear envelopes reform', 'Cytokinesis — cytoplasm divides'],
+  meiosis: ['Prophase I — homologous chromosomes pair and cross over', 'Metaphase I — homologous pairs align at the equator', 'Anaphase I — homologous chromosomes separate', 'Telophase I — two haploid cells form', 'Prophase II — spindle forms in each cell', 'Metaphase II — chromosomes align in each cell', 'Anaphase II — sister chromatids separate', 'Telophase II — four haploid nuclei form'],
+  cellular_respiration: ['Glycolysis splits glucose into 2 pyruvate', 'Pyruvate oxidation forms acetyl-CoA', 'Citric acid cycle produces NADH and FADH2', 'Electron transport chain pumps H+ ions', 'Chemiosmosis drives ATP synthase', 'Oxygen accepts electrons to form water', 'NAD+ and FAD are regenerated', 'Net yield is about 30–32 ATP in eukaryotes'],
+  protein_secretion: ['DNA is transcribed to mRNA in the nucleus', 'mRNA exits through a nuclear pore', 'Ribosome translates protein on rough ER', 'Protein folds in the ER lumen', 'Vesicle buds from the ER', 'Vesicle fuses with the Golgi apparatus', 'Golgi modifies and sorts the protein', 'Secretory vesicle fuses with the membrane'],
+  signal_transduction: ['Ligand binds to a receptor', 'Receptor changes shape', 'G protein is activated', 'Enzyme produces a second messenger', 'Protein kinase cascade amplifies the signal', 'Target protein is activated', 'Cellular response occurs', 'Phosphatase deactivates the signal'],
+  nitrogen_cycle: ['Atmospheric nitrogen gas (N2) is present', 'Nitrogen-fixing bacteria convert N2 to ammonia/ammonium', 'Nitrifying bacteria convert ammonium to nitrite', 'Nitrifying bacteria convert nitrite to nitrate', 'Plants absorb nitrate and ammonium from soil', 'Animals eat plants and incorporate nitrogen', 'Decomposers return nitrogen to ammonia', 'Denitrifying bacteria return N2 to the atmosphere']
+};
+
+const CLADOGRAM_BANK = {
+  4: { taxa: ['Amoeba', 'Moss', 'Fern', 'Pine'], traits: ['Multicellular', 'Vascular tissue', 'Seeds', 'Flowers'], answer: 'Outgroup: Amoeba. Moss diverges first; Fern and Pine are sister taxa in the vascular/seed clade.' },
+  5: { taxa: ['Amoeba', 'Sponge', 'Jellyfish', 'Earthworm', 'Beetle'], traits: ['Tissues', 'Radial symmetry', 'Bilateral symmetry', 'Segmented body'], answer: 'Outgroup: Amoeba. Sponge diverges first; Jellyfish is sister to the Earthworm + Beetle clade.' },
+  6: { taxa: ['Amoeba', 'Moss', 'Fern', 'Pine', 'Beetle', 'Frog'], traits: ['Multicellular', 'Vascular tissue', 'Seeds', 'Legs', 'Vertebrae'], answer: 'Outgroup: Amoeba. Moss is the first plant branch; Fern and Pine form a clade; Beetle and Frog share the most recent animal clade.' }
+};
+
+const FOOD_WEB_BANKS = {
+  arrows: [
+    { nodes: ['Sun', 'Grass', 'Grasshopper', 'Frog', 'Snake', 'Hawk', 'Bacteria', 'Fungi'], chain: 'Sun → Grass → Grasshopper → Frog → Snake → Hawk' },
+    { nodes: ['Algae', 'Zooplankton', 'Small Fish', 'Large Fish', 'Osprey', 'Decomposers', 'Bacteria', 'Fungi'], chain: 'Algae → Zooplankton → Small Fish → Large Fish → Osprey' }
+  ],
+  pyramid: [
+    { nodes: ['Producers', 'Primary consumers', 'Secondary consumers', 'Tertiary consumers', 'Apex predators', 'Decomposers', 'Energy loss', 'Heat'], chain: 'Producers 100% → primary consumers 10% → secondary consumers 1% → tertiary consumers 0.1%' }
+  ],
+  feedback: [
+    { nodes: ['Grass', 'Rabbit', 'Fox', 'Disease', 'Hunting', 'Food supply', 'Birth rate', 'Death rate'], chain: 'Grass → Rabbit → Fox; more grass increases rabbits, and more foxes reduce rabbits' }
+  ]
+};
+
+const CER_BANK = {
+  cer: [
+    { prompt: 'A student claims that enzyme activity stops when pH changes. Explain why using evidence from the graph.', answer: 'CLAIM: Changing pH reduces enzyme activity. EVIDENCE: Activity peaks at the optimum pH and falls on both sides. REASONING: pH changes the enzyme shape, so fewer substrate molecules fit the active site.' },
+    { prompt: 'A plant is placed in a high-salt solution. State whether it will gain or lose water and explain why.', answer: 'CLAIM: The plant cell will lose water. EVIDENCE: The external solution has higher solute concentration. REASONING: Water moves by osmosis from higher water potential to lower water potential.' }
+  ],
+  iv_dv: [
+    { prompt: 'Identify the independent variable, dependent variable, and two controls in an experiment testing light intensity on photosynthesis.', answer: 'IV: light intensity. DV: oxygen bubbles produced. Controls: same water temperature, same plant species, same CO2 supply.' }
+  ],
+  null_error: [
+    { prompt: 'Write a null hypothesis and one source of experimental error for a trial measuring pulse rate before and after exercise.', answer: 'NULL HYPOTHESIS: Exercise has no effect on pulse rate. ERROR: The pulse may be counted late or the subject may be excited before the baseline reading.' }
+  ]
+};
+
+function buildOfflineDiagramItems(sectionId, count, ctx, config) {
+  const pool = ctx?.figurePool || [];
+  const fixedId = config?.diagramFigure && config.diagramFigure !== 'auto' ? config.diagramFigure : null;
+  const fixedFigure = fixedId ? pool.find((fig) => fig.id === fixedId) : null;
+  const parts = clamp(toInt(config?.diagramParts ?? 6, 6), 3, 12);
+  const out = [];
+  for (let i = 0; i < count; i += 1) {
+    const fallback = pool.length ? pool[i % pool.length] : null;
+    const chosen = fixedFigure || fallback;
+    const figureTitle = chosen?.title || 'SELECTED FIGURE';
+    out.push({
+      key: `${sectionId}-${i + 1}`,
+      prompt: `Identify parts 1–${parts} on the diagram: ${figureTitle}.`,
+      answer: `Selected figure: ${figureTitle}. Check that each numbered part matches the correct label from the section.`,
+      figureId: chosen?.id || fixedId || '',
+      figureTitle,
+      parts
+    });
+  }
+  return out;
+}
+
+function buildOfflineBioItems(sectionId, count, ctx, config) {
+  const sourceId = sectionIdOnly(sectionId);
+  const variantLabels = (BIO_VARIANT_OPTIONS[sourceId] || []).find((opt) => opt.value === config?.bioVariant)?.label || '';
+  const helper = config?.bioHelper !== undefined ? Boolean(config.bioHelper) : true;
+  const settingCount = config?.bioCount || null;
+  const rng = seededRng(`${ctx?.seed || 0}|${ctx?.choiceSeed || 0}|${ctx?.formKey || 'A'}|${sectionId}|${config?.bioVariant || ''}|${settingCount || ''}|${helper ? 'h1' : 'h0'}`);
+  const pick = (list) => list[Math.floor(rng() * list.length) % list.length];
+  const out = [];
+
+  for (let i = 0; i < count; i += 1) {
+    const key = `${sectionId}-${i + 1}`;
+    if (sourceId === 'bio_punnett') {
+      const variant = config?.bioVariant || 'monohybrid';
+      const bank = PUNNETT_BANK[variant] || PUNNETT_BANK.monohybrid;
+      const entry = pick(bank);
+      out.push({
+        key,
+        prompt: `Complete the Punnett square for ${entry.cross} (${variantLabels || variant}).`,
+        answer: entry.answer,
+        variant,
+        cross: entry.cross,
+        gametes1: entry.gametes1,
+        gametes2: entry.gametes2,
+        gridSize: variant === 'dihybrid' ? 4 : 2
+      });
+    } else if (sourceId === 'bio_pedigree') {
+      const variant = config?.bioVariant || 'random';
+      const bank = PEDIGREE_BANK[variant] || PEDIGREE_BANK.random;
+      const entry = pick(bank);
+      const generations = clamp(toInt(settingCount ?? 3, 3), 3, 4);
+      out.push({
+        key,
+        prompt: `Analyze the ${generations}-generation pedigree. ${entry.prompt}`,
+        answer: entry.answer,
+        variant,
+        generations
+      });
+    } else if (sourceId === 'bio_dna_pipeline') {
+      const variant = config?.bioVariant || 'central_dogma';
+      const codons = clamp(toInt(settingCount ?? 4, 4), 3, 6);
+      const selected = Array.from({ length: codons }, (_, idx) => (variant === 'central_dogma' && idx === 0 ? CODON_PAIRS[0] : pick(CODON_PAIRS)));
+      const dna = selected.map((entry) => entry.dna).join(' ');
+      const mrna = selected.map((entry) => entry.mrna).join(' ');
+      const aminoAcids = selected.map((entry) => entry.aa).join(' - ');
+      let answer;
+      let mutationType = '';
+      let mutationText = '';
+      if (variant === 'replication') {
+        const complement = dna.replace(/[ATCG]/g, (base) => ({ A: 'T', T: 'A', C: 'G', G: 'C' }[base]));
+        answer = `Complementary DNA (5'→3'): ${complement}`;
+      } else if (variant === 'transcription') {
+        answer = `mRNA (5'→3'): ${mrna}`;
+      } else if (variant === 'mutation') {
+        const isFrameshift = rng() < 0.5;
+        mutationType = isFrameshift ? 'frameshift' : 'point';
+        mutationText = isFrameshift ? 'One base is inserted near the start of the sequence.' : 'One base is substituted in the second codon.';
+        answer = `${isFrameshift ? 'Frameshift' : 'Point'} mutation: ${mutationText} mRNA would be ${mrna}; amino acids: ${aminoAcids}.`;
+      } else {
+        answer = `mRNA (5'→3'): ${mrna}. Amino acids: ${aminoAcids}.`;
+      }
+      out.push({ key, prompt: `Complete the ${variantLabels || 'DNA → mRNA → Protein'} pipeline for ${codons} codons.${variant === 'mutation' ? ` ${mutationText}` : ''}`, answer, variant, codons, dna, mrna, aminoAcids, mutationType, mutationText, codonChart: MINI_CODON_CHART_NOTE });
+    } else if (sourceId === 'bio_process_order') {
+      const process = config?.bioVariant || 'mitosis';
+      const label = (BIO_PROCESS_OPTIONS.find((opt) => opt.value === process) || BIO_PROCESS_OPTIONS[0]).label;
+      const steps = clamp(toInt(settingCount ?? 5, 5), 4, 8);
+      const ordered = (PROCESS_BANK[process] || PROCESS_BANK.mitosis).slice(0, steps);
+      const wordBank = shuffleWithSeed(ordered, `${key}|word-bank`);
+      out.push({
+        key,
+        prompt: `Number the steps of ${label} in the correct order.`,
+        answer: ordered.map((step, idx) => `${idx + 1}. ${step}`).join(' · '),
+        process,
+        processLabel: label,
+        steps: ordered.length,
+        ordered,
+        wordBank
+      });
+    } else if (sourceId === 'bio_cladogram') {
+      const variant = config?.bioVariant || 'trait_table';
+      const taxaCount = clamp(toInt(settingCount ?? 4, 4), 4, 6);
+      const bank = CLADOGRAM_BANK[taxaCount] || CLADOGRAM_BANK[4];
+      out.push({
+        key,
+        prompt: `${variantLabels || 'Build a cladogram'}. Use ${taxaCount} taxa: ${bank.taxa.join(', ')}.`,
+        answer: bank.answer,
+        variant,
+        taxa: bank.taxa,
+        taxaCount,
+        traits: bank.traits,
+        showMatrix: helper
+      });
+    } else if (sourceId === 'bio_food_web') {
+      const variant = config?.bioVariant || 'arrows';
+      const nodeCount = clamp(toInt(settingCount ?? 5, 5), 4, 8);
+      const bank = pick(FOOD_WEB_BANKS[variant] || FOOD_WEB_BANKS.arrows);
+      const nodes = bank.nodes.slice(0, nodeCount);
+      out.push({
+        key,
+        prompt: `${variantLabels || 'Food web arrows'}. Draw arrows among ${nodeCount} nodes: ${nodes.join(', ')}.`,
+        answer: `${bank.chain}. Arrows point from the organism eaten to the consumer; about 10% of energy passes to the next level.`,
+        variant,
+        nodes,
+        nodeCount
+      });
+    } else if (sourceId === 'bio_graph_error') {
+      const variant = config?.bioVariant || 'bar_sem';
+      const groupCount = clamp(toInt(settingCount ?? 4, 4), 3, 6);
+      const names = ['Control', 'Low Dose', 'Medium Dose', 'High Dose', 'Treatment A', 'Treatment B'].slice(0, groupCount);
+      const data = names.map((name, idx) => ({ name, mean: Math.round((12 + idx * 4 + rng() * 8) * 10) / 10, sem: Math.round((2 + rng() * 4) * 10) / 10 }));
+      const overlap = Math.abs((data[0]?.mean || 0) - (data[1]?.mean || 0)) <= ((data[0]?.sem || 0) + (data[1]?.sem || 0));
+      const dataText = data.map((entry) => `${entry.name}: ${entry.mean} ± ${entry.sem}`).join('; ');
+      out.push({
+        key,
+        prompt: `${variantLabels || 'Graph and error bars'}. Plot these means ± SEM: ${dataText}.`,
+        answer: `${overlap ? 'YES — the error bars for ' + data[0].name + ' and ' + data[1].name + ' overlap.' : 'NO — the error bars for ' + data[0].name + ' and ' + data[1].name + ' do not overlap.'} Use the overlap to judge whether the difference is likely meaningful.`,
+        variant,
+        groups: groupCount,
+        data,
+        overlap
+      });
+    } else if (sourceId === 'bio_cer') {
+      const variant = config?.bioVariant || 'cer';
+      const bank = CER_BANK[variant] || CER_BANK.cer;
+      const entry = pick(bank);
+      const lines = clamp(toInt(settingCount ?? 3, 3), 2, 5);
+      out.push({ key, prompt: entry.prompt, answer: entry.answer, variant, lines });
+    }
+  }
+  return out;
+}
+
 function buildSectionItems(sectionId, count, ctx) {
   const { agentItems } = ctx || {};
+  const sourceId = sectionIdOnly(sectionId);
   // Prefer agent-generated grounded items when available.
   if (agentItems && Array.isArray(agentItems[sectionId]) && agentItems[sectionId].length) {
     const source = agentItems[sectionId];
@@ -317,7 +730,10 @@ function buildSectionItems(sectionId, count, ctx) {
     }
     return out;
   }
-  // Never render synchronous stub/placeholder questions. Items come only from
+  const config = ctx?.rowConfigById?.[sectionId] || {};
+  if (sourceId === 'diagram_id') return buildOfflineDiagramItems(sectionId, count, ctx, config);
+  if (BIO_EXCLUSIVE_IDS.includes(sourceId)) return buildOfflineBioItems(sectionId, count, ctx, config);
+  // Never render synchronous stub/placeholder questions. Items come from only
   // generateBookAssessment (which runs on boot). Return none until then.
   return [];
 }
@@ -484,10 +900,18 @@ const SECTION_INSTRUCTIONS = {
   matching: () => 'Write the letter of the correct definition on the line next to each term.',
   fill_in_blank: (opts) => (opts.wordBank ? 'Complete each sentence using a word from the word bank.' : 'Complete each sentence with the correct word.'),
   calculation: () => 'Show all work. Include units in your final answer.',
-  diagram_id: () => 'Identify the labeled parts of the diagram.',
+  diagram_id: (opts) => (opts?.diagramParts ? `Identify the labeled parts of the diagram (1–${opts.diagramParts}).` : 'Identify the labeled parts of the diagram.'),
   short_answer: () => 'Answer each question in complete sentences on the lines provided.',
   frq: () => 'Write a well-organized response. Show reasoning and use evidence from the text.',
-  lab_analysis: () => 'Analyze the data and answer the questions that follow.'
+  lab_analysis: () => 'Analyze the data and answer the questions that follow.',
+  bio_punnett: () => 'Complete each Punnett square. Show parent gametes and write the genotype and phenotype ratios.',
+  bio_pedigree: () => 'Analyze each pedigree. Identify the most likely inheritance pattern and support it with evidence.',
+  bio_dna_pipeline: () => 'Complete each DNA → mRNA → protein pipeline. Use the codon chart when needed.',
+  bio_process_order: () => 'Number each process step from first to last. Use the word bank when provided.',
+  bio_cladogram: () => 'Build each cladogram. Mark the outgroup, clades, and shared derived traits.',
+  bio_food_web: () => 'Draw arrows to show energy flow. Label each organism or node.',
+  bio_graph_error: () => 'Graph the data with axes, labels, and ±SEM error bars. Answer the overlap question.',
+  bio_cer: () => 'Write a claim, evidence, and reasoning response in the boxes provided.'
 };
 
 // ---------------------------------------------------------------------------
@@ -593,6 +1017,14 @@ function itemCost(sectionId, item, opts) {
     case 'short_answer': return 1.4 + opts.saLines * 1.1 + keyExtra;
     case 'frq': return 2 + (opts.saLines || 3) * 1.1 + keyExtra;
     case 'lab_analysis': return 2.2 + keyExtra;
+    case 'bio_punnett': return 6 + keyExtra;
+    case 'bio_pedigree': return 5.5 + keyExtra;
+    case 'bio_dna_pipeline': return 4 + keyExtra;
+    case 'bio_process_order': return 4 + keyExtra;
+    case 'bio_cladogram': return 5.5 + keyExtra;
+    case 'bio_food_web': return 5.5 + keyExtra;
+    case 'bio_graph_error': return 7 + keyExtra;
+    case 'bio_cer': return 6.5 + keyExtra;
     // Question formats
     case 'multipleChoice': return 1.4 + (item.options?.length || 4) * 0.9 + keyExtra;
     case 'fillBlank': return 2 + keyExtra;
@@ -714,7 +1146,7 @@ function buildAssessmentPages({ sections, stackSections = true, wordBankTerms, s
   // Matching definitions are lettered per printed block.
   pages.forEach((page, pageIdx) => {
     (page.blocks || []).forEach((block, blockIdx) => {
-      if (block.id !== 'matching') return;
+      if (sectionIdOnly(block.id) !== 'matching') return;
       const defs = shuffleWithSeed(
         block.items.map((item) => ({ key: item.key, definition: item.definition })),
         `${seed}|match|${pageIdx}|${blockIdx}`
@@ -933,6 +1365,11 @@ export default function ScienceAssessmentStudio({
   const [calcRequireUnitsById, setCalcRequireUnitsById] = useState({});
   const [diagramModeById, setDiagramModeById] = useState({});
   const [diagramLabelBankById, setDiagramLabelBankById] = useState({});
+  const [diagramFigureById, setDiagramFigureById] = useState({});
+  const [diagramPartsById, setDiagramPartsById] = useState({});
+  const [bioVariantById, setBioVariantById] = useState({});
+  const [bioCountById, setBioCountById] = useState({});
+  const [bioHelperToggleById, setBioHelperToggleById] = useState({});
   const [frqPartsById, setFrqPartsById] = useState({});
   const [frqScenarioById, setFrqScenarioById] = useState({});
   const [frqLinesById, setFrqLinesById] = useState({});
@@ -1015,6 +1452,11 @@ export default function ScienceAssessmentStudio({
     setInsertedQuotes(Array.isArray(saved.insertedQuotes) ? saved.insertedQuotes : []);
     setInsertedPassages(Array.isArray(saved.insertedPassages) ? saved.insertedPassages : []);
     setItemEdits(saved.itemEdits || {});
+    setDiagramFigureById(saved.diagramFigureById || {});
+    setDiagramPartsById(saved.diagramPartsById || {});
+    setBioVariantById(saved.bioVariantById || {});
+    setBioCountById(saved.bioCountById || {});
+    setBioHelperToggleById(saved.bioHelperToggleById || {});
     setCustomTitle(saved.customTitle ?? null);
     setCustomInstructions(saved.customInstructions ?? null);
     setSavedItem(openDoc);
@@ -1105,12 +1547,57 @@ export default function ScienceAssessmentStudio({
     ? ['FBD', 'RAY', 'CIRCUIT', 'MOTION/VECTOR SKETCH']
     : course?.subject === 'chemistry'
       ? ['LEWIS DOT', 'EQUATION BALANCING', 'ELECTRON/ORBITAL DIAGRAM']
-      : course?.subject === 'biology'
-        ? ['PUNNETT GRID', 'PROCESS ORDERING']
-        : [];
+      : [];
+
+  const biologyTrack = String(course?.textbook?.track || 'standard').toLowerCase();
+  const isBioExclusiveType = (type) => BIO_EXCLUSIVE_IDS.includes(type);
+  const isTypeVisible = (type) => {
+    if (!isBioExclusiveType(type)) return true;
+    if (course?.subject !== 'biology') return false;
+    const allowed = BIO_EXCLUSIVE_SECTIONS[biologyTrack]?.[type] || [];
+    if (allowed.length && selectedSections.some((ref) => allowed.includes(ref.section.id))) return true;
+    if (type === 'bio_cer' && biologyTrack !== 'standard') {
+      return selectedSections.some((ref) => isLabOrDataSection(ref.section));
+    }
+    return false;
+  };
+  const isRowVisible = (row) => isTypeVisible(sectionIdOnly(row.id));
+  const availableSections = sections.filter(isRowVisible);
+  const visibleBaseIds = SECTION_IDS.filter(isTypeVisible);
+  const figuresInScope = useMemo(() => {
+    const seen = new Set();
+    const out = [];
+    selectedSections.forEach((ref) => {
+      (ref.section?.figureIds || []).forEach((figureId) => {
+        if (!figureId || seen.has(figureId)) return;
+        seen.add(figureId);
+        out.push({ id: figureId, title: course?.figures?.[figureId]?.title || figureId });
+      });
+    });
+    return out;
+  }, [selectedSections, course]);
+  const bioProcessOptions = useMemo(() => bioProcessOptionsFor(selectedSections), [selectedSections]);
+  const getBioOptionsFor = (type) => (type === 'bio_process_order' ? bioProcessOptions : (BIO_VARIANT_OPTIONS[type] || []));
+  const rowConfigById = {};
+  availableSections.forEach((row) => {
+    const type = sectionIdOnly(row.id);
+    const options = getBioOptionsFor(type);
+    const rawVariant = bioVariantById[row.id];
+    const variant = options.some((opt) => opt.value === rawVariant) ? rawVariant : (options[0]?.value || '');
+    const spec = BIO_EXCLUSIVE_META[type];
+    const countSpec = spec?.count;
+    const count = countSpec ? clamp(toInt(bioCountById[row.id] ?? countSpec.default, countSpec.default), countSpec.min, countSpec.max) : null;
+    const helper = spec?.helper
+      ? (bioHelperToggleById[row.id] === undefined ? Boolean(spec.helperDefault) : Boolean(bioHelperToggleById[row.id]))
+      : false;
+    const rawFigure = diagramFigureById[row.id] || 'auto';
+    const diagramFigure = rawFigure === 'auto' || figuresInScope.some((fig) => fig.id === rawFigure) ? rawFigure : 'auto';
+    const diagramParts = clamp(toInt(diagramPartsById[row.id] ?? 6, 6), 3, 12);
+    rowConfigById[row.id] = { type, diagramFigure, diagramParts, bioVariant: variant, bioCount: count, bioHelper: helper };
+  });
 
   const isQuiz = assignmentType === 'quiz' || assignmentType === 'test';
-  const enabledRows = sections.filter((row) => row.enabled);
+  const enabledRows = availableSections.filter((row) => row.enabled);
   const typeRows = enabledRows;
   const getRowMcqStyle = (id) => mcqStyleById[id] || 'circle';
   const getRowMcqChoices = (id) => mcqChoicesById[id] || 4;
@@ -1132,6 +1619,15 @@ export default function ScienceAssessmentStudio({
   const getRowCalcRequireUnits = (id) => calcRequireUnitsById[id] !== false;
   const getRowDiagramMode = (id) => diagramModeById[id] || 'label';
   const getRowDiagramLabelBank = (id) => diagramLabelBankById[id] !== false;
+  const getRowDiagramFigure = (id) => rowConfigById[id]?.diagramFigure || 'auto';
+  const getRowDiagramParts = (id) => rowConfigById[id]?.diagramParts ?? 6;
+  const getRowBioVariant = (id, type) => rowConfigById[id]?.bioVariant || (getBioOptionsFor(type)[0]?.value || '');
+  const getRowBioCount = (id, type) => rowConfigById[id]?.bioCount ?? (BIO_EXCLUSIVE_META[type]?.count?.default ?? null);
+  const getRowBioHelper = (id, type) => {
+
+    if (rowConfigById[id]?.bioHelper !== undefined) return Boolean(rowConfigById[id].bioHelper);
+    return Boolean(BIO_EXCLUSIVE_META[type]?.helperDefault);
+  };
   const getRowFrqParts = (id) => frqPartsById[id] || 1;
   const getRowFrqScenario = (id) => Boolean(frqScenarioById[id]);
   const getRowFrqLines = (id) => frqLinesById[id] || 'standard';
@@ -1156,8 +1652,8 @@ export default function ScienceAssessmentStudio({
     return formatRows.reduce((sum, row) => sum + row.count * row.pts, 0);
   }, [isQuiz, formatRows]);
 
-  const typeTotalItems = typeRows.reduce((sum, row) => sum + (effectiveCounts[sectionIdOnly(row.id)] || 0), 0);
-  const typeTotalPoints = typeRows.reduce((sum, row) => sum + (effectiveCounts[sectionIdOnly(row.id)] || 0) * row.pts, 0);
+  const typeTotalItems = typeRows.reduce((sum, row) => sum + (effectiveCounts[row.id] || 0), 0);
+  const typeTotalPoints = typeRows.reduce((sum, row) => sum + (effectiveCounts[row.id] || 0) * row.pts, 0);
 
   const totalItems = typeTotalItems + formatAllocated;
   const totalPoints = typeTotalPoints + formatTotalPoints;
@@ -1166,18 +1662,18 @@ export default function ScienceAssessmentStudio({
 
   const isPrinted = (id) => {
     const row = sectionsById[id];
-    return Boolean(row && row.enabled && (effectiveCounts[id] || 0) > 0);
+    return Boolean(row && row.enabled && isRowVisible(row) && (effectiveCounts[id] || 0) > 0);
   };
-  const hasBankSections = sections.some((row) => (sectionIdOnly(row.id) === 'matching' || sectionIdOnly(row.id) === 'fill_in_blank') && row.enabled);
+  const hasBankSections = availableSections.some((row) => (sectionIdOnly(row.id) === 'matching' || sectionIdOnly(row.id) === 'fill_in_blank') && row.enabled);
 
   // Part label for an order row — inactive / 0-count sections are skipped on
   // the paper, so printed parts renumber Part I, II... from the first printed.
   const partLabelAt = (index) => {
     let printed = 0;
     for (let i = 0; i < index; i += 1) {
-      if (isPrinted(sections[i].id)) printed += 1;
+      if (isPrinted(availableSections[i].id)) printed += 1;
     }
-    return isPrinted(sections[index].id) ? partLabel(printed) : 'SKIPPED';
+    return isPrinted(availableSections[index].id) ? partLabel(printed) : 'SKIPPED';
   };
 
   // ---- track inference + neutral rigor badge ----
@@ -1217,7 +1713,7 @@ export default function ScienceAssessmentStudio({
 
   const printedSections = useMemo(() => {
     const builtSections = buildPrintedSections({
-      sections,
+      sections: availableSections,
       pools,
       seed: shuffleSeed,
       mcqChoices,
@@ -1230,7 +1726,9 @@ export default function ScienceAssessmentStudio({
       formKey,
       choiceSeed,
       effectiveCounts,
-      agentItems
+      agentItems,
+      rowConfigById,
+      figuresInScope
     });
     // Apply stable inline edits on top of generated items.
     return builtSections.map((section) => {
@@ -1241,13 +1739,13 @@ export default function ScienceAssessmentStudio({
         items: section.items.map((item, index) => applyItemEdit(item, sourceId, itemEdits[itemEditKey(sectionId, index)]))
       };
     });
-  }, [sections, sectionsById, pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, choiceSeed, effectiveCounts, itemEdits, agentItems]);
+  }, [sections, sectionsById, pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, choiceSeed, effectiveCounts, itemEdits, agentItems, availableSections, rowConfigById, figuresInScope, bioVariantById, bioCountById, bioHelperToggleById, diagramFigureById, diagramPartsById]);
 
   const wordBankTerms = useMemo(() => {
     if (!wordBank || !hasBankSections) return [];
     const terms = [];
     printedSections.forEach((section) => {
-      if (section.id !== 'matching' && section.id !== 'fill_in_blank') return;
+      if (sectionIdOnly(section.id) !== 'matching' && sectionIdOnly(section.id) !== 'fill_in_blank') return;
       section.items.forEach((item) => {
         if (item.term && !terms.includes(item.term)) terms.push(item.term);
       });
@@ -1279,7 +1777,11 @@ export default function ScienceAssessmentStudio({
   const controlsKey = [
     period, assignmentType, cwHwMode, rigor, track,
     Array.from(checkedSections).sort().join(','),
-    sections.map((row) => `${row.id}:${row.enabled ? row.count : 'off'}x${row.pts}`).join(','),
+    availableSections.map((row) => `${row.id}:${row.enabled ? row.count : 'off'}x${row.pts}`).join(','),
+    availableSections.map((row) => {
+      const config = rowConfigById[row.id] || {};
+      return `${row.id}:${config.diagramFigure || ''}:${config.diagramParts || ''}:${config.bioVariant || ''}:${config.bioCount || ''}:${config.bioHelper ? '1' : '0'}`;
+    }).join(','),
     mcqChoices, mcqStyle, shortAnswerLines,
     wordBank ? 'wb' : 'no-wb', openBook ? 'open' : 'closed',
     scrapPaper ? `sp${extraBlankPages}` : 'no-sp', teacherKey ? 'key' : 'student',
@@ -1389,7 +1891,7 @@ export default function ScienceAssessmentStudio({
     let points = 0;
     typeRows.forEach((row) => {
       if (row.id === id) return;
-      const n = effectiveCounts[sectionIdOnly(row.id)] || 0;
+      const n = effectiveCounts[row.id] || 0;
       items += n;
       points += n * row.pts;
     });
@@ -1418,7 +1920,7 @@ export default function ScienceAssessmentStudio({
   const updatePoints = (id, raw) => {
     const requested = clamp(toInt(raw, 1) || 1, 1, MAX_POINTS_EACH);
     const row = sectionsById[id];
-    const count = row && row.enabled ? (effectiveCounts[sectionIdOnly(id)] || 0) : 0;
+    const count = row && row.enabled ? (effectiveCounts[id] || 0) : 0;
     let next = requested;
     if (count > 0) {
       const others = othersTotals(id);
@@ -1433,7 +1935,7 @@ export default function ScienceAssessmentStudio({
       flash('TURN ON A QUESTION TYPE FIRST', 'bad');
       return;
     }
-    setSections((current) => current.map((row) => row.enabled ? { ...row, count: (SECTION_META[sectionIdOnly(row.id)]?.cap || 20) } : row));
+    setSections((current) => current.map((row) => (isRowVisible(row) && row.enabled ? { ...row, count: (SECTION_META[sectionIdOnly(row.id)]?.cap || 20) } : row)));
     flash('FILLED TO CAPS ✓');
   };
 
@@ -1445,16 +1947,18 @@ export default function ScienceAssessmentStudio({
     const target = totalItems > 0 ? totalItems : enabledRows.length * 5;
     const base = Math.floor(target / enabledRows.length);
     const remainder = target % enabledRows.length;
-    setSections((current) => current.map((row, index) => {
-      if (!row.enabled) return row;
+    const visibleIds = availableSections.filter((row) => row.enabled).map((row) => row.id);
+    setSections((current) => current.map((row) => {
+      if (!row.enabled || !visibleIds.includes(row.id)) return row;
+      const index = visibleIds.indexOf(row.id);
       const n = Math.max(1, base + (index < remainder ? 1 : 0));
       return { ...row, count: n };
     }));
     flash(`EVEN SPLIT ✓ · ${enabledRows.length} SECTION${enabledRows.length === 1 ? '' : 'S'}`);
   };
 
-  const isCustomOrder = sections.map((row) => row.id).join(',') !== SECTION_IDS.join(',')
-    || sections.length !== SECTION_IDS.length;
+  const isCustomOrder = availableSections.map((row) => row.id).join(',') !== visibleBaseIds.join(',')
+    || availableSections.length !== visibleBaseIds.length;
   const resetOrder = () => {
     setSections((current) => {
       const byId = Object.fromEntries(current.map((row) => [row.id, row]));
@@ -1463,32 +1967,41 @@ export default function ScienceAssessmentStudio({
     setCustomInstructions(null);
   };
 
-  const reorderSections = (dropIndex) => {
-    if (dragIndex === null || dragIndex === dropIndex) {
+  const reorderSections = (targetId) => {
+    const movedId = dragIndex;
+    if (!movedId || movedId === targetId) {
       setDragIndex(null);
       return;
     }
     setSections((current) => {
-      const next = [...current];
-      const [moved] = next.splice(dragIndex, 1);
-      next.splice(dropIndex, 0, moved);
-      return next;
+      const visible = current.filter(isRowVisible);
+      const hidden = current.filter((row) => !isRowVisible(row));
+      const from = visible.findIndex((row) => row.id === movedId);
+      const to = visible.findIndex((row) => row.id === targetId);
+      if (from < 0 || to < 0) return current;
+      const nextVisible = [...visible];
+      const [moved] = nextVisible.splice(from, 1);
+      nextVisible.splice(to, 0, moved);
+      return [...nextVisible, ...hidden];
     });
     setDragIndex(null);
   };
 
-  const moveSection = (index, delta) => {
-    const target = index + delta;
-    if (target < 0 || target >= sections.length) return;
+  const moveSection = (rowId, delta) => {
     setSections((current) => {
-      const next = [...current];
-      [next[index], next[target]] = [next[target], next[index]];
-      return next;
+      const visible = current.filter(isRowVisible);
+      const hidden = current.filter((row) => !isRowVisible(row));
+      const index = visible.findIndex((row) => row.id === rowId);
+      const target = index + delta;
+      if (index < 0 || target < 0 || target >= visible.length) return current;
+      const nextVisible = [...visible];
+      [nextVisible[index], nextVisible[target]] = [nextVisible[target], nextVisible[index]];
+      return [...nextVisible, ...hidden];
     });
   };
 
-  const duplicateSection = (index) => {
-    const row = sections[index];
+  const duplicateSection = (rowId) => {
+    const row = sectionsById[rowId];
     if (!row) return;
     const type = row.type || sectionIdOnly(row.id);
     const usedNumbers = sections
@@ -1508,30 +2021,46 @@ export default function ScienceAssessmentStudio({
       count: row.count,
       pts: row.pts
     };
+    const cloneValue = (value) => (Array.isArray(value) ? [...value] : (value && typeof value === 'object' ? { ...value } : value));
+    const rowMaps = [
+      [setMcqStyleById], [setMcqChoicesById], [setMcqSubMixById], [setMcqAutoMixById],
+      [setTfCorrectIfFalseById], [setShortAnswerLinesById], [setSaModeById], [setSaPartsById],
+      [setMatchingChipsById], [setMatchingCountsById], [setMatchingDistractorsById],
+      [setFibSourceById], [setFibWordBankById], [setFibBlankStyleById],
+      [setCalcSubMixById], [setCalcAutoMixById], [setCalcShowWorkById], [setCalcRequireUnitsById],
+      [setDiagramModeById], [setDiagramLabelBankById], [setDiagramFigureById], [setDiagramPartsById],
+      [setBioVariantById], [setBioCountById], [setBioHelperToggleById],
+      [setFrqPartsById], [setFrqScenarioById], [setFrqLinesById],
+      [setLabFocusById], [setLabLengthById]
+    ];
+    rowMaps.forEach(([setter]) => {
+      setter((prev) => (prev[row.id] === undefined ? prev : { ...prev, [newId]: cloneValue(prev[row.id]) }));
+    });
     setSections((current) => {
       const next = [...current];
+      const index = next.findIndex((entry) => entry.id === row.id);
+      if (index < 0) return current;
       next.splice(index + 1, 0, clone);
       return next;
     });
   };
 
-  const removeSection = (index) => {
-    const row = sections[index];
+  const removeSection = (rowId) => {
+    const row = sectionsById[rowId];
     if (!row || !String(row.id).includes('#')) return;
-    setSections((current) => current.filter((_, i) => i !== index));
+    setSections((current) => current.filter((entry) => entry.id !== rowId));
   };
 
   async function runGenerate(manual = false) {
-    // Generation is stubbed for the Science Assessment Builder shell — the
-    // scienceAssessmentAgent will be wired in the next pass.
     setGenerating(true);
     setGenProgress(0);
-    setAgentStatus('STUBBED — SCIENCE QUESTION TYPES COMING NEXT');
+    setAgentStatus('BUILDING OFFLINE SCIENCE ITEMS...');
     await new Promise((resolve) => setTimeout(resolve, 400));
+    setChoiceSeed((s) => s + 1);
     setGenProgress(100);
     setGenerating(false);
     setAgentStatus(null);
-    if (manual) flash('GENERATION STUBBED — SCIENCE QUESTION TYPES COMING NEXT');
+    if (manual) flash('GENERATE COMPLETE — OFFLINE BANKS RE-ROLLED ✓');
     return;
   }
   const generate = () => runGenerate(true);
@@ -1712,6 +2241,11 @@ export default function ScienceAssessmentStudio({
         insertedQuotes,
         insertedPassages,
         itemEdits,
+        diagramFigureById,
+        diagramPartsById,
+        bioVariantById,
+        bioCountById,
+        bioHelperToggleById,
         customTitle,
         customInstructions,
         title: docTitle,
@@ -1784,6 +2318,11 @@ export default function ScienceAssessmentStudio({
     setInsertedQuotes([]);
     setInsertedPassages([]);
     setItemEdits({});
+    setDiagramFigureById({});
+    setDiagramPartsById({});
+    setBioVariantById({});
+    setBioCountById({});
+    setBioHelperToggleById({});
     setCustomTitle(null);
     setCustomInstructions(null);
     setPageIndex(0);
@@ -1812,6 +2351,7 @@ export default function ScienceAssessmentStudio({
       mcqStyle={mcqStyle}
       saLines={saLines}
       sectionsById={sectionsByIdForPrint}
+      rowConfigById={rowConfigById}
       itemEdits={itemEdits}
       onEditItem={editItem}
       onSetChoiceCorrect={setChoiceCorrect}
@@ -1852,6 +2392,21 @@ export default function ScienceAssessmentStudio({
         +
       </button>
     </div>
+  );
+
+  const selectControl = (value, options, onChange, ariaLabel) => (
+    <select
+      aria-label={ariaLabel}
+      value={value}
+      style={local.bioSelect}
+      draggable={false}
+      onDragStart={(event) => event.stopPropagation()}
+      onChange={(event) => onChange(event.target.value)}
+    >
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>{option.label}</option>
+      ))}
+    </select>
   );
 
   return (
@@ -2075,7 +2630,7 @@ export default function ScienceAssessmentStudio({
             {/* Section-type pills (always) */}
             <div style={styles.subLabel}>QUESTION TYPES</div>
             <div style={styles.chipRow}>
-              {SECTION_IDS.map((id) => {
+              {SECTION_IDS.filter(isTypeVisible).map((id) => {
                 const row = sectionsById[id];
                 const enabled = Boolean(row?.enabled);
                 return (
@@ -2097,7 +2652,7 @@ export default function ScienceAssessmentStudio({
             {/* Unified order rows */}
             <div style={styles.orderBlock}>
               <div style={styles.orderTitle}>{'⇅ SECTION ORDER & QUESTION COUNTS — DRAG TO REARRANGE PARTS'}</div>
-              {sections.map((row, index) => {
+              {availableSections.map((row, index) => {
                 const id = row.id;
                 const sourceId = sectionIdOnly(id);
                 const isActive = row.enabled;
@@ -2112,14 +2667,14 @@ export default function ScienceAssessmentStudio({
                     draggable
                     onDragStart={(event) => {
                       event.dataTransfer.effectAllowed = 'move';
-                      setDragIndex(index);
+                      setDragIndex(id);
                     }}
                     onDragOver={(event) => event.preventDefault()}
-                    onDrop={(event) => { event.preventDefault(); reorderSections(index); }}
+                    onDrop={(event) => { event.preventDefault(); reorderSections(id); }}
                     onDragEnd={() => setDragIndex(null)}
                     style={{
                       ...styles.orderRow,
-                      ...(dragIndex === index ? styles.orderRowActive : {}),
+                      ...(dragIndex === id ? styles.orderRowActive : {}),
                       ...local.orderRowWrap,
                       ...(!isActive ? local.orderRowInactive : {})
                     }}
@@ -2139,11 +2694,11 @@ export default function ScienceAssessmentStudio({
                       {stepper(pts, 1, MAX_POINTS_EACH, (raw) => updatePoints(id, raw), `${label} points each`)}
                     </div>
                     <div style={{ ...styles.sectionStepper, ...local.arrowGroup }}>
-                      <button type="button" style={styles.tinyButton} disabled={index === 0} onClick={() => moveSection(index, -1)}>↑</button>
-                      <button type="button" style={styles.tinyButton} disabled={index === sections.length - 1} onClick={() => moveSection(index, 1)}>↓</button>
-                      <button type="button" style={styles.tinyButton} onClick={() => duplicateSection(index)} title="DUPLICATE THIS PART">⧉</button>
+                      <button type="button" style={styles.tinyButton} disabled={index === 0} onClick={() => moveSection(id, -1)}>↑</button>
+                      <button type="button" style={styles.tinyButton} disabled={index === availableSections.length - 1} onClick={() => moveSection(id, 1)}>↓</button>
+                      <button type="button" style={styles.tinyButton} onClick={() => duplicateSection(id)} title="DUPLICATE THIS PART">⧉</button>
                       {String(row.id).includes('#') && (
-                        <button type="button" style={styles.tinyButton} onClick={() => removeSection(index)} title="REMOVE THIS PART">×</button>
+                        <button type="button" style={styles.tinyButton} onClick={() => removeSection(id)} title="REMOVE THIS PART">×</button>
                       )}
                     </div>
                     {!isActive && (
@@ -2179,10 +2734,10 @@ export default function ScienceAssessmentStudio({
                 : 'EACH SECTION STARTS ON ITS OWN PAGE.'}
             </div>
             <div style={styles.panelSub}>
-              {`PARTS RENUMBER AUTOMATICALLY: ${enabledRows.map((row) => `${partLabelAt(sections.findIndex((r) => r.id === row.id))} ${sectionIdOnly(row.id) === 'matching' ? 'MATCHING' : SECTION_META[sectionIdOnly(row.id)]?.title}`).join(' · ') || 'NONE'}`}
+              {`PARTS RENUMBER AUTOMATICALLY: ${enabledRows.map((row) => `${partLabelAt(availableSections.findIndex((r) => r.id === row.id))} ${sectionIdOnly(row.id) === 'matching' ? 'MATCHING' : SECTION_META[sectionIdOnly(row.id)]?.title}`).join(' · ') || 'NONE'}`}
             </div>
 
-            {drawingOptions.length > 0 && (
+            {course?.subject !== 'biology' && drawingOptions.length > 0 && (
               <>
                 <div style={styles.subLabel}>DRAWING / WRITING TOGGLES (OFF BY DEFAULT)</div>
                 <div style={styles.chipRow}>
@@ -2519,8 +3074,18 @@ export default function ScienceAssessmentStudio({
               const dMode = getRowDiagramMode(row.id);
               const lbVal = getRowDiagramLabelBank(row.id);
               const figCount = (selectedSections || []).reduce((acc, ref) => acc + ((ref.section?.figureIds || []).length), 0);
+              const figVal = getRowDiagramFigure(row.id);
+              const partsVal = getRowDiagramParts(row.id);
+              const figureOptions = [{ value: 'auto', label: 'ALL FIGURES IN SCOPE' }, ...figuresInScope.map((fig) => ({ value: fig.id, label: fig.title }))];
               body = (
                 <>
+                  <div style={styles.subLabel}>FIGURE</div>
+                  {selectControl(figVal, figureOptions, (value) => setDiagramFigureById((prev) => ({ ...prev, [row.id]: value })), 'Diagram figure')}
+                  <div style={styles.extraBlankRow}>
+                    <span style={styles.smallLabel}>PARTS TO LABEL</span>
+                    {stepper(partsVal, 3, 12, (raw) => setDiagramPartsById((prev) => ({ ...prev, [row.id]: clamp(toInt(raw, 6), 3, 12) })), 'Diagram parts to label')}
+                    <span style={styles.pullNote}>3–12</span>
+                  </div>
                   <div style={styles.subLabel}>DIAGRAM MODE</div>
                   <div style={styles.chipRow}>
                     <Chip active={dMode === 'label'} onClick={() => setDiagramModeById((prev) => ({ ...prev, [row.id]: 'label' }))}>LABEL PARTS</Chip>
@@ -2533,6 +3098,32 @@ export default function ScienceAssessmentStudio({
                     </Chip>
                   </div>
                   <div style={styles.panelSub}>{`${figCount} figures in checked scope`}</div>
+                </>
+              );
+            } else if (BIO_EXCLUSIVE_IDS.includes(type)) {
+              const spec = BIO_EXCLUSIVE_META[type];
+              const options = getBioOptionsFor(type);
+              const variantVal = getRowBioVariant(row.id, type);
+              const countVal = getRowBioCount(row.id, type);
+              const helperVal = getRowBioHelper(row.id, type);
+              body = (
+                <>
+                  <div style={styles.subLabel}>{spec.selectLabel}</div>
+                  {selectControl(variantVal, options, (value) => setBioVariantById((prev) => ({ ...prev, [row.id]: value })), `${title} option`)}
+                  {spec.count && (
+                    <div style={styles.extraBlankRow}>
+                      <span style={styles.smallLabel}>{spec.countLabel}</span>
+                      {stepper(countVal, spec.count.min, spec.count.max, (raw) => setBioCountById((prev) => ({ ...prev, [row.id]: clamp(toInt(raw, spec.count.default), spec.count.min, spec.count.max) })), `${title} ${spec.countLabel}`)}
+                      <span style={styles.pullNote}>{`${spec.count.min}–${spec.count.max}`}</span>
+                    </div>
+                  )}
+                  {spec.helper && (
+                    <div style={styles.chipRow}>
+                      <Chip active={helperVal} onClick={() => setBioHelperToggleById((prev) => ({ ...prev, [row.id]: !getRowBioHelper(row.id, type) }))}>
+                        {`${spec.helper}: ${helperVal ? 'ON' : 'OFF'}`}
+                      </Chip>
+                    </div>
+                  )}
                 </>
               );
             } else if (type === 'frq') {
@@ -2867,7 +3458,7 @@ export default function ScienceAssessmentStudio({
 // Build the printable section list from the flat section list (types + formats)
 // ---------------------------------------------------------------------------
 
-function buildPrintedSections({ sections, pools, seed, mcqChoices, bookTitle, rigor, quoteList, instructionOpts, shuffleOrder, orderSeed, formKey, choiceSeed, effectiveCounts, agentItems }) {
+function buildPrintedSections({ sections, pools, seed, mcqChoices, bookTitle, rigor, quoteList, instructionOpts, shuffleOrder, orderSeed, formKey, choiceSeed, effectiveCounts, agentItems, rowConfigById, figuresInScope }) {
   const out = [];
   let number = 1;
   let printedIndex = 0;
@@ -2893,19 +3484,20 @@ function buildPrintedSections({ sections, pools, seed, mcqChoices, bookTitle, ri
     if (count <= 0) return;
 
     const matchingCount = sections.filter((r) => sectionIdOnly(r.id) === 'matching').reduce((sum, r) => sum + (effectiveCounts[r.id] || 0), 0);
-    const ctx = { pools, seed, mcqChoices, bookTitle, rigor, quoteList, matchingCount, agentItems };
+    const ctx = { pools, seed, mcqChoices, bookTitle, rigor, quoteList, matchingCount, agentItems, choiceSeed, formKey, rowConfigById, figurePool: figuresInScope, figureTitle: figuresInScope };
 
     let items = buildSectionItems(id, count, ctx);
     {
       if (shuffleOrder) items = shuffleWithSeed(items, `${orderSeed}|${formKey}|${id}`);
-      if (id === 'mcq') {
+      if (sourceId === 'mcq') {
         items = items.map((item) => {
-          const options = shuffleWithSeed(item.options, `${choiceSeed}|${formKey}|${item.key}`);
+          const options = shuffleWithSeed(item.options || [], `${choiceSeed}|${formKey}|${item.key}`);
           const correctIndex = Math.max(0, options.findIndex((option) => option.correct));
           return { ...item, options, answer: String.fromCharCode(65 + correctIndex) };
         });
       }
-      emitSection(id, SECTION_META[sourceId].title, (SECTION_INSTRUCTIONS[sourceId] || (() => ''))(instructionOpts), row.pts, items);
+      const sectionInstructionOpts = { ...instructionOpts, diagramParts: rowConfigById?.[id]?.diagramParts };
+      emitSection(id, SECTION_META[sourceId].title, (SECTION_INSTRUCTIONS[sourceId] || (() => ''))(sectionInstructionOpts), row.pts, items);
     }
   });
 
@@ -2936,6 +3528,7 @@ function BookPaperView({
   mcqStyle,
   saLines,
   sectionsById,
+  rowConfigById,
   itemEdits,
   onEditItem,
   onSetChoiceCorrect,
@@ -2991,15 +3584,17 @@ function BookPaperView({
     </div>
   );
 
-  const renderItem = (sectionId, item, itemIndex) => {
-    const edit = itemEdits[itemEditKey(sectionId, itemIndex)] || {};
+  const renderItem = (rowId, item, itemIndex) => {
+    const sectionId = sectionIdOnly(rowId);
+    const edit = itemEdits[itemEditKey(rowId, itemIndex)] || {};
     const isMcq = sectionId === 'mcq';
+    const rowConfig = rowConfigById?.[rowId] || {};
     const head = (
       <div style={styles.quizPromptRow}>
         <span style={styles.itemNo}>{`${item.number}.`}</span>
-        <span style={styles.quizPrompt}>{promptFor({ ...item, key: `${sectionId}:${itemIndex}`, sectionId, itemIndex })}</span>
+        <span style={styles.quizPrompt}>{promptFor({ ...item, key: `${rowId}:${itemIndex}`, sectionId: rowId, itemIndex })}</span>
         {teacherKey && isMcq && <span style={styles.keyTag}>{`ANS: ${item.answer}`}</span>}
-        {itemToolbar(sectionId, itemIndex)}
+        {itemToolbar(rowId, itemIndex)}
       </div>
     );
     if (sectionId === 'mcq') {
@@ -3026,7 +3621,7 @@ function BookPaperView({
                   <span style={styles.mcText}>
                     <EditableText
                       value={edit.options ? (edit.options[optionIndex]?.text ?? option.text) : option.text}
-                      onCommit={(next) => onEditItem(sectionId, itemIndex, 'options', options.map((o, i) => ({
+                      onCommit={(next) => onEditItem(rowId, itemIndex, 'options', options.map((o, i) => ({
                         ...o,
                         text: i === optionIndex ? next : o.text
                       })))}
@@ -3049,8 +3644,8 @@ function BookPaperView({
           {Array.from({ length: lines }, (_, lineIndex) => <div key={lineIndex} style={styles.answerLine} />)}
           {keyBox('SAMPLE ANSWER', ((edit.answer ?? item.answer) || 'Answers will vary — look for a clear claim supported by a detail from the text.') + (Array.isArray(item.keyPoints) && item.keyPoints.length ? `\nKey points: ${item.keyPoints.join('; ')}` : ''))}
           <div style={local.lineControls}>
-            <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', Math.max(1, lines - 1))}>− LINES</button>
-            <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', lines + 1)}>+ LINES</button>
+            <button type="button" style={local.toolBtn} onClick={() => onEditItem(rowId, itemIndex, 'lines', Math.max(1, lines - 1))}>− LINES</button>
+            <button type="button" style={local.toolBtn} onClick={() => onEditItem(rowId, itemIndex, 'lines', lines + 1)}>+ LINES</button>
           </div>
         </div>
       );
@@ -3066,7 +3661,7 @@ function BookPaperView({
                 <span
                   key={choice}
                   style={{ ...styles.mcOption, ...(isCorrect ? styles.keyHighlight : {}) }}
-                  onClick={() => onEditItem(sectionId, itemIndex, 'answer', choice)}
+                  onClick={() => onEditItem(rowId, itemIndex, 'answer', choice)}
                   title={`SET ANSWER TO ${choice}`}
                 >
                   <span style={styles.mcLetter}>{choice}</span>
@@ -3106,8 +3701,8 @@ function BookPaperView({
           {Array.from({ length: lines }, (_, lineIndex) => <div key={lineIndex} style={styles.answerLine} />)}
           {keyBox('RUBRIC / TEACHER KEY', (edit.answer ?? item.answer) || 'Thesis · Textual evidence · Analysis · Organization · Conventions')}
           <div style={local.lineControls}>
-            <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', Math.max(1, lines - 1))}>− LINES</button>
-            <button type="button" style={local.toolBtn} onClick={() => onEditItem(sectionId, itemIndex, 'lines', lines + 1)}>+ LINES</button>
+            <button type="button" style={local.toolBtn} onClick={() => onEditItem(rowId, itemIndex, 'lines', Math.max(1, lines - 1))}>− LINES</button>
+            <button type="button" style={local.toolBtn} onClick={() => onEditItem(rowId, itemIndex, 'lines', lines + 1)}>+ LINES</button>
           </div>
         </div>
       );
@@ -3120,20 +3715,20 @@ function BookPaperView({
             <span style={styles.matchTerm}>
               <EditableText
                 value={edit.prompt ?? item.prompt}
-                onCommit={(next) => onEditItem(sectionId, itemIndex, 'prompt', next)}
+                onCommit={(next) => onEditItem(rowId, itemIndex, 'prompt', next)}
               />
             </span>
             <span style={styles.matchDef}>
               <EditableText
                 value={edit.definition ?? item.definition}
-                onCommit={(next) => onEditItem(sectionId, itemIndex, 'definition', next)}
+                onCommit={(next) => onEditItem(rowId, itemIndex, 'definition', next)}
                 multiline
               />
             </span>
             <span style={{ ...styles.matchBlank, ...(teacherKey ? styles.keyHighlight : {}) }}>
               {teacherKey ? item.answer : '______'}
             </span>
-            {itemToolbar(sectionId, itemIndex)}
+            {itemToolbar(rowId, itemIndex)}
           </div>
         </div>
       );
@@ -3148,12 +3743,12 @@ function BookPaperView({
             <span style={styles.quizPrompt}>
               <EditableText
                 value={edit.prompt ?? item.prompt}
-                onCommit={(next) => onEditItem(fmtId('multipleChoice'), itemIndex, 'prompt', next)}
+                onCommit={(next) => onEditItem(rowId, itemIndex, 'prompt', next)}
                 multiline
               />
             </span>
             {teacherKey && <span style={styles.keyTag}>{`ANS: ${item.answer}`}</span>}
-            {itemToolbar(fmtId('multipleChoice'), itemIndex)}
+            {itemToolbar(rowId, itemIndex)}
           </div>
           <div style={styles.mcList}>
             {(item.options || []).map((option, optionIndex) => {
@@ -3163,7 +3758,7 @@ function BookPaperView({
                 <div
                   key={`${item.key}-${optionIndex}`}
                   style={{ ...styles.mcOption, ...(isCorrect ? styles.keyHighlight : {}) }}
-                  onClick={() => onEditItem(fmtId('multipleChoice'), itemIndex, 'answer', letter)}
+                  onClick={() => onEditItem(rowId, itemIndex, 'answer', letter)}
                   title={`SET ${letter} AS CORRECT ANSWER`}
                 >
                   <span style={styles.mcLetter}>{`${letter}.`}</span>
@@ -3173,7 +3768,7 @@ function BookPaperView({
                       onCommit={(next) => {
                         const options = [...(item.options || [])];
                         options[optionIndex] = next;
-                        onEditItem(fmtId('multipleChoice'), itemIndex, 'options', options);
+                        onEditItem(rowId, itemIndex, 'options', options);
                       }}
                     />
                   </span>
@@ -3193,7 +3788,7 @@ function BookPaperView({
             <span style={styles.quizPrompt}>
               <EditableText
                 value={edit.prompt ?? item.prompt}
-                onCommit={(next) => onEditItem(fmtId('fillBlank'), itemIndex, 'prompt', next)}
+                onCommit={(next) => onEditItem(rowId, itemIndex, 'prompt', next)}
                 multiline
               />
             </span>
@@ -3203,7 +3798,7 @@ function BookPaperView({
                 <span style={styles.keyAnswerText}>{item.answer}</span>
               </div>
             )}
-            {itemToolbar(fmtId('fillBlank'), itemIndex)}
+            {itemToolbar(rowId, itemIndex)}
           </div>
         </div>
       );
@@ -3216,10 +3811,10 @@ function BookPaperView({
             <span style={styles.quizPrompt}>
               <EditableText
                 value={edit.prompt ?? item.prompt}
-                onCommit={(next) => onEditItem(fmtId('shortDefinition'), itemIndex, 'prompt', next)}
+                onCommit={(next) => onEditItem(rowId, itemIndex, 'prompt', next)}
               />
             </span>
-            {itemToolbar(fmtId('shortDefinition'), itemIndex)}
+            {itemToolbar(rowId, itemIndex)}
           </div>
           <div style={styles.answerLine} />
           <div style={styles.answerLine} />
@@ -3240,10 +3835,10 @@ function BookPaperView({
             <span style={styles.quizPrompt}>
               <EditableText
                 value={edit.prompt ?? item.prompt}
-                onCommit={(next) => onEditItem(fmtId('writeSentences'), itemIndex, 'prompt', next)}
+                onCommit={(next) => onEditItem(rowId, itemIndex, 'prompt', next)}
               />
             </span>
-            {itemToolbar(fmtId('writeSentences'), itemIndex)}
+            {itemToolbar(rowId, itemIndex)}
           </div>
           {Array.from({ length: item.lines || 3 }, (_, lineIndex) => (
             <div key={lineIndex} style={styles.answerLine} />
@@ -3265,10 +3860,10 @@ function BookPaperView({
             <span style={styles.quizPrompt}>
               <EditableText
                 value={edit.prompt ?? item.term}
-                onCommit={(next) => onEditItem(fmtId('synonymAntonym'), itemIndex, 'prompt', next)}
+                onCommit={(next) => onEditItem(rowId, itemIndex, 'prompt', next)}
               />
             </span>
-            {itemToolbar(fmtId('synonymAntonym'), itemIndex)}
+            {itemToolbar(rowId, itemIndex)}
           </div>
           <div style={styles.blankRow}>
             <span style={styles.wordField}>SYNONYM:</span>
@@ -3295,7 +3890,7 @@ function BookPaperView({
             <span style={styles.quizPrompt}>
               <EditableText
                 value={edit.prompt ?? item.prompt}
-                onCommit={(next) => onEditItem(fmtId('contextClues'), itemIndex, 'prompt', next)}
+                onCommit={(next) => onEditItem(rowId, itemIndex, 'prompt', next)}
                 multiline
               />
             </span>
@@ -3305,7 +3900,7 @@ function BookPaperView({
                 <span style={styles.keyAnswerText}>{item.answer}</span>
               </div>
             )}
-            {itemToolbar(fmtId('contextClues'), itemIndex)}
+            {itemToolbar(rowId, itemIndex)}
           </div>
         </div>
       );
@@ -3318,10 +3913,10 @@ function BookPaperView({
             <span style={styles.quizPrompt}>
               <EditableText
                 value={edit.prompt ?? item.term}
-                onCommit={(next) => onEditItem(fmtId('wordRoots'), itemIndex, 'prompt', next)}
+                onCommit={(next) => onEditItem(rowId, itemIndex, 'prompt', next)}
               />
             </span>
-            {itemToolbar(fmtId('wordRoots'), itemIndex)}
+            {itemToolbar(rowId, itemIndex)}
           </div>
           <div style={styles.blankRow}>
             <span style={styles.wordField}>ROOT / PREFIX / SUFFIX:</span>
@@ -3340,6 +3935,237 @@ function BookPaperView({
         </div>
       );
     }
+    if (sectionId === 'diagram_id') {
+      const parts = clamp(toInt(item.parts ?? rowConfig.diagramParts ?? 6, 6), 3, 12);
+      return (
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+          {head}
+          <div style={local.printBox}>
+            <div style={local.printBoxTitle}>{String(item.figureTitle || 'SELECTED FIGURE').toUpperCase()}</div>
+            {Array.from({ length: parts }, (_, partIndex) => (
+              <div key={partIndex} style={local.numberedBlank}>{`${partIndex + 1}. ______________________________________`}</div>
+            ))}
+          </div>
+          {keyBox('ANSWER', edit.answer ?? item.answer)}
+        </div>
+      );
+    }
+
+    if (sectionId === 'bio_punnett') {
+      const variant = item.variant || rowConfig.bioVariant || 'monohybrid';
+      const size = clamp(toInt(item.gridSize ?? (variant === 'dihybrid' ? 4 : 2), 2), 2, 4);
+      const gametes1 = item.gametes1 || (size === 4 ? ['AB', 'Ab', 'aB', 'ab'] : ['A', 'a']);
+      const gametes2 = item.gametes2 || gametes1;
+      const showHeaders = rowConfig.bioHelper !== false;
+      return (
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+          {head}
+          <div style={local.printBox}>
+            <div style={local.printBoxTitle}>{`${variant === 'dihybrid' ? 'DIHYBRID 4×4' : 'PUNNETT 2×2'} — ${String(item.cross || '').toUpperCase()}`}</div>
+            <table style={local.punnettTable}>
+              {showHeaders && (
+                <thead>
+                  <tr>
+                    <th style={local.punnettCorner} />
+                    {gametes2.map((gamete, colIndex) => <th key={`h-${colIndex}`} style={local.punnettHead}>{gamete}</th>)}
+                  </tr>
+                </thead>
+              )}
+              <tbody>
+                {Array.from({ length: size }, (_, rowIndex) => (
+                  <tr key={rowIndex}>
+                    {showHeaders && <th style={local.punnettHead}>{gametes1[rowIndex] || ''}</th>}
+                    {Array.from({ length: size }, (_, colIndex) => <td key={colIndex} style={local.punnettCell} />)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {keyBox('ANSWER', edit.answer ?? item.answer)}
+        </div>
+      );
+    }
+
+    if (sectionId === 'bio_pedigree') {
+      const generations = clamp(toInt(item.generations ?? rowConfig.bioCount ?? 3, 3), 3, 4);
+      return (
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+          {head}
+          <div style={local.printBox}>
+            <div style={local.printBoxTitle}>{`PEDIGREE — ${generations} GENERATIONS`}</div>
+            {Array.from({ length: generations }, (_, genIndex) => (
+              <div key={genIndex} style={local.pedigreeRow}>
+                <span style={local.pedigreeGen}>{`GEN ${romanNumeral(genIndex + 1)}`}</span>
+                <div style={local.pedigreeSpace} />
+              </div>
+            ))}
+            <div style={local.printLine}>{'MOST LIKELY INHERITANCE PATTERN: ______________________________'}</div>
+          </div>
+          {keyBox('ANSWER', edit.answer ?? item.answer)}
+        </div>
+      );
+    }
+
+    if (sectionId === 'bio_dna_pipeline') {
+      const variant = item.variant || rowConfig.bioVariant || 'central_dogma';
+      const codons = clamp(toInt(item.codons ?? rowConfig.bioCount ?? 4, 4), 3, 6);
+      const dnaParts = String(item.dna || '').split(/\s+/).filter(Boolean);
+      const dnaCells = Array.from({ length: codons }, (_, idx) => dnaParts[idx] || '_____');
+      const blankCells = Array.from({ length: codons }, () => '______');
+      const rows = variant === 'replication'
+        ? [{ label: "DNA 3'→5'", cells: dnaCells }, { label: "DNA 5'→3'", cells: blankCells }]
+        : variant === 'transcription'
+          ? [{ label: "DNA 3'→5'", cells: dnaCells }, { label: "mRNA 5'→3'", cells: blankCells }]
+          : [{ label: "DNA 3'→5'", cells: dnaCells }, { label: "mRNA 5'→3'", cells: blankCells }, { label: 'Amino Acid', cells: blankCells }];
+      const gridStyle = { ...local.pipelineRow, gridTemplateColumns: `112px repeat(${codons}, 1fr)` };
+      return (
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+          {head}
+          <div style={local.printBox}>
+            <div style={local.printBoxTitle}>ALIGNED PIPELINE — {codons} CODONS</div>
+            {rows.map((row) => (
+              <div key={row.label} style={gridStyle}>
+                <div style={local.pipelineLabel}>{row.label}</div>
+                {row.cells.map((cell, idx) => <div key={idx} style={local.pipelineCell}>{cell}</div>)}
+              </div>
+            ))}
+            {rowConfig.bioHelper !== false && (
+              <div style={local.printNote}>{`MINI CODON CHART: ${item.codonChart || MINI_CODON_CHART_NOTE}`}</div>
+            )}
+          </div>
+          {keyBox('ANSWER', edit.answer ?? item.answer)}
+        </div>
+      );
+    }
+
+    if (sectionId === 'bio_process_order') {
+      const steps = clamp(toInt(item.steps ?? rowConfig.bioCount ?? 5, 5), 4, 8);
+      const wordBank = item.wordBank || item.ordered || [];
+      return (
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+          {head}
+          {rowConfig.bioHelper !== false && wordBank.length > 0 && (
+            <div style={local.wordBankBox}>
+              <div style={local.printBoxTitle}>WORD BANK</div>
+              <div>{wordBank.join(' · ')}</div>
+            </div>
+          )}
+          <div style={local.printBox}>
+            {Array.from({ length: steps }, (_, stepIndex) => (
+              <div key={stepIndex} style={local.numberedBlank}>{`${stepIndex + 1}. ____________________________________`}</div>
+            ))}
+          </div>
+          {keyBox('ANSWER', edit.answer ?? item.answer)}
+        </div>
+      );
+    }
+
+    if (sectionId === 'bio_cladogram') {
+      const taxa = item.taxa && item.taxa.length ? item.taxa : ['Taxon 1', 'Taxon 2', 'Taxon 3', 'Taxon 4'];
+      const layout = cladogramLayout(taxa);
+      const traits = item.traits || [];
+      return (
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+          {head}
+          <div style={local.printBox}>
+            <div style={local.printBoxTitle}>{`CLADOGRAM — ${taxa.length} TAXA`}</div>
+            <svg viewBox={`0 0 ${layout.width} ${layout.height}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
+              {layout.edges.map((edge, edgeIndex) => (
+                <line key={edgeIndex} x1={edge.x1} y1={edge.y1} x2={edge.x2} y2={edge.y2} stroke="#1c1c1c" strokeWidth="1.4" />
+              ))}
+              {layout.tips.map((tip, tipIndex) => (
+                <text key={tipIndex} x={tip.x + 4} y={tip.y + 3} fontSize="8" fill="#1c1c1c">{tip.taxon}</text>
+              ))}
+            </svg>
+            {rowConfig.bioHelper !== false && traits.length > 0 && (
+              <table style={local.matrixTable}>
+                <thead>
+                  <tr>
+                    <th style={local.matrixHead}>TRAIT</th>
+                    {taxa.map((taxon, idx) => <th key={idx} style={local.matrixHead}>{taxon}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {traits.map((trait, traitIndex) => (
+                    <tr key={traitIndex}>
+                      <td style={local.matrixCell}>{trait}</td>
+                      {taxa.map((_, idx) => <td key={idx} style={local.matrixCell} />)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+          {keyBox('ANSWER', edit.answer ?? item.answer)}
+        </div>
+      );
+    }
+
+    if (sectionId === 'bio_food_web') {
+      const nodes = item.nodes && item.nodes.length ? item.nodes : ['Producer', 'Primary consumer', 'Secondary consumer', 'Decomposer'];
+      return (
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+          {head}
+          <div style={local.printBox}>
+            <div style={local.printBoxTitle}>DRAW ENERGY-FLOW ARROWS</div>
+            <div style={local.foodWebGrid}>
+              {nodes.map((node, nodeIndex) => <span key={nodeIndex} style={local.foodWebNode}>{node}</span>)}
+            </div>
+            <div style={local.foodWebSpace} />
+          </div>
+          {keyBox('ANSWER', edit.answer ?? item.answer)}
+        </div>
+      );
+    }
+
+    if (sectionId === 'bio_graph_error') {
+      const data = item.data || [];
+      return (
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+          {head}
+          <div style={local.printBox}>
+            <svg viewBox="0 0 320 172" style={{ width: '100%', height: 'auto', display: 'block' }}>
+              <rect x="2" y="2" width="316" height="168" fill="none" stroke="#1c1c1c" strokeWidth="1.2" />
+              {[0, 1, 2, 3, 4, 5].map((lineIndex) => (
+                <g key={lineIndex}>
+                  <line x1="48" y1={24 + lineIndex * 22} x2="298" y2={24 + lineIndex * 22} stroke="#bdbdbd" strokeWidth="0.7" />
+                  <line x1={48 + lineIndex * 46} y1="24" x2={48 + lineIndex * 46} y2="146" stroke="#bdbdbd" strokeWidth="0.7" />
+                </g>
+              ))}
+              <line x1="48" y1="146" x2="48" y2="24" stroke="#1c1c1c" strokeWidth="1.4" />
+              <line x1="48" y1="146" x2="298" y2="146" stroke="#1c1c1c" strokeWidth="1.4" />
+              <text x="56" y="17" fontSize="8" fill="#1c1c1c">Y-AXIS (MEAN ± SEM)</text>
+              <text x="220" y="162" fontSize="8" fill="#1c1c1c">X-AXIS</text>
+              {data.map((entry, idx) => (
+                <text key={entry.name} x={56 + idx * 38} y="157" fontSize="6.5" fill="#1c1c1c">{entry.name.slice(0, 8)}</text>
+              ))}
+            </svg>
+            <div style={local.printNote}>PLOT EACH GROUP AS A BAR, POINT, OR BOX WITH ±SEM ERROR BARS.</div>
+            {rowConfig.bioHelper !== false && (
+              <div style={local.printLine}>DO THE ERROR BARS OVERLAP? YES / NO — EXPLAIN: ______________________________</div>
+            )}
+          </div>
+          {keyBox('ANSWER', edit.answer ?? item.answer)}
+        </div>
+      );
+    }
+
+    if (sectionId === 'bio_cer') {
+      const lines = clamp(toInt(item.lines ?? rowConfig.bioCount ?? 3, 3), 2, 5);
+      return (
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+          {head}
+          {['CLAIM:', 'EVIDENCE:', 'REASONING:'].map((label) => (
+            <div key={label} style={local.cerBox}>
+              <div style={local.printBoxTitle}>{label}</div>
+              {Array.from({ length: lines }, (_, lineIndex) => <div key={lineIndex} style={local.cerLine} />)}
+            </div>
+          ))}
+          {keyBox('SAMPLE ANSWER', edit.answer ?? item.answer)}
+        </div>
+      );
+    }
+
     return null;
   };
 
@@ -3477,9 +4303,9 @@ function BookPaperView({
                   {!block.continued && block.instructions && (
                     <div style={styles.paperSectionInstructions}>{block.instructions}</div>
                   )}
-                  {sectionId === 'matching'
+                  {sourceId === 'matching'
                     ? renderMatching(block)
-                    : block.items.map((item, itemIndex) => renderItem(sourceId, { ...item, sectionId, itemIndex }, itemIndex))}
+                    : block.items.map((item, itemIndex) => renderItem(sectionId, { ...item, sectionId, itemIndex }, itemIndex))}
                   {(!block.continued) && sectionsAddButton(sectionId)}
                 </div>
               );
@@ -3740,5 +4566,178 @@ const local = {
     color: '#666',
     letterSpacing: '0.6px',
     marginLeft: '8px'
+  },
+  bioSelect: {
+    width: '100%',
+    marginTop: '4px',
+    marginBottom: '6px',
+    padding: '6px 8px',
+    fontFamily: 'inherit',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.5px',
+    color: '#f5f1dd',
+    backgroundColor: '#0d130d',
+    border: '1px solid #2f6f2f',
+    borderRadius: '4px',
+    cursor: 'pointer'
+  },
+  printBox: {
+    marginTop: '6px',
+    marginLeft: '22px',
+    padding: '8px',
+    border: '1.4px solid #1c1c1c',
+    backgroundColor: '#ffffff',
+    color: '#1c1c1c'
+  },
+  printBoxTitle: {
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.7px',
+    marginBottom: '4px',
+    color: '#1c1c1c'
+  },
+  printNote: {
+    marginTop: '5px',
+    fontSize: '0.55rem',
+    lineHeight: 1.45,
+    color: '#1c1c1c'
+  },
+  printLine: {
+    marginTop: '7px',
+    fontSize: '0.58rem',
+    fontWeight: 'bold',
+    color: '#1c1c1c'
+  },
+  numberedBlank: {
+    fontSize: '0.64rem',
+    lineHeight: 1.9,
+    letterSpacing: '0.2px',
+    color: '#1c1c1c',
+    borderBottom: '1px solid #d0d0d0'
+  },
+  punnettTable: {
+    borderCollapse: 'collapse',
+    tableLayout: 'fixed',
+    marginTop: '2px'
+  },
+  punnettCorner: {
+    width: '32px',
+    height: '28px',
+    border: '1px solid #1c1c1c'
+  },
+  punnettHead: {
+    minWidth: '38px',
+    height: '26px',
+    border: '1px solid #1c1c1c',
+    fontSize: '0.55rem',
+    fontWeight: 'bold',
+    textAlign: 'center',
+    padding: '2px'
+  },
+  punnettCell: {
+    width: '38px',
+    height: '36px',
+    border: '1px solid #1c1c1c'
+  },
+  pedigreeRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    marginTop: '5px'
+  },
+  pedigreeGen: {
+    width: '46px',
+    fontSize: '0.56rem',
+    fontWeight: 'bold',
+    color: '#1c1c1c'
+  },
+  pedigreeSpace: {
+    flex: 1,
+    minHeight: '24px',
+    border: '1px dashed #777777'
+  },
+  pipelineRow: {
+    display: 'grid',
+    borderTop: '1px solid #1c1c1c',
+    borderLeft: '1px solid #1c1c1c'
+  },
+  pipelineLabel: {
+    padding: '4px 3px',
+    borderRight: '1px solid #1c1c1c',
+    borderBottom: '1px solid #1c1c1c',
+    fontSize: '0.55rem',
+    fontWeight: 'bold',
+    color: '#1c1c1c'
+  },
+  pipelineCell: {
+    padding: '4px 2px',
+    borderRight: '1px solid #1c1c1c',
+    borderBottom: '1px solid #1c1c1c',
+    fontSize: '0.55rem',
+    textAlign: 'center',
+    letterSpacing: '0.4px',
+    color: '#1c1c1c'
+  },
+  wordBankBox: {
+    marginTop: '6px',
+    marginLeft: '22px',
+    padding: '6px 8px',
+    border: '1px dashed #1c1c1c',
+    fontSize: '0.58rem',
+    lineHeight: 1.5,
+    color: '#1c1c1c'
+  },
+  matrixTable: {
+    width: '100%',
+    borderCollapse: 'collapse',
+    marginTop: '8px',
+    tableLayout: 'fixed'
+  },
+  matrixHead: {
+    border: '1px solid #1c1c1c',
+    padding: '3px 4px',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    color: '#1c1c1c',
+    textAlign: 'center'
+  },
+  matrixCell: {
+    border: '1px solid #1c1c1c',
+    height: '20px',
+    padding: '2px 4px',
+    fontSize: '0.52rem',
+    color: '#1c1c1c',
+    textAlign: 'center'
+  },
+  foodWebGrid: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '5px',
+    marginTop: '4px'
+  },
+  foodWebNode: {
+    border: '1px solid #1c1c1c',
+    padding: '3px 7px',
+    fontSize: '0.55rem',
+    color: '#1c1c1c',
+    backgroundColor: '#f4f4f4'
+  },
+  foodWebSpace: {
+    height: '72px',
+    marginTop: '6px',
+    borderTop: '1px dashed #777777',
+    borderBottom: '1px dashed #777777'
+  },
+  cerBox: {
+    marginTop: '8px',
+    marginLeft: '22px',
+    padding: '6px 8px',
+    border: '1.4px solid #1c1c1c',
+    color: '#1c1c1c'
+  },
+  cerLine: {
+    height: '22px',
+    borderBottom: '1px solid #9a9a9a'
   }
 };
