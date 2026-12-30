@@ -30,7 +30,9 @@ export const unitsPart1 = [
             ['control group', 'A group kept under normal conditions for comparison.'],
             ['constant', 'A factor kept unchanged during an experiment.'],
             ['observation', 'Information gathered directly through the senses or instruments.'],
-            ['inference', 'A conclusion based on observations and prior knowledge.']
+            ['inference', 'A conclusion based on observations and prior knowledge.'],
+            ['Quantitative data', 'Numerical information measured or counted in an experiment.'],
+            ['Qualitative data', 'Descriptive information observed with the senses, such as color or texture.']
           ],
           [],
           [
@@ -95,7 +97,7 @@ export const unitsPart1 = [
             ['wet mount', 'A slide prepared with a specimen in a drop of water.']
           ],
           [
-            ['Total Magnification', 'M_total = M_ocular x M_objective', String.raw`\\text{Total Magnification} = M_{\\text{ocular}} \\times M_{\\text{objective}}`, 'M_ocular = eyepiece magnification, M_objective = objective magnification', 'multiply the two lens powers']
+            ['Total Magnification', 'M_total = M_ocular x M_objective', String.raw`\text{Total Magnification} = M_{\text{ocular}} \times M_{\text{objective}}`, 'M_ocular = eyepiece magnification, M_objective = objective magnification', 'multiply the two lens powers']
           ],
           [
             {
@@ -163,7 +165,8 @@ export const unitsPart1 = [
             ['buffer', 'A substance that resists changes in pH.']
           ],
           [
-            ['pH and pOH', 'pH + pOH = 14', String.raw`\\text{pH} + \\text{pOH} = 14`, 'pH = acidity, pOH = basicity measure', 'the two values sum to 14']
+            ['pH and pOH', 'pH + pOH = 14', String.raw`\text{pH} + \text{pOH} = 14`, 'pH = acidity, pOH = basicity measure', 'the two values sum to 14'],
+            ['pH', 'pH = −log[H⁺]', String.raw`\text{pH} = -\log[\text{H}^+]`, '[H⁺] = hydrogen ion concentration (M)', 'lower pH means higher hydrogen ion concentration']
           ],
           [
             {
@@ -228,7 +231,10 @@ export const unitsPart1 = [
             ['nucleic acid', 'DNA or RNA, a molecule that stores or carries genetic information.'],
             ['nucleotide', 'The monomer of a nucleic acid.'],
             ['dehydration synthesis', 'A reaction that joins monomers by removing water.'],
-            ['hydrolysis', 'A reaction that splits polymers by adding water.']
+            ['hydrolysis', 'A reaction that splits polymers by adding water.'],
+            ['Glycogen', 'A storage polysaccharide made of glucose units in animals and fungi.'],
+            ['Cellulose', 'A structural polysaccharide that makes up plant cell walls.'],
+            ['Starch', 'A storage polysaccharide made of glucose units in plants.']
           ],
           [],
           [
@@ -299,7 +305,9 @@ export const unitsPart1 = [
             ['ribosome', 'The structure that builds proteins.'],
             ['flagellum', 'A tail-like structure that helps some cells move.'],
             ['unicellular', 'Made of a single cell.'],
-            ['multicellular', 'Made of many cells.']
+            ['multicellular', 'Made of many cells.'],
+            ['Stem cell', 'A cell that can divide and become different specialized cell types.'],
+            ['Cell differentiation', 'The process by which a cell becomes specialized for a specific job.']
           ],
           [],
           [
@@ -490,9 +498,12 @@ export const unitsPart1 = [
             ['turgor pressure', 'The pressure of water pushing against the cell wall.'],
             ['active transport', 'Movement of particles against the concentration gradient using energy.'],
             ['endocytosis', 'Taking materials into the cell by membrane vesicles.'],
-            ['exocytosis', 'Releasing materials from the cell by vesicles.']
+            ['exocytosis', 'Releasing materials from the cell by vesicles.'],
+            ['Plasmolysis', 'The shrinking of a plant cell cytoplasm away from the cell wall when water leaves the cell.']
           ],
-          [],
+          [
+            ['Osmosis Direction', 'Water moves: hypotonic → hypertonic (high water → low water)', String.raw`\text{hypotonic} \rightarrow \text{hypertonic}`, 'net water movement across a semipermeable membrane', 'water moves toward higher solute concentration']
+          ],
           [
             {
               title: 'Predict Water Movement',

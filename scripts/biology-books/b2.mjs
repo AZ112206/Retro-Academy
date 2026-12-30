@@ -31,7 +31,7 @@ export const unitsPart2 = [
             ['optimal pH/temperature', 'The conditions at which an enzyme works best.']
           ],
           [
-            ['ATP Cycle', 'ATP <=> ADP + Pi + Energy', String.raw`\\text{ATP} \\rightleftharpoons \\text{ADP} + \\text{P}_i + \\text{Energy}`, 'ATP = energy carrier, ADP = lower-energy form, Pi = phosphate', 'ATP releases energy when it loses a phosphate']
+            ['ATP Cycle', 'ATP <=> ADP + Pi + Energy', String.raw`\text{ATP} \rightleftharpoons \text{ADP} + \text{P}_i + \text{Energy}`, 'ATP = energy carrier, ADP = lower-energy form, Pi = phosphate', 'ATP releases energy when it loses a phosphate']
           ],
           [
             {
@@ -95,7 +95,7 @@ export const unitsPart2 = [
             ['stomata', 'Small openings in leaves that allow gas exchange.']
           ],
           [
-            ['Photosynthesis', '6CO2 + 6H2O + Light -> C6H12O6 + 6O2', String.raw`6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} + \\text{Light} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2`, 'CO2 = carbon dioxide, H2O = water, C6H12O6 = glucose, O2 = oxygen', 'carbon dioxide and water plus light become glucose and oxygen']
+            ['Photosynthesis', '6CO2 + 6H2O + Light -> C6H12O6 + 6O2', String.raw`6\,\text{CO}_2 + 6\,\text{H}_2\text{O} + \text{Light} \rightarrow \text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2`, 'CO2 = carbon dioxide, H2O = water, C6H12O6 = glucose, O2 = oxygen', 'carbon dioxide and water plus light become glucose and oxygen']
           ],
           [
             {
@@ -161,7 +161,7 @@ export const unitsPart2 = [
             ['ATP yield', 'The amount of ATP produced by respiration.']
           ],
           [
-            ['Cellular Respiration', 'C6H12O6 + 6O2 -> 6CO2 + 6H2O + ATP', String.raw`\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2 \\rightarrow 6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} + \\text{ATP}`, 'C6H12O6 = glucose, O2 = oxygen, CO2 = carbon dioxide, H2O = water, ATP = energy', 'glucose and oxygen become carbon dioxide, water, and energy']
+            ['Cellular Respiration', 'C6H12O6 + 6O2 -> 6CO2 + 6H2O + ATP', String.raw`\text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2 \rightarrow 6\,\text{CO}_2 + 6\,\text{H}_2\text{O} + \text{ATP}`, 'C6H12O6 = glucose, O2 = oxygen, CO2 = carbon dioxide, H2O = water, ATP = energy', 'glucose and oxygen become carbon dioxide, water, and energy']
           ],
           [
             {
@@ -223,7 +223,9 @@ export const unitsPart2 = [
             ['yeast', 'A fungus used in baking and brewing that ferments sugars.'],
             ['muscle fatigue', 'Reduced muscle performance linked to lactic acid buildup.']
           ],
-          [],
+          [
+            ['Fermentation (Lactic Acid)', 'glucose → 2 ATP + 2 lactate', String.raw`\text{glucose} \rightarrow 2\,\text{ATP} + 2\,\text{lactate}`, 'anaerobic ATP yield per glucose molecule', 'lactic acid fermentation yields 2 ATP per glucose']
+          ],
           [
             {
               title: 'Choose the Pathway',
@@ -295,7 +297,7 @@ export const unitsPart2 = [
             ['tumor', 'A mass of cells produced by uncontrolled division.']
           ],
           [
-            ['SA:V Ratio', 'SA:V = 6 / s', String.raw`\\text{SA:V Ratio} = \\dfrac{6 s^2}{s^3} = \\dfrac{6}{s}`, 's = side length of a cube-shaped cell', 'surface area grows slower than volume']
+            ['SA:V Ratio', 'SA:V = 6 / s', String.raw`\text{SA:V Ratio} = \dfrac{6 s^2}{s^3} = \dfrac{6}{s}`, 's = side length of a cube-shaped cell', 'surface area grows slower than volume']
           ],
           [
             {
@@ -427,7 +429,9 @@ export const unitsPart2 = [
             ['Meiosis II', 'The second meiotic division that separates sister chromatids.'],
             ['reduction division', 'The division that halves the chromosome number.']
           ],
-          [],
+          [
+            ['Mitosis vs. Meiosis Outcome', 'Mitosis: 2n → 2 × 2n | Meiosis: 2n → 4 × n', String.raw`\text{Mitosis: } 2n \rightarrow 2(2n) \quad | \quad \text{Meiosis: } 2n \rightarrow 4(n)`, '2n = diploid, n = haploid', 'mitosis keeps the chromosome number; meiosis halves it']
+          ],
           [
             {
               title: 'Chromosome Number After Meiosis',

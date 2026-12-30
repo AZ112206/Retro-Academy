@@ -89,6 +89,10 @@
                 {
                   "term": "emergent properties",
                   "definition": "New properties that appear when parts combine into a larger system, such as life emerging from molecules."
+                },
+                {
+                  "term": "Sample standard deviation",
+                  "definition": "A measure of how far the values in a sample spread from the sample mean, using n − 1 degrees of freedom."
                 }
               ],
               "figureIds": [
@@ -108,6 +112,13 @@
                   "equation": "mean = Σx / n",
                   "latex": "\\bar{x} = \\dfrac{\\sum x}{n}",
                   "variables": "Σx = sum of measurements, n = number of measurements."
+                },
+                {
+                  "id": "form-bio-1-1-sample-standard-deviation",
+                  "name": "Sample Standard Deviation",
+                  "equation": "s = √[ Σ(xᵢ − x̄)² ÷ (n − 1) ]",
+                  "latex": "s = \\sqrt{\\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}}",
+                  "variables": "xᵢ = data value, x̄ = sample mean, n = sample size"
                 }
               ],
               "workedExamples": [
@@ -887,6 +898,14 @@
                 {
                   "term": "microfilament",
                   "definition": "A thin actin fiber that helps the cell change shape and move."
+                },
+                {
+                  "term": "Cell differentiation",
+                  "definition": "The process by which a cell becomes specialized for a specific job."
+                },
+                {
+                  "term": "Stem cell",
+                  "definition": "A cell that can divide and become different specialized cell types."
                 }
               ],
               "figureIds": [
@@ -4452,6 +4471,14 @@
                 {
                   "term": "transcription factor",
                   "definition": "A protein that helps control transcription."
+                },
+                {
+                  "term": "Enhancer",
+                  "definition": "A DNA sequence that binds activators to help increase transcription of a gene."
+                },
+                {
+                  "term": "Activator",
+                  "definition": "A protein that binds an enhancer to help turn on transcription."
                 }
               ],
               "figureIds": [
@@ -4634,7 +4661,15 @@
               "figureIds": [
                 "bio-hon-gel-electro"
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "id": "form-bio-12-2-pcr-amplification",
+                  "name": "PCR Amplification",
+                  "equation": "N = N₀ × 2ⁿ",
+                  "latex": "N = N_0 \\cdot 2^n",
+                  "variables": "N₀ = starting DNA copies, n = number of PCR cycles"
+                }
+              ],
               "workedExamples": [
                 {
                   "id": "ex-bio-honors-12-2-1",
@@ -6437,6 +6472,13 @@
                   "equation": "D = 1 - Σ(n/N)²",
                   "latex": "D = 1 - \\sum \\left(\\dfrac{n}{N}\\right)^2",
                   "variables": "n = individuals of a species, N = total individuals."
+                },
+                {
+                  "id": "form-bio-17-2-10-energy-transfer-rule",
+                  "name": "10% Energy Transfer Rule",
+                  "equation": "Eₙ₊₁ = 0.10 × Eₙ",
+                  "latex": "E_{n+1} = 0.10 \\times E_n",
+                  "variables": "Eₙ = energy at trophic level n"
                 }
               ],
               "workedExamples": [
@@ -7193,12 +7235,32 @@
                 {
                   "term": "negative feedback",
                   "definition": "A response that reduces a stimulus."
+                },
+                {
+                  "term": "Stroke volume",
+                  "definition": "The amount of blood pumped by one ventricle in one heartbeat."
+                },
+                {
+                  "term": "Cardiac output",
+                  "definition": "The volume of blood pumped by the heart per minute; heart rate times stroke volume."
+                },
+                {
+                  "term": "Red blood cell",
+                  "definition": "A blood cell that carries oxygen using the protein hemoglobin."
                 }
               ],
               "figureIds": [
                 "bio-hon-alveoli"
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "id": "form-bio-19-2-cardiac-output",
+                  "name": "Cardiac Output",
+                  "equation": "CO = HR × SV",
+                  "latex": "CO = HR \\times SV",
+                  "variables": "HR = heart rate (beats/min), SV = stroke volume (mL/beat)"
+                }
+              ],
               "workedExamples": [
                 {
                   "id": "ex-bio-honors-19-2-1",

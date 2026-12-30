@@ -34,7 +34,7 @@ export const unitsPart2 = [
             ['intracellular receptor', 'A receptor inside the cell for hydrophobic ligands.']
           ],
           [
-            ['Signal Cascade', 'ligand -> receptor -> relay -> response', String.raw`\\text{ligand} \\rightarrow \\text{receptor} \\rightarrow \\text{relay} \\rightarrow \\text{response}`, 'Each step passes and often amplifies the signal.']
+            ['Signal Cascade', 'ligand -> receptor -> relay -> response', String.raw`\text{ligand} \rightarrow \text{receptor} \rightarrow \text{relay} \rightarrow \text{response}`, 'Each step passes and often amplifies the signal.']
           ],
           [
             { title: 'Compare GPCR and RTK', prompt: 'How does an RTK start a signal differently from a GPCR?', steps: ['An RTK dimerizes and autophosphorylates tyrosines.', 'A GPCR activates a G protein by exchanging GDP for GTP.'], answer: 'RTK uses dimerization and phosphorylation; GPCR uses G protein activation.' },
@@ -98,8 +98,8 @@ export const unitsPart2 = [
             ['apoptosis', 'Programmed cell death.']
           ],
           [
-            ['Signal Amplification', '1 ligand -> many second messengers -> massive response', String.raw`1\\,\\text{ligand} \\rightarrow \\text{many cAMP} \\rightarrow \\text{massive response}`, 'Cascades amplify small signals.'],
-            ['Phosphorylation', 'protein + ATP -> phosphoprotein + ADP', String.raw`\\text{protein} + \\text{ATP} \\xrightarrow{\\text{kinase}} \\text{phosphoprotein} + \\text{ADP}`, 'Kinases use ATP to phosphorylate targets.']
+            ['Signal Amplification', '1 ligand -> many second messengers -> massive response', String.raw`1\,\text{ligand} \rightarrow \text{many cAMP} \rightarrow \text{massive response}`, 'Cascades amplify small signals.'],
+            ['Phosphorylation', 'protein + ATP -> phosphoprotein + ADP', String.raw`\text{protein} + \text{ATP} \xrightarrow{\text{kinase}} \text{phosphoprotein} + \text{ADP}`, 'Kinases use ATP to phosphorylate targets.']
           ],
           [
             { title: 'Amplify a Signal', prompt: 'One ligand activates 10 enzymes, and each activates 100 cAMP molecules. How many cAMP molecules are produced?', steps: ['Multiply the amplification at each step.', '1 x 10 x 100 = 1,000 cAMP molecules.'], answer: '1,000 molecules' },
@@ -165,8 +165,8 @@ export const unitsPart2 = [
             ['glucagon', 'A hormone that raises blood glucose.']
           ],
           [
-            ['Negative Feedback', 'change -> response opposes change', String.raw`\\text{change} \\rightarrow \\text{response opposes change}`, 'Negative feedback restores the set point.'],
-            ['Positive Feedback', 'change -> response amplifies change', String.raw`\\text{change} \\rightarrow \\text{response amplifies change}`, 'Positive feedback drives a process to completion.']
+            ['Negative Feedback', 'change -> response opposes change', String.raw`\text{change} \rightarrow \text{response opposes change}`, 'Negative feedback restores the set point.'],
+            ['Positive Feedback', 'change -> response amplifies change', String.raw`\text{change} \rightarrow \text{response amplifies change}`, 'Positive feedback drives a process to completion.']
           ],
           [
             { title: 'Trace Blood Glucose', prompt: 'After a meal, blood glucose rises. Describe the negative feedback loop.', steps: ['The pancreas detects high glucose and releases insulin.', 'Insulin promotes glucose uptake and storage, lowering blood glucose.'], answer: 'Insulin lowers blood glucose back toward the set point.' },
@@ -228,8 +228,8 @@ export const unitsPart2 = [
             ['receptor', 'A protein that receives and responds to a signal molecule.']
           ],
           [
-            ['G Protein Switch', 'GTP bound = ON; GDP bound = OFF', String.raw`\\text{GTP-bound} = \\text{ON} \\quad \\text{GDP-bound} = \\text{OFF}`, 'G proteins toggle between active and inactive states.'],
-            ['Signal Termination', 'phosphodiesterase breaks cAMP', String.raw`\\text{cAMP} \\xrightarrow{\\text{phosphodiesterase}} \\text{AMP}`, 'Breaking down cAMP stops the signal.']
+            ['G Protein Switch', 'GTP bound = ON; GDP bound = OFF', String.raw`\text{GTP-bound} = \text{ON} \quad \text{GDP-bound} = \text{OFF}`, 'G proteins toggle between active and inactive states.'],
+            ['Signal Termination', 'phosphodiesterase breaks cAMP', String.raw`\text{cAMP} \xrightarrow{\text{phosphodiesterase}} \text{AMP}`, 'Breaking down cAMP stops the signal.']
           ],
           [
             { title: 'Explain Cholera Toxin', prompt: 'Why does cholera toxin cause massive fluid loss?', steps: ['It locks G proteins in the active GTP state.', 'Continuous signaling opens ion channels and drives water loss.'], answer: 'Locked G proteins cause continuous signaling and fluid loss.' },
@@ -301,8 +301,8 @@ export const unitsPart2 = [
             ['photophosphorylation', 'ATP synthesis driven by light energy.']
           ],
           [
-            ['Photosynthesis Equation', '6 CO2 + 6 H2O + light -> C6H12O6 + 6 O2', String.raw`6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} + \\text{Light} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2`, 'Overall photosynthesis equation.'],
-            ['Light Reactions', '2 H2O + 2 NADP+ + ~3 ADP -> O2 + 2 NADPH + ~3 ATP', String.raw`2\\,\\text{H}_2\\text{O} + 2\\,\\text{NADP}^+ \\rightarrow \\text{O}_2 + 2\\,\\text{NADPH}`, 'Water splitting releases oxygen.']
+            ['Photosynthesis Equation', '6 CO2 + 6 H2O + light -> C6H12O6 + 6 O2', String.raw`6\,\text{CO}_2 + 6\,\text{H}_2\text{O} + \text{Light} \rightarrow \text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2`, 'Overall photosynthesis equation.'],
+            ['Light Reactions', '2 H2O + 2 NADP+ + ~3 ADP -> O2 + 2 NADPH + ~3 ATP', String.raw`2\,\text{H}_2\text{O} + 2\,\text{NADP}^+ \rightarrow \text{O}_2 + 2\,\text{NADPH}`, 'Water splitting releases oxygen.']
           ],
           [
             { title: 'Compare Photosystems', prompt: 'Which photosystem splits water and which makes NADPH?', steps: ['Photosystem II splits water and releases O2.', 'Photosystem I passes electrons to NADP+ to make NADPH.'], answer: 'PSII splits water; PSI makes NADPH.' },
@@ -366,8 +366,8 @@ export const unitsPart2 = [
             ['stomata', 'Pores that regulate gas exchange.']
           ],
           [
-            ['Calvin Cycle', '3 CO2 + 9 ATP + 6 NADPH -> 1 G3P', String.raw`3\\,\\text{CO}_2 + 9\\,\\text{ATP} + 6\\,\\text{NADPH} \\rightarrow 1\\,\\text{G3P}`, 'Three turns produce one G3P.'],
-            ['Overall Photosynthesis', '6 CO2 + 6 H2O -> C6H12O6 + 6 O2', String.raw`6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2`, 'Light energy drives the reaction.']
+            ['Calvin Cycle', '3 CO2 + 9 ATP + 6 NADPH -> 1 G3P', String.raw`3\,\text{CO}_2 + 9\,\text{ATP} + 6\,\text{NADPH} \rightarrow 1\,\text{G3P}`, 'Three turns produce one G3P.'],
+            ['Overall Photosynthesis', '6 CO2 + 6 H2O -> C6H12O6 + 6 O2', String.raw`6\,\text{CO}_2 + 6\,\text{H}_2\text{O} \rightarrow \text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2`, 'Light energy drives the reaction.']
           ],
           [
             { title: 'Calculate CO2 for Glucose', prompt: 'How many CO2 molecules are needed to make one glucose?', steps: ['One glucose requires 6 CO2.', 'The Calvin cycle fixes 3 CO2 per G3P.'], answer: '6 CO2' },
@@ -433,8 +433,8 @@ export const unitsPart2 = [
             ['FADH2', 'The reduced form of FAD.']
           ],
           [
-            ['Respiration Equation', 'C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O + ATP', String.raw`\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\,\\text{O}_2 \\rightarrow 6\\,\\text{CO}_2 + 6\\,\\text{H}_2\\text{O} + \\text{ATP}`, 'Complete oxidation of glucose.'],
-            ['ATP Accounting', '2 + 2 + ~26-28 = ~30-32 ATP', String.raw`2 + 2 + \\sim 28 \\approx 32\\,\\text{ATP}`, 'Aerobic respiration yield per glucose.']
+            ['Respiration Equation', 'C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O + ATP', String.raw`\text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2 \rightarrow 6\,\text{CO}_2 + 6\,\text{H}_2\text{O} + \text{ATP}`, 'Complete oxidation of glucose.'],
+            ['ATP Accounting', '2 + 2 + ~26-28 = ~30-32 ATP', String.raw`2 + 2 + \sim 28 \approx 32\,\text{ATP}`, 'Aerobic respiration yield per glucose.']
           ],
           [
             { title: 'Account for Carriers', prompt: 'How many NADH and FADH2 are produced from one glucose in glycolysis, pyruvate oxidation, and the Krebs cycle?', steps: ['Glycolysis makes 2 NADH.', 'Pyruvate oxidation makes 2 NADH.', 'Krebs makes 6 NADH and 2 FADH2.'], answer: '10 NADH and 2 FADH2' },
@@ -496,8 +496,8 @@ export const unitsPart2 = [
             ['alcoholic fermentation', 'Fermentation that produces ethanol and CO2.']
           ],
           [
-            ['Proton-Motive Force', 'Δp = ΔpH + ΔΨ', String.raw`\\Delta p = \\Delta \\text{pH} + \\Delta \\Psi`, 'Combines pH and electrical gradients.'],
-            ['Fermentation', 'glucose -> 2 ATP + 2 lactate', String.raw`\\text{glucose} \\rightarrow 2\\,\\text{ATP} + 2\\,\\text{lactate}`, 'Fermentation makes 2 ATP per glucose.']
+            ['Proton-Motive Force', 'Δp = ΔpH + ΔΨ', String.raw`\Delta p = \Delta \text{pH} + \Delta \Psi`, 'Combines pH and electrical gradients.'],
+            ['Fermentation', 'glucose -> 2 ATP + 2 lactate', String.raw`\text{glucose} \rightarrow 2\,\text{ATP} + 2\,\text{lactate}`, 'Fermentation makes 2 ATP per glucose.']
           ],
           [
             { title: 'Explain Uncoupling', prompt: 'How does thermogenin produce heat?', steps: ['It lets protons bypass ATP synthase.', 'The proton gradient energy is released as heat instead of ATP.'], answer: 'Protons flow through thermogenin and release heat.' },

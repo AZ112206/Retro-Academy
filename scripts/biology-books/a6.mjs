@@ -36,8 +36,8 @@ export const unitsPart6 = [
             ['spatial summation', 'Summation of signals from multiple synapses.']
           ],
           [
-            ['Equilibrium Potential', 'E = (RT / zF) ln([ion]out / [ion]in)', String.raw`E = \\dfrac{RT}{zF}\\ln\\dfrac{[\\text{ion}]_{\\text{out}}}{[\\text{ion}]_{\\text{in}}}`, 'Nernst equation.'],
-            ['Action Potential', 'Na+ influx -> K+ efflux', String.raw`\\text{Na}^+ \\text{ influx} \\rightarrow \\text{K}^+ \\text{ efflux}`, 'Depolarization then repolarization.']
+            ['Equilibrium Potential', 'E = (RT / zF) ln([ion]out / [ion]in)', String.raw`E = \dfrac{RT}{zF}\ln\dfrac{[\text{ion}]_{\text{out}}}{[\text{ion}]_{\text{in}}}`, 'Nernst equation.'],
+            ['Action Potential', 'Na+ influx -> K+ efflux', String.raw`\text{Na}^+ \text{ influx} \rightarrow \text{K}^+ \text{ efflux}`, 'Depolarization then repolarization.']
           ],
           [
             { title: 'Explain Threshold', prompt: 'What happens if a stimulus reaches threshold?', steps: ['Voltage-gated Na+ channels open.', 'An all-or-none action potential fires.'], answer: 'Action potential fires.' },
@@ -103,8 +103,8 @@ export const unitsPart6 = [
             ['aldosterone', 'A hormone regulating sodium and water.']
           ],
           [
-            ['Bohr Shift', 'low pH / high CO2 -> right shift', String.raw`\\text{low pH / high CO}_2 \\rightarrow \\text{right shift}`, 'Facilitates oxygen unloading.'],
-            ['Countercurrent', 'opposite flow maximizes gradient', String.raw`\\text{opposite flow maximizes gradient}`, 'Efficient exchange.']
+            ['Bohr Shift', 'low pH / high CO2 -> right shift', String.raw`\text{low pH / high CO}_2 \rightarrow \text{right shift}`, 'Facilitates oxygen unloading.'],
+            ['Countercurrent', 'opposite flow maximizes gradient', String.raw`\text{opposite flow maximizes gradient}`, 'Efficient exchange.']
           ],
           [
             { title: 'Explain Countercurrent Exchange', prompt: 'Why is countercurrent exchange more efficient than concurrent flow?', steps: ['Blood and water flow in opposite directions.', 'A gradient is maintained along the entire gill.'], answer: 'Maintains diffusion gradient.' },
@@ -168,8 +168,8 @@ export const unitsPart6 = [
             ['negative feedback', 'A loop that restores homeostasis.']
           ],
           [
-            ['HPA Axis', 'hypothalamus -> pituitary -> target gland', String.raw`\\text{hypothalamus} \\rightarrow \\text{pituitary} \\rightarrow \\text{target gland}`, 'Tropic cascade.'],
-            ['Calcium Regulation', 'calcitonin lowers; PTH raises', String.raw`\\text{calcitonin lowers; PTH raises}`, 'Opposing hormones.']
+            ['HPA Axis', 'hypothalamus -> pituitary -> target gland', String.raw`\text{hypothalamus} \rightarrow \text{pituitary} \rightarrow \text{target gland}`, 'Tropic cascade.'],
+            ['Calcium Regulation', 'calcitonin lowers; PTH raises', String.raw`\text{calcitonin lowers; PTH raises}`, 'Opposing hormones.']
           ],
           [
             { title: 'Trace Thyroid Axis', prompt: 'List the thyroid hormone cascade.', steps: ['Hypothalamus releases TRH.', 'Anterior pituitary releases TSH.', 'Thyroid releases T3/T4.'], answer: 'TRH -> TSH -> T3/T4' },
@@ -234,8 +234,8 @@ export const unitsPart6 = [
             ['clonal selection', 'Activation and expansion of specific lymphocytes.']
           ],
           [
-            ['MHC Presentation', 'MHC I -> CD8+; MHC II -> CD4+', String.raw`\\text{MHC I} \\rightarrow \\text{CD8}^+ \\quad \\text{MHC II} \\rightarrow \\text{CD4}^+`, 'Antigen presentation.'],
-            ['Clonal Selection', 'antigen -> specific lymphocyte expansion', String.raw`\\text{antigen} \\rightarrow \\text{specific lymphocyte expansion}`, 'Memory formation.']
+            ['MHC Presentation', 'MHC I -> CD8+; MHC II -> CD4+', String.raw`\text{MHC I} \rightarrow \text{CD8}^+ \quad \text{MHC II} \rightarrow \text{CD4}^+`, 'Antigen presentation.'],
+            ['Clonal Selection', 'antigen -> specific lymphocyte expansion', String.raw`\text{antigen} \rightarrow \text{specific lymphocyte expansion}`, 'Memory formation.']
           ],
           [
             { title: 'Compare MHC Classes', prompt: 'Which MHC class presents to cytotoxic T cells?', steps: ['MHC Class I presents to CD8+ cells.', 'CD8+ cells are cytotoxic.'], answer: 'MHC Class I' },
@@ -307,9 +307,10 @@ export const unitsPart6 = [
             ['age structure', 'The distribution of ages in a population.']
           ],
           [
-            ['Exponential Growth', 'dN/dt = rmax N', String.raw`\\dfrac{\\Delta N}{\\Delta t} = r_{\\max} N`, 'Unlimited growth.'],
-            ['Logistic Growth', 'dN/dt = rmax N ((K - N)/K)', String.raw`\\dfrac{\\Delta N}{\\Delta t} = r_{\\max} N \\left(\\dfrac{K - N}{K}\\right)`, 'Growth limited by K.'],
-            ['Mark-Recapture', 'N = (M x n) / m', String.raw`N = \\dfrac{M \\times n}{m}`, 'Lincoln-Petersen estimate.']
+            ['Exponential Growth', 'dN/dt = rmax N', String.raw`\dfrac{\Delta N}{\Delta t} = r_{\max} N`, 'Unlimited growth.'],
+            ['Logistic Growth', 'dN/dt = rmax N ((K - N)/K)', String.raw`\dfrac{\Delta N}{\Delta t} = r_{\max} N \left(\dfrac{K - N}{K}\right)`, 'Growth limited by K.'],
+            ['Mark-Recapture', 'N = (M x n) / m', String.raw`N = \dfrac{M \times n}{m}`, 'Lincoln-Petersen estimate.'],
+            ['Population Growth (Births & Deaths)', 'dN/dt = B − D', String.raw`\dfrac{dN}{dt} = B - D`, 'B = births per unit time, D = deaths per unit time']
           ],
           [
             { title: 'Find Maximum Growth Rate', prompt: 'For logistic growth with K = 100, at what N is growth rate highest?', steps: ['Growth rate peaks at K/2.', 'K/2 = 50.'], answer: 'N = 50' },
@@ -372,8 +373,8 @@ export const unitsPart6 = [
             ['species-area curve', 'Species richness increases with area.']
           ],
           [
-            ['NPP', 'NPP = GPP - R', String.raw`\\text{NPP} = \\text{GPP} - R`, 'Net primary productivity.'],
-            ['Simpson’s Index', 'D = 1 - Σ(n/N)^2', String.raw`D = 1 - \\sum \\left(\\dfrac{n}{N}\\right)^2`, 'Diversity measure.']
+            ['NPP', 'NPP = GPP - R', String.raw`\text{NPP} = \text{GPP} - R`, 'Net primary productivity.'],
+            ['Simpson’s Index', 'D = 1 - Σ(n/N)^2', String.raw`D = 1 - \sum \left(\dfrac{n}{N}\right)^2`, 'Diversity measure.']
           ],
           [
             { title: 'Calculate NPP', prompt: 'GPP is 1,000 kcal/m²/yr and respiration is 400. Find NPP.', steps: ['NPP = GPP - R.', '1,000 - 400 = 600.'], answer: '600 kcal/m²/yr' },
@@ -439,8 +440,8 @@ export const unitsPart6 = [
             ['critical load', 'The maximum pollutant input an ecosystem can handle.']
           ],
           [
-            ['Nitrogen Cycle', 'fixation -> nitrification -> assimilation -> denitrification', String.raw`\\text{fixation} \\rightarrow \\text{nitrification} \\rightarrow \\text{assimilation} \\rightarrow \\text{denitrification}`, 'Nitrogen transformations.'],
-            ['Eutrophication', 'excess nutrients -> algal bloom -> hypoxia', String.raw`\\text{excess nutrients} \\rightarrow \\text{algal bloom} \\rightarrow \\text{hypoxia}`, 'Nutrient pollution.']
+            ['Nitrogen Cycle', 'fixation -> nitrification -> assimilation -> denitrification', String.raw`\text{fixation} \rightarrow \text{nitrification} \rightarrow \text{assimilation} \rightarrow \text{denitrification}`, 'Nitrogen transformations.'],
+            ['Eutrophication', 'excess nutrients -> algal bloom -> hypoxia', String.raw`\text{excess nutrients} \rightarrow \text{algal bloom} \rightarrow \text{hypoxia}`, 'Nutrient pollution.']
           ],
           [
             { title: 'Explain Eutrophication', prompt: 'How does phosphorus runoff cause dead zones?', steps: ['Excess phosphorus triggers algal blooms.', 'Decomposition consumes oxygen, causing hypoxia.'], answer: 'Algal bloom and hypoxia' },
@@ -503,8 +504,8 @@ export const unitsPart6 = [
             ['positive climate feedback', 'A process that amplifies warming.']
           ],
           [
-            ['Effective Population Size', 'Ne = 4NfNm / (Nf + Nm)', String.raw`N_e = \\dfrac{4 N_f N_m}{N_f + N_m}`, 'Accounts for sex ratio.'],
-            ['Ocean Acidification', 'CO2 + H2O -> H2CO3', String.raw`\\text{CO}_2 + \\text{H}_2\\text{O} \\rightarrow \\text{H}_2\\text{CO}_3`, 'Forms carbonic acid.']
+            ['Effective Population Size', 'Ne = 4NfNm / (Nf + Nm)', String.raw`N_e = \dfrac{4 N_f N_m}{N_f + N_m}`, 'Accounts for sex ratio.'],
+            ['Ocean Acidification', 'CO2 + H2O -> H2CO3', String.raw`\text{CO}_2 + \text{H}_2\text{O} \rightarrow \text{H}_2\text{CO}_3`, 'Forms carbonic acid.']
           ],
           [
             { title: 'Calculate Ne', prompt: 'A population has 10 breeding females and 10 breeding males. Find Ne.', steps: ['Ne = 4 x 10 x 10 / (10 + 10).', 'Ne = 20.'], answer: '20' },

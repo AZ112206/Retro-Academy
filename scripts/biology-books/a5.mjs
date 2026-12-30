@@ -36,8 +36,8 @@ export const unitsPart5 = [
             ['sister taxa', 'Each other’s closest relatives.']
           ],
           [
-            ['Parsimony', 'fewest changes = best tree', String.raw`\\text{fewest changes} = \\text{best tree}`, 'Maximum parsimony.'],
-            ['Clade Types', 'monophyletic, paraphyletic, polyphyletic', String.raw`\\text{monophyletic, paraphyletic, polyphyletic}`, 'Group classifications.']
+            ['Parsimony', 'fewest changes = best tree', String.raw`\text{fewest changes} = \text{best tree}`, 'Maximum parsimony.'],
+            ['Clade Types', 'monophyletic, paraphyletic, polyphyletic', String.raw`\text{monophyletic, paraphyletic, polyphyletic}`, 'Group classifications.']
           ],
           [
             { title: 'Identify a Synapomorphy', prompt: 'Feathers are shared by all birds but not their reptile ancestors. What kind of trait is this?', steps: ['It is derived and shared.', 'It is a synapomorphy.'], answer: 'Synapomorphy' },
@@ -101,8 +101,8 @@ export const unitsPart5 = [
             ['basal taxon', 'A lineage near the root.']
           ],
           [
-            ['Gene Types', 'orthologs = speciation; paralogs = duplication', String.raw`\\text{orthologs} = \\text{speciation}; \\text{paralogs} = \\text{duplication}`, 'Different origins.'],
-            ['Three Domains', 'Bacteria, Archaea, Eukarya', String.raw`\\text{Bacteria, Archaea, Eukarya}`, 'Domains of life.']
+            ['Gene Types', 'orthologs = speciation; paralogs = duplication', String.raw`\text{orthologs} = \text{speciation}; \text{paralogs} = \text{duplication}`, 'Different origins.'],
+            ['Three Domains', 'Bacteria, Archaea, Eukarya', String.raw`\text{Bacteria, Archaea, Eukarya}`, 'Domains of life.']
           ],
           [
             { title: 'Distinguish Orthologs and Paralogs', prompt: 'A gene duplicated in humans gives two similar genes. What are they?', steps: ['Duplication within a species produces paralogs.', 'They are paralogous genes.'], answer: 'Paralogs' },
@@ -170,8 +170,8 @@ export const unitsPart5 = [
             ['prion', 'An infectious protein.']
           ],
           [
-            ['Lytic Cycle', 'infection -> replication -> lysis', String.raw`\\text{infection} \\rightarrow \\text{replication} \\rightarrow \\text{lysis}`, 'Host is destroyed.'],
-            ['Retrovirus', 'RNA -> DNA -> integration', String.raw`\\text{RNA} \\rightarrow \\text{DNA} \\rightarrow \\text{integration}`, 'Reverse transcription.']
+            ['Lytic Cycle', 'infection -> replication -> lysis', String.raw`\text{infection} \rightarrow \text{replication} \rightarrow \text{lysis}`, 'Host is destroyed.'],
+            ['Retrovirus', 'RNA -> DNA -> integration', String.raw`\text{RNA} \rightarrow \text{DNA} \rightarrow \text{integration}`, 'Reverse transcription.']
           ],
           [
             { title: 'Compare Cycles', prompt: 'When does a prophage form?', steps: ['In the lysogenic cycle.', 'Viral DNA integrates into the host genome.'], answer: 'During the lysogenic cycle' },
@@ -235,8 +235,8 @@ export const unitsPart5 = [
             ['biofilm', 'A community of microbes on a surface.']
           ],
           [
-            ['HGT Modes', 'transformation, transduction, conjugation', String.raw`\\text{transformation, transduction, conjugation}`, 'Three DNA transfer modes.'],
-            ['Conjugation', 'F+ -> F- via pilus', String.raw`F^+ \\rightarrow F^- \\text{ via pilus}`, 'Plasmid transfer.']
+            ['HGT Modes', 'transformation, transduction, conjugation', String.raw`\text{transformation, transduction, conjugation}`, 'Three DNA transfer modes.'],
+            ['Conjugation', 'F+ -> F- via pilus', String.raw`F^+ \rightarrow F^- \text{ via pilus}`, 'Plasmid transfer.']
           ],
           [
             { title: 'Distinguish Transfer Modes', prompt: 'A bacterium takes up DNA from its environment. What process is this?', steps: ['No virus or cell contact is involved.', 'This is transformation.'], answer: 'Transformation' },
@@ -310,8 +310,8 @@ export const unitsPart5 = [
             ['companion cell', 'A cell supporting sieve-tube elements.']
           ],
           [
-            ['Growth Types', 'primary vs secondary', String.raw`\\text{primary vs secondary}`, 'Primary increases length; secondary increases girth.'],
-            ['Tissue Types', 'dermal, vascular, ground', String.raw`\\text{dermal, vascular, ground}`, 'Three plant tissue systems.']
+            ['Growth Types', 'primary vs secondary', String.raw`\text{primary vs secondary}`, 'Primary increases length; secondary increases girth.'],
+            ['Tissue Types', 'dermal, vascular, ground', String.raw`\text{dermal, vascular, ground}`, 'Three plant tissue systems.']
           ],
           [
             { title: 'Compare Meristems', prompt: 'Which meristem increases plant height?', steps: ['Apical meristems are at tips.', 'They produce primary growth.'], answer: 'Apical meristem' },
@@ -376,8 +376,8 @@ export const unitsPart5 = [
             ['turgor pressure', 'Pressure of cell contents against the wall.']
           ],
           [
-            ['Water Potential', 'Ψ = Ψs + Ψp', String.raw`\\Psi = \\Psi_s + \\Psi_p`, 'Water potential.'],
-            ['Pressure Flow', 'source -> sink', String.raw`\\text{source} \\rightarrow \\text{sink}`, 'Sugar transport direction.']
+            ['Water Potential', 'Ψ = Ψs + Ψp', String.raw`\Psi = \Psi_s + \Psi_p`, 'Water potential.'],
+            ['Pressure Flow', 'source -> sink', String.raw`\text{source} \rightarrow \text{sink}`, 'Sugar transport direction.']
           ],
           [
             { title: 'Explain Cohesion-Tension', prompt: 'How does transpiration pull water up a tall tree?', steps: ['Water evaporates from leaves.', 'Cohesion and tension pull the water column upward.'], answer: 'Transpiration creates tension.' },
@@ -442,8 +442,8 @@ export const unitsPart5 = [
             ['abscission', 'Shedding of leaves or fruit.']
           ],
           [
-            ['Auxin Transport', 'shaded side -> more auxin -> more elongation', String.raw`\\text{shaded side} \\rightarrow \\text{more auxin} \\rightarrow \\text{more elongation}`, 'Phototropism.'],
-            ['Hormone Balance', 'auxin/cytokinin ratio controls growth', String.raw`\\text{auxin}/\\text{cytokinin ratio controls growth}`, 'Hormone interactions.']
+            ['Auxin Transport', 'shaded side -> more auxin -> more elongation', String.raw`\text{shaded side} \rightarrow \text{more auxin} \rightarrow \text{more elongation}`, 'Phototropism.'],
+            ['Hormone Balance', 'auxin/cytokinin ratio controls growth', String.raw`\text{auxin}/\text{cytokinin ratio controls growth}`, 'Hormone interactions.']
           ],
           [
             { title: 'Explain Phototropism', prompt: 'Why does a coleoptile bend toward light?', steps: ['Auxin moves to the shaded side.', 'Cells on the shaded side elongate more.'], answer: 'Uneven auxin causes bending.' },
@@ -506,8 +506,8 @@ export const unitsPart5 = [
             ['systemic acquired resistance (SAR)', 'Whole-plant defense after local infection.']
           ],
           [
-            ['Phytochrome Switch', 'Pr <-> Pfr', String.raw`P_r \\leftrightarrow P_{fr}`, 'Red/far-red conversion.'],
-            ['Photoperiodism', 'night length controls flowering', String.raw`\\text{night length controls flowering}`, 'Critical night length.']
+            ['Phytochrome Switch', 'Pr <-> Pfr', String.raw`P_r \leftrightarrow P_{fr}`, 'Red/far-red conversion.'],
+            ['Photoperiodism', 'night length controls flowering', String.raw`\text{night length controls flowering}`, 'Critical night length.']
           ],
           [
             { title: 'Predict Flowering', prompt: 'A short-day plant has nights longer than its critical night length. Will it flower?', steps: ['Short-day plants flower when nights are long.', 'Yes, it will flower.'], answer: 'Yes' },

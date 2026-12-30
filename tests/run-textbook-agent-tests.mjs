@@ -1242,9 +1242,9 @@ await test('biology tracks: every chapter title matches the required list', () =
 
 await test('biology tracks: every section meets its workedExamples and practiceProblems quotas', () => {
   const specs = {
-    standard: { facts: [5, 5], formulas: [0, 5], vocab: [8, 14], examples: [1, 1], problems: [5, 5], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
+    standard: { facts: [5, 5], formulas: [0, 5], vocab: [8, 18], examples: [1, 1], problems: [5, 5], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
     honors: { facts: [5, 5], formulas: [0, 3], vocab: [10, 18], examples: [1, 2], problems: [5, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
-    advanced: { facts: [5, 5], formulas: [0, 3], vocab: [12, 18], examples: [2, 2], problems: [5, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'frq'] }
+    advanced: { facts: [5, 5], formulas: [0, 4], vocab: [12, 18], examples: [2, 2], problems: [5, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'frq'] }
   };
   const courses = Object.fromEntries(listTextbookCourses().filter((course) => course.subject === 'biology').map((course) => [course.courseId.replace('biology-', ''), course]));
   const frqCategories = new Set();

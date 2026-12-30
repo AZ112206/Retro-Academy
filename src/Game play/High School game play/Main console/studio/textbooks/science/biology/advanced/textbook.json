@@ -1116,6 +1116,20 @@
                   "equation": "SA:V = 6 / s",
                   "latex": "\\text{SA:V}_{\\text{cube}} = \\dfrac{6s^2}{s^3} = \\dfrac{6}{s}",
                   "variables": "s = side length of the cube."
+                },
+                {
+                  "id": "form-bio-3-2-sa-volume-rectangular-soli",
+                  "name": "SA & Volume (Rectangular Solid)",
+                  "equation": "SA = 2(lh + lw + wh) | V = lwh",
+                  "latex": "SA = 2(lh + lw + wh),\\quad V = lwh",
+                  "variables": "l = length, w = width, h = height"
+                },
+                {
+                  "id": "form-bio-3-2-sa-volume-cylinder",
+                  "name": "SA & Volume (Cylinder)",
+                  "equation": "SA = 2πrh + 2πr² | V = πr²h",
+                  "latex": "SA = 2\\pi rh + 2\\pi r^2,\\quad V = \\pi r^2 h",
+                  "variables": "r = radius, h = height"
                 }
               ],
               "workedExamples": [
@@ -3798,11 +3812,11 @@
                   "variables": "Wrong segregation changes chromosome number."
                 },
                 {
-                  "id": "form-bio-10-2-effective-population-size",
-                  "name": "Effective Population Size",
-                  "equation": "Ne = 4NfNm / (Nf + Nm)",
-                  "latex": "N_e = \\dfrac{4 N_f N_m}{N_f + N_m}",
-                  "variables": "Effective population size formula."
+                  "id": "form-bio-10-2-aneuploidy-polyploidy",
+                  "name": "Aneuploidy & Polyploidy",
+                  "equation": "Trisomy = 2n + 1 | Monosomy = 2n − 1 | Polyploidy = 3n, 4n",
+                  "latex": "\\text{Trisomy: } 2n + 1,\\quad \\text{Monosomy: } 2n - 1,\\quad \\text{Polyploidy: } 3n, 4n",
+                  "variables": "n = haploid chromosome number"
                 }
               ],
               "workedExamples": [
@@ -8706,6 +8720,13 @@
                   "equation": "N = (M x n) / m",
                   "latex": "N = \\dfrac{M \\times n}{m}",
                   "variables": "Lincoln-Petersen estimate."
+                },
+                {
+                  "id": "form-bio-23-1-population-growth-births-d",
+                  "name": "Population Growth (Births & Deaths)",
+                  "equation": "dN/dt = B − D",
+                  "latex": "\\dfrac{dN}{dt} = B - D",
+                  "variables": "B = births per unit time, D = deaths per unit time"
                 }
               ],
               "workedExamples": [

@@ -31,11 +31,13 @@ export const unitsPart1 = [
             ['qualitative data', 'Data described with words or observations, such as color or texture.'],
             ['standard error', 'A measure of how much the sample mean is likely to differ from the true mean; SEM = s / √n.'],
             ['homeostasis', 'The maintenance of a stable internal environment in a living thing.'],
-            ['emergent properties', 'New properties that appear when parts combine into a larger system, such as life emerging from molecules.']
+            ['emergent properties', 'New properties that appear when parts combine into a larger system, such as life emerging from molecules.'],
+            ['Sample standard deviation', 'A measure of how far the values in a sample spread from the sample mean, using n − 1 degrees of freedom.']
           ],
           [
             ['Standard Error of the Mean', 'SEM = s / √n', String.raw`\text{SEM} = \dfrac{s}{\sqrt{n}}`, 's = sample standard deviation, n = number of measurements.'],
-            ['Mean', 'mean = Σx / n', String.raw`\bar{x} = \dfrac{\sum x}{n}`, 'Σx = sum of measurements, n = number of measurements.']
+            ['Mean', 'mean = Σx / n', String.raw`\bar{x} = \dfrac{\sum x}{n}`, 'Σx = sum of measurements, n = number of measurements.'],
+            ['Sample Standard Deviation', 's = √[ Σ(xᵢ − x̄)² ÷ (n − 1) ]', String.raw`s = \sqrt{\dfrac{\sum (x_i - \bar{x})^2}{n - 1}}`, 'xᵢ = data value, x̄ = sample mean, n = sample size']
           ],
           [
             {
@@ -340,7 +342,9 @@ export const unitsPart1 = [
             ['peroxisome', 'An organelle that breaks down fatty acids and hydrogen peroxide.'],
             ['cytoskeleton', 'A network of protein fibers that gives the cell shape and helps it move.'],
             ['microtubule', 'A hollow cytoskeletal fiber that helps move organelles and forms the spindle.'],
-            ['microfilament', 'A thin actin fiber that helps the cell change shape and move.']
+            ['microfilament', 'A thin actin fiber that helps the cell change shape and move.'],
+            ['Cell differentiation', 'The process by which a cell becomes specialized for a specific job.'],
+            ['Stem cell', 'A cell that can divide and become different specialized cell types.']
           ],
           [
             ['Protein Secretion Pathway', 'Rough ER → Vesicle → Golgi → Plasma Membrane', String.raw`\text{Rough ER} \rightarrow \text{Vesicle} \rightarrow \text{Golgi} \rightarrow \text{Plasma Membrane}`, 'Proteins move through the endomembrane system in this order.'],

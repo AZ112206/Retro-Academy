@@ -14,7 +14,7 @@ const root = join(here, '..', '..', 'src', 'Game play', 'High School game play',
 
 const QUOTAS = {
   standard: {
-    chapters: 16, facts: [5, 5], formulas: [0, 5], vocab: [8, 14], examples: [1, 1], problems: [5, 5],
+    chapters: 16, facts: [5, 5], formulas: [0, 5], vocab: [8, 18], examples: [1, 1], problems: [5, 5],
     allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'],
     requiredTypes: ['multiple_choice', 'short_answer']
   },
@@ -24,7 +24,7 @@ const QUOTAS = {
     requiredTypes: ['multiple_choice', 'calculation', 'short_answer']
   },
   advanced: {
-    chapters: 24, facts: [5, 5], formulas: [0, 3], vocab: [12, 18], examples: [2, 2], problems: [5, 5],
+    chapters: 24, facts: [5, 5], formulas: [0, 4], vocab: [12, 18], examples: [2, 2], problems: [5, 5],
     allowedTypes: ['multiple_choice', 'calculation', 'short_answer', 'frq'], allowedDiff: ['easy', 'medium', 'hard'],
     requiredTypes: ['multiple_choice', 'calculation', 'frq']
   }

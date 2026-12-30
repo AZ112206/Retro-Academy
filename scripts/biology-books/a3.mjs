@@ -37,8 +37,8 @@ export const unitsPart3 = [
             ['phragmoplast', 'The microtubule structure that guides cell plate formation.']
           ],
           [
-            ['Mitosis Outcome', '2n -> 2 x 2n', String.raw`2n \\rightarrow 2 \\times 2n`, 'Mitosis produces two diploid daughter cells.'],
-            ['Chromosome Segregation', 'sister chromatids separate equally', String.raw`\\text{sister chromatids} \\rightarrow \\text{equal sets}`, 'Each daughter cell receives a complete set.']
+            ['Mitosis Outcome', '2n -> 2 x 2n', String.raw`2n \rightarrow 2 \times 2n`, 'Mitosis produces two diploid daughter cells.'],
+            ['Chromosome Segregation', 'sister chromatids separate equally', String.raw`\text{sister chromatids} \rightarrow \text{equal sets}`, 'Each daughter cell receives a complete set.']
           ],
           [
             { title: 'Explain Cohesin Cleavage', prompt: 'What happens when separase cleaves cohesin?', steps: ['Cohesin no longer holds sister chromatids together.', 'The chromatids can be pulled to opposite poles.'], answer: 'Sister chromatids separate.' },
@@ -103,8 +103,8 @@ export const unitsPart3 = [
             ['angiogenesis', 'Growth of new blood vessels.']
           ],
           [
-            ['Cyclin-CDK Activation', 'cyclin + CDK -> active complex', String.raw`\\text{cyclin} + \\text{CDK} \\rightarrow \\text{active complex}`, 'Cyclin binding activates CDK.'],
-            ['Mitosis Outcome', '2n -> 2 x 2n', String.raw`2n \\rightarrow 2 \\times 2n`, 'Mitosis produces two diploid cells.']
+            ['Cyclin-CDK Activation', 'cyclin + CDK -> active complex', String.raw`\text{cyclin} + \text{CDK} \rightarrow \text{active complex}`, 'Cyclin binding activates CDK.'],
+            ['Mitosis Outcome', '2n -> 2 x 2n', String.raw`2n \rightarrow 2 \times 2n`, 'Mitosis produces two diploid cells.']
           ],
           [
             { title: 'Explain p53 Loss', prompt: 'Why does disabling p53 increase cancer risk?', steps: ['p53 normally stops damaged cells from dividing.', 'Without p53, damaged cells can keep dividing.'], answer: 'Damaged cells divide and accumulate mutations.' },
@@ -168,8 +168,8 @@ export const unitsPart3 = [
             ['alteration of generations', 'Alternation between haploid and diploid stages.']
           ],
           [
-            ['Gamete Combinations', 'Combinations = 2^n', String.raw`\\text{Combinations} = 2^n`, 'n = number of homologous pairs.'],
-            ['Meiosis Divisions', 'Meiosis I: 2n -> n; Meiosis II: chromatids separate', String.raw`\\text{I: } 2n \\rightarrow n \\quad \\text{II: chromatids separate}`, 'Two divisions halve chromosome number.']
+            ['Gamete Combinations', 'Combinations = 2^n', String.raw`\text{Combinations} = 2^n`, 'n = number of homologous pairs.'],
+            ['Meiosis Divisions', 'Meiosis I: 2n -> n; Meiosis II: chromatids separate', String.raw`\text{I: } 2n \rightarrow n \quad \text{II: chromatids separate}`, 'Two divisions halve chromosome number.']
           ],
           [
             { title: 'Count Gametes', prompt: 'An organism has 4 chromosome pairs. How many gamete combinations are possible from independent assortment?', steps: ['Use 2^n.', '2^4 = 16 combinations.'], answer: '16 combinations' },
@@ -233,8 +233,8 @@ export const unitsPart3 = [
             ['Klinefelter syndrome', 'XXY condition.']
           ],
           [
-            ['Nondisjunction Outcomes', 'trisomy 2n+1; monosomy 2n-1', String.raw`2n+1 \\text{ (trisomy)} \\quad 2n-1 \\text{ (monosomy)}`, 'Wrong segregation changes chromosome number.'],
-            ['Effective Population Size', 'Ne = 4NfNm / (Nf + Nm)', String.raw`N_e = \\dfrac{4 N_f N_m}{N_f + N_m}`, 'Effective population size formula.']
+            ['Nondisjunction Outcomes', 'trisomy 2n+1; monosomy 2n-1', String.raw`2n+1 \text{ (trisomy)} \quad 2n-1 \text{ (monosomy)}`, 'Wrong segregation changes chromosome number.'],
+            ['Aneuploidy & Polyploidy', 'Trisomy = 2n + 1 | Monosomy = 2n − 1 | Polyploidy = 3n, 4n', String.raw`\text{Trisomy: } 2n + 1,\quad \text{Monosomy: } 2n - 1,\quad \text{Polyploidy: } 3n, 4n`, 'n = haploid chromosome number']
           ],
           [
             { title: 'Identify a Mutation', prompt: 'A chromosome segment ABCDEFG becomes ABEDCFG. What mutation is this?', steps: ['The segment CDE is reversed.', 'A reversed segment is an inversion.'], answer: 'Inversion' },
@@ -305,7 +305,7 @@ export const unitsPart3 = [
             ['fail to reject', 'The conclusion when chi-square is below the critical value.']
           ],
           [
-            ['Chi-Square', 'χ² = Σ (O - E)^2 / E', String.raw`\\chi^2 = \\sum \\dfrac{(O - E)^2}{E}`, 'O = observed, E = expected.'],
+            ['Chi-Square', 'χ² = Σ (O - E)^2 / E', String.raw`\chi^2 = \sum \dfrac{(O - E)^2}{E}`, 'O = observed, E = expected.'],
             ['Degrees of Freedom', 'df = n - 1', String.raw`df = n - 1`, 'n = number of categories.']
           ],
           [
@@ -369,8 +369,8 @@ export const unitsPart3 = [
             ['norm of reaction', 'The range of phenotypes a genotype can produce.']
           ],
           [
-            ['Recombination Frequency', 'RF (%) = (Recombinants / Total) x 100%', String.raw`\\text{RF (\\%)} = \\dfrac{\\text{Recombinants}}{\\text{Total}} \\times 100\\%`, 'Measures crossing over between genes.'],
-            ['Map Units', '1% recombination = 1 cM', String.raw`1\\% \\text{ recombination} = 1\\,\\text{cM}`, 'Centimorgans measure genetic distance.']
+            ['Recombination Frequency', 'RF (%) = (Recombinants / Total) x 100%', String.raw`\text{RF (\%)} = \dfrac{\text{Recombinants}}{\text{Total}} \times 100\%`, 'Measures crossing over between genes.'],
+            ['Map Units', '1% recombination = 1 cM', String.raw`1\% \text{ recombination} = 1\,\text{cM}`, 'Centimorgans measure genetic distance.']
           ],
           [
             { title: 'Calculate Recombination Frequency', prompt: 'In a test cross, 40 of 200 offspring are recombinant. Find RF.', steps: ['RF = 40 / 200 = 0.20.', 'Convert to percent: 20%.'], answer: '20% (20 cM)' },
@@ -434,8 +434,8 @@ export const unitsPart3 = [
             ['expressivity', 'The degree to which a genotype is expressed.']
           ],
           [
-            ['X-Linked Cross', 'carrier mother X^C X^c x normal father X^C Y -> 1/2 sons affected', String.raw`X^C X^c \\times X^C Y \\rightarrow \\tfrac{1}{2} \\text{ sons affected}`, 'Half of sons inherit the recessive allele.'],
-            ['Barr Body', 'one active X + one Barr body in female cells', String.raw`\\text{one active X} + \\text{one Barr body}`, 'Females inactivate one X.']
+            ['X-Linked Cross', 'carrier mother X^C X^c x normal father X^C Y -> 1/2 sons affected', String.raw`X^C X^c \times X^C Y \rightarrow \tfrac{1}{2} \text{ sons affected}`, 'Half of sons inherit the recessive allele.'],
+            ['Barr Body', 'one active X + one Barr body in female cells', String.raw`\text{one active X} + \text{one Barr body}`, 'Females inactivate one X.']
           ],
           [
             { title: 'Predict X-Linked Inheritance', prompt: 'A carrier mother and normal father have a son. What is the chance he is affected?', steps: ['The mother can pass either X^C or X^c.', 'The son receives Y from the father, so half receive X^c.'], answer: '50% chance' },
@@ -497,8 +497,8 @@ export const unitsPart3 = [
             ['epigenetic inheritance', 'Transmission of gene expression states without DNA sequence change.']
           ],
           [
-            ['Imprinting', 'maternal allele silenced, paternal allele expressed', String.raw`\\text{maternal silenced} \\rightarrow \\text{paternal expressed}`, 'Imprinting depends on parental origin.'],
-            ['Epigenetic Tag', 'methylation silences; acetylation activates', String.raw`\\text{methylation} \\rightarrow \\text{silence} \\quad \\text{acetylation} \\rightarrow \\text{activate}`, 'Chemical tags regulate expression.']
+            ['Imprinting', 'maternal allele silenced, paternal allele expressed', String.raw`\text{maternal silenced} \rightarrow \text{paternal expressed}`, 'Imprinting depends on parental origin.'],
+            ['Epigenetic Tag', 'methylation silences; acetylation activates', String.raw`\text{methylation} \rightarrow \text{silence} \quad \text{acetylation} \rightarrow \text{activate}`, 'Chemical tags regulate expression.']
           ],
           [
             { title: 'Explain Maternal Inheritance', prompt: 'Why do mitochondrial disorders pass from mother to all children?', steps: ['Mitochondria come from the egg.', 'Sperm mitochondria are usually not inherited.'], answer: 'Mitochondria are inherited from the mother.' },

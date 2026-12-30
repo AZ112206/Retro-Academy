@@ -35,9 +35,9 @@ export const unitsPart1 = [
             ['emergent properties', 'New properties that appear when parts combine into a larger system.']
           ],
           [
-            ['Mean', 'x̄ = Σx / n', String.raw`\\bar{x} = \\dfrac{\\sum x_i}{n}`, 'x_i = each measurement, n = sample size.'],
-            ['Sample Standard Deviation', 's = sqrt(Σ(x_i - x̄)^2 / (n - 1))', String.raw`s = \\sqrt{\\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}}`, 'Measures spread around the mean.'],
-            ['SEM and 95% CI', 'SEM = s / sqrt(n); 95% CI ≈ x̄ ± 2 SEM', String.raw`\\text{SEM} = \\dfrac{s}{\\sqrt{n}}, \\quad \\text{95\\% CI} \\approx \\bar{x} \\pm 2\\,\\text{SEM}`, 'SEM = standard error, CI = confidence interval.']
+            ['Mean', 'x̄ = Σx / n', String.raw`\bar{x} = \dfrac{\sum x_i}{n}`, 'x_i = each measurement, n = sample size.'],
+            ['Sample Standard Deviation', 's = sqrt(Σ(x_i - x̄)^2 / (n - 1))', String.raw`s = \sqrt{\dfrac{\sum (x_i - \bar{x})^2}{n - 1}}`, 'Measures spread around the mean.'],
+            ['SEM and 95% CI', 'SEM = s / sqrt(n); 95% CI ≈ x̄ ± 2 SEM', String.raw`\text{SEM} = \dfrac{s}{\sqrt{n}}, \quad \text{95\% CI} \approx \bar{x} \pm 2\,\text{SEM}`, 'SEM = standard error, CI = confidence interval.']
           ],
           [
             { title: 'Calculate SEM and 95% CI', prompt: 'A sample of 16 plants has mean height 12 cm and standard deviation 4 cm. Find SEM and the 95% CI.', steps: ['SEM = 4 / sqrt(16) = 4 / 4 = 1 cm.', '95% CI ≈ 12 ± 2(1) = 10 to 14 cm.'], answer: 'SEM = 1 cm; 95% CI = 10–14 cm' },
@@ -105,8 +105,8 @@ export const unitsPart1 = [
             ['methyl', 'The -CH3 functional group.']
           ],
           [
-            ['pH', 'pH = -log[H+]', String.raw`\\text{pH} = -\\log[\\text{H}^+]`, 'Each pH unit is a tenfold change in H+ concentration.'],
-            ['pH and pOH', 'pH + pOH = 14', String.raw`\\text{pH} + \\text{pOH} = 14`, 'At 25 °C the two values always sum to 14.']
+            ['pH', 'pH = -log[H+]', String.raw`\text{pH} = -\log[\text{H}^+]`, 'Each pH unit is a tenfold change in H+ concentration.'],
+            ['pH and pOH', 'pH + pOH = 14', String.raw`\text{pH} + \text{pOH} = 14`, 'At 25 °C the two values always sum to 14.']
           ],
           [
             { title: 'Compare H+ Concentration', prompt: 'Solution A has pH 4 and solution B has pH 6. How many times more H+ does A have?', steps: ['Each pH unit is a 10-fold change.', 'The difference is 2 units, so the factor is 10^2 = 100.'], answer: '100 times more H+' },
@@ -173,8 +173,8 @@ export const unitsPart1 = [
             ['phosphodiester linkage', 'The covalent bond that joins nucleotides in a nucleic acid.']
           ],
           [
-            ['Peptide Bond Count', 'bonds = amino acids - 1', String.raw`\\text{bonds} = n - 1`, 'n = number of amino acids in one chain.'],
-            ['Protein Structure Levels', 'primary -> secondary -> tertiary -> quaternary', String.raw`1^\\circ \\rightarrow 2^\\circ \\rightarrow 3^\\circ \\rightarrow 4^\\circ`, 'Sequence folds into local structures, 3D shape, and multi-chain complexes.']
+            ['Peptide Bond Count', 'bonds = amino acids - 1', String.raw`\text{bonds} = n - 1`, 'n = number of amino acids in one chain.'],
+            ['Protein Structure Levels', 'primary -> secondary -> tertiary -> quaternary', String.raw`1^\circ \rightarrow 2^\circ \rightarrow 3^\circ \rightarrow 4^\circ`, 'Sequence folds into local structures, 3D shape, and multi-chain complexes.']
           ],
           [
             { title: 'Compare Starch and Cellulose', prompt: 'Both starch and cellulose are glucose polymers. Why can humans digest starch but not cellulose?', steps: ['Starch has alpha-glycosidic linkages that human enzymes can break.', 'Cellulose has beta-glycosidic linkages that human digestive enzymes cannot cleave.'], answer: 'The alpha vs beta linkage geometry differs.' },
@@ -239,8 +239,8 @@ export const unitsPart1 = [
             ['coenzyme', 'An organic helper molecule, often derived from a vitamin, needed for enzyme activity.']
           ],
           [
-            ['Gibbs Free Energy', 'ΔG = ΔH - TΔS', String.raw`\\Delta G = \\Delta H - T\\Delta S`, 'ΔH = enthalpy change, T = temperature in K, ΔS = entropy change.'],
-            ['Michaelis-Menten Equation', 'v0 = Vmax[S] / (Km + [S])', String.raw`v_0 = \\dfrac{V_{\\max}[S]}{K_m + [S]}`, 'v0 = initial rate, [S] = substrate concentration.']
+            ['Gibbs Free Energy', 'ΔG = ΔH - TΔS', String.raw`\Delta G = \Delta H - T\Delta S`, 'ΔH = enthalpy change, T = temperature in K, ΔS = entropy change.'],
+            ['Michaelis-Menten Equation', 'v0 = Vmax[S] / (Km + [S])', String.raw`v_0 = \dfrac{V_{\max}[S]}{K_m + [S]}`, 'v0 = initial rate, [S] = substrate concentration.']
           ],
           [
             { title: 'Calculate Reaction Rate', prompt: 'An enzyme has Vmax = 80 µmol/min and Km = 4 mM. Find v0 at [S] = 4 mM.', steps: ['Use v0 = Vmax[S] / (Km + [S]).', 'v0 = 80 × 4 / (4 + 4) = 320 / 8 = 40 µmol/min.'], answer: '40 µmol/min' },
@@ -314,8 +314,8 @@ export const unitsPart1 = [
             ['dynein', 'A motor protein that moves cargo toward the minus end of microtubules.']
           ],
           [
-            ['Vesicle Trafficking', 'Rough ER -> Golgi -> Target membrane', String.raw`\\text{Rough ER} \\rightarrow \\text{Golgi} \\rightarrow \\text{Target}`, 'Proteins move through the endomembrane system in this order.'],
-            ['Motor Protein Step', 'ATP hydrolysis drives conformational change', String.raw`\\text{ATP} \\rightarrow \\text{ADP} + P_i \\rightarrow \\text{step}`, 'Motor proteins use ATP to walk along cytoskeletal tracks.']
+            ['Vesicle Trafficking', 'Rough ER -> Golgi -> Target membrane', String.raw`\text{Rough ER} \rightarrow \text{Golgi} \rightarrow \text{Target}`, 'Proteins move through the endomembrane system in this order.'],
+            ['Motor Protein Step', 'ATP hydrolysis drives conformational change', String.raw`\text{ATP} \rightarrow \text{ADP} + P_i \rightarrow \text{step}`, 'Motor proteins use ATP to walk along cytoskeletal tracks.']
           ],
           [
             { title: 'Trace a Secreted Protein', prompt: 'Put these in order: Golgi, rough ER, ribosome, vesicle, plasma membrane.', steps: ['Ribosomes on the rough ER make the protein.', 'The rough ER folds it and a vesicle carries it to the Golgi.', 'The Golgi modifies and sorts it, and a vesicle carries it to the plasma membrane.'], answer: 'Ribosome -> rough ER -> vesicle -> Golgi -> vesicle -> plasma membrane' },
@@ -379,8 +379,10 @@ export const unitsPart1 = [
             ['integrin', 'A membrane protein that connects the ECM to the cytoskeleton.']
           ],
           [
-            ['SA:V for a Sphere', 'SA:V = 3 / r', String.raw`\\text{SA:V}_{\\text{sphere}} = \\dfrac{4\\pi r^2}{\\frac{4}{3}\\pi r^3} = \\dfrac{3}{r}`, 'r = radius of the sphere.'],
-            ['SA:V for a Cube', 'SA:V = 6 / s', String.raw`\\text{SA:V}_{\\text{cube}} = \\dfrac{6s^2}{s^3} = \\dfrac{6}{s}`, 's = side length of the cube.']
+            ['SA:V for a Sphere', 'SA:V = 3 / r', String.raw`\text{SA:V}_{\text{sphere}} = \dfrac{4\pi r^2}{\frac{4}{3}\pi r^3} = \dfrac{3}{r}`, 'r = radius of the sphere.'],
+            ['SA:V for a Cube', 'SA:V = 6 / s', String.raw`\text{SA:V}_{\text{cube}} = \dfrac{6s^2}{s^3} = \dfrac{6}{s}`, 's = side length of the cube.'],
+            ['SA & Volume (Rectangular Solid)', 'SA = 2(lh + lw + wh) | V = lwh', String.raw`SA = 2(lh + lw + wh),\quad V = lwh`, 'l = length, w = width, h = height'],
+            ['SA & Volume (Cylinder)', 'SA = 2πrh + 2πr² | V = πr²h', String.raw`SA = 2\pi rh + 2\pi r^2,\quad V = \pi r^2 h`, 'r = radius, h = height']
           ],
           [
             { title: 'Compare Spheres', prompt: 'Sphere A has radius 1 µm and sphere B has radius 3 µm. Compare their SA:V ratios.', steps: ['Sphere A: 3 / 1 = 3:1.', 'Sphere B: 3 / 3 = 1:1.', 'The smaller sphere has three times the ratio.'], answer: 'A = 3:1; B = 1:1' },
@@ -447,8 +449,8 @@ export const unitsPart1 = [
             ['phagocytosis', 'Cell eating; uptake of large particles.']
           ],
           [
-            ['Membrane Potential Energy', 'ΔG = RT ln(C2 / C1)', String.raw`\\Delta G = RT \\ln\\dfrac{C_2}{C_1}`, 'Free energy change for moving a substance between concentrations.'],
-            ['Nernst Equation', 'E = (RT / zF) ln([ion]out / [ion]in)', String.raw`E = \\dfrac{RT}{zF}\\ln\\dfrac{[\\text{ion}]_{\\text{out}}}{[\\text{ion}]_{\\text{in}}}`, 'Equilibrium potential for an ion across a membrane.']
+            ['Membrane Potential Energy', 'ΔG = RT ln(C2 / C1)', String.raw`\Delta G = RT \ln\dfrac{C_2}{C_1}`, 'Free energy change for moving a substance between concentrations.'],
+            ['Nernst Equation', 'E = (RT / zF) ln([ion]out / [ion]in)', String.raw`E = \dfrac{RT}{zF}\ln\dfrac{[\text{ion}]_{\text{out}}}{[\text{ion}]_{\text{in}}}`, 'Equilibrium potential for an ion across a membrane.']
           ],
           [
             { title: 'Distinguish Transport Types', prompt: 'The sodium-glucose cotransporter moves Na+ down its gradient and glucose against its gradient. What type is this?', steps: ['Direct ATP is not used by the cotransporter.', 'It uses the Na+ gradient made by the Na+/K+ pump.'], answer: 'Secondary active transport (cotransport)' },
@@ -510,8 +512,8 @@ export const unitsPart1 = [
             ['osmoregulation', 'Control of water and solute balance.']
           ],
           [
-            ['Water Potential', 'Ψ = Ψs + Ψp', String.raw`\\Psi = \\Psi_s + \\Psi_p`, 'Ψ = water potential, Ψs = solute potential, Ψp = pressure potential.'],
-            ['Solute Potential', 'Ψs = -iCRT', String.raw`\\Psi_s = -iCRT`, 'i = ionization constant, C = molarity, R = 0.0831 L·bar/(mol·K), T = kelvin.']
+            ['Water Potential', 'Ψ = Ψs + Ψp', String.raw`\Psi = \Psi_s + \Psi_p`, 'Ψ = water potential, Ψs = solute potential, Ψp = pressure potential.'],
+            ['Solute Potential', 'Ψs = -iCRT', String.raw`\Psi_s = -iCRT`, 'i = ionization constant, C = molarity, R = 0.0831 L·bar/(mol·K), T = kelvin.']
           ],
           [
             { title: 'Calculate Solute Potential', prompt: 'A 0.2 M sugar solution is at 300 K. Calculate Ψs (i = 1).', steps: ['Ψs = -iCRT.', 'Ψs = -(1)(0.2)(0.0831)(300) = -4.986 bar.'], answer: 'Ψs ≈ -4.99 bar' },

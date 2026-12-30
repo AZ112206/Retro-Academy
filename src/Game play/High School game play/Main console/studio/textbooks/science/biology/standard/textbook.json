@@ -85,6 +85,14 @@
                 {
                   "term": "inference",
                   "definition": "A conclusion based on observations and prior knowledge."
+                },
+                {
+                  "term": "Quantitative data",
+                  "definition": "Numerical information measured or counted in an experiment."
+                },
+                {
+                  "term": "Qualitative data",
+                  "definition": "Descriptive information observed with the senses, such as color or texture."
                 }
               ],
               "figureIds": [
@@ -442,6 +450,13 @@
                   "equation": "pH + pOH = 14",
                   "latex": "\\text{pH} + \\text{pOH} = 14",
                   "variables": "pH = acidity, pOH = basicity measure"
+                },
+                {
+                  "id": "form-bio-2-1-ph",
+                  "name": "pH",
+                  "equation": "pH = −log[H⁺]",
+                  "latex": "\\text{pH} = -\\log[\\text{H}^+]",
+                  "variables": "[H⁺] = hydrogen ion concentration (M)"
                 }
               ],
               "workedExamples": [
@@ -615,6 +630,18 @@
                 {
                   "term": "hydrolysis",
                   "definition": "A reaction that splits polymers by adding water."
+                },
+                {
+                  "term": "Glycogen",
+                  "definition": "A storage polysaccharide made of glucose units in animals and fungi."
+                },
+                {
+                  "term": "Cellulose",
+                  "definition": "A structural polysaccharide that makes up plant cell walls."
+                },
+                {
+                  "term": "Starch",
+                  "definition": "A storage polysaccharide made of glucose units in plants."
                 }
               ],
               "figureIds": [
@@ -794,6 +821,14 @@
                 {
                   "term": "multicellular",
                   "definition": "Made of many cells."
+                },
+                {
+                  "term": "Stem cell",
+                  "definition": "A cell that can divide and become different specialized cell types."
+                },
+                {
+                  "term": "Cell differentiation",
+                  "definition": "The process by which a cell becomes specialized for a specific job."
                 }
               ],
               "figureIds": [
@@ -1291,12 +1326,24 @@
                 {
                   "term": "exocytosis",
                   "definition": "Releasing materials from the cell by vesicles."
+                },
+                {
+                  "term": "Plasmolysis",
+                  "definition": "The shrinking of a plant cell cytoplasm away from the cell wall when water leaves the cell."
                 }
               ],
               "figureIds": [
                 "bio-std-tonicity"
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "id": "form-bio-4-2-osmosis-direction",
+                  "name": "Osmosis Direction",
+                  "equation": "Water moves: hypotonic → hypertonic (high water → low water)",
+                  "latex": "\\text{hypotonic} \\rightarrow \\text{hypertonic}",
+                  "variables": "net water movement across a semipermeable membrane"
+                }
+              ],
               "workedExamples": [
                 {
                   "id": "ex-bio-standard-4-2-1",
@@ -1976,7 +2023,15 @@
               "figureIds": [
                 "bio-std-fermentation"
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "id": "form-bio-6-2-fermentation-lactic-acid",
+                  "name": "Fermentation (Lactic Acid)",
+                  "equation": "glucose → 2 ATP + 2 lactate",
+                  "latex": "\\text{glucose} \\rightarrow 2\\,\\text{ATP} + 2\\,\\text{lactate}",
+                  "variables": "anaerobic ATP yield per glucose molecule"
+                }
+              ],
               "workedExamples": [
                 {
                   "id": "ex-bio-standard-6-2-1",
@@ -2511,7 +2566,15 @@
               "figureIds": [
                 "bio-std-meiosis"
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "id": "form-bio-8-1-mitosis-vs-meiosis-outcome",
+                  "name": "Mitosis vs. Meiosis Outcome",
+                  "equation": "Mitosis: 2n → 2 × 2n | Meiosis: 2n → 4 × n",
+                  "latex": "\\text{Mitosis: } 2n \\rightarrow 2(2n) \\quad | \\quad \\text{Meiosis: } 2n \\rightarrow 4(n)",
+                  "variables": "2n = diploid, n = haploid"
+                }
+              ],
               "workedExamples": [
                 {
                   "id": "ex-bio-standard-8-1-1",
@@ -2857,6 +2920,13 @@
                   "equation": "Favorable/Total",
                   "latex": "\\text{Probability}=\\dfrac{\\text{Favorable}}{\\text{Total}}",
                   "variables": "Favorable/Total"
+                },
+                {
+                  "id": "form-bio-9-1-monohybrid-ratios",
+                  "name": "Monohybrid Ratios",
+                  "equation": "Aa × Aa → 3:1 phenotype | 1:2:1 genotype",
+                  "latex": "Aa \\times Aa \\rightarrow 3:1 \\text{ phenotype},\\; 1:2:1 \\text{ genotype}",
+                  "variables": "standard complete dominance cross"
                 }
               ],
               "workedExamples": [
@@ -3185,6 +3255,18 @@
                 {
                   "term": "semi-conservative",
                   "definition": "One old + one new strand."
+                },
+                {
+                  "term": "Template strand",
+                  "definition": "The DNA strand that serves as a pattern for making mRNA."
+                },
+                {
+                  "term": "Complementary base pair",
+                  "definition": "Two bases that fit together by base pairing rules, such as A-T and C-G."
+                },
+                {
+                  "term": "Genetic code",
+                  "definition": "The set of rules that relates mRNA codons to amino acids."
                 }
               ],
               "figureIds": [
@@ -3364,12 +3446,24 @@
                 {
                   "term": "frameshift mutation",
                   "definition": "Mutation shifting reading frame."
+                },
+                {
+                  "term": "Protein synthesis",
+                  "definition": "The process of making a protein from DNA instructions, including transcription and translation."
                 }
               ],
               "figureIds": [
                 "bio-std-protein-synth"
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "id": "form-bio-10-2-central-dogma",
+                  "name": "Central Dogma",
+                  "equation": "DNA → RNA → Protein",
+                  "latex": "\\text{DNA} \\rightarrow \\text{RNA} \\rightarrow \\text{Protein}",
+                  "variables": "flow of genetic information in cells"
+                }
+              ],
               "workedExamples": [
                 {
                   "id": "ex-bio-standard-10-2-1",
@@ -4225,6 +4319,10 @@
                 {
                   "term": "trophic level",
                   "definition": "Feeding position in ecosystem."
+                },
+                {
+                  "term": "Trophic pyramid",
+                  "definition": "A diagram that shows amounts of energy, biomass, or numbers at each feeding level."
                 }
               ],
               "figureIds": [
@@ -4565,12 +4663,24 @@
                 {
                   "term": "immigration",
                   "definition": "Entering a population."
+                },
+                {
+                  "term": "Population density",
+                  "definition": "The number of individuals of a population in a given area or volume."
                 }
               ],
               "figureIds": [
                 "bio-std-growth-curves"
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "id": "form-bio-14-1-population-growth-rate",
+                  "name": "Population Growth Rate",
+                  "equation": "ΔN/Δt = (births + immigration) − (deaths + emigration)",
+                  "latex": "\\dfrac{\\Delta N}{\\Delta t} = (B + I) - (D + E)",
+                  "variables": "B = births, I = immigration, D = deaths, E = emigration"
+                }
+              ],
               "workedExamples": [
                 {
                   "id": "ex-bio-standard-14-1-1",
@@ -4733,6 +4843,10 @@
                 {
                   "term": "sustainability",
                   "definition": "Meeting needs without depleting future."
+                },
+                {
+                  "term": "Ocean acidification",
+                  "definition": "The decrease in ocean pH caused by carbon dioxide dissolving in seawater."
                 }
               ],
               "figureIds": [

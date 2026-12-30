@@ -36,7 +36,7 @@ export const unitsPart4 = [
             ['alternative splicing', 'Producing different mRNAs from one gene by splicing exons differently.']
           ],
           [
-            ['Transcription Rate', 'mRNA is built 5 prime to 3 prime from a template read 3 prime to 5 prime.', String.raw`\\text{template: } 3' \\rightarrow 5' \\quad \\text{mRNA: } 5' \\rightarrow 3'`, 'RNA polymerase moves along the template strand in the 3 prime to 5 prime direction.']
+            ['Transcription Rate', 'mRNA is built 5 prime to 3 prime from a template read 3 prime to 5 prime.', String.raw`\text{template: } 3' \rightarrow 5' \quad \text{mRNA: } 5' \rightarrow 3'`, 'RNA polymerase moves along the template strand in the 3 prime to 5 prime direction.']
           ],
           [
             {
@@ -112,7 +112,7 @@ export const unitsPart4 = [
             ['frameshift mutation', 'An insertion or deletion that shifts the reading frame.']
           ],
           [
-            ['Codon Chart', 'mRNA codon -> amino acid', String.raw`\\text{codon} \\rightarrow \\text{amino acid}`, 'Use a codon chart to translate each three-base codon.']
+            ['Codon Chart', 'mRNA codon -> amino acid', String.raw`\text{codon} \rightarrow \text{amino acid}`, 'Use a codon chart to translate each three-base codon.']
           ],
           [
             {
@@ -184,7 +184,9 @@ export const unitsPart4 = [
             ['DNA methylation', 'Adding methyl groups to DNA, usually turning a gene off.'],
             ['histone acetylation', 'Adding acetyl groups to histones, usually turning a gene on.'],
             ['chromatin remodeling', 'Changing how tightly DNA is packed.'],
-            ['transcription factor', 'A protein that helps control transcription.']
+            ['transcription factor', 'A protein that helps control transcription.'],
+            ['Enhancer', 'A DNA sequence that binds activators to help increase transcription of a gene.'],
+            ['Activator', 'A protein that binds an enhancer to help turn on transcription.']
           ],
           [],
           [
@@ -257,7 +259,9 @@ export const unitsPart4 = [
             ['guide RNA', 'RNA that directs Cas9 to a specific DNA sequence.'],
             ['GMO', 'An organism whose DNA has been altered by genetic engineering.']
           ],
-          [],
+          [
+            ['PCR Amplification', 'N = N₀ × 2ⁿ', String.raw`N = N_0 \cdot 2^n`, 'N₀ = starting DNA copies, n = number of PCR cycles']
+          ],
           [
             {
               title: 'Design a PCR Cycle',
@@ -982,8 +986,9 @@ export const unitsPart4 = [
             ['Simpson\'s Diversity Index', 'A measure of diversity using species proportions.']
           ],
           [
-            ['Net Primary Productivity', 'NPP = GPP - R', String.raw`\\text{NPP} = \\text{GPP} - R`, 'R = plant cellular respiration.'],
-            ['Simpson\'s Diversity Index', 'D = 1 - Σ(n/N)²', String.raw`D = 1 - \\sum \\left(\\dfrac{n}{N}\\right)^2`, 'n = individuals of a species, N = total individuals.']
+            ['Net Primary Productivity', 'NPP = GPP - R', String.raw`\text{NPP} = \text{GPP} - R`, 'R = plant cellular respiration.'],
+            ['Simpson\'s Diversity Index', 'D = 1 - Σ(n/N)²', String.raw`D = 1 - \sum \left(\dfrac{n}{N}\right)^2`, 'n = individuals of a species, N = total individuals.'],
+            ['10% Energy Transfer Rule', 'Eₙ₊₁ = 0.10 × Eₙ', String.raw`E_{n+1} = 0.10 \times E_n`, 'Eₙ = energy at trophic level n']
           ],
           [
             {
@@ -1057,9 +1062,9 @@ export const unitsPart4 = [
             ['mark-recapture', 'A method to estimate population size.']
           ],
           [
-            ['Exponential Growth', 'ΔN/Δt = r_max N', String.raw`\\dfrac{\\Delta N}{\\Delta t} = r_{\\max} N`, 'r_max = intrinsic growth rate, N = population size.'],
-            ['Logistic Growth', 'ΔN/Δt = r_max N ((K-N)/K)', String.raw`\\dfrac{\\Delta N}{\\Delta t} = r_{\\max} N \\left(\\dfrac{K - N}{K}\\right)`, 'K = carrying capacity.'],
-            ['Lincoln-Petersen', 'N = (M × n) / m', String.raw`N = \\dfrac{M \\times n}{m}`, 'M = marked, n = captured, m = marked recaptures.']
+            ['Exponential Growth', 'ΔN/Δt = r_max N', String.raw`\dfrac{\Delta N}{\Delta t} = r_{\max} N`, 'r_max = intrinsic growth rate, N = population size.'],
+            ['Logistic Growth', 'ΔN/Δt = r_max N ((K-N)/K)', String.raw`\dfrac{\Delta N}{\Delta t} = r_{\max} N \left(\dfrac{K - N}{K}\right)`, 'K = carrying capacity.'],
+            ['Lincoln-Petersen', 'N = (M × n) / m', String.raw`N = \dfrac{M \times n}{m}`, 'M = marked, n = captured, m = marked recaptures.']
           ],
           [
             {
@@ -1211,7 +1216,7 @@ export const unitsPart4 = [
             ['neurotransmitter', 'A chemical messenger across a synapse.']
           ],
           [
-            ['Resting Potential', 'Resting potential ≈ -70 mV', String.raw`\\text{resting potential} \\approx -70\\,\\text{mV}`, 'Maintained by the sodium-potassium pump.']
+            ['Resting Potential', 'Resting potential ≈ -70 mV', String.raw`\text{resting potential} \approx -70\,\text{mV}`, 'Maintained by the sodium-potassium pump.']
           ],
           [
             {
@@ -1282,9 +1287,14 @@ export const unitsPart4 = [
             ['alveoli', 'Air sacs in lungs for gas exchange.'],
             ['partial pressure', 'The pressure of one gas in a mixture.'],
             ['Bohr shift', 'Reduced hemoglobin oxygen affinity at low pH/high CO2.'],
-            ['negative feedback', 'A response that reduces a stimulus.']
+            ['negative feedback', 'A response that reduces a stimulus.'],
+            ['Stroke volume', 'The amount of blood pumped by one ventricle in one heartbeat.'],
+            ['Cardiac output', 'The volume of blood pumped by the heart per minute; heart rate times stroke volume.'],
+            ['Red blood cell', 'A blood cell that carries oxygen using the protein hemoglobin.']
           ],
-          [],
+          [
+            ['Cardiac Output', 'CO = HR × SV', String.raw`CO = HR \times SV`, 'HR = heart rate (beats/min), SV = stroke volume (mL/beat)']
+          ],
           [
             {
               title: 'Trace Blood Flow',

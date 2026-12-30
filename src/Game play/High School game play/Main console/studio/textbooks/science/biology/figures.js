@@ -4,6 +4,8 @@
 // the reader, saved to the Studio library, and reused later in slides /
 // handouts / HW / quizzes.
 
+import { DETAILED_FIGURES } from './detailedFigures.js';
+
 export const CRT = {
   green: '#39ff14',
   greenDim: '#1f6f1f',
@@ -1802,6 +1804,15 @@ export const FIGURES = {
   'bio-adv-carbon-flux': { id: 'bio-adv-carbon-flux', title: 'bio-adv-carbon-flux', caption: 'bio-adv-carbon-flux', render: renderBioAdvCarbonFlux },
   'bio-adv-extinction-vortex': { id: 'bio-adv-extinction-vortex', title: 'bio-adv-extinction-vortex', caption: 'bio-adv-extinction-vortex', render: renderBioAdvExtinctionVortex },
 };
+
+// Replace placeholder diagrams with detailed CRT-style figures while keeping ids stable.
+for (const [id, spec] of Object.entries(DETAILED_FIGURES)) {
+  if (FIGURES[id]) {
+    FIGURES[id].title = spec.title;
+    FIGURES[id].caption = spec.caption;
+    FIGURES[id].render = spec.render;
+  }
+}
 
 export const FIGURE_IDS = Object.keys(FIGURES);
 

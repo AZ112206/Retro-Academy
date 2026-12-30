@@ -37,8 +37,8 @@ export const unitsPart4 = [
             ['telomerase', 'An enzyme that extends telomeres.']
           ],
           [
-            ['Chargaff Rule', '%A = %T, %C = %G', String.raw`\\%\\text{A} = \\%\\text{T}, \\quad \\%\\text{C} = \\%\\text{G}`, 'Base pairing rules.'],
-            ['Replication Outcome', '2n -> 2 DNA molecules', String.raw`2n \\rightarrow 2\\,\\text{DNA molecules}`, 'Each molecule is semi-conservative.']
+            ['Chargaff Rule', '%A = %T, %C = %G', String.raw`\%\text{A} = \%\text{T}, \quad \%\text{C} = \%\text{G}`, 'Base pairing rules.'],
+            ['Replication Outcome', '2n -> 2 DNA molecules', String.raw`2n \rightarrow 2\,\text{DNA molecules}`, 'Each molecule is semi-conservative.']
           ],
           [
             { title: 'Order Replication Enzymes', prompt: 'List the main enzymes in order at the replication fork.', steps: ['Helicase unwinds the DNA.', 'Primase primes, Pol III extends, Pol I replaces primers, and ligase joins.'], answer: 'Helicase, primase, Pol III, Pol I, ligase' },
@@ -105,8 +105,8 @@ export const unitsPart4 = [
             ['silent/missense/nonsense mutation', 'Mutation types that do not change, change, or stop amino acids.']
           ],
           [
-            ['Transcription', 'DNA -> pre-mRNA -> mature mRNA', String.raw`\\text{DNA} \\rightarrow \\text{pre-mRNA} \\rightarrow \\text{mature mRNA}`, 'Processing produces mature mRNA.'],
-            ['Translation', 'mRNA -> protein', String.raw`\\text{mRNA} \\rightarrow \\text{protein}`, 'Ribosomes read codons.']
+            ['Transcription', 'DNA -> pre-mRNA -> mature mRNA', String.raw`\text{DNA} \rightarrow \text{pre-mRNA} \rightarrow \text{mature mRNA}`, 'Processing produces mature mRNA.'],
+            ['Translation', 'mRNA -> protein', String.raw`\text{mRNA} \rightarrow \text{protein}`, 'Ribosomes read codons.']
           ],
           [
             { title: 'Explain Splicing', prompt: 'Why does splicing increase protein diversity?', steps: ['The spliceosome removes introns.', 'Alternative splicing can include different exons.'], answer: 'Different exon combinations yield different proteins.' },
@@ -174,8 +174,8 @@ export const unitsPart4 = [
             ['RNA interference', 'Gene silencing by small RNAs.']
           ],
           [
-            ['lac Operon', 'lactose present -> repressor off -> transcription on', String.raw`\\text{lactose present} \\rightarrow \\text{repressor off} \\rightarrow \\text{transcription on}`, 'Inducible operon.'],
-            ['trp Operon', 'tryptophan present -> corepressor on -> transcription off', String.raw`\\text{tryptophan present} \\rightarrow \\text{corepressor on} \\rightarrow \\text{transcription off}`, 'Repressible operon.']
+            ['lac Operon', 'lactose present -> repressor off -> transcription on', String.raw`\text{lactose present} \rightarrow \text{repressor off} \rightarrow \text{transcription on}`, 'Inducible operon.'],
+            ['trp Operon', 'tryptophan present -> corepressor on -> transcription off', String.raw`\text{tryptophan present} \rightarrow \text{corepressor on} \rightarrow \text{transcription off}`, 'Repressible operon.']
           ],
           [
             { title: 'Predict lac Operon State', prompt: 'If lactose is present and glucose is low, what happens to lac transcription?', steps: ['Allolactose inactivates the repressor.', 'CAP-cAMP activates transcription.'], answer: 'Transcription is high.' },
@@ -241,8 +241,8 @@ export const unitsPart4 = [
             ['PAM sequence', 'A short sequence required for Cas9 binding.']
           ],
           [
-            ['PCR Cycle', 'denature -> anneal -> extend', String.raw`\\text{denature} \\rightarrow \\text{anneal} \\rightarrow \\text{extend}`, 'Repeated cycles amplify DNA.'],
-            ['CRISPR Cut', 'gRNA + Cas9 -> double-strand break', String.raw`\\text{gRNA} + \\text{Cas9} \\rightarrow \\text{double-strand break}`, 'Targeted editing.']
+            ['PCR Cycle', 'denature -> anneal -> extend', String.raw`\text{denature} \rightarrow \text{anneal} \rightarrow \text{extend}`, 'Repeated cycles amplify DNA.'],
+            ['CRISPR Cut', 'gRNA + Cas9 -> double-strand break', String.raw`\text{gRNA} + \text{Cas9} \rightarrow \text{double-strand break}`, 'Targeted editing.']
           ],
           [
             { title: 'Explain PCR', prompt: 'What are the three steps of PCR?', steps: ['Denaturation separates strands.', 'Annealing binds primers.', 'Extension synthesizes new DNA.'], answer: 'Denature, anneal, extend' },
@@ -313,8 +313,8 @@ export const unitsPart4 = [
             ['balancing selection', 'Selection that maintains variation.']
           ],
           [
-            ['Hardy-Weinberg', 'p + q = 1; p² + 2pq + q² = 1', String.raw`p + q = 1 \\quad p^2 + 2pq + q^2 = 1`, 'Allele and genotype frequencies.'],
-            ['Chi-Square', 'χ² = Σ (O - E)^2 / E', String.raw`\\chi^2 = \\sum \\dfrac{(O - E)^2}{E}`, 'Tests fit to Hardy-Weinberg.']
+            ['Hardy-Weinberg', 'p + q = 1; p² + 2pq + q² = 1', String.raw`p + q = 1 \quad p^2 + 2pq + q^2 = 1`, 'Allele and genotype frequencies.'],
+            ['Chi-Square', 'χ² = Σ (O - E)^2 / E', String.raw`\chi^2 = \sum \dfrac{(O - E)^2}{E}`, 'Tests fit to Hardy-Weinberg.']
           ],
           [
             { title: 'Calculate Genotype Frequencies', prompt: 'If p = 0.6 and q = 0.4, find p², 2pq, and q².', steps: ['p² = 0.36.', '2pq = 0.48.', 'q² = 0.16.'], answer: '0.36, 0.48, 0.16' },
@@ -376,8 +376,8 @@ export const unitsPart4 = [
             ['heritability', 'The proportion of phenotypic variation due to genetic differences.']
           ],
           [
-            ['Selection Modes', 'directional, stabilizing, disruptive', String.raw`\\text{directional, stabilizing, disruptive}`, 'Different selection patterns.'],
-            ['Fitness', 'w = relative reproductive success', String.raw`w = \\text{relative reproductive success}`, 'Fitness is relative.']
+            ['Selection Modes', 'directional, stabilizing, disruptive', String.raw`\text{directional, stabilizing, disruptive}`, 'Different selection patterns.'],
+            ['Fitness', 'w = relative reproductive success', String.raw`w = \text{relative reproductive success}`, 'Fitness is relative.']
           ],
           [
             { title: 'Classify Selection', prompt: 'A drought favors larger beak size and the mean beak size increases. What selection is this?', steps: ['The mean shifts toward one extreme.', 'This is directional selection.'], answer: 'Directional selection' },
@@ -446,8 +446,8 @@ export const unitsPart4 = [
             ['reinforcement', 'Selection strengthens reproductive barriers.']
           ],
           [
-            ['Species Formation', 'isolation -> divergence -> reproductive isolation', String.raw`\\text{isolation} \\rightarrow \\text{divergence} \\rightarrow \\text{reproductive isolation}`, 'Speciation process.'],
-            ['Hybrid Zone Outcomes', 'reinforcement, fusion, stability', String.raw`\\text{reinforcement, fusion, stability}`, 'Possible hybrid zone outcomes.']
+            ['Species Formation', 'isolation -> divergence -> reproductive isolation', String.raw`\text{isolation} \rightarrow \text{divergence} \rightarrow \text{reproductive isolation}`, 'Speciation process.'],
+            ['Hybrid Zone Outcomes', 'reinforcement, fusion, stability', String.raw`\text{reinforcement, fusion, stability}`, 'Possible hybrid zone outcomes.']
           ],
           [
             { title: 'Classify a Barrier', prompt: 'Two frog species breed in different seasons. What barrier is this?', steps: ['Breeding time differs.', 'This is temporal isolation.'], answer: 'Temporal isolation' },
@@ -510,8 +510,8 @@ export const unitsPart4 = [
             ['endosymbiosis', 'Symbiotic origin of organelles.']
           ],
           [
-            ['Hox Genes', 'control body plan along head-tail axis', String.raw`\\text{Hox genes control body plan along head-tail axis}`, 'Developmental regulators.'],
-            ['Adaptive Radiation', 'rapid diversification after extinction', String.raw`\\text{rapid diversification after extinction}`, 'New niches open.']
+            ['Hox Genes', 'control body plan along head-tail axis', String.raw`\text{Hox genes control body plan along head-tail axis}`, 'Developmental regulators.'],
+            ['Adaptive Radiation', 'rapid diversification after extinction', String.raw`\text{rapid diversification after extinction}`, 'New niches open.']
           ],
           [
             { title: 'Explain Hox Genes', prompt: 'What happens if a Hox gene is mutated?', steps: ['Body segments can develop the wrong structures.', 'This shows Hox genes control segment identity.'], answer: 'Homeotic transformation' },
