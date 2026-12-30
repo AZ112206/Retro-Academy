@@ -50,7 +50,7 @@ const PLACEHOLDER_OPTIONS = [
   'Close, but confuses cause with correlation',
   'Describes a related but different concept',
   'Correct definition, wrong context',
-  'Not supported by the text'
+  'Not supported by the evidence'
 ];
 
 export function stripCodeFences(text) {
@@ -97,11 +97,73 @@ function cleanText(value, max = 240) {
   return String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 }
 
+// Remove English reading-comprehension phrasing that qwen3.5:4b might copy.
+// Keeps the scientific question content and capitalizes the new first letter.
+const ENGLISH_LEADING_RE = /^(?:(?:according to|as (?:stated|mentioned|shown|noted|described) in|based on|in)\s+(?:the\s+)?(?:text|passage|excerpt|reading|article|source)|(?:the|this)\s+(?:text|passage|excerpt|reading|article)\s+(?:states|says|mentions|notes|explains|shows|indicates|describes)(?:\s+that)?|mentioned in\s+(?:the\s+)?(?:text|passage|excerpt|reading|article)|from\s+(?:the\s+)?(?:text|passage|excerpt|reading|article))\b[\s,:;\-—–]*/i;
+const ENGLISH_INLINE_RE = /\s*(?:,\s*)?(?:according to|as (?:stated|mentioned|shown|noted|described) in|based on)\s+(?:the\s+)?(?:text|passage|excerpt|reading|article|source)\b/gi;
+const ENGLISH_REPORTING_RE = /\b(?:the|this)\s+(?:text|passage|excerpt|reading|article)\s+(?:states|says|mentions|notes|explains|shows|indicates|describes)(?:\s+that)?\s*/gi;
+
+export function stripEnglishPhrasing(value) {
+  let s = String(value ?? '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  let changed = false;
+  // Special case: turn "What does the text say about X?" into a real science question.
+  const special = s.replace(/^what does\s+(?:the\s+)?(?:text|passage|excerpt|reading|article)\s+(?:say|state|mention|describe)\s+about\s+(.+?)\??$/i, (m, topic) => `Which statement best describes ${topic}?`);
+  if (special !== s) { s = special; changed = true; }
+  for (let i = 0; i < 3; i += 1) {
+    const next = s.replace(ENGLISH_LEADING_RE, '').trim();
+    if (next === s) break;
+    s = next;
+    changed = true;
+  }
+  let next = s.replace(ENGLISH_INLINE_RE, ' ').replace(ENGLISH_REPORTING_RE, ' ');
+  if (next !== s) { s = next; changed = true; }
+  next = s.replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').replace(/^[,;:\-—–\s]+/, '').trim();
+  if (next !== s) { s = next; changed = true; }
+  if (changed) s = s.replace(/^([^A-Za-z0-9]*)([a-z])/, (m, prefix, ch) => `${prefix}${ch.toUpperCase()}`);
+  return s;
+}
+
+function cleanPrompt(value, max = 240) {
+  return stripEnglishPhrasing(value).slice(0, max).trim();
+}
+
+function cleanScienceText(value, max = 280) {
+  return stripEnglishPhrasing(value).slice(0, max).trim();
+}
+
 function makeKey(sectionId, index) {
   return `${sectionId}-${index + 1}`;
 }
 
 // ---- figure validation for diagram_id ------------------------------------------
+
+/** Look up a section entry in the bundled diagram_figure_index.json. */
+export function getDiagramFigureIndexEntry(subject, track, sectionId, index = diagramFigureIndex) {
+  const subjectKey = String(subject ?? '').trim().toLowerCase();
+  const trackKey = String(track ?? 'standard').trim().toLowerCase() || 'standard';
+  const entry = index?.[subjectKey]?.[trackKey]?.[String(sectionId ?? '').trim()];
+  return entry && typeof entry === 'object' ? entry : null;
+}
+
+/** Collect the valid figureIds for the checked sections from diagram_figure_index.json. */
+export function getScopeFigureIds(subject, track, sectionIds = [], index = diagramFigureIndex) {
+  const out = [];
+  const seen = new Set();
+  const ids = Array.isArray(sectionIds) ? sectionIds : [];
+  ids.forEach((sectionId) => {
+    const id = String(sectionId ?? '').trim();
+    if (!id) return;
+    const entry = getDiagramFigureIndexEntry(subject, track, id, index);
+    (entry?.figureIds || []).forEach((fid) => {
+      if (fid && !seen.has(fid)) {
+        seen.add(fid);
+        out.push(fid);
+      }
+    });
+  });
+  return out;
+}
 
 /** Resolve a diagram figure id against the valid scope figureIds. Falls back to the
  *  first valid figureId in scope if the LLM hallucinated one; '' if scope is empty. */
@@ -116,6 +178,40 @@ export function resolveFigureId(rawFigureId, validFigureIds = []) {
 export function sanitizeFigureId(raw, validFigureIds = []) {
   const resolved = resolveFigureId(raw?.figureId, validFigureIds);
   return { figureId: resolved };
+}
+
+export const DIAGRAM_MODES = ['label', 'identify', 'interpret'];
+
+export function normalizeDiagramMode(mode) {
+  const value = String(mode ?? '').trim().toLowerCase();
+  if (value === 'identify' || value === 'structure' || value === 'process') return 'identify';
+  if (value === 'interpret' || value === 'graph' || value === 'data') return 'interpret';
+  return 'label';
+}
+
+function clampDiagramParts(value, fallback = 4) {
+  const n = Math.round(Number(value));
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(1, Math.min(8, n));
+}
+
+function cleanNameList(list, max = 8) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .map((entry) => cleanText(typeof entry === 'string' ? entry : (entry?.name ?? entry?.label ?? entry?.part ?? ''), 80))
+    .filter(Boolean)
+    .slice(0, max);
+}
+
+function diagramLetter(index) {
+  return String.fromCharCode(65 + index);
+}
+
+export function diagramAnswerKey(parts = []) {
+  return (Array.isArray(parts) ? parts : [])
+    .map((part, i) => `${diagramLetter(i)} = ${cleanText(part, 80)}`)
+    .filter((line) => !line.endsWith('= '))
+    .join('; ');
 }
 
 // ---- text helpers ----------------------------------------------------------------
@@ -304,6 +400,16 @@ function seededRng(seedText) {
 }
 const pick = (list, rng) => list[Math.floor(rng() * list.length) % list.length];
 
+function shuffleDeterministic(list, seedText) {
+  const out = Array.isArray(list) ? [...list] : [];
+  const rng = seededRng(seedText);
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 export function offlineItemsForType({
   type = 'mcq',
   count = 1,
@@ -314,7 +420,16 @@ export function offlineItemsForType({
   variant = null,
   partCount = 1,
   helperToggle = false,
-  figureIds = []
+  figureIds = [],
+  figureId = null,
+  figureTitle = '',
+  figureCaption = '',
+  mode = null,
+  partsCount = null,
+  wordBankOn = null,
+  unitId = null,
+  chapterId = null,
+  sectionId = null
 } = {}) {
   const sentences = extractSentences(text);
   const pickSentence = (i) => sentences.length ? sentences[i % sentences.length] : `a key concept in ${unitLabel}`;
@@ -323,7 +438,7 @@ export function offlineItemsForType({
   const n = Math.max(1, Math.round(Number(count) || 1));
   const t = normalizeTier(tier);
   const validFigures = Array.isArray(figureIds) ? figureIds.filter(Boolean) : [];
-  const figureId = validFigures.length ? validFigures[0] : '';
+  const resolvedFigureId = resolveFigureId(figureId, validFigures);
   const rng = seededRng(`${unitLabel}|${type}|${count}`);
 
   for (let i = 0; i < n; i += 1) {
@@ -336,21 +451,21 @@ export function offlineItemsForType({
         const others = sentences.map((s) => cleanText(s, 90)).filter((s) => s && s !== correctText);
         const options = [{ text: correctText, correct: true }];
         for (let j = 1; j < mcqChoices; j += 1) {
-          options.push({ text: others[(i + j - 1) % Math.max(1, others.length)] || `A contrasting detail from ${unitLabel}`, correct: false });
+          options.push({ text: others[(i + j - 1) % Math.max(1, others.length)] || `A different scientific process in ${unitLabel}`, correct: false });
         }
         const seenOpts = new Set();
         for (const opt of options) {
           if (seenOpts.has(opt.text)) opt.text = `${opt.text} (${unitLabel})`;
           seenOpts.add(opt.text);
         }
-        item = { key, prompt: `Which detail best matches ${unitLabel}? (Item ${i + 1})`, options, answer: 'A', rationale: `The correct option restates a key detail from ${unitLabel}.`, tier, unitLabel };
+        item = { key, prompt: `Which statement correctly describes ${unitLabel}? (Item ${i + 1})`, options, answer: 'A', rationale: `The correct option matches the scientific principle in ${unitLabel}.`, tier, unitLabel };
         break;
       }
       case 'short_answer':
-        item = { key, prompt: `Explain the most important idea in ${unitLabel} in 2-3 sentences.`, answer: `A strong response names a key idea from ${unitLabel} (e.g., "${sentence || 'a key point'}") and explains its significance.`, keyPoints: ['Names a key idea', 'Uses textual evidence', 'Explains significance'], tier, unitLabel };
+        item = { key, prompt: `Explain the most important scientific idea in ${unitLabel} in 2-3 sentences.`, answer: `A strong response names a key idea from ${unitLabel} (e.g., "${sentence || 'a key point'}") and explains its significance.`, keyPoints: ['Names a key idea', 'Uses scientific evidence', 'Explains significance'], tier, unitLabel };
         break;
       case 'true_false':
-        item = { key, prompt: `"${sentence || `A key concept appears in ${unitLabel}`}" is supported by the text.`, answer: 'TRUE', justification: `The statement restates a detail directly supported by ${unitLabel}.`, tier, unitLabel };
+        item = { key, prompt: `"${sentence || `A key concept applies in ${unitLabel}`}" is a true scientific statement about ${unitLabel}.`, answer: 'TRUE', justification: `This statement follows the scientific evidence in ${unitLabel}.`, tier, unitLabel };
         break;
       case 'matching':
         item = { key, prompt: `Term ${i + 1}`, term: `Term ${i + 1}`, definition: sentence || `A key term from ${unitLabel}`, answer: String.fromCharCode(65 + (i % 26)), tier, unitLabel };
@@ -363,9 +478,41 @@ export function offlineItemsForType({
       case 'calculation':
         item = { key, prompt: `Solve a calculation based on ${unitLabel} (item ${i + 1}).`, answer: '42', rationale: 'Show work and include units.', tier, unitLabel };
         break;
-      case 'diagram_id':
-        item = { key, prompt: `Identify the labeled part in the figure from ${unitLabel}.`, figureId, answer: `Part labeled on ${figureId || 'the figure'}`, tier, unitLabel };
+      case 'diagram_id': {
+        const diagramMode = normalizeDiagramMode(mode);
+        const countParts = clampDiagramParts(partsCount ?? partCount, 4);
+        const title = cleanText(figureTitle || resolvedFigureId || 'the diagram', 140);
+        const baseNames = ['Primary structure', 'Secondary structure', 'Key part', 'Supporting part', 'Outer layer', 'Inner region', 'Process step', 'Label target'];
+        const parts = baseNames.slice(0, countParts);
+        const wordBank = shuffleDeterministic(parts, `${unitLabel}|${resolvedFigureId}|${i}`);
+        const lastLetter = diagramLetter(parts.length - 1);
+        const prompt = diagramMode === 'identify'
+          ? `Identify the structure or process shown in ${title} from ${unitLabel}.`
+          : diagramMode === 'interpret'
+            ? `Interpret the graph or data shown in ${title} from ${unitLabel}.`
+            : `Label parts A–${lastLetter} on the diagram: ${title} from ${unitLabel}.`;
+        item = {
+          key,
+          prompt,
+          figureId: resolvedFigureId,
+          figureTitle: title,
+          figureCaption: cleanText(figureCaption || sentence, 320),
+          parts,
+          partsCount: parts.length,
+          wordBank,
+          wordBankOn: wordBankOn === null || wordBankOn === undefined ? true : Boolean(wordBankOn),
+          mode: diagramMode,
+          unitId: unitId ? String(unitId).trim() : null,
+          chapterId: chapterId ? String(chapterId).trim() : null,
+          sectionId: sectionId ? String(sectionId).trim() : null,
+          answer: diagramAnswerKey(parts),
+          answerKey: diagramAnswerKey(parts),
+          keyPoints: [`Ground each label to the diagram caption for ${title}.`],
+          tier,
+          unitLabel
+        };
         break;
+      }
       case 'frq':
         item = { key, prompt: `Explain a concept from ${unitLabel} in detail.`, parts: Math.max(1, Math.min(3, partCount || 3)), answer: `A complete response names the concept, gives evidence, and explains significance for ${unitLabel}.`, keyPoints: ['Names the concept', 'Cites evidence', 'Explains significance'], tier, unitLabel };
         break;
@@ -555,16 +702,16 @@ function rejectWith(reason) {
 }
 
 export function sanitizeMcq(raw, { unitId, tier, mcqChoices }) {
-  const prompt = cleanText(raw?.prompt ?? raw?.question ?? raw?.statement ?? raw?.item ?? raw?.text, 240);
+  const prompt = cleanPrompt(raw?.prompt ?? raw?.question ?? raw?.statement ?? raw?.item ?? raw?.text, 240);
   if (!prompt) return rejectWith('empty prompt');
   let options = Array.isArray(raw?.options) ? raw.options
     : (Array.isArray(raw?.choices) ? raw.choices
       : (Array.isArray(raw?.answers) ? raw.answers : []));
   options = options.map((option) => {
-    if (typeof option === 'string') return { text: cleanText(option, 120), correct: false };
+    if (typeof option === 'string') return { text: cleanScienceText(option, 120), correct: false };
     const correctRaw = option?.correct ?? option?.isCorrect ?? option?.right ?? option?.answer;
     const correct = correctRaw === true || String(correctRaw ?? '').trim().toLowerCase() === 'true';
-    return { text: cleanText(option?.text ?? option?.choice ?? option?.label ?? option?.option, 120), correct };
+    return { text: cleanScienceText(option?.text ?? option?.choice ?? option?.label ?? option?.option, 120), correct };
   }).filter((option) => option.text);
   if (options.length < 2) return rejectWith('fewer than 2 options');
   const seenOpts = new Set();
@@ -574,7 +721,7 @@ export function sanitizeMcq(raw, { unitId, tier, mcqChoices }) {
     seenOpts.add(key);
   }
   if (options.length > mcqChoices) options = options.slice(0, mcqChoices);
-  while (options.length < mcqChoices) options.push({ text: `A contrasting detail from the text`, correct: false });
+  while (options.length < mcqChoices) options.push({ text: `A different scientific process or structure`, correct: false });
   let correctIndex = options.findIndex((option) => option.correct);
   if (correctIndex < 0) {
     let ci = raw?.correctIndex ?? raw?.correct ?? raw?.answerIndex ?? 0;
@@ -602,43 +749,47 @@ export function sanitizeMcq(raw, { unitId, tier, mcqChoices }) {
   if (!rejectPlaceholderDistractors(options)) {
     options.forEach((option) => {
       if (PLACEHOLDER_OPTIONS.includes(option.text) && !option.correct) {
-        option.text = `A contrasting detail from the text`;
+        option.text = `A different scientific process or structure`;
       }
     });
   }
   const correctLetter = String.fromCharCode(65 + correctIndex);
-  const rationale = cleanText(raw?.rationale ?? raw?.explanation ?? raw?.reason ?? raw?.teacherKey, 280);
+  const rationale = cleanScienceText(raw?.rationale ?? raw?.explanation ?? raw?.reason ?? raw?.teacherKey, 280);
   return {
     prompt,
     options,
     answer: correctLetter,
-    rationale: rationale || `The correct option is grounded in a key detail from the text.`,
+    rationale: rationale || `The answer follows from the scientific principle tested by this question.`,
     tier: normalizeTier(tier ?? raw?.tier),
     unitId: String(unitId ?? raw?.unitId ?? '').trim() || null
   };
 }
 
 export function sanitizeSimple(raw, type) {
-  const prompt = cleanText(raw?.prompt ?? raw?.question ?? raw?.statement ?? raw?.item ?? raw?.text ?? raw?.sentence, 280);
+  const prompt = cleanPrompt(raw?.prompt ?? raw?.question ?? raw?.statement ?? raw?.item ?? raw?.text ?? raw?.sentence, 280);
   if (!prompt) return rejectWith('empty prompt');
   const answerRaw = raw?.answer ?? raw?.key ?? raw?.correctAnswer ?? raw?.correct ?? raw?.solution ?? raw?.response ?? raw?.teacherKey;
-  const answer = cleanText(answerRaw, 280);
-  const answerStr = Array.isArray(answerRaw) ? cleanText(answerRaw.join('; '), 280) : answer;
+  const answer = cleanScienceText(answerRaw, 280);
+  const answerStr = Array.isArray(answerRaw) ? cleanScienceText(answerRaw.join('; '), 280) : answer;
   const base = { prompt, answer: answerStr, tier: normalizeTier(raw?.tier), unitId: raw?.unitId ? String(raw.unitId).trim() : null };
 
   // Preserve Teacher Key extras and schema extras across all 41 types.
   const kp = raw?.keyPoints ?? raw?.key_points ?? raw?.points;
   if (Array.isArray(kp) && kp.length) {
-    base.keyPoints = kp.map((p) => cleanText(p, 160)).filter(Boolean);
+    base.keyPoints = kp.map((p) => cleanScienceText(p, 160)).filter(Boolean);
   }
   const just = raw?.justification ?? raw?.justificationText ?? raw?.reason;
-  if (just) base.justification = cleanText(just, 280);
+  if (just) base.justification = cleanScienceText(just, 280);
   const rat = raw?.rationale ?? raw?.explanation;
-  if (rat) base.rationale = cleanText(rat, 280);
+  if (rat) base.rationale = cleanScienceText(rat, 280);
   const rubric = raw?.rubric ?? raw?.teacherRubric;
   if (rubric) base.rubric = cleanText(rubric, 280);
   if (raw?.variant !== undefined) base.variant = String(raw.variant).trim();
-  if (raw?.parts !== undefined) base.parts = Math.max(1, Math.min(5, Number(raw.parts) || 1));
+  if (raw?.parts !== undefined) {
+    base.parts = Array.isArray(raw.parts)
+      ? raw.parts.map((p) => cleanText(typeof p === 'string' ? p : (p?.name ?? p?.label ?? ''), 80)).filter(Boolean)
+      : Math.max(1, Math.min(5, Number(raw.parts) || 1));
+  }
   if (raw?.steps !== undefined) base.steps = Math.max(1, Math.min(8, Number(raw.steps) || 1));
   if (Array.isArray(raw?.matrix)) base.matrix = raw.matrix.map((row) => (Array.isArray(row) ? row : [String(row)]));
   if (raw?.figureId !== undefined) base.figureId = String(raw.figureId).trim();
@@ -661,8 +812,8 @@ export function sanitizeSimple(raw, type) {
   }
 
   if (type === 'matching') {
-    const def = cleanText(raw?.definition ?? raw?.def ?? raw?.meaning ?? raw?.description, 160);
-    base.definition = def || cleanText(raw?.answer ?? raw?.teacherKey, 160) || 'A key detail from the text';
+    const def = cleanScienceText(raw?.definition ?? raw?.def ?? raw?.meaning ?? raw?.description, 160);
+    base.definition = def || cleanScienceText(raw?.answer ?? raw?.teacherKey, 160) || 'A key scientific term or process';
     base.term = cleanText(raw?.term ?? raw?.word ?? raw?.item, 80) || prompt;
     if (!base.answer) base.answer = 'A';
   }
@@ -676,12 +827,12 @@ export function sanitizeSimple(raw, type) {
     if (!base.answer) base.answer = 'TRUE';
     const a = String(base.answer).toUpperCase();
     base.answer = (a === 'FALSE' || a === 'F' || a.startsWith('F')) ? 'FALSE' : 'TRUE';
-    if (!base.justification) base.justification = `The statement is ${base.answer} according to the text.`;
+    if (!base.justification) base.justification = `This statement matches the scientific evidence for this concept.`;
   }
   if (type === 'short_answer') {
     if (!base.answer) {
       const kpStr = Array.isArray(base.keyPoints) ? base.keyPoints.join('; ') : '';
-      base.answer = kpStr || cleanText(raw?.rationale ?? raw?.sampleAnswer ?? raw?.teacherKey, 280) || 'A clear response grounded in the text.';
+      base.answer = kpStr || cleanScienceText(raw?.rationale ?? raw?.sampleAnswer ?? raw?.teacherKey, 280) || 'A clear scientific explanation supported by evidence.';
     }
     if (!base.keyPoints) base.keyPoints = [];
   }
@@ -749,7 +900,11 @@ export const hasGrounding = hasTextOverlap;
 // ---- item validation -------------------------------------------------------------
 
 export function sanitizeScienceItem(type, raw, context = {}) {
-  const { unitId = null, tier = 'standard', mcqChoices = 4, checkedUnitIds = [], text = null, figureIds = [] } = context;
+  const {
+    unitId = null, tier = 'standard', mcqChoices = 4, checkedUnitIds = [], text = null, figureIds = [],
+    figureTitle = '', figureCaption = '', mode = null, partsCount = null, wordBankOn = null,
+    chapterId = null, sectionId = null
+  } = context;
   const resolvedUnit = raw?.unitId ? String(raw.unitId).trim() : (unitId ? String(unitId).trim() : null);
   if (resolvedUnit && checkedUnitIds.length && !checkedUnitIds.map(String).includes(resolvedUnit)) {
     console.warn(`[scienceAssessment] rejected ${type} item: invalid unit id ${resolvedUnit}`);
@@ -772,8 +927,38 @@ export function sanitizeScienceItem(type, raw, context = {}) {
     item = sanitizeSimple(raw, type);
     if (!item) return null;
     item = { ...item, ...sanitizeFigureId(raw, figureIds) };
-    if (text && !hasTextOverlap(item, text)) { console.warn(`[scienceAssessment] rejected ${type} item: no text overlap`); return null; }
-    if (resolvedUnit) item.unitId = resolvedUnit;
+    const overlapSource = [text, figureCaption, figureTitle].filter(Boolean).join(' ');
+    if (overlapSource && !hasTextOverlap(item, overlapSource)) { console.warn(`[scienceAssessment] rejected ${type} item: no text overlap`); return null; }
+
+    const rawParts = cleanNameList(raw?.parts, 8);
+    const requestedParts = clampDiagramParts(
+      partsCount ?? raw?.partsCount ?? (rawParts.length || (typeof raw?.parts === 'number' ? raw.parts : null)),
+      4
+    );
+    let parts = rawParts.slice(0, requestedParts);
+    for (let i = parts.length; i < requestedParts; i += 1) {
+      parts.push(`Labeled part ${diagramLetter(i)}`);
+    }
+    if (!parts.length) {
+      parts = ['Primary structure', 'Secondary structure', 'Key part', 'Supporting part'].slice(0, requestedParts);
+    }
+    const rawBank = cleanNameList(raw?.wordBank, 8);
+    const wordBank = rawBank.length ? rawBank : [...parts].reverse();
+    const answerMapping = diagramAnswerKey(parts);
+    item.parts = parts;
+    item.partsCount = parts.length;
+    item.wordBank = wordBank;
+    item.wordBankOn = wordBankOn === null || wordBankOn === undefined
+      ? (raw?.wordBankOn === undefined ? (typeof raw?.wordBank === 'boolean' ? raw.wordBank : true) : Boolean(raw.wordBankOn))
+      : Boolean(wordBankOn);
+    item.mode = normalizeDiagramMode(mode ?? raw?.mode);
+    item.answer = item.answer || answerMapping;
+    item.answerKey = answerMapping;
+    if (context.figureTitle || raw?.figureTitle) item.figureTitle = cleanText(context.figureTitle || raw.figureTitle, 140);
+    if (context.figureCaption || raw?.figureCaption) item.figureCaption = cleanText(context.figureCaption || raw.figureCaption, 320);
+    item.unitId = (context.unitId !== undefined && context.unitId !== null && String(context.unitId).trim()) || resolvedUnit || null;
+    item.chapterId = (context.chapterId !== undefined && context.chapterId !== null && String(context.chapterId).trim()) || raw?.chapterId || null;
+    item.sectionId = (context.sectionId !== undefined && context.sectionId !== null && String(context.sectionId).trim()) || raw?.sectionId || null;
     if (!item.tier || !validateTier(item.tier)) item.tier = normalizeTier(tier);
     return item;
   }
@@ -786,13 +971,20 @@ export function sanitizeScienceItem(type, raw, context = {}) {
 }
 
 export function sanitizeScienceQuestions(rawList, context = {}) {
-  const { type, checkedUnitIds = [], unitId = null, tier = 'standard', mcqChoices = 4, limit = 10, text = null, figureIds = [] } = context;
+  const {
+    type, checkedUnitIds = [], unitId = null, tier = 'standard', mcqChoices = 4, limit = 10, text = null,
+    figureIds = [], figureTitle = '', figureCaption = '', mode = null, partsCount = null, wordBankOn = null,
+    chapterId = null, sectionId = null
+  } = context;
   const source = Array.isArray(rawList) ? rawList : (rawList && Array.isArray(rawList.items) ? rawList.items : []);
   const out = [];
   const seen = new Set();
   for (const entry of source) {
     if (out.length >= limit) break;
-    const item = sanitizeScienceItem(type, entry, { unitId, tier, mcqChoices, checkedUnitIds, text, figureIds });
+    const item = sanitizeScienceItem(type, entry, {
+      unitId, tier, mcqChoices, checkedUnitIds, text, figureIds,
+      figureTitle, figureCaption, mode, partsCount, wordBankOn, chapterId, sectionId
+    });
     if (!item) continue;
     const key = cleanText(item.prompt, 120).toLowerCase();
     if (key && seen.has(key)) continue;
@@ -830,11 +1022,18 @@ export function tierCountsFromMix(total, mix = {}) {
 
 // ---- top-up ----------------------------------------------------------------------
 
-export function topUpItems(items, { type, count = 1, unitLabel = 'the text', text = '', tier = 'standard', mcqChoices = 4, checkedUnitIds, variant, partCount, helperToggle, figureIds } = {}) {
+export function topUpItems(items, {
+  type, count = 1, unitLabel = 'the text', text = '', tier = 'standard', mcqChoices = 4,
+  checkedUnitIds, variant, partCount, helperToggle, figureIds,
+  figureId, figureTitle, figureCaption, mode, partsCount, wordBankOn, unitId, chapterId, sectionId
+} = {}) {
   const out = Array.isArray(items) ? [...items] : [];
   const target = Math.max(0, Math.round(Number(count) || 0));
   if (out.length >= target) return out.slice(0, target);
-  const fallback = offlineItemsForType({ type, count: target - out.length, unitLabel, text, tier, mcqChoices, variant, partCount, helperToggle, figureIds });
+  const fallback = offlineItemsForType({
+    type, count: target - out.length, unitLabel, text, tier, mcqChoices, variant, partCount, helperToggle, figureIds,
+    figureId, figureTitle, figureCaption, mode, partsCount, wordBankOn, unitId, chapterId, sectionId
+  });
   const seen = new Set(out.map((item) => cleanText(item.prompt, 120).toLowerCase()));
   for (const candidate of fallback) {
     if (out.length >= target) break;

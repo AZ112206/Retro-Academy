@@ -25,7 +25,7 @@ import PreviewModal from '../../../PreviewModal.jsx';
 import PaperSheetHeader from '../../paperSheet.jsx';
 import { paperSheetStyles } from '../../paperSheetStyles.js';
 import { estimateVocabPrint, WASTE_LEVELS } from '../../costMeter.js';
-import { Chip, Stat, EditableText, WordBankBox, studioStyles as styles } from '../../studioShared.jsx';
+import { Chip, Stat, EditableText, WordBankBox, studioStyles as baseStyles } from '../../studioShared.jsx';
 import { subjectKeyFromCourse } from '../../courseModel.js';
 import MathFormula from '../../MathFormula.jsx';
 import { listTextbookCourses, flattenSections, textbookCourseKey } from '../index.js';
@@ -43,6 +43,98 @@ import {
   MAX_EXTRA_BLANK_PAGES,
   shuffleWithSeed,
 } from '../english/vocab/index.js';
+import { DETAILED_FIGURES as BIO_DETAILED_FIGURES } from './biology/detailedFigures.js';
+import { getFigure as getBiologyFigure } from './biology/figures.js';
+import { getFigure as getChemistryFigure } from './chemistry/figures.js';
+import { getFigure as getPhysicsFigure } from './physics/figures.js';
+import diagramFigureIndex from '../../agents/scienceAssessmentAgent/reference/diagram_figure_index.json' with { type: 'json' };
+
+// Unified real-diagram lookup. Biology detailed figures (bio-adv-* and bio-std-*)
+// come FIRST so placeholder boxes from biology/figures.js never render.
+export function getScienceFigure(subject, figureId) {
+  const id = String(figureId ?? '').trim();
+  if (!id) return null;
+  const key = String(subject ?? '').trim().toLowerCase();
+  if (key === 'biology') {
+    const detailed = BIO_DETAILED_FIGURES[id];
+    if (detailed) return { id, title: detailed.title, caption: detailed.caption, render: detailed.render };
+    // bio-adv-* MUST come from detailedFigures.js; never render a placeholder card.
+    if (id.startsWith('bio-adv-')) return null;
+    return getBiologyFigure(id);
+  }
+  if (key === 'chemistry') return getChemistryFigure(id);
+  if (key === 'physics') return getPhysicsFigure(id);
+  return BIO_DETAILED_FIGURES[id]
+    ? { id, title: BIO_DETAILED_FIGURES[id].title, caption: BIO_DETAILED_FIGURES[id].caption, render: BIO_DETAILED_FIGURES[id].render }
+    : (getBiologyFigure(id) || getChemistryFigure(id) || getPhysicsFigure(id));
+}
+
+const DIAGRAM_MODE_OPTIONS = [
+  { value: 'label', label: 'LABEL PARTS (A, B, C...)' },
+  { value: 'identify', label: 'IDENTIFY STRUCTURE / PROCESS' },
+  { value: 'interpret', label: 'INTERPRET GRAPH / DATA' }
+];
+
+// Science-paper readability overrides (used ONLY by this studio, not BookAssessmentStudio).
+const sciencePaperStyleOverrides = {
+  quizItem: { marginTop: '16px' },
+  quizPromptRow: { display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13px', lineHeight: '1.6', color: '#141414' },
+  quizPrompt: { flex: '1 1 auto', minWidth: 0, color: '#141414', fontWeight: '500' },
+  mcList: { margin: '8px 0 0 26px', display: 'flex', flexDirection: 'column', gap: '6px' },
+  mcOption: { display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '12.5px', lineHeight: '1.55', padding: '3px 8px', borderRadius: '4px', color: '#141414' },
+  mcLetter: { fontWeight: 'bold', flex: '0 0 22px', color: '#141414' },
+  mcText: { flex: '1 1 auto', minWidth: 0, color: '#141414' },
+  keyHighlight: { backgroundColor: '#d8ffd0', outline: '2px solid #1f6f1f' },
+  keyCheck: { color: '#1f5f1f', fontWeight: 'bold', marginLeft: 'auto' },
+  keyAnswer: { margin: '8px 0 0 26px', padding: '7px 10px', fontSize: '12px', lineHeight: '1.55', backgroundColor: '#e6f7e1', borderLeft: '4px solid #1f5f1f', color: '#123412', borderRadius: '3px' },
+  keyTag: { display: 'inline-block', fontSize: '10px', fontWeight: 'bold', letterSpacing: '1px', color: '#ffffff', backgroundColor: '#1f5f1f', borderRadius: '3px', padding: '2px 6px', marginRight: '6px', verticalAlign: 'baseline' },
+  keyAnswerText: { marginLeft: '0', fontStyle: 'normal', fontWeight: '500', color: '#123412' },
+  answerLine: { borderBottom: '1.5px solid #333', height: '26px', marginTop: '6px' },
+  matchingGrid: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.4fr)', gap: '18px', marginTop: '10px' },
+  matchRow: { display: 'flex', alignItems: 'baseline', gap: '8px', fontSize: '12.5px', lineHeight: '1.6', minHeight: '26px', color: '#141414' },
+  matchTerm: { flex: '1 1 auto', minWidth: 0 },
+  matchDef: { flex: '1 1 auto', minWidth: 0 },
+  matchBlank: { flex: '0 0 auto', fontWeight: 'bold', letterSpacing: '1px', padding: '0 4px' },
+  matchLetter: { fontWeight: 'bold', flex: '0 0 22px' },
+  blankRow: { display: 'flex', alignItems: 'flex-end', gap: '8px', marginTop: '6px', fontSize: '12px' },
+  blankLine: { flex: '1 1 auto', borderBottom: '1.5px solid #333', height: '22px', minWidth: '80px' },
+  wordField: { fontWeight: 'bold', fontSize: '11px', letterSpacing: '0.8px', flex: '0 0 auto', paddingTop: '2px', color: '#141414' },
+  paperSectionHead: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', borderBottom: '2.5px solid #141414', paddingBottom: '4px', marginTop: '16px', color: '#141414' },
+  paperSectionTitle: { fontWeight: 'bold', fontSize: '14px', letterSpacing: '1.2px', color: '#141414' },
+  paperSectionPoints: { fontSize: '11px', letterSpacing: '0.8px', fontWeight: 'bold', color: '#141414' },
+  paperSectionInstructions: { fontSize: '11.5px', fontStyle: 'italic', marginTop: '4px', lineHeight: '1.5', color: '#1c1c1c' }
+};
+const styles = { ...baseStyles, ...sciencePaperStyleOverrides };
+
+const SCIENCE_BOX_META = {
+  calculation: { label: 'SHOW YOUR WORK', kind: 'lines' },
+  frq: { label: 'FREE RESPONSE', kind: 'lines' },
+  lab_analysis: { label: 'LAB ANALYSIS', kind: 'lines' },
+  chem_bohr_orbital: { label: 'BOHR / ORBITAL DIAGRAM', kind: 'grid' },
+  chem_lewis_vsepr: { label: 'LEWIS DOT & VSEPR', kind: 'grid' },
+  chem_nomenclature: { label: 'NAME ↔ FORMULA WORKSPACE', kind: 'lines' },
+  chem_equation_balance: { label: 'EQUATION BALANCING WORKSPACE', kind: 'lines' },
+  chem_stoich_bridge: { label: 'STOICHIOMETRY UNIT BRIDGE', kind: 'grid' },
+  chem_particulate: { label: 'PARTICULATE BEAKER DRAWING', kind: 'grid' },
+  chem_curve_graph: { label: 'CURVE / GRAPH', kind: 'grid' },
+  chem_ice_table: { label: 'ICE TABLE', kind: 'ice' },
+  chem_redox_cell: { label: 'REDOX / GALVANIC CELL', kind: 'grid' },
+  chem_nuclear_decay: { label: 'NUCLEAR DECAY DIAGRAM', kind: 'grid' },
+  chem_cer: { label: 'CER & ERROR ANALYSIS', kind: 'cer' },
+  phys_motion_graph: { label: 'MOTION GRAPH', kind: 'grid' },
+  phys_vector_canvas: { label: 'VECTOR / COMPONENT CANVAS', kind: 'grid' },
+  phys_fbd: { label: 'FREE-BODY DIAGRAM', kind: 'grid' },
+  phys_energy_bar: { label: 'ENERGY BAR CHART (LOL)', kind: 'grid' },
+  phys_momentum_vec: { label: 'MOMENTUM / COLLISION DIAGRAM', kind: 'grid' },
+  phys_torque_rigid: { label: 'EXTENDED FBD / TORQUE DIAGRAM', kind: 'grid' },
+  phys_wave_sketch: { label: 'WAVE / STANDING WAVE SKETCH', kind: 'grid' },
+  phys_pv_diagram: { label: 'PV DIAGRAM', kind: 'grid' },
+  phys_field_diagram: { label: 'ELECTRIC / MAGNETIC FIELD DIAGRAM', kind: 'grid' },
+  phys_circuit: { label: 'CIRCUIT DIAGRAM', kind: 'grid' },
+  phys_ray_diagram: { label: 'OPTICS RAY DIAGRAM', kind: 'grid' },
+  phys_modern_energy: { label: 'ATOMIC ENERGY-LEVEL DIAGRAM', kind: 'grid' },
+  phys_cer: { label: 'CER & ERROR ANALYSIS', kind: 'cer' }
+};
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -1005,19 +1097,31 @@ function buildOfflineDiagramItems(sectionId, count, ctx, config) {
   const pool = ctx?.figurePool || [];
   const fixedId = config?.diagramFigure && config.diagramFigure !== 'auto' ? config.diagramFigure : null;
   const fixedFigure = fixedId ? pool.find((fig) => fig.id === fixedId) : null;
-  const parts = clamp(toInt(config?.diagramParts ?? 6, 6), 3, 12);
+  const partsCount = clamp(toInt(config?.diagramParts ?? 4, 4), 1, 8);
   const out = [];
   for (let i = 0; i < count; i += 1) {
     const fallback = pool.length ? pool[i % pool.length] : null;
     const chosen = fixedFigure || fallback;
     const figureTitle = chosen?.title || 'SELECTED FIGURE';
+    const partNames = ['Primary structure', 'Secondary structure', 'Key part', 'Supporting part', 'Outer layer', 'Inner region', 'Process step', 'Label target'].slice(0, partsCount);
+    const wordBank = shuffleWithSeed(partNames, `${sectionId}|${chosen?.id || fixedId || ''}|${i}`);
+    const mapping = partNames.map((name, idx) => `${String.fromCharCode(65 + idx)} = ${name}`).join('; ');
     out.push({
       key: `${sectionId}-${i + 1}`,
-      prompt: `Identify parts 1–${parts} on the diagram: ${figureTitle}.`,
-      answer: `Selected figure: ${figureTitle}. Check that each numbered part matches the correct label from the section.`,
+      prompt: `Label parts A–${String.fromCharCode(64 + partsCount)} on the diagram: ${figureTitle}.`,
+      answer: mapping,
+      answerKey: mapping,
       figureId: chosen?.id || fixedId || '',
       figureTitle,
-      parts
+      figureCaption: chosen?.caption || '',
+      parts: partNames,
+      partsCount,
+      wordBank,
+      wordBankOn: config?.diagramWordBank !== false,
+      mode: config?.diagramMode || 'label',
+      unitId: chosen?.unitId || null,
+      chapterId: chosen?.chapterId || null,
+      sectionId: chosen?.sectionId || null
     });
   }
   return out;
@@ -1168,8 +1272,6 @@ function buildSectionItems(sectionId, count, ctx) {
     }
     return out;
   }
-  const config = ctx?.rowConfigById?.[sectionId] || {};
-  if (sourceId === 'diagram_id') return buildOfflineDiagramItems(sectionId, count, ctx, config);
   // Never render synchronous stub/placeholder questions. Items come from only
   // generateBookAssessment (which runs on boot). Return none until then.
   // This applies equally to bio_*, chem_*, and phys_* exclusive rows — they all
@@ -1339,7 +1441,7 @@ const SECTION_INSTRUCTIONS = {
   matching: () => 'Write the letter of the correct definition on the line next to each term.',
   fill_in_blank: (opts) => (opts.wordBank ? 'Complete each sentence using a word from the word bank.' : 'Complete each sentence with the correct word.'),
   calculation: () => 'Show all work. Include units in your final answer.',
-  diagram_id: (opts) => (opts?.diagramParts ? `Identify the labeled parts of the diagram (1–${opts.diagramParts}).` : 'Identify the labeled parts of the diagram.'),
+  diagram_id: (opts) => (opts?.diagramParts ? `Identify the labeled parts of the diagram (A–${String.fromCharCode(64 + Math.max(1, Math.min(8, Number(opts.diagramParts) || 4)))}).` : 'Identify the labeled parts of the diagram.'),
   short_answer: () => 'Answer each question in complete sentences on the lines provided.',
   frq: () => 'Write a well-organized response. Show reasoning and use evidence from the text.',
   lab_analysis: () => 'Analyze the data and answer the questions that follow.',
@@ -1817,7 +1919,7 @@ export default function ScienceAssessmentStudio({
   const [calcShowWorkById, setCalcShowWorkById] = useState({});
   const [calcRequireUnitsById, setCalcRequireUnitsById] = useState({});
   const [diagramModeById, setDiagramModeById] = useState({});
-  const [diagramLabelBankById, setDiagramLabelBankById] = useState({});
+  const [diagramWordBankById, setDiagramWordBankById] = useState({});
   const [diagramFigureById, setDiagramFigureById] = useState({});
   const [diagramPartsById, setDiagramPartsById] = useState({});
   const [exclusiveVariantById, setExclusiveVariantById] = useState({});
@@ -1906,6 +2008,8 @@ export default function ScienceAssessmentStudio({
     setInsertedQuotes(Array.isArray(saved.insertedQuotes) ? saved.insertedQuotes : []);
     setInsertedPassages(Array.isArray(saved.insertedPassages) ? saved.insertedPassages : []);
     setItemEdits(saved.itemEdits || {});
+    setDiagramModeById(saved.diagramModeById || {});
+    setDiagramWordBankById(saved.diagramWordBankById || saved.diagramLabelBankById || {});
     setDiagramFigureById(saved.diagramFigureById || {});
     setDiagramPartsById(saved.diagramPartsById || {});
     setExclusiveVariantById(saved.exclusiveVariantById || saved.bioVariantById || {});
@@ -2035,18 +2139,45 @@ export default function ScienceAssessmentStudio({
   const isRowVisible = (row) => isTypeVisible(sectionIdOnly(row.id));
   const availableSections = sections.filter(isRowVisible);
   const visibleBaseIds = SECTION_IDS.filter(isTypeVisible);
-  const figuresInScope = useMemo(() => {
+  const availableFigures = useMemo(() => {
+    const subjectKey = String(course?.subject || subject || '').trim().toLowerCase();
+    const trackKey = String(course?.textbook?.track || 'standard').trim().toLowerCase() || 'standard';
+    const indexTrack = diagramFigureIndex?.[subjectKey]?.[trackKey] || {};
     const seen = new Set();
     const out = [];
+    const trailingNum = (value) => {
+      const match = String(value ?? '').match(/(\d+)$/);
+      return match ? match[1] : '';
+    };
     selectedSections.forEach((ref) => {
-      (ref.section?.figureIds || []).forEach((figureId) => {
+      const section = ref.section || {};
+      const sectionEntry = indexTrack[section.id] || {};
+      const unitNumber = ref.unit?.unitNumber ?? trailingNum(sectionEntry.unitId || ref.unit?.id);
+      const chapterNumber = ref.chapter?.chapterNumber ?? trailingNum(sectionEntry.chapterId || ref.chapter?.id);
+      const sectionNumber = section.sectionNumber || trailingNum(section.id);
+      const figureIds = sectionEntry.figureIds?.length ? sectionEntry.figureIds : (section.figureIds || []);
+      figureIds.forEach((figureId) => {
         if (!figureId || seen.has(figureId)) return;
         seen.add(figureId);
-        out.push({ id: figureId, title: course?.figures?.[figureId]?.title || figureId });
+        const figure = getScienceFigure(subjectKey, figureId);
+        const title = figure?.title || sectionEntry.title || figureId;
+        const caption = figure?.caption || sectionEntry.title || '';
+        const label = `Unit ${unitNumber || '?'} · Ch ${chapterNumber || '?'} · Sec ${sectionNumber || '?'} — ${title} (${figureId})`;
+        out.push({
+          id: figureId,
+          title,
+          caption,
+          label,
+          unitId: sectionEntry.unitId || ref.unit?.id || '',
+          chapterId: sectionEntry.chapterId || ref.chapter?.id || '',
+          sectionId: section.id || '',
+          sectionTitle: sectionEntry.title || section.title || ''
+        });
       });
     });
     return out;
-  }, [selectedSections, course]);
+  }, [selectedSections, course, subject]);
+  const figuresInScope = availableFigures;
   const bioProcessOptions = useMemo(() => bioProcessOptionsFor(selectedSections), [selectedSections]);
   const getExclusiveOptionsFor = (type) => (type === 'bio_process_order' ? bioProcessOptions : (BIO_VARIANT_OPTIONS[type] || CHEM_VARIANT_OPTIONS[type] || PHYS_VARIANT_OPTIONS[type] || []));
   const getExclusiveMetaFor = (type) => BIO_EXCLUSIVE_META[type] || CHEM_EXCLUSIVE_META[type] || PHYS_EXCLUSIVE_META[type];
@@ -2066,9 +2197,15 @@ export default function ScienceAssessmentStudio({
       ? (exclusiveHelper2ById[row.id] === undefined ? Boolean(spec.helper2Default) : Boolean(exclusiveHelper2ById[row.id]))
       : false;
     const rawFigure = diagramFigureById[row.id] || 'auto';
-    const diagramFigure = rawFigure === 'auto' || figuresInScope.some((fig) => fig.id === rawFigure) ? rawFigure : 'auto';
-    const diagramParts = clamp(toInt(diagramPartsById[row.id] ?? 6, 6), 3, 12);
-    rowConfigById[row.id] = { type, diagramFigure, diagramParts, bioVariant: variant, bioCount: count, bioHelper: helper, bioHelper2: helper2 };
+    const diagramFigureMeta = rawFigure !== 'auto' ? (availableFigures.find((fig) => fig.id === rawFigure) || null) : null;
+    const diagramFigure = rawFigure === 'auto' || diagramFigureMeta ? rawFigure : 'auto';
+    const diagramMode = DIAGRAM_MODE_OPTIONS.some((option) => option.value === diagramModeById[row.id]) ? diagramModeById[row.id] : 'label';
+    const diagramParts = clamp(toInt(diagramPartsById[row.id] ?? 4, 4), 1, 8);
+    const diagramWordBank = diagramWordBankById[row.id] !== false;
+    rowConfigById[row.id] = {
+      type, diagramFigure, diagramFigureMeta, diagramMode, diagramParts, diagramWordBank,
+      bioVariant: variant, bioCount: count, bioHelper: helper, bioHelper2: helper2
+    };
   });
 
   const isQuiz = assignmentType === 'quiz' || assignmentType === 'test';
@@ -2092,10 +2229,10 @@ export default function ScienceAssessmentStudio({
   const getRowCalcAutoMix = (id) => calcAutoMixById[id] !== false;
   const getRowCalcShowWork = (id) => calcShowWorkById[id] !== false;
   const getRowCalcRequireUnits = (id) => calcRequireUnitsById[id] !== false;
-  const getRowDiagramMode = (id) => diagramModeById[id] || 'label';
-  const getRowDiagramLabelBank = (id) => diagramLabelBankById[id] !== false;
+  const getRowDiagramMode = (id) => rowConfigById[id]?.diagramMode || 'label';
+  const getRowDiagramWordBank = (id) => rowConfigById[id]?.diagramWordBank !== false;
   const getRowDiagramFigure = (id) => rowConfigById[id]?.diagramFigure || 'auto';
-  const getRowDiagramParts = (id) => rowConfigById[id]?.diagramParts ?? 6;
+  const getRowDiagramParts = (id) => rowConfigById[id]?.diagramParts ?? 4;
   const getRowExclusiveVariant = (id, type) => rowConfigById[id]?.bioVariant || (getExclusiveOptionsFor(type)[0]?.value || '');
   const getRowExclusiveCount = (id, type) => rowConfigById[id]?.bioCount ?? (getExclusiveMetaFor(type)?.count?.default ?? null);
   const getRowExclusiveHelper = (id, type) => {
@@ -2217,7 +2354,7 @@ export default function ScienceAssessmentStudio({
         items: section.items.map((item, index) => applyItemEdit(item, sourceId, itemEdits[itemEditKey(sectionId, index)]))
       };
     });
-  }, [sections, sectionsById, pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, choiceSeed, effectiveCounts, itemEdits, agentItems, availableSections, rowConfigById, figuresInScope, exclusiveVariantById, exclusiveCountById, exclusiveHelperToggleById, diagramFigureById, diagramPartsById]);
+  }, [sections, sectionsById, pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, choiceSeed, effectiveCounts, itemEdits, agentItems, availableSections, rowConfigById, figuresInScope, exclusiveVariantById, exclusiveCountById, exclusiveHelperToggleById, diagramFigureById, diagramPartsById, diagramModeById, diagramWordBankById]);
 
   const wordBankTerms = useMemo(() => {
     if (!wordBank || !hasBankSections) return [];
@@ -2258,7 +2395,7 @@ export default function ScienceAssessmentStudio({
     availableSections.map((row) => `${row.id}:${row.enabled ? row.count : 'off'}x${row.pts}`).join(','),
     availableSections.map((row) => {
       const config = rowConfigById[row.id] || {};
-      return `${row.id}:${config.diagramFigure || ''}:${config.diagramParts || ''}:${config.bioVariant || ''}:${config.bioCount || ''}:${config.bioHelper ? '1' : '0'}:${config.bioHelper2 ? '1' : '0'}`;
+      return `${row.id}:${config.diagramFigure || ''}:${config.diagramParts || ''}:${config.diagramMode || ''}:${config.diagramWordBank === false ? '0' : '1'}:${config.bioVariant || ''}:${config.bioCount || ''}:${config.bioHelper ? '1' : '0'}:${config.bioHelper2 ? '1' : '0'}`;
     }).join(','),
     mcqChoices, mcqStyle, shortAnswerLines,
     wordBank ? 'wb' : 'no-wb', openBook ? 'open' : 'closed',
@@ -2506,7 +2643,7 @@ export default function ScienceAssessmentStudio({
       [setMatchingChipsById], [setMatchingCountsById], [setMatchingDistractorsById],
       [setFibSourceById], [setFibWordBankById], [setFibBlankStyleById],
       [setCalcSubMixById], [setCalcAutoMixById], [setCalcShowWorkById], [setCalcRequireUnitsById],
-      [setDiagramModeById], [setDiagramLabelBankById], [setDiagramFigureById], [setDiagramPartsById],
+      [setDiagramModeById], [setDiagramWordBankById], [setDiagramFigureById], [setDiagramPartsById],
       [setExclusiveVariantById], [setExclusiveCountById], [setExclusiveHelperToggleById], [setExclusiveHelper2ById],
       [setFrqPartsById], [setFrqScenarioById], [setFrqLinesById],
       [setLabFocusById], [setLabLengthById]
@@ -2514,6 +2651,13 @@ export default function ScienceAssessmentStudio({
     rowMaps.forEach(([setter]) => {
       setter((prev) => (prev[row.id] === undefined ? prev : { ...prev, [newId]: cloneValue(prev[row.id]) }));
     });
+    if (type === 'diagram_id') {
+      const sourceConfig = rowConfigById[row.id] || {};
+      setDiagramFigureById((prev) => ({ ...prev, [newId]: sourceConfig.diagramFigure || 'auto' }));
+      setDiagramModeById((prev) => ({ ...prev, [newId]: sourceConfig.diagramMode || 'label' }));
+      setDiagramPartsById((prev) => ({ ...prev, [newId]: sourceConfig.diagramParts ?? 4 }));
+      setDiagramWordBankById((prev) => ({ ...prev, [newId]: sourceConfig.diagramWordBank !== false }));
+    }
     setSections((current) => {
       const next = [...current];
       const index = next.findIndex((entry) => entry.id === row.id);
@@ -2538,9 +2682,10 @@ export default function ScienceAssessmentStudio({
       const type = sectionIdOnly(row.id);
       const config = rowConfigById[row.id] || {};
       let partCount = 1;
-      if (type === 'diagram_id') partCount = config.diagramParts ?? 6;
+      if (type === 'diagram_id') partCount = config.diagramParts ?? 4;
       else if (type === 'frq') partCount = getRowFrqParts(row.id);
       else if (config.bioCount != null) partCount = config.bioCount;
+      const diagramMeta = config.diagramFigureMeta || null;
       rows.push({
         id: row.id,
         enabled: true,
@@ -2549,11 +2694,26 @@ export default function ScienceAssessmentStudio({
         variant: config.bioVariant || '',
         partCount,
         helperToggle: config.bioHelper !== undefined ? config.bioHelper : true,
-        diagramFigure: config.diagramFigure || 'auto'
+        diagramFigure: config.diagramFigure || 'auto',
+        ...(type === 'diagram_id' ? {
+          figureId: config.diagramFigure || 'auto',
+          figureTitle: diagramMeta?.title || '',
+          figureCaption: diagramMeta?.caption || '',
+          unitId: diagramMeta?.unitId || '',
+          chapterId: diagramMeta?.chapterId || '',
+          sectionId: diagramMeta?.sectionId || '',
+          mode: config.diagramMode || 'label',
+          partsCount: config.diagramParts ?? 4,
+          wordBank: config.diagramWordBank !== false,
+          figureOptions: availableFigures.map((fig) => ({
+            id: fig.id, title: fig.title, caption: fig.caption,
+            unitId: fig.unitId, chapterId: fig.chapterId, sectionId: fig.sectionId
+          }))
+        } : {})
       });
     });
     return rows;
-  }, [availableSections, effectiveCounts, rowConfigById]);
+  }, [availableSections, availableFigures, effectiveCounts, rowConfigById]);
 
   async function runGenerate(manual = false) {
     setGenerating(true);
@@ -2695,12 +2855,33 @@ export default function ScienceAssessmentStudio({
       const row = sectionsById[sectionId];
       const type = sectionIdOnly(sectionId);
       const config = rowConfigById[sectionId] || {};
-      const ref = selectedSections.find((r) => r.section.id === sectionId) || selectedSections[0] || safeSections[0];
+      const scopeFigures = type === 'diagram_id' ? availableFigures : [];
+      const rotatingMeta = type === 'diagram_id' && scopeFigures.length
+        ? scopeFigures[index % scopeFigures.length]
+        : null;
+      const diagramMeta = config.diagramFigureMeta || rotatingMeta || null;
+      const diagramFigureId = config.diagramFigure && config.diagramFigure !== 'auto'
+        ? config.diagramFigure
+        : (diagramMeta?.id || 'auto');
+      const refSectionId = type === 'diagram_id'
+        ? (diagramMeta?.sectionId || null)
+        : sectionId;
+      const ref = (refSectionId && selectedSections.find((r) => r.section.id === refSectionId))
+        || (type === 'diagram_id' && diagramFigureId !== 'auto'
+          ? selectedSections.find((r) => (r.section.figureIds || []).includes(diagramFigureId))
+          : null)
+        || selectedSections[0]
+        || safeSections[0];
       const section = ref ? ref.section : {};
       const text = [section.text, ...(section.overview || []), ...(section.keyFacts || [])].filter(Boolean).join(' ');
-      const figureIds = Array.isArray(section.figureIds) ? section.figureIds : [];
+      const figureIds = type === 'diagram_id'
+        ? scopeFigures.map((fig) => fig.id)
+        : (Array.isArray(section.figureIds) ? section.figureIds : []);
+      const orderedFigureIds = type === 'diagram_id' && figureIds.includes(diagramFigureId)
+        ? [diagramFigureId, ...figureIds.filter((id) => id !== diagramFigureId)]
+        : figureIds;
       let partCount = 1;
-      if (type === 'diagram_id') partCount = config.diagramParts ?? 6;
+      if (type === 'diagram_id') partCount = config.diagramParts ?? 4;
       else if (config.bioCount != null) partCount = config.bioCount;
       const item = await regenerateSingleScienceQuestion({
         rowId: sectionId,
@@ -2712,7 +2893,18 @@ export default function ScienceAssessmentStudio({
         variant: config.bioVariant || '',
         partCount,
         helperToggle: config.bioHelper !== undefined ? config.bioHelper : true,
-        figureIds
+        figureIds: orderedFigureIds,
+        ...(type === 'diagram_id' ? {
+          figureId: diagramFigureId,
+          figureTitle: diagramMeta?.title || '',
+          figureCaption: diagramMeta?.caption || '',
+          unitId: diagramMeta?.unitId || '',
+          chapterId: diagramMeta?.chapterId || '',
+          sectionId: diagramMeta?.sectionId || '',
+          mode: config.diagramMode || 'label',
+          partsCount: config.diagramParts ?? 4,
+          wordBank: config.diagramWordBank !== false
+        } : {})
       });
       if (item) {
         setAgentItems((prev) => {
@@ -2811,6 +3003,8 @@ export default function ScienceAssessmentStudio({
         itemEdits,
         diagramFigureById,
         diagramPartsById,
+        diagramModeById,
+        diagramWordBankById,
         exclusiveVariantById,
         exclusiveCountById,
         exclusiveHelperToggleById,
@@ -2889,6 +3083,8 @@ export default function ScienceAssessmentStudio({
     setItemEdits({});
     setDiagramFigureById({});
     setDiagramPartsById({});
+    setDiagramModeById({});
+    setDiagramWordBankById({});
     setExclusiveVariantById({});
     setExclusiveCountById({});
     setExclusiveHelperToggleById({});
@@ -2909,6 +3105,7 @@ export default function ScienceAssessmentStudio({
       docInstructions={docInstructions}
       courseLabel={periodLabel}
       trackLabel={TRACK_LABELS[track] || 'STANDARD'}
+      subject={course?.subject || subject}
       rigor={rigor}
       kindLabel={kindLabel}
       totalItems={totalItems}
@@ -3625,32 +3822,31 @@ export default function ScienceAssessmentStudio({
               );
             } else if (type === 'diagram_id') {
               const dMode = getRowDiagramMode(row.id);
-              const lbVal = getRowDiagramLabelBank(row.id);
-              const figCount = (selectedSections || []).reduce((acc, ref) => acc + ((ref.section?.figureIds || []).length), 0);
+              const wbVal = getRowDiagramWordBank(row.id);
+              const figCount = availableFigures.length;
               const figVal = getRowDiagramFigure(row.id);
               const partsVal = getRowDiagramParts(row.id);
-              const figureOptions = [{ value: 'auto', label: 'ALL FIGURES IN SCOPE' }, ...figuresInScope.map((fig) => ({ value: fig.id, label: fig.title }))];
+              const figureOptions = [
+                { value: 'auto', label: 'AUTO (PICK FROM CHECKED SCOPE)' },
+                ...availableFigures.map((fig) => ({ value: fig.id, label: fig.label }))
+              ];
               body = (
                 <>
-                  <div style={styles.subLabel}>FIGURE</div>
+                  <div style={styles.subLabel}>DIAGRAM</div>
                   {selectControl(figVal, figureOptions, (value) => setDiagramFigureById((prev) => ({ ...prev, [row.id]: value })), 'Diagram figure')}
                   <div style={styles.extraBlankRow}>
                     <span style={styles.smallLabel}>PARTS TO LABEL</span>
-                    {stepper(partsVal, 3, 12, (raw) => setDiagramPartsById((prev) => ({ ...prev, [row.id]: clamp(toInt(raw, 6), 3, 12) })), 'Diagram parts to label')}
-                    <span style={styles.pullNote}>3–12</span>
+                    {stepper(partsVal, 1, 8, (raw) => setDiagramPartsById((prev) => ({ ...prev, [row.id]: clamp(toInt(raw, 4), 1, 8) })), 'Diagram parts to label')}
+                    <span style={styles.pullNote}>1–8</span>
                   </div>
-                  <div style={styles.subLabel}>DIAGRAM MODE</div>
+                  <div style={styles.subLabel}>MODE</div>
+                  {selectControl(dMode, DIAGRAM_MODE_OPTIONS, (value) => setDiagramModeById((prev) => ({ ...prev, [row.id]: value })), 'Diagram mode')}
                   <div style={styles.chipRow}>
-                    <Chip active={dMode === 'label'} onClick={() => setDiagramModeById((prev) => ({ ...prev, [row.id]: 'label' }))}>LABEL PARTS</Chip>
-                    <Chip active={dMode === 'interpret'} onClick={() => setDiagramModeById((prev) => ({ ...prev, [row.id]: 'interpret' }))}>INTERPRET TREND / READ VALUE</Chip>
-                    <Chip active={dMode === 'both'} onClick={() => setDiagramModeById((prev) => ({ ...prev, [row.id]: 'both' }))}>BOTH</Chip>
-                  </div>
-                  <div style={styles.chipRow}>
-                    <Chip active={lbVal} onClick={() => setDiagramLabelBankById((prev) => ({ ...prev, [row.id]: !lbVal }))}>
-                      {`LABEL BANK: ${lbVal ? 'ON' : 'OFF'}`}
+                    <Chip active={wbVal} onClick={() => setDiagramWordBankById((prev) => ({ ...prev, [row.id]: !wbVal }))}>
+                      {`WORD BANK: ${wbVal ? 'ON' : 'OFF'}`}
                     </Chip>
                   </div>
-                  <div style={styles.panelSub}>{`${figCount} figures in checked scope`}</div>
+                  <div style={styles.panelSub}>{`${figCount} FIGURE${figCount === 1 ? '' : 'S'} IN CHECKED SCOPE`}</div>
                 </>
               );
             } else if (BIO_EXCLUSIVE_IDS.includes(type) || CHEM_EXCLUSIVE_IDS.includes(type) || PHYS_EXCLUSIVE_IDS.includes(type)) {
@@ -3804,7 +4000,9 @@ export default function ScienceAssessmentStudio({
                   <p style={local.bookTextEmpty}>Check a section in SCOPE (BUILDER) to view its notes.</p>
                 ) : selectedSections.map((ref) => {
                   const s = ref.section;
-                  const figs = (s.figureIds || []).map((fid) => course?.figures?.[fid]).filter(Boolean);
+                  const figs = (s.figureIds || [])
+                    .map((fid) => getScienceFigure(course?.subject || subject, fid))
+                    .filter(Boolean);
                   return (
                     <div key={s.id} style={local.bookUnit}>
                       <div style={local.bookUnitTitle}>
@@ -3844,7 +4042,16 @@ export default function ScienceAssessmentStudio({
                           <div style={{ color: '#39FF14', fontSize: '0.6rem', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '2px' }}>FIGURES</div>
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                             {figs.map((fig) => (
-                              <div key={fig.id} style={{ width: '120px' }} dangerouslySetInnerHTML={{ __html: course.renderFigure(fig.id) }} />
+                              <div key={fig.id} style={{ width: '140px', maxWidth: '100%' }}>
+                                {(() => {
+                                  const rendered = fig.render ? fig.render() : null;
+                                  if (typeof rendered === 'string') {
+                                    return <div className="science-diagram-canvas" style={local.thumbFigure} dangerouslySetInnerHTML={{ __html: rendered }} />;
+                                  }
+                                  if (rendered) return <div className="science-diagram-canvas" style={local.thumbFigure}>{rendered}</div>;
+                                  return <div style={local.diagramMissing}>{`[DIAGRAM NOT FOUND: ${fig.id || 'unknown'}]`}</div>;
+                                })()}
+                              </div>
                             ))}
                           </div>
                         </div>
@@ -4068,7 +4275,7 @@ function buildPrintedSections({ sections, pools, seed, mcqChoices, bookTitle, ri
           return { ...item, options, answer: String.fromCharCode(65 + correctIndex) };
         });
       }
-      const sectionInstructionOpts = { ...instructionOpts, diagramParts: rowConfigById?.[id]?.diagramParts };
+      const sectionInstructionOpts = { ...instructionOpts, diagramParts: rowConfigById?.[id]?.diagramParts ?? 4 };
       emitSection(id, SECTION_META[sourceId].title, (SECTION_INSTRUCTIONS[sourceId] || (() => ''))(sectionInstructionOpts), row.pts, items);
     }
   });
@@ -4088,6 +4295,7 @@ function BookPaperView({
   docInstructions,
   courseLabel,
   trackLabel,
+  subject,
   rigor,
   kindLabel,
   totalItems,
@@ -4508,17 +4716,68 @@ function BookPaperView({
       );
     }
     if (sectionId === 'diagram_id') {
-      const parts = clamp(toInt(item.parts ?? rowConfig.diagramParts ?? 6, 6), 3, 12);
+      const figure = getScienceFigure(subject, item.figureId);
+      const figureTitle = figure?.title || item.figureTitle || item.figureId || 'DIAGRAM';
+      const figureCaption = figure?.caption || item.figureCaption || '';
+      const renderedFigure = figure && typeof figure.render === 'function' ? figure.render() : null;
+      const figureIsMarkup = typeof renderedFigure === 'string' && renderedFigure.trim().length > 0;
+      const figureNode = renderedFigure && !figureIsMarkup ? renderedFigure : null;
+      const hasFigure = Boolean(figureIsMarkup || figureNode);
+      const partNames = Array.isArray(item.parts)
+        ? item.parts.map((part) => String(part ?? '').trim()).filter(Boolean)
+        : [];
+      const fallbackPartsCount = clamp(toInt(item.partsCount ?? rowConfig.diagramParts ?? 4, 4), 1, 8);
+      const partsCount = partNames.length || fallbackPartsCount;
+      const wordBankNames = Array.isArray(item.wordBank) && item.wordBank.length
+        ? item.wordBank.map((part) => String(part ?? '').trim()).filter(Boolean)
+        : partNames;
+      const showWordBank = (item.wordBankOn !== undefined ? item.wordBankOn !== false : rowConfig.diagramWordBank !== false);
+      const mappingLines = partNames.length
+        ? partNames.map((name, idx) => `${String.fromCharCode(65 + idx)} = ${name}`)
+        : (item.answerKey ? String(item.answerKey).split(';').map((line) => line.trim()).filter(Boolean) : []);
+      const mappingText = mappingLines.join('; ');
+      const teacherNotes = edit.answer ?? item.answer;
+      const keyPoints = Array.isArray(item.keyPoints) ? item.keyPoints.filter(Boolean) : [];
       return (
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
-          <div style={local.printBox}>
-            <div style={local.printBoxTitle}>{String(item.figureTitle || 'SELECTED FIGURE').toUpperCase()}</div>
-            {Array.from({ length: parts }, (_, partIndex) => (
-              <div key={partIndex} style={local.numberedBlank}>{`${partIndex + 1}. ______________________________________`}</div>
-            ))}
+          <div style={{ ...local.printBox, ...local.diagramBox }}>
+            <div style={local.printBoxTitle}>{`${String(figureTitle).toUpperCase()}${item.figureId ? ` (${item.figureId})` : ''}`}</div>
+            {hasFigure ? (
+              <div className="science-diagram-canvas" style={local.diagramCanvas}>
+                {figureIsMarkup
+                  ? <div dangerouslySetInnerHTML={{ __html: renderedFigure }} />
+                  : figureNode}
+              </div>
+            ) : (
+              <div style={local.diagramMissing}>{`[DIAGRAM NOT FOUND: ${item.figureId || 'NO FIGURE ID'}]`}</div>
+            )}
+            {figureCaption && <div style={local.printNote}>{figureCaption}</div>}
           </div>
-          {keyBox('ANSWER', edit.answer ?? item.answer)}
+          {!teacherKey && showWordBank && wordBankNames.length > 0 && (
+            <div style={local.wordBankBox}>
+              <div style={local.printBoxTitle}>WORD BANK</div>
+              <div>{wordBankNames.join(' · ')}</div>
+            </div>
+          )}
+          <div style={{ ...local.printBox, ...local.drawingBox }}>
+            <div style={local.printBoxTitle}>{teacherKey ? 'ANSWER KEY — LETTER-TO-PART MAPPING' : 'WRITE YOUR LABELS'}</div>
+            {teacherKey ? (
+              mappingLines.length ? (
+                mappingLines.map((line, idx) => (
+                  <div key={idx} style={local.numberedBlank}>{line}</div>
+                ))
+              ) : (
+                <div style={local.numberedBlank}>{teacherNotes || 'ANSWER KEY'}</div>
+              )
+            ) : (
+              Array.from({ length: partsCount }, (_, partIndex) => (
+                <div key={partIndex} style={local.numberedBlank}>{`${String.fromCharCode(65 + partIndex)}. ______________________________________`}</div>
+              ))
+            )}
+          </div>
+          {teacherKey && teacherNotes && teacherNotes !== mappingText && keyBox('TEACHER NOTES', teacherNotes)}
+          {teacherKey && keyPoints.length > 0 && keyBox('KEY POINTS', keyPoints.join(' · '))}
         </div>
       );
     }
@@ -4532,7 +4791,7 @@ function BookPaperView({
       return (
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
-          <div style={local.printBox}>
+          <div style={{ ...local.printBox, ...local.drawingBox }}>
             <div style={local.printBoxTitle}>{`${variant === 'dihybrid' ? 'DIHYBRID 4×4' : 'PUNNETT 2×2'} — ${String(item.cross || '').toUpperCase()}`}</div>
             <table style={local.punnettTable}>
               {showHeaders && (
@@ -4563,7 +4822,7 @@ function BookPaperView({
       return (
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
-          <div style={local.printBox}>
+          <div style={{ ...local.printBox, ...local.drawingBox }}>
             <div style={local.printBoxTitle}>{`PEDIGREE — ${generations} GENERATIONS`}</div>
             {Array.from({ length: generations }, (_, genIndex) => (
               <div key={genIndex} style={local.pedigreeRow}>
@@ -4639,7 +4898,7 @@ function BookPaperView({
       return (
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
-          <div style={local.printBox}>
+          <div style={{ ...local.printBox, ...local.drawingBox }}>
             <div style={local.printBoxTitle}>{`CLADOGRAM — ${taxa.length} TAXA`}</div>
             <svg viewBox={`0 0 ${layout.width} ${layout.height}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
               {layout.edges.map((edge, edgeIndex) => (
@@ -4678,7 +4937,7 @@ function BookPaperView({
       return (
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
-          <div style={local.printBox}>
+          <div style={{ ...local.printBox, ...local.drawingBox }}>
             <div style={local.printBoxTitle}>DRAW ENERGY-FLOW ARROWS</div>
             <div style={local.foodWebGrid}>
               {nodes.map((node, nodeIndex) => <span key={nodeIndex} style={local.foodWebNode}>{node}</span>)}
@@ -4695,7 +4954,7 @@ function BookPaperView({
       return (
         <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
           {head}
-          <div style={local.printBox}>
+          <div style={{ ...local.printBox, ...local.drawingBox }}>
             <svg viewBox="0 0 320 172" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <rect x="2" y="2" width="316" height="168" fill="none" stroke="#1c1c1c" strokeWidth="1.2" />
               {[0, 1, 2, 3, 4, 5].map((lineIndex) => (
@@ -4738,7 +4997,95 @@ function BookPaperView({
       );
     }
 
-    return null;
+    // ---- Generic science work/drawing boxes for Chemistry, Physics, and base types ----
+    const boxSpec = SCIENCE_BOX_META[sectionId];
+    if (boxSpec) {
+      const cerLines = clamp(toInt(item.lines ?? rowConfig.bioCount ?? 3, 3), 2, 5);
+      if (boxSpec.kind === 'cer') {
+        return (
+          <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+            {head}
+            {['CLAIM:', 'EVIDENCE:', 'REASONING:'].map((label) => (
+              <div key={label} style={local.cerBox}>
+                <div style={local.printBoxTitle}>{label}</div>
+                {Array.from({ length: cerLines }, (_, lineIndex) => <div key={lineIndex} style={local.cerLine} />)}
+              </div>
+            ))}
+            {keyBox('TEACHER KEY', edit.answer ?? item.answer)}
+          </div>
+        );
+      }
+      if (boxSpec.kind === 'ice') {
+        return (
+          <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+            {head}
+            <div style={{ ...local.printBox, ...local.drawingBox }}>
+              <div style={local.printBoxTitle}>ICE TABLE</div>
+              <table style={local.iceTable}>
+                <thead>
+                  <tr>
+                    {['SPECIES', 'INITIAL (M)', 'CHANGE (M)', 'EQUILIBRIUM (M)'].map((label) => (
+                      <th key={label} style={local.iceCellHead}>{label}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {['Initial', 'Change', 'Equilibrium'].map((rowLabel) => (
+                    <tr key={rowLabel}>
+                      {Array.from({ length: 4 }, (_, colIndex) => (
+                        <td key={colIndex} style={local.iceCell} />
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div style={local.printNote}>Write the balanced equation and use the given values to complete I, C, and E rows.</div>
+            </div>
+            {keyBox('TEACHER KEY', edit.answer ?? item.answer)}
+          </div>
+        );
+      }
+      if (boxSpec.kind === 'grid') {
+        return (
+          <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+            {head}
+            <div style={{ ...local.printBox, ...local.drawingBox }}>
+              <div style={local.printBoxTitle}>{boxSpec.label}</div>
+              <div style={local.sketchBox} />
+              <div style={local.printNote}>Draw, label, and annotate all required quantities with correct units and directions.</div>
+            </div>
+            {keyBox('TEACHER KEY', edit.answer ?? item.answer)}
+          </div>
+        );
+      }
+      const lineCount = sectionId === 'calculation' ? 5
+        : sectionId === 'frq' ? clamp(toInt((item.parts || 1) * 2, 2), 2, 8)
+          : 4;
+      return (
+        <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+          {head}
+          <div style={{ ...local.printBox, ...local.drawingBox }}>
+            <div style={local.printBoxTitle}>{boxSpec.label}</div>
+            {Array.from({ length: lineCount }, (_, lineIndex) => (
+              <div key={lineIndex} style={local.writingLine} />
+            ))}
+          </div>
+          {keyBox('TEACHER KEY', edit.answer ?? item.answer)}
+        </div>
+      );
+    }
+
+    // Last-resort renderer: never silently drop a generated science question.
+    return (
+      <div key={item.key} style={{ ...styles.quizItem, ...local.itemWrap }}>
+        {head}
+        <div style={{ ...local.printBox, ...local.drawingBox }}>
+          <div style={local.printBoxTitle}>{(SECTION_META[sectionId]?.title || sectionId).toUpperCase()}</div>
+          <div style={local.sketchBox} />
+        </div>
+        {keyBox('TEACHER KEY', edit.answer ?? item.answer)}
+      </div>
+    );
   };
 
   const renderMatching = (block) => (
@@ -4781,6 +5128,7 @@ function BookPaperView({
 
   return (
     <div>
+      <style>{`.science-diagram-canvas { width: 100%; max-width: 520px; height: auto; overflow: visible; } .science-diagram-canvas > div { width: 100%; height: auto; overflow: visible; } .science-diagram-canvas svg { width: 100% !important; max-width: 100% !important; height: auto !important; display: block !important; overflow: visible !important; }`}</style>
       <div style={{ ...paperSheetStyles.paper, ...styles.paperSheetFixed }}>
         <PaperSheetHeader
           course={courseLabel || 'ENGLISH / LITERATURE'}
@@ -5155,161 +5503,257 @@ const local = {
     cursor: 'pointer'
   },
   printBox: {
-    marginTop: '6px',
+    marginTop: '8px',
     marginLeft: '22px',
-    padding: '8px',
-    border: '1.4px solid #1c1c1c',
+    padding: '10px 12px',
+    border: '2px solid #1c1c1c',
+    borderRadius: '3px',
     backgroundColor: '#ffffff',
-    color: '#1c1c1c'
+    color: '#141414'
+  },
+  drawingBox: {
+    minHeight: '160px',
+    border: '2px solid #1c1c1c',
+    backgroundColor: '#fcfcf7'
+  },
+  diagramBox: {
+    minHeight: '170px'
+  },
+  diagramCanvas: {
+    width: '100%',
+    maxWidth: '520px',
+    height: 'auto',
+    overflow: 'visible',
+    marginTop: '8px',
+    border: '1.5px solid #1c1c1c',
+    borderRadius: '6px',
+    backgroundColor: '#050b05',
+    padding: '2px'
+  },
+  thumbFigure: {
+    width: '100%',
+    maxWidth: '140px',
+    height: 'auto',
+    overflow: 'visible',
+    border: '1px solid #1f6f1f',
+    borderRadius: '4px',
+    backgroundColor: '#050b05'
+  },
+  diagramMissing: {
+    marginTop: '8px',
+    padding: '12px',
+    border: '2px dashed #aa2222',
+    borderRadius: '4px',
+    color: '#aa2222',
+    backgroundColor: '#fff5f5',
+    fontSize: '12px',
+    fontWeight: 'bold',
+    letterSpacing: '0.4px'
   },
   printBoxTitle: {
-    fontSize: '0.62rem',
+    fontSize: '11px',
     fontWeight: 'bold',
-    letterSpacing: '0.7px',
-    marginBottom: '4px',
-    color: '#1c1c1c'
+    letterSpacing: '0.8px',
+    marginBottom: '6px',
+    color: '#111111'
   },
   printNote: {
-    marginTop: '5px',
-    fontSize: '0.55rem',
-    lineHeight: 1.45,
-    color: '#1c1c1c'
+    marginTop: '6px',
+    fontSize: '11px',
+    lineHeight: '1.5',
+    color: '#222222'
   },
   printLine: {
-    marginTop: '7px',
-    fontSize: '0.58rem',
+    marginTop: '8px',
+    fontSize: '12px',
+    lineHeight: '1.6',
     fontWeight: 'bold',
-    color: '#1c1c1c'
+    color: '#141414'
   },
   numberedBlank: {
-    fontSize: '0.64rem',
-    lineHeight: 1.9,
+    fontSize: '12px',
+    lineHeight: '2',
     letterSpacing: '0.2px',
-    color: '#1c1c1c',
-    borderBottom: '1px solid #d0d0d0'
+    color: '#141414',
+    borderBottom: '1px solid #b8b8b8',
+    paddingBottom: '2px'
+  },
+  writingLine: {
+    height: '28px',
+    borderBottom: '1.5px solid #555555'
+  },
+  sketchBox: {
+    minHeight: '190px',
+    width: '100%',
+    marginTop: '8px',
+    border: '2px solid #1c1c1c',
+    borderRadius: '4px',
+    backgroundColor: '#fcfcf7',
+    backgroundImage: 'linear-gradient(#d5d1c4 1px, transparent 1px), linear-gradient(90deg, #d5d1c4 1px, transparent 1px)',
+    backgroundSize: '22px 22px'
+  },
+  iceTable: {
+    width: '100%',
+    borderCollapse: 'collapse',
+    tableLayout: 'fixed',
+    marginTop: '8px',
+    border: '1.5px solid #1c1c1c'
+  },
+  iceCellHead: {
+    border: '1.5px solid #1c1c1c',
+    padding: '7px 5px',
+    fontSize: '11px',
+    fontWeight: 'bold',
+    color: '#141414',
+    backgroundColor: '#efeee6',
+    textAlign: 'center'
+  },
+  iceCell: {
+    border: '1.5px solid #1c1c1c',
+    height: '42px',
+    padding: '4px 6px',
+    fontSize: '12px',
+    color: '#141414'
   },
   punnettTable: {
     borderCollapse: 'collapse',
     tableLayout: 'fixed',
-    marginTop: '2px'
+    marginTop: '6px'
   },
   punnettCorner: {
-    width: '32px',
-    height: '28px',
-    border: '1px solid #1c1c1c'
+    width: '48px',
+    height: '46px',
+    border: '1.5px solid #1c1c1c'
   },
   punnettHead: {
-    minWidth: '38px',
-    height: '26px',
-    border: '1px solid #1c1c1c',
-    fontSize: '0.55rem',
+    minWidth: '48px',
+    height: '46px',
+    border: '1.5px solid #1c1c1c',
+    fontSize: '12px',
     fontWeight: 'bold',
     textAlign: 'center',
-    padding: '2px'
+    padding: '4px',
+    color: '#141414',
+    backgroundColor: '#efeee6'
   },
   punnettCell: {
-    width: '38px',
-    height: '36px',
-    border: '1px solid #1c1c1c'
+    width: '48px',
+    height: '52px',
+    border: '1.5px solid #1c1c1c',
+    backgroundColor: '#ffffff'
   },
   pedigreeRow: {
     display: 'flex',
     alignItems: 'center',
-    gap: '6px',
-    marginTop: '5px'
+    gap: '8px',
+    marginTop: '8px'
   },
   pedigreeGen: {
-    width: '46px',
-    fontSize: '0.56rem',
+    width: '52px',
+    fontSize: '11px',
     fontWeight: 'bold',
-    color: '#1c1c1c'
+    color: '#141414'
   },
   pedigreeSpace: {
     flex: 1,
-    minHeight: '24px',
-    border: '1px dashed #777777'
+    minHeight: '48px',
+    border: '1.5px dashed #444444',
+    backgroundColor: '#fcfcf7'
   },
   pipelineRow: {
     display: 'grid',
-    borderTop: '1px solid #1c1c1c',
-    borderLeft: '1px solid #1c1c1c'
+    borderTop: '1.5px solid #1c1c1c',
+    borderLeft: '1.5px solid #1c1c1c'
   },
   pipelineLabel: {
-    padding: '4px 3px',
-    borderRight: '1px solid #1c1c1c',
-    borderBottom: '1px solid #1c1c1c',
-    fontSize: '0.55rem',
+    padding: '8px 6px',
+    borderRight: '1.5px solid #1c1c1c',
+    borderBottom: '1.5px solid #1c1c1c',
+    fontSize: '11px',
     fontWeight: 'bold',
-    color: '#1c1c1c'
+    color: '#141414',
+    backgroundColor: '#efeee6'
   },
   pipelineCell: {
-    padding: '4px 2px',
-    borderRight: '1px solid #1c1c1c',
-    borderBottom: '1px solid #1c1c1c',
-    fontSize: '0.55rem',
+    padding: '8px 4px',
+    borderRight: '1.5px solid #1c1c1c',
+    borderBottom: '1.5px solid #1c1c1c',
+    fontSize: '12px',
     textAlign: 'center',
     letterSpacing: '0.4px',
-    color: '#1c1c1c'
+    color: '#141414',
+    minHeight: '38px'
   },
   wordBankBox: {
-    marginTop: '6px',
+    marginTop: '8px',
     marginLeft: '22px',
-    padding: '6px 8px',
-    border: '1px dashed #1c1c1c',
-    fontSize: '0.58rem',
-    lineHeight: 1.5,
-    color: '#1c1c1c'
+    padding: '8px 10px',
+    border: '2px dashed #1c1c1c',
+    borderRadius: '3px',
+    backgroundColor: '#fafafa',
+    fontSize: '12px',
+    lineHeight: '1.6',
+    color: '#141414'
   },
   matrixTable: {
     width: '100%',
     borderCollapse: 'collapse',
-    marginTop: '8px',
-    tableLayout: 'fixed'
+    marginTop: '10px',
+    tableLayout: 'fixed',
+    border: '1.5px solid #1c1c1c'
   },
   matrixHead: {
-    border: '1px solid #1c1c1c',
-    padding: '3px 4px',
-    fontSize: '0.52rem',
+    border: '1.5px solid #1c1c1c',
+    padding: '6px 5px',
+    fontSize: '11px',
     fontWeight: 'bold',
-    color: '#1c1c1c',
-    textAlign: 'center'
+    color: '#141414',
+    textAlign: 'center',
+    backgroundColor: '#efeee6'
   },
   matrixCell: {
-    border: '1px solid #1c1c1c',
-    height: '20px',
-    padding: '2px 4px',
-    fontSize: '0.52rem',
-    color: '#1c1c1c',
+    border: '1.5px solid #1c1c1c',
+    height: '32px',
+    padding: '4px 6px',
+    fontSize: '12px',
+    color: '#141414',
     textAlign: 'center'
   },
   foodWebGrid: {
     display: 'flex',
     flexWrap: 'wrap',
-    gap: '5px',
-    marginTop: '4px'
+    gap: '8px',
+    marginTop: '8px'
   },
   foodWebNode: {
-    border: '1px solid #1c1c1c',
-    padding: '3px 7px',
-    fontSize: '0.55rem',
-    color: '#1c1c1c',
+    border: '1.5px solid #1c1c1c',
+    borderRadius: '3px',
+    padding: '5px 9px',
+    fontSize: '12px',
+    color: '#141414',
     backgroundColor: '#f4f4f4'
   },
   foodWebSpace: {
-    height: '72px',
-    marginTop: '6px',
-    borderTop: '1px dashed #777777',
-    borderBottom: '1px dashed #777777'
+    height: '140px',
+    marginTop: '8px',
+    border: '2px dashed #444444',
+    borderRadius: '4px',
+    backgroundColor: '#fcfcf7',
+    backgroundImage: 'linear-gradient(#d5d1c4 1px, transparent 1px), linear-gradient(90deg, #d5d1c4 1px, transparent 1px)',
+    backgroundSize: '22px 22px'
   },
   cerBox: {
-    marginTop: '8px',
+    marginTop: '10px',
     marginLeft: '22px',
-    padding: '6px 8px',
-    border: '1.4px solid #1c1c1c',
-    color: '#1c1c1c'
+    padding: '8px 10px',
+    border: '2px solid #1c1c1c',
+    borderRadius: '3px',
+    minHeight: '140px',
+    backgroundColor: '#ffffff',
+    color: '#141414'
   },
   cerLine: {
-    height: '22px',
-    borderBottom: '1px solid #9a9a9a'
+    height: '28px',
+    borderBottom: '1.5px solid #555555'
   }
 };

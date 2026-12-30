@@ -18,6 +18,9 @@ import {
   normalizeTier,
   stripCodeFences,
   resolveFigureId,
+  getScopeFigureIds,
+  getDiagramFigureIndexEntry,
+  normalizeDiagramMode,
   maxTokensFor
 } from './validator.js';
 
@@ -35,10 +38,13 @@ function sectionIdOnly(id) {
 
 // Build a single grounded excerpt + the set of valid figureIds from the checked
 // section slice only (subject/track/sectionId discipline keeps qwen3.5:4b compact).
-function buildScope(checkedSections = []) {
+function buildScope(checkedSections = [], subject = null, track = 'standard') {
   const parts = [];
   const figureIds = [];
   const seenFigures = new Set();
+  const addFigure = (fid) => { if (fid && !seenFigures.has(fid)) { seenFigures.add(fid); figureIds.push(fid); } };
+  const sectionIds = checkedSections.map((ref) => (ref.section || ref)?.id).filter(Boolean);
+  getScopeFigureIds(subject, track, sectionIds).forEach(addFigure);
   checkedSections.forEach((ref) => {
     const section = ref.section || ref;
     const title = section.title || section.id || 'section';
@@ -57,7 +63,7 @@ function buildScope(checkedSections = []) {
     }
     const sectionText = textBits.filter(Boolean).join(' ');
     if (sectionText.trim()) parts.push(`[${title}]\n${sectionText}`);
-    (section.figureIds || []).forEach((fid) => { if (fid && !seenFigures.has(fid)) { seenFigures.add(fid); figureIds.push(fid); } });
+    (section.figureIds || []).forEach(addFigure);
   });
   return { text: parts.join('\n\n'), figureIds };
 }
@@ -94,7 +100,7 @@ export async function generateScienceAssessment({
   let currentTask = null;
   try {
     const sections = await loadSections(checkedSections, onStatus);
-    const { text: allText, figureIds: scopeFigureIds } = buildScope(sections);
+    const { text: allText, figureIds: scopeFigureIds } = buildScope(sections, subject, track);
     const hasText = sections.some((s) => String(s.section.text || '').trim().length > 0);
 
     if (!sections.length) {
@@ -128,17 +134,24 @@ export async function generateScienceAssessment({
       const stepIndex = i + 1;
       const rowVariant = row.variant || null;
       const label = `${labelFor(type)} · ${rowId}${rowVariant ? ` · ${String(rowVariant).replace(/_/g, ' ').toUpperCase()}` : ''}`;
-      const rowPartCount = row.partCount != null ? row.partCount : 1;
+      const rowPartCount = type === 'diagram_id'
+        ? Math.max(1, Math.min(8, Math.round(Number(row.partsCount ?? row.partCount ?? 4) || 4)))
+        : (row.partCount != null ? row.partCount : 1);
       const rowHelper = row.helperToggle !== undefined ? Boolean(row.helperToggle) : false;
+      const rowMode = normalizeDiagramMode(row.mode);
+      const rowWordBank = row.wordBank === false ? false : true;
       currentTask = { stepIndex, totalSteps, rowId, type, label, currentItem: 0, totalItems: count };
 
       // diagram_id: restrict figureIds to the single selected figure if it's in scope,
       // otherwise expose all valid figureIds in scope.
       let rowFigureIds = [...scopeFigureIds];
+      const selectedDiagramFigure = String(row.figureId || row.diagramFigure || 'auto').trim();
       if (type === 'diagram_id') {
-        const selected = row.diagramFigure || 'auto';
-        if (selected && selected !== 'auto' && scopeFigureIds.includes(selected)) {
-          rowFigureIds = [selected];
+        if (selectedDiagramFigure && selectedDiagramFigure !== 'auto' && scopeFigureIds.includes(selectedDiagramFigure)) {
+          rowFigureIds = [selectedDiagramFigure];
+        } else if (!rowFigureIds.length && selectedDiagramFigure && selectedDiagramFigure !== 'auto') {
+          // No indexed figures for the checked scope; keep the requested figure as a last resort.
+          rowFigureIds = [selectedDiagramFigure];
         }
       }
 
@@ -151,14 +164,69 @@ export async function generateScienceAssessment({
 
       for (let q = 0; q < count; q++) {
         const tier = tiers[q] || 'standard';
-        const ref = sections.length ? sections[Math.min(sections.length - 1, Math.floor(q / perUnit))] : null;
-        const section = ref?.section || null;
-        const sectionText = section
+        let ref = sections.length ? sections[Math.min(sections.length - 1, Math.floor(q / perUnit))] : null;
+        let section = ref?.section || null;
+        let refUnit = ref?.unit || null;
+        let refChapter = ref?.chapter || null;
+        let sectionText = section
           ? [section.text, ...(section.overview || []), ...(section.keyFacts || [])].filter(Boolean).join(' ')
           : allText;
-        const unitLabel = section ? (section.title || section.id) : (bookTitle || 'the text');
+        let unitLabel = section ? (section.title || section.id) : (bookTitle || 'the text');
         let item = null;
         let fromLlm = false;
+
+        // diagram_id: choose the exact figure for this item (rotate in AUTO mode)
+        // and keep the whole valid scope ordered after it for validator fallback.
+        let diagramMeta = null;
+        let itemFigureIds = rowFigureIds;
+        if (type === 'diagram_id') {
+          const fixedId = selectedDiagramFigure && selectedDiagramFigure !== 'auto' && rowFigureIds.includes(selectedDiagramFigure)
+            ? selectedDiagramFigure
+            : null;
+          const options = Array.isArray(row.figureOptions)
+            ? row.figureOptions.filter((opt) => opt && opt.id && rowFigureIds.includes(opt.id))
+            : [];
+          let chosenId = fixedId;
+          let optMeta = null;
+          if (!chosenId) {
+            if (options.length) {
+              optMeta = options[q % options.length];
+              chosenId = optMeta.id;
+            } else if (rowFigureIds.length) {
+              chosenId = rowFigureIds[q % rowFigureIds.length];
+            }
+          } else {
+            optMeta = options.find((opt) => opt.id === chosenId) || null;
+          }
+          // Bind this item to the checked section that actually owns the chosen figure.
+          let targetRef = null;
+          if (optMeta?.sectionId) targetRef = sections.find((r) => r.section?.id === optMeta.sectionId) || null;
+          if (!targetRef && row.sectionId) targetRef = sections.find((r) => r.section?.id === row.sectionId) || null;
+          if (!targetRef && chosenId) targetRef = sections.find((r) => (r.section?.figureIds || []).includes(chosenId)) || null;
+          if (targetRef) {
+            ref = targetRef;
+            section = targetRef.section || null;
+            refUnit = targetRef.unit || null;
+            refChapter = targetRef.chapter || null;
+            sectionText = section
+              ? [section.text, ...(section.overview || []), ...(section.keyFacts || [])].filter(Boolean).join(' ')
+              : allText;
+            unitLabel = section ? (section.title || section.id) : (bookTitle || 'the text');
+          }
+          const idxEntry = section ? getDiagramFigureIndexEntry(subject, track, section.id) : null;
+          diagramMeta = {
+            figureId: chosenId || '',
+            figureTitle: (optMeta?.title || (fixedId && selectedDiagramFigure === chosenId ? row.figureTitle : '') || row.figureTitle || chosenId || ''),
+            figureCaption: (optMeta?.caption || (fixedId && selectedDiagramFigure === chosenId ? row.figureCaption : '') || row.figureCaption || ''),
+            unitId: optMeta?.unitId || row.unitId || idxEntry?.unitId || refUnit?.id || null,
+            chapterId: optMeta?.chapterId || row.chapterId || idxEntry?.chapterId || refChapter?.id || null,
+            sectionId: optMeta?.sectionId || row.sectionId || section?.id || null
+          };
+          const startIdx = rowFigureIds.indexOf(chosenId);
+          itemFigureIds = startIdx > 0
+            ? [...rowFigureIds.slice(startIdx), ...rowFigureIds.slice(0, startIdx)]
+            : [...rowFigureIds];
+        }
 
         if (isLocal && sections.length) {
           const prompt = buildTypePrompt({
@@ -171,7 +239,18 @@ export async function generateScienceAssessment({
             variant: rowVariant,
             partCount: rowPartCount,
             helperToggle: rowHelper,
-            figureIds: rowFigureIds,
+            figureIds: itemFigureIds,
+            ...(type === 'diagram_id' && diagramMeta ? {
+              figureId: diagramMeta.figureId,
+              figureTitle: diagramMeta.figureTitle,
+              figureCaption: diagramMeta.figureCaption,
+              unitId: diagramMeta.unitId,
+              chapterId: diagramMeta.chapterId,
+              sectionId: diagramMeta.sectionId,
+              mode: rowMode,
+              partsCount: rowPartCount,
+              wordBank: rowWordBank
+            } : {}),
             avoid: generatedPromptsSoFar
           });
           let raw = null;
@@ -210,12 +289,21 @@ export async function generateScienceAssessment({
             const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : []);
             const sanitized = sanitizeScienceQuestions(list, {
               type,
-              unitId: section.id,
+              unitId: type === 'diagram_id' && diagramMeta ? diagramMeta.unitId : section.id,
               tier,
               mcqChoices,
               limit: 1,
               text: sectionText || allText,
-              figureIds: rowFigureIds
+              figureIds: itemFigureIds,
+              ...(type === 'diagram_id' && diagramMeta ? {
+                figureTitle: diagramMeta.figureTitle,
+                figureCaption: diagramMeta.figureCaption,
+                chapterId: diagramMeta.chapterId,
+                sectionId: diagramMeta.sectionId,
+                mode: rowMode,
+                partsCount: rowPartCount,
+                wordBankOn: rowWordBank
+              } : {})
             });
             console.log(`[scienceAssessment] type=${type} row=${rowId} section=${section.id} parsed=${list.length} sanitized=${sanitized.length}`);
             if (sanitized.length) {
@@ -238,17 +326,42 @@ export async function generateScienceAssessment({
             variant: rowVariant,
             partCount: rowPartCount,
             helperToggle: rowHelper,
-            figureIds: rowFigureIds
+            figureIds: itemFigureIds,
+            ...(type === 'diagram_id' && diagramMeta ? {
+              figureId: diagramMeta.figureId,
+              figureTitle: diagramMeta.figureTitle,
+              figureCaption: diagramMeta.figureCaption,
+              mode: rowMode,
+              partsCount: rowPartCount,
+              wordBankOn: rowWordBank,
+              unitId: diagramMeta.unitId,
+              chapterId: diagramMeta.chapterId,
+              sectionId: diagramMeta.sectionId
+            } : {})
           });
           item = fallback[0] || { key: `${type}-${q + 1}`, prompt: `Question ${q + 1} about ${unitLabel}.`, answer: 'Answer', tier, unitId: section?.id || null };
           if (section && !item.unitId) item.unitId = section.id;
           item.tier = item.tier || tier;
         }
 
+        if (type === 'diagram_id' && diagramMeta) {
+          item.figureId = resolveFigureId(item.figureId, itemFigureIds);
+          item.figureTitle = diagramMeta.figureTitle || item.figureTitle || item.figureId;
+          item.figureCaption = diagramMeta.figureCaption || item.figureCaption || '';
+          item.unitId = diagramMeta.unitId || item.unitId || null;
+          item.chapterId = diagramMeta.chapterId || item.chapterId || null;
+          item.sectionId = diagramMeta.sectionId || item.sectionId || null;
+          item.mode = rowMode;
+          item.partsCount = rowPartCount;
+          item.wordBankOn = rowWordBank;
+        }
+
         item = {
           ...item,
           key: `${type}-${q + 1}`,
-          sectionId: rowId,
+          sectionId: type === 'diagram_id'
+            ? (diagramMeta?.sectionId || item.sectionId || rowId)
+            : rowId,
           tier: normalizeTier(tier || item.tier || 'standard')
         };
         collected.push(item);
@@ -317,14 +430,53 @@ export async function regenerateSingleScienceQuestion({
   partCount = 1,
   helperToggle = false,
   figureIds = [],
-  checkedUnitIds = [],
-  unitId = null
+  figureId = null,
+  figureTitle = '',
+  figureCaption = '',
+  unitId = null,
+  chapterId = null,
+  sectionId = null,
+  mode = null,
+  partsCount = null,
+  wordBank = null,
+  checkedUnitIds = []
 } = {}) {
   const resolvedType = type || (rowId ? sectionIdOnly(rowId) : null);
   if (!resolvedType) return null;
   const t = normalizeTier(tier);
+  const validFigureIds = Array.isArray(figureIds) ? figureIds.filter(Boolean) : [];
+  const requestedFigureId = String(figureId ?? '').trim();
+  const chosenFigureId = requestedFigureId && requestedFigureId !== 'auto'
+    ? resolveFigureId(requestedFigureId, validFigureIds)
+    : (validFigureIds.length ? validFigureIds[0] : '');
+  const resolvedFigureIds = chosenFigureId
+    ? [chosenFigureId, ...validFigureIds.filter((id) => id !== chosenFigureId)]
+    : validFigureIds;
+  const diagramMode = normalizeDiagramMode(mode);
+  const diagramParts = Math.max(1, Math.min(8, Math.round(Number(partsCount ?? partCount ?? 4) || 4)));
+  const diagramWordBankOn = wordBank === false ? false : true;
+  const diagramContext = resolvedType === 'diagram_id' ? {
+    figureId: chosenFigureId || requestedFigureId || '',
+    figureTitle: figureTitle || chosenFigureId || '',
+    figureCaption: figureCaption || '',
+    unitId,
+    chapterId,
+    sectionId,
+    mode: diagramMode,
+    partsCount: diagramParts,
+    wordBankOn: diagramWordBankOn
+  } : {};
   if (getAIMode() === 'local') {
-    const prompt = buildRegeneratePrompt({ type: resolvedType, tier: t, unitLabel, text, mcqChoices, variant, partCount, helperToggle, figureIds });
+    const prompt = buildRegeneratePrompt({
+      type: resolvedType, tier: t, unitLabel, text, mcqChoices, variant,
+      partCount: resolvedType === 'diagram_id' ? diagramParts : partCount,
+      helperToggle, figureIds: resolvedFigureIds,
+      ...(resolvedType === 'diagram_id' ? {
+        figureId: chosenFigureId || requestedFigureId || null,
+        figureTitle, figureCaption, unitId, chapterId, sectionId,
+        mode: diagramMode, partsCount: diagramParts, wordBank: diagramWordBankOn
+      } : {})
+    });
     try {
       const raw = await generateRaw({
         system: systemPrompt(),
@@ -348,22 +500,52 @@ export async function regenerateSingleScienceQuestion({
           mcqChoices,
           limit: 1,
           text,
-          figureIds
+          figureIds: resolvedFigureIds,
+          ...diagramContext
         });
         if (sanitized.length) {
           let item = sanitized[0];
           item.key = item.key || `${resolvedType}-reroll`;
           item.tier = normalizeTier(item.tier || t);
-          if (resolvedType === 'diagram_id') item = { ...item, ...resolveFigureId(item.figureId, figureIds) };
+          if (resolvedType === 'diagram_id') {
+            item.figureId = resolveFigureId(item.figureId, resolvedFigureIds);
+            item.figureTitle = diagramContext.figureTitle || item.figureTitle || item.figureId;
+            item.figureCaption = diagramContext.figureCaption || item.figureCaption || '';
+            item.unitId = unitId || item.unitId || null;
+            item.chapterId = chapterId || item.chapterId || null;
+            item.sectionId = sectionId || item.sectionId || null;
+            item.mode = diagramMode;
+            item.partsCount = diagramParts;
+            item.wordBankOn = diagramWordBankOn;
+          }
           return item;
         }
       }
     } catch { /* fall through */ }
   }
-  const fallback = offlineItemsForType({ type: resolvedType, count: 1, unitLabel, text, tier: t, mcqChoices, variant, partCount, helperToggle, figureIds });
+  const fallback = offlineItemsForType({
+    type: resolvedType, count: 1, unitLabel, text, tier: t, mcqChoices, variant,
+    partCount: resolvedType === 'diagram_id' ? diagramParts : partCount,
+    helperToggle, figureIds: resolvedFigureIds,
+    ...(resolvedType === 'diagram_id' ? {
+      figureId: chosenFigureId || requestedFigureId || null,
+      figureTitle, figureCaption, mode: diagramMode, partsCount: diagramParts,
+      wordBankOn: diagramWordBankOn, unitId, chapterId, sectionId
+    } : {})
+  });
   let item = fallback[0] || { prompt: `Question about ${unitLabel}.`, answer: 'Answer', tier: t };
   item.key = item.key || `${resolvedType}-reroll`;
-  if (resolvedType === 'diagram_id') item = { ...item, ...resolveFigureId(item.figureId, figureIds) };
+  if (resolvedType === 'diagram_id') {
+    item.figureId = resolveFigureId(item.figureId, resolvedFigureIds);
+    item.figureTitle = diagramContext.figureTitle || item.figureTitle || item.figureId;
+    item.figureCaption = diagramContext.figureCaption || item.figureCaption || '';
+    item.unitId = unitId || item.unitId || null;
+    item.chapterId = chapterId || item.chapterId || null;
+    item.sectionId = sectionId || item.sectionId || null;
+    item.mode = diagramMode;
+    item.partsCount = diagramParts;
+    item.wordBankOn = diagramWordBankOn;
+  }
   return item;
 }
 

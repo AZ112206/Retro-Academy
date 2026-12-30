@@ -17,6 +17,10 @@ const SYSTEM_RULES = [
   'Every item MUST include a non-empty student prompt AND a complete Teacher Answer Key (answer plus rationale / keyPoints / rubric where applicable).',
   'Match the requested tier: standard = recall/single-step; honors = application/multi-step; advanced = analysis/experimental design.',
   'If a figureId is requested, it must be one of the provided figureIds.',
+  'For DIAGRAM IDENTIFICATION, ground the item strictly to the exact figureId, figureTitle, and figureCaption provided; cover exactly the requested number of callouts A, B, C...; return parts and shuffled wordBank arrays plus the complete A = part Teacher Answer Key.',
+  'Write authentic high-school science questions framed directly around the scientific concept, system, equation, graph, experiment, or data (e.g., "During mitosis, which structure...", "If the net force on an object doubles...", "Which change shifts the equilibrium to the right...").',
+  'NEVER use reading-comprehension phrasing such as "According to the text", "The text states", "In the passage", "Based on the excerpt", "What does the text say", or "Mentioned in the reading" in any prompt, option, or answer.',
+  'The rationale or justification MUST explain the scientific reason why the answer is correct, NOT cite the text or passage.',
   'Respond with strict JSON only: {"items": [...]} — no markdown, no commentary.'
 ];
 
@@ -30,18 +34,41 @@ function tierLine(tier) {
 
 // ---- row-specific settings injector ------------------------------------------------
 
-function settingsLine({ variant, partCount, helperToggle, figureIds } = {}) {
+function settingsLine({ variant, partCount, helperToggle, figureIds, mode, wordBank } = {}) {
   const parts = [];
   if (variant) parts.push(`variant: ${variant}`);
   if (partCount != null) parts.push(`parts: ${partCount}`);
   if (helperToggle !== undefined) parts.push(`helper: ${helperToggle ? 'ON' : 'OFF'}`);
   if (figureIds && figureIds.length) parts.push(`valid figureIds: ${figureIds.join(', ')}`);
+  if (mode) parts.push(`mode: ${mode}`);
+  if (wordBank !== undefined && wordBank !== null) parts.push(`word bank: ${wordBank ? 'ON' : 'OFF'}`);
   return parts.length ? `Row settings: ${parts.join('; ')}.` : '';
+}
+
+const DIAGRAM_MODE_TEXT = {
+  label: 'LABEL PARTS (A, B, C...)',
+  identify: 'IDENTIFY STRUCTURE / PROCESS',
+  interpret: 'INTERPRET GRAPH / DATA'
+};
+
+function normalizeDiagramModeName(mode) {
+  const m = String(mode ?? '').trim().toLowerCase();
+  if (m === 'identify' || m === 'structure' || m === 'process') return 'identify';
+  if (m === 'interpret' || m === 'graph' || m === 'data') return 'interpret';
+  return 'label';
+}
+
+function clampPartsCount(value) {
+  const n = Math.round(Number(value));
+  if (!Number.isFinite(n)) return 4;
+  return Math.max(1, Math.min(8, n));
 }
 
 // ---- per-type JSON schemas ---------------------------------------------------------
 
-function schemaFor(type, { mcqChoices = 4, figureIds = [], partCount = 1 } = {}) {
+const SCIENCE_STYLE_RULE = 'Write authentic high-school science questions about the scientific concept, system, equation, graph, experiment, or data. NEVER use reading-comprehension phrasing: "According to the text", "The text states", "In the passage", "Based on the excerpt", "What does the text say", or "Mentioned in the reading". Explain the scientific reason in the rationale/justification.';
+
+function schemaFor(type, { mcqChoices = 4, figureIds = [], partCount = 1, figureId = null, figureTitle = '', figureCaption = '', mode = null, partsCount = null, wordBank = null } = {}) {
   const base = `Each item: {"prompt": string (non-empty student question), "answer": string (Teacher Key answer)}`;
   const figureLine = figureIds.length
     ? ` "figureId": string (must be one of: ${figureIds.join(', ')}),`
@@ -49,20 +76,29 @@ function schemaFor(type, { mcqChoices = 4, figureIds = [], partCount = 1 } = {})
   switch (type) {
     case 'mcq': {
       const letters = Array.from({ length: mcqChoices }, (_, i) => String.fromCharCode(65 + i));
-      return `Each item: {"prompt": string, "options": [{"text": string, "correct": boolean} x ${mcqChoices}, exactly one correct], "answer": "${letters.join('" | "')}", "rationale": string (Teacher Key rationale)}. Example: {"prompt":"Which organelle is the powerhouse of the cell?","options":[{"text":"Mitochondrion","correct":true},{"text":"Nucleus","correct":false},{"text":"Ribosome","correct":false},{"text":"Cell membrane","correct":false}],"answer":"A","rationale":"Mitochondria produce ATP."}`;
+      return `Each item: {"prompt": string, "options": [{"text": string, "correct": boolean} x ${mcqChoices}, exactly one correct], "answer": "${letters.join('" | "')}", "rationale": string (Teacher Key rationale explaining the scientific reason)}. Example: {"prompt":"Which organelle is the powerhouse of the cell?","options":[{"text":"Mitochondrion","correct":true},{"text":"Nucleus","correct":false},{"text":"Ribosome","correct":false},{"text":"Cell membrane","correct":false}],"answer":"A","rationale":"Mitochondria carry out cellular respiration, which produces most of the cell's ATP."} ${SCIENCE_STYLE_RULE}`;
     }
     case 'true_false':
-      return `Each item: {"prompt": string (a statement), "answer": "TRUE" or "FALSE", "justification": string (Teacher Key justification)}. Example: {"prompt":"Mitochondria produce ATP.","answer":"TRUE","justification":"The text states mitochondria are the site of cellular respiration."}`;
+      return `Each item: {"prompt": string (a scientific statement), "answer": "TRUE" or "FALSE", "justification": string (Teacher Key justification explaining the scientific reason)}. Example: {"prompt":"Mitochondria produce ATP for the cell.","answer":"TRUE","justification":"Mitochondria carry out cellular respiration, which produces ATP."} ${SCIENCE_STYLE_RULE}`;
     case 'matching':
-      return `Each item is ONE term/definition pair: {"prompt": string (a single term from the text), "term": string (same as prompt), "definition": string (one-sentence definition grounded in the text), "answer": "A"}.`;
+      return `Each item is ONE term/definition pair: {"prompt": string (a scientific term), "term": string (same as prompt), "definition": string (one-sentence scientific definition), "answer": "A"}.`;
     case 'fill_in_blank':
       return `Each item: {"prompt": string (sentence with a blank), "answer": string (missing word/phrase), "term": string}.`;
     case 'calculation':
       return `Each item: {"prompt": string, "answer": string (numeric with units), "rationale": string (show work)}.`;
-    case 'diagram_id':
-      return `Each item: {"prompt": string, "figureId": string (one of: ${figureIds.join(', ') || 'none provided'}), "answer": string (label/interpretation Teacher Key)}.`;
+    case 'diagram_id': {
+      const n = clampPartsCount(partsCount ?? partCount);
+      const lastLetter = String.fromCharCode(65 + Math.max(0, n - 1));
+      const chosenFigure = String(figureId || '').trim() || (figureIds[0] || 'none provided');
+      const titleText = String(figureTitle || '').trim() || chosenFigure;
+      const captionText = String(figureCaption || '').trim();
+      const diagramMode = normalizeDiagramModeName(mode);
+      const modeText = DIAGRAM_MODE_TEXT[diagramMode];
+      const bankState = wordBank === false ? 'OFF' : 'ON';
+      return `Each item: {"prompt": string (grounded strictly to this diagram: ${titleText}), "figureId": "${chosenFigure}" (use exactly this figureId from: ${figureIds.join(', ') || chosenFigure}), "parts": [string x ${n}] (part names for labels A–${lastLetter} in order), "wordBank": [string x ${n}] (same part names shuffled), "answer": string (complete Teacher Key mapping: "A = ...; B = ...; ..."), "keyPoints": [string] (Teacher Key notes)}. Diagram mode: ${modeText}. Label exactly ${n} callouts (A–${lastLetter}). Word bank for student copy: ${bankState}.${captionText ? ` Diagram caption: "${captionText}".` : ''}`;
+    }
     case 'short_answer':
-      return `Each item: {"prompt": string, "answer": string (sample response), "keyPoints": [string] (Teacher Key key points)}.`;
+      return `Each item: {"prompt": string, "answer": string (sample response explaining the science), "keyPoints": [string] (Teacher Key key points)}. ${SCIENCE_STYLE_RULE}`;
     case 'frq':
       return `Each item: {"prompt": string, "parts": number (1-5), "answer": string (Teacher Key sample response), "keyPoints": [string]}.`;
     case 'lab_analysis':
@@ -150,6 +186,15 @@ export function buildTypePrompt({
   partCount = 1,
   helperToggle = false,
   figureIds = [],
+  figureId = null,
+  figureTitle = '',
+  figureCaption = '',
+  unitId = null,
+  chapterId = null,
+  sectionId = null,
+  mode = null,
+  partsCount = null,
+  wordBank = null,
   avoid = null
 } = {}) {
   const excerpt = windowText(text, 1600);
@@ -159,9 +204,18 @@ export function buildTypePrompt({
     `Excerpt: "${excerpt}"`,
     tierLine(tier),
     `Generate exactly ${n} ${SECTION_LABELS[type] || type} item(s).`,
-    settingsLine({ variant, partCount, helperToggle, figureIds }),
-    schemaFor(type, { mcqChoices, figureIds, partCount })
+    settingsLine({ variant, partCount, helperToggle, figureIds, mode, wordBank }),
   ];
+  if (type === 'diagram_id') {
+    const diagramBits = [];
+    if (figureId) diagramBits.push(`figureId: ${figureId}`);
+    if (figureTitle) diagramBits.push(`figureTitle: ${figureTitle}`);
+    if (unitId || chapterId || sectionId) {
+      diagramBits.push(`curriculum: ${[unitId, chapterId, sectionId].filter(Boolean).join(' / ')}`);
+    }
+    if (diagramBits.length) base.push(`Diagram context: ${diagramBits.join('; ')}.`);
+  }
+  base.push(schemaFor(type, { mcqChoices, figureIds, partCount, figureId, figureTitle, figureCaption, mode, partsCount, wordBank }));
   if (avoid && (Array.isArray(avoid) ? avoid.length : String(avoid).trim())) {
     const list = Array.isArray(avoid) ? avoid : [avoid];
     base.push(`Avoid repeating questions similar to: ${list.map((x) => String(x).trim()).filter(Boolean).join(' | ')}.`);
@@ -170,6 +224,13 @@ export function buildTypePrompt({
   return base.join('\n');
 }
 
-export function buildRegeneratePrompt({ type, tier, unitLabel, text, mcqChoices, variant, partCount, helperToggle, figureIds, avoid = null } = {}) {
-  return buildTypePrompt({ type, tier, unitLabel, text, count: 1, mcqChoices, variant, partCount, helperToggle, figureIds, avoid });
+export function buildRegeneratePrompt({
+  type, tier, unitLabel, text, mcqChoices, variant, partCount, helperToggle, figureIds,
+  figureId, figureTitle, figureCaption, unitId, chapterId, sectionId, mode, partsCount, wordBank,
+  avoid = null
+} = {}) {
+  return buildTypePrompt({
+    type, tier, unitLabel, text, count: 1, mcqChoices, variant, partCount, helperToggle, figureIds,
+    figureId, figureTitle, figureCaption, unitId, chapterId, sectionId, mode, partsCount, wordBank, avoid
+  });
 }
