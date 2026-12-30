@@ -76,7 +76,6 @@ export async function generateBookAssessment({
   signal = null
 } = {}) {
   const result = { itemsBySection: {}, source: 'fallback', sourceByType: {}, status: 'done', error: null, reason: null };
-  let activeTicker = null;
   let currentTask = null;
   try {
     const selectedUnits = await loadUnits(units, checkedUnitIds, onStatus);
@@ -100,168 +99,151 @@ export async function generateBookAssessment({
 
     const isLocal = getAIMode() === 'local';
 
-    const enabledTypes = SECTION_IDS.filter((t) => requestedCount(itemCounts, t) > 0);
-    const unitCount = Math.max(1, selectedUnits.length || 1);
-    const totalSteps = Math.max(1, (selectedUnits.length ? selectedUnits.length : 1) + enabledTypes.length * (unitCount + 1));
-    let completedSteps = 0;
-    const bumpProgress = (label) => {
-      completedSteps += 1;
-      const pct = Math.min(99, Math.round(5 + 95 * (completedSteps / totalSteps)));
-      if (onProgress) onProgress(pct, label || null);
-    };
+    const taskTypes = SECTION_IDS.filter((t) => requestedCount(itemCounts, t) > 0);
+    const totalSteps = Math.max(1, taskTypes.length);
+    const totalItemsAcrossAllTasks = Math.max(1, taskTypes.reduce((sum, t) => sum + Math.max(1, requestedCount(itemCounts, t)), 0));
+    let completedOverall = 0;
     if (onProgress) onProgress(0, 'Starting...');
     if (onProgress) onProgress(5, 'Reading text...');
 
-    const taskTypes = SECTION_IDS.filter((t) => requestedCount(itemCounts, t) > 0);
-    const taskTotal = Math.max(1, taskTypes.length);
     for (let i = 0; i < taskTypes.length; i++) {
       const type = taskTypes[i];
-      const count = requestedCount(itemCounts, type);
-      if (count <= 0) continue;
-      if (onStatus) onStatus(`Generating ${labelFor(type)}...`);
-
+      const count = Math.max(1, requestedCount(itemCounts, type));
       const stepIndex = i + 1;
       const label = labelFor(type);
-      let taskPct = 10;
-      const emitTask = (state, pct) => {
-        if (!onTaskProgress) return;
-        const overallPct = state === 'done'
-          ? Math.round(((i + 1) / taskTotal) * 100)
-          : Math.round(((i + pct / 100) / taskTotal) * 100);
-        onTaskProgress({ stepIndex, totalSteps: taskTotal, rowId: type, type, label, taskPct: pct, overallPct, state });
-      };
-      currentTask = { stepIndex, totalSteps: taskTotal, rowId: type, type, label };
-      emitTask('running', taskPct);
-      activeTicker = setInterval(() => {
-        if (taskPct >= 90) return;
-        taskPct = Math.min(90, taskPct + Math.max(1, Math.ceil((90 - taskPct) * 0.15)));
-        emitTask('running', taskPct);
-      }, 650);
+      currentTask = { stepIndex, totalSteps, rowId: type, type, label, currentItem: 0, totalItems: count };
 
-      let collected = [];
+      const tiers = buildTierSequence(count, tierMix);
+      const maxTokens = maxTokensFor(type, 1);
+      const perUnit = Math.max(1, Math.ceil(count / Math.max(1, selectedUnits.length || 1)));
+      const generatedPromptsSoFar = [];
+      const collected = [];
       let source = 'fallback';
 
-      // tier for this type's items: distribute mix across count
-      const tiers = buildTierSequence(count, tierMix);
-      const maxTokens = maxTokensFor(type, count);
+      for (let q = 0; q < count; q++) {
+        const tier = tiers[q] || 'standard';
+        const unit = selectedUnits.length ? selectedUnits[Math.min(selectedUnits.length - 1, Math.floor(q / perUnit))] : null;
+        const unitLabel = unit ? (unit.label || unit.unitId) : primaryLabel;
+        const unitText = unit ? (unit.text || '') : (primaryText || allText);
+        let item = null;
+        let fromLlm = false;
 
-      if (isLocal && selectedUnits.length) {
-        // Chunk per unit to stay grounded. Within each unit chunk, split items
-        // into consecutive tier runs so the 3-track mix (Standard/Honors/Advanced)
-        // is actually requested from the model for every question type.
-        const perUnit = Math.max(1, Math.ceil(count / selectedUnits.length));
-        let globalOffset = 0;
-        let remaining = count;
-        for (const unit of selectedUnits) {
-          if (remaining <= 0) break;
-          const want = Math.min(perUnit, remaining);
-          const sliceTiers = tiers.slice(globalOffset, globalOffset + want);
-          // group consecutive identical tiers into runs
-          const runs = [];
-          for (let k = 0; k < sliceTiers.length; k++) {
-            const t = sliceTiers[k] || 'standard';
-            if (k === 0 || t !== runs[runs.length - 1].tier) runs.push({ tier: t, n: 1, start: k });
-            else runs[runs.length - 1].n += 1;
-          }
-          for (const run of runs) {
-            const tier = run.tier;
-            const runWant = run.n;
-            const runOffset = globalOffset + run.start;
-            const prompt = buildTypePrompt({
-              type,
-              tier,
-              unitLabel: unit.label || unit.unitId,
-              text: unit.text || '',
-              count: runWant,
-              mcqChoices
+        if (isLocal && selectedUnits.length) {
+          const prompt = buildTypePrompt({
+            type,
+            tier,
+            unitLabel,
+            text: unitText,
+            count: 1,
+            mcqChoices,
+            avoid: generatedPromptsSoFar
+          });
+          let raw = null;
+          try {
+            raw = await generateRaw({
+              system: systemPrompt(),
+              prompt,
+              temperature: 0.7,
+              json: true,
+              timeoutMs: TYPE_TIMEOUT_MS,
+              signal,
+              model: MODEL,
+              think: THINK,
+              maxTokens
             });
-            let raw = null;
-            try {
-              raw = await generateRaw({
-                system: systemPrompt(),
-                prompt,
-                temperature: 0.7,
-                json: true,
-                timeoutMs: TYPE_TIMEOUT_MS,
-                signal,
-                model: MODEL,
-                think: THINK,
-                maxTokens
-              });
-            } catch (e) { raw = { ok: false, reason: e?.message || 'unreachable' }; }
-            console.log(`[bookAssessment] type=${type} unit=${unit.unitId} tier=${tier} raw.ok=${raw?.ok} raw.text=${String(raw?.text || raw?.reason || '').slice(0, 120)}`);
+          } catch (e) { raw = { ok: false, reason: e?.message || 'unreachable' }; }
+          console.log(`[bookAssessment] type=${type} unit=${unit?.unitId} tier=${tier} item=${q + 1}/${count} raw.ok=${raw?.ok} raw.text=${String(raw?.text || raw?.reason || '').slice(0, 120)}`);
 
-            if (raw && !raw.ok && !result.reason) {
-              const r = raw.reason;
-              result.reason = r === 'model_not_found' ? 'Model not found'
-                : r === 'empty' ? 'Empty model output'
-                : r === 'timeout' ? 'Timed out'
-                : r === 'aborted' ? 'Aborted'
-                : (r || raw?.error || 'unknown');
-              result.error = raw?.error || raw?.reason || result.error;
+          if (raw && !raw.ok && !result.reason) {
+            const r = raw.reason;
+            result.reason = r === 'model_not_found' ? 'Model not found'
+              : r === 'empty' ? 'Empty model output'
+              : r === 'timeout' ? 'Timed out'
+              : r === 'aborted' ? 'Aborted'
+              : (r || raw?.error || 'unknown');
+            result.error = raw?.error || raw?.reason || result.error;
+          }
+
+          if (raw?.ok) {
+            let parsed = null;
+            try { parsed = JSON.parse(stripCodeFences(raw.text)); } catch { parsed = null; }
+            if (parsed === null) {
+              if (!result.reason) result.reason = 'JSON parse failed';
+              if (!result.error) result.error = String(raw.text || '').slice(0, 200);
             }
-
-            if (raw?.ok) {
-              let parsed = null;
-              try { parsed = JSON.parse(stripCodeFences(raw.text)); } catch { parsed = null; }
-              if (parsed === null) {
-                if (!result.reason) result.reason = 'JSON parse failed';
-                if (!result.error) result.error = String(raw.text || '').slice(0, 200);
-              }
-              const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : []);
-              const sanitized = sanitizeBookQuestions(list, {
-                type,
-                checkedUnitIds: checked,
-                unitId: unit.unitId,
-                tier,
-                mcqChoices,
-                limit: runWant,
-                text: unit.text || ''
-              });
-              console.log(`[bookAssessment] type=${type} unit=${unit.unitId} tier=${tier} parsed=${list.length} sanitized=${sanitized.length}`);
-              sanitized.forEach((item, idx) => {
-                if (!item.unitId) item.unitId = unit.unitId;
-                item.tier = tiers[runOffset + idx] || item.tier || tier;
-              });
-              collected.push(...sanitized);
-              if (sanitized.length) source = 'llm';
+            const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : []);
+            const sanitized = sanitizeBookQuestions(list, {
+              type,
+              checkedUnitIds: checked,
+              unitId: unit.unitId,
+              tier,
+              mcqChoices,
+              limit: 1,
+              text: unitText
+            });
+            console.log(`[bookAssessment] type=${type} unit=${unit.unitId} tier=${tier} parsed=${list.length} sanitized=${sanitized.length}`);
+            if (sanitized.length) {
+              item = sanitized[0];
+              if (!item.unitId) item.unitId = unit.unitId;
+              item.tier = item.tier || tier;
+              fromLlm = true;
             }
           }
-          globalOffset += want;
-          remaining -= want;
-          bumpProgress(`Generating ${labelFor(type)}...`);
         }
+
+        if (!item) {
+          const fallback = topUpItems([], {
+            type,
+            count: 1,
+            unitLabel,
+            text: unitText || allText,
+            tier,
+            mcqChoices,
+            checkedUnitIds: checked
+          });
+          item = fallback[0] || { key: `${type}-${q + 1}`, prompt: `Question ${q + 1} about ${unitLabel}.`, answer: 'Answer', tier, unitId: null };
+          if (unit && !item.unitId) item.unitId = unit.unitId;
+          item.tier = item.tier || tier;
+        }
+
+        item = {
+          ...item,
+          key: `${type}-${q + 1}`,
+          tier: normalizeTier(tier || item.tier || 'standard')
+        };
+        collected.push(item);
+        if (item.prompt) generatedPromptsSoFar.push(item.prompt);
+        if (fromLlm) source = 'llm';
+
+        const completedItems = q + 1;
+        const taskPct = Math.round((completedItems / count) * 100);
+        const overallPct = Math.min(100, Math.round(((completedOverall + completedItems) / totalItemsAcrossAllTasks) * 100));
+        const isDone = completedItems === count;
+        if (onStatus) onStatus(`GENERATING ${label} (${completedItems}/${count})...`);
+        if (onTaskProgress) {
+          onTaskProgress({
+            stepIndex,
+            totalSteps,
+            rowId: type,
+            type,
+            label,
+            currentItem: completedItems,
+            totalItems: count,
+            taskPct,
+            overallPct,
+            state: isDone ? 'done' : 'running'
+          });
+        }
+        if (onProgress) onProgress(overallPct, `Generating ${label}...`);
+        currentTask = { stepIndex, totalSteps, rowId: type, type, label, currentItem: completedItems, totalItems: count };
       }
-
-      // top up with offline
-      const fallbackLabel = primaryLabel;
-      const fallbackText = primaryText || allText;
-      let tierForFallback = tiers[collected.length] || 'standard';
-      collected = topUpItems(collected, {
-        type,
-        count,
-        unitLabel: fallbackLabel,
-        text: fallbackText,
-        tier: tierForFallback,
-        mcqChoices,
-        checkedUnitIds: checked
-      });
-
-      // ensure keys
-      collected = collected.slice(0, count).map((item, i) => ({
-        ...item,
-        key: item.key || `${type}-${i + 1}`,
-        tier: normalizeTier(tiers[i] || item.tier || 'standard')
-      }));
 
       result.itemsBySection[type] = collected;
       result.sourceByType[type] = source;
-      if (activeTicker) { clearInterval(activeTicker); activeTicker = null; }
-      emitTask('done', 100);
-      currentTask = null;
-      bumpProgress(`Generating ${labelFor(type)}...`);
       if (source === 'llm') result.source = 'llm';
-      if (typeof window !== 'undefined') await new Promise((resolve) => setTimeout(resolve, 200));
+      completedOverall += count;
+      currentTask = null;
+      if (typeof window !== 'undefined') await new Promise((resolve) => setTimeout(resolve, 150));
     }
 
     if (result.source === 'llm') {
@@ -273,7 +255,6 @@ export async function generateBookAssessment({
       result.source = 'fallback';
     }
   } catch (error) {
-    if (activeTicker) { clearInterval(activeTicker); activeTicker = null; }
     if (onTaskProgress && currentTask) {
       onTaskProgress({ ...currentTask, taskPct: 0, overallPct: Math.round(((currentTask.stepIndex - 1) / Math.max(1, currentTask.totalSteps)) * 100), state: 'error' });
       currentTask = null;

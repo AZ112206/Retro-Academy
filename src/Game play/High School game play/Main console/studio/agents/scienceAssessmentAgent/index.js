@@ -91,7 +91,6 @@ export async function generateScienceAssessment({
   signal = null
 } = {}) {
   const result = { itemsBySection: {}, source: 'fallback', sourceByType: {}, status: 'done', error: null, reason: null };
-  let activeTicker = null;
   let currentTask = null;
   try {
     const sections = await loadSections(checkedSections, onStatus);
@@ -108,18 +107,14 @@ export async function generateScienceAssessment({
     const isLocal = getAIMode() === 'local';
 
     // Rows keyed by row.id; only enabled rows with count > 0 are generated.
-    const enabledRows = Array.isArray(rows) ? rows.filter((row) => row && row.enabled && (row.count || 0) > 0) : [];
+    const enabledRows = Array.isArray(rows) ? rows.filter((row) => row && row.enabled !== false && (row.count || 0) > 0) : [];
     const taskRows = enabledRows.filter((row) => {
       const type = row.type || sectionIdOnly(String(row.id));
       return Math.round(Number(row.count) || 0) > 0 && SECTION_IDS.includes(type);
     });
     const totalSteps = Math.max(1, taskRows.length);
-    let completedSteps = 0;
-    const bumpProgress = (label) => {
-      completedSteps += 1;
-      const pct = Math.min(99, Math.round(5 + 95 * (completedSteps / totalSteps)));
-      if (onProgress) onProgress(pct, label || null);
-    };
+    const totalItemsAcrossAllTasks = Math.max(1, taskRows.reduce((sum, row) => sum + Math.max(1, Math.round(Number(row.count) || 1)), 0));
+    let completedOverall = 0;
     if (onProgress) onProgress(0, 'Starting...');
     if (onProgress) onProgress(5, 'Reading sections...');
 
@@ -127,34 +122,15 @@ export async function generateScienceAssessment({
       const row = taskRows[i];
       const rowId = String(row.id);
       const type = row.type || sectionIdOnly(rowId);
-      const count = Math.max(0, Math.round(Number(row.count) || 0));
-      if (count <= 0) continue;
+      const count = Math.max(1, Math.round(Number(row.count) || 1));
       if (!SECTION_IDS.includes(type)) continue;
-      if (onStatus) onStatus(`Generating ${labelFor(type)} (${rowId})...`);
 
       const stepIndex = i + 1;
       const rowVariant = row.variant || null;
       const label = `${labelFor(type)} · ${rowId}${rowVariant ? ` · ${String(rowVariant).replace(/_/g, ' ').toUpperCase()}` : ''}`;
-      let taskPct = 10;
-      const emitTask = (state, pct) => {
-        if (!onTaskProgress) return;
-        const overallPct = state === 'done'
-          ? Math.round(((i + 1) / totalSteps) * 100)
-          : Math.round(((i + pct / 100) / totalSteps) * 100);
-        onTaskProgress({ stepIndex, totalSteps, rowId, type, label, taskPct: pct, overallPct, state });
-      };
-      currentTask = { stepIndex, totalSteps, rowId, type, label };
-      emitTask('running', taskPct);
-      activeTicker = setInterval(() => {
-        if (taskPct >= 90) return;
-        taskPct = Math.min(90, taskPct + Math.max(1, Math.ceil((90 - taskPct) * 0.15)));
-        emitTask('running', taskPct);
-      }, 650);
-
-      const tiers = buildTierSequence(count, tierMix);
-      const maxTokens = maxTokensFor(type, count);
       const rowPartCount = row.partCount != null ? row.partCount : 1;
       const rowHelper = row.helperToggle !== undefined ? Boolean(row.helperToggle) : false;
+      currentTask = { stepIndex, totalSteps, rowId, type, label, currentItem: 0, totalItems: count };
 
       // diagram_id: restrict figureIds to the single selected figure if it's in scope,
       // otherwise expose all valid figureIds in scope.
@@ -166,129 +142,148 @@ export async function generateScienceAssessment({
         }
       }
 
-      let collected = [];
+      const tiers = buildTierSequence(count, tierMix);
+      const maxTokens = maxTokensFor(type, 1);
+      const perUnit = Math.max(1, Math.ceil(count / Math.max(1, sections.length || 1)));
+      const generatedPromptsSoFar = [];
+      const collected = [];
       let source = 'fallback';
 
-      if (isLocal && sections.length) {
-        // Chunk items across checked sections to stay grounded; group into tier runs.
-        const perUnit = Math.max(1, Math.ceil(count / sections.length));
-        let globalOffset = 0;
-        let remaining = count;
-        for (const ref of sections) {
-          if (remaining <= 0) break;
-          const section = ref.section;
-          const want = Math.min(perUnit, remaining);
-          const sliceTiers = tiers.slice(globalOffset, globalOffset + want);
-          const runs = [];
-          for (let k = 0; k < sliceTiers.length; k++) {
-            const t = sliceTiers[k] || 'standard';
-            if (k === 0 || t !== runs[runs.length - 1].tier) runs.push({ tier: t, n: 1, start: k });
-            else runs[runs.length - 1].n += 1;
+      for (let q = 0; q < count; q++) {
+        const tier = tiers[q] || 'standard';
+        const ref = sections.length ? sections[Math.min(sections.length - 1, Math.floor(q / perUnit))] : null;
+        const section = ref?.section || null;
+        const sectionText = section
+          ? [section.text, ...(section.overview || []), ...(section.keyFacts || [])].filter(Boolean).join(' ')
+          : allText;
+        const unitLabel = section ? (section.title || section.id) : (bookTitle || 'the text');
+        let item = null;
+        let fromLlm = false;
+
+        if (isLocal && sections.length) {
+          const prompt = buildTypePrompt({
+            type,
+            tier,
+            unitLabel,
+            text: sectionText || allText,
+            count: 1,
+            mcqChoices,
+            variant: rowVariant,
+            partCount: rowPartCount,
+            helperToggle: rowHelper,
+            figureIds: rowFigureIds,
+            avoid: generatedPromptsSoFar
+          });
+          let raw = null;
+          try {
+            raw = await generateRaw({
+              system: systemPrompt(),
+              prompt,
+              temperature: 0.7,
+              json: true,
+              timeoutMs: TYPE_TIMEOUT_MS,
+              signal,
+              model: MODEL,
+              think: THINK,
+              maxTokens
+            });
+          } catch (e) { raw = { ok: false, reason: e?.message || 'unreachable' }; }
+          console.log(`[scienceAssessment] type=${type} row=${rowId} section=${section.id} tier=${tier} item=${q + 1}/${count} raw.ok=${raw?.ok}`);
+
+          if (raw && !raw.ok && !result.reason) {
+            const r = raw.reason;
+            result.reason = r === 'model_not_found' ? 'Model not found'
+              : r === 'empty' ? 'Empty model output'
+              : r === 'timeout' ? 'Timed out'
+              : r === 'aborted' ? 'Aborted'
+              : (r || raw?.error || 'unknown');
+            result.error = raw?.error || raw?.reason || result.error;
           }
-          const sectionText = [section.text, ...(section.overview || []), ...(section.keyFacts || [])].filter(Boolean).join(' ');
-          const unitLabel = section.title || section.id;
-          for (const run of runs) {
-            const tier = run.tier;
-            const runWant = run.n;
-            const runOffset = globalOffset + run.start;
-            const prompt = buildTypePrompt({
+
+          if (raw?.ok) {
+            let parsed = null;
+            try { parsed = JSON.parse(stripCodeFences(raw.text)); } catch { parsed = null; }
+            if (parsed === null) {
+              if (!result.reason) result.reason = 'JSON parse failed';
+              if (!result.error) result.error = String(raw.text || '').slice(0, 200);
+            }
+            const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : []);
+            const sanitized = sanitizeScienceQuestions(list, {
               type,
+              unitId: section.id,
               tier,
-              unitLabel,
-              text: sectionText || allText,
-              count: runWant,
               mcqChoices,
-              variant: rowVariant,
-              partCount: rowPartCount,
-              helperToggle: rowHelper,
+              limit: 1,
+              text: sectionText || allText,
               figureIds: rowFigureIds
             });
-            let raw = null;
-            try {
-              raw = await generateRaw({
-                system: systemPrompt(),
-                prompt,
-                temperature: 0.7,
-                json: true,
-                timeoutMs: TYPE_TIMEOUT_MS,
-                signal,
-                model: MODEL,
-                think: THINK,
-                maxTokens
-              });
-            } catch (e) { raw = { ok: false, reason: e?.message || 'unreachable' }; }
-            console.log(`[scienceAssessment] type=${type} row=${rowId} section=${section.id} tier=${tier} raw.ok=${raw?.ok}`);
-
-            if (raw && !raw.ok && !result.reason) {
-              const r = raw.reason;
-              result.reason = r === 'model_not_found' ? 'Model not found'
-                : r === 'empty' ? 'Empty model output'
-                : r === 'timeout' ? 'Timed out'
-                : r === 'aborted' ? 'Aborted'
-                : (r || raw?.error || 'unknown');
-              result.error = raw?.error || raw?.reason || result.error;
-            }
-
-            if (raw?.ok) {
-              let parsed = null;
-              try { parsed = JSON.parse(stripCodeFences(raw.text)); } catch { parsed = null; }
-              if (parsed === null) {
-                if (!result.reason) result.reason = 'JSON parse failed';
-                if (!result.error) result.error = String(raw.text || '').slice(0, 200);
-              }
-              const list = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : []);
-              const sanitized = sanitizeScienceQuestions(list, {
-                type,
-                unitId: section.id,
-                tier,
-                mcqChoices,
-                limit: runWant,
-                text: sectionText || allText,
-                figureIds: rowFigureIds
-              });
-              console.log(`[scienceAssessment] type=${type} row=${rowId} section=${section.id} parsed=${list.length} sanitized=${sanitized.length}`);
-              sanitized.forEach((item, idx) => {
-                if (!item.unitId) item.unitId = section.id;
-                item.tier = tiers[runOffset + idx] || item.tier || tier;
-              });
-              collected.push(...sanitized);
-              if (sanitized.length) source = 'llm';
+            console.log(`[scienceAssessment] type=${type} row=${rowId} section=${section.id} parsed=${list.length} sanitized=${sanitized.length}`);
+            if (sanitized.length) {
+              item = sanitized[0];
+              if (!item.unitId) item.unitId = section.id;
+              item.tier = item.tier || tier;
+              fromLlm = true;
             }
           }
-          globalOffset += want;
-          remaining -= want;
         }
+
+        if (!item) {
+          const fallback = topUpItems([], {
+            type,
+            count: 1,
+            unitLabel,
+            text: sectionText || allText,
+            tier,
+            mcqChoices,
+            variant: rowVariant,
+            partCount: rowPartCount,
+            helperToggle: rowHelper,
+            figureIds: rowFigureIds
+          });
+          item = fallback[0] || { key: `${type}-${q + 1}`, prompt: `Question ${q + 1} about ${unitLabel}.`, answer: 'Answer', tier, unitId: section?.id || null };
+          if (section && !item.unitId) item.unitId = section.id;
+          item.tier = item.tier || tier;
+        }
+
+        item = {
+          ...item,
+          key: `${type}-${q + 1}`,
+          sectionId: rowId,
+          tier: normalizeTier(tier || item.tier || 'standard')
+        };
+        collected.push(item);
+        if (item.prompt) generatedPromptsSoFar.push(item.prompt);
+        if (fromLlm) source = 'llm';
+
+        const completedItems = q + 1;
+        const taskPct = Math.round((completedItems / count) * 100);
+        const overallPct = Math.min(100, Math.round(((completedOverall + completedItems) / totalItemsAcrossAllTasks) * 100));
+        const isDone = completedItems === count;
+        if (onStatus) onStatus(`GENERATING ${label} (${completedItems}/${count})...`);
+        if (onTaskProgress) {
+          onTaskProgress({
+            stepIndex,
+            totalSteps,
+            rowId,
+            type,
+            label,
+            currentItem: completedItems,
+            totalItems: count,
+            taskPct,
+            overallPct,
+            state: isDone ? 'done' : 'running'
+          });
+        }
+        if (onProgress) onProgress(overallPct, `Generating ${labelFor(type)}...`);
+        currentTask = { stepIndex, totalSteps, rowId, type, label, currentItem: completedItems, totalItems: count };
       }
-
-      // top up with offline builders scoped to this row's settings
-      collected = topUpItems(collected, {
-        type,
-        count,
-        unitLabel: bookTitle || (sections[0]?.section?.title || 'the text'),
-        text: allText,
-        tier: tiers[collected.length] || 'standard',
-        mcqChoices,
-        variant: rowVariant,
-        partCount: rowPartCount,
-        helperToggle: rowHelper,
-        figureIds: rowFigureIds
-      });
-
-      collected = collected.slice(0, count).map((item, i) => ({
-        ...item,
-        key: item.key || `${type}-${i + 1}`,
-        sectionId: rowId,
-        tier: normalizeTier(tiers[i] || item.tier || 'standard')
-      }));
 
       result.itemsBySection[rowId] = collected;
       result.sourceByType[type] = source;
-      if (activeTicker) { clearInterval(activeTicker); activeTicker = null; }
-      emitTask('done', 100);
-      currentTask = null;
-      bumpProgress(`Generating ${labelFor(type)}...`);
       if (source === 'llm') result.source = 'llm';
-      if (typeof window !== 'undefined') await new Promise((resolve) => setTimeout(resolve, 200));
+      completedOverall += count;
+      currentTask = null;
+      if (typeof window !== 'undefined') await new Promise((resolve) => setTimeout(resolve, 150));
     }
 
     if (result.source === 'llm') {
@@ -300,7 +295,6 @@ export async function generateScienceAssessment({
       result.source = 'fallback';
     }
   } catch (error) {
-    if (activeTicker) { clearInterval(activeTicker); activeTicker = null; }
     if (onTaskProgress && currentTask) {
       onTaskProgress({ ...currentTask, taskPct: 0, overallPct: Math.round(((currentTask.stepIndex - 1) / Math.max(1, currentTask.totalSteps)) * 100), state: 'error' });
       currentTask = null;

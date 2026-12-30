@@ -1908,14 +1908,14 @@ export default function BookAssessmentStudio({
               <div style={{ marginTop: '8px' }}>
                 <div style={{ fontSize: '10px', color: '#39FF14', marginBottom: '2px', letterSpacing: '0.08em' }}>
                   {genTask
-                    ? `STEP ${genTask.stepIndex} OF ${genTask.totalSteps} · ${genTask.state === 'done' ? 'DONE ✓' : 'GENERATING'} ${genTask.label}`
+                    ? `STEP ${genTask.stepIndex} OF ${genTask.totalSteps} · ${genTask.state === 'done' ? 'DONE ✓' : 'GENERATING'} ${genTask.label} (${genTask.currentItem}/${genTask.totalItems})`
                     : (agentStatus || 'GENERATING QUESTIONS WITH qwen3.5:4b...')}
                 </div>
                 <div style={{ height: '6px', background: '#111', border: '1px solid #39FF14', borderRadius: '3px', overflow: 'hidden' }}>
                   <div style={{ width: `${genTask?.taskPct ?? genProgress}%`, height: '100%', background: '#39FF14', transition: 'width 0.2s linear' }} />
                 </div>
                 <div style={{ fontSize: '10px', color: '#39FF14', marginTop: '2px', letterSpacing: '0.08em' }}>
-                  {`${genTask?.taskPct ?? genProgress}% TASK · OVERALL ${genTask?.overallPct ?? genProgress}%`}
+                  {`${genTask?.taskPct ?? genProgress}% TASK · ${genTask?.currentItem ?? 0}/${genTask?.totalItems ?? 0} ITEMS · OVERALL ${genTask?.overallPct ?? genProgress}%`}
                 </div>
               </div>
             )}
@@ -2039,14 +2039,14 @@ export default function BookAssessmentStudio({
               <div>{`READING ${(displayTitle || 'BOOK').toUpperCase()} · ${(selectedUnits[0]?.label || scopeLabel || 'UNIT').toUpperCase()}...`}</div>
               <div style={{ marginTop: '8px' }}>
                 {genTask
-                  ? `STEP ${genTask.stepIndex} OF ${genTask.totalSteps} · ${genTask.state === 'done' ? 'DONE ✓' : 'GENERATING'} ${genTask.label}`
+                  ? `STEP ${genTask.stepIndex} OF ${genTask.totalSteps} · ${genTask.state === 'done' ? 'DONE ✓' : 'GENERATING'} ${genTask.label} (${genTask.currentItem}/${genTask.totalItems})`
                   : (agentStatus && String(agentStatus).toLowerCase().startsWith('generating') ? String(agentStatus).toUpperCase() : 'GENERATING QUESTIONS WITH qwen3.5:4b...')}
               </div>
               <div style={{ marginTop: '12px', width: '60%', margin: '12px auto 0', height: '10px', background: '#111', border: '1px solid #39FF14', borderRadius: '5px', overflow: 'hidden' }}>
                 <div style={{ width: `${genTask?.taskPct ?? genProgress}%`, height: '100%', background: '#39FF14', transition: 'width 0.2s linear' }} />
               </div>
               <div style={{ marginTop: '6px', color: '#39FF14', letterSpacing: '0.08em' }}>
-                {`${genTask?.taskPct ?? genProgress}% TASK · OVERALL ${genTask?.overallPct ?? genProgress}%`}
+                {`${genTask?.taskPct ?? genProgress}% TASK · ${genTask?.currentItem ?? 0}/${genTask?.totalItems ?? 0} ITEMS · OVERALL ${genTask?.overallPct ?? genProgress}%`}
               </div>
             </div>
           ) : renderPaper()}
