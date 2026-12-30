@@ -35,7 +35,9 @@ export const unitsPart3 = [
             ['Molarity', 'M = n_solute / V_soln(L)', String.raw`M = \dfrac{n_{\text{solute}}}{V_{\text{soln (L)}}}`, 'Moles of solute per liter of solution.'],
             ['Molality', 'm = n_solute / kg_solvent', String.raw`m = \dfrac{n_{\text{solute}}}{\text{kg}_{\text{solvent}}}`, 'Moles of solute per kilogram of solvent.'],
             ['Mole Fraction', 'X_A = n_A / n_total', String.raw`X_A = \dfrac{n_A}{n_{\text{total}}}`, 'Moles of A divided by total moles.'],
-            ['Dilution', 'M₁V₁ = M₂V₂', String.raw`M_1 V_1 = M_2 V_2`, 'Moles of solute stay constant during dilution.']
+            ['Dilution', 'M₁V₁ = M₂V₂', String.raw`M_1 V_1 = M_2 V_2`, 'Moles of solute stay constant during dilution.'],
+            ['Moles from Molarity', 'n = M × V', String.raw`n = M \times V`, 'Moles equal molarity times solution volume in liters.'],
+            ['Volume from Moles and Molarity', 'V = n ÷ M', String.raw`V = \dfrac{n}{M}`, 'Volume in liters equals moles divided by molarity.']
           ],
           [
             { title: 'Find Molality from Molarity', prompt: 'A solution is 2.00 M NaCl with density 1.08 g/mL. Find its molality.', steps: ['Given: M = 2.00 mol/L, density = 1.08 g/mL.', 'Formula: m = n_solute / kg_solvent.', 'Symbolic solve: in 1.00 L, n = 2.00 mol; mass solution = 1080 g; mass NaCl = 2.00 × 58.44 = 116.9 g; mass solvent = 963.1 g = 0.963 kg.', 'Substitute: m = 2.00 / 0.963.', 'Solve with units: m = 2.08 m.', 'Sanity check: molality is close to molarity for dilute aqueous solutions.'], answer: '2.08 m' },
@@ -68,7 +70,9 @@ export const unitsPart3 = [
             ['Transmittance', 'The fraction of incident light that passes through a sample, T = I/I₀.']
           ],
           [
-            ['Beer-Lambert Law', 'A = εbc', String.raw`A = \varepsilon b c`, 'A = absorbance, ε = molar absorptivity, b = path length in cm, c = concentration in mol/L.']
+            ['Beer-Lambert Law', 'A = εbc', String.raw`A = \varepsilon b c`, 'A = absorbance, ε = molar absorptivity, b = path length in cm, c = concentration in mol/L.'],
+            ['Absorbance from Transmittance', 'A = −log T', String.raw`A = -\log T`, 'Absorbance is the negative base-10 logarithm of transmittance.'],
+            ['Transmittance from Absorbance', 'T = 10^(−A)', String.raw`T = 10^{-A}`, 'Fraction of light transmitted equals ten to the negative absorbance.']
           ],
           [
             { title: 'Use Beer-Lambert Law', prompt: 'A solution has ε = 1500 L/(mol·cm), b = 1.0 cm, and A = 0.450. Find its concentration.', steps: ['Given: ε = 1500 L/(mol·cm), b = 1.0 cm, A = 0.450.', 'Formula: A = εbc.', 'Symbolic solve: c = A/(εb).', 'Substitute: c = 0.450/(1500 × 1.0).', 'Solve with units: c = 3.0 × 10⁻⁴ M.', 'Sanity check: low absorbance gives low concentration.'], answer: '3.0 × 10⁻⁴ M' },
@@ -103,7 +107,8 @@ export const unitsPart3 = [
           ],
           [
             ['Vapor Pressure of Solution', 'P_soln = X_solvent P°_solvent', String.raw`P_{\text{soln}} = X_{\text{solvent}} P^\circ_{\text{solvent}}`, 'Mole fraction of solvent times pure solvent vapor pressure.'],
-            ['Vapor Pressure Lowering', 'ΔP = X_solute P°_solvent', String.raw`\Delta P = X_{\text{solute}} P^\circ_{\text{solvent}}`, 'Mole fraction of solute times pure solvent vapor pressure.']
+            ['Vapor Pressure Lowering', 'ΔP = X_solute P°_solvent', String.raw`\Delta P = X_{\text{solute}} P^\circ_{\text{solvent}}`, 'Mole fraction of solute times pure solvent vapor pressure.'],
+            ['Raoult’s Law (Binary Mixture)', 'P_total = X_A P°_A + X_B P°_B', String.raw`P_{\text{total}} = X_A P^\circ_A + X_B P^\circ_B`, 'Total vapor pressure of an ideal binary mixture of volatile liquids.']
           ],
           [
             { title: 'Find Vapor Pressure Lowering', prompt: 'A solution has X_solute = 0.200 and P°_solvent = 23.8 mmHg. Find ΔP.', steps: ['Given: X_solute = 0.200, P° = 23.8 mmHg.', 'Formula: ΔP = X_solute P°_solvent.', 'Symbolic solve: substitute directly.', 'Substitute: 0.200 × 23.8.', 'Solve with units: ΔP = 4.76 mmHg.', 'Sanity check: the lowering is a fraction of the pure vapor pressure.'], answer: '4.76 mmHg' },
@@ -180,7 +185,10 @@ export const unitsPart3 = [
           [
             ['Heat from Temperature Change', 'q = mcΔT', String.raw`q = m c \Delta T`, 'Mass times specific heat times temperature change.'],
             ['Calorimeter Heat', 'q_cal = C_cal ΔT', String.raw`q_{\text{cal}} = C_{\text{cal}} \Delta T`, 'Calorimeter constant times temperature change.'],
-            ['Heat Balance', 'q_sys + q_surr = 0', String.raw`q_{\text{sys}} + q_{\text{surr}} = 0`, 'Heat lost by the system equals heat gained by the surroundings.']
+            ['Heat Balance', 'q_sys + q_surr = 0', String.raw`q_{\text{sys}} + q_{\text{surr}} = 0`, 'Heat lost by the system equals heat gained by the surroundings.'],
+            ['Heat of Fusion', 'q = m H_f', String.raw`q = m H_f`, 'Heat absorbed or released during a solid-liquid phase change.'],
+            ['Heat of Vaporization', 'q = m H_v', String.raw`q = m H_v`, 'Heat absorbed or released during a liquid-gas phase change.'],
+            ['Thermal Equilibrium Temperature', 'm₁c₁(T_f − T₁) + m₂c₂(T_f − T₂) = 0', String.raw`m_1 c_1 (T_f - T_1) + m_2 c_2 (T_f - T_2) = 0`, 'Heat lost by one sample equals heat gained by the other; solve for final temperature T_f.']
           ],
           [
             { title: 'Find Heat of Reaction', prompt: 'A 50.0 g water sample (c = 4.18 J/g°C) warms from 25.0 °C to 32.0 °C. Find q for the water.', steps: ['Given: m = 50.0 g, c = 4.18 J/g°C, ΔT = 7.0 °C.', 'Formula: q = mcΔT.', 'Symbolic solve: substitute directly.', 'Substitute: q = 50.0 × 4.18 × 7.0.', 'Solve with units: q = 1463 J ≈ 1.46 kJ.', 'Sanity check: a small temperature rise in 50 g water needs about 1.5 kJ.'], answer: '1.46 kJ' },
@@ -214,7 +222,8 @@ export const unitsPart3 = [
           ],
           [
             ['Standard Enthalpy of Reaction', 'ΔH°_rxn = Σn ΔH°_f(products) − Σm ΔH°_f(reactants)', String.raw`\Delta H^\circ_{\text{rxn}} = \sum n\,\Delta H^\circ_{f,\text{products}} - \sum m\,\Delta H^\circ_{f,\text{reactants}}`, 'Products minus reactants using formation enthalpies.'],
-            ['Bond Enthalpy Estimate', 'ΔH_rxn ≈ ΣD_broken − ΣD_formed', String.raw`\Delta H_{\text{rxn}} \approx \sum D_{\text{broken}} - \sum D_{\text{formed}}`, 'Bonds broken minus bonds formed.']
+            ['Bond Enthalpy Estimate', 'ΔH_rxn ≈ ΣD_broken − ΣD_formed', String.raw`\Delta H_{\text{rxn}} \approx \sum D_{\text{broken}} - \sum D_{\text{formed}}`, 'Bonds broken minus bonds formed.'],
+            ['Hess’s Law Sum', 'ΔH_net = Σ ΔH_i', String.raw`\Delta H_{\text{net}} = \sum \Delta H_i`, 'Add the enthalpy changes of steps that sum to the overall reaction.']
           ],
           [
             { title: 'Compute ΔH°_rxn from Formation Data', prompt: 'Given ΔH°_f(H₂O) = −286 kJ/mol and ΔH°_f(H₂) = ΔH°_f(O₂) = 0, find ΔH° for 2H₂ + O₂ → 2H₂O.', steps: ['Given: ΔH°_f(H₂O) = −286 kJ/mol; elements have ΔH°_f = 0.', 'Formula: ΔH°_rxn = ΣnΔH°_f(products) − ΣmΔH°_f(reactants).', 'Symbolic solve: ΔH°_rxn = 2(−286) − 0.', 'Substitute: −572 kJ.', 'Solve with units: ΔH°_rxn = −572 kJ.', 'Sanity check: combustion of hydrogen is strongly exothermic.'], answer: '−572 kJ' },
@@ -285,7 +294,8 @@ export const unitsPart3 = [
             ['Gibbs Free Energy', 'ΔG° = ΔH° − TΔS°', String.raw`\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ`, 'Standard free energy from enthalpy and entropy.'],
             ['ΔG° and K', 'ΔG° = −RT ln K', String.raw`\Delta G^\circ = -RT\ln K`, 'R = 8.314 J/(mol·K); match ΔG° in joules.'],
             ['Reaction Quotient Form', 'ΔG = ΔG° + RT ln Q', String.raw`\Delta G = \Delta G^\circ + RT\ln Q`, 'Free energy under nonstandard conditions.'],
-            ['Standard Free Energy of Reaction', 'ΔG°_rxn = Σn ΔG°_f(products) − Σm ΔG°_f(reactants)', String.raw`\Delta G^\circ_{\text{rxn}} = \sum n\,\Delta G^\circ_f(\text{products}) - \sum m\,\Delta G^\circ_f(\text{reactants})`, 'n, m = stoichiometric coefficients; ΔG°_f = standard free energy of formation.']
+            ['Standard Free Energy of Reaction', 'ΔG°_rxn = Σn ΔG°_f(products) − Σm ΔG°_f(reactants)', String.raw`\Delta G^\circ_{\text{rxn}} = \sum n\,\Delta G^\circ_f(\text{products}) - \sum m\,\Delta G^\circ_f(\text{reactants})`, 'n, m = stoichiometric coefficients; ΔG°_f = standard free energy of formation.'],
+            ['Crossover Temperature', 'T_crossover = ΔH ÷ ΔS', String.raw`T_{\text{crossover}} = \dfrac{\Delta H}{\Delta S}`, 'Temperature where ΔG = 0; use consistent energy units.']
           ],
           [
             { title: 'Compute ΔG and Spontaneity', prompt: 'A reaction has ΔH = −50 kJ and ΔS = −100 J/K at 300 K. Find ΔG.', steps: ['Given: ΔH = −50 kJ, ΔS = −100 J/K = −0.100 kJ/K, T = 300 K.', 'Formula: ΔG = ΔH − TΔS.', 'Symbolic solve: substitute directly.', 'Substitute: ΔG = −50 − 300(−0.100).', 'Solve with units: ΔG = −50 + 30 = −20 kJ.', 'Sanity check: negative ΔG means spontaneous at 300 K.'], answer: '−20 kJ (spontaneous)' },
@@ -326,7 +336,8 @@ export const unitsPart3 = [
           ],
           [
             ['Rate Law', 'Rate = k[A]^m[B]^n', String.raw`\text{Rate} = k[A]^m[B]^n`, 'm and n are reaction orders determined experimentally.'],
-            ['Rate Ratio', 'Rate₂/Rate₁ = ([A]₂/[A]₁)^m ([B]₂/[B]₁)^n', String.raw`\dfrac{\text{Rate}_2}{\text{Rate}_1} = \left(\dfrac{[A]_2}{[A]_1}\right)^m \left(\dfrac{[B]_2}{[B]_1}\right)^n`, 'Compare two trials to find orders.']
+            ['Rate Ratio', 'Rate₂/Rate₁ = ([A]₂/[A]₁)^m ([B]₂/[B]₁)^n', String.raw`\dfrac{\text{Rate}_2}{\text{Rate}_1} = \left(\dfrac{[A]_2}{[A]_1}\right)^m \left(\dfrac{[B]_2}{[B]_1}\right)^n`, 'Compare two trials to find orders.'],
+            ['Rate Constant Units', 'units of k = M^(1 − n) s⁻¹', String.raw`\text{units of } k = M^{1-n}\,s^{-1}`, 'n = overall reaction order; units keep rate in M/s.']
           ],
           [
             { title: 'Determine Reaction Order', prompt: 'When [A] doubles and rate quadruples, what is the order with respect to A?', steps: ['Given: [A] doubles, rate quadruples.', 'Formula: rate ratio = (concentration ratio)^m.', 'Symbolic solve: 4 = 2^m.', 'Substitute: m = 2.', 'Solve with units: second order in A.', 'Sanity check: quadrupling is 2².'], answer: 'Second order in A' },
@@ -432,7 +443,8 @@ export const unitsPart3 = [
           ],
           [
             ['Arrhenius Equation', 'k = A e^(−E_a/RT)', String.raw`k = A e^{-E_a / (RT)}`, 'k = rate constant, A = frequency factor, E_a = activation energy, R = 8.314 J/(mol·K).'],
-            ['Two-Point Arrhenius', 'ln(k₂/k₁) = −(E_a/R)(1/T₂ − 1/T₁)', String.raw`\ln\!\left(\dfrac{k_2}{k_1}\right) = -\dfrac{E_a}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)`, 'Find E_a from two (k, T) pairs.']
+            ['Two-Point Arrhenius', 'ln(k₂/k₁) = −(E_a/R)(1/T₂ − 1/T₁)', String.raw`\ln\!\left(\dfrac{k_2}{k_1}\right) = -\dfrac{E_a}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)`, 'Find E_a from two (k, T) pairs.'],
+            ['Arrhenius Plot Slope', 'slope(ln k vs 1/T) = −E_a ÷ R', String.raw`\text{slope} = -\dfrac{E_a}{R}`, 'Slope of ln k versus 1/T gives activation energy.']
           ],
           [
             { title: 'Find E_a from Two Rate Constants', prompt: 'k₁ = 0.10 s⁻¹ at 300 K and k₂ = 0.40 s⁻¹ at 320 K. Find E_a.', steps: ['Given: k₁, T₁, k₂, T₂.', 'Formula: ln(k₂/k₁) = −(E_a/R)(1/T₂ − 1/T₁).', 'Symbolic solve: E_a = −R ln(k₂/k₁)/(1/T₂ − 1/T₁).', 'Substitute: E_a = −8.314 × ln(4)/(1/320 − 1/300).', 'Solve with units: E_a ≈ 5.5 × 10⁴ J/mol = 55 kJ/mol.', 'Sanity check: a modest temperature rise gives a large rate increase, so E_a is moderate.'], answer: '≈ 55 kJ/mol' },

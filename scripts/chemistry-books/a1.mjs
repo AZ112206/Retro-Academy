@@ -68,7 +68,12 @@ export const unitsPart1 = [
           [
             ['Density', 'D = m/V', String.raw`D = \dfrac{m}{V}`, 'Mass divided by volume.'],
             ['Celsius to Kelvin', 'K = °C + 273.15', String.raw`K = ^\circ\text{C} + 273.15`, 'Add 273.15 to a Celsius temperature.'],
-            ['Fahrenheit to Celsius', '°C = (5/9)(°F − 32)', String.raw`^\circ\text{C} = \dfrac{5}{9}(^\circ\text{F} - 32)`, 'Subtract 32, then multiply by 5/9.']
+            ['Fahrenheit to Celsius', '°C = (5/9)(°F − 32)', String.raw`^\circ\text{C} = \dfrac{5}{9}(^\circ\text{F} - 32)`, 'Subtract 32, then multiply by 5/9.'],
+            ['Mass from Density', 'm = D × V', String.raw`m = D \times V`, 'Mass equals density times volume.'],
+            ['Volume from Density', 'V = m ÷ D', String.raw`V = \dfrac{m}{D}`, 'Volume equals mass divided by density.'],
+            ['Celsius to Fahrenheit', '°F = (9/5)°C + 32', String.raw`^\circ\text{F} = \dfrac{9}{5}(^\circ\text{C}) + 32`, 'Multiply Celsius by 9/5, then add 32.'],
+            ['Uncertainty Range', 'Δx = (x_max − x_min) ÷ 2', String.raw`\Delta x = \dfrac{x_{\max} - x_{\min}}{2}`, 'Half the range of repeated measurements estimates the uncertainty.'],
+            ['Percent Uncertainty', '% uncertainty = (Δx ÷ x) × 100%', String.raw`\%\text{ uncertainty} = \dfrac{\Delta x}{x} \times 100\%`, 'Uncertainty divided by the measured value, times 100%.']
           ],
           [
             { title: 'Convert a Density to kg/m³', prompt: 'A metal has a density of 2.70 g/cm³. Convert it to kg/m³.', steps: ['Given: 2.70 g/cm³.', 'Formula: use 1 kg = 1000 g and 1 m³ = 10⁶ cm³.', 'Symbolic solve: D = 2.70 g/cm³ × (1 kg/1000 g) × (10⁶ cm³/1 m³).', 'Substitute: 2.70 × 10⁶/1000 = 2700.', 'Solve with units: 2700 kg/m³.', 'Sanity check: 1 g/cm³ = 1000 kg/m³, so 2.70 g/cm³ is 2700 kg/m³.'], answer: '2700 kg/m³' },
@@ -180,7 +185,9 @@ export const unitsPart1 = [
             ['Speed of Light', 'c = λf', String.raw`c = \lambda f`, 'Speed of light equals wavelength times frequency.'],
             ['Photon Energy', 'E = hf = hc/λ', String.raw`E = h f = \dfrac{h c}{\lambda}`, 'Energy of a photon from its frequency or wavelength.'],
             ['Hydrogen Transition Energy', 'ΔE = −2.18 × 10⁻¹⁸ J(1/n_f² − 1/n_i²)', String.raw`\Delta E = -2.18 \times 10^{-18}\text{ J}\left(\dfrac{1}{n_f^2} - \dfrac{1}{n_i^2}\right)`, 'Energy change for an electron moving between levels n_i and n_f.'],
-            ['Photoelectric Effect', 'KE_max = hf − φ', String.raw`KE_{\max} = h f - \phi`, 'Maximum kinetic energy of an ejected electron.']
+            ['Photoelectric Effect', 'KE_max = hf − φ', String.raw`KE_{\max} = h f - \phi`, 'Maximum kinetic energy of an ejected electron.'],
+            ['Molar Photon Energy', 'E_mol = E_photon × N_A', String.raw`E_{\text{mol}} = E_{\text{photon}} \times N_A`, 'Energy per mole of photons equals photon energy times Avogadro’s number.'],
+            ['Wavelength from Frequency', 'λ = c ÷ f', String.raw`\lambda = \dfrac{c}{f}`, 'Wavelength equals the speed of light divided by frequency.']
           ],
           [
             { title: 'Find the Energy of a Photon', prompt: 'A photon has a wavelength of 500 nm. Find its energy in joules.', steps: ['Given: λ = 500 nm = 5.00 × 10⁻⁷ m; h = 6.626 × 10⁻³⁴ J·s; c = 3.00 × 10⁸ m/s.', 'Formula: E = hc/λ.', 'Symbolic solve: substitute directly.', 'Substitute: E = (6.626 × 10⁻³⁴)(3.00 × 10⁸)/(5.00 × 10⁻⁷).', 'Solve with units: E = 3.98 × 10⁻¹⁹ J.', 'Sanity check: visible photons have energies around 10⁻¹⁹ J.'], answer: '3.98 × 10⁻¹⁹ J' },
@@ -429,7 +436,10 @@ export const unitsPart1 = [
             ['VSEPR theory', 'A model that predicts molecular shape by minimizing electron-pair repulsion around a central atom.'],
             ['Electron-pair repulsion', 'The repulsion between electron domains that pushes them as far apart as possible.']
           ],
-          [],
+          [
+            ['Steric Number', 'SN = bonded atoms + lone pairs', String.raw`SN = \text{bonded atoms} + \text{lone pairs}`, 'Number of electron domains around a central atom.'],
+            ['Bond Order (Molecular Orbital)', 'Bond Order = (bonding e⁻ − antibonding e⁻) ÷ 2', String.raw`\text{Bond Order} = \dfrac{\text{bonding } e^- - \text{antibonding } e^-}{2}`, 'Net bonding electrons divided by two.']
+          ],
           [
             { title: 'Predict Geometry for SF₄', prompt: 'Predict the molecular geometry of SF₄.', steps: ['Given: S has 4 bonded F atoms and 1 lone pair.', 'Formula: steric number = bonds + lone pairs.', 'Symbolic solve: SN = 4 + 1 = 5, which gives trigonal bipyramidal electron geometry.', 'Substitute: one lone pair occupies an equatorial position.', 'Solve with units: the molecular shape is seesaw.', 'Sanity check: SN = 5 with one lone pair is seesaw.'], answer: 'Seesaw' },
             { title: 'Count Sigma and Pi Bonds in C₂H₄', prompt: 'How many sigma and pi bonds are in C₂H₄?', steps: ['Given: C₂H₄ has one C=C double bond and four C–H single bonds.', 'Formula: single bond = 1σ; double bond = 1σ + 1π.', 'Symbolic solve: C=C gives 1σ + 1π; four C–H give 4σ.', 'Substitute: total σ = 1 + 4 = 5; total π = 1.', 'Solve with units: 5σ and 1π.', 'Sanity check: each carbon is sp² hybridized with one unhybridized p orbital for the π bond.'], answer: '5σ and 1π' }

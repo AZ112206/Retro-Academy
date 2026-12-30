@@ -235,6 +235,41 @@
                   "equation": "°C = (5/9)(°F − 32)",
                   "latex": "^\\circ\\text{C} = \\dfrac{5}{9}(^\\circ\\text{F} - 32)",
                   "variables": "Subtract 32, then multiply by 5/9."
+                },
+                {
+                  "id": "form-chem-1-2-mass-from-density",
+                  "name": "Mass from Density",
+                  "equation": "m = D × V",
+                  "latex": "m = D \\times V",
+                  "variables": "Mass equals density times volume."
+                },
+                {
+                  "id": "form-chem-1-2-volume-from-density",
+                  "name": "Volume from Density",
+                  "equation": "V = m ÷ D",
+                  "latex": "V = \\dfrac{m}{D}",
+                  "variables": "Volume equals mass divided by density."
+                },
+                {
+                  "id": "form-chem-1-2-celsius-to-fahrenheit",
+                  "name": "Celsius to Fahrenheit",
+                  "equation": "°F = (9/5)°C + 32",
+                  "latex": "^\\circ\\text{F} = \\dfrac{9}{5}(^\\circ\\text{C}) + 32",
+                  "variables": "Multiply Celsius by 9/5, then add 32."
+                },
+                {
+                  "id": "form-chem-1-2-uncertainty-range",
+                  "name": "Uncertainty Range",
+                  "equation": "Δx = (x_max − x_min) ÷ 2",
+                  "latex": "\\Delta x = \\dfrac{x_{\\max} - x_{\\min}}{2}",
+                  "variables": "Half the range of repeated measurements estimates the uncertainty."
+                },
+                {
+                  "id": "form-chem-1-2-percent-uncertainty",
+                  "name": "Percent Uncertainty",
+                  "equation": "% uncertainty = (Δx ÷ x) × 100%",
+                  "latex": "\\%\\text{ uncertainty} = \\dfrac{\\Delta x}{x} \\times 100\\%",
+                  "variables": "Uncertainty divided by the measured value, times 100%."
                 }
               ],
               "workedExamples": [
@@ -703,6 +738,20 @@
                   "equation": "KE_max = hf − φ",
                   "latex": "KE_{\\max} = h f - \\phi",
                   "variables": "Maximum kinetic energy of an ejected electron."
+                },
+                {
+                  "id": "form-chem-3-1-molar-photon-energy",
+                  "name": "Molar Photon Energy",
+                  "equation": "E_mol = E_photon × N_A",
+                  "latex": "E_{\\text{mol}} = E_{\\text{photon}} \\times N_A",
+                  "variables": "Energy per mole of photons equals photon energy times Avogadro’s number."
+                },
+                {
+                  "id": "form-chem-3-1-wavelength-from-frequency",
+                  "name": "Wavelength from Frequency",
+                  "equation": "λ = c ÷ f",
+                  "latex": "\\lambda = \\dfrac{c}{f}",
+                  "variables": "Wavelength equals the speed of light divided by frequency."
                 }
               ],
               "workedExamples": [
@@ -1774,7 +1823,22 @@
               "figureIds": [
                 "chem-adv-hybridization"
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "id": "form-chem-6-2-steric-number",
+                  "name": "Steric Number",
+                  "equation": "SN = bonded atoms + lone pairs",
+                  "latex": "SN = \\text{bonded atoms} + \\text{lone pairs}",
+                  "variables": "Number of electron domains around a central atom."
+                },
+                {
+                  "id": "form-chem-6-2-bond-order-molecular-orbit",
+                  "name": "Bond Order (Molecular Orbital)",
+                  "equation": "Bond Order = (bonding e⁻ − antibonding e⁻) ÷ 2",
+                  "latex": "\\text{Bond Order} = \\dfrac{\\text{bonding } e^- - \\text{antibonding } e^-}{2}",
+                  "variables": "Net bonding electrons divided by two."
+                }
+              ],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-6-2-1",
@@ -2370,7 +2434,15 @@
               "figureIds": [
                 "chem-adv-solid-types"
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "id": "form-chem-8-2-unit-cell-density",
+                  "name": "Unit Cell Density",
+                  "equation": "ρ = (Z × M) ÷ (N_A × a³)",
+                  "latex": "\\rho = \\dfrac{Z \\times M}{N_A \\times a^3}",
+                  "variables": "Z = atoms per unit cell; M = molar mass; a = edge length; N_A = Avogadro’s number."
+                }
+              ],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-8-2-1",
@@ -2702,7 +2774,15 @@
               "figureIds": [
                 "chem-adv-half-rxn"
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "id": "form-chem-9-2-electron-balance-redox",
+                  "name": "Electron Balance (Redox)",
+                  "equation": "mol e⁻ lost = mol e⁻ gained",
+                  "latex": "\\text{mol } e^-\\text{ lost} = \\text{mol } e^-\\text{ gained}",
+                  "variables": "Total electrons lost in oxidation must equal total electrons gained in reduction."
+                }
+              ],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-9-2-1",
@@ -2868,6 +2948,13 @@
                   "equation": "C_xH_y + (x + y/4) O₂ → x CO₂ + (y/2) H₂O",
                   "latex": "\\text{C}_x\\text{H}_y + \\left(x + \\dfrac{y}{4}\\right)\\text{O}_2 \\rightarrow x\\,\\text{CO}_2 + \\dfrac{y}{2}\\,\\text{H}_2\\text{O}",
                   "variables": "C_xH_y = hydrocarbon; x, y = numbers of C and H atoms."
+                },
+                {
+                  "id": "form-chem-10-1-mass-from-moles",
+                  "name": "Mass from Moles",
+                  "equation": "m = n × M",
+                  "latex": "m = n \\times M",
+                  "variables": "Mass equals moles times molar mass."
                 }
               ],
               "workedExamples": [
@@ -3012,6 +3099,20 @@
                   "equation": "% Yield = Actual/Theoretical × 100%",
                   "latex": "\\%\\text{ Yield} = \\dfrac{\\text{Actual}}{\\text{Theoretical}} \\times 100\\%",
                   "variables": "Compare measured product with the predicted maximum."
+                },
+                {
+                  "id": "form-chem-10-2-percent-by-mass",
+                  "name": "Percent by Mass",
+                  "equation": "% by Mass = (m_solute ÷ m_solution) × 100%",
+                  "latex": "\\%\\text{ by mass} = \\dfrac{m_{\\text{solute}}}{m_{\\text{solution}}} \\times 100\\%",
+                  "variables": "Mass of solute divided by total mass of solution, times 100%."
+                },
+                {
+                  "id": "form-chem-10-2-parts-per-million",
+                  "name": "Parts per Million",
+                  "equation": "ppm = (m_solute ÷ m_solution) × 10⁶",
+                  "latex": "\\text{ppm} = \\dfrac{m_{\\text{solute}}}{m_{\\text{solution}}} \\times 10^6",
+                  "variables": "Mass of solute divided by total mass of solution, times one million."
                 }
               ],
               "workedExamples": [
@@ -3183,6 +3284,41 @@
                   "equation": "M = mRT/PV",
                   "latex": "M = \\dfrac{mRT}{PV}",
                   "variables": "Molar mass from mass, pressure, volume, and temperature."
+                },
+                {
+                  "id": "form-chem-11-1-boyle-s-law",
+                  "name": "Boyle’s Law",
+                  "equation": "P₁ V₁ = P₂ V₂",
+                  "latex": "P_1 V_1 = P_2 V_2",
+                  "variables": "At constant temperature and moles, pressure and volume are inversely related."
+                },
+                {
+                  "id": "form-chem-11-1-charles-s-law",
+                  "name": "Charles’s Law",
+                  "equation": "V₁/T₁ = V₂/T₂",
+                  "latex": "\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}",
+                  "variables": "At constant pressure and moles, volume is directly proportional to Kelvin temperature."
+                },
+                {
+                  "id": "form-chem-11-1-gay-lussac-s-law",
+                  "name": "Gay-Lussac’s Law",
+                  "equation": "P₁/T₁ = P₂/T₂",
+                  "latex": "\\dfrac{P_1}{T_1} = \\dfrac{P_2}{T_2}",
+                  "variables": "At constant volume and moles, pressure is directly proportional to Kelvin temperature."
+                },
+                {
+                  "id": "form-chem-11-1-avogadro-s-law",
+                  "name": "Avogadro’s Law",
+                  "equation": "V₁/n₁ = V₂/n₂",
+                  "latex": "\\dfrac{V_1}{n_1} = \\dfrac{V_2}{n_2}",
+                  "variables": "At constant temperature and pressure, volume is directly proportional to moles."
+                },
+                {
+                  "id": "form-chem-11-1-molar-volume-at-stp",
+                  "name": "Molar Volume at STP",
+                  "equation": "V_STP = n × 22.4 L/mol",
+                  "latex": "V_{\\text{STP}} = n \\times 22.4\\,\\text{L/mol}",
+                  "variables": "One mole of ideal gas occupies 22.4 L at STP."
                 }
               ],
               "workedExamples": [
@@ -3328,6 +3464,13 @@
                   "equation": "X_i = n_i/n_total",
                   "latex": "X_i = \\dfrac{n_i}{n_{\\text{total}}}",
                   "variables": "Moles of component i divided by total moles."
+                },
+                {
+                  "id": "form-chem-11-2-dry-gas-pressure-over-wate",
+                  "name": "Dry Gas Pressure (Over Water)",
+                  "equation": "P_gas = P_atm − P_H₂O",
+                  "latex": "P_{\\text{gas}} = P_{\\text{atm}} - P_{\\text{H}_2\\text{O}}",
+                  "variables": "Subtract water vapor pressure from total atmospheric pressure."
                 }
               ],
               "workedExamples": [
@@ -3481,6 +3624,13 @@
                   "equation": "KE = ½ m v²",
                   "latex": "KE = \\dfrac{1}{2} m v^2",
                   "variables": "m = molecular mass; v = molecular speed."
+                },
+                {
+                  "id": "form-chem-12-1-average-kinetic-energy",
+                  "name": "Average Kinetic Energy",
+                  "equation": "KE_avg = (3/2) k_B T",
+                  "latex": "KE_{\\text{avg}} = \\dfrac{3}{2} k_B T",
+                  "variables": "Average kinetic energy per molecule depends only on Kelvin temperature."
                 }
               ],
               "workedExamples": [
@@ -3814,6 +3964,20 @@
                   "equation": "M₁V₁ = M₂V₂",
                   "latex": "M_1 V_1 = M_2 V_2",
                   "variables": "Moles of solute stay constant during dilution."
+                },
+                {
+                  "id": "form-chem-13-1-moles-from-molarity",
+                  "name": "Moles from Molarity",
+                  "equation": "n = M × V",
+                  "latex": "n = M \\times V",
+                  "variables": "Moles equal molarity times solution volume in liters."
+                },
+                {
+                  "id": "form-chem-13-1-volume-from-moles-and-mola",
+                  "name": "Volume from Moles and Molarity",
+                  "equation": "V = n ÷ M",
+                  "latex": "V = \\dfrac{n}{M}",
+                  "variables": "Volume in liters equals moles divided by molarity."
                 }
               ],
               "workedExamples": [
@@ -3953,6 +4117,20 @@
                   "equation": "A = εbc",
                   "latex": "A = \\varepsilon b c",
                   "variables": "A = absorbance, ε = molar absorptivity, b = path length in cm, c = concentration in mol/L."
+                },
+                {
+                  "id": "form-chem-13-2-absorbance-from-transmitta",
+                  "name": "Absorbance from Transmittance",
+                  "equation": "A = −log T",
+                  "latex": "A = -\\log T",
+                  "variables": "Absorbance is the negative base-10 logarithm of transmittance."
+                },
+                {
+                  "id": "form-chem-13-2-transmittance-from-absorba",
+                  "name": "Transmittance from Absorbance",
+                  "equation": "T = 10^(−A)",
+                  "latex": "T = 10^{-A}",
+                  "variables": "Fraction of light transmitted equals ten to the negative absorbance."
                 }
               ],
               "workedExamples": [
@@ -4109,6 +4287,13 @@
                   "equation": "ΔP = X_solute P°_solvent",
                   "latex": "\\Delta P = X_{\\text{solute}} P^\\circ_{\\text{solvent}}",
                   "variables": "Mole fraction of solute times pure solvent vapor pressure."
+                },
+                {
+                  "id": "form-chem-14-1-raoult-s-law-binary-mixtur",
+                  "name": "Raoult’s Law (Binary Mixture)",
+                  "equation": "P_total = X_A P°_A + X_B P°_B",
+                  "latex": "P_{\\text{total}} = X_A P^\\circ_A + X_B P^\\circ_B",
+                  "variables": "Total vapor pressure of an ideal binary mixture of volatile liquids."
                 }
               ],
               "workedExamples": [
@@ -4439,6 +4624,27 @@
                   "equation": "q_sys + q_surr = 0",
                   "latex": "q_{\\text{sys}} + q_{\\text{surr}} = 0",
                   "variables": "Heat lost by the system equals heat gained by the surroundings."
+                },
+                {
+                  "id": "form-chem-15-1-heat-of-fusion",
+                  "name": "Heat of Fusion",
+                  "equation": "q = m H_f",
+                  "latex": "q = m H_f",
+                  "variables": "Heat absorbed or released during a solid-liquid phase change."
+                },
+                {
+                  "id": "form-chem-15-1-heat-of-vaporization",
+                  "name": "Heat of Vaporization",
+                  "equation": "q = m H_v",
+                  "latex": "q = m H_v",
+                  "variables": "Heat absorbed or released during a liquid-gas phase change."
+                },
+                {
+                  "id": "form-chem-15-1-thermal-equilibrium-temper",
+                  "name": "Thermal Equilibrium Temperature",
+                  "equation": "m₁c₁(T_f − T₁) + m₂c₂(T_f − T₂) = 0",
+                  "latex": "m_1 c_1 (T_f - T_1) + m_2 c_2 (T_f - T_2) = 0",
+                  "variables": "Heat lost by one sample equals heat gained by the other; solve for final temperature T_f."
                 }
               ],
               "workedExamples": [
@@ -4591,6 +4797,13 @@
                   "equation": "ΔH_rxn ≈ ΣD_broken − ΣD_formed",
                   "latex": "\\Delta H_{\\text{rxn}} \\approx \\sum D_{\\text{broken}} - \\sum D_{\\text{formed}}",
                   "variables": "Bonds broken minus bonds formed."
+                },
+                {
+                  "id": "form-chem-15-2-hess-s-law-sum",
+                  "name": "Hess’s Law Sum",
+                  "equation": "ΔH_net = Σ ΔH_i",
+                  "latex": "\\Delta H_{\\text{net}} = \\sum \\Delta H_i",
+                  "variables": "Add the enthalpy changes of steps that sum to the overall reaction."
                 }
               ],
               "workedExamples": [
@@ -4910,6 +5123,13 @@
                   "equation": "ΔG°_rxn = Σn ΔG°_f(products) − Σm ΔG°_f(reactants)",
                   "latex": "\\Delta G^\\circ_{\\text{rxn}} = \\sum n\\,\\Delta G^\\circ_f(\\text{products}) - \\sum m\\,\\Delta G^\\circ_f(\\text{reactants})",
                   "variables": "n, m = stoichiometric coefficients; ΔG°_f = standard free energy of formation."
+                },
+                {
+                  "id": "form-chem-16-2-crossover-temperature",
+                  "name": "Crossover Temperature",
+                  "equation": "T_crossover = ΔH ÷ ΔS",
+                  "latex": "T_{\\text{crossover}} = \\dfrac{\\Delta H}{\\Delta S}",
+                  "variables": "Temperature where ΔG = 0; use consistent energy units."
                 }
               ],
               "workedExamples": [
@@ -5074,6 +5294,13 @@
                   "equation": "Rate₂/Rate₁ = ([A]₂/[A]₁)^m ([B]₂/[B]₁)^n",
                   "latex": "\\dfrac{\\text{Rate}_2}{\\text{Rate}_1} = \\left(\\dfrac{[A]_2}{[A]_1}\\right)^m \\left(\\dfrac{[B]_2}{[B]_1}\\right)^n",
                   "variables": "Compare two trials to find orders."
+                },
+                {
+                  "id": "form-chem-17-1-rate-constant-units",
+                  "name": "Rate Constant Units",
+                  "equation": "units of k = M^(1 − n) s⁻¹",
+                  "latex": "\\text{units of } k = M^{1-n}\\,s^{-1}",
+                  "variables": "n = overall reaction order; units keep rate in M/s."
                 }
               ],
               "workedExamples": [
@@ -5555,6 +5782,13 @@
                   "equation": "ln(k₂/k₁) = −(E_a/R)(1/T₂ − 1/T₁)",
                   "latex": "\\ln\\!\\left(\\dfrac{k_2}{k_1}\\right) = -\\dfrac{E_a}{R}\\left(\\dfrac{1}{T_2} - \\dfrac{1}{T_1}\\right)",
                   "variables": "Find E_a from two (k, T) pairs."
+                },
+                {
+                  "id": "form-chem-18-2-arrhenius-plot-slope",
+                  "name": "Arrhenius Plot Slope",
+                  "equation": "slope(ln k vs 1/T) = −E_a ÷ R",
+                  "latex": "\\text{slope} = -\\dfrac{E_a}{R}",
+                  "variables": "Slope of ln k versus 1/T gives activation energy."
                 }
               ],
               "workedExamples": [
@@ -5722,6 +5956,20 @@
                   "equation": "K_net = K_1 × K_2",
                   "latex": "K_{\\text{net}} = K_1 \\times K_2",
                   "variables": "Adding reactions multiplies their K values."
+                },
+                {
+                  "id": "form-chem-19-1-equilibrium-constant-k-c",
+                  "name": "Equilibrium Constant K_c",
+                  "equation": "K_c = [C]^c[D]^d ÷ ([A]^a[B]^b)",
+                  "latex": "K_c = \\dfrac{[C]^c[D]^d}{[A]^a[B]^b}",
+                  "variables": "Ratio of equilibrium product concentrations to reactant concentrations, each raised to its coefficient."
+                },
+                {
+                  "id": "form-chem-19-1-equilibrium-constant-k-p",
+                  "name": "Equilibrium Constant K_p",
+                  "equation": "K_p = (P_C)^c(P_D)^d ÷ ((P_A)^a(P_B)^b)",
+                  "latex": "K_p = \\dfrac{(P_C)^c(P_D)^d}{(P_A)^a(P_B)^b}",
+                  "variables": "Ratio of equilibrium product partial pressures to reactant partial pressures, each raised to its coefficient."
                 }
               ],
               "workedExamples": [
@@ -6012,6 +6260,13 @@
                   "equation": "K_sp = [A⁺]^a[B⁻]^b",
                   "latex": "K_{sp} = [A^+]^{a}[B^-]^{b}",
                   "variables": "Ion concentrations raised to their stoichiometric coefficients."
+                },
+                {
+                  "id": "form-chem-20-1-ion-product-q-sp",
+                  "name": "Ion Product Q_sp",
+                  "equation": "Q_sp = [A⁺]^a[B⁻]^b",
+                  "latex": "Q_{sp} = [A^+]^{a}[B^-]^{b}",
+                  "variables": "Same form as K_sp but uses current ion concentrations to predict precipitation."
                 }
               ],
               "workedExamples": [
@@ -6337,6 +6592,34 @@
                   "equation": "pK_b = −log K_b",
                   "latex": "\\text{p}K_b = -\\log K_b",
                   "variables": "K_b = base ionization constant."
+                },
+                {
+                  "id": "form-chem-21-1-ph-definition",
+                  "name": "pH Definition",
+                  "equation": "pH = −log[H⁺]",
+                  "latex": "\\text{pH} = -\\log[\\text{H}^+]",
+                  "variables": "Negative base-10 logarithm of hydrogen ion molarity."
+                },
+                {
+                  "id": "form-chem-21-1-poh-definition",
+                  "name": "pOH Definition",
+                  "equation": "pOH = −log[OH⁻]",
+                  "latex": "\\text{pOH} = -\\log[\\text{OH}^-]",
+                  "variables": "Negative base-10 logarithm of hydroxide ion molarity."
+                },
+                {
+                  "id": "form-chem-21-1-hydrogen-ion-from-ph",
+                  "name": "Hydrogen Ion from pH",
+                  "equation": "[H⁺] = 10^(−pH)",
+                  "latex": "[\\text{H}^+] = 10^{-\\text{pH}}",
+                  "variables": "Hydrogen ion molarity from pH."
+                },
+                {
+                  "id": "form-chem-21-1-hydroxide-ion-from-poh",
+                  "name": "Hydroxide Ion from pOH",
+                  "equation": "[OH⁻] = 10^(−pOH)",
+                  "latex": "[\\text{OH}^-] = 10^{-\\text{pOH}}",
+                  "variables": "Hydroxide ion molarity from pOH."
                 }
               ],
               "workedExamples": [
@@ -6471,7 +6754,15 @@
               "figureIds": [
                 "chem-adv-acid-strength"
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "id": "form-chem-21-2-k-b-from-k-a",
+                  "name": "K_b from K_a",
+                  "equation": "K_b = K_w ÷ K_a",
+                  "latex": "K_b = \\dfrac{K_w}{K_a}",
+                  "variables": "Find the conjugate base ionization constant from the acid ionization constant at 25 °C."
+                }
+              ],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-21-2-1",
@@ -6615,6 +6906,13 @@
                   "equation": "pH = pK_a + log([A⁻]/[HA])",
                   "latex": "\\text{pH} = \\text{p}K_a + \\log\\!\\left(\\dfrac{[\\text{A}^-]}{[\\text{HA}]}\\right)",
                   "variables": "Relates buffer pH to the ratio of conjugate base to acid."
+                },
+                {
+                  "id": "form-chem-22-1-ph-poh-relation",
+                  "name": "pH + pOH Relation",
+                  "equation": "pH + pOH = 14",
+                  "latex": "\\text{pH} + \\text{pOH} = 14",
+                  "variables": "At 25 °C in aqueous solution."
                 }
               ],
               "workedExamples": [
@@ -7116,6 +7414,20 @@
                   "equation": "n_e⁻ = I t / F",
                   "latex": "n_{e^-} = \\dfrac{I t}{F}",
                   "variables": "F = 96,485 C/mol e⁻."
+                },
+                {
+                  "id": "form-chem-23-2-moles-of-electrons-from-ch",
+                  "name": "Moles of Electrons from Charge",
+                  "equation": "n_e⁻ = q ÷ F",
+                  "latex": "n_{e^-} = \\dfrac{q}{F}",
+                  "variables": "Charge divided by the Faraday constant."
+                },
+                {
+                  "id": "form-chem-23-2-mass-deposited-by-electrol",
+                  "name": "Mass Deposited by Electrolysis",
+                  "equation": "m_deposited = (I t ÷ (n F)) × M",
+                  "latex": "m_{\\text{deposited}} = \\left(\\dfrac{I t}{n F}\\right) \\times M",
+                  "variables": "I = current; t = time; n = electrons per ion; F = Faraday constant; M = molar mass."
                 }
               ],
               "workedExamples": [
@@ -7272,6 +7584,13 @@
                   "equation": "t₁/₂ = 0.693/k",
                   "latex": "t_{1/2} = \\dfrac{0.693}{k}",
                   "variables": "Half-life for first-order decay."
+                },
+                {
+                  "id": "form-chem-24-1-amount-after-decay",
+                  "name": "Amount After Decay",
+                  "equation": "N_t = N_0 (½)^(t ÷ t₁/₂)",
+                  "latex": "N_t = N_0\\left(\\dfrac{1}{2}\\right)^{t/t_{1/2}}",
+                  "variables": "Amount remaining after t equals initial amount times one-half raised to the number of half-lives."
                 }
               ],
               "workedExamples": [

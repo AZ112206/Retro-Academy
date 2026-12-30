@@ -32,7 +32,9 @@ export const unitsPart4 = [
           [
             ['K_p from K_c', 'K_p = K_c(RT)^Δn_gas', String.raw`K_p = K_c(RT)^{\Delta n_{\text{gas}}}`, 'Converts K_c to K_p using R = 0.08206 L·atm/(mol·K).'],
             ['Reverse Reaction', 'K_rev = 1/K_fwd', String.raw`K_{\text{rev}} = \dfrac{1}{K_{\text{fwd}}}`, 'Reversing a reaction inverts K.'],
-            ['Combined Reactions', 'K_net = K_1 × K_2', String.raw`K_{\text{net}} = K_1 \times K_2`, 'Adding reactions multiplies their K values.']
+            ['Combined Reactions', 'K_net = K_1 × K_2', String.raw`K_{\text{net}} = K_1 \times K_2`, 'Adding reactions multiplies their K values.'],
+            ['Equilibrium Constant K_c', 'K_c = [C]^c[D]^d ÷ ([A]^a[B]^b)', String.raw`K_c = \dfrac{[C]^c[D]^d}{[A]^a[B]^b}`, 'Ratio of equilibrium product concentrations to reactant concentrations, each raised to its coefficient.'],
+            ['Equilibrium Constant K_p', 'K_p = (P_C)^c(P_D)^d ÷ ((P_A)^a(P_B)^b)', String.raw`K_p = \dfrac{(P_C)^c(P_D)^d}{(P_A)^a(P_B)^b}`, 'Ratio of equilibrium product partial pressures to reactant partial pressures, each raised to its coefficient.']
           ],
           [
             { title: 'Convert K_c to K_p', prompt: 'For N₂ + 3H₂ ⇌ 2NH₃ at 298 K, K_c = 6.0 × 10⁻². Find K_p.', steps: ['Given: K_c = 6.0 × 10⁻², T = 298 K, Δn = 2 − 4 = −2.', 'Formula: K_p = K_c(RT)^Δn.', 'Symbolic solve: K_p = K_c(RT)^(−2).', 'Substitute: K_p = 6.0 × 10⁻² × (0.08206 × 298)^(−2).', 'Solve with units: K_p = 6.0 × 10⁻² / (24.45)² = 1.0 × 10⁻⁴.', 'Sanity check: fewer gas moles gives a smaller K_p.'], answer: '1.0 × 10⁻⁴' },
@@ -98,7 +100,8 @@ export const unitsPart4 = [
             ['Selective precipitation', 'Separating ions by adding a reagent that precipitates one ion before another.']
           ],
           [
-            ['Solubility Product', 'K_sp = [A⁺]^a[B⁻]^b', String.raw`K_{sp} = [A^+]^{a}[B^-]^{b}`, 'Ion concentrations raised to their stoichiometric coefficients.']
+            ['Solubility Product', 'K_sp = [A⁺]^a[B⁻]^b', String.raw`K_{sp} = [A^+]^{a}[B^-]^{b}`, 'Ion concentrations raised to their stoichiometric coefficients.'],
+            ['Ion Product Q_sp', 'Q_sp = [A⁺]^a[B⁻]^b', String.raw`Q_{sp} = [A^+]^{a}[B^-]^{b}`, 'Same form as K_sp but uses current ion concentrations to predict precipitation.']
           ],
           [
             { title: 'Find K_sp from Molar Solubility', prompt: 'AgCl has molar solubility s = 1.3 × 10⁻⁵ M. Find K_sp.', steps: ['Given: s = 1.3 × 10⁻⁵ M for AgCl (1:1 salt).', 'Formula: K_sp = [Ag⁺][Cl⁻] = s².', 'Symbolic solve: K_sp = s².', 'Substitute: (1.3 × 10⁻⁵)².', 'Solve with units: K_sp = 1.7 × 10⁻¹⁰.', 'Sanity check: AgCl is sparingly soluble, so K_sp is very small.'], answer: '1.7 × 10⁻¹⁰' },
@@ -173,7 +176,11 @@ export const unitsPart4 = [
             ['pK Sum', 'pK_a + pK_b = 14', String.raw`\text{p}K_a + \text{p}K_b = 14`, 'At 25 °C.'],
             ['Percent Ionization', '% Ionization = [H⁺]_eq/[HA]_0 × 100%', String.raw`\%\text{ Ionization} = \dfrac{[\text{H}^+]_{\text{eq}}}{[\text{HA}]_0} \times 100\%`, 'Fraction of weak acid dissociated.'],
             ['pKa', 'pK_a = −log K_a', String.raw`\text{p}K_a = -\log K_a`, 'K_a = acid ionization constant.'],
-            ['pKb', 'pK_b = −log K_b', String.raw`\text{p}K_b = -\log K_b`, 'K_b = base ionization constant.']
+            ['pKb', 'pK_b = −log K_b', String.raw`\text{p}K_b = -\log K_b`, 'K_b = base ionization constant.'],
+            ['pH Definition', 'pH = −log[H⁺]', String.raw`\text{pH} = -\log[\text{H}^+]`, 'Negative base-10 logarithm of hydrogen ion molarity.'],
+            ['pOH Definition', 'pOH = −log[OH⁻]', String.raw`\text{pOH} = -\log[\text{OH}^-]`, 'Negative base-10 logarithm of hydroxide ion molarity.'],
+            ['Hydrogen Ion from pH', '[H⁺] = 10^(−pH)', String.raw`[\text{H}^+] = 10^{-\text{pH}}`, 'Hydrogen ion molarity from pH.'],
+            ['Hydroxide Ion from pOH', '[OH⁻] = 10^(−pOH)', String.raw`[\text{OH}^-] = 10^{-\text{pOH}}`, 'Hydroxide ion molarity from pOH.']
           ],
           [
             { title: 'Find pH of a Weak Acid', prompt: 'Find the pH of 0.10 M acetic acid with K_a = 1.8 × 10⁻⁵.', steps: ['Given: [HA]_0 = 0.10 M, K_a = 1.8 × 10⁻⁵.', 'Formula: K_a = x²/(0.10 − x) ≈ x²/0.10.', 'Symbolic solve: x = √(K_a × 0.10).', 'Substitute: x = √(1.8 × 10⁻⁶) = 1.34 × 10⁻³ M.', 'Solve with units: pH = −log(1.34 × 10⁻³) = 2.87.', 'Sanity check: weak acid pH is between 1 and 7.'], answer: 'pH = 2.87' },
@@ -204,7 +211,9 @@ export const unitsPart4 = [
             ['Polyprotic', 'A term for an acid that can donate more than one proton.'],
             ['Acid strength', 'The tendency of an acid to donate a proton.']
           ],
-          [],
+          [
+            ['K_b from K_a', 'K_b = K_w ÷ K_a', String.raw`K_b = \dfrac{K_w}{K_a}`, 'Find the conjugate base ionization constant from the acid ionization constant at 25 °C.']
+          ],
           [
             { title: 'Classify Salt Solutions', prompt: 'Classify NH₄Cl, NaF, and NaCl as acidic, basic, or neutral.', steps: ['Given: three salts.', 'Formula: hydrolysis of each ion.', 'Symbolic solve: NH₄Cl → acidic (NH₄⁺ hydrolyzes); NaF → basic (F⁻ hydrolyzes); NaCl → neutral.', 'Substitute: as above.', 'Solve with units: acidic, basic, neutral.', 'Sanity check: ions from strong acid/base give neutral salts.'], answer: 'NH₄Cl acidic; NaF basic; NaCl neutral' },
             { title: 'Explain Acid Strength Trend', prompt: 'Why does HClO₄ have more acid strength than HClO?', steps: ['Given: HOCl, HClO₂, HClO₃, HClO₄.', 'Formula: more oxygen atoms withdraw electron density from the O–H bond.', 'Symbolic solve: extra oxygens weaken the O–H bond.', 'Substitute: HClO₄ has the most oxygens.', 'Solve with units: HClO₄ is the strongest.', 'Sanity check: acid strength rises with oxygen count.'], answer: 'More electron-withdrawing oxygens weaken the O–H bond.' }
@@ -236,7 +245,8 @@ export const unitsPart4 = [
             ['pK_a', 'The negative logarithm of K_a.']
           ],
           [
-            ['Henderson-Hasselbalch', 'pH = pK_a + log([A⁻]/[HA])', String.raw`\text{pH} = \text{p}K_a + \log\!\left(\dfrac{[\text{A}^-]}{[\text{HA}]}\right)`, 'Relates buffer pH to the ratio of conjugate base to acid.']
+            ['Henderson-Hasselbalch', 'pH = pK_a + log([A⁻]/[HA])', String.raw`\text{pH} = \text{p}K_a + \log\!\left(\dfrac{[\text{A}^-]}{[\text{HA}]}\right)`, 'Relates buffer pH to the ratio of conjugate base to acid.'],
+            ['pH + pOH Relation', 'pH + pOH = 14', String.raw`\text{pH} + \text{pOH} = 14`, 'At 25 °C in aqueous solution.']
           ],
           [
             { title: 'Design a Buffer', prompt: 'You need a buffer at pH 4.75. Acetic acid has pK_a = 4.75. What [A⁻]/[HA] ratio is needed?', steps: ['Given: target pH = 4.75, pK_a = 4.75.', 'Formula: pH = pK_a + log([A⁻]/[HA]).', 'Symbolic solve: 4.75 = 4.75 + log(ratio); log(ratio) = 0.', 'Substitute: ratio = 10⁰ = 1.', 'Solve with units: [A⁻]/[HA] = 1.', 'Sanity check: equal amounts of acid and conjugate base give pH = pK_a.'], answer: '[A⁻]/[HA] = 1' },
@@ -351,7 +361,9 @@ export const unitsPart4 = [
           ],
           [
             ['Charge', 'q = I t', String.raw`q = I t`, 'Current times time.'],
-            ['Moles of Electrons', 'n_e⁻ = I t / F', String.raw`n_{e^-} = \dfrac{I t}{F}`, 'F = 96,485 C/mol e⁻.']
+            ['Moles of Electrons', 'n_e⁻ = I t / F', String.raw`n_{e^-} = \dfrac{I t}{F}`, 'F = 96,485 C/mol e⁻.'],
+            ['Moles of Electrons from Charge', 'n_e⁻ = q ÷ F', String.raw`n_{e^-} = \dfrac{q}{F}`, 'Charge divided by the Faraday constant.'],
+            ['Mass Deposited by Electrolysis', 'm_deposited = (I t ÷ (n F)) × M', String.raw`m_{\text{deposited}} = \left(\dfrac{I t}{n F}\right) \times M`, 'I = current; t = time; n = electrons per ion; F = Faraday constant; M = molar mass.']
           ],
           [
             { title: 'Find Charge and Moles of Electrons', prompt: 'A current of 2.0 A flows for 100 s. How many moles of electrons pass?', steps: ['Given: I = 2.0 A, t = 100 s.', 'Formula: q = I t; n = q/F.', 'Symbolic solve: q = 2.0 × 100 = 200 C; n = 200/96,485.', 'Substitute: values above.', 'Solve with units: n = 2.07 × 10⁻³ mol e⁻.', 'Sanity check: a small current for 100 s passes a small amount of charge.'], answer: '2.07 × 10⁻³ mol e⁻' },
@@ -386,7 +398,8 @@ export const unitsPart4 = [
           ],
           [
             ['First-Order Decay', 'ln(N_t/N_0) = −kt', String.raw`\ln\!\left(\dfrac{N_t}{N_0}\right) = -kt`, 'N_t and N_0 are amounts at time t and 0.'],
-            ['Half-Life', 't₁/₂ = 0.693/k', String.raw`t_{1/2} = \dfrac{0.693}{k}`, 'Half-life for first-order decay.']
+            ['Half-Life', 't₁/₂ = 0.693/k', String.raw`t_{1/2} = \dfrac{0.693}{k}`, 'Half-life for first-order decay.'],
+            ['Amount After Decay', 'N_t = N_0 (½)^(t ÷ t₁/₂)', String.raw`N_t = N_0\left(\dfrac{1}{2}\right)^{t/t_{1/2}}`, 'Amount remaining after t equals initial amount times one-half raised to the number of half-lives.']
           ],
           [
             { title: 'Balance an Alpha Decay', prompt: 'Uranium-238 undergoes alpha decay. Predict the daughter isotope.', steps: ['Given: ²³⁸₉₂U undergoes α decay.', 'Formula: alpha decay loses 4 mass units and 2 protons.', 'Symbolic solve: A = 238 − 4 = 234; Z = 92 − 2 = 90.', 'Substitute: element 90 is thorium.', 'Solve with units: ²³⁴₉₀Th + ⁴₂He.', 'Sanity check: mass and charge balance.'], answer: '²³⁴₉₀Th + ⁴₂He' },

@@ -132,7 +132,9 @@ export const unitsPart2 = [
             ['Unit cell', 'The smallest repeating unit that builds the crystal lattice of a solid.'],
             ['Amorphous solid', 'A solid with no long-range order, such as glass.']
           ],
-          [],
+          [
+            ['Unit Cell Density', 'ρ = (Z × M) ÷ (N_A × a³)', String.raw`\rho = \dfrac{Z \times M}{N_A \times a^3}`, 'Z = atoms per unit cell; M = molar mass; a = edge length; N_A = Avogadro’s number.']
+          ],
           [
             { title: 'Classify Four Solids', prompt: 'Classify NaCl, ice, copper, and diamond by solid type.', steps: ['Given: NaCl, ice, copper, diamond.', 'Formula: match bonding to solid type.', 'Symbolic solve: NaCl = ionic; ice = molecular; copper = metallic; diamond = covalent-network.', 'Substitute: each into its category.', 'Solve with units: four classifications.', 'Sanity check: melting points and conductivity match the types.'], answer: 'NaCl = ionic; ice = molecular; Cu = metallic; diamond = covalent-network' },
             { title: 'Explain Graphite Conductivity', prompt: 'Why does graphite conduct electricity while diamond does not?', steps: ['Given: graphite and diamond are carbon allotropes.', 'Formula: conductivity needs mobile charge carriers.', 'Symbolic solve: graphite has delocalized π electrons between layers.', 'Substitute: diamond has all electrons locked in σ bonds.', 'Solve with units: graphite conducts; diamond does not.', 'Sanity check: the structures differ in bonding, not composition.'], answer: 'Graphite has delocalized π electrons; diamond does not.' }
@@ -211,7 +213,9 @@ export const unitsPart2 = [
             ['Single replacement', 'A reaction in which an element replaces another element in a compound.'],
             ['Double replacement', 'A reaction in which the ions of two compounds exchange partners.']
           ],
-          [],
+          [
+            ['Electron Balance (Redox)', 'mol e⁻ lost = mol e⁻ gained', String.raw`\text{mol } e^-\text{ lost} = \text{mol } e^-\text{ gained}`, 'Total electrons lost in oxidation must equal total electrons gained in reduction.']
+          ],
           [
             { title: 'Predict a Single Replacement', prompt: 'Will zinc metal displace copper from CuSO₄ solution?', steps: ['Given: Zn and Cu²⁺.', 'Formula: activity series (Zn is more active than Cu).', 'Symbolic solve: Zn is oxidized, Cu²⁺ is reduced.', 'Substitute: Zn + Cu²⁺ → Zn²⁺ + Cu.', 'Solve with units: yes, the reaction occurs.', 'Sanity check: zinc is above copper in the activity series.'], answer: 'Yes; Zn + Cu²⁺ → Zn²⁺ + Cu' },
             { title: 'Balance a Half-Reaction in Acid', prompt: 'Balance the reduction half-reaction MnO₄⁻ → Mn²⁺ in acidic solution.', steps: ['Given: MnO₄⁻ → Mn²⁺.', 'Formula: balance O with H₂O, H with H⁺, charge with e⁻.', 'Symbolic solve: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O.', 'Substitute: check atoms: Mn 1, O 4, H 8.', 'Solve with units: charge: −1 + 8 − 5 = +2; right: +2.', 'Sanity check: both mass and charge balance.'], answer: 'MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O' }
@@ -247,7 +251,8 @@ export const unitsPart2 = [
           [
             ['Moles', 'n = m/M', String.raw`n = \dfrac{m}{M}`, 'Moles equal mass divided by molar mass.'],
             ['Scale Factor', 'Scale Factor = M_molecular / M_empirical', String.raw`\text{Scale Factor} = \dfrac{M_{\text{molecular}}}{M_{\text{empirical}}}`, 'Ratio of molecular to empirical molar mass.'],
-            ['Hydrocarbon Combustion', 'C_xH_y + (x + y/4) O₂ → x CO₂ + (y/2) H₂O', String.raw`\text{C}_x\text{H}_y + \left(x + \dfrac{y}{4}\right)\text{O}_2 \rightarrow x\,\text{CO}_2 + \dfrac{y}{2}\,\text{H}_2\text{O}`, 'C_xH_y = hydrocarbon; x, y = numbers of C and H atoms.']
+            ['Hydrocarbon Combustion', 'C_xH_y + (x + y/4) O₂ → x CO₂ + (y/2) H₂O', String.raw`\text{C}_x\text{H}_y + \left(x + \dfrac{y}{4}\right)\text{O}_2 \rightarrow x\,\text{CO}_2 + \dfrac{y}{2}\,\text{H}_2\text{O}`, 'C_xH_y = hydrocarbon; x, y = numbers of C and H atoms.'],
+            ['Mass from Moles', 'm = n × M', String.raw`m = n \times M`, 'Mass equals moles times molar mass.']
           ],
           [
             { title: 'Find x in MgSO₄·xH₂O', prompt: 'A 2.46 g hydrate leaves 1.20 g of anhydrous MgSO₄ after heating. Find x.', steps: ['Given: mass hydrate = 2.46 g, mass anhydrous = 1.20 g.', 'Formula: moles water = (2.46 − 1.20)/18.0; moles MgSO₄ = 1.20/120.4.', 'Symbolic solve: n_water = 1.26/18.0 = 0.0700 mol; n_salt = 1.20/120.4 = 0.00997 mol.', 'Substitute: ratio = 0.0700/0.00997 ≈ 7.', 'Solve with units: x ≈ 7.', 'Sanity check: MgSO₄·7H₂O is Epsom salt.'], answer: 'x ≈ 7 (MgSO₄·7H₂O)' },
@@ -279,7 +284,9 @@ export const unitsPart2 = [
           ],
           [
             ['Excess Remaining', 'Excess Remaining = m_initial − m_consumed', String.raw`\text{Excess Remaining} = m_{\text{initial}} - m_{\text{consumed}}`, 'Subtract the mass consumed from the initial mass of excess reagent.'],
-            ['Percent Yield', '% Yield = Actual/Theoretical × 100%', String.raw`\%\text{ Yield} = \dfrac{\text{Actual}}{\text{Theoretical}} \times 100\%`, 'Compare measured product with the predicted maximum.']
+            ['Percent Yield', '% Yield = Actual/Theoretical × 100%', String.raw`\%\text{ Yield} = \dfrac{\text{Actual}}{\text{Theoretical}} \times 100\%`, 'Compare measured product with the predicted maximum.'],
+            ['Percent by Mass', '% by Mass = (m_solute ÷ m_solution) × 100%', String.raw`\%\text{ by mass} = \dfrac{m_{\text{solute}}}{m_{\text{solution}}} \times 100\%`, 'Mass of solute divided by total mass of solution, times 100%.'],
+            ['Parts per Million', 'ppm = (m_solute ÷ m_solution) × 10⁶', String.raw`\text{ppm} = \dfrac{m_{\text{solute}}}{m_{\text{solution}}} \times 10^6`, 'Mass of solute divided by total mass of solution, times one million.']
           ],
           [
             { title: 'Find Percent Yield', prompt: 'Theoretical yield is 50.0 g and actual yield is 42.5 g. Find percent yield.', steps: ['Given: theoretical = 50.0 g, actual = 42.5 g.', 'Formula: % yield = actual/theoretical × 100%.', 'Symbolic solve: substitute directly.', 'Substitute: 42.5/50.0 × 100%.', 'Solve with units: 85.0%.', 'Sanity check: actual < theoretical, so yield < 100%.'], answer: '85.0%' },
@@ -321,7 +328,12 @@ export const unitsPart2 = [
           [
             ['Ideal Gas Law', 'PV = nRT', String.raw`PV = nRT`, 'R = 0.08206 L·atm/(mol·K); T in Kelvin.'],
             ['Gas Density', 'D = PM/RT', String.raw`D = \dfrac{PM}{RT}`, 'Density of a gas from its molar mass.'],
-            ['Molar Mass from Gas Data', 'M = mRT/PV', String.raw`M = \dfrac{mRT}{PV}`, 'Molar mass from mass, pressure, volume, and temperature.']
+            ['Molar Mass from Gas Data', 'M = mRT/PV', String.raw`M = \dfrac{mRT}{PV}`, 'Molar mass from mass, pressure, volume, and temperature.'],
+            ['Boyle’s Law', 'P₁ V₁ = P₂ V₂', String.raw`P_1 V_1 = P_2 V_2`, 'At constant temperature and moles, pressure and volume are inversely related.'],
+            ['Charles’s Law', 'V₁/T₁ = V₂/T₂', String.raw`\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}`, 'At constant pressure and moles, volume is directly proportional to Kelvin temperature.'],
+            ['Gay-Lussac’s Law', 'P₁/T₁ = P₂/T₂', String.raw`\dfrac{P_1}{T_1} = \dfrac{P_2}{T_2}`, 'At constant volume and moles, pressure is directly proportional to Kelvin temperature.'],
+            ['Avogadro’s Law', 'V₁/n₁ = V₂/n₂', String.raw`\dfrac{V_1}{n_1} = \dfrac{V_2}{n_2}`, 'At constant temperature and pressure, volume is directly proportional to moles.'],
+            ['Molar Volume at STP', 'V_STP = n × 22.4 L/mol', String.raw`V_{\text{STP}} = n \times 22.4\,\text{L/mol}`, 'One mole of ideal gas occupies 22.4 L at STP.']
           ],
           [
             { title: 'Find the Molar Mass of a Gas', prompt: 'A 2.50 g gas sample occupies 1.50 L at 1.00 atm and 298 K. Find its molar mass.', steps: ['Given: m = 2.50 g, P = 1.00 atm, V = 1.50 L, T = 298 K.', 'Formula: M = mRT/PV.', 'Symbolic solve: substitute directly.', 'Substitute: M = (2.50)(0.08206)(298)/(1.00 × 1.50).', 'Solve with units: M = 40.8 g/mol.', 'Sanity check: the value is close to argon (39.9 g/mol).'], answer: '40.8 g/mol' },
@@ -354,7 +366,8 @@ export const unitsPart2 = [
           [
             ['Total Pressure', 'P_total = ΣP_i', String.raw`P_{\text{total}} = \sum P_i`, 'Sum of all partial pressures.'],
             ['Partial Pressure', 'P_i = X_i P_total', String.raw`P_i = X_i P_{\text{total}}`, 'Partial pressure from mole fraction and total pressure.'],
-            ['Mole Fraction', 'X_i = n_i/n_total', String.raw`X_i = \dfrac{n_i}{n_{\text{total}}}`, 'Moles of component i divided by total moles.']
+            ['Mole Fraction', 'X_i = n_i/n_total', String.raw`X_i = \dfrac{n_i}{n_{\text{total}}}`, 'Moles of component i divided by total moles.'],
+            ['Dry Gas Pressure (Over Water)', 'P_gas = P_atm − P_H₂O', String.raw`P_{\text{gas}} = P_{\text{atm}} - P_{\text{H}_2\text{O}}`, 'Subtract water vapor pressure from total atmospheric pressure.']
           ],
           [
             { title: 'Find Partial Pressures', prompt: 'A mixture contains 2.0 mol N₂ and 3.0 mol O₂ at 2.5 atm total. Find P_N₂.', steps: ['Given: n_N₂ = 2.0 mol, n_O₂ = 3.0 mol, P_total = 2.5 atm.', 'Formula: X_i = n_i/n_total; P_i = X_i P_total.', 'Symbolic solve: n_total = 5.0 mol; X_N₂ = 2.0/5.0 = 0.40.', 'Substitute: P_N₂ = 0.40 × 2.5 atm.', 'Solve with units: P_N₂ = 1.0 atm.', 'Sanity check: partial pressures sum to 2.5 atm.'], answer: '1.0 atm' },
@@ -389,7 +402,8 @@ export const unitsPart2 = [
           [
             ['Root-Mean-Square Speed', 'v_rms = √(3RT/M)', String.raw`v_{\text{rms}} = \sqrt{\dfrac{3RT}{M}}`, 'R = 8.314 J/(mol·K), M in kg/mol.'],
             ['Graham’s Law', 'Rate₁/Rate₂ = √(M₂/M₁)', String.raw`\dfrac{\text{Rate}_1}{\text{Rate}_2} = \sqrt{\dfrac{M_2}{M_1}}`, 'Lighter gases effuse faster.'],
-            ['Molecular Kinetic Energy', 'KE = ½ m v²', String.raw`KE = \dfrac{1}{2} m v^2`, 'm = molecular mass; v = molecular speed.']
+            ['Molecular Kinetic Energy', 'KE = ½ m v²', String.raw`KE = \dfrac{1}{2} m v^2`, 'm = molecular mass; v = molecular speed.'],
+            ['Average Kinetic Energy', 'KE_avg = (3/2) k_B T', String.raw`KE_{\text{avg}} = \dfrac{3}{2} k_B T`, 'Average kinetic energy per molecule depends only on Kelvin temperature.']
           ],
           [
             { title: 'Compare v_rms for Two Gases', prompt: 'At 300 K, compare v_rms for He (M = 4.00 g/mol) and N₂ (M = 28.0 g/mol).', steps: ['Given: T = 300 K, M_He = 0.00400 kg/mol, M_N₂ = 0.0280 kg/mol.', 'Formula: v_rms = √(3RT/M).', 'Symbolic solve: ratio v_rms(He)/v_rms(N₂) = √(M_N₂/M_He).', 'Substitute: √(28.0/4.00) = √7 = 2.65.', 'Solve with units: He molecules move 2.65 times faster on average.', 'Sanity check: lighter gases move faster at the same temperature.'], answer: 'He moves 2.65 times faster than N₂' },
