@@ -31,7 +31,12 @@ export const unitsPart2 = [
             ['Combined Gas Law', 'P1 V1 / T1 = P2 V2 / T2', String.raw`\dfrac{P_1 V_1}{T_1} = \dfrac{P_2 V_2}{T_2}`, 'P = pressure, V = volume, T = Kelvin', 'relates two gas states'],
             ['Ideal Gas Law', 'PV = nRT', String.raw`PV = nRT`, 'P, V, n, T, R = 0.0821 L·atm/(mol·K)', 'connects all gas variables'],
             ['Gas Density', 'D = PM/RT', String.raw`D = \dfrac{PM}{RT}`, 'D = density, M = molar mass', 'density of an ideal gas'],
-            ['Molar Mass from Density', 'M = DRT/P', String.raw`M = \dfrac{DRT}{P}`, 'D, R, T, P', 'find unknown gas molar mass']
+            ['Molar Mass from Density', 'M = DRT/P', String.raw`M = \dfrac{DRT}{P}`, 'D, R, T, P', 'find unknown gas molar mass'],
+            ['Boyle\'s Law', 'P₁ V₁ = P₂ V₂', String.raw`P_1 V_1 = P_2 V_2`, 'P = pressure, V = volume', 'inverse relationship at constant T', 'form-chem-11-1-boyles-law'],
+            ['Charles\'s Law', 'V₁ / T₁ = V₂ / T₂', String.raw`\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}`, 'V = volume, T = Kelvin', 'direct relationship at constant P', 'form-chem-11-1-charles-law'],
+            ['Gay-Lussac\'s Law', 'P₁ / T₁ = P₂ / T₂', String.raw`\dfrac{P_1}{T_1} = \dfrac{P_2}{T_2}`, 'P = pressure, T = Kelvin', 'direct relationship at constant V', 'form-chem-11-1-gay-lussacs-law'],
+            ['Avogadro\'s Law', 'V₁ / n₁ = V₂ / n₂', String.raw`\dfrac{V_1}{n_1} = \dfrac{V_2}{n_2}`, 'V = volume, n = moles', 'direct relationship at constant P and T', 'form-chem-11-1-avogadros-law'],
+            ['Volume of Gas at STP', 'V_STP = n × 22.4 L/mol', String.raw`V_{\text{STP}} = n \times 22.4\text{ L/mol}`, 'n = moles, V = liters at STP', 'one mole of gas occupies 22.4 L at STP', 'form-chem-11-1-volume-gas-stp']
           ],
           [
             { title: 'Ideal Gas Molar Mass', prompt: 'A gas has density 1.96 g/L at 1.00 atm and 273 K. Find its molar mass.', steps: ['Given: D = 1.96 g/L, P = 1.00 atm, T = 273 K.', 'Formula: M = DRT/P.', 'Substitute: M = (1.96)(0.0821)(273)/1.00.', 'Solve with units: 44.0 g/mol.', 'Sanity check: 44 g/mol is close to CO2.'], answer: '44.0 g/mol' }
@@ -167,13 +172,18 @@ export const unitsPart2 = [
             ['Molality (m)', 'Moles of solute per kilogram of solvent.'],
             ['Mole fraction', 'Ratio of one component to total moles.'],
             ['Dilution', 'Adding solvent lowers concentration.'],
-            ['Concentration', 'Amount of solute in a given amount of solution.']
+            ['Concentration', 'Amount of solute in a given amount of solution.'],
+            ['Stock solution', 'Concentrated solution used to prepare more dilute solutions.'],
+            ['Serial dilution', 'Stepwise dilution that lowers concentration by a repeated factor.'],
+            ['Parts per million (ppm)', 'Concentration equal to one part solute per million parts solution.']
           ],
           [
             ['Molarity', 'M = n / V_solution(L)', String.raw`M = \dfrac{n_{\text{solute}}}{V_{\text{solution (L)}}}`, 'n = moles, V = liters', 'volume-based concentration'],
             ['Molality', 'm = n / mass_solvent(kg)', String.raw`m = \dfrac{n_{\text{solute}}}{\text{mass}_{\text{solvent (kg)}}}`, 'n = moles, mass = kg solvent', 'temperature-independent concentration'],
             ['Dilution', 'M1 V1 = M2 V2', String.raw`M_1 V_1 = M_2 V_2`, 'M, V before and after', 'moles of solute conserved'],
-            ['Moles from Molarity', 'n = M x V', String.raw`n = M \times V`, 'M = molarity, V = liters', 'convert volume to moles']
+            ['Moles from Molarity', 'n = M x V', String.raw`n = M \times V`, 'M = molarity, V = liters', 'convert volume to moles'],
+            ['Percent by Mass', '% by Mass = (mass of solute ÷ mass of solution) × 100%', String.raw`\%\text{ by Mass} = \dfrac{\text{mass of solute}}{\text{mass of solution}} \times 100\%`, 'masses in same units', 'mass percent concentration', 'form-chem-13-1-percent-by-mass'],
+            ['Parts per Million (ppm)', 'ppm = (mass of solute ÷ mass of solution) × 10⁶', String.raw`\text{ppm} = \dfrac{\text{mass of solute}}{\text{mass of solution}} \times 10^6`, 'masses in same units', 'trace concentration in mass units', 'form-chem-13-1-parts-per-million']
           ],
           [
             { title: 'Dilution Calculation', prompt: 'What volume of 2.00 M stock is needed to make 500. mL of 0.200 M solution?', steps: ['Given: M1 = 2.00 M, M2 = 0.200 M, V2 = 0.500 L.', 'Formula: M1 V1 = M2 V2.', 'Rearrange: V1 = M2 V2 / M1 = (0.200)(0.500)/2.00.', 'Solve with units: 0.0500 L = 50.0 mL.', 'Sanity check: the stock is 10x more concentrated, so the volume is 10x smaller.'], answer: '50.0 mL' }
@@ -241,7 +251,8 @@ export const unitsPart2 = [
             ['Boiling Point Elevation', 'ΔTb = i Kb m', String.raw`\Delta T_b = i K_b m`, 'i = van’t Hoff factor, Kb water = 0.512 °C/m, m = molality', 'boiling point rises'],
             ['Freezing Point Depression', 'ΔTf = i Kf m', String.raw`\Delta T_f = i K_f m`, 'Kf water = 1.86 °C/m', 'freezing point falls'],
             ['van ’t Hoff Factor', 'i = particles per formula unit', String.raw`i = \text{particles per formula unit}`, 'NaCl i=2, CaCl2 i=3', 'count dissolved particles'],
-            ['New Boiling Point', 'Tb = 100 + ΔTb', String.raw`T_b = 100^\circ\text{C} + \Delta T_b`, 'for water', 'add elevation to 100']
+            ['New Boiling Point', 'Tb = 100 + ΔTb', String.raw`T_b = 100^\circ\text{C} + \Delta T_b`, 'for water', 'add elevation to 100'],
+            ['Osmotic Pressure', 'Π = i M R T', String.raw`\Pi = i M R T`, 'Π = osmotic pressure, i = van’t Hoff factor, M = molarity, R = gas constant, T = Kelvin', 'osmotic pressure of a solution', 'form-chem-14-1-osmotic-pressure']
           ],
           [
             { title: 'Freezing Point Depression', prompt: 'Find the freezing point of a 0.500 m CaCl2 solution (i = 3).', steps: ['Given: m = 0.500 m, i = 3, Kf = 1.86 °C/m.', 'Formula: ΔTf = i Kf m.', 'Substitute: 3 x 1.86 x 0.500 = 2.79 °C.', 'Solve with units: freezing point = 0.00 - 2.79 = -2.79 °C.', 'Sanity check: salt lowers the freezing point below 0 °C.'], answer: '-2.79 °C' }
@@ -268,7 +279,9 @@ export const unitsPart2 = [
             ['Triple point', 'Point where three phases coexist.'],
             ['Critical point', 'End of the liquid-gas equilibrium curve.'],
             ['Normal boiling point', 'Boiling point at 1 atm.'],
-            ['Sublimation', 'Solid to gas transition.']
+            ['Sublimation', 'Solid to gas transition.'],
+            ['Supercritical fluid', 'State above the critical point where liquid and gas are indistinguishable.'],
+            ['Vapor pressure', 'Pressure of vapor in equilibrium with a liquid at a given temperature.']
           ],
           [],
           [
@@ -622,7 +635,9 @@ export const unitsPart2 = [
             ['Equivalence point', 'Moles of acid equal moles of base.'],
             ['Indicator', 'Substance that changes color near equivalence.'],
             ['Strong acid', 'Fully dissociates in water.'],
-            ['Strong base', 'Fully dissociates in water.']
+            ['Strong base', 'Fully dissociates in water.'],
+            ['Endpoint', 'Point where the indicator changes color in a titration.'],
+            ['Standard solution', 'Solution whose concentration is known accurately.']
           ],
           [
             ['Equivalence (1:1)', 'M_a V_a = M_b V_b', String.raw`M_a V_a = M_b V_b`, 'M = molarity, V = volume', '1:1 monoprotic titration'],
@@ -659,7 +674,10 @@ export const unitsPart2 = [
             ['Oxidizing agent', 'Species that is reduced.'],
             ['Reducing agent', 'Species that is oxidized.']
           ],
-          [],
+          [
+            ['Oxidation Number Sum (Neutral Compound)', 'Σ(oxidation numbers) = 0', String.raw`\sum(\text{oxidation numbers}) = 0`, 'sum over all atoms in the formula', 'neutral compounds have zero total oxidation number', 'form-chem-20-1-oxidation-number-sum-neutral'],
+            ['Oxidation Number Sum (Polyatomic Ion)', 'Σ(oxidation numbers) = ion charge', String.raw`\sum(\text{oxidation numbers}) = \text{ion charge}`, 'sum over all atoms in the ion', 'sum equals the charge of the ion', 'form-chem-20-1-oxidation-number-sum-polyatomic']
+          ],
           [
             { title: 'Assigning Oxidation States', prompt: 'Assign oxidation numbers in H2O.', steps: ['Given: H2O is neutral.', 'Hydrogen is +1, so two H contribute +2.', 'Oxygen must be -2 to balance.', 'Check: +2 + (-2) = 0.', 'Sanity check: matches standard rules.'], answer: 'H = +1, O = -2' }
           ],

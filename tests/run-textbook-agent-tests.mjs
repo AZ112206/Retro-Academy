@@ -1341,14 +1341,18 @@ await test('chemistry tracks: registry registers Standard, Honors, and Advanced 
     'chem-adv-pes-spectrum',
     'chem-adv-zeff-trends',
     'chem-adv-born-haber',
+    'chem-adv-nomenclature',
     'chem-adv-formal-charge',
     'chem-adv-hybridization',
     'chem-adv-imf-boiling',
     'chem-adv-vapor-pressure',
     'chem-adv-phase-compare',
     'chem-adv-solid-types',
+    'chem-adv-solubility-net-ionic',
     'chem-adv-half-rxn',
     'chem-adv-combustion-train',
+    'chem-adv-limiting-excess',
+    'chem-adv-ideal-gas',
     'chem-adv-water-displacement',
     'chem-adv-maxwell-molar',
     'chem-adv-vdw-curves',
@@ -1360,11 +1364,15 @@ await test('chemistry tracks: registry registers Standard, Honors, and Advanced 
     'chem-adv-enthalpy-level',
     'chem-adv-entropy-states',
     'chem-adv-gibbs-matrix',
+    'chem-adv-initial-rates',
     'chem-adv-integrated-plots',
     'chem-adv-multistep-energy',
     'chem-adv-arrhenius-plot',
+    'chem-adv-kp-kc',
     'chem-adv-ice-table',
+    'chem-adv-ksp-precip',
     'chem-adv-common-ion',
+    'chem-adv-autoionization-ice',
     'chem-adv-acid-strength',
     'chem-adv-buffer-zone',
     'chem-adv-weak-titration',
@@ -1465,9 +1473,9 @@ await test('chemistry tracks: every chapter title matches the required list', ()
 
 await test('chemistry tracks: every section meets its workedExamples and practiceProblems quotas', () => {
   const specs = {
-    standard: { facts: [5, 5], formulas: [0, 10], vocab: [4, 6], examples: [1, 2], problems: [5, 5], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
-    honors: { facts: [5, 5], formulas: [0, 5], vocab: [4, 6], examples: [1, 2], problems: [5, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
-    advanced: { facts: [4, 5], formulas: [0, 5], vocab: [4, 5], examples: [2, 2], problems: [4, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] }
+    standard: { facts: [5, 5], formulas: [0, 10], vocab: [4, 7], examples: [1, 2], problems: [5, 5], allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'], requiredTypes: ['multiple_choice', 'short_answer'] },
+    honors: { facts: [5, 5], formulas: [0, 10], vocab: [4, 10], examples: [1, 2], problems: [5, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] },
+    advanced: { facts: [4, 5], formulas: [0, 10], vocab: [4, 12], examples: [2, 2], problems: [4, 5], allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'], requiredTypes: ['multiple_choice', 'calculation', 'short_answer'] }
   };
   const courses = Object.fromEntries(listTextbookCourses().filter((course) => course.subject === 'chemistry').map((course) => [course.courseId.replace('chemistry-', ''), course]));
   const frqCategories = new Set();

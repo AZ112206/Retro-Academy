@@ -193,9 +193,7 @@
                   "definition": "Temperature scale based on water freezing at 0 and boiling at 100."
                 }
               ],
-              "figureIds": [
-                "chem-hon-sigfigs"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-1-2-density",
@@ -220,6 +218,14 @@
                   "latex": "^\\circ\\text{C} = \\dfrac{5}{9}(^\\circ\\text{F} - 32)",
                   "variables": "C = Celsius, F = Fahrenheit",
                   "note": "subtract 32 then multiply by 5/9"
+                },
+                {
+                  "id": "form-chem-1-2-fahrenheit-from-celsius",
+                  "name": "Fahrenheit from Celsius",
+                  "equation": "°F = (9/5)°C + 32",
+                  "latex": "^\\circ\\text{F} = \\dfrac{9}{5}\\,^\\circ\\text{C} + 32",
+                  "variables": "°F = Fahrenheit, °C = Celsius",
+                  "note": "multiply Celsius by 9/5 then add 32"
                 }
               ],
               "workedExamples": [
@@ -339,9 +345,7 @@
                   "definition": "A quick comparison of a result with physical expectations."
                 }
               ],
-              "figureIds": [
-                "chem-hon-accuracy-precision"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-1-3-absolute-uncertainty",
@@ -609,9 +613,7 @@
                   "definition": "An insoluble solid formed in a solution during a reaction."
                 }
               ],
-              "figureIds": [
-                "chem-hon-chromatography"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-2-2-density-intensive",
@@ -748,11 +750,21 @@
                 {
                   "term": "Anion",
                   "definition": "Negatively charged ion formed by gaining electrons."
+                },
+                {
+                  "term": "Nuclear notation",
+                  "definition": "Symbol showing mass number and atomic number beside the element symbol."
+                },
+                {
+                  "term": "Ground state",
+                  "definition": "Lowest-energy arrangement of electrons in an atom."
+                },
+                {
+                  "term": "Excited state",
+                  "definition": "Higher-energy arrangement reached when an electron absorbs energy."
                 }
               ],
-              "figureIds": [
-                "chem-hon-mass-spec"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-3-1-mass-number",
@@ -881,6 +893,18 @@
                 {
                   "term": "Fractional abundance",
                   "definition": "Abundance expressed as a decimal fraction."
+                },
+                {
+                  "term": "Atomic mass unit (amu)",
+                  "definition": "Unit of mass equal to one-twelfth the mass of a carbon-12 atom."
+                },
+                {
+                  "term": "Nuclide",
+                  "definition": "A specific atom with a given number of protons and neutrons."
+                },
+                {
+                  "term": "Law of Multiple Proportions",
+                  "definition": "When two elements form more than one compound, their mass ratios form small whole-number ratios."
                 }
               ],
               "figureIds": [
@@ -1221,7 +1245,7 @@
                   "difficulty": "hard",
                   "type": "short_answer",
                   "prompt": "Why is copper an exception to the Aufbau order?",
-                  "answer": "A half-filled d subshell is especially stable, so copper is [Ar] 4s^1 3d^5 instead of [Ar] 4s^2 3d^4.",
+                  "answer": "A filled 3d subshell is especially stable, so copper is [Ar] 4s¹ 3d¹⁰ instead of [Ar] 4s² 3d⁹.",
                   "solution": "Exceptions occur for extra stability."
                 },
                 {
@@ -1672,11 +1696,21 @@
                 {
                   "term": "Oxyacid",
                   "definition": "Acid containing hydrogen, oxygen, and another element."
+                },
+                {
+                  "term": "Diatomic molecule",
+                  "definition": "Molecule made of two bonded atoms."
+                },
+                {
+                  "term": "Binary compound",
+                  "definition": "Compound made of exactly two different elements."
+                },
+                {
+                  "term": "Ternary compound",
+                  "definition": "Compound made of three different elements."
                 }
               ],
-              "figureIds": [
-                "chem-hon-net-ionic"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-6-2-charge-balance",
@@ -1951,6 +1985,22 @@
                 {
                   "term": "Lone pair",
                   "definition": "A nonbonding pair of valence electrons."
+                },
+                {
+                  "term": "Electron geometry",
+                  "definition": "Arrangement of all electron domains around a central atom."
+                },
+                {
+                  "term": "Molecular geometry",
+                  "definition": "Arrangement of atoms only around a central atom."
+                },
+                {
+                  "term": "Trigonal bipyramidal",
+                  "definition": "Five-domain shape with a three-atom equatorial plane and two axial atoms."
+                },
+                {
+                  "term": "Octahedral",
+                  "definition": "Six-domain shape with four atoms in a plane and two axial atoms."
                 }
               ],
               "figureIds": [
@@ -2087,9 +2137,7 @@
                   "definition": "Spatial arrangement that can cancel bond dipoles."
                 }
               ],
-              "figureIds": [
-                "chem-hon-resonance"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-8-1-electronegativity-differen",
@@ -2353,9 +2401,7 @@
                   "definition": "One compound breaks into simpler substances."
                 }
               ],
-              "figureIds": [
-                "chem-hon-stoich-map"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-9-1-hydrocarbon-combustion",
@@ -2917,9 +2963,7 @@
                   "definition": "Mass of one mole of a gas."
                 }
               ],
-              "figureIds": [
-                "chem-hon-ideal-real"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-11-1-combined-gas-law",
@@ -2952,6 +2996,46 @@
                   "latex": "M = \\dfrac{DRT}{P}",
                   "variables": "D, R, T, P",
                   "note": "find unknown gas molar mass"
+                },
+                {
+                  "id": "form-chem-11-1-boyles-law",
+                  "name": "Boyle's Law",
+                  "equation": "P₁ V₁ = P₂ V₂",
+                  "latex": "P_1 V_1 = P_2 V_2",
+                  "variables": "P = pressure, V = volume",
+                  "note": "inverse relationship at constant T"
+                },
+                {
+                  "id": "form-chem-11-1-charles-law",
+                  "name": "Charles's Law",
+                  "equation": "V₁ / T₁ = V₂ / T₂",
+                  "latex": "\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}",
+                  "variables": "V = volume, T = Kelvin",
+                  "note": "direct relationship at constant P"
+                },
+                {
+                  "id": "form-chem-11-1-gay-lussacs-law",
+                  "name": "Gay-Lussac's Law",
+                  "equation": "P₁ / T₁ = P₂ / T₂",
+                  "latex": "\\dfrac{P_1}{T_1} = \\dfrac{P_2}{T_2}",
+                  "variables": "P = pressure, T = Kelvin",
+                  "note": "direct relationship at constant V"
+                },
+                {
+                  "id": "form-chem-11-1-avogadros-law",
+                  "name": "Avogadro's Law",
+                  "equation": "V₁ / n₁ = V₂ / n₂",
+                  "latex": "\\dfrac{V_1}{n_1} = \\dfrac{V_2}{n_2}",
+                  "variables": "V = volume, n = moles",
+                  "note": "direct relationship at constant P and T"
+                },
+                {
+                  "id": "form-chem-11-1-volume-gas-stp",
+                  "name": "Volume of Gas at STP",
+                  "equation": "V_STP = n × 22.4 L/mol",
+                  "latex": "V_{\\text{STP}} = n \\times 22.4\\text{ L/mol}",
+                  "variables": "n = moles, V = liters at STP",
+                  "note": "one mole of gas occupies 22.4 L at STP"
                 }
               ],
               "workedExamples": [
@@ -3349,9 +3433,7 @@
                   "definition": "Mass of one mole of a gas."
                 }
               ],
-              "figureIds": [
-                "chem-hon-maxwell"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-12-2-graham-s-law",
@@ -3504,11 +3586,21 @@
                 {
                   "term": "Concentration",
                   "definition": "Amount of solute in a given amount of solution."
+                },
+                {
+                  "term": "Stock solution",
+                  "definition": "Concentrated solution used to prepare more dilute solutions."
+                },
+                {
+                  "term": "Serial dilution",
+                  "definition": "Stepwise dilution that lowers concentration by a repeated factor."
+                },
+                {
+                  "term": "Parts per million (ppm)",
+                  "definition": "Concentration equal to one part solute per million parts solution."
                 }
               ],
-              "figureIds": [
-                "chem-hon-solution-stoich"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-13-1-molarity",
@@ -3541,6 +3633,22 @@
                   "latex": "n = M \\times V",
                   "variables": "M = molarity, V = liters",
                   "note": "convert volume to moles"
+                },
+                {
+                  "id": "form-chem-13-1-percent-by-mass",
+                  "name": "Percent by Mass",
+                  "equation": "% by Mass = (mass of solute ÷ mass of solution) × 100%",
+                  "latex": "\\%\\text{ by Mass} = \\dfrac{\\text{mass of solute}}{\\text{mass of solution}} \\times 100\\%",
+                  "variables": "masses in same units",
+                  "note": "mass percent concentration"
+                },
+                {
+                  "id": "form-chem-13-1-parts-per-million",
+                  "name": "Parts per Million (ppm)",
+                  "equation": "ppm = (mass of solute ÷ mass of solution) × 10⁶",
+                  "latex": "\\text{ppm} = \\dfrac{\\text{mass of solute}}{\\text{mass of solution}} \\times 10^6",
+                  "variables": "masses in same units",
+                  "note": "trace concentration in mass units"
                 }
               ],
               "workedExamples": [
@@ -3832,6 +3940,14 @@
                   "latex": "T_b = 100^\\circ\\text{C} + \\Delta T_b",
                   "variables": "for water",
                   "note": "add elevation to 100"
+                },
+                {
+                  "id": "form-chem-14-1-osmotic-pressure",
+                  "name": "Osmotic Pressure",
+                  "equation": "Π = i M R T",
+                  "latex": "\\Pi = i M R T",
+                  "variables": "Π = osmotic pressure, i = van’t Hoff factor, M = molarity, R = gas constant, T = Kelvin",
+                  "note": "osmotic pressure of a solution"
                 }
               ],
               "workedExamples": [
@@ -3936,6 +4052,14 @@
                 {
                   "term": "Sublimation",
                   "definition": "Solid to gas transition."
+                },
+                {
+                  "term": "Supercritical fluid",
+                  "definition": "State above the critical point where liquid and gas are indistinguishable."
+                },
+                {
+                  "term": "Vapor pressure",
+                  "definition": "Pressure of vapor in equilibrium with a liquid at a given temperature."
                 }
               ],
               "figureIds": [
@@ -4357,9 +4481,7 @@
                   "definition": "Energy released."
                 }
               ],
-              "figureIds": [
-                "chem-hon-calorimetry"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-16-1-reaction-enthalpy-from-bon",
@@ -4945,9 +5067,7 @@
                   "definition": "Same expression using current concentrations."
                 }
               ],
-              "figureIds": [
-                "chem-hon-le-chatelier"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-18-1-k-c-expression",
@@ -5244,9 +5364,7 @@
                   "definition": "Negative log of [H+]."
                 }
               ],
-              "figureIds": [
-                "chem-hon-titration"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-19-1-water-ion-product",
@@ -5391,6 +5509,14 @@
                 {
                   "term": "Strong base",
                   "definition": "Fully dissociates in water."
+                },
+                {
+                  "term": "Endpoint",
+                  "definition": "Point where the indicator changes color in a titration."
+                },
+                {
+                  "term": "Standard solution",
+                  "definition": "Solution whose concentration is known accurately."
                 }
               ],
               "figureIds": [
@@ -5542,10 +5668,25 @@
                   "definition": "Species that is oxidized."
                 }
               ],
-              "figureIds": [
-                "chem-hon-galvanic"
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-chem-20-1-oxidation-number-sum-neutral",
+                  "name": "Oxidation Number Sum (Neutral Compound)",
+                  "equation": "Σ(oxidation numbers) = 0",
+                  "latex": "\\sum(\\text{oxidation numbers}) = 0",
+                  "variables": "sum over all atoms in the formula",
+                  "note": "neutral compounds have zero total oxidation number"
+                },
+                {
+                  "id": "form-chem-20-1-oxidation-number-sum-polyatomic",
+                  "name": "Oxidation Number Sum (Polyatomic Ion)",
+                  "equation": "Σ(oxidation numbers) = ion charge",
+                  "latex": "\\sum(\\text{oxidation numbers}) = \\text{ion charge}",
+                  "variables": "sum over all atoms in the ion",
+                  "note": "sum equals the charge of the ion"
+                }
               ],
-              "formulas": [],
               "workedExamples": [
                 {
                   "id": "ex-chem-honors-20-1-1",

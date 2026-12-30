@@ -3,9 +3,9 @@
   "subject": "chemistry",
   "title": "Chemistry [Advanced]",
   "shortTitle": "CHEMISTRY",
-  "tagline": "AP Chemistry: Atomic Models, Equilibrium, Thermodynamics & Electrochemistry",
-  "edition": "ADVANCED / AP EDITION · RETRO-OS TEXTBOOK",
-  "gradeBand": "High School · Advanced / AP",
+  "tagline": "Advanced Chemistry: Atomic Models, Equilibrium, Thermodynamics & Electrochemistry",
+  "edition": "ADVANCED EDITION · RETRO-OS TEXTBOOK",
+  "gradeBand": "High School · Advanced",
   "track": "advanced",
   "units": [
     {
@@ -52,6 +52,18 @@
                 {
                   "term": "Percent error",
                   "definition": "The absolute difference between experimental and accepted values divided by the accepted value, times 100%."
+                },
+                {
+                  "term": "Accuracy",
+                  "definition": "How close a measured value is to the accepted or true value."
+                },
+                {
+                  "term": "Precision",
+                  "definition": "How close repeated measurements are to one another."
+                },
+                {
+                  "term": "Significant figures",
+                  "definition": "The digits in a measurement that carry meaning, including one estimated digit."
                 }
               ],
               "figureIds": [
@@ -350,6 +362,14 @@
                 {
                   "term": "Extraction",
                   "definition": "A separation that moves a solute from one solvent into another immiscible solvent."
+                },
+                {
+                  "term": "Mobile phase",
+                  "definition": "The fluid that carries solute molecules through the stationary phase in chromatography."
+                },
+                {
+                  "term": "Elution",
+                  "definition": "The process of washing components through a chromatography column with mobile phase."
                 }
               ],
               "figureIds": [
@@ -642,6 +662,14 @@
                 {
                   "term": "Wave-particle duality",
                   "definition": "The property of light and matter to show both wave and particle behavior."
+                },
+                {
+                  "term": "Emission spectrum",
+                  "definition": "The set of wavelengths of light emitted when excited atoms fall to lower energy levels."
+                },
+                {
+                  "term": "Absorption spectrum",
+                  "definition": "The set of wavelengths of light absorbed when atoms move to higher energy levels."
                 }
               ],
               "figureIds": [
@@ -794,6 +822,30 @@
                 {
                   "term": "Anomalous configuration",
                   "definition": "An electron configuration that breaks the Aufbau order for extra stability, such as Cr and Cu."
+                },
+                {
+                  "term": "Hund's rule",
+                  "definition": "Electrons fill degenerate orbitals singly with parallel spins before they pair."
+                },
+                {
+                  "term": "Pauli exclusion principle",
+                  "definition": "No two electrons in an atom can have the same four quantum numbers."
+                },
+                {
+                  "term": "Aufbau principle",
+                  "definition": "Electrons fill the lowest-energy available orbitals first."
+                },
+                {
+                  "term": "Paramagnetic",
+                  "definition": "A property of a species with unpaired electrons that is weakly attracted by a magnetic field."
+                },
+                {
+                  "term": "Diamagnetic",
+                  "definition": "A property of a species with all electrons paired that is weakly repelled by a magnetic field."
+                },
+                {
+                  "term": "Degenerate orbitals",
+                  "definition": "Orbitals of the same energy within a subshell."
                 }
               ],
               "figureIds": [
@@ -939,6 +991,10 @@
                 {
                   "term": "Subshell",
                   "definition": "A set of orbitals with the same shape, such as s, p, d, or f."
+                },
+                {
+                  "term": "Photoelectron spectrum",
+                  "definition": "A spectrum that plots electron count against binding energy for each subshell in a sample."
                 }
               ],
               "figureIds": [
@@ -1076,6 +1132,18 @@
                 {
                   "term": "Isoelectronic series",
                   "definition": "A group of ions with the same number of electrons."
+                },
+                {
+                  "term": "Isoelectronic",
+                  "definition": "A term for atoms or ions that have the same number of electrons."
+                },
+                {
+                  "term": "Electron configuration",
+                  "definition": "The arrangement of electrons in the orbitals of an atom or ion."
+                },
+                {
+                  "term": "Orbital",
+                  "definition": "A region of space where an electron is likely to be found."
                 }
               ],
               "figureIds": [
@@ -1383,7 +1451,7 @@
                 }
               ],
               "figureIds": [
-                "chem-adv-formal-charge"
+                "chem-adv-nomenclature"
               ],
               "formulas": [
                 {
@@ -1525,6 +1593,10 @@
                 {
                   "term": "Resonance hybrid",
                   "definition": "The real structure that is an average of all valid resonance forms."
+                },
+                {
+                  "term": "Delocalized electrons",
+                  "definition": "Electrons spread across several atoms rather than confined to one bond."
                 }
               ],
               "figureIds": [
@@ -1669,41 +1741,40 @@
                 {
                   "term": "Electron geometry",
                   "definition": "The arrangement of all electron domains around a central atom."
+                },
+                {
+                  "term": "Seesaw",
+                  "definition": "The shape of an AX₄E molecule with four bonds and one lone pair on the central atom."
+                },
+                {
+                  "term": "T-shaped",
+                  "definition": "The shape of an AX₃E₂ molecule with three bonds and two lone pairs on the central atom."
+                },
+                {
+                  "term": "Square planar",
+                  "definition": "The shape of an AX₄E₂ molecule with four bonds and two lone pairs on the central atom."
+                },
+                {
+                  "term": "Bond dissociation energy",
+                  "definition": "The energy needed to break one mole of a specific covalent bond in the gas phase."
+                },
+                {
+                  "term": "Orbital overlap",
+                  "definition": "The sharing of space by two atomic orbitals that forms a covalent bond."
+                },
+                {
+                  "term": "VSEPR theory",
+                  "definition": "A model that predicts molecular shape by minimizing electron-pair repulsion around a central atom."
+                },
+                {
+                  "term": "Electron-pair repulsion",
+                  "definition": "The repulsion between electron domains that pushes them as far apart as possible."
                 }
               ],
               "figureIds": [
                 "chem-adv-hybridization"
               ],
-              "formulas": [
-                {
-                  "id": "form-chem-adv-ap-1000",
-                  "name": "Moles from mass",
-                  "equation": "n = m/M",
-                  "latex": "n = \\frac{m}{M}",
-                  "variables": "n=moles, m=mass, M=molar mass"
-                },
-                {
-                  "id": "form-chem-adv-ap-1010",
-                  "name": "Enthalpy reaction",
-                  "equation": "ΔH° = Σ ΔH°f(products) - Σ ΔH°f(reactants)",
-                  "latex": "\\Delta H^\\circ = \\sum \\Delta H_f^\\circ(\\text{products}) - \\sum \\Delta H_f^\\circ(\\text{reactants})",
-                  "variables": "standard enthalpy"
-                },
-                {
-                  "id": "form-chem-adv-ap-1020",
-                  "name": "Equilibrium constant Kc",
-                  "equation": "Kc = [C]^c[D]^d / [A]^a[B]^b",
-                  "latex": "K_c = \\frac{[C]^c[D]^d}{[A]^a[B]^b}",
-                  "variables": "for aA+bB<->cC+dD"
-                },
-                {
-                  "id": "form-chem-adv-ap-1030",
-                  "name": "Beer-Lambert",
-                  "equation": "A = ε b c",
-                  "latex": "A = \\varepsilon b c",
-                  "variables": "absorbance"
-                }
-              ],
+              "formulas": [],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-6-2-1",
@@ -1843,41 +1914,28 @@
                 {
                   "term": "Dipole–dipole force",
                   "definition": "An attraction between the positive end of one polar molecule and the negative end of another."
+                },
+                {
+                  "term": "Induced dipole",
+                  "definition": "A temporary dipole created when an electric field or nearby dipole distorts an electron cloud."
+                },
+                {
+                  "term": "Dispersion polarizability",
+                  "definition": "The ease of distorting an electron cloud that sets the strength of London dispersion forces."
+                },
+                {
+                  "term": "van der Waals forces",
+                  "definition": "The weak intermolecular attractions, including dispersion, dipole–dipole, and induction forces."
+                },
+                {
+                  "term": "Surface tension",
+                  "definition": "The energy needed to increase the surface area of a liquid, caused by unbalanced attractive forces at the surface."
                 }
               ],
               "figureIds": [
                 "chem-adv-imf-boiling"
               ],
-              "formulas": [
-                {
-                  "id": "form-chem-adv-ap-1001",
-                  "name": "Particles from moles",
-                  "equation": "N = n * N_A",
-                  "latex": "N = n N_A",
-                  "variables": "N=particles, N_A=6.022e23"
-                },
-                {
-                  "id": "form-chem-adv-ap-1011",
-                  "name": "Entropy reaction",
-                  "equation": "ΔS° = Σ S°(products) - Σ S°(reactants)",
-                  "latex": "\\Delta S^\\circ = \\sum S^\\circ(\\text{products}) - \\sum S^\\circ(\\text{reactants})",
-                  "variables": "standard entropy"
-                },
-                {
-                  "id": "form-chem-adv-ap-1021",
-                  "name": "Kp from Kc",
-                  "equation": "Kp = Kc (RT)^Δn",
-                  "latex": "K_p = K_c(RT)^{\\Delta n}",
-                  "variables": "Δn=change in moles gas"
-                },
-                {
-                  "id": "form-chem-adv-ap-1031",
-                  "name": "Coulomb law",
-                  "equation": "F ∝ q1 q2 / r^2",
-                  "latex": "F \\propto \\frac{q_1 q_2}{r^2}",
-                  "variables": "electrostatic force"
-                }
-              ],
+              "formulas": [],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-7-1-1",
@@ -2001,6 +2059,14 @@
                 {
                   "term": "Clausius-Clapeyron equation",
                   "definition": "A relation between vapor pressure and temperature."
+                },
+                {
+                  "term": "Heat of vaporization",
+                  "definition": "The enthalpy change when one mole of a liquid vaporizes at constant pressure."
+                },
+                {
+                  "term": "Capillary action",
+                  "definition": "The rise or fall of a liquid in a narrow tube caused by adhesion and cohesion."
                 }
               ],
               "figureIds": [
@@ -2008,32 +2074,11 @@
               ],
               "formulas": [
                 {
-                  "id": "form-chem-adv-ap-1002",
-                  "name": "Molarity",
-                  "equation": "M = n/V",
-                  "latex": "M = \\frac{n}{V}",
-                  "variables": "M=molarity, V=volume (L)"
-                },
-                {
-                  "id": "form-chem-adv-ap-1012",
-                  "name": "Gibbs free energy",
-                  "equation": "ΔG° = ΔH° - T ΔS°",
-                  "latex": "\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ",
-                  "variables": "T=temperature (K)"
-                },
-                {
-                  "id": "form-chem-adv-ap-1022",
-                  "name": "Water autoionization",
-                  "equation": "Kw = [H3O+][OH-] = 1.0e-14",
-                  "latex": "K_w = [H_3O^+][OH^-] = 1.0\\times10^{-14}",
-                  "variables": "at 25 C"
-                },
-                {
-                  "id": "form-chem-adv-ap-1032",
-                  "name": "Photon energy",
-                  "equation": "E = h ν",
-                  "latex": "E = h\\nu",
-                  "variables": "h=6.626e-34 J s"
+                  "id": "form-chem-7-2-clausius-clapeyron-2-point",
+                  "name": "Clausius-Clapeyron (2-Point)",
+                  "equation": "ln(P₂/P₁) = −(ΔH_vap/R)(1/T₂ − 1/T₁)",
+                  "latex": "\\ln\\!\\left(\\dfrac{P_2}{P_1}\\right) = -\\dfrac{\\Delta H_{\\text{vap}}}{R}\\left(\\dfrac{1}{T_2} - \\dfrac{1}{T_1}\\right)",
+                  "variables": "P₁, P₂ = vapor pressures; ΔH_vap = enthalpy of vaporization; R = 8.314 J/(mol·K); T₁, T₂ = absolute temperatures."
                 }
               ],
               "workedExamples": [
@@ -2167,41 +2212,16 @@
                 {
                   "term": "Melting slope",
                   "definition": "The slope of the solid-liquid line; negative for water, positive for most substances."
+                },
+                {
+                  "term": "Phase boundary",
+                  "definition": "A line on a phase diagram where two phases coexist in equilibrium."
                 }
               ],
               "figureIds": [
                 "chem-adv-phase-compare"
               ],
-              "formulas": [
-                {
-                  "id": "form-chem-adv-ap-1003",
-                  "name": "Ideal gas law",
-                  "equation": "PV = nRT",
-                  "latex": "PV = nRT",
-                  "variables": "P=pressure, V=volume, T=temperature (K)"
-                },
-                {
-                  "id": "form-chem-adv-ap-1013",
-                  "name": "Gibbs and K",
-                  "equation": "ΔG° = -RT ln K",
-                  "latex": "\\Delta G^\\circ = -RT \\ln K",
-                  "variables": "R=gas constant"
-                },
-                {
-                  "id": "form-chem-adv-ap-1023",
-                  "name": "pH",
-                  "equation": "pH = -log[H3O+]",
-                  "latex": "pH = -\\log[H_3O^+]",
-                  "variables": "hydronium concentration"
-                },
-                {
-                  "id": "form-chem-adv-ap-1033",
-                  "name": "Wave speed",
-                  "equation": "c = λ ν",
-                  "latex": "c = \\lambda \\nu",
-                  "variables": "c=2.998e8 m/s"
-                }
-              ],
+              "formulas": [],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-8-1-1",
@@ -2325,41 +2345,32 @@
                 {
                   "term": "Allotrope",
                   "definition": "A different structural form of the same element, such as diamond and graphite."
+                },
+                {
+                  "term": "Interstitial alloy",
+                  "definition": "An alloy in which small atoms occupy holes between larger metal atoms."
+                },
+                {
+                  "term": "Substitutional alloy",
+                  "definition": "An alloy in which atoms of one metal replace atoms of another in the lattice."
+                },
+                {
+                  "term": "Semiconductor",
+                  "definition": "A solid that conducts electricity only partly, with conductivity rising as temperature increases."
+                },
+                {
+                  "term": "Unit cell",
+                  "definition": "The smallest repeating unit that builds the crystal lattice of a solid."
+                },
+                {
+                  "term": "Amorphous solid",
+                  "definition": "A solid with no long-range order, such as glass."
                 }
               ],
               "figureIds": [
                 "chem-adv-solid-types"
               ],
-              "formulas": [
-                {
-                  "id": "form-chem-adv-ap-1004",
-                  "name": "Combined gas law",
-                  "equation": "P1 V1 / T1 = P2 V2 / T2",
-                  "latex": "\\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2}",
-                  "variables": "changing conditions"
-                },
-                {
-                  "id": "form-chem-adv-ap-1014",
-                  "name": "Gibbs reaction",
-                  "equation": "ΔG° = -n F E°",
-                  "latex": "\\Delta G^\\circ = -nFE^\\circ",
-                  "variables": "n=moles e-, F=96485 C"
-                },
-                {
-                  "id": "form-chem-adv-ap-1024",
-                  "name": "pOH",
-                  "equation": "pOH = -log[OH-]",
-                  "latex": "pOH = -\\log[OH^-]",
-                  "variables": "hydroxide concentration"
-                },
-                {
-                  "id": "form-chem-adv-ap-1034",
-                  "name": "Mass defect energy",
-                  "equation": "E = m c^2",
-                  "latex": "E = mc^2",
-                  "variables": "mass-energy"
-                }
-              ],
+              "formulas": [],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-8-2-1",
@@ -2473,11 +2484,11 @@
               "title": "Solubility Rules, Precipitation & Net Ionic Equations",
               "pages": "132–139",
               "keyFacts": [
-                "A complete ionic equation shows all soluble species as separate ions.",
-                "A net ionic equation keeps only the ions that react and removes spectators.",
-                "Solubility rules predict whether a precipitate forms when solutions mix.",
-                "Gas-evolution reactions produce gases such as CO₂ from carbonate and acid.",
-                "Balancing requires both atoms and total charge to match on each side."
+                "Law of Conservation of Mass: total mass of reactants equals total mass of products, so atoms are rearranged, not created or destroyed.",
+                "Balance an equation by changing coefficients only—never subscripts—and include state symbols (s), (l), (g), and (aq).",
+                "The five reaction types are synthesis, decomposition, combustion, single replacement, and double replacement.",
+                "The mole-ratio bridge converts grams to moles, uses coefficients to switch moles, then converts moles back to grams: g A → mol A → mol B → g B.",
+                "A net ionic equation keeps only the ions that react and removes spectators; solubility rules predict precipitates and gas evolution."
               ],
               "vocab": [
                 {
@@ -2499,39 +2510,52 @@
                 {
                   "term": "Gas-evolution reaction",
                   "definition": "A reaction that produces a gas such as CO₂ or H₂S."
+                },
+                {
+                  "term": "Balanced equation",
+                  "definition": "An equation with correct coefficients so atoms and charge balance on both sides."
+                },
+                {
+                  "term": "Coefficient",
+                  "definition": "A number placed in front of a formula to balance an equation; it changes only the amount, not the substance."
+                },
+                {
+                  "term": "Subscript",
+                  "definition": "A small number in a formula that shows atoms in one unit and must not be changed during balancing."
+                },
+                {
+                  "term": "Law of Conservation of Mass",
+                  "definition": "The total mass of reactants equals the total mass of products in a chemical reaction."
+                },
+                {
+                  "term": "Combustion",
+                  "definition": "A reaction of a fuel with oxygen that produces oxides and releases heat."
                 }
               ],
               "figureIds": [
-                "chem-adv-common-ion"
+                "chem-adv-solubility-net-ionic"
               ],
               "formulas": [
                 {
-                  "id": "form-chem-adv-ap-1005",
-                  "name": "Partial pressure",
-                  "equation": "P_A = X_A P_total",
-                  "latex": "P_A = X_A P_{total}",
-                  "variables": "X_A=mole fraction"
+                  "id": "form-chem-9-1-conservation-of-mass",
+                  "name": "Conservation of Mass",
+                  "equation": "m_reactants = m_products",
+                  "latex": "m_{\\text{reactants}} = m_{\\text{products}}",
+                  "variables": "Total mass of reactants equals total mass of products."
                 },
                 {
-                  "id": "form-chem-adv-ap-1015",
-                  "name": "Nernst equation",
-                  "equation": "E = E° - (RT/nF) ln Q",
-                  "latex": "E = E^\\circ - \\frac{RT}{nF}\\ln Q",
-                  "variables": "Q=reaction quotient"
+                  "id": "form-chem-9-1-mole-ratio-conversion",
+                  "name": "Mole Ratio Conversion",
+                  "equation": "mol B = mol A × (coeff B ÷ coeff A)",
+                  "latex": "n_B = n_A \\times \\dfrac{\\text{coeff } B}{\\text{coeff } A}",
+                  "variables": "Use coefficients from the balanced equation to convert moles of A to moles of B."
                 },
                 {
-                  "id": "form-chem-adv-ap-1025",
-                  "name": "pH + pOH",
-                  "equation": "pH + pOH = 14",
-                  "latex": "pH + pOH = 14",
-                  "variables": "at 25 C"
-                },
-                {
-                  "id": "form-chem-adv-ap-1035",
-                  "name": "Formal charge",
-                  "equation": "FC = V - N - B/2",
-                  "latex": "FC = V - N - \\frac{B}{2}",
-                  "variables": "V=valence, N=nonbonding, B=bonding"
+                  "id": "form-chem-9-1-avogadro-s-number",
+                  "name": "Avogadro's Number",
+                  "equation": "N = n × N_A (N_A = 6.022 × 10²³ mol⁻¹)",
+                  "latex": "N = n \\times N_A",
+                  "variables": "N = number of particles; n = moles; N_A = 6.022 × 10²³ mol⁻¹."
                 }
               ],
               "workedExamples": [
@@ -2657,41 +2681,28 @@
                 {
                   "term": "Oxidation number",
                   "definition": "A bookkeeping number that tracks electron loss and gain."
+                },
+                {
+                  "term": "Synthesis",
+                  "definition": "A reaction in which two or more substances combine to form one product."
+                },
+                {
+                  "term": "Decomposition",
+                  "definition": "A reaction in which one compound breaks down into two or more simpler substances."
+                },
+                {
+                  "term": "Single replacement",
+                  "definition": "A reaction in which an element replaces another element in a compound."
+                },
+                {
+                  "term": "Double replacement",
+                  "definition": "A reaction in which the ions of two compounds exchange partners."
                 }
               ],
               "figureIds": [
                 "chem-adv-half-rxn"
               ],
-              "formulas": [
-                {
-                  "id": "form-chem-adv-ap-1006",
-                  "name": "Dalton total pressure",
-                  "equation": "P_total = P_A + P_B + ...",
-                  "latex": "P_{total} = P_A + P_B + \\cdots",
-                  "variables": "sum of partial pressures"
-                },
-                {
-                  "id": "form-chem-adv-ap-1016",
-                  "name": "Rate constant first order",
-                  "equation": "ln[A]_t - ln[A]_0 = -k t",
-                  "latex": "\\ln[A]_t - \\ln[A]_0 = -kt",
-                  "variables": "first-order integrated"
-                },
-                {
-                  "id": "form-chem-adv-ap-1026",
-                  "name": "Henderson-Hasselbalch",
-                  "equation": "pH = pKa + log([A-]/[HA])",
-                  "latex": "pH = pK_a + \\log\\frac{[A^-]}{[HA]}",
-                  "variables": "buffer"
-                },
-                {
-                  "id": "form-chem-adv-ap-1036",
-                  "name": "Mole fraction",
-                  "equation": "X_A = n_A / n_total",
-                  "latex": "X_A = \\frac{n_A}{n_{total}}",
-                  "variables": "mole fraction"
-                }
-              ],
+              "formulas": [],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-9-2-1",
@@ -2823,6 +2834,14 @@
                 {
                   "term": "Molecular formula",
                   "definition": "The actual number of atoms of each element in a molecule."
+                },
+                {
+                  "term": "Combustion train",
+                  "definition": "A series of absorbers used to measure the CO₂ and H₂O produced by burning a sample."
+                },
+                {
+                  "term": "Mole ratio",
+                  "definition": "The ratio of coefficients in a balanced equation used to convert moles of one substance to moles of another."
                 }
               ],
               "figureIds": [
@@ -2842,6 +2861,13 @@
                   "equation": "Scale Factor = M_molecular / M_empirical",
                   "latex": "\\text{Scale Factor} = \\dfrac{M_{\\text{molecular}}}{M_{\\text{empirical}}}",
                   "variables": "Ratio of molecular to empirical molar mass."
+                },
+                {
+                  "id": "form-chem-10-1-hydrocarbon-combustion",
+                  "name": "Hydrocarbon Combustion",
+                  "equation": "C_xH_y + (x + y/4) O₂ → x CO₂ + (y/2) H₂O",
+                  "latex": "\\text{C}_x\\text{H}_y + \\left(x + \\dfrac{y}{4}\\right)\\text{O}_2 \\rightarrow x\\,\\text{CO}_2 + \\dfrac{y}{2}\\,\\text{H}_2\\text{O}",
+                  "variables": "C_xH_y = hydrocarbon; x, y = numbers of C and H atoms."
                 }
               ],
               "workedExamples": [
@@ -2970,7 +2996,7 @@
                 }
               ],
               "figureIds": [
-                "chem-adv-multistep-energy"
+                "chem-adv-limiting-excess"
               ],
               "formulas": [
                 {
@@ -3127,10 +3153,14 @@
                 {
                   "term": "Universal gas constant (R)",
                   "definition": "R = 0.08206 L·atm/(mol·K) for pressure in atm and volume in L."
+                },
+                {
+                  "term": "STP (standard temperature and pressure)",
+                  "definition": "The reference condition of 0 °C (273.15 K) and 1 atm, where one mole of ideal gas occupies 22.4 L."
                 }
               ],
               "figureIds": [
-                "chem-adv-maxwell-molar"
+                "chem-adv-ideal-gas"
               ],
               "formulas": [
                 {
@@ -3444,6 +3474,13 @@
                   "equation": "Rate₁/Rate₂ = √(M₂/M₁)",
                   "latex": "\\dfrac{\\text{Rate}_1}{\\text{Rate}_2} = \\sqrt{\\dfrac{M_2}{M_1}}",
                   "variables": "Lighter gases effuse faster."
+                },
+                {
+                  "id": "form-chem-12-1-molecular-kinetic-energy",
+                  "name": "Molecular Kinetic Energy",
+                  "equation": "KE = ½ m v²",
+                  "latex": "KE = \\dfrac{1}{2} m v^2",
+                  "variables": "m = molecular mass; v = molecular speed."
                 }
               ],
               "workedExamples": [
@@ -3569,6 +3606,10 @@
                 {
                   "term": "Standard molar volume",
                   "definition": "The volume of one mole of ideal gas at STP, 22.4 L."
+                },
+                {
+                  "term": "Compressibility factor",
+                  "definition": "The ratio Z = PV/nRT that shows how far a real gas deviates from ideal behavior."
                 }
               ],
               "figureIds": [
@@ -3729,6 +3770,10 @@
                 {
                   "term": "Dilution",
                   "definition": "Adding solvent to lower concentration while keeping moles of solute constant."
+                },
+                {
+                  "term": "Serial dilution",
+                  "definition": "A stepwise dilution that lowers concentration by the same factor in each step."
                 }
               ],
               "figureIds": [
@@ -3888,6 +3933,14 @@
                 {
                   "term": "Calibration curve",
                   "definition": "A graph of absorbance versus known concentrations used to find unknowns."
+                },
+                {
+                  "term": "Molar absorptivity",
+                  "definition": "The constant ε in the Beer-Lambert law that measures how strongly a solute absorbs light."
+                },
+                {
+                  "term": "Transmittance",
+                  "definition": "The fraction of incident light that passes through a sample, T = I/I₀."
                 }
               ],
               "figureIds": [
@@ -4033,6 +4086,10 @@
                 {
                   "term": "Volatile liquid",
                   "definition": "A liquid that evaporates readily and contributes to vapor pressure."
+                },
+                {
+                  "term": "Ion pairing",
+                  "definition": "The attraction between oppositely charged ions in solution that reduces their independence."
                 }
               ],
               "figureIds": [
@@ -4344,6 +4401,18 @@
                 {
                   "term": "Heat capacity",
                   "definition": "The heat needed to raise the temperature of an object by 1 °C."
+                },
+                {
+                  "term": "Calorimetry constant",
+                  "definition": "The heat capacity of a calorimeter, C_cal, used to correct measured heat."
+                },
+                {
+                  "term": "Bomb calorimeter",
+                  "definition": "A constant-volume calorimeter used to measure combustion heats."
+                },
+                {
+                  "term": "Coffee-cup calorimeter",
+                  "definition": "A simple constant-pressure calorimeter used for solution reactions."
                 }
               ],
               "figureIds": [
@@ -4495,6 +4564,14 @@
                 {
                   "term": "Thermochemical equation",
                   "definition": "A balanced equation that includes the enthalpy change."
+                },
+                {
+                  "term": "State function",
+                  "definition": "A property that depends only on the current state of a system, not on its path."
+                },
+                {
+                  "term": "Enthalpy of formation",
+                  "definition": "The enthalpy change when one mole of a compound forms from its elements."
                 }
               ],
               "figureIds": [
@@ -4647,6 +4724,14 @@
                 {
                   "term": "Standard molar entropy (S°)",
                   "definition": "The entropy of one mole of a substance in its standard state."
+                },
+                {
+                  "term": "Entropy of the universe",
+                  "definition": "The sum of system entropy and surroundings entropy; it increases in every spontaneous process."
+                },
+                {
+                  "term": "Degrees of freedom",
+                  "definition": "The independent ways a molecule can store energy, such as translation, rotation, and vibration."
                 }
               ],
               "figureIds": [
@@ -4784,6 +4869,14 @@
                 {
                   "term": "Equilibrium constant (K)",
                   "definition": "The ratio of product to reactant activities at equilibrium."
+                },
+                {
+                  "term": "Thermodynamic favorability",
+                  "definition": "The tendency of a process to occur spontaneously, shown by ΔG < 0."
+                },
+                {
+                  "term": "Coupled reactions",
+                  "definition": "Two reactions linked through a common intermediate, where a spontaneous one drives a nonspontaneous one."
                 }
               ],
               "figureIds": [
@@ -4810,6 +4903,13 @@
                   "equation": "ΔG = ΔG° + RT ln Q",
                   "latex": "\\Delta G = \\Delta G^\\circ + RT\\ln Q",
                   "variables": "Free energy under nonstandard conditions."
+                },
+                {
+                  "id": "form-chem-16-2-standard-free-energy-of-re",
+                  "name": "Standard Free Energy of Reaction",
+                  "equation": "ΔG°_rxn = Σn ΔG°_f(products) − Σm ΔG°_f(reactants)",
+                  "latex": "\\Delta G^\\circ_{\\text{rxn}} = \\sum n\\,\\Delta G^\\circ_f(\\text{products}) - \\sum m\\,\\Delta G^\\circ_f(\\text{reactants})",
+                  "variables": "n, m = stoichiometric coefficients; ΔG°_f = standard free energy of formation."
                 }
               ],
               "workedExamples": [
@@ -4951,10 +5051,14 @@
                 {
                   "term": "Initial rate",
                   "definition": "The reaction rate measured at the start, before concentrations change much."
+                },
+                {
+                  "term": "Pseudo-first-order",
+                  "definition": "A second-order reaction made to look first order by using a large excess of one reactant."
                 }
               ],
               "figureIds": [
-                "chem-adv-arrhenius-plot"
+                "chem-adv-initial-rates"
               ],
               "formulas": [
                 {
@@ -5128,6 +5232,20 @@
                   "equation": "1/[A]_t = kt + 1/[A]_0",
                   "latex": "\\dfrac{1}{[A]_t} = kt + \\dfrac{1}{[A]_0}",
                   "variables": "A plot of 1/[A] vs t is linear."
+                },
+                {
+                  "id": "form-chem-17-2-zero-order-half-life",
+                  "name": "Zero-Order Half-Life",
+                  "equation": "t₁/₂ = [A]₀ / (2k)",
+                  "latex": "t_{1/2} = \\dfrac{[A]_0}{2k}",
+                  "variables": "k = rate constant; [A]₀ = initial concentration."
+                },
+                {
+                  "id": "form-chem-17-2-second-order-half-life",
+                  "name": "Second-Order Half-Life",
+                  "equation": "t₁/₂ = 1 / (k[A]₀)",
+                  "latex": "t_{1/2} = \\dfrac{1}{k[A]_0}",
+                  "variables": "k = rate constant; [A]₀ = initial concentration."
                 }
               ],
               "workedExamples": [
@@ -5261,41 +5379,24 @@
                 {
                   "term": "Molecularity",
                   "definition": "The number of reactant particles in an elementary step."
+                },
+                {
+                  "term": "Unimolecular",
+                  "definition": "A reaction step in which one molecule rearranges or breaks apart."
+                },
+                {
+                  "term": "Bimolecular",
+                  "definition": "A reaction step in which two molecules collide and react."
+                },
+                {
+                  "term": "Pre-equilibrium",
+                  "definition": "A fast reversible step before a slow step that sets intermediate concentrations."
                 }
               ],
               "figureIds": [
                 "chem-adv-multistep-energy"
               ],
-              "formulas": [
-                {
-                  "id": "form-chem-adv-ap-1007",
-                  "name": "Density",
-                  "equation": "D = m/V",
-                  "latex": "D = \\frac{m}{V}",
-                  "variables": "D=density"
-                },
-                {
-                  "id": "form-chem-adv-ap-1017",
-                  "name": "Half life first order",
-                  "equation": "t_1/2 = 0.693/k",
-                  "latex": "t_{1/2} = \\frac{0.693}{k}",
-                  "variables": "first-order"
-                },
-                {
-                  "id": "form-chem-adv-ap-1027",
-                  "name": "Ka",
-                  "equation": "Ka = [H3O+][A-]/[HA]",
-                  "latex": "K_a = \\frac{[H_3O^+][A^-]}{[HA]}",
-                  "variables": "acid dissociation"
-                },
-                {
-                  "id": "form-chem-adv-ap-1037",
-                  "name": "Heat capacity",
-                  "equation": "q = C ΔT",
-                  "latex": "q = C\\Delta T",
-                  "variables": "C=heat capacity"
-                }
-              ],
+              "formulas": [],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-18-1-1",
@@ -5419,6 +5520,22 @@
                 {
                   "term": "Catalyst",
                   "definition": "A substance that lowers activation energy without being consumed."
+                },
+                {
+                  "term": "Transition state",
+                  "definition": "The highest-energy arrangement along a reaction path."
+                },
+                {
+                  "term": "Activated complex",
+                  "definition": "The unstable species at the transition state that forms during a reaction."
+                },
+                {
+                  "term": "Homogeneous catalyst",
+                  "definition": "A catalyst in the same phase as the reactants."
+                },
+                {
+                  "term": "Heterogeneous catalyst",
+                  "definition": "A catalyst in a different phase from the reactants."
                 }
               ],
               "figureIds": [
@@ -5582,7 +5699,7 @@
                 }
               ],
               "figureIds": [
-                "chem-adv-ice-table"
+                "chem-adv-kp-kc"
               ],
               "formulas": [
                 {
@@ -5718,6 +5835,10 @@
                 {
                   "term": "5% rule",
                   "definition": "An approximation that ignores x if it is less than 5% of the initial concentration."
+                },
+                {
+                  "term": "5% approximation",
+                  "definition": "A rule that lets x be dropped from K expressions when x is less than 5% of the initial concentration."
                 },
                 {
                   "term": "Quadratic formula",
@@ -5875,10 +5996,14 @@
                 {
                   "term": "Ion product (Q_sp)",
                   "definition": "The same product as K_sp but using current ion concentrations."
+                },
+                {
+                  "term": "Selective precipitation",
+                  "definition": "Separating ions by adding a reagent that precipitates one ion before another."
                 }
               ],
               "figureIds": [
-                "chem-adv-buffer-zone"
+                "chem-adv-ksp-precip"
               ],
               "formulas": [
                 {
@@ -5998,6 +6123,10 @@
                   "definition": "A decrease in solubility caused by an ion already present in solution."
                 },
                 {
+                  "term": "Common ion",
+                  "definition": "An ion already present in solution from another source that shifts an equilibrium."
+                },
+                {
                   "term": "Le Châtelier’s principle",
                   "definition": "A system at equilibrium shifts to counteract a disturbance."
                 },
@@ -6017,36 +6146,7 @@
               "figureIds": [
                 "chem-adv-common-ion"
               ],
-              "formulas": [
-                {
-                  "id": "form-chem-adv-ap-1008",
-                  "name": "Kinetic energy",
-                  "equation": "KE = 1/2 m v^2",
-                  "latex": "KE = \\frac{1}{2}mv^2",
-                  "variables": "m=mass, v=velocity"
-                },
-                {
-                  "id": "form-chem-adv-ap-1018",
-                  "name": "Second order integrated",
-                  "equation": "1/[A]_t - 1/[A]_0 = k t",
-                  "latex": "\\frac{1}{[A]_t} - \\frac{1}{[A]_0} = kt",
-                  "variables": "second-order"
-                },
-                {
-                  "id": "form-chem-adv-ap-1028",
-                  "name": "Kb",
-                  "equation": "Kb = [OH-][HB+]/[B]",
-                  "latex": "K_b = \\frac{[OH^-][HB^+]}{[B]}",
-                  "variables": "base dissociation"
-                },
-                {
-                  "id": "form-chem-adv-ap-1038",
-                  "name": "Gibbs and E",
-                  "equation": "ΔG = -n F E_cell",
-                  "latex": "\\Delta G = -nFE_{cell}",
-                  "variables": "electrochemistry"
-                }
-              ],
+              "formulas": [],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-20-2-1",
@@ -6186,10 +6286,14 @@
                 {
                   "term": "Percent ionization",
                   "definition": "The fraction of weak acid that dissociates, times 100%."
+                },
+                {
+                  "term": "Amphiprotic",
+                  "definition": "A species that can act as both an acid and a base."
                 }
               ],
               "figureIds": [
-                "chem-adv-acid-strength"
+                "chem-adv-autoionization-ice"
               ],
               "formulas": [
                 {
@@ -6219,6 +6323,20 @@
                   "equation": "% Ionization = [H⁺]_eq/[HA]_0 × 100%",
                   "latex": "\\%\\text{ Ionization} = \\dfrac{[\\text{H}^+]_{\\text{eq}}}{[\\text{HA}]_0} \\times 100\\%",
                   "variables": "Fraction of weak acid dissociated."
+                },
+                {
+                  "id": "form-chem-21-1-pka",
+                  "name": "pKa",
+                  "equation": "pK_a = −log K_a",
+                  "latex": "\\text{p}K_a = -\\log K_a",
+                  "variables": "K_a = acid ionization constant."
+                },
+                {
+                  "id": "form-chem-21-1-pkb",
+                  "name": "pKb",
+                  "equation": "pK_b = −log K_b",
+                  "latex": "\\text{p}K_b = -\\log K_b",
+                  "variables": "K_b = base ionization constant."
                 }
               ],
               "workedExamples": [
@@ -6342,6 +6460,10 @@
                   "definition": "An acid that can donate more than one proton."
                 },
                 {
+                  "term": "Polyprotic",
+                  "definition": "A term for an acid that can donate more than one proton."
+                },
+                {
                   "term": "Acid strength",
                   "definition": "The tendency of an acid to donate a proton."
                 }
@@ -6349,29 +6471,7 @@
               "figureIds": [
                 "chem-adv-acid-strength"
               ],
-              "formulas": [
-                {
-                  "id": "form-chem-adv-ap-1009",
-                  "name": "Specific heat",
-                  "equation": "q = m c ΔT",
-                  "latex": "q = mc\\Delta T",
-                  "variables": "q=heat, c=specific heat"
-                },
-                {
-                  "id": "form-chem-adv-ap-1019",
-                  "name": "Zero order integrated",
-                  "equation": "[A]_t - [A]_0 = -k t",
-                  "latex": "[A]_t - [A]_0 = -kt",
-                  "variables": "zero-order"
-                },
-                {
-                  "id": "form-chem-adv-ap-1029",
-                  "name": "Ka*Kb = Kw",
-                  "equation": "Ka * Kb = Kw",
-                  "latex": "K_a K_b = K_w",
-                  "variables": "conjugate pair"
-                }
-              ],
+              "formulas": [],
               "workedExamples": [
                 {
                   "id": "ex-chem-advanced-21-2-1",
@@ -6652,6 +6752,13 @@
                   "equation": "pH_half-equiv = pK_a",
                   "latex": "\\text{pH}_{\\text{half-equiv}} = \\text{p}K_a",
                   "variables": "At half-equivalence, pH equals pK_a."
+                },
+                {
+                  "id": "form-chem-22-2-1-1-neutralization-titrati",
+                  "name": "1:1 Neutralization / Titration",
+                  "equation": "M_A V_A = M_B V_B",
+                  "latex": "M_A V_A = M_B V_B",
+                  "variables": "M_A, V_A = molarity and volume of acid; M_B, V_B = molarity and volume of base."
                 }
               ],
               "workedExamples": [
@@ -6793,6 +6900,30 @@
                 {
                   "term": "Line notation",
                   "definition": "A shorthand for a galvanic cell: anode | anode ion || cathode ion | cathode."
+                },
+                {
+                  "term": "Galvanic (voltaic) cell",
+                  "definition": "An electrochemical cell that uses a spontaneous redox reaction to make electrical energy."
+                },
+                {
+                  "term": "Salt bridge",
+                  "definition": "A tube of electrolyte that connects two half-cells and keeps charge neutral."
+                },
+                {
+                  "term": "Standard reduction potential",
+                  "definition": "The reduction potential of a half-reaction at 1 M, 1 atm, and 25 °C."
+                },
+                {
+                  "term": "Faraday constant",
+                  "definition": "The charge of one mole of electrons, F = 96,485 C/mol e⁻."
+                },
+                {
+                  "term": "Anode",
+                  "definition": "The electrode where oxidation occurs; electrons leave the cell at the anode."
+                },
+                {
+                  "term": "Cathode",
+                  "definition": "The electrode where reduction occurs; electrons enter the cell at the cathode."
                 }
               ],
               "figureIds": [
@@ -6819,6 +6950,20 @@
                   "equation": "E_cell = E°_cell − (0.0592 V/n) log Q",
                   "latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\dfrac{0.0592\\text{ V}}{n}\\log Q",
                   "variables": "At 25 °C."
+                },
+                {
+                  "id": "form-chem-23-1-cell-potential-and-k",
+                  "name": "Cell Potential and K",
+                  "equation": "E°_cell = (RT / nF) ln K",
+                  "latex": "E^\\circ_{\\text{cell}} = \\dfrac{RT}{nF}\\ln K",
+                  "variables": "R = 8.314 J/(mol·K); T = temperature; n = moles of electrons; F = Faraday constant; K = equilibrium constant."
+                },
+                {
+                  "id": "form-chem-23-1-nonstandard-free-energy",
+                  "name": "Nonstandard Free Energy",
+                  "equation": "ΔG = −n F E_cell",
+                  "latex": "\\Delta G = -n F E_{\\text{cell}}",
+                  "variables": "n = moles of electrons; F = Faraday constant; E_cell = cell potential."
                 }
               ],
               "workedExamples": [
@@ -6944,6 +7089,14 @@
                 {
                   "term": "Electroplating",
                   "definition": "Depositing a metal onto a surface by electrolysis."
+                },
+                {
+                  "term": "Overpotential",
+                  "definition": "The extra voltage needed beyond the theoretical value to drive an electrolysis reaction."
+                },
+                {
+                  "term": "Electrolysis",
+                  "definition": "The use of electrical energy to drive a nonspontaneous chemical reaction."
                 }
               ],
               "figureIds": [
@@ -7096,6 +7249,10 @@
                 {
                   "term": "Band of stability",
                   "definition": "The region of stable n/p ratios on a plot of N versus Z."
+                },
+                {
+                  "term": "Decay constant",
+                  "definition": "The first-order rate constant k that sets how fast a radioactive sample decays."
                 }
               ],
               "figureIds": [
@@ -7226,6 +7383,10 @@
                   "definition": "The difference between a nucleus’s mass and the sum of its nucleon masses."
                 },
                 {
+                  "term": "Mass defect",
+                  "definition": "The difference between the mass of a nucleus and the total mass of its separate nucleons."
+                },
+                {
                   "term": "Binding energy",
                   "definition": "The energy that holds a nucleus together, E = Δmc²."
                 },
@@ -7240,6 +7401,10 @@
                 {
                   "term": "Binding energy per nucleon",
                   "definition": "Binding energy divided by mass number; it peaks near Fe-56."
+                },
+                {
+                  "term": "Chain reaction",
+                  "definition": "A self-sustaining fission process in which released neutrons trigger more fission events."
                 }
               ],
               "figureIds": [

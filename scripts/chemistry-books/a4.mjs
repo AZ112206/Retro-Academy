@@ -45,7 +45,7 @@ export const unitsPart4 = [
             SA('medium', 'Why does reversing a reaction invert K?', 'The numerator and denominator of the equilibrium expression swap, so K becomes 1/K.', 'Swapping products and reactants inverts the ratio.'),
             MC('medium', 'What is K for a reaction that is the sum of two reactions with K₁ = 2 and K₂ = 3?', ['A) 5', 'B) 6', 'C) 1', 'D) 0.67'], 'B) 6', 'Adding reactions multiplies K: 2 × 3 = 6.')
           ],
-          []
+          ['chem-adv-kp-kc']
         ),
         S('ICE Tables, 5% Approximation Rule & Quadratic Solving',
           [
@@ -58,6 +58,7 @@ export const unitsPart4 = [
           [
             ['ICE table', 'A table of Initial, Change, and Equilibrium concentrations.'],
             ['5% rule', 'An approximation that ignores x if it is less than 5% of the initial concentration.'],
+            ['5% approximation', 'A rule that lets x be dropped from K expressions when x is less than 5% of the initial concentration.'],
             ['Quadratic formula', 'A method to solve ax² + bx + c = 0 exactly.'],
             ['Le Châtelier’s principle', 'A system at equilibrium shifts to counteract a disturbance.'],
             ['Equilibrium concentration', 'The concentration of a species at equilibrium.']
@@ -93,7 +94,8 @@ export const unitsPart4 = [
             ['Molar solubility (s)', 'The moles of salt that dissolve per liter to reach saturation.'],
             ['Precipitation', 'The formation of a solid from ions in solution.'],
             ['Common ion effect', 'A decrease in solubility caused by an ion already present in solution.'],
-            ['Ion product (Q_sp)', 'The same product as K_sp but using current ion concentrations.']
+            ['Ion product (Q_sp)', 'The same product as K_sp but using current ion concentrations.'],
+            ['Selective precipitation', 'Separating ions by adding a reagent that precipitates one ion before another.']
           ],
           [
             ['Solubility Product', 'K_sp = [A⁺]^a[B⁻]^b', String.raw`K_{sp} = [A^+]^{a}[B^-]^{b}`, 'Ion concentrations raised to their stoichiometric coefficients.']
@@ -109,7 +111,7 @@ export const unitsPart4 = [
             SA('medium', 'Why does a common ion decrease solubility?', 'The added common ion shifts the dissolution equilibrium left by Le Châtelier’s principle, reducing solubility.', 'Common ion shifts equilibrium left.'),
             MC('medium', 'For a 1:2 salt AB₂, K_sp = 4s³.', ['A) True', 'B) False', 'C) Only for 1:1 salts', 'D) Only for 2:1 salts'], 'A) True', 'For AB₂, K_sp = (s)(2s)² = 4s³.')
           ],
-          []
+          ['chem-adv-ksp-precip']
         ),
         S('Common Ion Effect & pH Effect on Solubility',
           [
@@ -121,6 +123,7 @@ export const unitsPart4 = [
           ],
           [
             ['Common ion effect', 'A decrease in solubility caused by an ion already present in solution.'],
+            ['Common ion', 'An ion already present in solution from another source that shifts an equilibrium.'],
             ['Le Châtelier’s principle', 'A system at equilibrium shifts to counteract a disturbance.'],
             ['Basic anion', 'An anion that can accept protons and acts as a weak base.'],
             ['Solubility', 'The amount of solute that dissolves in a given amount of solvent.'],
@@ -161,13 +164,16 @@ export const unitsPart4 = [
             ['Ion product of water (K_w)', 'K_w = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 25 °C.'],
             ['Acid ionization constant (K_a)', 'The equilibrium constant for a weak acid dissociating.'],
             ['Base ionization constant (K_b)', 'The equilibrium constant for a weak base reacting with water.'],
-            ['Percent ionization', 'The fraction of weak acid that dissociates, times 100%.']
+            ['Percent ionization', 'The fraction of weak acid that dissociates, times 100%.'],
+            ['Amphiprotic', 'A species that can act as both an acid and a base.']
           ],
           [
             ['Ion Product of Water', 'K_w = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴', String.raw`K_w = [\text{H}^+][\text{OH}^-] = 1.0 \times 10^{-14}`, 'At 25 °C.'],
             ['Conjugate Pair Relation', 'K_a K_b = K_w', String.raw`K_a K_b = K_w`, 'For a conjugate acid-base pair.'],
             ['pK Sum', 'pK_a + pK_b = 14', String.raw`\text{p}K_a + \text{p}K_b = 14`, 'At 25 °C.'],
-            ['Percent Ionization', '% Ionization = [H⁺]_eq/[HA]_0 × 100%', String.raw`\%\text{ Ionization} = \dfrac{[\text{H}^+]_{\text{eq}}}{[\text{HA}]_0} \times 100\%`, 'Fraction of weak acid dissociated.']
+            ['Percent Ionization', '% Ionization = [H⁺]_eq/[HA]_0 × 100%', String.raw`\%\text{ Ionization} = \dfrac{[\text{H}^+]_{\text{eq}}}{[\text{HA}]_0} \times 100\%`, 'Fraction of weak acid dissociated.'],
+            ['pKa', 'pK_a = −log K_a', String.raw`\text{p}K_a = -\log K_a`, 'K_a = acid ionization constant.'],
+            ['pKb', 'pK_b = −log K_b', String.raw`\text{p}K_b = -\log K_b`, 'K_b = base ionization constant.']
           ],
           [
             { title: 'Find pH of a Weak Acid', prompt: 'Find the pH of 0.10 M acetic acid with K_a = 1.8 × 10⁻⁵.', steps: ['Given: [HA]_0 = 0.10 M, K_a = 1.8 × 10⁻⁵.', 'Formula: K_a = x²/(0.10 − x) ≈ x²/0.10.', 'Symbolic solve: x = √(K_a × 0.10).', 'Substitute: x = √(1.8 × 10⁻⁶) = 1.34 × 10⁻³ M.', 'Solve with units: pH = −log(1.34 × 10⁻³) = 2.87.', 'Sanity check: weak acid pH is between 1 and 7.'], answer: 'pH = 2.87' },
@@ -180,7 +186,7 @@ export const unitsPart4 = [
             SA('medium', 'Why is percent ionization higher in more dilute weak acid solutions?', 'Dilution shifts the dissociation equilibrium toward more ionization to maintain K_a, increasing percent ionization.', 'Dilution increases percent ionization.'),
             MC('medium', 'For a conjugate pair, K_a × K_b equals what?', ['A) 0', 'B) 1', 'C) K_w', 'D) K_sp'], 'C) K_w', 'K_a K_b = K_w for conjugates.')
           ],
-          []
+          ['chem-adv-autoionization-ice']
         ),
         S('Salt Hydrolysis & Polyprotic Acids (Intro)',
           [
@@ -195,6 +201,7 @@ export const unitsPart4 = [
             ['Conjugate acid', 'The species formed when a base gains a proton.'],
             ['Conjugate base', 'The species formed when an acid loses a proton.'],
             ['Polyprotic acid', 'An acid that can donate more than one proton.'],
+            ['Polyprotic', 'A term for an acid that can donate more than one proton.'],
             ['Acid strength', 'The tendency of an acid to donate a proton.']
           ],
           [],
@@ -260,7 +267,8 @@ export const unitsPart4 = [
             ['Titration curve', 'A graph of pH versus volume of titrant added.']
           ],
           [
-            ['Half-Equivalence pH', 'pH_half-equiv = pK_a', String.raw`\text{pH}_{\text{half-equiv}} = \text{p}K_a`, 'At half-equivalence, pH equals pK_a.']
+            ['Half-Equivalence pH', 'pH_half-equiv = pK_a', String.raw`\text{pH}_{\text{half-equiv}} = \text{p}K_a`, 'At half-equivalence, pH equals pK_a.'],
+            ['1:1 Neutralization / Titration', 'M_A V_A = M_B V_B', String.raw`M_A V_A = M_B V_B`, 'M_A, V_A = molarity and volume of acid; M_B, V_B = molarity and volume of base.']
           ],
           [
             { title: 'Read a Titration Curve', prompt: 'A weak acid–strong base titration has pK_a = 4.75. What is the pH at the half-equivalence point?', steps: ['Given: pK_a = 4.75.', 'Formula: pH_half-equiv = pK_a.', 'Symbolic solve: substitute directly.', 'Substitute: 4.75.', 'Solve with units: pH = 4.75.', 'Sanity check: half-equivalence occurs at the midpoint of the buffer region.'], answer: '4.75' },
@@ -296,12 +304,20 @@ export const unitsPart4 = [
             ['Cell potential (E_cell)', 'The voltage of an electrochemical cell.'],
             ['Faraday constant (F)', 'F = 96,485 C/mol e⁻.'],
             ['Nernst equation', 'E_cell = E°_cell − (0.0592 V/n) log Q at 25 °C.'],
-            ['Line notation', 'A shorthand for a galvanic cell: anode | anode ion || cathode ion | cathode.']
+            ['Line notation', 'A shorthand for a galvanic cell: anode | anode ion || cathode ion | cathode.'],
+            ['Galvanic (voltaic) cell', 'An electrochemical cell that uses a spontaneous redox reaction to make electrical energy.'],
+            ['Salt bridge', 'A tube of electrolyte that connects two half-cells and keeps charge neutral.'],
+            ['Standard reduction potential', 'The reduction potential of a half-reaction at 1 M, 1 atm, and 25 °C.'],
+            ['Faraday constant', 'The charge of one mole of electrons, F = 96,485 C/mol e⁻.'],
+            ['Anode', 'The electrode where oxidation occurs; electrons leave the cell at the anode.'],
+            ['Cathode', 'The electrode where reduction occurs; electrons enter the cell at the cathode.']
           ],
           [
             ['Standard Cell Potential', 'E°_cell = E°_cathode − E°_anode', String.raw`E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}}`, 'Cathode reduction potential minus anode reduction potential.'],
             ['ΔG° from E°', 'ΔG° = −n F E°_cell', String.raw`\Delta G^\circ = -n F E^\circ_{\text{cell}}`, 'F = 96,485 C/mol e⁻.'],
-            ['Nernst Equation', 'E_cell = E°_cell − (0.0592 V/n) log Q', String.raw`E_{\text{cell}} = E^\circ_{\text{cell}} - \dfrac{0.0592\text{ V}}{n}\log Q`, 'At 25 °C.']
+            ['Nernst Equation', 'E_cell = E°_cell − (0.0592 V/n) log Q', String.raw`E_{\text{cell}} = E^\circ_{\text{cell}} - \dfrac{0.0592\text{ V}}{n}\log Q`, 'At 25 °C.'],
+            ['Cell Potential and K', 'E°_cell = (RT / nF) ln K', String.raw`E^\circ_{\text{cell}} = \dfrac{RT}{nF}\ln K`, 'R = 8.314 J/(mol·K); T = temperature; n = moles of electrons; F = Faraday constant; K = equilibrium constant.'],
+            ['Nonstandard Free Energy', 'ΔG = −n F E_cell', String.raw`\Delta G = -n F E_{\text{cell}}`, 'n = moles of electrons; F = Faraday constant; E_cell = cell potential.']
           ],
           [
             { title: 'Compute Cell Potential and Spontaneity', prompt: 'A galvanic cell has E°_cathode = +0.80 V and E°_anode = −0.14 V. Find E°_cell and state if it is spontaneous.', steps: ['Given: E°_cathode = +0.80 V, E°_anode = −0.14 V.', 'Formula: E°_cell = E°_cathode − E°_anode.', 'Symbolic solve: substitute directly.', 'Substitute: 0.80 − (−0.14).', 'Solve with units: E°_cell = 0.94 V.', 'Sanity check: positive E°_cell means spontaneous.'], answer: 'E°_cell = 0.94 V; spontaneous' },
@@ -329,7 +345,9 @@ export const unitsPart4 = [
             ['Faraday’s law', 'The amount of substance produced is proportional to the charge passed.'],
             ['Current (I)', 'The rate of charge flow, measured in amperes (C/s).'],
             ['Charge (q)', 'The total electrical charge passed, q = I t.'],
-            ['Electroplating', 'Depositing a metal onto a surface by electrolysis.']
+            ['Electroplating', 'Depositing a metal onto a surface by electrolysis.'],
+            ['Overpotential', 'The extra voltage needed beyond the theoretical value to drive an electrolysis reaction.'],
+            ['Electrolysis', 'The use of electrical energy to drive a nonspontaneous chemical reaction.']
           ],
           [
             ['Charge', 'q = I t', String.raw`q = I t`, 'Current times time.'],
@@ -363,7 +381,8 @@ export const unitsPart4 = [
             ['Beta decay (β⁻)', 'A neutron converts to a proton, emitting an electron.'],
             ['Positron emission (β⁺)', 'A proton converts to a neutron, emitting a positron.'],
             ['Electron capture', 'A proton captures an electron and becomes a neutron.'],
-            ['Band of stability', 'The region of stable n/p ratios on a plot of N versus Z.']
+            ['Band of stability', 'The region of stable n/p ratios on a plot of N versus Z.'],
+            ['Decay constant', 'The first-order rate constant k that sets how fast a radioactive sample decays.']
           ],
           [
             ['First-Order Decay', 'ln(N_t/N_0) = −kt', String.raw`\ln\!\left(\dfrac{N_t}{N_0}\right) = -kt`, 'N_t and N_0 are amounts at time t and 0.'],
@@ -392,10 +411,12 @@ export const unitsPart4 = [
           ],
           [
             ['Mass defect (Δm)', 'The difference between a nucleus’s mass and the sum of its nucleon masses.'],
+            ['Mass defect', 'The difference between the mass of a nucleus and the total mass of its separate nucleons.'],
             ['Binding energy', 'The energy that holds a nucleus together, E = Δmc².'],
             ['Fission', 'The splitting of a heavy nucleus into smaller nuclei.'],
             ['Fusion', 'The combining of light nuclei into a heavier nucleus.'],
-            ['Binding energy per nucleon', 'Binding energy divided by mass number; it peaks near Fe-56.']
+            ['Binding energy per nucleon', 'Binding energy divided by mass number; it peaks near Fe-56.'],
+            ['Chain reaction', 'A self-sustaining fission process in which released neutrons trigger more fission events.']
           ],
           [
             ['Mass-Energy Equivalence', 'E = Δmc²', String.raw`E = \Delta m c^2`, 'Mass defect converted to energy; 1 amu ≈ 931.5 MeV.']

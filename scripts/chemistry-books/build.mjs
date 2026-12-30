@@ -21,17 +21,17 @@ const root = join(here, '..', '..', 'src', 'Game play', 'High School game play',
 
 const QUOTAS = {
   standard: {
-    chapters: 16, facts: [5, 5], formulas: [0, 10], vocab: [4, 6], examples: [1, 2], problems: [5, 5],
+    chapters: 16, facts: [5, 5], formulas: [0, 10], vocab: [4, 7], examples: [1, 2], problems: [5, 5],
     allowedTypes: ['multiple_choice', 'short_answer'], allowedDiff: ['easy', 'medium'],
     requiredTypes: ['multiple_choice', 'short_answer']
   },
   honors: {
-    chapters: 20, facts: [5, 5], formulas: [0, 5], vocab: [4, 6], examples: [1, 2], problems: [5, 5],
+    chapters: 20, facts: [5, 5], formulas: [0, 10], vocab: [4, 10], examples: [1, 2], problems: [5, 5],
     allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'],
     requiredTypes: ['multiple_choice', 'calculation', 'short_answer']
   },
   advanced: {
-    chapters: 24, facts: [4, 5], formulas: [0, 5], vocab: [4, 5], examples: [2, 2], problems: [4, 5],
+    chapters: 24, facts: [4, 5], formulas: [0, 10], vocab: [4, 12], examples: [2, 2], problems: [4, 5],
     allowedTypes: ['multiple_choice', 'calculation', 'short_answer'], allowedDiff: ['easy', 'medium', 'hard'],
     requiredTypes: ['multiple_choice', 'calculation', 'short_answer']
   }
@@ -69,8 +69,8 @@ function buildTrack(track, data) {
         const where = `${track} ${sectionNumber}`;
         const facts = sec.facts || [];
         const vocab = (sec.vocab || []).map(([term, definition]) => ({ term, definition }));
-        const formulas = (sec.formulas || []).map(([name, equation, latex, variables, note]) => ({
-          id: `form-chem-${chapterNumber}-${si + 1}-${slug(name)}`,
+        const formulas = (sec.formulas || []).map(([name, equation, latex, variables, note, id]) => ({
+          id: id || `form-chem-${chapterNumber}-${si + 1}-${slug(name)}`,
           name, equation, latex, variables,
           ...(note ? { note } : null)
         }));

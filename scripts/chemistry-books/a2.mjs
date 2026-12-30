@@ -27,7 +27,11 @@ export const unitsPart2 = [
             ['Hydrogen bond', 'A strong attractive force between H on N, O, or F and a lone pair on another molecule.'],
             ['London dispersion force', 'A temporary dipole attraction present in all molecules.'],
             ['Polarizability', 'The ease with which an electron cloud is distorted to form a temporary dipole.'],
-            ['Dipole–dipole force', 'An attraction between the positive end of one polar molecule and the negative end of another.']
+            ['Dipole–dipole force', 'An attraction between the positive end of one polar molecule and the negative end of another.'],
+            ['Induced dipole', 'A temporary dipole created when an electric field or nearby dipole distorts an electron cloud.'],
+            ['Dispersion polarizability', 'The ease of distorting an electron cloud that sets the strength of London dispersion forces.'],
+            ['van der Waals forces', 'The weak intermolecular attractions, including dispersion, dipole–dipole, and induction forces.'],
+            ['Surface tension', 'The energy needed to increase the surface area of a liquid, caused by unbalanced attractive forces at the surface.']
           ],
           [],
           [
@@ -56,9 +60,13 @@ export const unitsPart2 = [
             ['Normal boiling point', 'The temperature at which vapor pressure equals 1 atm.'],
             ['Adhesion', 'The attraction between a liquid and a solid surface.'],
             ['Cohesion', 'The attraction between molecules of the same liquid.'],
-            ['Clausius-Clapeyron equation', 'A relation between vapor pressure and temperature.']
+            ['Clausius-Clapeyron equation', 'A relation between vapor pressure and temperature.'],
+            ['Heat of vaporization', 'The enthalpy change when one mole of a liquid vaporizes at constant pressure.'],
+            ['Capillary action', 'The rise or fall of a liquid in a narrow tube caused by adhesion and cohesion.']
           ],
-          [],
+          [
+            ['Clausius-Clapeyron (2-Point)', 'ln(P₂/P₁) = −(ΔH_vap/R)(1/T₂ − 1/T₁)', String.raw`\ln\!\left(\dfrac{P_2}{P_1}\right) = -\dfrac{\Delta H_{\text{vap}}}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)`, 'P₁, P₂ = vapor pressures; ΔH_vap = enthalpy of vaporization; R = 8.314 J/(mol·K); T₁, T₂ = absolute temperatures.']
+          ],
           [
             { title: 'Read a Vapor Pressure Curve', prompt: 'At what temperature does a liquid boil if its vapor pressure reaches 760 mmHg at 82 °C?', steps: ['Given: vapor pressure = 760 mmHg at 82 °C.', 'Formula: normal boiling point occurs at P_vap = 1 atm = 760 mmHg.', 'Symbolic solve: the boiling point is the temperature where P_vap = 760 mmHg.', 'Substitute: 82 °C.', 'Solve with units: T_b = 82 °C.', 'Sanity check: 760 mmHg is standard atmospheric pressure.'], answer: '82 °C' },
             { title: 'Explain Capillary Rise', prompt: 'Why does water rise in a glass capillary tube?', steps: ['Given: water in a glass tube.', 'Formula: adhesion vs. cohesion.', 'Symbolic solve: water molecules adhere to glass more strongly than they cohere to each other.', 'Substitute: adhesion > cohesion.', 'Solve with units: the liquid rises until gravity balances the capillary force.', 'Sanity check: mercury, with cohesion > adhesion, is depressed instead.'], answer: 'Adhesion exceeds cohesion, so water rises.' }
@@ -87,7 +95,8 @@ export const unitsPart2 = [
             ['Critical point', 'The end of the liquid-gas curve; above it the phases merge.'],
             ['Supercritical fluid', 'A state above the critical point with no distinct liquid or gas phase.'],
             ['Sublimation', 'A phase change directly from solid to gas.'],
-            ['Melting slope', 'The slope of the solid-liquid line; negative for water, positive for most substances.']
+            ['Melting slope', 'The slope of the solid-liquid line; negative for water, positive for most substances.'],
+            ['Phase boundary', 'A line on a phase diagram where two phases coexist in equilibrium.']
           ],
           [],
           [
@@ -116,7 +125,12 @@ export const unitsPart2 = [
             ['Molecular solid', 'A solid held by intermolecular forces between molecules.'],
             ['Metallic solid', 'A solid with delocalized electrons that conducts electricity and heat.'],
             ['Covalent-network solid', 'A solid with atoms linked by covalent bonds throughout the crystal.'],
-            ['Allotrope', 'A different structural form of the same element, such as diamond and graphite.']
+            ['Allotrope', 'A different structural form of the same element, such as diamond and graphite.'],
+            ['Interstitial alloy', 'An alloy in which small atoms occupy holes between larger metal atoms.'],
+            ['Substitutional alloy', 'An alloy in which atoms of one metal replace atoms of another in the lattice.'],
+            ['Semiconductor', 'A solid that conducts electricity only partly, with conductivity rising as temperature increases.'],
+            ['Unit cell', 'The smallest repeating unit that builds the crystal lattice of a solid.'],
+            ['Amorphous solid', 'A solid with no long-range order, such as glass.']
           ],
           [],
           [
@@ -142,20 +156,29 @@ export const unitsPart2 = [
       C('Complex Reactions, Net Ionic & Oxidation States', [
         S('Solubility Rules, Precipitation & Net Ionic Equations',
           [
-            'A complete ionic equation shows all soluble species as separate ions.',
-            'A net ionic equation keeps only the ions that react and removes spectators.',
-            'Solubility rules predict whether a precipitate forms when solutions mix.',
-            'Gas-evolution reactions produce gases such as CO₂ from carbonate and acid.',
-            'Balancing requires both atoms and total charge to match on each side.'
+            'Law of Conservation of Mass: total mass of reactants equals total mass of products, so atoms are rearranged, not created or destroyed.',
+            'Balance an equation by changing coefficients only—never subscripts—and include state symbols (s), (l), (g), and (aq).',
+            'The five reaction types are synthesis, decomposition, combustion, single replacement, and double replacement.',
+            'The mole-ratio bridge converts grams to moles, uses coefficients to switch moles, then converts moles back to grams: g A → mol A → mol B → g B.',
+            'A net ionic equation keeps only the ions that react and removes spectators; solubility rules predict precipitates and gas evolution.'
           ],
           [
             ['Net ionic equation', 'An equation that shows only the ions that participate in a reaction.'],
             ['Spectator ion', 'An ion that appears unchanged on both sides and is canceled.'],
             ['Precipitate', 'An insoluble solid that forms when two solutions mix.'],
             ['Strong electrolyte', 'A substance that fully dissociates into ions in water.'],
-            ['Gas-evolution reaction', 'A reaction that produces a gas such as CO₂ or H₂S.']
+            ['Gas-evolution reaction', 'A reaction that produces a gas such as CO₂ or H₂S.'],
+            ['Balanced equation', 'An equation with correct coefficients so atoms and charge balance on both sides.'],
+            ['Coefficient', 'A number placed in front of a formula to balance an equation; it changes only the amount, not the substance.'],
+            ['Subscript', 'A small number in a formula that shows atoms in one unit and must not be changed during balancing.'],
+            ['Law of Conservation of Mass', 'The total mass of reactants equals the total mass of products in a chemical reaction.'],
+            ['Combustion', 'A reaction of a fuel with oxygen that produces oxides and releases heat.']
           ],
-          [],
+          [
+            ['Conservation of Mass', 'm_reactants = m_products', String.raw`m_{\text{reactants}} = m_{\text{products}}`, 'Total mass of reactants equals total mass of products.'],
+            ['Mole Ratio Conversion', 'mol B = mol A × (coeff B ÷ coeff A)', String.raw`n_B = n_A \times \dfrac{\text{coeff } B}{\text{coeff } A}`, 'Use coefficients from the balanced equation to convert moles of A to moles of B.'],
+            ['Avogadro\'s Number', 'N = n × N_A (N_A = 6.022 × 10²³ mol⁻¹)', String.raw`N = n \times N_A`, 'N = number of particles; n = moles; N_A = 6.022 × 10²³ mol⁻¹.']
+          ],
           [
             { title: 'Write a Net Ionic Equation', prompt: 'Write the net ionic equation for AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq).', steps: ['Given: the molecular equation.', 'Formula: cancel spectator ions.', 'Symbolic solve: complete ionic is Ag⁺ + NO₃⁻ + Na⁺ + Cl⁻ → AgCl(s) + Na⁺ + NO₃⁻.', 'Substitute: remove Na⁺ and NO₃⁻.', 'Solve with units: Ag⁺ + Cl⁻ → AgCl(s).', 'Sanity check: atoms and charge balance.'], answer: 'Ag⁺(aq) + Cl⁻(aq) → AgCl(s)' },
             { title: 'Identify Gas Evolution', prompt: 'Write the net ionic equation for HCl + Na₂CO₃ → NaCl + H₂O + CO₂.', steps: ['Given: the molecular equation.', 'Formula: cancel spectators and split the unstable acid.', 'Symbolic solve: 2H⁺ + CO₃²⁻ → H₂O + CO₂.', 'Substitute: H₂CO₃ decomposes.', 'Solve with units: 2H⁺ + CO₃²⁻ → H₂O + CO₂.', 'Sanity check: atoms and charge balance.'], answer: '2H⁺(aq) + CO₃²⁻(aq) → H₂O(l) + CO₂(g)' }
@@ -167,7 +190,7 @@ export const unitsPart2 = [
             SA('medium', 'Why are solids, liquids, and gases written as whole formulas in net ionic equations?', 'They do not dissociate into separate ions, so they stay together as neutral or ionic compounds.', 'Only soluble strong electrolytes split into ions.'),
             MC('medium', 'Which compound is insoluble in water?', ['A) NaNO₃', 'B) KCl', 'C) PbI₂', 'D) (NH₄)₂SO₄'], 'C) PbI₂', 'Most lead halides are insoluble.')
           ],
-          []
+          ['chem-adv-solubility-net-ionic']
         ),
         S('Activity Series & Half-Reaction Balancing (Acidic Solution)',
           [
@@ -182,7 +205,11 @@ export const unitsPart2 = [
             ['Half-reaction', 'A reaction showing either oxidation or reduction alone.'],
             ['Oxidizing agent', 'The species that gains electrons and is reduced.'],
             ['Reducing agent', 'The species that loses electrons and is oxidized.'],
-            ['Oxidation number', 'A bookkeeping number that tracks electron loss and gain.']
+            ['Oxidation number', 'A bookkeeping number that tracks electron loss and gain.'],
+            ['Synthesis', 'A reaction in which two or more substances combine to form one product.'],
+            ['Decomposition', 'A reaction in which one compound breaks down into two or more simpler substances.'],
+            ['Single replacement', 'A reaction in which an element replaces another element in a compound.'],
+            ['Double replacement', 'A reaction in which the ions of two compounds exchange partners.']
           ],
           [],
           [
@@ -213,11 +240,14 @@ export const unitsPart2 = [
             ['Hydrate', 'A compound that contains water molecules in a fixed ratio.'],
             ['Anhydrous salt', 'The salt remaining after water is removed from a hydrate.'],
             ['Empirical formula', 'The simplest whole-number ratio of atoms in a compound.'],
-            ['Molecular formula', 'The actual number of atoms of each element in a molecule.']
+            ['Molecular formula', 'The actual number of atoms of each element in a molecule.'],
+            ['Combustion train', 'A series of absorbers used to measure the CO₂ and H₂O produced by burning a sample.'],
+            ['Mole ratio', 'The ratio of coefficients in a balanced equation used to convert moles of one substance to moles of another.']
           ],
           [
             ['Moles', 'n = m/M', String.raw`n = \dfrac{m}{M}`, 'Moles equal mass divided by molar mass.'],
-            ['Scale Factor', 'Scale Factor = M_molecular / M_empirical', String.raw`\text{Scale Factor} = \dfrac{M_{\text{molecular}}}{M_{\text{empirical}}}`, 'Ratio of molecular to empirical molar mass.']
+            ['Scale Factor', 'Scale Factor = M_molecular / M_empirical', String.raw`\text{Scale Factor} = \dfrac{M_{\text{molecular}}}{M_{\text{empirical}}}`, 'Ratio of molecular to empirical molar mass.'],
+            ['Hydrocarbon Combustion', 'C_xH_y + (x + y/4) O₂ → x CO₂ + (y/2) H₂O', String.raw`\text{C}_x\text{H}_y + \left(x + \dfrac{y}{4}\right)\text{O}_2 \rightarrow x\,\text{CO}_2 + \dfrac{y}{2}\,\text{H}_2\text{O}`, 'C_xH_y = hydrocarbon; x, y = numbers of C and H atoms.']
           ],
           [
             { title: 'Find x in MgSO₄·xH₂O', prompt: 'A 2.46 g hydrate leaves 1.20 g of anhydrous MgSO₄ after heating. Find x.', steps: ['Given: mass hydrate = 2.46 g, mass anhydrous = 1.20 g.', 'Formula: moles water = (2.46 − 1.20)/18.0; moles MgSO₄ = 1.20/120.4.', 'Symbolic solve: n_water = 1.26/18.0 = 0.0700 mol; n_salt = 1.20/120.4 = 0.00997 mol.', 'Substitute: ratio = 0.0700/0.00997 ≈ 7.', 'Solve with units: x ≈ 7.', 'Sanity check: MgSO₄·7H₂O is Epsom salt.'], answer: 'x ≈ 7 (MgSO₄·7H₂O)' },
@@ -262,7 +292,7 @@ export const unitsPart2 = [
             SA('medium', 'Why is actual yield often less than theoretical yield?', 'Product can be lost during transfer, side reactions can occur, and reactions may not go to completion.', 'Losses and side reactions lower yield.'),
             MC('medium', 'Which reagent is limiting if 0.40 mol A reacts with 0.50 mol B in A + 2B → products?', ['A) A', 'B) B', 'C) Both', 'D) Neither'], 'B) B', '0.40 mol A needs 0.80 mol B, but only 0.50 mol B is present, so B is limiting.')
           ],
-          []
+          ['chem-adv-limiting-excess']
         )
       ])
     ]
@@ -285,7 +315,8 @@ export const unitsPart2 = [
             ['Gas density', 'Mass per unit volume of a gas, D = PM/RT.'],
             ['Molar mass from gas data', 'M = mRT/PV, derived from the ideal gas law.'],
             ['Combined gas law', 'P₁V₁/T₁ = P₂V₂/T₂ for a fixed amount of gas.'],
-            ['Universal gas constant (R)', 'R = 0.08206 L·atm/(mol·K) for pressure in atm and volume in L.']
+            ['Universal gas constant (R)', 'R = 0.08206 L·atm/(mol·K) for pressure in atm and volume in L.'],
+            ['STP (standard temperature and pressure)', 'The reference condition of 0 °C (273.15 K) and 1 atm, where one mole of ideal gas occupies 22.4 L.']
           ],
           [
             ['Ideal Gas Law', 'PV = nRT', String.raw`PV = nRT`, 'R = 0.08206 L·atm/(mol·K); T in Kelvin.'],
@@ -303,7 +334,7 @@ export const unitsPart2 = [
             SA('medium', 'Why must temperature be in Kelvin in the ideal gas law?', 'The gas law uses absolute temperature, and Kelvin is the absolute scale where zero means no molecular motion.', 'Kelvin is the absolute temperature scale.'),
             MC('medium', 'Which variable stays constant in the combined gas law?', ['A) Moles', 'B) Pressure', 'C) Volume', 'D) Temperature'], 'A) Moles', 'The combined gas law applies to a fixed amount of gas.')
           ],
-          []
+          ['chem-adv-ideal-gas']
         ),
         S('Dalton’s Partial Pressures & Mole Fractions',
           [
@@ -357,7 +388,8 @@ export const unitsPart2 = [
           ],
           [
             ['Root-Mean-Square Speed', 'v_rms = √(3RT/M)', String.raw`v_{\text{rms}} = \sqrt{\dfrac{3RT}{M}}`, 'R = 8.314 J/(mol·K), M in kg/mol.'],
-            ['Graham’s Law', 'Rate₁/Rate₂ = √(M₂/M₁)', String.raw`\dfrac{\text{Rate}_1}{\text{Rate}_2} = \sqrt{\dfrac{M_2}{M_1}}`, 'Lighter gases effuse faster.']
+            ['Graham’s Law', 'Rate₁/Rate₂ = √(M₂/M₁)', String.raw`\dfrac{\text{Rate}_1}{\text{Rate}_2} = \sqrt{\dfrac{M_2}{M_1}}`, 'Lighter gases effuse faster.'],
+            ['Molecular Kinetic Energy', 'KE = ½ m v²', String.raw`KE = \dfrac{1}{2} m v^2`, 'm = molecular mass; v = molecular speed.']
           ],
           [
             { title: 'Compare v_rms for Two Gases', prompt: 'At 300 K, compare v_rms for He (M = 4.00 g/mol) and N₂ (M = 28.0 g/mol).', steps: ['Given: T = 300 K, M_He = 0.00400 kg/mol, M_N₂ = 0.0280 kg/mol.', 'Formula: v_rms = √(3RT/M).', 'Symbolic solve: ratio v_rms(He)/v_rms(N₂) = √(M_N₂/M_He).', 'Substitute: √(28.0/4.00) = √7 = 2.65.', 'Solve with units: He molecules move 2.65 times faster on average.', 'Sanity check: lighter gases move faster at the same temperature.'], answer: 'He moves 2.65 times faster than N₂' },
@@ -385,7 +417,8 @@ export const unitsPart2 = [
             ['van der Waals equation', 'An equation of state that corrects the ideal gas law for real gas behavior.'],
             ['Compressibility factor (Z)', 'A measure of deviation from ideal behavior, Z = PV/(nRT).'],
             ['Critical temperature', 'The temperature above which a gas cannot be liquefied by pressure alone.'],
-            ['Standard molar volume', 'The volume of one mole of ideal gas at STP, 22.4 L.']
+            ['Standard molar volume', 'The volume of one mole of ideal gas at STP, 22.4 L.'],
+            ['Compressibility factor', 'The ratio Z = PV/nRT that shows how far a real gas deviates from ideal behavior.']
           ],
           [
             ['van der Waals Equation', '(P + an²/V²)(V − nb) = nRT', String.raw`\left(P + \dfrac{an^2}{V^2}\right)(V - nb) = nRT`, 'a corrects for attractions and b corrects for particle volume.'],

@@ -23,7 +23,9 @@ export const unitsPart1 = [
             ['Matter', 'Anything that has mass and takes up space (volume).'],
             ['Safety goggles', 'Eye protection worn whenever chemicals or glassware are used.'],
             ['Meniscus', 'The curved surface of a liquid in a narrow container; read the bottom of the curve.'],
-            ['Variable', 'A factor that can change in an experiment; independent is changed, dependent is measured.']
+            ['Variable', 'A factor that can change in an experiment; independent is changed, dependent is measured.'],
+            ['Accuracy', 'How close a measurement is to the true or accepted value.'],
+            ['Precision', 'How close repeated measurements are to each other.']
           ],
           [],
           [
@@ -51,7 +53,8 @@ export const unitsPart1 = [
             ['Mass', 'The amount of matter in an object, measured in grams (g) or kilograms (kg).'],
             ['Volume', 'The space an object occupies, measured in mL, cm^3, or L.'],
             ['Percent error', 'How far an experimental value is from the accepted value, expressed as a percent.'],
-            ['Meniscus', 'The curved liquid surface read at its bottom for an accurate volume.']
+            ['Meniscus', 'The curved liquid surface read at its bottom for an accurate volume.'],
+            ['Significant figures', 'Measured digits that show the precision of a value.']
           ],
           [
             ['Density', 'D = m / V', String.raw`D = \dfrac{m}{V}`, 'D = density, m = mass, V = volume', 'density is mass divided by volume'],
@@ -180,7 +183,9 @@ export const unitsPart1 = [
             ['Mass number (A)', 'The total number of protons plus neutrons in an atom.'],
             ['Proton', 'A positively charged particle in the nucleus.'],
             ['Neutron', 'A neutral particle in the nucleus that adds mass.'],
-            ['Ion', 'An atom that has gained or lost electrons, giving it a charge.']
+            ['Ion', 'An atom that has gained or lost electrons, giving it a charge.'],
+            ['Nuclear notation', 'Symbol showing an element\'s mass number and atomic number, such as carbon-14 or 14/6 C.'],
+            ['Valence shell', 'The outermost energy level of an atom; electrons there drive bonding.']
           ],
           [
             ['Mass number', 'A = p+ + n0', String.raw`A = p^+ + n^0`, 'A = mass number, p+ = protons, n0 = neutrons', 'protons plus neutrons'],
@@ -337,7 +342,8 @@ export const unitsPart1 = [
             ['Ionic bond', 'A bond formed by electron transfer from metal to nonmetal.'],
             ['Cation', 'A positive ion formed when an atom loses electrons.'],
             ['Anion', 'A negative ion formed when an atom gains electrons.'],
-            ['Crystal lattice', 'The repeating pattern of ions in a solid ionic compound.']
+            ['Crystal lattice', 'The repeating pattern of ions in a solid ionic compound.'],
+            ['Metallic bond', 'Attraction between metal cations and a shared sea of mobile electrons.']
           ],
           [
             ['Total charge balance', 'Total Charge = (Cation Charge x #) + (Anion Charge x #) = 0', String.raw`\text{Total Charge} = (\text{Cation Charge} \times \#) + (\text{Anion Charge} \times \#) = 0`, 'charges and counts of ions', 'an ionic compound must be neutral'],
@@ -368,7 +374,8 @@ export const unitsPart1 = [
             ['Lewis dot structure', 'A diagram showing valence electrons as dots and bonds as shared pairs.'],
             ['Single bond', 'A bond sharing one pair of electrons.'],
             ['Double bond', 'A bond sharing two pairs of electrons.'],
-            ['Triple bond', 'A bond sharing three pairs of electrons.']
+            ['Triple bond', 'A bond sharing three pairs of electrons.'],
+            ['Resonance', 'When two or more valid Lewis structures show the same bonding with electrons in different positions.']
           ],
           [
             ['Electronegativity difference', 'Delta EN = |EN_A - EN_B|', String.raw`\Delta \text{EN} = |\text{EN}_A - \text{EN}_B|`, 'EN_A, EN_B = electronegativities', 'note: < 0.4 nonpolar covalent; 0.4-1.7 polar covalent']

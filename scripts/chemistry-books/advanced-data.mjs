@@ -8,8 +8,8 @@ export default {
   id: 'chemistry-advanced',
   title: 'Chemistry [Advanced]',
   shortTitle: 'CHEMISTRY',
-  tagline: 'AP Chemistry: Atomic Models, Equilibrium, Thermodynamics & Electrochemistry',
-  edition: 'ADVANCED / AP EDITION · RETRO-OS TEXTBOOK',
-  gradeBand: 'High School · Advanced / AP',
+  tagline: 'Advanced Chemistry: Atomic Models, Equilibrium, Thermodynamics & Electrochemistry',
+  edition: 'ADVANCED EDITION · RETRO-OS TEXTBOOK',
+  gradeBand: 'High School · Advanced',
   units: [...unitsPart1, ...unitsPart2, ...unitsPart3, ...unitsPart4]
 };

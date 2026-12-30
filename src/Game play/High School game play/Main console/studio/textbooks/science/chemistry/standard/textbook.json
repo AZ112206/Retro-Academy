@@ -52,6 +52,14 @@
                 {
                   "term": "Variable",
                   "definition": "A factor that can change in an experiment; independent is changed, dependent is measured."
+                },
+                {
+                  "term": "Accuracy",
+                  "definition": "How close a measurement is to the true or accepted value."
+                },
+                {
+                  "term": "Precision",
+                  "definition": "How close repeated measurements are to each other."
                 }
               ],
               "figureIds": [
@@ -157,11 +165,13 @@
                 {
                   "term": "Meniscus",
                   "definition": "The curved liquid surface read at its bottom for an accurate volume."
+                },
+                {
+                  "term": "Significant figures",
+                  "definition": "Measured digits that show the precision of a value."
                 }
               ],
-              "figureIds": [
-                "chem-std-glassware"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-1-2-density",
@@ -450,9 +460,7 @@
                   "definition": "A solid that forms from a solution during a chemical reaction."
                 }
               ],
-              "figureIds": [
-                "chem-std-matter-tree"
-              ],
+              "figureIds": [],
               "formulas": [],
               "workedExamples": [
                 {
@@ -675,6 +683,14 @@
                 {
                   "term": "Ion",
                   "definition": "An atom that has gained or lost electrons, giving it a charge."
+                },
+                {
+                  "term": "Nuclear notation",
+                  "definition": "Symbol showing an element's mass number and atomic number, such as carbon-14 or 14/6 C."
+                },
+                {
+                  "term": "Valence shell",
+                  "definition": "The outermost energy level of an atom; electrons there drive bonding."
                 }
               ],
               "figureIds": [
@@ -806,9 +822,7 @@
                   "definition": "Percent abundance divided by 100."
                 }
               ],
-              "figureIds": [
-                "chem-std-atomic-models"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-3-3-average-atomic-mass",
@@ -1166,9 +1180,7 @@
                   "definition": "A vertical column of the periodic table."
                 }
               ],
-              "figureIds": [
-                "chem-std-periodic-families"
-              ],
+              "figureIds": [],
               "formulas": [],
               "workedExamples": [
                 {
@@ -1285,6 +1297,10 @@
                 {
                   "term": "Crystal lattice",
                   "definition": "The repeating pattern of ions in a solid ionic compound."
+                },
+                {
+                  "term": "Metallic bond",
+                  "definition": "Attraction between metal cations and a shared sea of mobile electrons."
                 }
               ],
               "figureIds": [
@@ -1408,6 +1424,10 @@
                 {
                   "term": "Triple bond",
                   "definition": "A bond sharing three pairs of electrons."
+                },
+                {
+                  "term": "Resonance",
+                  "definition": "When two or more valid Lewis structures show the same bonding with electrons in different positions."
                 }
               ],
               "figureIds": [
@@ -1529,9 +1549,7 @@
                   "definition": "A number in a name showing the metal ion charge."
                 }
               ],
-              "figureIds": [
-                "chem-std-ionic-transfer"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-6-1-total-charge-balance",
@@ -1640,9 +1658,7 @@
                   "definition": "A small number showing how many atoms of that element are present."
                 }
               ],
-              "figureIds": [
-                "chem-std-lewis-covalent"
-              ],
+              "figureIds": [],
               "formulas": [],
               "workedExamples": [
                 {
@@ -1762,9 +1778,7 @@
                   "definition": "Dissolved in water."
                 }
               ],
-              "figureIds": [
-                "chem-std-balance-scale"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-7-1-conservation-of-mass",
@@ -1993,9 +2007,7 @@
                   "definition": "A compound containing only hydrogen and carbon."
                 }
               ],
-              "figureIds": [
-                "chem-std-reaction-types"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-8-1-synthesis",
@@ -2399,11 +2411,17 @@
                 {
                   "term": "Mole (n)",
                   "definition": "Amount of substance; moles connect grams and particles."
+                },
+                {
+                  "term": "Empirical formula",
+                  "definition": "The simplest whole-number ratio of atoms in a compound."
+                },
+                {
+                  "term": "Molecular formula",
+                  "definition": "The actual number of atoms of each element in one molecule of a compound."
                 }
               ],
-              "figureIds": [
-                "chem-std-mole-map"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-9-2-molar-mass",
@@ -2563,9 +2581,7 @@
                   "definition": "Substance formed in a reaction."
                 }
               ],
-              "figureIds": [
-                "chem-std-stoich-bridge"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-10-1-mole-ratio-conversion",
@@ -2691,6 +2707,14 @@
                 {
                   "term": "Mole bridge",
                   "definition": "Using moles to connect grams of different substances."
+                },
+                {
+                  "term": "Limiting reactant",
+                  "definition": "The reactant that runs out first and limits the amount of product that can form."
+                },
+                {
+                  "term": "Excess reactant",
+                  "definition": "The reactant left over after the limiting reactant is used up."
                 }
               ],
               "figureIds": [
@@ -2839,9 +2863,7 @@
                   "definition": "SI unit of pressure; 1 kPa = 1000 Pa."
                 }
               ],
-              "figureIds": [
-                "chem-std-gas-laws"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-11-1-pressure-units",
@@ -2988,6 +3010,22 @@
                   "latex": "K = {}^{\\circ}\\text{C} + 273.15",
                   "variables": "K = Kelvin, C = Celsius",
                   "note": "add 273.15 to Celsius"
+                },
+                {
+                  "id": "form-chem-11-2-heat-of-fusion",
+                  "name": "Heat of Fusion",
+                  "equation": "q = m × H_f",
+                  "latex": "q = m H_f",
+                  "variables": "q = heat (J), m = mass (g), H_f = heat of fusion (J/g)",
+                  "note": "use at melting/freezing point"
+                },
+                {
+                  "id": "form-chem-11-2-heat-of-vaporization",
+                  "name": "Heat of Vaporization",
+                  "equation": "q = m × H_v",
+                  "latex": "q = m H_v",
+                  "variables": "q = heat (J), m = mass (g), H_v = heat of vaporization (J/g)",
+                  "note": "use at boiling/condensing point"
                 }
               ],
               "workedExamples": [
@@ -3261,9 +3299,7 @@
                   "definition": "Amount of gas in moles."
                 }
               ],
-              "figureIds": [
-                "chem-std-gas-laws"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-12-2-combined-gas-law",
@@ -3421,11 +3457,17 @@
                 {
                   "term": "Solubility",
                   "definition": "Maximum amount of solute that can dissolve."
+                },
+                {
+                  "term": "Electrolyte",
+                  "definition": "A substance that forms ions in water and lets the solution conduct electricity."
+                },
+                {
+                  "term": "Nonelectrolyte",
+                  "definition": "A substance that does not form ions in water, so its solution does not conduct electricity."
                 }
               ],
-              "figureIds": [
-                "chem-std-solubility-curve"
-              ],
+              "figureIds": [],
               "formulas": [],
               "workedExamples": [
                 {
@@ -3529,6 +3571,10 @@
                 {
                   "term": "Excess solute",
                   "definition": "Solute that cannot stay dissolved."
+                },
+                {
+                  "term": "Parts per million (ppm)",
+                  "definition": "A concentration unit that gives the parts of solute per one million parts of solution."
                 }
               ],
               "figureIds": [
@@ -3668,9 +3714,7 @@
                   "definition": "Mass of solute divided by total mass times 100%."
                 }
               ],
-              "figureIds": [
-                "chem-std-dilution"
-              ],
+              "figureIds": [],
               "formulas": [
                 {
                   "id": "form-chem-14-1-molarity",
@@ -3695,6 +3739,14 @@
                   "latex": "\\%\\text{ by Mass} = \\dfrac{\\text{mass of solute}}{\\text{total mass of solution}} \\times 100\\%",
                   "variables": "masses in grams",
                   "note": "divide solute mass by total mass, then x100"
+                },
+                {
+                  "id": "form-chem-14-1-ppm",
+                  "name": "Parts per Million (ppm)",
+                  "equation": "ppm = (mass of solute ÷ mass of solution) × 1,000,000",
+                  "latex": "\\text{ppm} = \\dfrac{\\text{mass of solute}}{\\text{mass of solution}} \\times 10^6",
+                  "variables": "masses in the same units (e.g., grams)",
+                  "note": "used for very dilute solutions"
                 }
               ],
               "workedExamples": [
@@ -3958,6 +4010,10 @@
                 {
                   "term": "Indicator",
                   "definition": "Substance that changes color with pH."
+                },
+                {
+                  "term": "Neutral",
+                  "definition": "Having pH 7; neither acidic nor basic."
                 }
               ],
               "figureIds": [
@@ -3978,6 +4034,14 @@
                   "equation": "pH = -log[H+]",
                   "latex": "\\text{pH} = -\\log[\\text{H}^+]",
                   "variables": "[H+] = hydrogen ion concentration",
+                  "note": "conceptual for powers of 10"
+                },
+                {
+                  "id": "form-chem-15-1-poh-from-oh",
+                  "name": "pOH from [OH⁻]",
+                  "equation": "pOH = −log[OH⁻]",
+                  "latex": "\\text{pOH} = -\\log[\\text{OH}^-]",
+                  "variables": "[OH⁻] = hydroxide ion concentration (M)",
                   "note": "conceptual for powers of 10"
                 }
               ],
@@ -4096,6 +4160,10 @@
                 {
                   "term": "Equivalence",
                   "definition": "Point where acid and base moles match."
+                },
+                {
+                  "term": "Titration",
+                  "definition": "A controlled process of adding a solution of known concentration to find the concentration of another solution."
                 }
               ],
               "figureIds": [
@@ -4372,6 +4440,14 @@
                 {
                   "term": "Calorimeter",
                   "definition": "Device measuring heat changes."
+                },
+                {
+                  "term": "Heat of fusion",
+                  "definition": "Energy needed to melt 1 gram of a substance at its melting point."
+                },
+                {
+                  "term": "Heat of vaporization",
+                  "definition": "Energy needed to vaporize 1 gram of a substance at its boiling point."
                 }
               ],
               "figureIds": [

@@ -53,7 +53,9 @@ export const unitsPart2 = [
             ['Atomic mass', 'Mass of one atom of an element, from the periodic table.'],
             ['Gram (g)', 'Common unit of mass used with moles.'],
             ['Percent composition', 'Mass percent of each element in a compound.'],
-            ['Mole (n)', 'Amount of substance; moles connect grams and particles.']
+            ['Mole (n)', 'Amount of substance; moles connect grams and particles.'],
+            ['Empirical formula', 'The simplest whole-number ratio of atoms in a compound.'],
+            ['Molecular formula', 'The actual number of atoms of each element in one molecule of a compound.']
           ],
           [
             ['Molar mass', 'M = sum of atomic masses (g/mol)', String.raw`\text{Molar Mass } (M) = \text{sum of atomic masses (g/mol)}`, 'M = molar mass in g/mol', 'add atomic masses from the periodic table'],
@@ -118,7 +120,9 @@ export const unitsPart2 = [
             ['Theoretical yield', 'Maximum amount of product predicted by stoichiometry.'],
             ['Actual yield', 'Amount of product actually obtained in the lab.'],
             ['Percent yield', 'Actual yield divided by theoretical yield, times 100%.'],
-            ['Mole bridge', 'Using moles to connect grams of different substances.']
+            ['Mole bridge', 'Using moles to connect grams of different substances.'],
+            ['Limiting reactant', 'The reactant that runs out first and limits the amount of product that can form.'],
+            ['Excess reactant', 'The reactant left over after the limiting reactant is used up.']
           ],
           [
             ['Percent yield', '% Yield = (Actual Yield / Theoretical Yield) x 100%', String.raw`\%\text{ Yield} = \dfrac{\text{Actual Yield}}{\text{Theoretical Yield}} \times 100\%`, 'Actual/Theoretical in same mass units (usually g)', 'compare lab result to the predicted maximum']
@@ -191,7 +195,9 @@ export const unitsPart2 = [
             ['Heating curve', 'Graph of temperature vs heat added.']
           ],
           [
-            ['Celsius to Kelvin', 'K = C + 273.15', String.raw`K = {}^{\circ}\text{C} + 273.15`, 'K = Kelvin, C = Celsius', 'add 273.15 to Celsius']
+            ['Celsius to Kelvin', 'K = C + 273.15', String.raw`K = {}^{\circ}\text{C} + 273.15`, 'K = Kelvin, C = Celsius', 'add 273.15 to Celsius'],
+            ['Heat of Fusion', 'q = m × H_f', String.raw`q = m H_f`, 'q = heat (J), m = mass (g), H_f = heat of fusion (J/g)', 'use at melting/freezing point', 'form-chem-11-2-heat-of-fusion'],
+            ['Heat of Vaporization', 'q = m × H_v', String.raw`q = m H_v`, 'q = heat (J), m = mass (g), H_v = heat of vaporization (J/g)', 'use at boiling/condensing point', 'form-chem-11-2-heat-of-vaporization']
           ],
           [
             { title: 'Convert to Kelvin', prompt: 'Convert 25.0 C to Kelvin.', steps: ['Given: 25.0 C.', 'Formula: K = C + 273.15.', 'Substitute: K = 25.0 + 273.15.', 'Solve with units: 298.15 K.', 'Sanity check: room temperature is about 298 K.'], answer: '298.15 K' },
@@ -294,7 +300,9 @@ export const unitsPart2 = [
             ['Solvent', 'Substance that does the dissolving.'],
             ['Solution', 'Homogeneous mixture of solute and solvent.'],
             ['Polar', 'Having partial charges that attract water.'],
-            ['Solubility', 'Maximum amount of solute that can dissolve.']
+            ['Solubility', 'Maximum amount of solute that can dissolve.'],
+            ['Electrolyte', 'A substance that forms ions in water and lets the solution conduct electricity.'],
+            ['Nonelectrolyte', 'A substance that does not form ions in water, so its solution does not conduct electricity.']
           ],
           [],
           [
@@ -321,7 +329,8 @@ export const unitsPart2 = [
             ['Unsaturated', 'Solution holding less than maximum solute.'],
             ['Saturated', 'Solution holding the maximum solute at that temperature.'],
             ['Supersaturated', 'Solution holding more than maximum solute.'],
-            ['Excess solute', 'Solute that cannot stay dissolved.']
+            ['Excess solute', 'Solute that cannot stay dissolved.'],
+            ['Parts per million (ppm)', 'A concentration unit that gives the parts of solute per one million parts of solution.']
           ],
           [
             ['Excess solute', 'Excess Solute = Mass Added - Max Solubility at T', String.raw`\text{Excess Solute} = \text{Mass Added} - \text{Max Solubility at } T`, 'masses in grams per 100 g water', 'subtract solubility from mass added']
@@ -359,7 +368,8 @@ export const unitsPart2 = [
           [
             ['Molarity', 'M = n / V', String.raw`M = \dfrac{n}{V}`, 'M = molarity (mol/L), n = moles, V = liters', 'n in moles, V in liters'],
             ['Moles from molarity', 'n = M x V', String.raw`n = M \times V`, 'n = moles, M = molarity, V = liters', 'multiply molarity by volume'],
-            ['Percent by mass', '% by Mass = (mass solute / total mass solution) x 100%', String.raw`\%\text{ by Mass} = \dfrac{\text{mass of solute}}{\text{total mass of solution}} \times 100\%`, 'masses in grams', 'divide solute mass by total mass, then x100']
+            ['Percent by mass', '% by Mass = (mass solute / total mass solution) x 100%', String.raw`\%\text{ by Mass} = \dfrac{\text{mass of solute}}{\text{total mass of solution}} \times 100\%`, 'masses in grams', 'divide solute mass by total mass, then x100'],
+            ['Parts per Million (ppm)', 'ppm = (mass of solute ÷ mass of solution) × 1,000,000', String.raw`\text{ppm} = \dfrac{\text{mass of solute}}{\text{mass of solution}} \times 10^6`, 'masses in the same units (e.g., grams)', 'used for very dilute solutions', 'form-chem-14-1-ppm']
           ],
           [
             { title: 'Find Molarity', prompt: 'What is the molarity of 0.500 mol NaCl in 2.00 L solution?', steps: ['Given: n = 0.500 mol, V = 2.00 L.', 'Formula: M = n / V.', 'Substitute: M = 0.500 / 2.00.', 'Solve with units: 0.250 M.', 'Sanity check: half a mole in 2 L is 0.25 M.'], answer: '0.250 M' },
@@ -425,11 +435,13 @@ export const unitsPart2 = [
             ['Base', 'Substance that produces OH- in water.'],
             ['pH', 'Measure of acidity from 0 to 14.'],
             ['Arrhenius', 'Theory defining acids as H+ producers and bases as OH- producers.'],
-            ['Indicator', 'Substance that changes color with pH.']
+            ['Indicator', 'Substance that changes color with pH.'],
+            ['Neutral', 'Having pH 7; neither acidic nor basic.']
           ],
           [
             ['pH + pOH', 'pH + pOH = 14', String.raw`\text{pH} + \text{pOH} = 14`, 'at 25 C', 'sum is 14 at room temperature'],
-            ['pH from [H+]', 'pH = -log[H+]', String.raw`\text{pH} = -\log[\text{H}^+]`, '[H+] = hydrogen ion concentration', 'conceptual for powers of 10']
+            ['pH from [H+]', 'pH = -log[H+]', String.raw`\text{pH} = -\log[\text{H}^+]`, '[H+] = hydrogen ion concentration', 'conceptual for powers of 10'],
+            ['pOH from [OH⁻]', 'pOH = −log[OH⁻]', String.raw`\text{pOH} = -\log[\text{OH}^-]`, '[OH⁻] = hydroxide ion concentration (M)', 'conceptual for powers of 10', 'form-chem-15-1-poh-from-oh']
           ],
           [
             { title: 'pH from [H+]', prompt: 'If [H+] = 1.0 x 10^-3 M, find pH.', steps: ['Given: [H+] = 10^-3 M.', 'Formula: pH = -log[H+].', 'Substitute: pH = -log(10^-3).', 'Solve: pH = 3.', 'Sanity check: 10^-3 is acidic, pH 3.'], answer: 'pH = 3' },
@@ -457,7 +469,8 @@ export const unitsPart2 = [
             ['Salt', 'Ionic compound formed in neutralization.'],
             ['Antacid', 'Base used to neutralize stomach acid.'],
             ['Monoprotic', 'Acid donating one H+ per molecule.'],
-            ['Equivalence', 'Point where acid and base moles match.']
+            ['Equivalence', 'Point where acid and base moles match.'],
+            ['Titration', 'A controlled process of adding a solution of known concentration to find the concentration of another solution.']
           ],
           [
             ['Neutralization', 'Acid + Base -> Salt + H2O', String.raw`\text{Acid} + \text{Base} \rightarrow \text{Salt} + \text{H}_2\text{O}`, 'acid, base, salt, water', 'acid plus base gives salt and water'],
@@ -522,7 +535,9 @@ export const unitsPart2 = [
             ['Heat (q)', 'Energy transferred due to temperature difference.'],
             ['Mass (m)', 'Amount of substance in grams.'],
             ['Temperature change (ΔT)', 'T_final - T_initial.'],
-            ['Calorimeter', 'Device measuring heat changes.']
+            ['Calorimeter', 'Device measuring heat changes.'],
+            ['Heat of fusion', 'Energy needed to melt 1 gram of a substance at its melting point.'],
+            ['Heat of vaporization', 'Energy needed to vaporize 1 gram of a substance at its boiling point.']
           ],
           [
             ['Heat transfer', 'q = m c ΔT', String.raw`q = m c \Delta T`, 'q = heat (J), m = mass (g), c = specific heat, ΔT = T_f - T_i', 'water c = 4.18 J/(g·C)'],

@@ -27,7 +27,8 @@ export const unitsPart3 = [
             ['Molality (m)', 'Moles of solute per kilogram of solvent.'],
             ['Mole fraction (X)', 'Moles of one component divided by total moles.'],
             ['Enthalpy of solution', 'The heat change when a solute dissolves in a solvent.'],
-            ['Dilution', 'Adding solvent to lower concentration while keeping moles of solute constant.']
+            ['Dilution', 'Adding solvent to lower concentration while keeping moles of solute constant.'],
+            ['Serial dilution', 'A stepwise dilution that lowers concentration by the same factor in each step.']
           ],
           [
             ['Enthalpy of Solution', 'ΔH_soln = ΔH₁ + ΔH₂ + ΔH₃', String.raw`\Delta H_{\text{soln}} = \Delta H_1 + \Delta H_2 + \Delta H_3`, 'Lattice + solvation + mixing enthalpy steps.'],
@@ -62,7 +63,9 @@ export const unitsPart3 = [
             ['Beer-Lambert law', 'The relationship A = εbc between absorbance and concentration.'],
             ['Molar absorptivity (ε)', 'A constant that measures how strongly a substance absorbs light at a wavelength.'],
             ['Path length (b)', 'The distance light travels through the sample in a cuvette.'],
-            ['Calibration curve', 'A graph of absorbance versus known concentrations used to find unknowns.']
+            ['Calibration curve', 'A graph of absorbance versus known concentrations used to find unknowns.'],
+            ['Molar absorptivity', 'The constant ε in the Beer-Lambert law that measures how strongly a solute absorbs light.'],
+            ['Transmittance', 'The fraction of incident light that passes through a sample, T = I/I₀.']
           ],
           [
             ['Beer-Lambert Law', 'A = εbc', String.raw`A = \varepsilon b c`, 'A = absorbance, ε = molar absorptivity, b = path length in cm, c = concentration in mol/L.']
@@ -95,7 +98,8 @@ export const unitsPart3 = [
             ['Vapor pressure lowering', 'The decrease in vapor pressure caused by a nonvolatile solute.'],
             ['Nonvolatile solute', 'A solute that does not contribute to the vapor pressure of the solution.'],
             ['Ideal solution', 'A mixture that obeys Raoult’s law over all concentrations.'],
-            ['Volatile liquid', 'A liquid that evaporates readily and contributes to vapor pressure.']
+            ['Volatile liquid', 'A liquid that evaporates readily and contributes to vapor pressure.'],
+            ['Ion pairing', 'The attraction between oppositely charged ions in solution that reduces their independence.']
           ],
           [
             ['Vapor Pressure of Solution', 'P_soln = X_solvent P°_solvent', String.raw`P_{\text{soln}} = X_{\text{solvent}} P^\circ_{\text{solvent}}`, 'Mole fraction of solvent times pure solvent vapor pressure.'],
@@ -168,7 +172,10 @@ export const unitsPart3 = [
             ['Specific heat (c)', 'The heat needed to raise 1 g of a substance by 1 °C.'],
             ['Enthalpy change (ΔH)', 'The heat change at constant pressure.'],
             ['Internal energy change (ΔE)', 'The heat change at constant volume.'],
-            ['Heat capacity', 'The heat needed to raise the temperature of an object by 1 °C.']
+            ['Heat capacity', 'The heat needed to raise the temperature of an object by 1 °C.'],
+            ['Calorimetry constant', 'The heat capacity of a calorimeter, C_cal, used to correct measured heat.'],
+            ['Bomb calorimeter', 'A constant-volume calorimeter used to measure combustion heats.'],
+            ['Coffee-cup calorimeter', 'A simple constant-pressure calorimeter used for solution reactions.']
           ],
           [
             ['Heat from Temperature Change', 'q = mcΔT', String.raw`q = m c \Delta T`, 'Mass times specific heat times temperature change.'],
@@ -201,7 +208,9 @@ export const unitsPart3 = [
             ['Standard enthalpy of formation (ΔH°_f)', 'The enthalpy change when one mole of a compound forms from its elements in standard states.'],
             ['Bond dissociation energy (D)', 'The energy required to break one mole of a particular bond in a gas.'],
             ['Standard state', 'The most stable form of a substance at 1 atm and 25 °C.'],
-            ['Thermochemical equation', 'A balanced equation that includes the enthalpy change.']
+            ['Thermochemical equation', 'A balanced equation that includes the enthalpy change.'],
+            ['State function', 'A property that depends only on the current state of a system, not on its path.'],
+            ['Enthalpy of formation', 'The enthalpy change when one mole of a compound forms from its elements.']
           ],
           [
             ['Standard Enthalpy of Reaction', 'ΔH°_rxn = Σn ΔH°_f(products) − Σm ΔH°_f(reactants)', String.raw`\Delta H^\circ_{\text{rxn}} = \sum n\,\Delta H^\circ_{f,\text{products}} - \sum m\,\Delta H^\circ_{f,\text{reactants}}`, 'Products minus reactants using formation enthalpies.'],
@@ -235,7 +244,9 @@ export const unitsPart3 = [
             ['Microstate', 'A specific arrangement of particles and energy in a system.'],
             ['Second law of thermodynamics', 'The total entropy of the universe increases in a spontaneous process.'],
             ['Third law of thermodynamics', 'A perfect crystal at absolute zero has zero entropy.'],
-            ['Standard molar entropy (S°)', 'The entropy of one mole of a substance in its standard state.']
+            ['Standard molar entropy (S°)', 'The entropy of one mole of a substance in its standard state.'],
+            ['Entropy of the universe', 'The sum of system entropy and surroundings entropy; it increases in every spontaneous process.'],
+            ['Degrees of freedom', 'The independent ways a molecule can store energy, such as translation, rotation, and vibration.']
           ],
           [
             ['Standard Entropy Change', 'ΔS°_rxn = Σn S°_products − Σm S°_reactants', String.raw`\Delta S^\circ_{\text{rxn}} = \sum n\,S^\circ_{\text{products}} - \sum m\,S^\circ_{\text{reactants}}`, 'Products minus reactants using standard molar entropies.']
@@ -266,12 +277,15 @@ export const unitsPart3 = [
             ['Spontaneous process', 'A process that occurs without continuous external input (ΔG < 0).'],
             ['Equilibrium', 'The state where ΔG = 0 and the forward and reverse rates are equal.'],
             ['Crossover temperature', 'The temperature at which ΔG = 0, found from T = ΔH/ΔS.'],
-            ['Equilibrium constant (K)', 'The ratio of product to reactant activities at equilibrium.']
+            ['Equilibrium constant (K)', 'The ratio of product to reactant activities at equilibrium.'],
+            ['Thermodynamic favorability', 'The tendency of a process to occur spontaneously, shown by ΔG < 0.'],
+            ['Coupled reactions', 'Two reactions linked through a common intermediate, where a spontaneous one drives a nonspontaneous one.']
           ],
           [
             ['Gibbs Free Energy', 'ΔG° = ΔH° − TΔS°', String.raw`\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ`, 'Standard free energy from enthalpy and entropy.'],
             ['ΔG° and K', 'ΔG° = −RT ln K', String.raw`\Delta G^\circ = -RT\ln K`, 'R = 8.314 J/(mol·K); match ΔG° in joules.'],
-            ['Reaction Quotient Form', 'ΔG = ΔG° + RT ln Q', String.raw`\Delta G = \Delta G^\circ + RT\ln Q`, 'Free energy under nonstandard conditions.']
+            ['Reaction Quotient Form', 'ΔG = ΔG° + RT ln Q', String.raw`\Delta G = \Delta G^\circ + RT\ln Q`, 'Free energy under nonstandard conditions.'],
+            ['Standard Free Energy of Reaction', 'ΔG°_rxn = Σn ΔG°_f(products) − Σm ΔG°_f(reactants)', String.raw`\Delta G^\circ_{\text{rxn}} = \sum n\,\Delta G^\circ_f(\text{products}) - \sum m\,\Delta G^\circ_f(\text{reactants})`, 'n, m = stoichiometric coefficients; ΔG°_f = standard free energy of formation.']
           ],
           [
             { title: 'Compute ΔG and Spontaneity', prompt: 'A reaction has ΔH = −50 kJ and ΔS = −100 J/K at 300 K. Find ΔG.', steps: ['Given: ΔH = −50 kJ, ΔS = −100 J/K = −0.100 kJ/K, T = 300 K.', 'Formula: ΔG = ΔH − TΔS.', 'Symbolic solve: substitute directly.', 'Substitute: ΔG = −50 − 300(−0.100).', 'Solve with units: ΔG = −50 + 30 = −20 kJ.', 'Sanity check: negative ΔG means spontaneous at 300 K.'], answer: '−20 kJ (spontaneous)' },
@@ -307,7 +321,8 @@ export const unitsPart3 = [
             ['Rate constant (k)', 'A constant in the rate law that depends on temperature and activation energy.'],
             ['Order of reaction', 'The sum of the exponents in a rate law.'],
             ['Method of initial rates', 'A technique that varies one reactant concentration at a time to find orders.'],
-            ['Initial rate', 'The reaction rate measured at the start, before concentrations change much.']
+            ['Initial rate', 'The reaction rate measured at the start, before concentrations change much.'],
+            ['Pseudo-first-order', 'A second-order reaction made to look first order by using a large excess of one reactant.']
           ],
           [
             ['Rate Law', 'Rate = k[A]^m[B]^n', String.raw`\text{Rate} = k[A]^m[B]^n`, 'm and n are reaction orders determined experimentally.'],
@@ -324,7 +339,7 @@ export const unitsPart3 = [
             SA('medium', 'Why can’t reaction orders be read directly from a balanced equation?', 'The balanced equation gives overall stoichiometry, but the rate law depends on the slow step of the mechanism, so orders must be measured.', 'Mechanism, not overall stoichiometry, sets the rate law.'),
             MC('medium', 'What are the units of k for a second-order reaction?', ['A) M/s', 'B) 1/s', 'C) 1/(M·s)', 'D) M²/s'], 'C) 1/(M·s)', 'Second-order k has units 1/(M·s).')
           ],
-          []
+          ['chem-adv-initial-rates']
         ),
         S('Integrated Rate Laws & Half-Life (0th, 1st, 2nd Order)',
           [
@@ -345,7 +360,9 @@ export const unitsPart3 = [
             ['Zero Order', '[A]_t = [A]_0 − kt', String.raw`[A]_t = -kt + [A]_0`, 'Concentration falls linearly with time.'],
             ['First Order', 'ln[A]_t = ln[A]_0 − kt', String.raw`\ln[A]_t = -kt + \ln[A]_0`, 'A plot of ln[A] vs t is linear.'],
             ['First-Order Half-Life', 't₁/₂ = 0.693/k', String.raw`t_{1/2} = \dfrac{0.693}{k}`, 'Half-life for a first-order reaction.'],
-            ['Second Order', '1/[A]_t = kt + 1/[A]_0', String.raw`\dfrac{1}{[A]_t} = kt + \dfrac{1}{[A]_0}`, 'A plot of 1/[A] vs t is linear.']
+            ['Second Order', '1/[A]_t = kt + 1/[A]_0', String.raw`\dfrac{1}{[A]_t} = kt + \dfrac{1}{[A]_0}`, 'A plot of 1/[A] vs t is linear.'],
+            ['Zero-Order Half-Life', 't₁/₂ = [A]₀ / (2k)', String.raw`t_{1/2} = \dfrac{[A]_0}{2k}`, 'k = rate constant; [A]₀ = initial concentration.'],
+            ['Second-Order Half-Life', 't₁/₂ = 1 / (k[A]₀)', String.raw`t_{1/2} = \dfrac{1}{k[A]_0}`, 'k = rate constant; [A]₀ = initial concentration.']
           ],
           [
             { title: 'First-Order Half-Life', prompt: 'A first-order reaction has k = 0.020 s⁻¹. Find its half-life.', steps: ['Given: k = 0.020 s⁻¹.', 'Formula: t₁/₂ = 0.693/k.', 'Symbolic solve: substitute directly.', 'Substitute: 0.693/0.020.', 'Solve with units: t₁/₂ = 34.7 s.', 'Sanity check: a larger k gives a shorter half-life.'], answer: '34.7 s' },
@@ -375,7 +392,10 @@ export const unitsPart3 = [
             ['Rate-determining step', 'The slowest step in a mechanism that controls the overall rate.'],
             ['Intermediate', 'A species produced in one step and consumed in another.'],
             ['Catalyst', 'A species that speeds up a reaction without being consumed.'],
-            ['Molecularity', 'The number of reactant particles in an elementary step.']
+            ['Molecularity', 'The number of reactant particles in an elementary step.'],
+            ['Unimolecular', 'A reaction step in which one molecule rearranges or breaks apart.'],
+            ['Bimolecular', 'A reaction step in which two molecules collide and react.'],
+            ['Pre-equilibrium', 'A fast reversible step before a slow step that sets intermediate concentrations.']
           ],
           [],
           [
@@ -404,7 +424,11 @@ export const unitsPart3 = [
             ['Arrhenius equation', 'k = A e^(−E_a/RT), relating rate constant to temperature.'],
             ['Frequency factor (A)', 'A constant related to collision frequency and orientation.'],
             ['Collision theory', 'Reactions occur when molecules collide with sufficient energy and proper orientation.'],
-            ['Catalyst', 'A substance that lowers activation energy without being consumed.']
+            ['Catalyst', 'A substance that lowers activation energy without being consumed.'],
+            ['Transition state', 'The highest-energy arrangement along a reaction path.'],
+            ['Activated complex', 'The unstable species at the transition state that forms during a reaction.'],
+            ['Homogeneous catalyst', 'A catalyst in the same phase as the reactants.'],
+            ['Heterogeneous catalyst', 'A catalyst in a different phase from the reactants.']
           ],
           [
             ['Arrhenius Equation', 'k = A e^(−E_a/RT)', String.raw`k = A e^{-E_a / (RT)}`, 'k = rate constant, A = frequency factor, E_a = activation energy, R = 8.314 J/(mol·K).'],

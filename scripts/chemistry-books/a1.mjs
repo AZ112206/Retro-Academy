@@ -27,7 +27,10 @@ export const unitsPart1 = [
             ['Fractional uncertainty', 'Absolute uncertainty divided by the measured value; it has no units.'],
             ['Systematic error', 'A consistent bias that shifts all measurements in the same direction.'],
             ['Random error', 'Unpredictable scatter that averages out over repeated trials.'],
-            ['Percent error', 'The absolute difference between experimental and accepted values divided by the accepted value, times 100%.']
+            ['Percent error', 'The absolute difference between experimental and accepted values divided by the accepted value, times 100%.'],
+            ['Accuracy', 'How close a measured value is to the accepted or true value.'],
+            ['Precision', 'How close repeated measurements are to one another.'],
+            ['Significant figures', 'The digits in a measurement that carry meaning, including one estimated digit.']
           ],
           [
             ['Uncertainty in Sums/Differences', 'Δ(A ± B) = ΔA + ΔB', String.raw`\Delta(A \pm B) = \Delta A + \Delta B`, 'Add absolute uncertainties when adding or subtracting measurements.'],
@@ -95,7 +98,9 @@ export const unitsPart1 = [
             ['Chromatography', 'A technique that separates mixture components between a mobile phase and a stationary phase.'],
             ['Retention factor (R_f)', 'The distance a solute travels divided by the distance the solvent travels.'],
             ['Stationary phase', 'The fixed material that the mobile phase moves through.'],
-            ['Extraction', 'A separation that moves a solute from one solvent into another immiscible solvent.']
+            ['Extraction', 'A separation that moves a solute from one solvent into another immiscible solvent.'],
+            ['Mobile phase', 'The fluid that carries solute molecules through the stationary phase in chromatography.'],
+            ['Elution', 'The process of washing components through a chromatography column with mobile phase.']
           ],
           [
             ['Retention Factor', 'R_f = d_solute / d_solvent', String.raw`R_f = \dfrac{d_{\text{solute}}}{d_{\text{solvent}}}`, 'Distance traveled by the solute divided by distance traveled by the solvent front.']
@@ -167,7 +172,9 @@ export const unitsPart1 = [
             ['Work function (φ)', 'The minimum energy needed to remove an electron from a metal surface.'],
             ['Photoelectric effect', 'The ejection of electrons from a metal when light of sufficient frequency strikes it.'],
             ['Rydberg transition', 'An electron jump between hydrogen energy levels that emits or absorbs a photon.'],
-            ['Wave-particle duality', 'The property of light and matter to show both wave and particle behavior.']
+            ['Wave-particle duality', 'The property of light and matter to show both wave and particle behavior.'],
+            ['Emission spectrum', 'The set of wavelengths of light emitted when excited atoms fall to lower energy levels.'],
+            ['Absorption spectrum', 'The set of wavelengths of light absorbed when atoms move to higher energy levels.']
           ],
           [
             ['Speed of Light', 'c = λf', String.raw`c = \lambda f`, 'Speed of light equals wavelength times frequency.'],
@@ -201,7 +208,13 @@ export const unitsPart1 = [
             ['Angular momentum quantum number (l)', 'The orbital shape: l = 0 (s), 1 (p), 2 (d), 3 (f).'],
             ['Magnetic quantum number (m_l)', 'The orientation of an orbital in space.'],
             ['Spin quantum number (m_s)', 'The electron spin, either +½ or −½.'],
-            ['Anomalous configuration', 'An electron configuration that breaks the Aufbau order for extra stability, such as Cr and Cu.']
+            ['Anomalous configuration', 'An electron configuration that breaks the Aufbau order for extra stability, such as Cr and Cu.'],
+            ["Hund's rule", 'Electrons fill degenerate orbitals singly with parallel spins before they pair.'],
+            ['Pauli exclusion principle', 'No two electrons in an atom can have the same four quantum numbers.'],
+            ['Aufbau principle', 'Electrons fill the lowest-energy available orbitals first.'],
+            ['Paramagnetic', 'A property of a species with unpaired electrons that is weakly attracted by a magnetic field.'],
+            ['Diamagnetic', 'A property of a species with all electrons paired that is weakly repelled by a magnetic field.'],
+            ['Degenerate orbitals', 'Orbitals of the same energy within a subshell.']
           ],
           [
             ['Shell Capacity', 'Max e⁻ in shell n = 2n²', String.raw`\text{Max } e^- \text{ in shell } n = 2n^2`, 'A shell with principal quantum number n holds at most 2n² electrons.']
@@ -234,7 +247,8 @@ export const unitsPart1 = [
             ['Binding energy', 'The energy required to remove an electron from an atom; the x-axis of a PES spectrum.'],
             ['Core electron', 'An electron in an inner shell that is tightly bound to the nucleus.'],
             ['Valence electron', 'An electron in the outermost shell that takes part in bonding.'],
-            ['Subshell', 'A set of orbitals with the same shape, such as s, p, d, or f.']
+            ['Subshell', 'A set of orbitals with the same shape, such as s, p, d, or f.'],
+            ['Photoelectron spectrum', 'A spectrum that plots electron count against binding energy for each subshell in a sample.']
           ],
           [
             ['Binding Energy', 'Binding Energy = hf − KE_ejected', String.raw`\text{Binding Energy} = h f - KE_{\text{ejected}}`, 'Photon energy minus the kinetic energy of the ejected electron.']
@@ -265,7 +279,10 @@ export const unitsPart1 = [
             ['Shielding', 'The reduction in nuclear attraction caused by inner electrons.'],
             ['Ionization energy', 'The energy needed to remove an electron from a neutral atom or ion.'],
             ['Electronegativity', 'The tendency of an atom to attract shared electrons in a bond.'],
-            ['Isoelectronic series', 'A group of ions with the same number of electrons.']
+            ['Isoelectronic series', 'A group of ions with the same number of electrons.'],
+            ['Isoelectronic', 'A term for atoms or ions that have the same number of electrons.'],
+            ['Electron configuration', 'The arrangement of electrons in the orbitals of an atom or ion.'],
+            ['Orbital', 'A region of space where an electron is likely to be found.']
           ],
           [
             ['Effective Nuclear Charge', 'Z_eff ≈ Z − S', String.raw`Z_{\text{eff}} \approx Z - S`, 'Z = atomic number, S = shielding from inner electrons.'],
@@ -353,7 +370,7 @@ export const unitsPart1 = [
             SA('medium', 'Why do transition metals need Stock notation?', 'Many transition metals can form more than one stable ion charge, so a Roman numeral is needed to identify which ion is present.', 'Multiple possible charges need Roman numerals.'),
             MC('medium', 'What is the name of H₂SO₃?', ['A) Sulfuric acid', 'B) Sulfurous acid', 'C) Hydrosulfuric acid', 'D) Sulfate acid'], 'B) Sulfurous acid', 'The -ite suffix in sulfite becomes -ous in the acid name.')
           ],
-          []
+          ['chem-adv-nomenclature']
         )
       ]),
       C('Lewis Theory, VSEPR, Hybridization & σ/π Bonds', [
@@ -370,7 +387,8 @@ export const unitsPart1 = [
             ['Resonance structure', 'One of two or more valid Lewis structures that differ only in electron arrangement.'],
             ['Expanded octet', 'An exception in which a Period 3 or heavier atom has more than eight electrons.'],
             ['Bond order', 'The number of shared electron pairs between two atoms.'],
-            ['Resonance hybrid', 'The real structure that is an average of all valid resonance forms.']
+            ['Resonance hybrid', 'The real structure that is an average of all valid resonance forms.'],
+            ['Delocalized electrons', 'Electrons spread across several atoms rather than confined to one bond.']
           ],
           [
             ['Formal Charge', 'FC = V − N − B/2', String.raw`\text{Formal Charge} = V - N - \dfrac{B}{2}`, 'V = valence electrons, N = nonbonding electrons, B = bonding electrons.'],
@@ -402,7 +420,14 @@ export const unitsPart1 = [
             ['Hybridization', 'The mixing of atomic orbitals to form equivalent bonding orbitals.'],
             ['Sigma bond', 'A bond formed by direct head-on overlap of orbitals.'],
             ['Pi bond', 'A bond formed by side-by-side overlap of p orbitals.'],
-            ['Electron geometry', 'The arrangement of all electron domains around a central atom.']
+            ['Electron geometry', 'The arrangement of all electron domains around a central atom.'],
+            ['Seesaw', 'The shape of an AX₄E molecule with four bonds and one lone pair on the central atom.'],
+            ['T-shaped', 'The shape of an AX₃E₂ molecule with three bonds and two lone pairs on the central atom.'],
+            ['Square planar', 'The shape of an AX₄E₂ molecule with four bonds and two lone pairs on the central atom.'],
+            ['Bond dissociation energy', 'The energy needed to break one mole of a specific covalent bond in the gas phase.'],
+            ['Orbital overlap', 'The sharing of space by two atomic orbitals that forms a covalent bond.'],
+            ['VSEPR theory', 'A model that predicts molecular shape by minimizing electron-pair repulsion around a central atom.'],
+            ['Electron-pair repulsion', 'The repulsion between electron domains that pushes them as far apart as possible.']
           ],
           [],
           [

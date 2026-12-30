@@ -62,7 +62,8 @@ export const unitsPart1 = [
           [
             ['Density', 'D = m/V; m = D V; V = m/D', String.raw`D = \dfrac{m}{V},\ m = D V,\ V = \dfrac{m}{D}`, 'D = density, m = mass, V = volume', 'density relates mass and volume'],
             ['Kelvin conversion', 'K = C + 273.15', String.raw`K = ^\circ\text{C} + 273.15`, 'K = Kelvin, C = Celsius', 'add 273.15 to Celsius'],
-            ['Celsius from Fahrenheit', 'C = (5/9)(F - 32)', String.raw`^\circ\text{C} = \dfrac{5}{9}(^\circ\text{F} - 32)`, 'C = Celsius, F = Fahrenheit', 'subtract 32 then multiply by 5/9']
+            ['Celsius from Fahrenheit', 'C = (5/9)(F - 32)', String.raw`^\circ\text{C} = \dfrac{5}{9}(^\circ\text{F} - 32)`, 'C = Celsius, F = Fahrenheit', 'subtract 32 then multiply by 5/9'],
+            ['Fahrenheit from Celsius', '°F = (9/5)°C + 32', String.raw`^\circ\text{F} = \dfrac{9}{5}\,^\circ\text{C} + 32`, '°F = Fahrenheit, °C = Celsius', 'multiply Celsius by 9/5 then add 32', 'form-chem-1-2-fahrenheit-from-celsius']
           ],
           [
             { title: 'Chained Volume Conversion', prompt: 'Convert 2.50 x 10^3 cm^3 to m^3.', steps: ['Given: 2.50 x 10^3 cm^3.', 'Formula: use (1 m / 100 cm)^3 = 1.', 'Substitute: 2.50 x 10^3 cm^3 x (1 m / 100 cm)^3.', 'Solve with units: 2.50 x 10^3 / 10^6 = 0.00250 m^3.', 'Sanity check: a cubic meter is much larger than a cubic centimeter, so the number should shrink.'], answer: '0.00250 m^3' },
@@ -195,7 +196,10 @@ export const unitsPart1 = [
             ['Mass number (A)', 'Total number of protons and neutrons.'],
             ['Neutron', 'Neutral subatomic particle in the nucleus.'],
             ['Cation', 'Positively charged ion formed by losing electrons.'],
-            ['Anion', 'Negatively charged ion formed by gaining electrons.']
+            ['Anion', 'Negatively charged ion formed by gaining electrons.'],
+            ['Nuclear notation', 'Symbol showing mass number and atomic number beside the element symbol.'],
+            ['Ground state', 'Lowest-energy arrangement of electrons in an atom.'],
+            ['Excited state', 'Higher-energy arrangement reached when an electron absorbs energy.']
           ],
           [
             ['Mass number', 'A = p+ + n0', String.raw`A = p^+ + n^0`, 'p+ = protons, n0 = neutrons', 'protons plus neutrons'],
@@ -227,7 +231,10 @@ export const unitsPart1 = [
             ['Average atomic mass', 'Weighted average of isotope masses.'],
             ['Mass spectrometry', 'Technique that separates ions by mass-to-charge ratio.'],
             ['Relative abundance', 'Percent or fraction of each isotope present.'],
-            ['Fractional abundance', 'Abundance expressed as a decimal fraction.']
+            ['Fractional abundance', 'Abundance expressed as a decimal fraction.'],
+            ['Atomic mass unit (amu)', 'Unit of mass equal to one-twelfth the mass of a carbon-12 atom.'],
+            ['Nuclide', 'A specific atom with a given number of protons and neutrons.'],
+            ['Law of Multiple Proportions', 'When two elements form more than one compound, their mass ratios form small whole-number ratios.']
           ],
           [
             ['Average Atomic Mass', 'Avg. Atomic Mass = sum(m_i x f_i)', String.raw`\text{Avg. Atomic Mass} = \sum (m_i \times f_i)`, 'm_i = isotope mass, f_i = fractional abundance', 'sum of mass times fraction for each isotope'],
@@ -305,7 +312,7 @@ export const unitsPart1 = [
             MC('easy', 'What is the maximum number of electrons in the n = 3 shell?', ['A) 6', 'B) 8', 'C) 18', 'D) 32'], 'C) 18', '2n^2 = 2 x 9 = 18.'),
             H('medium', 'How many electrons can the 3d subshell hold?', '10 electrons', 'A d subshell has 5 orbitals x 2 electrons = 10.'),
             SA('medium', 'State Hund rule in your own words.', 'Electrons spread out among equal-energy orbitals before pairing up.', 'This minimizes repulsion.'),
-            SA('hard', 'Why is copper an exception to the Aufbau order?', 'A half-filled d subshell is especially stable, so copper is [Ar] 4s^1 3d^5 instead of [Ar] 4s^2 3d^4.', 'Exceptions occur for extra stability.'),
+            SA('hard', 'Why is copper an exception to the Aufbau order?', 'A filled 3d subshell is especially stable, so copper is [Ar] 4s¹ 3d¹⁰ instead of [Ar] 4s² 3d⁹.', 'Exceptions occur for extra stability.'),
             MC('hard', 'Which orbital shape is described as dumbbell?', ['A) s', 'B) p', 'C) d', 'D) f'], 'B) p', 'p orbitals have two lobes along an axis.')
           ],
           ['chem-hon-orbitals']
@@ -426,7 +433,10 @@ export const unitsPart1 = [
             ['Polyatomic ion', 'A charged group of covalently bonded atoms.'],
             ['Stock system', 'Roman numeral indicating metal charge.'],
             ['Binary acid', 'Acid containing hydrogen and one other element.'],
-            ['Oxyacid', 'Acid containing hydrogen, oxygen, and another element.']
+            ['Oxyacid', 'Acid containing hydrogen, oxygen, and another element.'],
+            ['Diatomic molecule', 'Molecule made of two bonded atoms.'],
+            ['Binary compound', 'Compound made of exactly two different elements.'],
+            ['Ternary compound', 'Compound made of three different elements.']
           ],
           [
             ['Charge Balance', 'sum(cation charges) + sum(anion charges) = 0', String.raw`\sum (\text{cation charges}) + \sum (\text{anion charges}) = 0`, 'charges in units of elementary charge', 'total charge must be zero'],
@@ -497,7 +507,11 @@ export const unitsPart1 = [
             ['Electron domain', 'A bonding pair or lone pair around a central atom.'],
             ['Steric number', 'Number of bonded atoms plus lone pairs on the central atom.'],
             ['Hybridization', 'Mixing of atomic orbitals to form equivalent bonding orbitals.'],
-            ['Lone pair', 'A nonbonding pair of valence electrons.']
+            ['Lone pair', 'A nonbonding pair of valence electrons.'],
+            ['Electron geometry', 'Arrangement of all electron domains around a central atom.'],
+            ['Molecular geometry', 'Arrangement of atoms only around a central atom.'],
+            ['Trigonal bipyramidal', 'Five-domain shape with a three-atom equatorial plane and two axial atoms.'],
+            ['Octahedral', 'Six-domain shape with four atoms in a plane and two axial atoms.']
           ],
           [
             ['Steric Number', 'SN = bonded atoms + lone pairs', String.raw`\text{Steric Number} = \text{bonded atoms} + \text{lone pairs}`, 'bonded atoms, lone pairs', 'count electron domains'],
