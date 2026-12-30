@@ -49,7 +49,14 @@ const SECTION_IDS = [
   'mcq', 'true_false', 'matching', 'fill_in_blank', 'calculation', 'diagram_id',
   'short_answer', 'frq', 'lab_analysis',
   'bio_punnett', 'bio_pedigree', 'bio_dna_pipeline', 'bio_process_order',
-  'bio_cladogram', 'bio_food_web', 'bio_graph_error', 'bio_cer'
+  'bio_cladogram', 'bio_food_web', 'bio_graph_error', 'bio_cer',
+  'chem_bohr_orbital', 'chem_lewis_vsepr', 'chem_nomenclature', 'chem_equation_balance',
+  'chem_stoich_bridge', 'chem_particulate', 'chem_curve_graph', 'chem_ice_table',
+  'chem_redox_cell', 'chem_nuclear_decay', 'chem_cer',
+  'phys_motion_graph', 'phys_vector_canvas', 'phys_fbd', 'phys_energy_bar',
+  'phys_momentum_vec', 'phys_torque_rigid', 'phys_wave_sketch', 'phys_pv_diagram',
+  'phys_field_diagram', 'phys_circuit', 'phys_ray_diagram', 'phys_modern_energy',
+  'phys_cer'
 ];
 
 const SECTION_META = {
@@ -69,7 +76,31 @@ const SECTION_META = {
   bio_cladogram: { label: 'CLADOGRAM BUILDER', title: 'CLADOGRAM BUILDER', cap: 6 },
   bio_food_web: { label: 'FOOD WEB / ARROWS', title: 'FOOD WEB / ARROWS', cap: 6 },
   bio_graph_error: { label: 'GRAPH & ERROR BARS', title: 'GRAPH & ERROR BARS', cap: 6 },
-  bio_cer: { label: 'CER RESPONSE', title: 'CER RESPONSE', cap: 6 }
+  bio_cer: { label: 'CER RESPONSE', title: 'CER RESPONSE', cap: 6 },
+  chem_bohr_orbital: { label: 'BOHR / ORBITAL DIAGRAM', title: 'BOHR / ORBITAL DIAGRAM', cap: 10 },
+  chem_lewis_vsepr: { label: 'LEWIS DOT & VSEPR', title: 'LEWIS DOT & VSEPR', cap: 10 },
+  chem_nomenclature: { label: 'NOMENCLATURE (NAME ↔ FORMULA)', title: 'NOMENCLATURE (NAME ↔ FORMULA)', cap: 12 },
+  chem_equation_balance: { label: 'EQUATION BALANCER', title: 'EQUATION BALANCER', cap: 12 },
+  chem_stoich_bridge: { label: 'STOICHIOMETRY / UNIT BRIDGE', title: 'STOICHIOMETRY / UNIT BRIDGE', cap: 8 },
+  chem_particulate: { label: 'PARTICULATE BEAKER DRAWING', title: 'PARTICULATE BEAKER DRAWING', cap: 6 },
+  chem_curve_graph: { label: 'CURVES & GRAPHS', title: 'CURVES & GRAPHS', cap: 8 },
+  chem_ice_table: { label: 'ICE TABLE / EQUILIBRIUM', title: 'ICE TABLE / EQUILIBRIUM', cap: 6 },
+  chem_redox_cell: { label: 'REDOX / GALVANIC CELL', title: 'REDOX / GALVANIC CELL', cap: 6 },
+  chem_nuclear_decay: { label: 'NUCLEAR DECAY & HALF-LIFE', title: 'NUCLEAR DECAY & HALF-LIFE', cap: 8 },
+  chem_cer: { label: 'CER & ERROR ANALYSIS', title: 'CER & ERROR ANALYSIS', cap: 6 },
+  phys_motion_graph: { label: 'MOTION GRAPH SKETCHING', title: 'MOTION GRAPH SKETCHING', cap: 8 },
+  phys_vector_canvas: { label: 'VECTOR / COMPONENT CANVAS', title: 'VECTOR / COMPONENT CANVAS', cap: 8 },
+  phys_fbd: { label: 'FREE-BODY DIAGRAM (FBD)', title: 'FREE-BODY DIAGRAM (FBD)', cap: 10 },
+  phys_energy_bar: { label: 'ENERGY BAR CHART (LOL)', title: 'ENERGY BAR CHART (LOL)', cap: 8 },
+  phys_momentum_vec: { label: 'MOMENTUM / COLLISION DIAGRAM', title: 'MOMENTUM / COLLISION DIAGRAM', cap: 8 },
+  phys_torque_rigid: { label: 'EXTENDED FBD / TORQUE & ROTATION', title: 'EXTENDED FBD / TORQUE & ROTATION', cap: 6 },
+  phys_wave_sketch: { label: 'WAVE / STANDING WAVE SKETCH', title: 'WAVE / STANDING WAVE SKETCH', cap: 8 },
+  phys_pv_diagram: { label: 'PV DIAGRAM / THERMO CURVES', title: 'PV DIAGRAM / THERMO CURVES', cap: 6 },
+  phys_field_diagram: { label: 'ELECTRIC / MAGNETIC FIELDS', title: 'ELECTRIC / MAGNETIC FIELDS', cap: 6 },
+  phys_circuit: { label: 'CIRCUIT DIAGRAM BUILDER', title: 'CIRCUIT DIAGRAM BUILDER', cap: 8 },
+  phys_ray_diagram: { label: 'OPTICS RAY DIAGRAM', title: 'OPTICS RAY DIAGRAM', cap: 8 },
+  phys_modern_energy: { label: 'ATOMIC ENERGY-LEVEL TRANSITIONS', title: 'ATOMIC ENERGY-LEVEL TRANSITIONS', cap: 6 },
+  phys_cer: { label: 'CER & ERROR ANALYSIS', title: 'CER & ERROR ANALYSIS', cap: 6 }
 };
 
 const BIO_EXCLUSIVE_IDS = [
@@ -151,6 +182,324 @@ const BIO_VARIANT_OPTIONS = {
   ]
 };
 
+const CHEM_EXCLUSIVE_IDS = [
+  'chem_bohr_orbital', 'chem_lewis_vsepr', 'chem_nomenclature', 'chem_equation_balance',
+  'chem_stoich_bridge', 'chem_particulate', 'chem_curve_graph', 'chem_ice_table',
+  'chem_redox_cell', 'chem_nuclear_decay', 'chem_cer'
+];
+
+const CHEM_EXCLUSIVE_SECTIONS = {
+  standard: {
+    chem_bohr_orbital: ['sec-3-2', 'sec-4-1'],
+    chem_lewis_vsepr: ['sec-5-2'],
+    chem_nomenclature: ['sec-6-1', 'sec-6-2'],
+    chem_equation_balance: ['sec-7-1', 'sec-7-2', 'sec-8-1', 'sec-8-2'],
+    chem_stoich_bridge: ['sec-9-1', 'sec-9-2', 'sec-10-1', 'sec-10-2'],
+    chem_particulate: ['sec-2-1', 'sec-11-1', 'sec-13-1'],
+    chem_curve_graph: ['sec-11-2', 'sec-13-2', 'sec-16-1'],
+    chem_ice_table: [],
+    chem_redox_cell: [],
+    chem_nuclear_decay: [],
+    chem_cer: ['sec-1-1', 'sec-1-2']
+  },
+  honors: {
+    chem_bohr_orbital: ['sec-3-1', 'sec-4-2'],
+    chem_lewis_vsepr: ['sec-7-1', 'sec-7-2', 'sec-8-1'],
+    chem_nomenclature: ['sec-6-2'],
+    chem_equation_balance: ['sec-9-1', 'sec-9-2', 'sec-20-2'],
+    chem_stoich_bridge: ['sec-10-1', 'sec-10-2', 'sec-13-2'],
+    chem_particulate: ['sec-2-1', 'sec-9-2', 'sec-12-1'],
+    chem_curve_graph: ['sec-14-2', 'sec-15-2', 'sec-17-1', 'sec-19-2'],
+    chem_ice_table: ['sec-18-1', 'sec-18-2'],
+    chem_redox_cell: ['sec-20-1', 'sec-20-2'],
+    chem_nuclear_decay: [],
+    chem_cer: ['sec-1-1', 'sec-1-3']
+  },
+  advanced: {
+    chem_bohr_orbital: ['sec-3-2', 'sec-4-1'],
+    chem_lewis_vsepr: ['sec-6-1', 'sec-6-2'],
+    chem_nomenclature: ['sec-5-2'],
+    chem_equation_balance: ['sec-9-1', 'sec-9-2'],
+    chem_stoich_bridge: ['sec-10-1', 'sec-10-2'],
+    chem_particulate: ['sec-9-1', 'sec-12-1', 'sec-13-1', 'sec-13-2'],
+    chem_curve_graph: ['sec-7-2', 'sec-8-1', 'sec-13-2', 'sec-17-2', 'sec-22-2'],
+    chem_ice_table: ['sec-19-1', 'sec-19-2', 'sec-20-1', 'sec-20-2', 'sec-21-1', 'sec-22-1'],
+    chem_redox_cell: ['sec-9-2', 'sec-23-1', 'sec-23-2'],
+    chem_nuclear_decay: ['sec-24-1', 'sec-24-2'],
+    chem_cer: ['sec-1-1']
+  }
+};
+
+const CHEM_VARIANT_OPTIONS = {
+  chem_bohr_orbital: [
+    { value: 'bohr_model', label: 'Bohr Model (Draw Atom/Ion)' },
+    { value: 'particle_table', label: 'Subatomic Particle Table' },
+    { value: 'orbital_box', label: 'Orbital Box Diagram (↑↓)' },
+    { value: 'electron_config', label: 'Electron Config + Noble Gas' },
+    { value: 'pes_spectrum', label: 'PES Spectrum Read [Adv]' }
+  ],
+  chem_lewis_vsepr: [
+    { value: 'lewis_basic', label: 'Basic Lewis Dot (Octet)' },
+    { value: 'resonance', label: 'Resonance & Formal Charge' },
+    { value: 'vsepr_shape', label: 'VSEPR Shape & Bond Angle' },
+    { value: 'hybridization', label: 'Hybridization + σ/π Bonds' }
+  ],
+  chem_nomenclature: [
+    { value: 'ionic', label: 'Ionic Naming ↔ Formula' },
+    { value: 'covalent', label: 'Covalent Prefixes ↔ Formula' },
+    { value: 'acids_polyatomic', label: 'Acids & Polyatomic Ions' },
+    { value: 'mixed', label: 'Mixed Nomenclature Table' }
+  ],
+  chem_equation_balance: [
+    { value: 'balance', label: 'Balance Coefficients' },
+    { value: 'classify', label: 'Classify 5 Reaction Types' },
+    { value: 'ionic', label: 'Complete & Net Ionic' },
+    { value: 'redox_half', label: 'Redox Half-Reactions' }
+  ],
+  chem_stoich_bridge: [
+    { value: 'mol_gram', label: 'Mol ↔ Gram Bridge' },
+    { value: 'mass_mass', label: 'Full Mass-to-Mass Track' },
+    { value: 'limiting_yield', label: 'Limiting Reactant & % Yield' },
+    { value: 'empirical', label: 'Empirical / Combustion' }
+  ],
+  chem_particulate: [
+    { value: 'dissolution', label: 'Dissolution / Electrolytes' },
+    { value: 'limiting_beakers', label: 'Limiting Reactant Beakers' },
+    { value: 'gas_box', label: 'Gas Pressure / Temp Box' },
+    { value: 'precipitation', label: 'Precipitation / Net Ionic' },
+    { value: 'dilution', label: 'Dilution / Concentration Beaker' }
+  ],
+  chem_curve_graph: [
+    { value: 'heating_curve', label: 'Heating / Cooling Curve' },
+    { value: 'phase_diagram', label: 'Phase Diagram (Triple Pt)' },
+    { value: 'solubility', label: 'Solubility Curve' },
+    { value: 'potential_energy', label: 'Potential Energy Profile' },
+    { value: 'titration', label: 'Titration Curve (Half-Eq / Eq Pt)' },
+    { value: 'kinetics', label: 'Kinetics Plot (0th/1st/2nd + 2nd Trial)' },
+    { value: 'beers_law', label: 'Beer\'s Law Calibration Curve' }
+  ],
+  chem_ice_table: [
+    { value: 'kc_kp', label: 'Kc / Kp ICE Table' },
+    { value: 'ksp_common', label: 'Ksp / Common Ion' },
+    { value: 'weak_acid_base', label: 'Weak Acid / Base (Ka / Kb)' },
+    { value: 'buffer', label: 'Buffer (Henderson-Hasselbalch)' }
+  ],
+  chem_redox_cell: [
+    { value: 'oxidation_numbers', label: 'Assign Oxidation Numbers' },
+    { value: 'galvanic_cell', label: 'Label Galvanic Cell + e⁻ Flow' },
+    { value: 'electrolytic', label: 'Electrolytic / Faraday Cell' }
+  ],
+  chem_nuclear_decay: [
+    { value: 'balance_nuclear', label: 'Balance Nuclear Equations' },
+    { value: 'half_life', label: 'Half-Life Decay Table' }
+  ],
+  chem_cer: [
+    { value: 'cer', label: 'Claim–Evidence–Reasoning' },
+    { value: 'sig_figs_error', label: 'Sig Figs & % Error' },
+    { value: 'systematic_error', label: 'Systematic Error Analysis' }
+  ]
+};
+
+const PHYS_EXCLUSIVE_IDS = [
+  'phys_motion_graph', 'phys_vector_canvas', 'phys_fbd', 'phys_energy_bar',
+  'phys_momentum_vec', 'phys_torque_rigid', 'phys_wave_sketch', 'phys_pv_diagram',
+  'phys_field_diagram', 'phys_circuit', 'phys_ray_diagram', 'phys_modern_energy',
+  'phys_cer'
+];
+
+const PHYS_EXCLUSIVE_SECTIONS = {
+  standard: {
+    phys_motion_graph: ['sec-2-2', 'sec-3-1', 'sec-3-2'],
+    phys_vector_canvas: ['sec-2-1', 'sec-4-1'],
+    phys_fbd: ['sec-4-1', 'sec-4-2', 'sec-5-1'],
+    phys_energy_bar: ['sec-6-1', 'sec-6-2'],
+    phys_momentum_vec: ['sec-7-1', 'sec-7-2'],
+    phys_torque_rigid: [],
+    phys_wave_sketch: ['sec-9-1', 'sec-9-2', 'sec-10-2'],
+    phys_pv_diagram: [],
+    phys_field_diagram: ['sec-12-2', 'sec-14-1'],
+    phys_circuit: ['sec-13-1', 'sec-13-2'],
+    phys_ray_diagram: ['sec-11-1'],
+    phys_modern_energy: ['sec-14-2'],
+    phys_cer: ['sec-1-1', 'sec-1-2']
+  },
+  honors: {
+    phys_motion_graph: ['sec-2-2', 'sec-3-1', 'sec-3-2'],
+    phys_vector_canvas: ['sec-1-2', 'sec-4-1', 'sec-4-2'],
+    phys_fbd: ['sec-5-1', 'sec-5-2', 'sec-6-1', 'sec-6-2', 'sec-7-1'],
+    phys_energy_bar: ['sec-9-1', 'sec-9-2'],
+    phys_momentum_vec: ['sec-11-1', 'sec-11-2'],
+    phys_torque_rigid: ['sec-7-2'],
+    phys_wave_sketch: ['sec-14-1', 'sec-14-2', 'sec-15-2'],
+    phys_pv_diagram: ['sec-13-2'],
+    phys_field_diagram: ['sec-17-1', 'sec-17-2', 'sec-19-1', 'sec-19-2'],
+    phys_circuit: ['sec-18-1', 'sec-18-2'],
+    phys_ray_diagram: ['sec-16-1', 'sec-16-2'],
+    phys_modern_energy: ['sec-20-1', 'sec-20-2'],
+    phys_cer: ['sec-1-1']
+  },
+  advanced: {
+    phys_motion_graph: ['sec-1-2', 'sec-2-1', 'sec-2-2', 'sec-10-2'],
+    phys_vector_canvas: ['sec-3-1', 'sec-3-2'],
+    phys_fbd: ['sec-4-1', 'sec-4-2', 'sec-5-1', 'sec-6-1', 'sec-9-2'],
+    phys_energy_bar: ['sec-7-2', 'sec-7-3', 'sec-9-5', 'sec-10-2'],
+    phys_momentum_vec: ['sec-8-1', 'sec-8-2', 'sec-9-6'],
+    phys_torque_rigid: ['sec-9-1', 'sec-9-2', 'sec-9-3', 'sec-9-4', 'sec-9-5'],
+    phys_wave_sketch: ['sec-10-1', 'sec-11-1', 'sec-11-2', 'sec-19-1'],
+    phys_pv_diagram: ['sec-14-2'],
+    phys_field_diagram: ['sec-15-1', 'sec-15-2', 'sec-17-1'],
+    phys_circuit: ['sec-16-1', 'sec-16-2'],
+    phys_ray_diagram: ['sec-18-1'],
+    phys_modern_energy: ['sec-20-1'],
+    phys_cer: ['sec-1-1', 'sec-1-2']
+  }
+};
+
+const PHYS_VARIANT_OPTIONS = {
+  phys_motion_graph: [
+    { value: 'xt_to_vt', label: 'x–t → v–t Sketch' },
+    { value: 'vt_to_at', label: 'v–t → a–t Sketch' },
+    { value: 'area_curve', label: 'Area Under Curve (Displacement)' },
+    { value: 'shm_trace', label: 'SHM Position / Velocity Trace' },
+    { value: 'com_position', label: 'Multi-Object / COM Position–Time' }
+  ],
+  phys_vector_canvas: [
+    { value: 'tip_to_tail', label: 'Tip-to-Tail Vector Sum' },
+    { value: 'components', label: 'Break Into x/y Components' },
+    { value: 'projectile', label: 'Projectile Trajectory + Velocity Vectors' }
+  ],
+  phys_fbd: [
+    { value: 'horizontal', label: 'Horizontal Surface' },
+    { value: 'inclined', label: 'Inclined Plane (μ_s / μ_k)' },
+    { value: 'hanging', label: 'Hanging / Tension' },
+    { value: 'circular', label: 'Circular / Banked Curve' },
+    { value: 'coupled', label: 'Coupled / Atwood System' }
+  ],
+  phys_energy_bar: [
+    { value: 'lol', label: 'LOL Chart (KE/PE_g/PE_s/E_th)' },
+    { value: 'boundary', label: 'System Boundary + Flow' },
+    { value: 'work_graph', label: 'Force-vs-Position Work Graph' }
+  ],
+  phys_momentum_vec: [
+    { value: 'collision', label: 'Before / After Collision Sketch' },
+    { value: 'scaled', label: 'Scaled Momentum Vectors' },
+    { value: 'impulse_bar', label: 'Impulse–Momentum Bar Chart' },
+    { value: 'components_2d', label: '2D Momentum Components [Adv]' }
+  ],
+  phys_torque_rigid: [
+    { value: 'extended', label: 'Extended Body FBD (Lever Arm)' },
+    { value: 'statics', label: 'Beam / Ladder Statics' },
+    { value: 'rolling', label: 'Rolling Object Forces' }
+  ],
+  phys_wave_sketch: [
+    { value: 'label', label: 'Label Wavelength / Amplitude' },
+    { value: 'harmonics', label: 'Standing Wave Harmonics (Nodes/Antinodes)' },
+    { value: 'pipes', label: 'Open vs. Closed Pipe' },
+    { value: 'double_slit', label: 'Double-Slit Interference [Adv]' }
+  ],
+  phys_pv_diagram: [
+    { value: 'label_process', label: 'Label Isobaric/Isochoric/Isothermal/Adiabatic' },
+    { value: 'work_area', label: 'Work = Enclosed Area' },
+    { value: 'cycle', label: 'Draw Cycle Step' },
+    { value: 'maxwell', label: 'Maxwell–Boltzmann Speed Curve Shift' }
+  ],
+  phys_field_diagram: [
+    { value: 'point_charge', label: 'Point Charge Field Lines' },
+    { value: 'parallel_plate', label: 'Parallel Plate Uniform Field' },
+    { value: 'magnetic', label: 'Magnetic Field + Right-Hand Rule' },
+    { value: 'lenz', label: "Induced Current (Lenz's Law)" }
+  ],
+  phys_circuit: [
+    { value: 'series_parallel', label: 'Series / Parallel Schematic' },
+    { value: 'compound', label: 'Compound Circuit + Ammeter/Voltmeter' },
+    { value: 'kirchhoff', label: 'Kirchhoff Loop Labeling [Adv]' },
+    { value: 'rc', label: 'RC Circuit Diagram [Adv]' }
+  ],
+  phys_ray_diagram: [
+    { value: 'mirror', label: 'Plane / Concave / Convex Mirror' },
+    { value: 'lens', label: 'Converging / Diverging Lens' },
+    { value: 'snell', label: "Snell's Law Refraction Interface" }
+  ],
+  phys_modern_energy: [
+    { value: 'transitions', label: 'Atomic Energy-Level Transition Arrows' },
+    { value: 'photon', label: 'Photon Emission (E vs. λ) Sketch' },
+    { value: 'photoelectric', label: 'Photoelectric Stopping Potential Graph' }
+  ],
+  phys_cer: [
+    { value: 'cer', label: 'Claim–Evidence–Reasoning' },
+    { value: 'linearization', label: 'Linearization & Slope Analysis' },
+    { value: 'uncertainty', label: 'Uncertainty & % Error' }
+  ]
+};
+
+const PHYS_EXCLUSIVE_META = {
+  phys_motion_graph: {
+    selectLabel: 'MOTION GRAPH TASK',
+    countLabel: 'SEGMENTS', count: { min: 2, max: 5, default: 3 },
+    helper: 'SHOW GRID NUMBERS', helperDefault: true
+  },
+  phys_vector_canvas: {
+    selectLabel: 'VECTOR TASK',
+    countLabel: 'VECTORS', count: { min: 2, max: 4, default: 3 },
+    helper: 'INCLUDE AXES', helperDefault: true
+  },
+  phys_fbd: {
+    selectLabel: 'FBD SCENARIO',
+    countLabel: 'FORCES TO LABEL', count: { min: 2, max: 6, default: 4 },
+    helper: 'FORCE SYMBOL BANK', helperDefault: true
+  },
+  phys_energy_bar: {
+    selectLabel: 'ENERGY CHART TASK',
+    countLabel: 'SNAPSHOTS', count: { min: 2, max: 3, default: 2 },
+    helper: 'INCLUDE FRICTION (E_th)', helperDefault: true
+  },
+  phys_momentum_vec: {
+    selectLabel: 'MOMENTUM TASK',
+    countLabel: 'OBJECTS', count: { min: 2, max: 3, default: 2 },
+    helper: 'SHOW MASSES', helperDefault: true
+  },
+  phys_torque_rigid: {
+    selectLabel: 'TORQUE TASK',
+    countLabel: 'FORCES', count: { min: 2, max: 5, default: 3 },
+    helper: 'MARK PIVOT POINT', helperDefault: true
+  },
+  phys_wave_sketch: {
+    selectLabel: 'WAVE TASK',
+    countLabel: 'HARMONIC #', count: { min: 1, max: 5, default: 3 },
+    helper: 'LABEL BANK', helperDefault: true
+  },
+  phys_pv_diagram: {
+    selectLabel: 'THERMO GRAPH TASK',
+    countLabel: 'PROCESSES', count: { min: 2, max: 4, default: 3 },
+    helper: 'SHOW ARROW DIRECTION', helperDefault: true
+  },
+  phys_field_diagram: {
+    selectLabel: 'FIELD TASK',
+    countLabel: 'CHARGES / ELEMENTS', count: { min: 1, max: 3, default: 2 },
+    helper: 'INCLUDE COMPASS / TEST CHARGE', helperDefault: true
+  },
+  phys_circuit: {
+    selectLabel: 'CIRCUIT TASK',
+    countLabel: 'RESISTORS / BRANCHES', count: { min: 2, max: 5, default: 3 },
+    helper: 'COMPONENT SYMBOL BANK', helperDefault: true
+  },
+  phys_ray_diagram: {
+    selectLabel: 'OPTICS TASK',
+    countLabel: 'RAYS TO DRAW', count: { min: 2, max: 3, default: 2 },
+    helper: 'MARK F & 2F', helperDefault: true
+  },
+  phys_modern_energy: {
+    selectLabel: 'MODERN PHYSICS TASK',
+    countLabel: 'ENERGY LEVELS', count: { min: 3, max: 5, default: 3 },
+    helper: 'SHOW eV VALUES', helperDefault: true
+  },
+  phys_cer: {
+    selectLabel: 'CER TASK',
+    countLabel: 'LINES PER BOX', count: { min: 2, max: 5, default: 3 },
+    helper: 'INCLUDE DATA TABLE', helperDefault: true
+  }
+};
+
 const BIO_PROCESS_OPTIONS = [
   { value: 'mitosis', label: 'Mitosis (PMAT)', pattern: /mitosis|pmat|interphase|cell cycle/i },
   { value: 'meiosis', label: 'Meiosis I & II', pattern: /meiosis|crossing[- ]over/i },
@@ -169,6 +518,65 @@ const BIO_EXCLUSIVE_META = {
   bio_food_web: { selectLabel: 'FOOD WEB MODE', countLabel: 'NODES / ORGANISMS', count: { min: 4, max: 8, default: 5 } },
   bio_graph_error: { selectLabel: 'GRAPH TYPE', countLabel: 'GROUPS', count: { min: 3, max: 6, default: 4 }, helper: 'ASK OVERLAP', helperDefault: true },
   bio_cer: { selectLabel: 'CER TASK', countLabel: 'LINES PER BOX', count: { min: 2, max: 5, default: 3 } }
+};
+
+const CHEM_EXCLUSIVE_META = {
+  chem_bohr_orbital: {
+    selectLabel: 'ATOM / MODEL MODE',
+    countLabel: 'ELEMENTS / ITEMS', count: { min: 1, max: 5, default: 3 },
+    helper: 'SHOW ATOMIC #', helperDefault: true
+  },
+  chem_lewis_vsepr: {
+    selectLabel: 'MOLECULE TASK',
+    countLabel: 'MOLECULES', count: { min: 1, max: 6, default: 3 },
+    helper: 'VSEPR REFERENCE TABLE', helperDefault: true
+  },
+  chem_nomenclature: {
+    selectLabel: 'NAMING MODE',
+    countLabel: 'COMPOUNDS', count: { min: 4, max: 12, default: 6 },
+    helper: 'POLYATOMIC ION BANK', helperDefault: true
+  },
+  chem_equation_balance: {
+    selectLabel: 'EQUATION TASK',
+    countLabel: 'EQUATIONS', count: { min: 2, max: 8, default: 4 },
+    helper: 'INCLUDE STATE SYMBOLS', helperDefault: true
+  },
+  chem_stoich_bridge: {
+    selectLabel: 'STOICHIOMETRY MODE',
+    countLabel: 'CONVERSION STEPS', count: { min: 2, max: 4, default: 3 },
+    helper: 'RAIL-FENCE BOXES', helperDefault: true
+  },
+  chem_particulate: {
+    selectLabel: 'BEAKER SCENARIO',
+    countLabel: 'BEAKERS / BOXES', count: { min: 1, max: 3, default: 2 },
+    helper: 'SHOW PARTICLE KEY', helperDefault: true
+  },
+  chem_curve_graph: {
+    selectLabel: 'GRAPH / CURVE TYPE',
+    countLabel: 'POINTS TO LABEL', count: { min: 3, max: 8, default: 5 },
+    helper: 'LABEL BANK', helperDefault: true,
+    helper2: 'MARK REGION / POINT (X)', helper2Default: true
+  },
+  chem_ice_table: {
+    selectLabel: 'EQUILIBRIUM MODE',
+    countLabel: 'PROBLEMS', count: { min: 1, max: 4, default: 2 },
+    helper: '5% RULE CHECK', helperDefault: true
+  },
+  chem_redox_cell: {
+    selectLabel: 'REDOX TASK',
+    countLabel: 'PARTS TO LABEL', count: { min: 3, max: 7, default: 5 },
+    helper: 'REDUCTION POTENTIAL TABLE', helperDefault: true
+  },
+  chem_nuclear_decay: {
+    selectLabel: 'NUCLEAR TASK',
+    countLabel: 'ITEMS', count: { min: 2, max: 6, default: 3 },
+    helper: 'DECAY SYMBOL KEY', helperDefault: true
+  },
+  chem_cer: {
+    selectLabel: 'CER TASK',
+    countLabel: 'LINES PER BOX', count: { min: 2, max: 5, default: 3 },
+    helper: 'INCLUDE DATA TABLE', helperDefault: true
+  }
 };
 
 function isLabOrDataSection(section) {
@@ -225,19 +633,46 @@ const DEFAULT_TYPES = {
   mcq: true, true_false: false, matching: false, fill_in_blank: false,
   calculation: false, diagram_id: false, short_answer: false, frq: false, lab_analysis: false,
   bio_punnett: false, bio_pedigree: false, bio_dna_pipeline: false, bio_process_order: false,
-  bio_cladogram: false, bio_food_web: false, bio_graph_error: false, bio_cer: false
+  bio_cladogram: false, bio_food_web: false, bio_graph_error: false, bio_cer: false,
+  chem_bohr_orbital: false, chem_lewis_vsepr: false, chem_nomenclature: false,
+  chem_equation_balance: false, chem_stoich_bridge: false, chem_particulate: false,
+  chem_curve_graph: false, chem_ice_table: false, chem_redox_cell: false,
+  chem_nuclear_decay: false, chem_cer: false,
+  phys_motion_graph: false, phys_vector_canvas: false, phys_fbd: false,
+  phys_energy_bar: false, phys_momentum_vec: false, phys_torque_rigid: false,
+  phys_wave_sketch: false, phys_pv_diagram: false, phys_field_diagram: false,
+  phys_circuit: false, phys_ray_diagram: false, phys_modern_energy: false,
+  phys_cer: false
 };
 const DEFAULT_COUNTS = {
   mcq: 5, true_false: 5, matching: 5, fill_in_blank: 5,
   calculation: 3, diagram_id: 3, short_answer: 3, frq: 1, lab_analysis: 1,
   bio_punnett: 1, bio_pedigree: 1, bio_dna_pipeline: 1, bio_process_order: 1,
-  bio_cladogram: 1, bio_food_web: 1, bio_graph_error: 1, bio_cer: 1
+  bio_cladogram: 1, bio_food_web: 1, bio_graph_error: 1, bio_cer: 1,
+  chem_bohr_orbital: 1, chem_lewis_vsepr: 1, chem_nomenclature: 1,
+  chem_equation_balance: 1, chem_stoich_bridge: 1, chem_particulate: 1,
+  chem_curve_graph: 1, chem_ice_table: 1, chem_redox_cell: 1,
+  chem_nuclear_decay: 1, chem_cer: 1,
+  phys_motion_graph: 1, phys_vector_canvas: 1, phys_fbd: 1,
+  phys_energy_bar: 1, phys_momentum_vec: 1, phys_torque_rigid: 1,
+  phys_wave_sketch: 1, phys_pv_diagram: 1, phys_field_diagram: 1,
+  phys_circuit: 1, phys_ray_diagram: 1, phys_modern_energy: 1,
+  phys_cer: 1
 };
 const DEFAULT_POINTS = {
   mcq: 2, true_false: 1, matching: 2, fill_in_blank: 2,
   calculation: 3, diagram_id: 3, short_answer: 5, frq: 10, lab_analysis: 10,
   bio_punnett: 4, bio_pedigree: 4, bio_dna_pipeline: 4, bio_process_order: 4,
-  bio_cladogram: 4, bio_food_web: 4, bio_graph_error: 4, bio_cer: 4
+  bio_cladogram: 4, bio_food_web: 4, bio_graph_error: 4, bio_cer: 4,
+  chem_bohr_orbital: 4, chem_lewis_vsepr: 4, chem_nomenclature: 4,
+  chem_equation_balance: 4, chem_stoich_bridge: 4, chem_particulate: 4,
+  chem_curve_graph: 4, chem_ice_table: 4, chem_redox_cell: 4,
+  chem_nuclear_decay: 4, chem_cer: 4,
+  phys_motion_graph: 4, phys_vector_canvas: 4, phys_fbd: 4,
+  phys_energy_bar: 4, phys_momentum_vec: 4, phys_torque_rigid: 4,
+  phys_wave_sketch: 4, phys_pv_diagram: 4, phys_field_diagram: 4,
+  phys_circuit: 4, phys_ray_diagram: 4, phys_modern_energy: 4,
+  phys_cer: 4
 };
 
 const SHORT_ANSWER_LINES = { compact: 2, standard: 3, extended: 5 };
@@ -911,7 +1346,20 @@ const SECTION_INSTRUCTIONS = {
   bio_cladogram: () => 'Build each cladogram. Mark the outgroup, clades, and shared derived traits.',
   bio_food_web: () => 'Draw arrows to show energy flow. Label each organism or node.',
   bio_graph_error: () => 'Graph the data with axes, labels, and ±SEM error bars. Answer the overlap question.',
-  bio_cer: () => 'Write a claim, evidence, and reasoning response in the boxes provided.'
+  bio_cer: () => 'Write a claim, evidence, and reasoning response in the boxes provided.',
+  phys_motion_graph: () => 'Sketch the requested motion graph. Label axes, key points, and units.',
+  phys_vector_canvas: () => 'Draw the vectors on the axes. Label magnitudes, directions, and components.',
+  phys_fbd: () => 'Draw and label all forces acting on each object. Use standard force symbols.',
+  phys_energy_bar: () => 'Complete each energy bar chart for the labeled snapshots.',
+  phys_momentum_vec: () => 'Draw the before and after momentum vectors. Label masses and directions.',
+  phys_torque_rigid: () => 'Draw the extended free-body diagram. Mark the pivot and label each force.',
+  phys_wave_sketch: () => 'Sketch the wave and label the requested features.',
+  phys_pv_diagram: () => 'Sketch the process on the PV axes. Label each process and the direction.',
+  phys_field_diagram: () => 'Draw the field lines or circuit elements and label directions as requested.',
+  phys_circuit: () => 'Build the circuit schematic. Label each component, branch, and meter.',
+  phys_ray_diagram: () => 'Draw the principal rays. Mark the focal points and image location.',
+  phys_modern_energy: () => 'Draw the energy levels and transition arrows. Label the requested values.',
+  phys_cer: () => 'Write a claim, evidence, and reasoning response in the boxes provided.'
 };
 
 // ---------------------------------------------------------------------------
@@ -1367,9 +1815,10 @@ export default function ScienceAssessmentStudio({
   const [diagramLabelBankById, setDiagramLabelBankById] = useState({});
   const [diagramFigureById, setDiagramFigureById] = useState({});
   const [diagramPartsById, setDiagramPartsById] = useState({});
-  const [bioVariantById, setBioVariantById] = useState({});
-  const [bioCountById, setBioCountById] = useState({});
-  const [bioHelperToggleById, setBioHelperToggleById] = useState({});
+  const [exclusiveVariantById, setExclusiveVariantById] = useState({});
+  const [exclusiveCountById, setExclusiveCountById] = useState({});
+  const [exclusiveHelperToggleById, setExclusiveHelperToggleById] = useState({});
+  const [exclusiveHelper2ById, setExclusiveHelper2ById] = useState({});
   const [frqPartsById, setFrqPartsById] = useState({});
   const [frqScenarioById, setFrqScenarioById] = useState({});
   const [frqLinesById, setFrqLinesById] = useState({});
@@ -1454,9 +1903,10 @@ export default function ScienceAssessmentStudio({
     setItemEdits(saved.itemEdits || {});
     setDiagramFigureById(saved.diagramFigureById || {});
     setDiagramPartsById(saved.diagramPartsById || {});
-    setBioVariantById(saved.bioVariantById || {});
-    setBioCountById(saved.bioCountById || {});
-    setBioHelperToggleById(saved.bioHelperToggleById || {});
+    setExclusiveVariantById(saved.exclusiveVariantById || saved.bioVariantById || {});
+    setExclusiveCountById(saved.exclusiveCountById || saved.bioCountById || {});
+    setExclusiveHelperToggleById(saved.exclusiveHelperToggleById || saved.bioHelperToggleById || {});
+    setExclusiveHelper2ById(saved.exclusiveHelper2ById || {});
     setCustomTitle(saved.customTitle ?? null);
     setCustomInstructions(saved.customInstructions ?? null);
     setSavedItem(openDoc);
@@ -1550,8 +2000,24 @@ export default function ScienceAssessmentStudio({
       : [];
 
   const biologyTrack = String(course?.textbook?.track || 'standard').toLowerCase();
+  const chemistryTrack = String(course?.textbook?.track || 'standard').toLowerCase();
+  const physicsTrack = String(course?.textbook?.track || 'standard').toLowerCase();
   const isBioExclusiveType = (type) => BIO_EXCLUSIVE_IDS.includes(type);
+  const isChemExclusiveType = (type) => CHEM_EXCLUSIVE_IDS.includes(type);
+  const isPhysExclusiveType = (type) => PHYS_EXCLUSIVE_IDS.includes(type);
   const isTypeVisible = (type) => {
+    if (isPhysExclusiveType(type)) {
+      if (course?.subject !== 'physics') return false;
+      const allowed = PHYS_EXCLUSIVE_SECTIONS[physicsTrack]?.[type] || [];
+      if (!allowed.length) return false;
+      return selectedSections.some((ref) => allowed.includes(ref.section.id));
+    }
+    if (isChemExclusiveType(type)) {
+      if (course?.subject !== 'chemistry') return false;
+      const allowed = CHEM_EXCLUSIVE_SECTIONS[chemistryTrack]?.[type] || [];
+      if (!allowed.length) return false;
+      return selectedSections.some((ref) => allowed.includes(ref.section.id));
+    }
     if (!isBioExclusiveType(type)) return true;
     if (course?.subject !== 'biology') return false;
     const allowed = BIO_EXCLUSIVE_SECTIONS[biologyTrack]?.[type] || [];
@@ -1577,23 +2043,27 @@ export default function ScienceAssessmentStudio({
     return out;
   }, [selectedSections, course]);
   const bioProcessOptions = useMemo(() => bioProcessOptionsFor(selectedSections), [selectedSections]);
-  const getBioOptionsFor = (type) => (type === 'bio_process_order' ? bioProcessOptions : (BIO_VARIANT_OPTIONS[type] || []));
+  const getExclusiveOptionsFor = (type) => (type === 'bio_process_order' ? bioProcessOptions : (BIO_VARIANT_OPTIONS[type] || CHEM_VARIANT_OPTIONS[type] || PHYS_VARIANT_OPTIONS[type] || []));
+  const getExclusiveMetaFor = (type) => BIO_EXCLUSIVE_META[type] || CHEM_EXCLUSIVE_META[type] || PHYS_EXCLUSIVE_META[type];
   const rowConfigById = {};
   availableSections.forEach((row) => {
     const type = sectionIdOnly(row.id);
-    const options = getBioOptionsFor(type);
-    const rawVariant = bioVariantById[row.id];
+    const options = getExclusiveOptionsFor(type);
+    const rawVariant = exclusiveVariantById[row.id];
     const variant = options.some((opt) => opt.value === rawVariant) ? rawVariant : (options[0]?.value || '');
-    const spec = BIO_EXCLUSIVE_META[type];
+    const spec = getExclusiveMetaFor(type);
     const countSpec = spec?.count;
-    const count = countSpec ? clamp(toInt(bioCountById[row.id] ?? countSpec.default, countSpec.default), countSpec.min, countSpec.max) : null;
+    const count = countSpec ? clamp(toInt(exclusiveCountById[row.id] ?? countSpec.default, countSpec.default), countSpec.min, countSpec.max) : null;
     const helper = spec?.helper
-      ? (bioHelperToggleById[row.id] === undefined ? Boolean(spec.helperDefault) : Boolean(bioHelperToggleById[row.id]))
+      ? (exclusiveHelperToggleById[row.id] === undefined ? Boolean(spec.helperDefault) : Boolean(exclusiveHelperToggleById[row.id]))
+      : false;
+    const helper2 = spec?.helper2
+      ? (exclusiveHelper2ById[row.id] === undefined ? Boolean(spec.helper2Default) : Boolean(exclusiveHelper2ById[row.id]))
       : false;
     const rawFigure = diagramFigureById[row.id] || 'auto';
     const diagramFigure = rawFigure === 'auto' || figuresInScope.some((fig) => fig.id === rawFigure) ? rawFigure : 'auto';
     const diagramParts = clamp(toInt(diagramPartsById[row.id] ?? 6, 6), 3, 12);
-    rowConfigById[row.id] = { type, diagramFigure, diagramParts, bioVariant: variant, bioCount: count, bioHelper: helper };
+    rowConfigById[row.id] = { type, diagramFigure, diagramParts, bioVariant: variant, bioCount: count, bioHelper: helper, bioHelper2: helper2 };
   });
 
   const isQuiz = assignmentType === 'quiz' || assignmentType === 'test';
@@ -1621,12 +2091,15 @@ export default function ScienceAssessmentStudio({
   const getRowDiagramLabelBank = (id) => diagramLabelBankById[id] !== false;
   const getRowDiagramFigure = (id) => rowConfigById[id]?.diagramFigure || 'auto';
   const getRowDiagramParts = (id) => rowConfigById[id]?.diagramParts ?? 6;
-  const getRowBioVariant = (id, type) => rowConfigById[id]?.bioVariant || (getBioOptionsFor(type)[0]?.value || '');
-  const getRowBioCount = (id, type) => rowConfigById[id]?.bioCount ?? (BIO_EXCLUSIVE_META[type]?.count?.default ?? null);
-  const getRowBioHelper = (id, type) => {
-
+  const getRowExclusiveVariant = (id, type) => rowConfigById[id]?.bioVariant || (getExclusiveOptionsFor(type)[0]?.value || '');
+  const getRowExclusiveCount = (id, type) => rowConfigById[id]?.bioCount ?? (getExclusiveMetaFor(type)?.count?.default ?? null);
+  const getRowExclusiveHelper = (id, type) => {
     if (rowConfigById[id]?.bioHelper !== undefined) return Boolean(rowConfigById[id].bioHelper);
-    return Boolean(BIO_EXCLUSIVE_META[type]?.helperDefault);
+    return Boolean(getExclusiveMetaFor(type)?.helperDefault);
+  };
+  const getRowExclusiveHelper2 = (id, type) => {
+    if (rowConfigById[id]?.bioHelper2 !== undefined) return Boolean(rowConfigById[id].bioHelper2);
+    return Boolean(getExclusiveMetaFor(type)?.helper2Default);
   };
   const getRowFrqParts = (id) => frqPartsById[id] || 1;
   const getRowFrqScenario = (id) => Boolean(frqScenarioById[id]);
@@ -1739,7 +2212,7 @@ export default function ScienceAssessmentStudio({
         items: section.items.map((item, index) => applyItemEdit(item, sourceId, itemEdits[itemEditKey(sectionId, index)]))
       };
     });
-  }, [sections, sectionsById, pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, choiceSeed, effectiveCounts, itemEdits, agentItems, availableSections, rowConfigById, figuresInScope, bioVariantById, bioCountById, bioHelperToggleById, diagramFigureById, diagramPartsById]);
+  }, [sections, sectionsById, pools, shuffleSeed, mcqChoices, displayTitle, rigor, quoteList, mcqStyle, wordBank, hasBankSections, openBook, orderSeed, formKey, choiceSeed, effectiveCounts, itemEdits, agentItems, availableSections, rowConfigById, figuresInScope, exclusiveVariantById, exclusiveCountById, exclusiveHelperToggleById, diagramFigureById, diagramPartsById]);
 
   const wordBankTerms = useMemo(() => {
     if (!wordBank || !hasBankSections) return [];
@@ -1780,7 +2253,7 @@ export default function ScienceAssessmentStudio({
     availableSections.map((row) => `${row.id}:${row.enabled ? row.count : 'off'}x${row.pts}`).join(','),
     availableSections.map((row) => {
       const config = rowConfigById[row.id] || {};
-      return `${row.id}:${config.diagramFigure || ''}:${config.diagramParts || ''}:${config.bioVariant || ''}:${config.bioCount || ''}:${config.bioHelper ? '1' : '0'}`;
+      return `${row.id}:${config.diagramFigure || ''}:${config.diagramParts || ''}:${config.bioVariant || ''}:${config.bioCount || ''}:${config.bioHelper ? '1' : '0'}:${config.bioHelper2 ? '1' : '0'}`;
     }).join(','),
     mcqChoices, mcqStyle, shortAnswerLines,
     wordBank ? 'wb' : 'no-wb', openBook ? 'open' : 'closed',
@@ -2029,7 +2502,7 @@ export default function ScienceAssessmentStudio({
       [setFibSourceById], [setFibWordBankById], [setFibBlankStyleById],
       [setCalcSubMixById], [setCalcAutoMixById], [setCalcShowWorkById], [setCalcRequireUnitsById],
       [setDiagramModeById], [setDiagramLabelBankById], [setDiagramFigureById], [setDiagramPartsById],
-      [setBioVariantById], [setBioCountById], [setBioHelperToggleById],
+      [setExclusiveVariantById], [setExclusiveCountById], [setExclusiveHelperToggleById], [setExclusiveHelper2ById],
       [setFrqPartsById], [setFrqScenarioById], [setFrqLinesById],
       [setLabFocusById], [setLabLengthById]
     ];
@@ -2243,9 +2716,10 @@ export default function ScienceAssessmentStudio({
         itemEdits,
         diagramFigureById,
         diagramPartsById,
-        bioVariantById,
-        bioCountById,
-        bioHelperToggleById,
+        exclusiveVariantById,
+        exclusiveCountById,
+        exclusiveHelperToggleById,
+        exclusiveHelper2ById,
         customTitle,
         customInstructions,
         title: docTitle,
@@ -2320,9 +2794,10 @@ export default function ScienceAssessmentStudio({
     setItemEdits({});
     setDiagramFigureById({});
     setDiagramPartsById({});
-    setBioVariantById({});
-    setBioCountById({});
-    setBioHelperToggleById({});
+    setExclusiveVariantById({});
+    setExclusiveCountById({});
+    setExclusiveHelperToggleById({});
+    setExclusiveHelper2ById({});
     setCustomTitle(null);
     setCustomInstructions(null);
     setPageIndex(0);
@@ -2737,23 +3212,6 @@ export default function ScienceAssessmentStudio({
               {`PARTS RENUMBER AUTOMATICALLY: ${enabledRows.map((row) => `${partLabelAt(availableSections.findIndex((r) => r.id === row.id))} ${sectionIdOnly(row.id) === 'matching' ? 'MATCHING' : SECTION_META[sectionIdOnly(row.id)]?.title}`).join(' · ') || 'NONE'}`}
             </div>
 
-            {course?.subject !== 'biology' && drawingOptions.length > 0 && (
-              <>
-                <div style={styles.subLabel}>DRAWING / WRITING TOGGLES (OFF BY DEFAULT)</div>
-                <div style={styles.chipRow}>
-                  {drawingOptions.map((opt) => (
-                    <Chip
-                      key={opt}
-                      active={Boolean(drawingToggles[opt])}
-                      onClick={() => setDrawingToggles((prev) => ({ ...prev, [opt]: !prev[opt] }))}
-                    >
-                      {`${opt}: ${drawingToggles[opt] ? 'ON' : 'OFF'}`}
-                    </Chip>
-                  ))}
-                </div>
-                <div style={styles.panelSub}>VISIBLE ONLY WHEN CHECKED SCOPE SUPPORTS THEM; OMITTED WHEN OFF.</div>
-              </>
-            )}
             {/* PRINT OPTIONS — Vocab chip bar */}
             <div style={styles.subLabel}>PRINT OPTIONS</div>
             <div style={styles.chipRow}>
@@ -2887,7 +3345,7 @@ export default function ScienceAssessmentStudio({
                 <span>{`${cardNum} · PART ${romanNumeral(idx + 1)} — ${title}`}</span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span style={styles.generateMeta}>{summary}</span>
-                  <button type="button" style={styles.tinyButton} onClick={() => setCollapsedCards((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                  <button type="button" style={styles.tinyButton} onClick={(event) => { event.stopPropagation(); setCollapsedCards((prev) => ({ ...prev, [row.id]: !prev[row.id] })); }}>
                     {collapsed ? '▸' : '▾'}
                   </button>
                 </span>
@@ -3061,10 +3519,10 @@ export default function ScienceAssessmentStudio({
                     }}>AUTO MIX</Chip>
                   </div>
                   <div style={styles.chipRow}>
-                    <Chip active={swVal} onClick={() => setCalcShowWorkById((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                    <Chip active={swVal} onClick={() => setCalcShowWorkById((prev) => ({ ...prev, [row.id]: !swVal }))}>
                       {`SHOW WORK BOX: ${swVal ? 'ON' : 'OFF'}`}
                     </Chip>
-                    <Chip active={ruVal} onClick={() => setCalcRequireUnitsById((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                    <Chip active={ruVal} onClick={() => setCalcRequireUnitsById((prev) => ({ ...prev, [row.id]: !ruVal }))}>
                       {`REQUIRE UNITS: ${ruVal ? 'ON' : 'OFF'}`}
                     </Chip>
                   </div>
@@ -3093,35 +3551,41 @@ export default function ScienceAssessmentStudio({
                     <Chip active={dMode === 'both'} onClick={() => setDiagramModeById((prev) => ({ ...prev, [row.id]: 'both' }))}>BOTH</Chip>
                   </div>
                   <div style={styles.chipRow}>
-                    <Chip active={lbVal} onClick={() => setDiagramLabelBankById((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}>
+                    <Chip active={lbVal} onClick={() => setDiagramLabelBankById((prev) => ({ ...prev, [row.id]: !lbVal }))}>
                       {`LABEL BANK: ${lbVal ? 'ON' : 'OFF'}`}
                     </Chip>
                   </div>
                   <div style={styles.panelSub}>{`${figCount} figures in checked scope`}</div>
                 </>
               );
-            } else if (BIO_EXCLUSIVE_IDS.includes(type)) {
-              const spec = BIO_EXCLUSIVE_META[type];
-              const options = getBioOptionsFor(type);
-              const variantVal = getRowBioVariant(row.id, type);
-              const countVal = getRowBioCount(row.id, type);
-              const helperVal = getRowBioHelper(row.id, type);
+            } else if (BIO_EXCLUSIVE_IDS.includes(type) || CHEM_EXCLUSIVE_IDS.includes(type) || PHYS_EXCLUSIVE_IDS.includes(type)) {
+              const spec = getExclusiveMetaFor(type);
+              const options = getExclusiveOptionsFor(type);
+              const variantVal = getRowExclusiveVariant(row.id, type);
+              const countVal = getRowExclusiveCount(row.id, type);
+              const helperVal = getRowExclusiveHelper(row.id, type);
+              const helper2Val = getRowExclusiveHelper2(row.id, type);
               body = (
                 <>
                   <div style={styles.subLabel}>{spec.selectLabel}</div>
-                  {selectControl(variantVal, options, (value) => setBioVariantById((prev) => ({ ...prev, [row.id]: value })), `${title} option`)}
+                  {selectControl(variantVal, options, (value) => setExclusiveVariantById((prev) => ({ ...prev, [row.id]: value })), `${title} option`)}
                   {spec.count && (
                     <div style={styles.extraBlankRow}>
                       <span style={styles.smallLabel}>{spec.countLabel}</span>
-                      {stepper(countVal, spec.count.min, spec.count.max, (raw) => setBioCountById((prev) => ({ ...prev, [row.id]: clamp(toInt(raw, spec.count.default), spec.count.min, spec.count.max) })), `${title} ${spec.countLabel}`)}
+                      {stepper(countVal, spec.count.min, spec.count.max, (raw) => setExclusiveCountById((prev) => ({ ...prev, [row.id]: clamp(toInt(raw, spec.count.default), spec.count.min, spec.count.max) })), `${title} ${spec.countLabel}`)}
                       <span style={styles.pullNote}>{`${spec.count.min}–${spec.count.max}`}</span>
                     </div>
                   )}
                   {spec.helper && (
                     <div style={styles.chipRow}>
-                      <Chip active={helperVal} onClick={() => setBioHelperToggleById((prev) => ({ ...prev, [row.id]: !getRowBioHelper(row.id, type) }))}>
+                      <Chip active={helperVal} onClick={() => setExclusiveHelperToggleById((prev) => ({ ...prev, [row.id]: !getRowExclusiveHelper(row.id, type) }))}>
                         {`${spec.helper}: ${helperVal ? 'ON' : 'OFF'}`}
                       </Chip>
+                      {spec.helper2 && (
+                        <Chip active={helper2Val} onClick={() => setExclusiveHelper2ById((prev) => ({ ...prev, [row.id]: !getRowExclusiveHelper2(row.id, type) }))}>
+                          {`${spec.helper2}: ${helper2Val ? 'ON' : 'OFF'}`}
+                        </Chip>
+                      )}
                     </div>
                   )}
                 </>
