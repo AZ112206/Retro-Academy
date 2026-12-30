@@ -1170,9 +1170,10 @@ function buildSectionItems(sectionId, count, ctx) {
   }
   const config = ctx?.rowConfigById?.[sectionId] || {};
   if (sourceId === 'diagram_id') return buildOfflineDiagramItems(sectionId, count, ctx, config);
-  if (BIO_EXCLUSIVE_IDS.includes(sourceId)) return buildOfflineBioItems(sectionId, count, ctx, config);
   // Never render synchronous stub/placeholder questions. Items come from only
   // generateBookAssessment (which runs on boot). Return none until then.
+  // This applies equally to bio_*, chem_*, and phys_* exclusive rows — they all
+  // wait for agentItems[row.id] from the qwen3.5:4b agent before rendering.
   return [];
 }
 
