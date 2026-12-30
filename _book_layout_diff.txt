@@ -1,0 +1,85 @@
+FILE: src\Game play\High School game play\Main console\studio\book_closet\BookAssessmentStudio.jsx
+TOTAL LINES: 2995
+12: //    panel, with TOTAL ITEMS / PTS next to GENERATE / SHUFFLE / FORM A / B
+13: //    inline, plus Vocab's exact PRINT OPTIONS chip bar at the bottom.
+30: import { generateBookAssessment, regenerateSingleBookQuestion } from '../agents/bookAssessmentAgent/index.js';
+94: // Keep the three track percentages summing to exactly 100.
+140: // Convert percentages into exact integer tier quotas across a total item count.
+240:   // Prefer agent-generated grounded items when available.
+252:   // generateBookAssessment (which runs on boot). Return none until then.
+658:   const [agentStatus, setAgentStatus] = useState(null);
+659:   const [generating, setGenerating] = useState(false);
+660:   const [genProgress, setGenProgress] = useState(0);
+661:   const [sourceStatus, setSourceStatus] = useState(null);
+717:   // ---- auto-run generateBookAssessment on boot for every book ----
+724:     runGenerate(false);
+903:     // Apply stable inline edits on top of generated items.
+1128:   async function runGenerate(manual = false) {
+1137:     setGenerating(true);
+1138:     setGenProgress(0);
+1139:     setAgentStatus('Starting...');
+1142:         flash("GENERATED — NO CHAPTERS / ACTS SELECTED, PROMPTS WON'T BE TIED TO THE TEXT", 'bad');
+1143:         setGenerating(false);
+1144:         setAgentStatus(null);
+1152:       const result = await generateBookAssessment({
+1162:         onStatus: (status) => {
+1163:           if (requestId === requestIdRef.current) setAgentStatus(status);
+1165:         onProgress: (pct) => {
+1166:           if (requestId === requestIdRef.current) setGenProgress(Math.max(0, Math.min(100, Math.round(pct))));
+1170:       setGenProgress(100);
+1176:         setSourceStatus(embedded ? 'SOURCE: EMBEDDED (node-llama-cpp)' : 'SOURCE: LOCAL AI');
+1180:         setSourceStatus(`FALLBACK (embedded): ${reason}${err ? ' - ' + err : ''}`);
+1182:         setSourceStatus(`FALLBACK: ${result?.reason || 'Ollama unreachable'}`);
+1184:       if (manual) flash(`GENERATED ✓ · ${totalItems} ITEM${totalItems === 1 ? '' : 'S'} · ${src} · ${scopeLabel.toUpperCase()}`);
+1189:         setSourceStatus(`FALLBACK (embedded): ${e?.message || 'error'}`);
+1191:         setSourceStatus(`FALLBACK: ${e?.message || 'Ollama unreachable'}`);
+1193:       if (manual) flash('GENERATED (OFFLINE FALLBACK) ✓', 'bad');
+1196:         setGenerating(false);
+1197:         setAgentStatus(null);
+1202:   const generate = () => runGenerate(true);
+1294:     // Try to regenerate just this item via the agent.
+1302:       const newItem = await regenerateSingleBookQuestion({
+1457:     setAgentStatus(null);
+1549:     <div className="no-scrollbar" style={styles.root}>
+1550:       <header style={styles.topBar}>
+1577:         <div className="no-scrollbar" style={styles.leftCol}>
+1624:             <div className="no-scrollbar" style={local.scopeList}>
+1845:             {/* PRINT OPTIONS — Vocab chip bar */}
+1878:           {/* 5 · GENERATE & SHUFFLE (GENERATE / SHUFFLE / FORM A / B live on the totals line) */}
+1880:             <div style={styles.panelTitle}>5 · GENERATE &amp; SHUFFLE</div>
+1881:             <div style={styles.generateRow}>
+1882:               <button type="button" style={{ ...styles.generateBtn, ...(generating ? styles.actionDisabled : {}) }} disabled={generating} onClick={generate}>
+1883:                 {generating ? 'GENERATING...' : '⚡ GENERATE'}
+1885:               {agentStatus && (
+1886:                 <span style={styles.generateMeta}>{agentStatus}</span>
+1888:               {sourceStatus && (
+1889:                 <span style={{ ...styles.generateMeta, color: sourceStatus.startsWith('SOURCE:') ? '#39FF14' : '#ff5a5a' }}>{sourceStatus}</span>
+1896:               <span style={styles.generateMeta}>
+1900:             {generating && (
+1903:                   <div style={{ width: `${genProgress}%`, height: '100%', background: '#39FF14', transition: 'width 0.2s linear' }} />
+1905:                 <div style={{ fontSize: '10px', color: '#39FF14', marginTop: '2px', letterSpacing: '0.08em' }}>{genProgress}% DONE</div>
+1909:               GENERATE RE-ROLLS PROMPTS FROM THE CHECKED UNITS · SHUFFLE ORDER REORDERS QUESTIONS IN EACH PART ·
+1925:             <div style={styles.generateRow}>
+1946:             <div className="no-scrollbar" style={local.bookTextBody}>
+1993:         <div className="no-scrollbar" style={styles.rightCol}>
+1994:           <div style={styles.previewBar}>
+1995:             <div style={styles.previewBarTitle}>
+1997:               <span style={styles.previewBarMeta}>
+2001:             <div style={styles.previewBarActions}>
+2023:           {generating ? (
+2026:               <div style={{ marginTop: '8px' }}>{agentStatus && String(agentStatus).toLowerCase().startsWith('generating') ? String(agentStatus).toUpperCase() : 'GENERATING QUESTIONS WITH qwen3.5:4b...'}</div>
+2028:                 <div style={{ width: `${genProgress}%`, height: '100%', background: '#39FF14', transition: 'width 0.2s linear' }} />
+2030:               <div style={{ marginTop: '6px', color: '#39FF14', letterSpacing: '0.08em' }}>{genProgress}% DONE</div>
+2109:                   width: `${telemetry.waste.pct}%`,
+2254:   const itemToolbar = (sectionId, itemIndex) => (
+2255:     <div style={local.itemToolbar}>
+2283:         {itemToolbar(sectionId, itemIndex)}
+2417:             {itemToolbar(sectionId, itemIndex)}
+2437:             {itemToolbar(fmtId('multipleChoice'), itemIndex)}
+2487:             {itemToolbar(fmtId('fillBlank'), itemIndex)}
+2503:             {itemToolbar(fmtId('shortDefinition'), itemIndex)}
+2527:             {itemToolbar(fmtId('writeSentences'), itemIndex)}
+2552:             {itemToolbar(fmtId('synonymAntonym'), itemIndex)}
+2589:             {itemToolbar(fmtId('contextClues'), itemIndex)}
+2605:             {itemToolbar(fmtId('wordRoots'), itemIndex)}
+2950:   itemToolbar: {

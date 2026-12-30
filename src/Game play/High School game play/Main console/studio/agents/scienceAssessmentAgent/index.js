@@ -87,9 +87,12 @@ export async function generateScienceAssessment({
   mcqChoices = 4,
   onStatus = null,
   onProgress = null,
+  onTaskProgress = null,
   signal = null
 } = {}) {
   const result = { itemsBySection: {}, source: 'fallback', sourceByType: {}, status: 'done', error: null, reason: null };
+  let activeTicker = null;
+  let currentTask = null;
   try {
     const sections = await loadSections(checkedSections, onStatus);
     const { text: allText, figureIds: scopeFigureIds } = buildScope(sections);
@@ -106,7 +109,11 @@ export async function generateScienceAssessment({
 
     // Rows keyed by row.id; only enabled rows with count > 0 are generated.
     const enabledRows = Array.isArray(rows) ? rows.filter((row) => row && row.enabled && (row.count || 0) > 0) : [];
-    const totalSteps = Math.max(1, enabledRows.length);
+    const taskRows = enabledRows.filter((row) => {
+      const type = row.type || sectionIdOnly(String(row.id));
+      return Math.round(Number(row.count) || 0) > 0 && SECTION_IDS.includes(type);
+    });
+    const totalSteps = Math.max(1, taskRows.length);
     let completedSteps = 0;
     const bumpProgress = (label) => {
       completedSteps += 1;
@@ -116,7 +123,8 @@ export async function generateScienceAssessment({
     if (onProgress) onProgress(0, 'Starting...');
     if (onProgress) onProgress(5, 'Reading sections...');
 
-    for (const row of enabledRows) {
+    for (let i = 0; i < taskRows.length; i++) {
+      const row = taskRows[i];
       const rowId = String(row.id);
       const type = row.type || sectionIdOnly(rowId);
       const count = Math.max(0, Math.round(Number(row.count) || 0));
@@ -124,9 +132,27 @@ export async function generateScienceAssessment({
       if (!SECTION_IDS.includes(type)) continue;
       if (onStatus) onStatus(`Generating ${labelFor(type)} (${rowId})...`);
 
+      const stepIndex = i + 1;
+      const rowVariant = row.variant || null;
+      const label = `${labelFor(type)} · ${rowId}${rowVariant ? ` · ${String(rowVariant).replace(/_/g, ' ').toUpperCase()}` : ''}`;
+      let taskPct = 10;
+      const emitTask = (state, pct) => {
+        if (!onTaskProgress) return;
+        const overallPct = state === 'done'
+          ? Math.round(((i + 1) / totalSteps) * 100)
+          : Math.round(((i + pct / 100) / totalSteps) * 100);
+        onTaskProgress({ stepIndex, totalSteps, rowId, type, label, taskPct: pct, overallPct, state });
+      };
+      currentTask = { stepIndex, totalSteps, rowId, type, label };
+      emitTask('running', taskPct);
+      activeTicker = setInterval(() => {
+        if (taskPct >= 90) return;
+        taskPct = Math.min(90, taskPct + Math.max(1, Math.ceil((90 - taskPct) * 0.15)));
+        emitTask('running', taskPct);
+      }, 650);
+
       const tiers = buildTierSequence(count, tierMix);
       const maxTokens = maxTokensFor(type, count);
-      const rowVariant = row.variant || null;
       const rowPartCount = row.partCount != null ? row.partCount : 1;
       const rowHelper = row.helperToggle !== undefined ? Boolean(row.helperToggle) : false;
 
@@ -257,8 +283,12 @@ export async function generateScienceAssessment({
 
       result.itemsBySection[rowId] = collected;
       result.sourceByType[type] = source;
+      if (activeTicker) { clearInterval(activeTicker); activeTicker = null; }
+      emitTask('done', 100);
+      currentTask = null;
       bumpProgress(`Generating ${labelFor(type)}...`);
       if (source === 'llm') result.source = 'llm';
+      if (typeof window !== 'undefined') await new Promise((resolve) => setTimeout(resolve, 200));
     }
 
     if (result.source === 'llm') {
@@ -270,6 +300,11 @@ export async function generateScienceAssessment({
       result.source = 'fallback';
     }
   } catch (error) {
+    if (activeTicker) { clearInterval(activeTicker); activeTicker = null; }
+    if (onTaskProgress && currentTask) {
+      onTaskProgress({ ...currentTask, taskPct: 0, overallPct: Math.round(((currentTask.stepIndex - 1) / Math.max(1, currentTask.totalSteps)) * 100), state: 'error' });
+      currentTask = null;
+    }
     result.error = String(error?.message || error);
     result.status = 'error';
   }

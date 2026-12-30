@@ -72,9 +72,12 @@ export async function generateBookAssessment({
   mcqChoices = 4,
   onStatus = null,
   onProgress = null,
+  onTaskProgress = null,
   signal = null
 } = {}) {
   const result = { itemsBySection: {}, source: 'fallback', sourceByType: {}, status: 'done', error: null, reason: null };
+  let activeTicker = null;
+  let currentTask = null;
   try {
     const selectedUnits = await loadUnits(units, checkedUnitIds, onStatus);
     const checked = Array.isArray(checkedUnitIds) && checkedUnitIds.length
@@ -109,10 +112,31 @@ export async function generateBookAssessment({
     if (onProgress) onProgress(0, 'Starting...');
     if (onProgress) onProgress(5, 'Reading text...');
 
-    for (const type of SECTION_IDS) {
+    const taskTypes = SECTION_IDS.filter((t) => requestedCount(itemCounts, t) > 0);
+    const taskTotal = Math.max(1, taskTypes.length);
+    for (let i = 0; i < taskTypes.length; i++) {
+      const type = taskTypes[i];
       const count = requestedCount(itemCounts, type);
       if (count <= 0) continue;
       if (onStatus) onStatus(`Generating ${labelFor(type)}...`);
+
+      const stepIndex = i + 1;
+      const label = labelFor(type);
+      let taskPct = 10;
+      const emitTask = (state, pct) => {
+        if (!onTaskProgress) return;
+        const overallPct = state === 'done'
+          ? Math.round(((i + 1) / taskTotal) * 100)
+          : Math.round(((i + pct / 100) / taskTotal) * 100);
+        onTaskProgress({ stepIndex, totalSteps: taskTotal, rowId: type, type, label, taskPct: pct, overallPct, state });
+      };
+      currentTask = { stepIndex, totalSteps: taskTotal, rowId: type, type, label };
+      emitTask('running', taskPct);
+      activeTicker = setInterval(() => {
+        if (taskPct >= 90) return;
+        taskPct = Math.min(90, taskPct + Math.max(1, Math.ceil((90 - taskPct) * 0.15)));
+        emitTask('running', taskPct);
+      }, 650);
 
       let collected = [];
       let source = 'fallback';
@@ -232,8 +256,12 @@ export async function generateBookAssessment({
 
       result.itemsBySection[type] = collected;
       result.sourceByType[type] = source;
+      if (activeTicker) { clearInterval(activeTicker); activeTicker = null; }
+      emitTask('done', 100);
+      currentTask = null;
       bumpProgress(`Generating ${labelFor(type)}...`);
       if (source === 'llm') result.source = 'llm';
+      if (typeof window !== 'undefined') await new Promise((resolve) => setTimeout(resolve, 200));
     }
 
     if (result.source === 'llm') {
@@ -245,6 +273,11 @@ export async function generateBookAssessment({
       result.source = 'fallback';
     }
   } catch (error) {
+    if (activeTicker) { clearInterval(activeTicker); activeTicker = null; }
+    if (onTaskProgress && currentTask) {
+      onTaskProgress({ ...currentTask, taskPct: 0, overallPct: Math.round(((currentTask.stepIndex - 1) / Math.max(1, currentTask.totalSteps)) * 100), state: 'error' });
+      currentTask = null;
+    }
     result.error = String(error?.message || error);
     result.status = 'error';
   }
