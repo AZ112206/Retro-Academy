@@ -34,6 +34,8 @@ import { extraTypesFor, findExtraType } from './subjectTypes';
 import TextbookView from './textbooks/TextbookView.jsx';
 import ScienceTextbookLibrary from './textbooks/science/ScienceTextbookLibrary.jsx';
 import ScienceAssessmentStudio from './textbooks/science/ScienceAssessmentStudio.jsx';
+import HistoryTextbookLibrary from './textbooks/history/HistoryTextbookLibrary.jsx';
+import HistoryAssessmentStudio from './textbooks/history/HistoryAssessmentStudio.jsx';
 import VocabListsStudio from './VocabListsStudio.jsx';
 import BookClosetStudio from './book_closet/BookClosetStudio.jsx';
 import { MathText } from './MathFormula.jsx';
@@ -138,10 +140,20 @@ const TOOLS = {
     specTool: false,
     pushDefaultCategory: null, // placeholder shell — not wired to a builder yet
     presets: []
+  },
+  history_textbook: {
+    box: '[HIST]',
+    icon: 'textbook',
+    label: 'HISTORY / SOCIAL STUDIES LIBRARY',
+    sub: 'World · U.S. · Civics · Economics · Grade 9-12 Blueprint',
+    kind: 'history_textbook',
+    specTool: false,
+    pushDefaultCategory: null,
+    presets: []
   }
 };
 
-const TOOL_ORDER = ['handout', 'quiz', 'hw', 'slides', 'vocab', 'book_closet', 'textbook'];
+const TOOL_ORDER = ['handout', 'quiz', 'hw', 'slides', 'vocab', 'book_closet', 'textbook', 'history_textbook'];
 
 // Subjects that get a real lab bench (and therefore the LAB SHEET archetype).
 // QUIZ/TEST tool — PAPER KIND selector (coarse level above the presets).
@@ -202,6 +214,8 @@ export default function StudioTab({
   const [textbookTarget, setTextbookTarget] = useState(null); // saved textbook figure → open its section
   const [scienceTextbookOpenedFromLibrary, setScienceTextbookOpenedFromLibrary] = useState(false);
   const [scienceAssessmentCourse, setScienceAssessmentCourse] = useState(null);
+  const [historyTextbookOpenedFromLibrary, setHistoryTextbookOpenedFromLibrary] = useState(false);
+  const [historyAssessmentCourse, setHistoryAssessmentCourse] = useState(null);
   const [vocabOpenDoc, setVocabOpenDoc] = useState(null); // saved vocab list opened from the library
   const [vocabBookPayload, setVocabBookPayload] = useState(null); // Book Closet → Vocab BY THE BOOK payload
   const [bookClosetOpenDoc, setBookClosetOpenDoc] = useState(null); // saved book assessment opened from the library
@@ -685,6 +699,8 @@ export default function StudioTab({
   const isBookClosetView = activeTool?.kind === 'book_closet';
   const isScienceLibraryView = view === 'science_textbook_library';
   const isScienceAssessmentView = view === 'science_assessment';
+  const isHistoryLibraryView = view === 'history_textbook_library';
+  const isHistoryAssessmentView = view === 'history_assessment';
   const prepItems = toolsIsQuiz(view)
     ? countItems(spec)
     : view === 'hw'
@@ -694,7 +710,7 @@ export default function StudioTab({
         : 0;
 
   return (
-    <div className="no-scrollbar" style={(isHandoutView || isTextbookView || isVocabView || isBookClosetView || isScienceLibraryView || isScienceAssessmentView) ? styles.tabLocked : styles.tab}>
+    <div className="no-scrollbar" style={(isHandoutView || isTextbookView || isVocabView || isBookClosetView || isScienceLibraryView || isScienceAssessmentView || isHistoryLibraryView || isHistoryAssessmentView) ? styles.tabLocked : styles.tab}>
       {/* Top bar */}
       {isHandoutView ? (
         <div style={styles.handoutHeader}>
@@ -728,7 +744,7 @@ export default function StudioTab({
             <span style={styles.courseLayout}>{`LAYOUT: ${layout.toUpperCase()}`}</span>
           </div>
         </div>
-      ) : (isTextbookView || isVocabView || isBookClosetView || isScienceLibraryView || isScienceAssessmentView) ? null : (
+      ) : (isTextbookView || isVocabView || isBookClosetView || isScienceLibraryView || isScienceAssessmentView || isHistoryLibraryView || isHistoryAssessmentView) ? null : (
         <div style={styles.topBar}>
           {activeTool ? (
             <button style={styles.backButton} onClick={() => { setPreview(null); setView('hub'); }}>&larr; BACK TO STUDIO</button>
@@ -743,7 +759,7 @@ export default function StudioTab({
       {view === 'hub' && (
         <div style={styles.hub}>
           <div style={styles.hubGrid}>
-            {TOOL_ORDER.filter((key) => !TOOLS[key].hiddenInHub && !(key === 'vocab' && subjectKey !== 'english') && !(key === 'book_closet' && subjectKey !== 'english') && !(key === 'textbook' && !isScienceSubject)).map((key) => {
+            {TOOL_ORDER.filter((key) => !TOOLS[key].hiddenInHub && !(key === 'vocab' && subjectKey !== 'english') && !(key === 'book_closet' && subjectKey !== 'english') && !(key === 'textbook' && !isScienceSubject) && !(key === 'history_textbook' && subjectKey !== 'social')).map((key) => {
               const hovered = hoverCard === key;
               return (
                 <button
@@ -761,6 +777,13 @@ export default function StudioTab({
                       setScienceTextbookOpenedFromLibrary(false);
                       setScienceAssessmentCourse(null);
                       setView('science_textbook_library');
+                      return;
+                    }
+                    if (key === 'history_textbook') {
+                      setTextbookTarget(null);
+                      setHistoryTextbookOpenedFromLibrary(false);
+                      setHistoryAssessmentCourse(null);
+                      setView('history_textbook_library');
                       return;
                     }
                     if (key === 'vocab') setVocabOpenDoc(null);
@@ -902,6 +925,47 @@ export default function StudioTab({
         />
       )}
 
+      {view === 'history_textbook_library' && (
+        <HistoryTextbookLibrary
+          schedule={schedule}
+          activePeriod={activePeriod}
+          coursePeriod={coursePeriod}
+          budget={budget}
+          schoolType={schoolType}
+          onSaveToLibrary={onSaveToLibrary}
+          onToast={onToast}
+          onBackToHub={() => { setView('hub'); }}
+          onOpenTextbook={(course) => {
+            setTextbookTarget({ subject: course.subject, courseId: course.courseId, course });
+            setHistoryTextbookOpenedFromLibrary(true);
+            setView('textbook');
+          }}
+          onBuildAssessment={(course) => {
+            setHistoryAssessmentCourse(course);
+            setView('history_assessment');
+          }}
+        />
+      )}
+
+      {view === 'history_assessment' && historyAssessmentCourse && (
+        <HistoryAssessmentStudio
+          subject={historyAssessmentCourse.subject}
+          courseId={historyAssessmentCourse.courseId}
+          course={historyAssessmentCourse}
+          schedule={schedule}
+          activePeriod={activePeriod}
+          coursePeriod={coursePeriod}
+          budget={budget}
+          schoolType={schoolType}
+          onSaveToLibrary={onSaveToLibrary}
+          onToast={onToast}
+          onClose={() => {
+            setHistoryAssessmentCourse(null);
+            setView('history_textbook_library');
+          }}
+        />
+      )}
+
       {activeTool && view !== 'vocab' && view !== 'book_closet' && (
         <ToolWorkspace
           tool={activeTool}
@@ -918,7 +982,13 @@ export default function StudioTab({
           onSave={saveCurrent}
           onPublish={publishCurrent}
           onOpenPush={openPushModal}
-          onBackToHub={() => { setPreview(null); setTextbookTarget(null); setView('hub'); }}
+          onBackToHub={() => {
+            setPreview(null);
+            setTextbookTarget(null);
+            setScienceTextbookOpenedFromLibrary(false);
+            setHistoryTextbookOpenedFromLibrary(false);
+            setView('hub');
+          }}
           // course linking
           schedule={schedule}
           coursePeriod={coursePeriod}
@@ -949,9 +1019,11 @@ export default function StudioTab({
           library={library}
           activePeriod={activePeriod}
           textbookTarget={textbookTarget}
-          onBackToLibrary={scienceTextbookOpenedFromLibrary ? () => {
+          onBackToLibrary={scienceTextbookOpenedFromLibrary || historyTextbookOpenedFromLibrary ? () => {
+            const toScience = scienceTextbookOpenedFromLibrary;
             setScienceTextbookOpenedFromLibrary(false);
-            setView('science_textbook_library');
+            setHistoryTextbookOpenedFromLibrary(false);
+            setView(toScience ? 'science_textbook_library' : 'history_textbook_library');
           } : undefined}
           onSaveTextbookItem={saveTextbookItem}
           onUseTextbookIn={useTextbookIn}

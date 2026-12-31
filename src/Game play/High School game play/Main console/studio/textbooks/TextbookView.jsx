@@ -5,9 +5,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import MathFormula from '../MathFormula.jsx';
 import ScienceAssessmentStudio from './science/ScienceAssessmentStudio.jsx';
+import HistoryAssessmentStudio from './history/HistoryAssessmentStudio.jsx';
 import { askTextbook } from '../../../../../services/agents/textbookAgent/index.js';
 import {
   listTextbookCourses,
+  isHistorySubject,
   textbookCourseKey,
   findActiveTextbookCourse,
   findPeriodForSubject,
@@ -39,14 +41,22 @@ export default function TextbookView({
   onUseIn,
   onToast
 }) {
-  const courses = useMemo(() => listTextbookCourses(), []);
+  const courses = useMemo(() => {
+    const base = listTextbookCourses();
+    if (focus?.course && !base.some((course) => textbookCourseKey(course) === textbookCourseKey(focus.course))) {
+      return [...base, focus.course];
+    }
+    return base;
+  }, [focus?.course]);
   const activeMatch = useMemo(() => findActiveTextbookCourse(schedule, activePeriod), [schedule, activePeriod]);
-  const focusCourse = focus
-    ? courses.find((course) => (
-      course.subject === focus.subject
-      && (!focus.courseId || course.courseId === focus.courseId)
-    )) || null
-    : null;
+  const focusCourse = focus?.course
+    ? courses.find((course) => textbookCourseKey(course) === textbookCourseKey(focus.course)) || focus.course
+    : focus
+      ? courses.find((course) => (
+        course.subject === focus.subject
+        && (!focus.courseId || course.courseId === focus.courseId)
+      )) || null
+      : null;
   const initialCourse = focusCourse
     || (activeMatch && courses.find((course) => textbookCourseKey(course) === textbookCourseKey(activeMatch.entry)))
     || courses[0]
@@ -70,6 +80,7 @@ export default function TextbookView({
   const [shownSolutions, setShownSolutions] = useState(() => new Set());
   const [copiedCard, setCopiedCard] = useState('');
   const [showScienceAssessment, setShowScienceAssessment] = useState(false);
+  const [showHistoryAssessment, setShowHistoryAssessment] = useState(false);
   const viewerRef = useRef(null);
 
   const entry = courses.find((course) => textbookCourseKey(course) === courseKey) || initialCourse;
@@ -299,6 +310,24 @@ export default function TextbookView({
         onSaveToLibrary={onSaveToLibrary}
         onToast={onToast}
         onClose={() => setShowScienceAssessment(false)}
+      />
+    );
+  }
+
+  if (showHistoryAssessment && entry) {
+    return (
+      <HistoryAssessmentStudio
+        subject={entry.subject}
+        courseId={entry.courseId}
+        course={entry}
+        selectedSectionId={current?.section?.id || selection.sectionId}
+        schedule={schedule}
+        activePeriod={activePeriod}
+        budget={budget}
+        schoolType={schoolType}
+        onSaveToLibrary={onSaveToLibrary}
+        onToast={onToast}
+        onClose={() => setShowHistoryAssessment(false)}
       />
     );
   }
@@ -714,6 +743,16 @@ export default function TextbookView({
                 title="Build a Science assignment from this textbook"
               >
                 ⚡ BUILD SCIENCE ASSIGNMENT
+              </button>
+            )}
+            {isHistorySubject(entry?.subject) && (
+              <button
+                type="button"
+                style={{ ...styles.actionButton, backgroundColor: '#f6d365', color: '#0c0c0c', borderColor: '#f6d365' }}
+                onClick={() => setShowHistoryAssessment(true)}
+                title="Build a History / Social Studies assignment from this textbook"
+              >
+                ⚡ BUILD HISTORY ASSIGNMENT
               </button>
             )}
           </div>

@@ -26,6 +26,21 @@ import {
 } from './science/chemistry/figures.js';
 import { subjectKeyFromCourse } from '../courseModel.js';
 
+// History & Social Studies shelf registry (data-driven config; see history/).
+export {
+  HISTORY_COURSE_CONFIG,
+  HISTORY_GROUPS,
+  HISTORY_TRACKS,
+  HISTORY_TRACK_LABELS,
+  HISTORY_SUBJECTS,
+  isHistorySubject,
+  historyCourseKey,
+  resolveHistoryCourses,
+  listHistoryCourses,
+  getHistoryCourse,
+  groupHistoryCourses
+} from './history/historyConfig.js';
+
 const physicsCourse = (courseId, textbook) => ({
   subject: 'physics',
   courseId,
