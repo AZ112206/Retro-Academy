@@ -1058,6 +1058,347 @@ function renderHaitiSugarStats() {
   return frame("Data chart of Saint-Domingue's 1789 demographics and share of Europe's sugar and coffee imports", body, '0 0 460 226');
 }
 
+// ---------------------------------------------------------------------------
+// 14. Unit 3 — Colonial Latin America Casta Social Hierarchy Pyramid
+// ---------------------------------------------------------------------------
+function renderCastaPyramid() {
+  const tiers = [
+    {
+      name: 'PENINSULARES',
+      sub: 'Spanish-born elites',
+      pop: '<1% POP',
+      power: 'Top viceroys, bishops & royal judges',
+      y: 34,
+      h: 32,
+      topW: 44,
+      botW: 94,
+      color: CRT.red
+    },
+    {
+      name: 'CREOLES',
+      sub: 'American-born Spanish',
+      pop: '~15% POP',
+      power: 'Owned land/mines; barred from top offices',
+      y: 69,
+      h: 34,
+      topW: 98,
+      botW: 148,
+      color: CRT.amber
+    },
+    {
+      name: 'MESTIZOS & MULATTOS',
+      sub: 'Mixed ancestry',
+      pop: '~28% POP',
+      power: 'Artisans, overseers, small merchants, soldiers',
+      y: 106,
+      h: 34,
+      topW: 152,
+      botW: 202,
+      color: CRT.cyan
+    },
+    {
+      name: 'INDIGENOUS & ENSLAVED',
+      sub: 'Natives & Africans',
+      pop: '~56% POP',
+      power: 'Tribute, mita forced labor & plantation slavery',
+      y: 143,
+      h: 36,
+      topW: 206,
+      botW: 258,
+      color: CRT.green
+    }
+  ];
+
+  const cx = 142;
+  const shapes = tiers.map((t) => {
+    const x1t = cx - t.topW / 2;
+    const x2t = cx + t.topW / 2;
+    const x1b = cx - t.botW / 2;
+    const x2b = cx + t.botW / 2;
+    const yb = t.y + t.h;
+    const pts = `${x1t},${t.y} ${x2t},${t.y} ${x2b},${yb} ${x1b},${yb}`;
+    const midY = t.y + t.h / 2;
+
+    // Right-side callout card
+    const cardX = 286;
+    const cardW = 160;
+    const lineStartX = x2b - (t.botW - t.topW) * 0.25;
+
+    return [
+      `<polygon points="${pts}" fill="${t.color}" fill-opacity="0.22" stroke="${t.color}" stroke-width="1.3"/>`,
+      label(cx, midY - 1, t.name, { fill: t.color, size: 5.5, anchor: 'middle' }),
+      label(cx, midY + 8, t.sub.toUpperCase(), { fill: CRT.muted, size: 4.3, anchor: 'middle', weight: 'normal' }),
+      `<line x1="${lineStartX.toFixed(1)}" y1="${midY}" x2="${cardX}" y2="${midY}" stroke="${t.color}" stroke-width="1" stroke-dasharray="3 2"/>`,
+      `<circle cx="${cardX}" cy="${midY}" r="2.2" fill="${t.color}"/>`,
+      `<rect x="${cardX}" y="${t.y + 1}" width="${cardW}" height="${t.h - 2}" rx="3" fill="${CRT.panel}" stroke="${t.color}" stroke-width="0.9"/>`,
+      label(cardX + 6, t.y + 11, `${t.name} · ${t.pop}`, { fill: t.color, size: 4.8 }),
+      label(cardX + 6, t.y + 22, t.power.toUpperCase(), { fill: CRT.muted, size: 4.2, weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'COLONIAL CASTA HIERARCHY · POWER vs. POPULATION (~1800)', { fill: CRT.green, size: 8.6 }),
+    label(446, 18, 'SOCIAL PYRAMID', { fill: CRT.muted, size: 5.8, anchor: 'end', weight: 'normal' }),
+    shapes,
+    `<rect x="14" y="188" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 200, 'CREOLES RESENTED PENINSULARE MONOPOLY ON ROYAL OFFICE, YET FEARED REVOLTS FROM BELOW.', { fill: CRT.amber, size: 4.8 }),
+    label(24, 210, 'NAPOLEON’S 1808 INVASION OF SPAIN SHATTERED IMPERIAL AUTHORITY & TRIGGERED INDEPENDENCE.', { fill: CRT.muted, size: 4.7, weight: 'normal' })
+  ].join('');
+
+  return frame('Social hierarchy pyramid of colonial Latin America showing Peninsulares, Creoles, Mestizos and Mulattos, and Indigenous and Enslaved Peoples', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 15. Unit 3 — Latin American Independence Campaigns & Splits Map (1810–1824)
+// ---------------------------------------------------------------------------
+function renderLatamIndependenceMap() {
+  const land = [
+    // Mexico & Central America
+    'M48 36 L102 36 L112 60 L92 78 L114 96 L108 106 L86 92 L68 76 L52 54 Z',
+    // South America
+    'M114 102 L156 96 L202 114 L228 140 L214 176 L180 202 L162 222 L144 222 L138 186 L124 152 L112 122 Z'
+  ];
+
+  const body = [
+    label(14, 18, 'LATIN AMERICAN INDEPENDENCE CAMPAIGNS (1810–1824)', { fill: CRT.green, size: 8.8 }),
+    label(446, 18, 'LIBERATION ROUTES', { fill: CRT.muted, size: 5.8, anchor: 'end', weight: 'normal' }),
+
+    // Landmasses
+    ...land.map((d) => `<path d="${d}" fill="${CRT.green}" fill-opacity="0.1" stroke="${CRT.greenDim}" stroke-width="1.2"/>`),
+    // Andes spine
+    `<path d="M122 108 L128 142 L136 184 L146 218" fill="none" stroke="${CRT.muted}" stroke-width="1.4" stroke-dasharray="2 3"/>`,
+
+    // Mexico (Hidalgo 1810 / 1821)
+    `<circle cx="76" cy="64" r="4.2" fill="${CRT.amber}" fill-opacity="0.35" stroke="${CRT.amber}" stroke-width="1.4"/>`,
+    `<rect x="14" y="34" width="126" height="24" rx="2.5" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="0.9"/>`,
+    label(20, 44, 'MEXICO (1810–1821)', { fill: CRT.amber, size: 5 }),
+    label(20, 53, 'HIDALGO GRITO 1810 · ITURBIDE 1821', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+
+    // Central America (United Provinces)
+    `<circle cx="102" cy="96" r="3.5" fill="${CRT.cyan}" fill-opacity="0.3" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    `<rect x="14" y="96" width="84" height="23" rx="2.5" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="0.8"/>`,
+    label(20, 106, 'CENTRAL AMERICA', { fill: CRT.cyan, size: 4.7 }),
+    label(20, 115, 'UNITED PROVINCES (1823)', { fill: CRT.muted, size: 4.1, weight: 'normal' }),
+
+    // Bolivar's Northern Campaign (Gran Colombia)
+    `<circle cx="144" cy="108" r="4.2" fill="${CRT.cyan}" fill-opacity="0.35" stroke="${CRT.cyan}" stroke-width="1.4"/>`,
+    arrow(160, 104, 134, 114, CRT.cyan, 1.8),
+    arrow(134, 114, 126, 134, CRT.cyan, 1.8),
+    `<rect x="236" y="42" width="210" height="32" rx="3" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(244, 54, 'BOLÍVAR · NORTHERN CAMPAIGN', { fill: CRT.cyan, size: 5.2 }),
+    label(244, 65, 'GRAN COLOMBIA (1819–22) · BOYACÁ & CARABOBO', { fill: CRT.muted, size: 4.4, weight: 'normal' }),
+    `<line x1="236" y1="58" x2="150" y2="105" stroke="${CRT.cyan}" stroke-width="0.9" stroke-dasharray="3 2"/>`,
+
+    // Guayaquil 1822 + Ayacucho 1824
+    `<circle cx="122" cy="128" r="3.6" fill="${CRT.amber}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+    `<circle cx="136" cy="148" r="4.2" fill="${CRT.green}" fill-opacity="0.4" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    `<rect x="236" y="82" width="210" height="32" rx="3" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="1"/>`,
+    label(244, 94, 'GUAYAQUIL (1822) → AYACUCHO (1824)', { fill: CRT.amber, size: 5.1 }),
+    label(244, 105, 'BOLÍVAR & SAN MARTÍN MEET; FINAL SPANISH DEFEAT', { fill: CRT.muted, size: 4.3, weight: 'normal' }),
+    `<line x1="236" y1="98" x2="142" y2="146" stroke="${CRT.amber}" stroke-width="0.9" stroke-dasharray="3 2"/>`,
+
+    // Brazil 1822 Split (Dom Pedro I)
+    `<circle cx="204" cy="150" r="4.5" fill="${CRT.red}" fill-opacity="0.35" stroke="${CRT.red}" stroke-width="1.4"/>`,
+    `<rect x="236" y="122" width="210" height="32" rx="3" fill="${CRT.panel}" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(244, 134, 'BRAZIL (1822) · DOM PEDRO I', { fill: CRT.red, size: 5.2 }),
+    label(244, 145, 'CONSTITUTIONAL MONARCHY; SLAVERY KEPT', { fill: CRT.muted, size: 4.4, weight: 'normal' }),
+    `<line x1="236" y1="138" x2="210" y2="149" stroke="${CRT.red}" stroke-width="0.9" stroke-dasharray="3 2"/>`,
+
+    // San Martin's Andes Crossing (Argentina -> Chile -> Peru)
+    `<circle cx="164" cy="186" r="4" fill="${CRT.green}" fill-opacity="0.35" stroke="${CRT.green}" stroke-width="1.3"/>`,
+    arrow(162, 184, 142, 178, CRT.green, 1.8),
+    arrow(140, 176, 136, 154, CRT.green, 1.8),
+    `<rect x="236" y="162" width="210" height="32" rx="3" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1"/>`,
+    label(244, 174, 'SAN MARTÍN · ANDES CROSSING', { fill: CRT.green, size: 5.2 }),
+    label(244, 185, 'ARGENTINA (1816) → CHILE (1818) → PERU', { fill: CRT.muted, size: 4.4, weight: 'normal' }),
+    `<line x1="236" y1="178" x2="169" y2="185" stroke="${CRT.green}" stroke-width="0.9" stroke-dasharray="3 2"/>`,
+
+    // Footer
+    `<rect x="14" y="202" width="432" height="24" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 217, 'BY 1825 SPANISH & PORTUGUESE RULE ON THE MAINLAND ENDED, YIELDING FRAGMENTED REPUBLICS + BRAZIL.', { fill: CRT.muted, size: 4.7, weight: 'normal' })
+  ].join('');
+
+  return frame('Schematic map of Latin American independence campaigns including Mexico, Central America, Gran Colombia, San Martin Andes crossing, Ayacucho, and Brazil', body, '0 0 460 236');
+}
+
+// ---------------------------------------------------------------------------
+// 16. Unit 3 — Unification of Italy & Germany (1815 vs. 1861–1871)
+// ---------------------------------------------------------------------------
+function renderUnificationEuropeMap() {
+  const body = [
+    label(14, 18, 'EUROPE REDRAWN · FRAGMENTATION (1815) vs. UNIFICATION (1861–1871)', { fill: CRT.green, size: 8.2 }),
+
+    // Left Panel: 1815 Congress of Vienna
+    `<rect x="14" y="28" width="210" height="156" rx="4" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="1.2"/>`,
+    label(119, 41, '1815 · CONGRESS OF VIENNA', { fill: CRT.amber, size: 6, anchor: 'middle' }),
+    // France (west)
+    `<path d="M24 70 L66 66 L68 118 L26 118 Z" fill="${CRT.green}" fill-opacity="0.08" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(46, 95, 'FRANCE', { fill: CRT.muted, size: 4.8, anchor: 'middle', weight: 'normal' }),
+    // 39 German States (fragmented boxes)
+    `<rect x="72" y="50" width="70" height="58" rx="2" fill="${CRT.amber}" fill-opacity="0.12" stroke="${CRT.amber}" stroke-width="1" stroke-dasharray="3 2"/>`,
+    `<line x1="106" y1="50" x2="106" y2="108" stroke="${CRT.amber}" stroke-width="0.7" stroke-dasharray="2 2"/>`,
+    `<line x1="72" y1="78" x2="142" y2="78" stroke="${CRT.amber}" stroke-width="0.7" stroke-dasharray="2 2"/>`,
+    label(107, 65, 'PRUSSIA', { fill: CRT.amber, size: 4.6, anchor: 'middle' }),
+    label(107, 94, '39 GERMAN STATES', { fill: CRT.amber, size: 4.4, anchor: 'middle' }),
+    // Austrian Empire
+    `<path d="M144 74 L214 74 L214 118 L144 118 Z" fill="${CRT.red}" fill-opacity="0.16" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(179, 98, 'AUSTRIAN EMPIRE', { fill: CRT.red, size: 4.6, anchor: 'middle' }),
+    // Fragmented Italy
+    `<rect x="74" y="122" width="24" height="16" fill="${CRT.cyan}" fill-opacity="0.2" stroke="${CRT.cyan}" stroke-width="0.9"/>`,
+    `<rect x="98" y="122" width="26" height="16" fill="${CRT.red}" fill-opacity="0.2" stroke="${CRT.red}" stroke-width="0.9"/>`,
+    `<rect x="92" y="138" width="24" height="16" fill="${CRT.amber}" fill-opacity="0.2" stroke="${CRT.amber}" stroke-width="0.9"/>`,
+    `<rect x="102" y="154" width="26" height="18" fill="${CRT.green}" fill-opacity="0.18" stroke="${CRT.green}" stroke-width="0.9"/>`,
+    label(172, 136, 'FRAGMENTED ITALY:', { fill: CRT.cyan, size: 4.5, anchor: 'middle' }),
+    label(172, 146, 'PIEDMONT, AUSTRIA,', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(172, 155, 'PAPAL STATES &', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(172, 164, 'TWO SICILIES', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+
+    // Right Panel: 1861–1871 Unified Powers
+    `<rect x="236" y="28" width="210" height="156" rx="4" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(341, 41, '1861–1871 · UNIFIED POWERS', { fill: CRT.cyan, size: 6, anchor: 'middle' }),
+    // France
+    `<path d="M246 70 L284 66 L286 118 L248 118 Z" fill="${CRT.green}" fill-opacity="0.08" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(266, 95, 'FRANCE', { fill: CRT.muted, size: 4.8, anchor: 'middle', weight: 'normal' }),
+    // German Empire (1871) + Alsace-Lorraine
+    `<path d="M286 50 L368 48 L372 108 L292 108 L292 88 L286 88 Z" fill="${CRT.cyan}" fill-opacity="0.24" stroke="${CRT.cyan}" stroke-width="1.4"/>`,
+    `<rect x="285" y="74" width="11" height="16" fill="${CRT.red}" fill-opacity="0.45" stroke="${CRT.red}" stroke-width="0.9"/>`,
+    label(330, 74, 'GERMAN EMPIRE', { fill: CRT.cyan, size: 5.2, anchor: 'middle' }),
+    label(330, 84, '(1871 · BERLIN)', { fill: CRT.muted, size: 4.3, anchor: 'middle', weight: 'normal' }),
+    label(330, 100, 'ALSACE-LORRAINE', { fill: CRT.red, size: 4.2, anchor: 'middle' }),
+    // Austria-Hungary
+    `<path d="M372 78 L436 78 L436 118 L372 118 Z" fill="${CRT.amber}" fill-opacity="0.14" stroke="${CRT.amber}" stroke-width="1"/>`,
+    label(404, 96, 'AUSTRIA-', { fill: CRT.amber, size: 4.5, anchor: 'middle' }),
+    label(404, 105, 'HUNGARY', { fill: CRT.amber, size: 4.5, anchor: 'middle' }),
+    // Unified Kingdom of Italy (1861–1870)
+    `<path d="M294 122 L338 122 L352 172 L322 172 L310 144 L294 136 Z" fill="${CRT.green}" fill-opacity="0.28" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    `<circle cx="324" cy="146" r="2.5" fill="${CRT.amber}"/>`,
+    label(392, 140, 'KINGDOM OF ITALY', { fill: CRT.green, size: 4.8, anchor: 'middle' }),
+    label(392, 150, '(1861 · ROME 1870)', { fill: CRT.muted, size: 4.2, anchor: 'middle', weight: 'normal' }),
+
+    // Footer
+    `<rect x="14" y="192" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 204, '1815 CONSERVATIVE ORDER GAVE WAY TO UNIFIED NATION-STATES IN ITALY (1861–70) & GERMANY (1871).', { fill: CRT.cyan, size: 4.7 }),
+    label(24, 214, 'GERMANY’S ANNEXATION OF ALSACE-LORRAINE CREATED LASTING FRANCO-GERMAN RIVALRY BEFORE WWI.', { fill: CRT.muted, size: 4.7, weight: 'normal' })
+  ].join('');
+
+  return frame('Before and after map comparing fragmented Italy and 39 German states in 1815 with unified Kingdom of Italy and German Empire in 1861 to 1871', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 17. Unit 3 — Italian vs. German Unification Comparison Matrix
+// ---------------------------------------------------------------------------
+function renderItalyVsGermanyMatrix() {
+  const cols = [
+    { name: 'ITALIAN UNIFICATION (1859–1870)', color: CRT.green },
+    { name: 'GERMAN UNIFICATION (1864–1871)', color: CRT.cyan }
+  ];
+
+  const rows = [
+    [
+      'LEADING STATE',
+      ['Piedmont-Sardinia', 'Constitutional monarchy'],
+      ['Kingdom of Prussia', 'Military-industrial power']
+    ],
+    [
+      'ARCHITECTS',
+      ['Mazzini (ideals), Cavour', '(diplomacy), Garibaldi'],
+      ['Otto von Bismarck', '(Realpolitik, "Blood & Iron")']
+    ],
+    [
+      'KEY WARS',
+      ['1859 Austria war; 1860', 'Red Shirts; 1866/1870 Rome'],
+      ['1864 Denmark, 1866 Austria,', '1870–71 Franco-Prussian War']
+    ],
+    [
+      'ECONOMY',
+      ['Northern industry vs.', 'agrarian South divide'],
+      ['Zollverein customs union', '(1834) + coal/rail boom']
+    ],
+    [
+      'OUTCOME',
+      ['Kingdom of Italy (1861);', 'Rome capital (1870)'],
+      ['German Empire (1871);', 'annexed Alsace-Lorraine']
+    ]
+  ];
+
+  const colHead = cols.map((c, i) => {
+    const x = 104 + i * 184;
+    return [
+      `<rect x="${x}" y="30" width="178" height="19" rx="3" fill="${c.color}" fill-opacity="0.14" stroke="${c.color}" stroke-width="1.1"/>`,
+      label(x + 89, 42.5, c.name, { fill: c.color, size: 5.5, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const bodyRows = rows.map((row, r) => {
+    const y = 55 + r * 33;
+    const cells = row.slice(1).map((lines, i) => {
+      const x = 104 + i * 184;
+      const color = cols[i].color;
+      return [
+        `<rect x="${x}" y="${y}" width="178" height="29" rx="2.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.9"/>`,
+        label(x + 7, y + 11.5, lines[0], { fill: color, size: 5.1 }),
+        label(x + 7, y + 22, lines[1], { fill: CRT.muted, size: 4.8, weight: 'normal' })
+      ].join('');
+    }).join('');
+    return [
+      `<rect x="12" y="${y}" width="88" height="29" rx="2.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.8"/>`,
+      label(56, y + 17.5, row[0], { fill: CRT.amber, size: 5, anchor: 'middle' }),
+      cells
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'NATIONALISM IN ACTION · ITALIAN vs. GERMAN UNIFICATION', { fill: CRT.green, size: 8.8 }),
+    colHead,
+    bodyRows,
+    `<rect x="12" y="222" width="454" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(22, 236, 'BOTH USED REALPOLITIK & WARS AGAINST AUSTRIA/FRANCE TO REPLACE FRAGMENTATION WITH NATION-STATES.', { fill: CRT.muted, size: 4.9, weight: 'normal' })
+  ].join('');
+
+  return frame('Comparison matrix of Italian Unification and German Unification across leading state, architects, key wars, economy, and outcome', body, '0 0 478 254');
+}
+
+// ---------------------------------------------------------------------------
+// 18. Unit 3 — Horizontal Timeline (1780 → 1871)
+// ---------------------------------------------------------------------------
+function renderUnit3Timeline() {
+  const events = [
+    { x: 38, date: '1780', title: 'TÚPAC', sub: 'AMARU II', color: CRT.red, up: true },
+    { x: 102, date: '1808', title: 'NAPOLEON', sub: 'INVADES SPAIN', color: CRT.amber, up: false },
+    { x: 166, date: '1810', title: 'GRITO DE', sub: 'DOLORES', color: CRT.cyan, up: true },
+    { x: 230, date: '1822', title: 'BRAZIL /', sub: 'GUAYAQUIL', color: CRT.green, up: false },
+    { x: 294, date: '1824', title: 'BATTLE OF', sub: 'AYACUCHO', color: CRT.cyan, up: true },
+    { x: 358, date: '1848', title: 'EUROPEAN', sub: 'REVOLUTIONS', color: CRT.amber, up: false },
+    { x: 422, date: '1861–71', title: 'ITALY &', sub: 'GERMANY UNIFY', color: CRT.green, up: true }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.5, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 4.9, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 4.2, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'LATIN AMERICAN INDEPENDENCE & EUROPEAN NATIONALISM · 1780 → 1871', { fill: CRT.green, size: 8.4 }),
+    `<line x1="18" y1="104" x2="436" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="446,104 435,99 435,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '1780–1824: ANTI-COLONIAL REVOLTS & NAPOLEON’S 1808 INVASION FREED MAINLAND LATIN AMERICA.', { fill: CRT.muted, size: 4.7, weight: 'normal' }),
+    label(24, 204, '1848–1871: LIBERAL REVOLUTIONS FAILED AT FIRST, THEN REALPOLITIK UNIFIED ITALY & GERMANY.', { fill: CRT.muted, size: 4.7, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline from 1780 Tupac Amaru II through Latin American independence and 1848 revolutions to 1861 to 1871 Italian and German unifications', body, '0 0 460 220');
+}
+
 export const FIGURES = {
   'hist-g10-u1-world-1750-map': {
     id: 'hist-g10-u1-world-1750-map',
@@ -1136,6 +1477,36 @@ export const FIGURES = {
     title: 'Saint-Domingue (Haiti) in 1789: Sugar, Coffee & Demographics',
     caption: 'Data chart showing Saint-Domingue’s 1789 population (~500,000 enslaved Africans, ~40,000 whites, ~28,000 gens de couleur libres) and ~40% sugar / ~60% coffee share of European imports.',
     render: renderHaitiSugarStats
+  },
+  'hist-g10-u3-casta-pyramid': {
+    id: 'hist-g10-u3-casta-pyramid',
+    title: 'Colonial Latin America: The Casta Social Hierarchy',
+    caption: 'Social hierarchy pyramid chart showing Peninsulares, Creoles, Mestizos & Mulattos, and Indigenous & Enslaved Peoples with population and power callouts.',
+    render: renderCastaPyramid
+  },
+  'hist-g10-u3-latam-independence-map': {
+    id: 'hist-g10-u3-latam-independence-map',
+    title: 'Latin American Independence Campaigns (1810–1824)',
+    caption: 'Schematic map of Mexico (Hidalgo 1810 / 1821), Central America (United Provinces), Bolívar’s Gran Colombia campaign, San Martín’s Andes crossing to Ayacucho (1824), and Brazil’s 1822 split.',
+    render: renderLatamIndependenceMap
+  },
+  'hist-g10-u3-unification-europe-map': {
+    id: 'hist-g10-u3-unification-europe-map',
+    title: 'Europe Redrawn: 1815 vs. Italian & German Unifications (1861–1871)',
+    caption: 'Before-and-after map comparing fragmented Italy and the 39 German states in 1815 with the unified Kingdom of Italy (1861–1870) and German Empire (1871, including Alsace-Lorraine).',
+    render: renderUnificationEuropeMap
+  },
+  'hist-g10-u3-italy-vs-germany-matrix': {
+    id: 'hist-g10-u3-italy-vs-germany-matrix',
+    title: 'Nationalism in Action: Italian vs. German Unification',
+    caption: 'Comparison matrix contrasting Italian Unification (Mazzini, Cavour, Garibaldi, Piedmont-Sardinia) and German Unification (Bismarck, Realpolitik, Zollverein, Blood and Iron wars).',
+    render: renderItalyVsGermanyMatrix
+  },
+  'hist-g10-u3-timeline': {
+    id: 'hist-g10-u3-timeline',
+    title: 'Latin American Independence & European Nationalism Timeline (1780–1871)',
+    caption: 'Horizontal timeline from Túpac Amaru II (1780) and Napoleon’s invasion of Spain (1808) through 1810, 1822, 1824, 1848, and the 1861–1871 unifications.',
+    render: renderUnit3Timeline
   }
 };
 
