@@ -237,7 +237,7 @@ export function toHistoryCourse(entry, textbook = null) {
       units: []
     },
     figures: figureSet ? figureSet.figures : {},
-    renderFigure: (figureId) => (figureSet ? figureSet.render(figureId) : '')
+    renderFigure: (figureId) => (figureSet ? figureSet.render(figureId, entry.track) : '')
   };
 }
 

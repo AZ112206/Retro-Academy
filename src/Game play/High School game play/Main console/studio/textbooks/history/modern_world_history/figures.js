@@ -384,6 +384,680 @@ function renderTimelineBridge() {
   return frame('Horizontal bridge timeline from 1450 to 1750 showing key shifts leading into the Enlightenment and Industrial Revolution', body, '0 0 460 220');
 }
 
+// ---------------------------------------------------------------------------
+// 6. Unit 2 — Enlightenment Thinkers Matrix
+// ---------------------------------------------------------------------------
+function renderEnlightenmentMatrix() {
+  const cols = [
+    { name: 'THINKER', x: 12, w: 86, color: CRT.green },
+    { name: 'CORE IDEA', x: 102, w: 124, color: CRT.cyan },
+    { name: 'GOV / ECONOMY VIEW', x: 230, w: 124, color: CRT.amber },
+    { name: 'LEGACY', x: 358, w: 114, color: CRT.green }
+  ];
+
+  const rows = [
+    {
+      name: 'HOBBES',
+      sub: '1651 · Leviathan',
+      color: CRT.red,
+      idea: ['Selfish human nature;', 'life is "nasty & brutish"'],
+      gov: ['Absolute sovereign keeps', 'order via social contract'],
+      legacy: ['Early social contract;', 'strong state authority']
+    },
+    {
+      name: 'LOCKE',
+      sub: '1689 · Two Treatises',
+      color: CRT.cyan,
+      idea: ['Natural rights: life,', 'liberty, and property'],
+      gov: ['Gov by consent; right', 'to overthrow tyranny'],
+      legacy: ['U.S. Declaration &', 'liberal democracy']
+    },
+    {
+      name: 'MONTESQUIEU',
+      sub: '1748 · Spirit of Laws',
+      color: CRT.amber,
+      idea: ['Concentrated power', 'inevitably corrupts'],
+      gov: ['Separation of powers:', 'leg., exec., judicial'],
+      legacy: ['Checks & balances in', 'modern constitutions']
+    },
+    {
+      name: 'ROUSSEAU',
+      sub: '1762 · Social Contract',
+      color: CRT.green,
+      idea: ['Society corrupts;', 'rule by "general will"'],
+      gov: ['Popular sovereignty &', 'direct civic democracy'],
+      legacy: ['French Revolution &', 'civic nationalism']
+    },
+    {
+      name: 'VOLTAIRE',
+      sub: '1759 · Candide',
+      color: CRT.cyan,
+      idea: ['Reason over dogma;', 'anti-censorship'],
+      gov: ['Free speech, religious', 'toleration, rule of law'],
+      legacy: ['First Amendment &', 'secular civil rights']
+    },
+    {
+      name: 'ADAM SMITH',
+      sub: '1776 · Wealth of Nations',
+      color: CRT.amber,
+      idea: ['Division of labor &', '"invisible hand"'],
+      gov: ['Laissez-faire markets', 'over mercantilism'],
+      legacy: ['Modern capitalism &', 'free-trade economics']
+    },
+    {
+      name: 'WOLLSTONECRAFT',
+      sub: '1792 · Rights of Woman',
+      color: CRT.red,
+      idea: ['Women share equal', 'capacity for reason'],
+      gov: ['Equal education &', 'civic rights for women'],
+      legacy: ['Foundational text of', 'modern feminism']
+    }
+  ];
+
+  const colHead = cols.map((c) => [
+    `<rect x="${c.x}" y="28" width="${c.w}" height="17" rx="3" fill="${c.color}" fill-opacity="0.14" stroke="${c.color}" stroke-width="1"/>`,
+    label(c.x + c.w / 2, 39.5, c.name, { fill: c.color, size: 5.5, anchor: 'middle' })
+  ].join('')).join('');
+
+  const bodyRows = rows.map((r, i) => {
+    const y = 49 + i * 28;
+    return [
+      `<rect x="12" y="${y}" width="86" height="25" rx="2.5" fill="${CRT.panel}" stroke="${r.color}" stroke-width="0.9"/>`,
+      label(55, y + 10.5, r.name, { fill: r.color, size: 5.1, anchor: 'middle' }),
+      label(55, y + 19.5, r.sub, { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+      `<rect x="102" y="${y}" width="124" height="25" rx="2.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.8"/>`,
+      label(107, y + 10.5, r.idea[0], { fill: CRT.cyan, size: 4.7 }),
+      label(107, y + 19.5, r.idea[1], { fill: CRT.muted, size: 4.6, weight: 'normal' }),
+      `<rect x="230" y="${y}" width="124" height="25" rx="2.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.8"/>`,
+      label(235, y + 10.5, r.gov[0], { fill: CRT.amber, size: 4.7 }),
+      label(235, y + 19.5, r.gov[1], { fill: CRT.muted, size: 4.6, weight: 'normal' }),
+      `<rect x="358" y="${y}" width="114" height="25" rx="2.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.8"/>`,
+      label(363, y + 10.5, r.legacy[0], { fill: CRT.green, size: 4.7 }),
+      label(363, y + 19.5, r.legacy[1], { fill: CRT.muted, size: 4.6, weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'ENLIGHTENMENT THINKERS · CORE IDEAS, GOV/ECONOMY & LEGACY', { fill: CRT.green, size: 8.8 }),
+    colHead,
+    bodyRows,
+    `<rect x="12" y="248" width="460" height="19" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(22, 260, 'ENLIGHTENMENT DEBATES CHALLENGED DIVINE-RIGHT MONARCHY, MERCANTILISM & LEGAL INEQUALITY.', { fill: CRT.muted, size: 5, weight: 'normal' })
+  ].join('');
+
+  return frame('Comparison matrix of Enlightenment thinkers Hobbes, Locke, Montesquieu, Rousseau, Voltaire, Adam Smith, and Mary Wollstonecraft', body, '0 0 484 276');
+}
+
+// ---------------------------------------------------------------------------
+// 7. Unit 2 — France's Three Estates Chart (1789)
+// ---------------------------------------------------------------------------
+function renderThreeEstatesChart() {
+  const estates = [
+    {
+      name: '1ST ESTATE',
+      sub: 'CLERGY (~130K)',
+      metrics: [
+        { label: '~0.5%', val: 0.5, color: CRT.cyan },
+        { label: '~10%', val: 10, color: CRT.amber },
+        { label: '~0%', val: 0, color: CRT.red }
+      ]
+    },
+    {
+      name: '2ND ESTATE',
+      sub: 'NOBILITY (~350K)',
+      metrics: [
+        { label: '~1.5%', val: 1.5, color: CRT.cyan },
+        { label: '~25%', val: 25, color: CRT.amber },
+        { label: '~0%', val: 0, color: CRT.red }
+      ]
+    },
+    {
+      name: '3RD ESTATE',
+      sub: 'COMMONERS (~27M)',
+      metrics: [
+        { label: '~98%', val: 98, color: CRT.cyan },
+        { label: '~65%', val: 65, color: CRT.amber },
+        { label: '~100%', val: 100, color: CRT.red }
+      ]
+    }
+  ];
+
+  const x0 = 128;
+  const maxW = 280;
+  const scale = maxW / 100;
+
+  const grid = [
+    `<line x1="${x0}" y1="40" x2="${x0}" y2="176" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    ...[0, 25, 50, 75, 100].map((tick) => {
+      const tx = x0 + tick * scale;
+      return [
+        `<line x1="${tx}" y1="40" x2="${tx}" y2="176" stroke="${CRT.green}" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 2"/>`,
+        label(tx, 185, `${tick}%`, { fill: CRT.muted, size: 5.2, anchor: 'middle', weight: 'normal' })
+      ].join('');
+    })
+  ].join('');
+
+  const groups = estates.map((e, gi) => {
+    const gy = 44 + gi * 45;
+    const bars = e.metrics.map((m, mi) => {
+      const by = gy + mi * 12;
+      const w = Math.max(m.val * scale, m.val > 0 ? 3 : 0);
+      return [
+        `<rect x="${x0}" y="${by}" width="${maxW}" height="9.5" rx="1.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.6"/>`,
+        w > 0 ? `<rect x="${x0}" y="${by}" width="${w.toFixed(1)}" height="9.5" rx="1.5" fill="${m.color}" fill-opacity="0.32" stroke="${m.color}" stroke-width="1.1"/>` : '',
+        label(x0 + w + 5, by + 7.5, m.label, { fill: m.color, size: 5.4 })
+      ].join('');
+    }).join('');
+    return [
+      label(122, gy + 14, e.name, { fill: CRT.green, size: 6.2, anchor: 'end' }),
+      label(122, gy + 24, e.sub, { fill: CRT.muted, size: 4.5, anchor: 'end', weight: 'normal' }),
+      bars
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, "FRANCE'S THREE ESTATES (1789) · POPULATION, LAND & DIRECT TAXES", { fill: CRT.green, size: 8.6 }),
+    // Legend
+    `<rect x="14" y="25" width="7" height="7" rx="1" fill="${CRT.cyan}" fill-opacity="0.4" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(24, 31, '% POPULATION', { fill: CRT.cyan, size: 5, weight: 'normal' }),
+    `<rect x="114" y="25" width="7" height="7" rx="1" fill="${CRT.amber}" fill-opacity="0.4" stroke="${CRT.amber}" stroke-width="1"/>`,
+    label(124, 31, '% LAND OWNED', { fill: CRT.amber, size: 5, weight: 'normal' }),
+    `<rect x="218" y="25" width="7" height="7" rx="1" fill="${CRT.red}" fill-opacity="0.4" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(228, 31, '% DIRECT TAXES PAID (TAILLE)', { fill: CRT.red, size: 5, weight: 'normal' }),
+    grid,
+    groups,
+    `<rect x="14" y="194" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(24, 206, 'THE 3RD ESTATE (98% OF PEOPLE) PAID ~100% OF DIRECT TAXES WHILE CLERGY & NOBILITY WERE EXEMPT.', { fill: CRT.red, size: 4.9 }),
+    label(24, 216, 'THIS FISCAL & LEGAL INEQUALITY SPARKED THE 1789 ESTATES-GENERAL CRISIS AND REVOLUTION.', { fill: CRT.muted, size: 4.8, weight: 'normal' })
+  ].join('');
+
+  return frame("Grouped bar chart of France's Three Estates in 1789 comparing population, land ownership, and direct taxes paid", body, '0 0 460 232');
+}
+
+// ---------------------------------------------------------------------------
+// 8. Unit 2 — Interconnected Atlantic Revolutions Map (1776–1804)
+// ---------------------------------------------------------------------------
+function renderAtlanticRevsMap() {
+  const land = [
+    // Eastern North America
+    'M22 46 L118 42 L138 66 L110 98 L82 114 L46 112 L24 88 Z',
+    // Caribbean / Saint-Domingue
+    'M106 128 L138 126 L142 138 L108 140 Z',
+    // Northern South America
+    'M114 156 L170 152 L182 192 L132 196 L112 174 Z',
+    // Western Europe / France
+    'M314 48 L384 44 L394 84 L350 96 L316 86 Z',
+    // Britain
+    'M296 42 L310 42 L312 60 L296 60 Z',
+    // West Africa
+    'M318 128 L388 124 L396 184 L344 188 L314 158 Z'
+  ];
+
+  const body = [
+    label(14, 18, 'INTERCONNECTED ATLANTIC REVOLUTIONS · IDEAS, TRADE & TROOPS', { fill: CRT.green, size: 8.6 }),
+    label(446, 18, '1776 – 1804', { fill: CRT.cyan, size: 6.4, anchor: 'end' }),
+    ...land.map((d) => `<path d="${d}" fill="${CRT.green}" fill-opacity="0.1" stroke="${CRT.greenDim}" stroke-width="1.2"/>`),
+
+    // Nodes
+    `<circle cx="96" cy="82" r="5" fill="${CRT.cyan}" fill-opacity="0.3" stroke="${CRT.cyan}" stroke-width="1.5"/>`,
+    label(60, 68, 'U.S. (1776)', { fill: CRT.cyan, size: 6.4, anchor: 'middle' }),
+    label(60, 77, 'DECLARATION', { fill: CRT.muted, size: 4.5, anchor: 'middle', weight: 'normal' }),
+
+    `<circle cx="348" cy="72" r="5" fill="${CRT.amber}" fill-opacity="0.3" stroke="${CRT.amber}" stroke-width="1.5"/>`,
+    label(364, 58, 'FRANCE (1789)', { fill: CRT.amber, size: 6.4, anchor: 'middle' }),
+    label(364, 67, 'RIGHTS OF MAN', { fill: CRT.muted, size: 4.5, anchor: 'middle', weight: 'normal' }),
+
+    `<circle cx="126" cy="133" r="5" fill="${CRT.green}" fill-opacity="0.35" stroke="${CRT.green}" stroke-width="1.5"/>`,
+    label(72, 134, 'HAITI (1791–1804)', { fill: CRT.green, size: 6.2, anchor: 'middle' }),
+    label(72, 143, 'SAINT-DOMINGUE', { fill: CRT.muted, size: 4.5, anchor: 'middle', weight: 'normal' }),
+
+    `<circle cx="342" cy="154" r="4" fill="${CRT.red}" fill-opacity="0.3" stroke="${CRT.red}" stroke-width="1.3"/>`,
+    label(354, 168, 'WEST AFRICA', { fill: CRT.red, size: 5.5, anchor: 'middle' }),
+
+    // Atlantic Circulation Arrows (Ideas, Troops, Trade)
+    // Europe -> US (Enlightenment & French troops)
+    `<path d="M336 66 Q220 34 106 76" fill="none" stroke="${CRT.cyan}" stroke-width="1.5" stroke-dasharray="4 3"/>`,
+    arrow(116, 72, 102, 77, CRT.cyan, 1.6),
+    `<rect x="166" y="40" width="112" height="13" rx="2" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="0.7"/>`,
+    label(222, 49, 'ENLIGHTENMENT IDEAS & TROOPS', { fill: CRT.cyan, size: 4.6, anchor: 'middle' }),
+
+    // US -> France (Revolutionary model & French debt)
+    `<path d="M104 88 Q220 106 340 78" fill="none" stroke="${CRT.amber}" stroke-width="1.6"/>`,
+    arrow(328, 81, 342, 77, CRT.amber, 1.7),
+    `<rect x="166" y="92" width="112" height="13" rx="2" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="0.7"/>`,
+    label(222, 101, 'REPUBLICAN MODEL & WAR DEBT', { fill: CRT.amber, size: 4.6, anchor: 'middle' }),
+
+    // France <-> Haiti (Rights of Man & Sugar/Coffee)
+    `<path d="M342 82 Q244 126 134 132" fill="none" stroke="${CRT.green}" stroke-width="1.6"/>`,
+    arrow(146, 131, 132, 132, CRT.green, 1.7),
+    `<rect x="184" y="114" width="114" height="13" rx="2" fill="${CRT.bg}" stroke="${CRT.green}" stroke-width="0.7"/>`,
+    label(241, 123, '1789 RIGHTS ↔ SUGAR & COFFEE', { fill: CRT.green, size: 4.5, anchor: 'middle' }),
+
+    // West Africa -> Haiti (Slave trade)
+    `<path d="M336 154 Q236 168 134 138" fill="none" stroke="${CRT.red}" stroke-width="1.5" stroke-dasharray="3 3"/>`,
+    arrow(146, 142, 132, 137, CRT.red, 1.6),
+    `<rect x="182" y="154" width="116" height="13" rx="2" fill="${CRT.bg}" stroke="${CRT.red}" stroke-width="0.7"/>`,
+    label(240, 163, 'TRANSATLANTIC SLAVE TRADE', { fill: CRT.red, size: 4.6, anchor: 'middle' }),
+
+    // Footer
+    `<rect x="14" y="204" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 216, 'ATLANTIC REVOLUTIONS WERE LINKED BY PRINTED RIGHTS, COLONIAL TRADE, WAR DEBT & ENSLAVED LABOR.', { fill: CRT.green, size: 4.8 }),
+    label(24, 226, 'FRENCH AID TO THE U.S. DEEPENED FRANCE’S DEBT; 1789 IDEALS HELPED IGNITE HAITI’S 1791 REVOLT.', { fill: CRT.muted, size: 4.7, weight: 'normal' })
+  ].join('');
+
+  return frame('Schematic Atlantic map linking the American (1776), French (1789), and Haitian (1791) revolutions via ideas, trade, and troops', body, '0 0 460 242');
+}
+
+// ---------------------------------------------------------------------------
+// 9. Unit 2 — Napoleon's Europe & Congress of Vienna (Tiered Complexity)
+// ---------------------------------------------------------------------------
+function renderNapoleonEuropeMap(track = 'standard') {
+  const tier = String(track || 'standard').toLowerCase();
+
+  if (tier === 'standard') {
+    // Simple "before & after" territorial map (1812 Peak vs 1815 Congress of Vienna) — NO battlefield arrows
+    const drawMiniEurope = (ox, oy) => {
+      const shapes = [
+        // Britain
+        `M${ox + 18} ${oy + 28} L${ox + 32} ${oy + 24} L${ox + 34} ${oy + 46} L${ox + 18} ${oy + 48} Z`,
+        // Iberia
+        `M${ox + 14} ${oy + 86} L${ox + 44} ${oy + 84} L${ox + 42} ${oy + 114} L${ox + 12} ${oy + 112} Z`,
+        // France
+        `M${ox + 36} ${oy + 54} L${ox + 70} ${oy + 50} L${ox + 72} ${oy + 86} L${ox + 38} ${oy + 86} Z`,
+        // Central Europe (Rhine / Germany / Prussia / Austria)
+        `M${ox + 70} ${oy + 42} L${ox + 132} ${oy + 40} L${ox + 136} ${oy + 84} L${ox + 72} ${oy + 84} Z`,
+        // Italy
+        `M${ox + 74} ${oy + 86} L${ox + 96} ${oy + 86} L${ox + 106} ${oy + 118} L${ox + 88} ${oy + 118} Z`,
+        // Russia
+        `M${ox + 136} ${oy + 22} L${ox + 196} ${oy + 22} L${ox + 196} ${oy + 98} L${ox + 136} ${oy + 98} Z`
+      ];
+      return shapes.map((d) => `<path d="${d}" fill="${CRT.green}" fill-opacity="0.08" stroke="${CRT.greenDim}" stroke-width="1"/>`).join('');
+    };
+
+    const body = [
+      label(14, 18, "NAPOLEON'S EMPIRE (1812) vs. CONGRESS OF VIENNA (1815)", { fill: CRT.green, size: 8.8 }),
+      label(446, 18, 'BEFORE & AFTER', { fill: CRT.muted, size: 6, anchor: 'end', weight: 'normal' }),
+
+      // Left Panel: 1812 Peak Empire
+      `<rect x="14" y="28" width="210" height="154" rx="4" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="1.2"/>`,
+      label(119, 41, '1812 · NAPOLEON PEAK EMPIRE', { fill: CRT.amber, size: 6.2, anchor: 'middle' }),
+      drawMiniEurope(18, 44),
+      // French Empire + Satellite states highlight
+      `<path d="M54 98 L88 94 L90 130 L56 130 Z" fill="${CRT.amber}" fill-opacity="0.34" stroke="${CRT.amber}" stroke-width="1.3"/>`,
+      `<path d="M88 86 L142 84 L144 128 L90 128 Z" fill="${CRT.amber}" fill-opacity="0.2" stroke="${CRT.amber}" stroke-width="1" stroke-dasharray="3 2"/>`,
+      `<path d="M32 130 L62 128 L60 158 L30 156 Z" fill="${CRT.amber}" fill-opacity="0.18" stroke="${CRT.amber}" stroke-width="1" stroke-dasharray="3 2"/>`,
+      `<path d="M92 130 L114 130 L124 162 L106 162 Z" fill="${CRT.amber}" fill-opacity="0.22" stroke="${CRT.amber}" stroke-width="1"/>`,
+      label(42, 82, 'BRITAIN', { fill: CRT.cyan, size: 4.5, anchor: 'middle' }),
+      label(73, 114, 'FRENCH', { fill: CRT.amber, size: 5, anchor: 'middle' }),
+      label(73, 122, 'EMPIRE', { fill: CRT.amber, size: 5, anchor: 'middle' }),
+      label(118, 108, 'RHINE /', { fill: CRT.amber, size: 4.6, anchor: 'middle' }),
+      label(118, 116, 'WARSAW', { fill: CRT.amber, size: 4.6, anchor: 'middle' }),
+      label(184, 104, 'RUSSIA', { fill: CRT.green, size: 5.2, anchor: 'middle' }),
+
+      // Right Panel: 1815 Congress of Vienna
+      `<rect x="236" y="28" width="210" height="154" rx="4" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+      label(341, 41, '1815 · CONGRESS OF VIENNA', { fill: CRT.cyan, size: 6.2, anchor: 'middle' }),
+      drawMiniEurope(240, 44),
+      `<path d="M276 98 L310 94 L312 130 L278 130 Z" fill="${CRT.green}" fill-opacity="0.22" stroke="${CRT.green}" stroke-width="1.2"/>`,
+      `<path d="M310 86 L346 84 L346 112 L312 112 Z" fill="${CRT.cyan}" fill-opacity="0.2" stroke="${CRT.cyan}" stroke-width="1"/>`,
+      `<path d="M312 112 L368 112 L368 130 L312 130 Z" fill="${CRT.cyan}" fill-opacity="0.24" stroke="${CRT.cyan}" stroke-width="1"/>`,
+      label(295, 116, 'FRANCE', { fill: CRT.green, size: 5, anchor: 'middle' }),
+      label(295, 124, '(1790)', { fill: CRT.muted, size: 4.4, anchor: 'middle', weight: 'normal' }),
+      label(329, 99, 'PRUSSIA', { fill: CRT.cyan, size: 4.6, anchor: 'middle' }),
+      label(340, 123, 'AUSTRIA', { fill: CRT.cyan, size: 4.6, anchor: 'middle' }),
+      label(406, 104, 'RUSSIA', { fill: CRT.green, size: 5.2, anchor: 'middle' }),
+
+      // Footer
+      `<rect x="14" y="190" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+      label(24, 202, '1812: NAPOLEON CONTROLLED MOST OF CONTINENTAL EUROPE VIA ANNEXATIONS & SATELLITE STATES.', { fill: CRT.amber, size: 4.8 }),
+      label(24, 212, '1815: CONGRESS OF VIENNA RESTORED FRENCH BORDERS & BUILT A CONSERVATIVE BALANCE OF POWER.', { fill: CRT.muted, size: 4.8, weight: 'normal' })
+    ].join('');
+
+    return frame('Before and after map comparing Napoleon peak empire in 1812 with the Congress of Vienna redraw in 1815', body, '0 0 460 228');
+  }
+
+  // Shared Europe campaign map base for 'honors' and 'advanced'
+  const isAdvanced = tier === 'advanced';
+  const europeBase = [
+    // Britain
+    'M48 44 L78 40 L84 78 L46 82 Z',
+    // Iberia
+    'M34 134 L94 130 L90 176 L32 174 Z',
+    // France
+    'M94 86 L154 80 L158 134 L96 134 Z',
+    // Belgium / Netherlands
+    'M130 68 L158 66 L160 84 L132 84 Z',
+    // German states / Prussia
+    'M158 58 L246 54 L250 106 L158 106 Z',
+    // Austrian Empire
+    'M192 106 L274 104 L276 136 L194 136 Z',
+    // Italy
+    'M158 134 L196 134 L214 178 L184 178 Z',
+    // Russia
+    'M274 34 L434 34 L434 148 L274 148 Z'
+  ];
+
+  const turningPoints = [
+    // Trafalgar (1805)
+    `<circle cx="44" cy="176" r="4.5" fill="${CRT.cyan}" fill-opacity="0.35" stroke="${CRT.cyan}" stroke-width="1.4"/>`,
+    label(44, 190, 'TRAFALGAR (1805)', { fill: CRT.cyan, size: 5.2, anchor: 'middle' }),
+    // Austerlitz (1805)
+    `<circle cx="228" cy="116" r="4.5" fill="${CRT.amber}" fill-opacity="0.35" stroke="${CRT.amber}" stroke-width="1.4"/>`,
+    label(228, 130, 'AUSTERLITZ (1805)', { fill: CRT.amber, size: 5.2, anchor: 'middle' }),
+    // Waterloo (1815)
+    `<circle cx="144" cy="76" r="4.5" fill="${CRT.red}" fill-opacity="0.35" stroke="${CRT.red}" stroke-width="1.4"/>`,
+    label(144, 60, 'WATERLOO (1815)', { fill: CRT.red, size: 5.2, anchor: 'middle' }),
+    // 1812 Russian Campaign (Moscow)
+    `<circle cx="378" cy="74" r="4.5" fill="${CRT.red}" fill-opacity="0.35" stroke="${CRT.red}" stroke-width="1.4"/>`,
+    label(378, 63, 'MOSCOW (1812)', { fill: CRT.red, size: 5.2, anchor: 'middle' })
+  ];
+
+  const campaignArrows = [
+    // Austerlitz advance
+    arrow(156, 108, 222, 115, CRT.amber, 1.8),
+    // 1812 Russian campaign advance
+    arrow(248, 86, 372, 74, CRT.red, 2),
+    label(310, 74, '1812 INVASION', { fill: CRT.red, size: 4.8, anchor: 'middle' }),
+    // 1812 Retreat
+    `<path d="M376 80 L256 96" fill="none" stroke="${CRT.amber}" stroke-width="1.6" stroke-dasharray="4 3"/>`,
+    arrow(266, 94, 252, 96, CRT.amber, 1.6)
+  ];
+
+  const advancedOverlays = isAdvanced ? [
+    // Continental System blockade ring around Britain & coast
+    `<ellipse cx="66" cy="62" rx="34" ry="28" fill="none" stroke="${CRT.cyan}" stroke-width="1.4" stroke-dasharray="4 3"/>`,
+    `<path d="M98 62 L134 62 L134 128 L94 128" fill="none" stroke="${CRT.cyan}" stroke-width="1.2" stroke-dasharray="3 3"/>`,
+    `<rect x="14" y="92" width="76" height="22" rx="2.5" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="0.8"/>`,
+    label(52, 101, 'CONTINENTAL SYSTEM', { fill: CRT.cyan, size: 4.4, anchor: 'middle' }),
+    label(52, 110, 'ANTI-BRITISH BLOCKADE', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    // Alliance shift labels
+    `<rect x="180" y="38" width="96" height="21" rx="2.5" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="0.8"/>`,
+    label(228, 47, 'ALLIANCE SHIFTS:', { fill: CRT.amber, size: 4.4, anchor: 'middle' }),
+    label(228, 55, '1807 TILSIT → 1813 COALITION', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    // Grande Armee troop loss callout
+    `<rect x="296" y="100" width="132" height="28" rx="3" fill="${CRT.bg}" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(362, 111, 'GRANDE ARMÉE LOSSES (1812)', { fill: CRT.red, size: 4.7, anchor: 'middle' }),
+    label(362, 122, '~600,000 → ~100,000 SURVIVORS', { fill: CRT.amber, size: 4.7, anchor: 'middle' })
+  ] : [];
+
+  const title = isAdvanced
+    ? "NAPOLEON'S CAMPAIGNS · CONTINENTAL SYSTEM, ALLIANCES & 1812 LOSSES"
+    : "NAPOLEON'S CAMPAIGNS · 4 KEY TURNING POINTS (1805–1815)";
+
+  const footerText1 = isAdvanced
+    ? 'CONTINENTAL SYSTEM STRAINED ALLIANCES; 1812 RUSSIAN RETREAT COST ~500,000 GRANDE ARMÉE TROOPS.'
+    : 'TRAFALGAR BLOCKED INVASION OF BRITAIN; AUSTERLITZ SECURED CENTRAL EUROPE UNTIL 1812 & WATERLOO.';
+  const footerText2 = isAdvanced
+    ? 'PRUSSIA, AUSTRIA & RUSSIA SHIFTED INTO THE 6TH COALITION, ENDING AT WATERLOO & VIENNA (1815).'
+    : '1812 OVEREXTENSION IN RUSSIA & THE 1815 COALITION DEFEAT LED TO THE CONGRESS OF VIENNA.';
+
+  const body = [
+    label(14, 18, title, { fill: CRT.green, size: 8.4 }),
+    label(446, 18, isAdvanced ? 'ADVANCED' : 'HONORS', { fill: CRT.cyan, size: 6, anchor: 'end' }),
+    ...europeBase.map((d) => `<path d="${d}" fill="${CRT.green}" fill-opacity="0.09" stroke="${CRT.greenDim}" stroke-width="1.1"/>`),
+    label(66, 62, 'BRITAIN', { fill: CRT.cyan, size: 5.2, anchor: 'middle' }),
+    label(125, 112, 'FRANCE', { fill: CRT.green, size: 5.8, anchor: 'middle' }),
+    label(204, 82, 'GERMANY / PRUSSIA', { fill: CRT.muted, size: 4.6, anchor: 'middle', weight: 'normal' }),
+    label(360, 140, 'RUSSIAN EMPIRE', { fill: CRT.muted, size: 5.4, anchor: 'middle', weight: 'normal' }),
+    ...campaignArrows,
+    ...turningPoints,
+    ...advancedOverlays,
+    `<rect x="14" y="196" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, footerText1, { fill: isAdvanced ? CRT.red : CRT.amber, size: 4.8 }),
+    label(24, 218, footerText2, { fill: CRT.muted, size: 4.8, weight: 'normal' })
+  ].join('');
+
+  return frame(`Napoleon Europe campaign map (${tier} track)`, body, '0 0 460 234');
+}
+
+// ---------------------------------------------------------------------------
+// 10. Unit 2 — Political Cartoon Analysis: "The Three Estates"
+// ---------------------------------------------------------------------------
+function renderPoliticalCartoon() {
+  const body = [
+    label(14, 18, 'POLITICAL CARTOON ANALYSIS · "THE THREE ESTATES" (1789)', { fill: CRT.green, size: 8.8 }),
+    label(446, 18, 'PRIMARY SOURCE SATIRE', { fill: CRT.muted, size: 6, anchor: 'end', weight: 'normal' }),
+
+    // Ground line
+    `<line x1="24" y1="168" x2="436" y2="168" stroke="${CRT.greenDim}" stroke-width="1.5"/>`,
+
+    // Burdened 3rd Estate peasant (stooped figure on hands/knees)
+    `<circle cx="176" cy="126" r="10" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1.6"/>`,
+    label(176, 129, '3RD', { fill: CRT.green, size: 5.4, anchor: 'middle' }),
+    `<path d="M186 128 L256 128 L264 148 L190 148 Z" fill="${CRT.green}" fill-opacity="0.18" stroke="${CRT.green}" stroke-width="1.6"/>`,
+    // Arms & legs supporting weight
+    `<line x1="194" y1="148" x2="184" y2="168" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<line x1="254" y1="148" x2="262" y2="168" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    // Hoe / tool
+    `<line x1="164" y1="138" x2="144" y2="168" stroke="${CRT.amber}" stroke-width="1.6"/>`,
+    `<line x1="138" y1="168" x2="152" y2="168" stroke="${CRT.amber}" stroke-width="2"/>`,
+
+    // Saddle platform on peasant's back
+    `<rect x="192" y="114" width="66" height="12" rx="2" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="1.3"/>`,
+    label(225, 122.5, 'TAX & DUES', { fill: CRT.amber, size: 5, anchor: 'middle' }),
+
+    // 1st Estate (Clergy) sitting on left of saddle
+    `<rect x="194" y="76" width="26" height="38" rx="3" fill="${CRT.cyan}" fill-opacity="0.2" stroke="${CRT.cyan}" stroke-width="1.4"/>`,
+    `<circle cx="207" cy="66" r="8" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="1.4"/>`,
+    `<polygon points="200,59 207,46 214,59" fill="${CRT.cyan}" fill-opacity="0.3" stroke="${CRT.cyan}" stroke-width="1.1"/>`,
+    label(207, 98, '1ST', { fill: CRT.cyan, size: 6, anchor: 'middle' }),
+
+    // 2nd Estate (Nobility) sitting on right of saddle
+    `<rect x="228" y="74" width="28" height="40" rx="3" fill="${CRT.red}" fill-opacity="0.2" stroke="${CRT.red}" stroke-width="1.4"/>`,
+    `<circle cx="242" cy="64" r="8" fill="${CRT.panel}" stroke="${CRT.red}" stroke-width="1.4"/>`,
+    `<path d="M232 57 L254 57 L249 51 L237 51 Z" fill="${CRT.red}" fill-opacity="0.35" stroke="${CRT.red}" stroke-width="1.1"/>`,
+    label(242, 98, '2ND', { fill: CRT.red, size: 6, anchor: 'middle' }),
+
+    // Callout boxes & leader lines
+    // Left top: Clergy
+    `<rect x="18" y="34" width="144" height="34" rx="3" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(24, 46, '1ST ESTATE (CLERGY)', { fill: CRT.cyan, size: 5.4 }),
+    label(24, 56, '0% DIRECT TAX · CHURCH TITHE', { fill: CRT.muted, size: 4.5, weight: 'normal' }),
+    label(24, 64, '1 VOTE IN ESTATES-GENERAL', { fill: CRT.cyan, size: 4.4 }),
+    `<line x1="162" y1="54" x2="198" y2="64" stroke="${CRT.cyan}" stroke-width="1" stroke-dasharray="3 2"/>`,
+
+    // Right top: Nobility
+    `<rect x="298" y="34" width="144" height="34" rx="3" fill="${CRT.panel}" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(304, 46, '2ND ESTATE (NOBILITY)', { fill: CRT.red, size: 5.4 }),
+    label(304, 56, '0% DIRECT TAX · FEUDAL DUES', { fill: CRT.muted, size: 4.5, weight: 'normal' }),
+    label(304, 64, '1 VOTE IN ESTATES-GENERAL', { fill: CRT.red, size: 4.4 }),
+    `<line x1="298" y1="54" x2="252" y2="64" stroke="${CRT.red}" stroke-width="1" stroke-dasharray="3 2"/>`,
+
+    // Left bottom: Tax burden
+    `<rect x="18" y="88" width="134" height="36" rx="3" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="1"/>`,
+    label(24, 100, 'CRUSHING TAX BURDEN', { fill: CRT.amber, size: 5.3 }),
+    label(24, 110, 'TAILLE (LAND), GABELLE (SALT),', { fill: CRT.muted, size: 4.4, weight: 'normal' }),
+    label(24, 118, 'CORVÉE (UNPAID ROAD LABOR)', { fill: CRT.muted, size: 4.4, weight: 'normal' }),
+    `<line x1="152" y1="110" x2="190" y2="119" stroke="${CRT.amber}" stroke-width="1" stroke-dasharray="3 2"/>`,
+
+    // Right bottom: Estates-General imbalance
+    `<rect x="298" y="92" width="144" height="36" rx="3" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1"/>`,
+    label(304, 104, 'ESTATES-GENERAL IMBALANCE', { fill: CRT.green, size: 5.1 }),
+    label(304, 114, '2 VOTES (1ST+2ND) ALWAYS', { fill: CRT.muted, size: 4.4, weight: 'normal' }),
+    label(304, 122, 'OUTVOTED 98% (3RD ESTATE)', { fill: CRT.green, size: 4.4 }),
+    `<line x1="298" y1="112" x2="262" y2="132" stroke="${CRT.green}" stroke-width="1" stroke-dasharray="3 2"/>`,
+
+    // Footer
+    `<rect x="14" y="180" width="432" height="30" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 192, 'SATIRE MESSAGE: CLERGY & NOBILITY LIVED OFF FEUDAL PRIVILEGES CARRIED BY THE 3RD ESTATE.', { fill: CRT.green, size: 4.9 }),
+    label(24, 202, 'WHEN LOUIS XVI CALLED THE ESTATES-GENERAL (1789), THE 3RD ESTATE BROKE AWAY AS THE NATIONAL ASSEMBLY.', { fill: CRT.muted, size: 4.7, weight: 'normal' })
+  ].join('');
+
+  return frame('Retro-OS SVG political cartoon analysis of the Three Estates showing Clergy and Nobility riding on the burdened Third Estate', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 11. Unit 2 — Horizontal Timeline (1651 → 1815)
+// ---------------------------------------------------------------------------
+function renderUnit2Timeline() {
+  const events = [
+    { x: 42, date: '1651', title: 'LEVIATHAN', sub: 'HOBBES', color: CRT.red, up: true },
+    { x: 112, date: '1689', title: 'TWO TREATISES', sub: 'LOCKE', color: CRT.cyan, up: false },
+    { x: 188, date: '1776', title: 'DECLARATION /', sub: 'WEALTH OF NATIONS', color: CRT.amber, up: true },
+    { x: 266, date: '1789', title: 'BASTILLE &', sub: 'RIGHTS OF MAN', color: CRT.green, up: false },
+    { x: 344, date: '1791–1804', title: 'HAITIAN', sub: 'REVOLUTION', color: CRT.cyan, up: true },
+    { x: 416, date: '1815', title: 'WATERLOO &', sub: 'CONGRESS OF VIENNA', color: CRT.amber, up: false }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.7, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 5, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 4.3, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'ENLIGHTENMENT & ATLANTIC REVOLUTIONS TIMELINE · 1651 → 1815', { fill: CRT.green, size: 8.8 }),
+    `<line x1="20" y1="104" x2="436" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="446,104 435,99 435,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, 'FROM 17TH-CENTURY SOCIAL CONTRACT THEORY TO 18TH-CENTURY REVOLUTIONS IN THE U.S., FRANCE & HAITI.', { fill: CRT.muted, size: 4.7, weight: 'normal' }),
+    label(24, 204, 'NAPOLEON’S DEFEAT AT WATERLOO (1815) LED TO THE CONGRESS OF VIENNA’S CONSERVATIVE SETTLEMENT.', { fill: CRT.muted, size: 4.7, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline from 1651 Leviathan to 1815 Waterloo and Congress of Vienna', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 12. Unit 2 — Atlantic Revolutions Comparison Matrix
+// ---------------------------------------------------------------------------
+function renderRevComparison() {
+  const cols = [
+    { name: 'AMERICAN (1776)', color: CRT.cyan },
+    { name: 'FRENCH (1789)', color: CRT.amber },
+    { name: 'HAITIAN (1791)', color: CRT.green }
+  ];
+
+  const rows = [
+    [
+      'CAUSES',
+      ['Taxation without', 'representation; Locke'],
+      ['3rd Estate taxes,', 'debt & food crisis'],
+      ['Brutal slavery,', 'racial caste system']
+    ],
+    [
+      'LEADERS / GROUPS',
+      ['Colonial elites,', 'Continental Congress'],
+      ['Bourgeoisie, urban', 'sans-culottes, Jacobins'],
+      ['Toussaint Louverture,', 'enslaved majority']
+    ],
+    [
+      'SOCIAL / SLAVERY',
+      ['Kept slavery intact;', 'limited to white men'],
+      ['Ended feudalism;', 'abolished slavery (1794)'],
+      ['Permanent abolition;', '1st Black republic']
+    ],
+    [
+      'GLOBAL IMPACT',
+      ['Inspired constitutional', 'republics worldwide'],
+      ['Spread nationalism &', 'human rights ideals'],
+      ['Shook slave empires;', 'inspired abolitionists']
+    ]
+  ];
+
+  const colHead = cols.map((c, i) => {
+    const x = 96 + i * 126;
+    return [
+      `<rect x="${x}" y="30" width="122" height="19" rx="3" fill="${c.color}" fill-opacity="0.14" stroke="${c.color}" stroke-width="1.1"/>`,
+      label(x + 61, 42.5, c.name, { fill: c.color, size: 5.8, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const bodyRows = rows.map((row, r) => {
+    const y = 55 + r * 36;
+    const cells = row.slice(1).map((lines, i) => {
+      const x = 96 + i * 126;
+      const color = cols[i].color;
+      return [
+        `<rect x="${x}" y="${y}" width="122" height="31" rx="2.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.9"/>`,
+        label(x + 6, y + 12, lines[0], { fill: color, size: 5.1 }),
+        label(x + 6, y + 23, lines[1], { fill: CRT.muted, size: 4.9, weight: 'normal' })
+      ].join('');
+    }).join('');
+    return [
+      `<rect x="12" y="${y}" width="80" height="31" rx="2.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.8"/>`,
+      label(52, y + 18, row[0], { fill: CRT.green, size: 5, anchor: 'middle' }),
+      cells
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'ATLANTIC REVOLUTIONS COMPARISON · AMERICAN vs. FRENCH vs. HAITIAN', { fill: CRT.green, size: 8.8 }),
+    colHead,
+    bodyRows,
+    `<rect x="12" y="202" width="458" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(22, 216, 'ALL THREE APPEALED TO NATURAL RIGHTS, YET ONLY HAITI IMMEDIATELY ENDED SLAVERY & COLONIAL RULE.', { fill: CRT.muted, size: 5, weight: 'normal' })
+  ].join('');
+
+  return frame('Comparison matrix of American, French, and Haitian Revolutions across causes, leaders, social and slavery outcomes, and global impact', body, '0 0 484 234');
+}
+
+// ---------------------------------------------------------------------------
+// 13. Unit 2 — Saint-Domingue (Haiti) 1789 Sugar, Coffee & Demographics
+// ---------------------------------------------------------------------------
+function renderHaitiSugarStats() {
+  const demo = [
+    { name: 'ENSLAVED AFRICANS', count: '~500,000', pct: 88, color: CRT.red },
+    { name: 'WHITES (PLANTERS/POOR)', count: '~40,000', pct: 7, color: CRT.cyan },
+    { name: 'GENS DE COULEUR LIBRES', count: '~28,000', pct: 5, color: CRT.amber }
+  ];
+
+  const output = [
+    { name: 'COFFEE', pct: 60, display: '~60%', note: "of Europe's supply", color: CRT.amber },
+    { name: 'SUGAR', pct: 40, display: '~40%', note: "of Europe's supply", color: CRT.green }
+  ];
+
+  const demoBars = demo.map((d, i) => {
+    const y = 62 + i * 38;
+    const w = (d.pct / 100) * 196;
+    return [
+      label(24, y, d.name, { fill: d.color, size: 5.2 }),
+      label(220, y, `${d.count} (${d.pct}%)`, { fill: d.color, size: 5, anchor: 'end' }),
+      `<rect x="24" y="${y + 5}" width="196" height="14" rx="2" fill="${CRT.bg}" stroke="${CRT.greenDim}" stroke-width="0.7"/>`,
+      `<rect x="24" y="${y + 5}" width="${w.toFixed(1)}" height="14" rx="2" fill="${d.color}" fill-opacity="0.32" stroke="${d.color}" stroke-width="1.1"/>`
+    ].join('');
+  }).join('');
+
+  const outputBars = output.map((o, i) => {
+    const y = 64 + i * 52;
+    const w = (o.pct / 100) * 176;
+    return [
+      label(250, y, o.name, { fill: o.color, size: 6 }),
+      label(426, y, o.display, { fill: o.color, size: 6.4, anchor: 'end' }),
+      `<rect x="250" y="${y + 6}" width="176" height="18" rx="2" fill="${CRT.bg}" stroke="${CRT.greenDim}" stroke-width="0.7"/>`,
+      `<rect x="250" y="${y + 6}" width="${w.toFixed(1)}" height="18" rx="2" fill="${o.color}" fill-opacity="0.32" stroke="${o.color}" stroke-width="1.2"/>`,
+      label(250, y + 34, o.note.toUpperCase(), { fill: CRT.muted, size: 4.8, weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'SAINT-DOMINGUE (HAITI) IN 1789 · DEMOGRAPHICS & GLOBAL EXPORTS', { fill: CRT.green, size: 8.6 }),
+    // Left Panel: Demographics
+    `<rect x="14" y="30" width="216" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.red}" stroke-width="1.1"/>`,
+    label(122, 44, '1789 POPULATION (~568,000)', { fill: CRT.red, size: 6, anchor: 'middle' }),
+    demoBars,
+    // Right Panel: Sugar & Coffee Share
+    `<rect x="240" y="30" width="206" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="1.1"/>`,
+    label(343, 44, 'SHARE OF EUROPEAN IMPORTS', { fill: CRT.amber, size: 6, anchor: 'middle' }),
+    outputBars,
+    label(343, 170, '"PEARL OF THE ANTILLES"', { fill: CRT.green, size: 5.2, anchor: 'middle' }),
+    // Footer
+    `<rect x="14" y="188" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 200, '88% ENSLAVED POPULATION PRODUCED ~40% OF EUROPE’S SUGAR & ~60% OF ITS COFFEE IN 1789.', { fill: CRT.amber, size: 4.9 }),
+    label(24, 210, 'EXTREME PLANTATION VIOLENCE & RACIAL DIVISIONS FUELED THE 1791–1804 HAITIAN REVOLUTION.', { fill: CRT.muted, size: 4.8, weight: 'normal' })
+  ].join('');
+
+  return frame("Data chart of Saint-Domingue's 1789 demographics and share of Europe's sugar and coffee imports", body, '0 0 460 226');
+}
+
 export const FIGURES = {
   'hist-g10-u1-world-1750-map': {
     id: 'hist-g10-u1-world-1750-map',
@@ -414,14 +1088,62 @@ export const FIGURES = {
     title: 'Historical Bridge: ~1450 to ~1750',
     caption: 'Horizontal timeline of key early modern shifts from 1453 to the 1750s leading into the Enlightenment and Industrial Revolution.',
     render: renderTimelineBridge
+  },
+  'hist-g10-u2-enlightenment-matrix': {
+    id: 'hist-g10-u2-enlightenment-matrix',
+    title: 'Enlightenment Thinkers: Core Ideas, Gov/Economy & Legacy',
+    caption: 'Ideology matrix comparing Hobbes, Locke, Montesquieu, Rousseau, Voltaire, Adam Smith, and Mary Wollstonecraft.',
+    render: renderEnlightenmentMatrix
+  },
+  'hist-g10-u2-three-estates-chart': {
+    id: 'hist-g10-u2-three-estates-chart',
+    title: "France's Three Estates (1789): Population, Land & Direct Taxes",
+    caption: 'Grouped bar chart comparing population share, land ownership, and direct taxes paid across the First, Second, and Third Estates.',
+    render: renderThreeEstatesChart
+  },
+  'hist-g10-u2-atlantic-revs-map': {
+    id: 'hist-g10-u2-atlantic-revs-map',
+    title: 'Interconnected Atlantic Revolutions (1776–1804)',
+    caption: 'Schematic Atlantic map showing the circulation of Enlightenment ideas, colonial trade, war debt, and troops linking the U.S., France, and Haiti.',
+    render: renderAtlanticRevsMap
+  },
+  'hist-g10-u2-napoleon-europe-map': {
+    id: 'hist-g10-u2-napoleon-europe-map',
+    title: "Napoleon's Europe & the Congress of Vienna (1805–1815)",
+    caption: 'Tiered Europe map: before-and-after territorial redraw (Standard), 4 key campaign turning points (Honors), or Continental System, alliance shifts, and Grande Armée losses (Advanced).',
+    render: renderNapoleonEuropeMap
+  },
+  'hist-g10-u2-political-cartoon': {
+    id: 'hist-g10-u2-political-cartoon',
+    title: 'Political Cartoon Analysis: "The Three Estates" (1789)',
+    caption: 'Retro-OS CRT political cartoon showing the Clergy and Nobility riding on the burdened Third Estate, with callouts for feudal dues, taxes, and Estates-General voting.',
+    render: renderPoliticalCartoon
+  },
+  'hist-g10-u2-timeline': {
+    id: 'hist-g10-u2-timeline',
+    title: 'Enlightenment & Atlantic Revolutions Timeline (1651–1815)',
+    caption: 'Horizontal timeline from Hobbes’s Leviathan (1651) and Locke’s Two Treatises (1689) through 1776, 1789, the Haitian Revolution, and 1815.',
+    render: renderUnit2Timeline
+  },
+  'hist-g10-u2-rev-comparison': {
+    id: 'hist-g10-u2-rev-comparison',
+    title: 'Atlantic Revolutions: American vs. French vs. Haitian',
+    caption: 'Comparison matrix of the American, French, and Haitian Revolutions across causes, leaders/groups, social and slavery outcomes, and global impact.',
+    render: renderRevComparison
+  },
+  'hist-g10-u2-haiti-sugar-stats': {
+    id: 'hist-g10-u2-haiti-sugar-stats',
+    title: 'Saint-Domingue (Haiti) in 1789: Sugar, Coffee & Demographics',
+    caption: 'Data chart showing Saint-Domingue’s 1789 population (~500,000 enslaved Africans, ~40,000 whites, ~28,000 gens de couleur libres) and ~40% sugar / ~60% coffee share of European imports.',
+    render: renderHaitiSugarStats
   }
 };
 
 export const FIGURE_IDS = Object.keys(FIGURES);
 
-export function renderFigure(figureId) {
+export function renderFigure(figureId, track = 'standard') {
   const figure = FIGURES[figureId];
-  return figure ? figure.render() : '';
+  return figure ? figure.render(track) : '';
 }
 
 export default FIGURES;

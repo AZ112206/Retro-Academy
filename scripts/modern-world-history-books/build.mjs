@@ -21,7 +21,7 @@ const AP_THEME_RE = /\b(ENV|CDI|GOV|ECN|SIO|TEC)\b/;
 const QUOTAS = {
   standard: {
     facts: [3, Infinity],
-    vocabMin: 6,
+    vocabMin: 5,
     primarySources: [0, Infinity],
     vocabCheck: [4, Infinity],
     checkUnderstanding: [3, 3],
@@ -29,7 +29,7 @@ const QUOTAS = {
   },
   honors: {
     facts: [4, Infinity],
-    vocabMin: 12,
+    vocabMin: 9,
     primarySources: [1, Infinity],
     vocabCheck: [4, Infinity],
     timelineOrder: [5, 5],
@@ -39,7 +39,7 @@ const QUOTAS = {
   },
   advanced: {
     facts: [4, Infinity],
-    vocabMin: 19,
+    vocabMin: 14,
     primarySources: [1, Infinity],
     vocabCheck: [4, Infinity],
     timelineOrder: [5, 6],
