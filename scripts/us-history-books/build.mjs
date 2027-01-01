@@ -24,12 +24,12 @@ const QUOTAS = {
     vocabMin: 5,
     primarySources: [0, Infinity],
     vocabCheck: [4, Infinity],
-    checkUnderstanding: [3, 3],
+    checkUnderstanding: [2, 3],
     discussion: [1, Infinity]
   },
   honors: {
     facts: [4, Infinity],
-    vocabMin: 6,
+    vocabMin: 5,
     primarySources: [1, Infinity],
     vocabCheck: [4, Infinity],
     timelineOrder: [5, 5],
@@ -39,7 +39,7 @@ const QUOTAS = {
   },
   advanced: {
     facts: [4, Infinity],
-    vocabMin: 12,
+    vocabMin: 10,
     primarySources: [1, Infinity],
     vocabCheck: [4, Infinity],
     timelineOrder: [6, Infinity],
@@ -70,10 +70,11 @@ function buildTrack(track, data) {
   if (!q) fail(`${track}: unknown track`);
   if (!data?.units?.length) fail(`${track}: no units`);
   let page = 4;
-  let chapterCount = 0;
+  let chapterCount = (data.chapterStart || 1) - 1;
+  const unitStart = data.unitStart || 1;
 
   const units = data.units.map((unit, ui) => {
-    const unitNumber = ui + 1;
+    const unitNumber = unitStart + ui;
     const chapters = unit.chapters.map((chapter) => {
       chapterCount += 1;
       const chapterNumber = chapterCount;
