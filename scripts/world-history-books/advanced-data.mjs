@@ -12,7 +12,7 @@ import u9 from './u9-advanced.mjs';
 
 export default {
   id: 'world_history-advanced',
-  title: 'World History: Advanced Seminar',
+  title: 'World History: Foundations to 1500 — Advanced',
   shortTitle: 'WORLD HISTORY',
   tagline: 'Grade 9 · 9 Units · Advanced Track',
   edition: 'Retro Academy History · Grade 9 Advanced',

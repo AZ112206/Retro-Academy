@@ -12,7 +12,7 @@ import u9 from './u9-advanced.mjs';
 
 export default {
   id: 'modern_world_history-advanced',
-  title: 'Modern World History: Advanced Seminar',
+  title: 'Modern World History: 1500 to Present — Advanced',
   shortTitle: 'MODERN WORLD HISTORY',
   tagline: 'Grade 10 · 10 Units · Advanced Track',
   edition: 'Retro Academy History · Grade 10 Advanced',
