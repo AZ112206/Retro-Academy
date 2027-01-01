@@ -97,7 +97,7 @@ export default {
             'As industrialization spread across Western Europe, North America, Russia, and East Asia, rapid urbanization concentrated millions of migrants in industrial cities while giant corporations and trusts sought vertical or horizontal monopoly control over steel, oil, and rail networks.',
             'To finance expensive Second Industrial Revolution infrastructure, businesses relied on limited-liability corporations and stock & investment exchanges that pooled capital from thousands of shareholders while capping personal financial risk.',
             'Late-industrializing states intervened directly to catch up: during the Meiji Restoration (Japan), the government abolished feudal domains, built model factories, and backed zaibatsu conglomerates, while Imperial Russia financed the Trans-Siberian Railroad to link European factories with Asian resources.',
-            'By contrast, Muhammad Ali (Egypt) attempted state-led cotton industrialization in the 1820s–1830s, only to see European powers—especially Britain—force open Egyptian markets and dismantle his protective tariffs.',
+            'By contrast, Muhammad Ali (Egypt) attempted state-led cotton industrialization in the 1820s–1830s, only to see European powers—especially Britain—force open Egyptian markets and dismantle his protective tariffs. In the Ottoman heartland, state-led Tanzimat modernization and a brief 1876 constitution sought to strengthen the empire, later revived by the Young Turks’ 1908 push for constitutional rule and industrial reform.',
             'Across colonized regions, European imperial policy triggered deindustrialization: cheap machine-made British India textiles flooded local markets under unequal tariffs, transforming once-dominant manufacturing hubs like Bengal into raw materials export economies.'
           ],
           [
@@ -112,6 +112,7 @@ export default {
             ['stock & investment', 'Financial markets and equity shares through which banks and individual savers funded railroads, mines, and industrial conglomerates.'],
             ['Trans-Siberian Railroad', 'A 5,700-mile state-built rail line (1891–1904) connecting Moscow to the Pacific, designed to integrate Russian industry and project power into East Asia.'],
             ['Muhammad Ali (Egypt)', 'Ottoman governor of Egypt (r. 1805–1848) who built state-owned textile mills and modern armies before British military and commercial pressure curbed Egyptian industry.'],
+            ['Young Turks', 'A coalition of Ottoman reformers and military officers who led the 1908 revolution to restore the 1876 constitution, modernize state institutions, and curb European dominance.'],
             ['British India textiles', 'India’s centuries-old handloom cotton industry, which collapsed as British colonial tariffs favored Lancashire factory cloth and raw-cotton exports.'],
             ['export economies', 'Regional economies structured around shipping one or two raw commodities or cash crops abroad while importing finished industrial goods.'],
             ['infrastructure', 'Foundational physical systems—including railways, ports, telegraph lines, and power grids—essential for industrial production and long-distance trade.']
@@ -176,7 +177,8 @@ export default {
             'Massive rural-to-urban and transatlantic migration flooded industrial hubs faster than housing could be built, packing working-class families into poorly ventilated tenements plagued by coal smoke pollution, contaminated water, and epidemic disease.',
             'To cut costs, early mills relied extensively on women in factories and child labor—paying them fractions of adult male wages for twelve-to-fourteen-hour shifts around unguarded machinery.',
             'Parliamentary investigations such as the 1832 Sadler Report shocked the public and led to the Factory Acts, restricting child labor and work hours while cities slowly invested in sewers, clean water, and sanitation & public health.',
-            'Workers themselves organized labor unions to win higher wages and safer conditions through collective bargaining and the strike, while also campaigning for expanded suffrage—gradually opening paths to improved standard of living and limited social mobility.'
+            'Workers themselves organized labor unions to win higher wages and safer conditions through collective bargaining and the strike, while also campaigning for expanded suffrage—gradually opening paths to improved standard of living and limited social mobility.',
+            'Building on women’s widespread factory and garment labor, activists launched organized campaigns for women\'s suffrage and legal rights, from the Seneca Falls Convention (1848) in the United States to the militant tactics of Emmeline Pankhurst (Suffragettes) in Britain. Beyond the West, women reformers in societies such as Egypt, India, and China linked demands for female education and political voice to broader anti-colonial and nationalist movements.'
           ],
           [
             ['working class', 'Industrial wage earners who owned no factories or land and depended on selling their labor for hourly or daily pay.'],
@@ -188,6 +190,9 @@ export default {
             ['strike', 'An organized work stoppage by employees designed to pressure employers into negotiating better pay, hours, or working conditions.'],
             ['standard of living', 'The material well-being of a population, measured by real wages, nutrition, housing quality, life expectancy, and access to goods.'],
             ['suffrage', 'The legal right to vote in political elections, which working-class movements fought to extend beyond property-owning elites.'],
+            ['women\'s suffrage', 'The organized movement to win women the legal right to vote and full political citizenship, gaining momentum across industrializing nations in the 19th and early 20th centuries.'],
+            ['Seneca Falls Convention (1848)', 'The first U.S. women’s rights convention, organized in New York by Elizabeth Cady Stanton and Lucretia Mott, whose Declaration of Sentiments demanded legal equality and women’s suffrage.'],
+            ['Emmeline Pankhurst (Suffragettes)', 'British activist who founded the Women’s Social and Political Union (1903), leading Suffragettes in militant protests, hunger strikes, and civil disobedience for women’s voting rights.'],
             ['wage labor', 'An economic relationship in which workers are paid cash wages by an employer rather than owning their own tools, land, or finished products.'],
             ['bourgeoisie', 'In 19th-century social and Marxist analysis, the capitalist class that owns factories, banks, and the means of production.'],
             ['proletariat', 'The industrial working class that possesses no productive property and must sell its labor power to survive.'],

@@ -112,7 +112,7 @@ export default {
           [
             'As industrialization spread across Western Europe and North America, firms grew into limited-liability corporations backed by stock & investment, using economy of scale and monopoly consolidation to dominate global industrial capitalism.',
             'To avoid Western subjugation, several non-Western and Eurasian states launched state-sponsored industrialization: after 1868, the Meiji Restoration (Japan) built railways, modern schools, and state-nurtured zaibatsu (Japan), while Sergei Witte (Russia) directed foreign loans and the Trans-Siberian Railroad.',
-            'Earlier or less-insulated efforts—such as Muhammad Ali (Egypt)’s state textile monopolies and the Ottoman Empire’s Tanzimat reforms—were constrained by European commercial treaties that blocked protective tariffs.',
+            'Earlier or less-insulated efforts—such as Muhammad Ali (Egypt)’s state textile monopolies and the Ottoman Empire’s Tanzimat reforms—were constrained by European commercial treaties that blocked protective tariffs. Ottoman reformers nevertheless pursued constitutional governance (1876) and institutional renewal, culminating in the Young Turks’ 1908 constitutional revolution aimed at modernizing the empire.',
             'Meanwhile, imperial asymmetries drove uneven global change: cheap Lancashire cottons and discriminatory protectionism / tariffs caused severe deindustrialization in British India textiles, converting India and other colonized regions into raw materials export economies.'
           ],
           [
@@ -136,6 +136,7 @@ export default {
             ['zaibatsu (Japan)', 'Powerful family-controlled industrial and banking conglomerates (such as Mitsubishi and Mitsui) that partnered closely with the Meiji state.'],
             ['Sergei Witte (Russia)', 'Tsarist finance minister (1892–1903) who promoted protective tariffs, the gold standard, foreign investment, and heavy railway construction to industrialize Russia.'],
             ['Tanzimat reforms (Ottoman)', 'Mid-nineteenth-century Ottoman modernization program (1839–1876) seeking legal, administrative, and military renewal amid European economic penetration.'],
+            ['Young Turks', 'Reformist coalition of Ottoman intellectuals and military officers who led the 1908 revolution to restore the 1876 constitution, modernize state institutions, and resist European imperial encroachment.'],
             ['protectionism / tariffs', 'Government taxes on imports and trade barriers used by industrializing states like Germany, the U.S., and Japan to shield infant industries from British competition.'],
             ['uneven global change', 'Asymmetrical nineteenth-century divergence in which Western Europe, North America, and Japan amassed industrial power while colonized regions became dependent commodity suppliers.']
           ],
@@ -206,7 +207,8 @@ export default {
             'Industrialization restructured society around two dominant urban classes: a property- and capital-owning bourgeoisie (middle class) and a wage-dependent proletariat (working class), while mechanized mills triggered widespread artisan displacement and Luddite protests.',
             'Rapid migration from rural villages packed workers into poorly ventilated tenements plagued by coal-smoke pollution and urban slums & disease, prompting gradual municipal investments in sanitation & public health.',
             'Employers heavily recruited child labor and women in factories for lower wages; while middle-class households championed separate spheres ideology, working-class women bore dual burdens of factory shifts and unpaid domestic work—illustrating the continuity of patriarchy alongside emerging early feminism.',
-            'Workers countered harsh conditions through labor unions, collective bargaining, the strike, and political mobilization such as the Chartist Movement for suffrage, eventually winning the Factory Acts and broader reform laws (education/hours) that slowly improved the standard of living and social mobility.'
+            'Workers countered harsh conditions through labor unions, collective bargaining, the strike, and political mobilization such as the Chartist Movement for suffrage, eventually winning the Factory Acts and broader reform laws (education/hours) that slowly improved the standard of living and social mobility.',
+            'Building on women’s entry into industrial wage labor and public reform, organized women\'s suffrage campaigns emerged from the Seneca Falls Convention (1848) in the United States to the militant protests of Emmeline Pankhurst (Suffragettes) in Britain. Globally, feminist activism intersected with anti-imperialism and nationalism—exemplified by Qiu Jin (China), who linked women’s education and unbinding of feet to anti-Qing revolution, and Huda Sha\'arawi (Egypt), who connected women’s emancipation to anti-colonial resistance against British rule.'
           ],
           [
             ['working class', 'Industrial wage earners who owned no productive property and relied on selling their labor in factories, mines, docks, and transport.'],
@@ -218,6 +220,11 @@ export default {
             ['strike', 'Organized work stoppage by employees designed to pressure owners into granting wage or workplace concessions.'],
             ['standard of living', 'Measure of material well-being—including real wages, nutrition, housing quality, life expectancy, and leisure—debated across early and late industrialization.'],
             ['suffrage', 'The legal right to vote in political elections, gradually expanded beyond wealthy property owners through nineteenth-century reform movements.'],
+            ['women\'s suffrage', 'Organized movement to secure women’s legal right to vote and full political citizenship, growing out of industrial-era labor activism and reform campaigns.'],
+            ['Seneca Falls Convention (1848)', 'First U.S. women’s rights convention, organized in New York by Elizabeth Cady Stanton and Lucretia Mott, issuing the Declaration of Sentiments to demand legal equality and suffrage.'],
+            ['Emmeline Pankhurst (Suffragettes)', 'British activist who founded the Women’s Social and Political Union (1903), leading Suffragettes in militant demonstrations, hunger strikes, and civil disobedience for voting rights.'],
+            ['Qiu Jin (China)', 'Chinese feminist, poet, and revolutionary (1875–1907) who founded a women’s journal, opposed foot-binding, and advocated women’s education and anti-Qing liberation.'],
+            ['Huda Sha\'arawi (Egypt)', 'Egyptian feminist and nationalist leader (1879–1947) who organized women’s participation in the 1919 anti-British revolution and founded the Egyptian Feminist Union.'],
             ['wage labor', 'Economic relationship in which workers sell their labor power to an employer for hourly, daily, or piece-rate pay rather than owning their own tools or output.'],
             ['bourgeoisie', 'Social class of capitalist owners, financiers, and industrialists who controlled factories, banks, and commercial enterprises.'],
             ['proletariat', 'Industrial working class that lacked ownership of productive machinery and depended entirely on wage employment.'],

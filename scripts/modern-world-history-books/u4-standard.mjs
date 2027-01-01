@@ -179,7 +179,8 @@ export default {
             'Industrial growth created two prominent urban groups: a prosperous middle class of factory owners, merchants, and professionals, and a vast working class of wage laborers who packed into poorly built tenements.',
             'Early industrial cities suffered from severe coal smoke and water pollution, lack of sewage systems, and deadly outbreaks of cholera, while factories relied heavily on low-paid women and child labor working twelve- to sixteen-hour shifts around dangerous machines.',
             'To resist harsh conditions, workers organized labor unions and used the strike—refusing to work until demands were met—gradually winning laws that limited child labor, improved mine and factory safety, and raised the working-class standard of living.',
-            'Over the 19th century, reformers also campaigned to expand suffrage beyond wealthy property owners, giving working-class voters greater leverage in parliament.'
+            'Over the 19th century, reformers also campaigned to expand suffrage beyond wealthy property owners, giving working-class voters greater leverage in parliament.',
+            'Drawing on their growing presence in textile mills, garment workshops, and public life, women organized movements for women\'s suffrage and legal equality across Europe and the Americas. Beyond the West, women reformers in colonized and semi-colonial societies—including Egypt, India, and China—connected demands for education and women\'s rights to broader anti-colonial and nationalist movements.'
           ],
           [
             [
@@ -217,6 +218,10 @@ export default {
             [
               'suffrage',
               'The legal right to vote in political elections, which 19th-century reformers fought to extend beyond wealthy landowners to workers and women.'
+            ],
+            [
+              'women\'s suffrage',
+              'The organized movement to win women the legal right to vote and participate as equal citizens in politics, emerging alongside industrial labor activism and spreading globally.'
             ]
           ],
           ['hist-g10-u4-urbanization-chart'],
