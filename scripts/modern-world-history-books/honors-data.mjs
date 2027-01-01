@@ -2,6 +2,7 @@
 // Add Units 2–10 by importing more u*-honors.mjs modules and appending to units.
 import u1 from './u1-honors.mjs';
 import u2 from './u2-honors.mjs';
+import u3 from './u3-honors.mjs';
 
 export default {
   id: 'modern_world_history-honors',
@@ -10,5 +11,5 @@ export default {
   tagline: 'Grade 10 · 10 Units · Honors Track',
   edition: 'Retro Academy History · Grade 10 Honors',
   gradeBand: 'High School · Grade 10 · Honors',
-  units: [u1, u2]
+  units: [u1, u2, u3]
 };
