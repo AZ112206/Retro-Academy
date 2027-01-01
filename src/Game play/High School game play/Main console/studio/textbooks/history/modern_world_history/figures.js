@@ -1399,6 +1399,408 @@ function renderUnit3Timeline() {
   return frame('Horizontal timeline from 1780 Tupac Amaru II through Latin American independence and 1848 revolutions to 1861 to 1871 Italian and German unifications', body, '0 0 460 220');
 }
 
+// ---------------------------------------------------------------------------
+// 19. Unit 4 — Global Spread of Industrialization Map (~1750–1900)
+// ---------------------------------------------------------------------------
+function renderGlobalSpreadMap() {
+  const regions = [
+    // First Wave: Britain
+    { d: 'M212 62 L222 58 L224 72 L212 74 Z', fill: CRT.cyan, stroke: CRT.cyan, op: 0.36 },
+    // First Wave: Western Europe
+    { d: 'M224 64 L250 58 L256 84 L224 88 Z', fill: CRT.cyan, stroke: CRT.cyan, op: 0.28 },
+    // First Wave: United States (Northeast / Midwest)
+    { d: 'M82 74 L144 68 L148 96 L96 102 L78 88 Z', fill: CRT.cyan, stroke: CRT.cyan, op: 0.28 },
+    // State-Led Wave: Russian Empire
+    { d: 'M264 56 L388 52 L400 72 L262 78 Z', fill: CRT.amber, stroke: CRT.amber, op: 0.24 },
+    // State-Led Wave: Egypt
+    { d: 'M256 94 L274 94 L274 110 L256 110 Z', fill: CRT.amber, stroke: CRT.amber, op: 0.34 },
+    // State-Led Wave: Meiji Japan
+    { d: 'M412 80 L426 82 L424 102 L410 100 Z', fill: CRT.amber, stroke: CRT.amber, op: 0.36 },
+    // Deindustrialized / Raw-Material Exporters: India
+    { d: 'M308 104 L336 102 L342 132 L326 150 L312 126 Z', fill: CRT.red, stroke: CRT.red, op: 0.28 },
+    // Deindustrialized / Raw-Material Exporters: Latin America
+    { d: 'M132 138 L174 140 L168 202 L154 216 L136 176 Z', fill: CRT.red, stroke: CRT.red, op: 0.26 }
+  ];
+
+  const body = [
+    label(14, 18, 'GLOBAL SPREAD OF INDUSTRIALIZATION · WAVES & UNEVEN IMPACT', { fill: CRT.green, size: 8.6 }),
+    label(446, 18, '~1750–1900', { fill: CRT.muted, size: 6.4, anchor: 'end', weight: 'normal' }),
+    `<g transform="translate(4 6)">${worldLand(CRT.green, 0.06)}</g>`,
+    `<g transform="translate(4 6)">${regions.map((r) => `<path d="${r.d}" fill="${r.fill}" fill-opacity="${r.op}" stroke="${r.stroke}" stroke-width="1.2"/>`).join('')}</g>`,
+
+    // Diffusion arrows
+    arrow(222, 74, 148, 84, CRT.cyan, 1.5, true),
+    arrow(254, 74, 290, 68, CRT.amber, 1.5, true),
+    arrow(390, 74, 412, 88, CRT.amber, 1.5, true),
+
+    // Region labels
+    label(114, 90, 'U.S.', { fill: CRT.cyan, size: 6, anchor: 'middle' }),
+    label(238, 62, 'BRITAIN &', { fill: CRT.cyan, size: 5.2, anchor: 'middle' }),
+    label(238, 70, 'W. EUROPE', { fill: CRT.cyan, size: 5.2, anchor: 'middle' }),
+    label(332, 70, 'RUSSIA', { fill: CRT.amber, size: 6, anchor: 'middle' }),
+    label(268, 122, 'EGYPT', { fill: CRT.amber, size: 5.2, anchor: 'middle' }),
+    label(420, 118, 'MEIJI JAPAN', { fill: CRT.amber, size: 5.2, anchor: 'middle' }),
+    label(330, 130, 'INDIA', { fill: CRT.red, size: 5.6, anchor: 'middle' }),
+    label(330, 139, '(TEXTILES→COTTON)', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(158, 174, 'LATIN', { fill: CRT.red, size: 5.4, anchor: 'middle' }),
+    label(158, 182, 'AMERICA', { fill: CRT.red, size: 5.4, anchor: 'middle' }),
+    label(158, 191, '(RAW EXPORTS)', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+
+    // Legend bar
+    `<rect x="12" y="218" width="436" height="24" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    `<rect x="20" y="226" width="8" height="8" rx="1.5" fill="${CRT.cyan}" fill-opacity="0.35" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(32, 233, 'FIRST WAVE (BRITAIN, W. EUROPE, U.S.)', { fill: CRT.cyan, size: 4.8, weight: 'normal' }),
+    `<rect x="168" y="226" width="8" height="8" rx="1.5" fill="${CRT.amber}" fill-opacity="0.35" stroke="${CRT.amber}" stroke-width="1"/>`,
+    label(180, 233, 'STATE-LED (JAPAN, RUSSIA, EGYPT)', { fill: CRT.amber, size: 4.8, weight: 'normal' }),
+    `<rect x="310" y="226" width="8" height="8" rx="1.5" fill="${CRT.red}" fill-opacity="0.35" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(322, 233, 'RAW EXPORTS / DEINDUSTRIALIZED', { fill: CRT.red, size: 4.8, weight: 'normal' })
+  ].join('');
+
+  return frame('World map showing first-wave industrializers (Britain, Western Europe, U.S.), state-led industrializers (Meiji Japan, Russia, Egypt), and raw-material exporting or deindustrialized regions (India, Latin America)', body, '0 0 460 250');
+}
+
+// ---------------------------------------------------------------------------
+// 20. Unit 4 — Industrial Ideologies Comparison Matrix
+// ---------------------------------------------------------------------------
+function renderIdeologiesMatrix() {
+  const cols = [
+    { name: 'CAPITALISM (ADAM SMITH)', sub: '1776 · Wealth of Nations', color: CRT.cyan },
+    { name: 'UTOPIAN SOCIALISM (OWEN)', sub: '1800s · New Lanark Model', color: CRT.amber },
+    { name: 'COMMUNISM (MARX & ENGELS)', sub: '1848 · Communist Manifesto', color: CRT.red }
+  ];
+
+  const rows = [
+    [
+      'OWNERSHIP',
+      ['Private property &', 'capitalist firms'],
+      ['Cooperative / shared', 'community factories'],
+      ['Abolish private capital;', 'collective state/public']
+    ],
+    [
+      'ROLE OF GOVT',
+      ['Laissez-faire; protect', 'contracts & free trade'],
+      ['Model reforms, laws,', 'education & welfare'],
+      ['Workers seize state,', 'then state withers away']
+    ],
+    [
+      'LABOR & CLASS',
+      ['Wages set by supply,', 'demand & competition'],
+      ['Fair wages, 10-hr day,', 'ban child labor'],
+      ['Class struggle: workers', '(proletariat) vs. owners']
+    ],
+    [
+      'ULTIMATE GOAL',
+      ['Efficiency, profit &', '"invisible hand" growth'],
+      ['Harmonious, humane', 'industrial communities'],
+      ['Classless, stateless', 'egalitarian society']
+    ]
+  ];
+
+  const colHead = cols.map((c, i) => {
+    const x = 96 + i * 126;
+    return [
+      `<rect x="${x}" y="28" width="122" height="23" rx="3" fill="${c.color}" fill-opacity="0.14" stroke="${c.color}" stroke-width="1.1"/>`,
+      label(x + 61, 38.5, c.name, { fill: c.color, size: 5.1, anchor: 'middle' }),
+      label(x + 61, 47.5, c.sub, { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const bodyRows = rows.map((row, r) => {
+    const y = 57 + r * 35;
+    const cells = row.slice(1).map((lines, i) => {
+      const x = 96 + i * 126;
+      const color = cols[i].color;
+      return [
+        `<rect x="${x}" y="${y}" width="122" height="30" rx="2.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.9"/>`,
+        label(x + 6, y + 12, lines[0], { fill: color, size: 4.9 }),
+        label(x + 6, y + 22.5, lines[1], { fill: CRT.muted, size: 4.7, weight: 'normal' })
+      ].join('');
+    }).join('');
+    return [
+      `<rect x="12" y="${y}" width="80" height="30" rx="2.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.8"/>`,
+      label(52, y + 17.5, row[0], { fill: CRT.green, size: 4.9, anchor: 'middle' }),
+      cells
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'INDUSTRIAL IDEOLOGIES · CAPITALISM vs. SOCIALISM vs. COMMUNISM', { fill: CRT.green, size: 8.6 }),
+    colHead,
+    bodyRows,
+    `<rect x="12" y="200" width="458" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(22, 214, 'INDUSTRIAL INEQUALITY SPARKED COMPETING VISIONS OF OWNERSHIP, STATE POWER & WORKER JUSTICE.', { fill: CRT.muted, size: 4.9, weight: 'normal' })
+  ].join('');
+
+  return frame('Comparison matrix of Capitalism (Adam Smith), Utopian Socialism (Robert Owen), and Revolutionary Communism (Karl Marx and Friedrich Engels) across ownership, role of government, labor, and goal', body, '0 0 484 232');
+}
+
+// ---------------------------------------------------------------------------
+// 21. Unit 4 — Urbanization & Industrial Output Shift (~1750 → ~1900)
+// ---------------------------------------------------------------------------
+function renderUrbanizationChart() {
+  // Left panel: Britain / W. Europe Urban vs. Rural %
+  const years = [
+    { yr: '1750', urban: 15, rural: 85 },
+    { yr: '1800', urban: 25, rural: 75 },
+    { yr: '1851', urban: 50, rural: 50 },
+    { yr: '1900', urban: 77, rural: 23 }
+  ];
+
+  const baseY = 160;
+  const maxH = 104;
+
+  const urbanBars = years.map((d, i) => {
+    const gx = 32 + i * 48;
+    const uH = (d.urban / 100) * maxH;
+    const rH = (d.rural / 100) * maxH;
+    return [
+      `<rect x="${gx}" y="${(baseY - uH).toFixed(1)}" width="15" height="${uH.toFixed(1)}" rx="1.5" fill="${CRT.cyan}" fill-opacity="0.35" stroke="${CRT.cyan}" stroke-width="1.1"/>`,
+      label(gx + 7.5, baseY - uH - 3, `${d.urban}%`, { fill: CRT.cyan, size: 4.5, anchor: 'middle' }),
+      `<rect x="${gx + 17}" y="${(baseY - rH).toFixed(1)}" width="15" height="${rH.toFixed(1)}" rx="1.5" fill="${CRT.amber}" fill-opacity="0.22" stroke="${CRT.amber}" stroke-width="1"/>`,
+      label(gx + 24.5, baseY - rH - 3, `${d.rural}%`, { fill: CRT.amber, size: 4.5, anchor: 'middle' }),
+      label(gx + 16, baseY + 11, d.yr, { fill: CRT.green, size: 5.2, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  // Right panel: Industrial Output Growth Index (Britain / W. Europe, 1750 = 100)
+  const pts = [
+    { yr: '1750', x: 258, y: 152, val: '1.0x' },
+    { yr: '1800', x: 312, y: 136, val: '2.4x' },
+    { yr: '1850', x: 366, y: 102, val: '6.5x' },
+    { yr: '1900', x: 420, y: 60, val: '18x+' }
+  ];
+
+  const polyPts = pts.map((p) => `${p.x},${p.y}`).join(' ');
+  const areaPts = `${pts[0].x},160 ${polyPts} ${pts[pts.length - 1].x},160`;
+
+  const lineDots = pts.map((p) => [
+    `<line x1="${p.x}" y1="60" x2="${p.x}" y2="160" stroke="${CRT.greenDim}" stroke-width="0.6" stroke-dasharray="2 2"/>`,
+    `<circle cx="${p.x}" cy="${p.y}" r="3.4" fill="${CRT.green}" stroke="${CRT.bg}" stroke-width="1"/>`,
+    label(p.x, p.y - 6, p.val, { fill: CRT.green, size: 5, anchor: 'middle' }),
+    label(p.x, 171, p.yr, { fill: CRT.green, size: 5.2, anchor: 'middle' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'URBANIZATION & INDUSTRIAL OUTPUT GROWTH · ~1750 → ~1900', { fill: CRT.green, size: 8.6 }),
+    // Left Panel
+    `<rect x="14" y="28" width="214" height="154" rx="4" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="1.1"/>`,
+    label(121, 41, 'BRITAIN: URBAN vs. RURAL POP (%)', { fill: CRT.cyan, size: 5.6, anchor: 'middle' }),
+    `<line x1="26" y1="160" x2="218" y2="160" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    `<line x1="26" y1="${baseY - maxH * 0.5}" x2="218" y2="${baseY - maxH * 0.5}" stroke="${CRT.red}" stroke-width="0.8" stroke-dasharray="3 2"/>`,
+    label(216, baseY - maxH * 0.5 - 3, '50% URBAN (1851)', { fill: CRT.red, size: 4.1, anchor: 'end' }),
+    urbanBars,
+    `<rect x="28" y="174" width="7" height="5" fill="${CRT.cyan}" fill-opacity="0.4" stroke="${CRT.cyan}" stroke-width="0.8"/>`,
+    label(38, 178.5, 'URBAN', { fill: CRT.cyan, size: 4.5, weight: 'normal' }),
+    `<rect x="84" y="174" width="7" height="5" fill="${CRT.amber}" fill-opacity="0.3" stroke="${CRT.amber}" stroke-width="0.8"/>`,
+    label(94, 178.5, 'RURAL', { fill: CRT.amber, size: 4.5, weight: 'normal' }),
+
+    // Right Panel
+    `<rect x="236" y="28" width="210" height="154" rx="4" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1.1"/>`,
+    label(341, 41, 'W. EUROPE INDUSTRIAL OUTPUT INDEX', { fill: CRT.green, size: 5.5, anchor: 'middle' }),
+    `<line x1="248" y1="160" x2="434" y2="160" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    `<polygon points="${areaPts}" fill="${CRT.green}" fill-opacity="0.14"/>`,
+    `<polyline points="${polyPts}" fill="none" stroke="${CRT.green}" stroke-width="2"/>`,
+    lineDots,
+
+    // Footer
+    `<rect x="14" y="188" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 200, 'IN 1851 BRITAIN BECAME THE FIRST SOCIETY WITH >50% URBAN POPULATION AS FACTORIES DREW RURAL LABOR.', { fill: CRT.cyan, size: 4.7 }),
+    label(24, 210, 'COAL, RAILWAYS & STEAM MULTIPLIED WESTERN EUROPEAN INDUSTRIAL OUTPUT OVER 18-FOLD BY 1900.', { fill: CRT.muted, size: 4.7, weight: 'normal' })
+  ].join('');
+
+  return frame('Data chart showing Britain and Western Europe urban versus rural population shift and industrial output growth from 1750 to 1900', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 22. Unit 4 — First vs. Second Industrial Revolution Comparison Table
+// ---------------------------------------------------------------------------
+function renderWave1VsWave2() {
+  const cols = [
+    { name: 'FIRST INDUSTRIAL REV. (~1750–1830)', color: CRT.amber },
+    { name: 'SECOND INDUSTRIAL REV. (~1870–1914)', color: CRT.cyan }
+  ];
+
+  const rows = [
+    [
+      'ENERGY & POWER',
+      ['Coal & James Watt', 'steam engine; waterwheels'],
+      ['Electricity (dynamo),', 'petroleum / internal comb.']
+    ],
+    [
+      'KEY MATERIALS',
+      ['Wrought & cast iron,', 'raw cotton, timber'],
+      ['Bessemer steel, synthetic', 'chemicals, dyes & rubber']
+    ],
+    [
+      'CORE INDUSTRIES',
+      ['Mechanized textiles,', 'coal mining, ironworks'],
+      ['Heavy steel, autos,', 'electricals, pharmaceuticals']
+    ],
+    [
+      'TRANSPORT & COMM.',
+      ['Canals, steamships,', 'early steam locomotives'],
+      ['Transcontinental rail,', 'telegraph, phone, radio']
+    ],
+    [
+      'LEADERS & ORG.',
+      ['Britain ("Workshop of', 'World"); family-owned mills'],
+      ['Germany & U.S.; giant', 'corporations, R&D labs']
+    ]
+  ];
+
+  const colHead = cols.map((c, i) => {
+    const x = 104 + i * 184;
+    return [
+      `<rect x="${x}" y="30" width="178" height="19" rx="3" fill="${c.color}" fill-opacity="0.14" stroke="${c.color}" stroke-width="1.1"/>`,
+      label(x + 89, 42.5, c.name, { fill: c.color, size: 5.3, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const bodyRows = rows.map((row, r) => {
+    const y = 55 + r * 33;
+    const cells = row.slice(1).map((lines, i) => {
+      const x = 104 + i * 184;
+      const color = cols[i].color;
+      return [
+        `<rect x="${x}" y="${y}" width="178" height="29" rx="2.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.9"/>`,
+        label(x + 7, y + 11.5, lines[0], { fill: color, size: 5.1 }),
+        label(x + 7, y + 22, lines[1], { fill: CRT.muted, size: 4.8, weight: 'normal' })
+      ].join('');
+    }).join('');
+    return [
+      `<rect x="12" y="${y}" width="88" height="29" rx="2.5" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="0.8"/>`,
+      label(56, y + 17.5, row[0], { fill: CRT.green, size: 4.9, anchor: 'middle' }),
+      cells
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'FIRST vs. SECOND INDUSTRIAL REVOLUTION · TECH, POWER & SCALE', { fill: CRT.green, size: 8.6 }),
+    colHead,
+    bodyRows,
+    `<rect x="12" y="222" width="454" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(22, 236, 'WAVE 1 MECHANIZED TEXTILES WITH STEAM; WAVE 2 FUSED SCIENCE, STEEL, OIL & ELECTRICITY AT GLOBAL SCALE.', { fill: CRT.muted, size: 4.8, weight: 'normal' })
+  ].join('');
+
+  return frame('Comparison table of the First Industrial Revolution (~1750-1830) and Second Industrial Revolution (~1870-1914) across energy, materials, industries, transport, and leaders', body, '0 0 478 254');
+}
+
+// ---------------------------------------------------------------------------
+// 23. Unit 4 — Political Cartoon Analysis: Industrial Capital vs. Labor
+// ---------------------------------------------------------------------------
+function renderUnit4PoliticalCartoon() {
+  const body = [
+    label(14, 18, 'POLITICAL CARTOON ANALYSIS · INDUSTRIAL CAPITAL vs. LABOR', { fill: CRT.green, size: 8.6 }),
+    label(446, 18, '19TH-CENTURY SATIRE', { fill: CRT.muted, size: 6, anchor: 'end', weight: 'normal' }),
+
+    // Factory skyline background
+    `<rect x="172" y="108" width="98" height="58" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.1"/>`,
+    `<polygon points="172,108 188,96 204,108 220,96 236,108 252,96 270,108" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    // Smokestacks + smoke
+    `<rect x="184" y="68" width="9" height="32" fill="${CRT.panel}" stroke="${CRT.red}" stroke-width="1"/>`,
+    `<rect x="216" y="64" width="10" height="36" fill="${CRT.panel}" stroke="${CRT.red}" stroke-width="1"/>`,
+    `<path d="M188 66 Q182 54 196 46 Q208 42 214 34" fill="none" stroke="${CRT.red}" stroke-width="1.6" stroke-dasharray="3 2"/>`,
+    `<path d="M221 62 Q216 48 232 42 Q244 38 252 30" fill="none" stroke="${CRT.red}" stroke-width="1.6" stroke-dasharray="3 2"/>`,
+    label(221, 122, 'MILL #4', { fill: CRT.muted, size: 4.8, anchor: 'middle' }),
+
+    // Ground line
+    `<line x1="20" y1="166" x2="440" y2="166" stroke="${CRT.greenDim}" stroke-width="1.5"/>`,
+
+    // Left foreground: Giant gear & child/wage worker
+    `<circle cx="192" cy="144" r="14" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="1.4" stroke-dasharray="4 2"/>`,
+    `<circle cx="192" cy="144" r="5" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    `<circle cx="164" cy="134" r="6" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="1.3"/>`,
+    `<path d="M158 140 L170 140 L174 156 L156 156 Z" fill="${CRT.cyan}" fill-opacity="0.2" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    `<line x1="170" y1="143" x2="184" y2="144" stroke="${CRT.cyan}" stroke-width="1.6"/>`,
+    `<line x1="160" y1="156" x2="156" y2="166" stroke="${CRT.cyan}" stroke-width="1.6"/>`,
+    `<line x1="169" y1="156" x2="173" y2="166" stroke="${CRT.cyan}" stroke-width="1.6"/>`,
+
+    // Right foreground: Industrial Capital / Monopoly sitting on Profit Safe
+    `<rect x="242" y="132" width="46" height="34" rx="2" fill="${CRT.amber}" fill-opacity="0.18" stroke="${CRT.amber}" stroke-width="1.3"/>`,
+    label(265, 151, 'PROFITS', { fill: CRT.amber, size: 5.2, anchor: 'middle' }),
+    `<rect x="251" y="96" width="28" height="36" rx="4" fill="${CRT.amber}" fill-opacity="0.22" stroke="${CRT.amber}" stroke-width="1.4"/>`,
+    `<circle cx="265" cy="86" r="8" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="1.4"/>`,
+    // Top hat
+    `<line x1="253" y1="79" x2="277" y2="79" stroke="${CRT.amber}" stroke-width="1.6"/>`,
+    `<rect x="257" y="67" width="16" height="12" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="1.2"/>`,
+    label(265, 117, 'TRUST', { fill: CRT.amber, size: 5.2, anchor: 'middle' }),
+
+    // Callout 1: Smokestacks (Top Left)
+    `<rect x="16" y="34" width="136" height="34" rx="3" fill="${CRT.panel}" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(22, 46, 'COAL SMOKE & TENEMENTS', { fill: CRT.red, size: 5.2 }),
+    label(22, 56, 'SOOT POLLUTION, CHOLERA &', { fill: CRT.muted, size: 4.3, weight: 'normal' }),
+    label(22, 64, 'OVERCROWDED MILL TOWNS', { fill: CRT.muted, size: 4.3, weight: 'normal' }),
+    `<line x1="152" y1="52" x2="184" y2="68" stroke="${CRT.red}" stroke-width="1" stroke-dasharray="3 2"/>`,
+
+    // Callout 2: Child & Wage Labor (Bottom Left)
+    `<rect x="16" y="94" width="130" height="36" rx="3" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(22, 106, 'CHILD & WAGE LABOR', { fill: CRT.cyan, size: 5.2 }),
+    label(22, 116, '12–16 HR SHIFTS · LOW PAY', { fill: CRT.muted, size: 4.3, weight: 'normal' }),
+    label(22, 124, '1832 SADLER REPORT EXPOSÉ', { fill: CRT.cyan, size: 4.3 }),
+    `<line x1="146" y1="116" x2="160" y2="130" stroke="${CRT.cyan}" stroke-width="1" stroke-dasharray="3 2"/>`,
+
+    // Callout 3: Industrial Capital (Top Right)
+    `<rect x="300" y="34" width="144" height="34" rx="3" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="1"/>`,
+    label(306, 46, 'CAPITAL & MONOPOLY POWER', { fill: CRT.amber, size: 5.1 }),
+    label(306, 56, 'UNREGULATED LAISSEZ-FAIRE', { fill: CRT.muted, size: 4.3, weight: 'normal' }),
+    label(306, 64, 'CONCENTRATED WEALTH & TRUSTS', { fill: CRT.amber, size: 4.3 }),
+    `<line x1="300" y1="54" x2="274" y2="76" stroke="${CRT.amber}" stroke-width="1" stroke-dasharray="3 2"/>`,
+
+    // Callout 4: Reform & Unions (Bottom Right)
+    `<rect x="300" y="94" width="144" height="36" rx="3" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1"/>`,
+    label(306, 106, 'REFORM & RESISTANCE', { fill: CRT.green, size: 5.2 }),
+    label(306, 116, 'LABOR UNIONS, STRIKES,', { fill: CRT.muted, size: 4.3, weight: 'normal' }),
+    label(306, 124, 'FACTORY ACTS & SOCIALISM', { fill: CRT.green, size: 4.3 }),
+    `<line x1="300" y1="116" x2="280" y2="122" stroke="${CRT.green}" stroke-width="1" stroke-dasharray="3 2"/>`,
+
+    // Footer
+    `<rect x="14" y="180" width="432" height="30" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 192, 'SATIRE MESSAGE: INDUSTRIAL WEALTH WAS BUILT ON EXHAUSTING FACTORY & CHILD LABOR UNDER SOOTY SKIES.', { fill: CRT.green, size: 4.7 }),
+    label(24, 202, 'PUBLIC OUTCRY OVER CONDITIONS DROVE THE 1833 FACTORY ACT, LABOR UNIONS & SOCIALIST MOVEMENTS.', { fill: CRT.muted, size: 4.7, weight: 'normal' })
+  ].join('');
+
+  return frame('Retro-OS SVG political cartoon analysis showing factory smokestacks, child and wage labor, and industrial capital or monopoly power', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 24. Unit 4 — Horizontal Timeline (1769 → 1900)
+// ---------------------------------------------------------------------------
+function renderUnit4Timeline() {
+  const events = [
+    { x: 46, date: '1769', title: "WATT'S", sub: 'STEAM ENGINE', color: CRT.amber, up: true },
+    { x: 138, date: '1832', title: 'SADLER REPORT /', sub: 'FACTORY ACTS', color: CRT.red, up: false },
+    { x: 230, date: '1848', title: 'COMMUNIST', sub: 'MANIFESTO', color: CRT.cyan, up: true },
+    { x: 322, date: '1868', title: 'MEIJI', sub: 'RESTORATION', color: CRT.green, up: false },
+    { x: 414, date: '1900', title: 'SECOND IND.', sub: 'REVOLUTION', color: CRT.amber, up: true }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.7, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 5, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 4.3, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'INDUSTRIAL REVOLUTION & GLOBAL TRANSFORMATION · 1769 → 1900', { fill: CRT.green, size: 8.6 }),
+    `<line x1="20" y1="104" x2="436" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="446,104 435,99 435,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, 'FROM BRITAIN’S STEAM ENGINE (1769) TO LABOR REFORMS (1832–33) & MARX’S CRITIQUE (1848).', { fill: CRT.muted, size: 4.7, weight: 'normal' }),
+    label(24, 204, 'BY 1868–1900, STATE-LED MODERNIZATION IN JAPAN & SECOND-WAVE STEEL/ELECTRICITY RESHAPED THE GLOBE.', { fill: CRT.muted, size: 4.6, weight: 'normal' })
+  ].join('');
+
+  return frame("Horizontal timeline from 1769 Watt's Steam Engine through 1832 Sadler Report and Factory Acts, 1848 Communist Manifesto, and 1868 Meiji Restoration to 1900 Second Industrial Revolution", body, '0 0 460 220');
+}
+
 export const FIGURES = {
   'hist-g10-u1-world-1750-map': {
     id: 'hist-g10-u1-world-1750-map',
@@ -1507,6 +1909,42 @@ export const FIGURES = {
     title: 'Latin American Independence & European Nationalism Timeline (1780–1871)',
     caption: 'Horizontal timeline from Túpac Amaru II (1780) and Napoleon’s invasion of Spain (1808) through 1810, 1822, 1824, 1848, and the 1861–1871 unifications.',
     render: renderUnit3Timeline
+  },
+  'hist-g10-u4-global-spread-map': {
+    id: 'hist-g10-u4-global-spread-map',
+    title: 'Global Spread of Industrialization (~1750–1900)',
+    caption: 'World map contrasting first-wave industrializers (Britain, Western Europe, U.S.), state-led waves (Meiji Japan, Russia, Egypt), and raw-material exporting or deindustrialized regions (India, Latin America).',
+    render: renderGlobalSpreadMap
+  },
+  'hist-g10-u4-ideologies-matrix': {
+    id: 'hist-g10-u4-ideologies-matrix',
+    title: 'Industrial Ideologies: Capitalism vs. Utopian Socialism vs. Communism',
+    caption: 'Comparison matrix of Adam Smith, Robert Owen, and Karl Marx & Friedrich Engels across ownership, role of government, labor, and ultimate goal.',
+    render: renderIdeologiesMatrix
+  },
+  'hist-g10-u4-urbanization-chart': {
+    id: 'hist-g10-u4-urbanization-chart',
+    title: 'Urbanization & Industrial Output Growth (~1750–1900)',
+    caption: 'Data chart showing Britain’s urban vs. rural population shift past 50% in 1851 and Western Europe’s 18-fold industrial output growth by 1900.',
+    render: renderUrbanizationChart
+  },
+  'hist-g10-u4-wave1-vs-wave2': {
+    id: 'hist-g10-u4-wave1-vs-wave2',
+    title: 'First vs. Second Industrial Revolution',
+    caption: 'Comparison table contrasting the First Industrial Revolution (coal, steam, textiles, iron; ~1750–1830) and Second Industrial Revolution (steel/Bessemer, electricity, oil, chemicals, telegraph; ~1870–1914).',
+    render: renderWave1VsWave2
+  },
+  'hist-g10-u4-political-cartoon': {
+    id: 'hist-g10-u4-political-cartoon',
+    title: 'Political Cartoon Analysis: Industrial Capital vs. Labor',
+    caption: 'Retro-OS CRT political cartoon critiquing 19th-century factory smokestacks, child and wage labor, and industrial capital or monopoly power.',
+    render: renderUnit4PoliticalCartoon
+  },
+  'hist-g10-u4-timeline': {
+    id: 'hist-g10-u4-timeline',
+    title: 'Industrial Revolution & Global Transformation Timeline (1769–1900)',
+    caption: "Horizontal timeline from 1769 Watt's Steam Engine through the 1832 Sadler Report / Factory Acts, 1848 Communist Manifesto, and 1868 Meiji Restoration to the 1900 Second Industrial Revolution.",
+    render: renderUnit4Timeline
   }
 };
 
