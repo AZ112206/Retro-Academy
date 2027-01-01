@@ -11,12 +11,17 @@ import {
   FIGURES as worldHistoryFigures,
   renderFigure as renderWorldHistoryFigure
 } from './world_history/figures.js';
+import {
+  FIGURES as modernWorldHistoryFigures,
+  renderFigure as renderModernWorldHistoryFigure
+} from './modern_world_history/figures.js';
 
 export const HISTORY_TRACKS = ['standard', 'honors', 'advanced'];
 
 // Subject -> figure library. Other history subjects stay empty until authored.
 const HISTORY_FIGURES = {
-  world_history: { figures: worldHistoryFigures, render: renderWorldHistoryFigure }
+  world_history: { figures: worldHistoryFigures, render: renderWorldHistoryFigure },
+  modern_world_history: { figures: modernWorldHistoryFigures, render: renderModernWorldHistoryFigure }
 };
 
 export const HISTORY_TRACK_LABELS = {

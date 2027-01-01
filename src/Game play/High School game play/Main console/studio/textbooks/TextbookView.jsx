@@ -580,25 +580,35 @@ export default function TextbookView({
               <div style={{ ...styles.sourcesPanel, ...(highlightActive ? styles.matchPanel : {}) }}>
                 <div style={styles.sourcesHeadRow}>
                   <span style={styles.sourcesHead}>PRIMARY SOURCES · COMPARING VIEWPOINTS</span>
-                  <span style={styles.sourcesHint}>READ THE EXCERPT · ANSWER THE QUESTION</span>
+                  <span style={styles.sourcesHint}>
+                    {primarySources.some((source) => source?.question)
+                      ? 'READ THE EXCERPT · ANSWER THE QUESTION'
+                      : 'COMPARING VIEWPOINTS · INLINE SOURCE HOOKS'}
+                  </span>
                 </div>
-                {primarySources.map((source, index) => (
-                  <div key={`${source.title}-${index}`} style={styles.sourceCard}>
-                    <div style={styles.sourceTitle}>{`SOURCE ${index + 1} · ${String(source.title || '').toUpperCase()}`}</div>
-                    <div style={styles.sourceMeta}>{`${source.author || 'Unknown'} · ${source.date || ''}`}</div>
-                    <div style={styles.sourceExcerpt}>{source.excerpt}</div>
-                    {source.hipp ? (
-                      <div style={styles.sourceHipp}>
-                        <div style={styles.sourceHippHead}>HIPP SOURCING</div>
-                        <div style={styles.sourceHippLine}><b>H</b> · {source.hipp.historicalSituation}</div>
-                        <div style={styles.sourceHippLine}><b>I</b> · {source.hipp.intendedAudience}</div>
-                        <div style={styles.sourceHippLine}><b>P</b> · {source.hipp.purpose}</div>
-                        <div style={styles.sourceHippLine}><b>P</b> · {source.hipp.pointOfView}</div>
-                      </div>
-                    ) : null}
-                    <div style={styles.sourceQuestion}>{`? ${source.question}`}</div>
-                  </div>
-                ))}
+                {primarySources.map((source, index) => {
+                  const metaText = source.type
+                    ? source.type
+                    : [source.author || 'Unknown', source.date].filter(Boolean).join(' · ');
+                  const bodyText = source.hook || source.excerpt || '';
+                  return (
+                    <div key={`${source.title}-${index}`} style={styles.sourceCard}>
+                      <div style={styles.sourceTitle}>{`SOURCE ${index + 1} · ${String(source.title || '').toUpperCase()}`}</div>
+                      {metaText ? <div style={styles.sourceMeta}>{metaText}</div> : null}
+                      {bodyText ? <div style={styles.sourceExcerpt}>{bodyText}</div> : null}
+                      {source.hipp ? (
+                        <div style={styles.sourceHipp}>
+                          <div style={styles.sourceHippHead}>HIPP SOURCING</div>
+                          <div style={styles.sourceHippLine}><b>H</b> · {source.hipp.historicalSituation}</div>
+                          <div style={styles.sourceHippLine}><b>I</b> · {source.hipp.intendedAudience}</div>
+                          <div style={styles.sourceHippLine}><b>P</b> · {source.hipp.purpose}</div>
+                          <div style={styles.sourceHippLine}><b>P</b> · {source.hipp.pointOfView}</div>
+                        </div>
+                      ) : null}
+                      {source.question ? <div style={styles.sourceQuestion}>{`? ${source.question}`}</div> : null}
+                    </div>
+                  );
+                })}
               </div>
             ) : null}
 
