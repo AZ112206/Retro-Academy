@@ -1053,7 +1053,8 @@
                 "Industrial growth created two prominent urban groups: a prosperous middle class of factory owners, merchants, and professionals, and a vast working class of wage laborers who packed into poorly built tenements.",
                 "Early industrial cities suffered from severe coal smoke and water pollution, lack of sewage systems, and deadly outbreaks of cholera, while factories relied heavily on low-paid women and child labor working twelve- to sixteen-hour shifts around dangerous machines.",
                 "To resist harsh conditions, workers organized labor unions and used the strike—refusing to work until demands were met—gradually winning laws that limited child labor, improved mine and factory safety, and raised the working-class standard of living.",
-                "Over the 19th century, reformers also campaigned to expand suffrage beyond wealthy property owners, giving working-class voters greater leverage in parliament."
+                "Over the 19th century, reformers also campaigned to expand suffrage beyond wealthy property owners, giving working-class voters greater leverage in parliament.",
+                "Drawing on their growing presence in textile mills, garment workshops, and public life, women organized movements for women's suffrage and legal equality across Europe and the Americas. Beyond the West, women reformers in colonized and semi-colonial societies—including Egypt, India, and China—connected demands for education and women's rights to broader anti-colonial and nationalist movements."
               ],
               "vocab": [
                 {
@@ -1091,6 +1092,10 @@
                 {
                   "term": "suffrage",
                   "definition": "The legal right to vote in political elections, which 19th-century reformers fought to extend beyond wealthy landowners to workers and women."
+                },
+                {
+                  "term": "women's suffrage",
+                  "definition": "The organized movement to win women the legal right to vote and participate as equal citizens in politics, emerging alongside industrial labor activism and spreading globally."
                 }
               ],
               "figureIds": [
@@ -1166,6 +1171,2608 @@
                   "title": "Karl Marx & Friedrich Engels, The Communist Manifesto (1848)",
                   "type": "Political Manifesto · Comparing Viewpoints",
                   "hook": "Marx and Engels declare that industrial capitalism splits society into two hostile camps and urge workers of the world to unite and overthrow private property. How does their view of industrial progress clash with Smith’s?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "unitNumber": 5,
+      "title": "Unit 5: Imperialism, Resistance & Global Migration",
+      "summary": "How industrial powers expanded empires across Africa, South and Southeast Asia, East Asia, and Oceania in the 19th and early 20th centuries—triggering armed and political resistance from Ethiopia to Qing China and Meiji Japan—and how global labor migration created lasting diasporas and nativist backlash (~1800 – 1920s).",
+      "chapters": [
+        {
+          "id": "ch-9",
+          "chapterNumber": 9,
+          "title": "Scramble for Africa & African Resistance",
+          "pageRange": "132–147",
+          "essentialQuestion": "What drove European nations to partition Africa in the late 1800s, and how did African societies resist colonial rule?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain how industrial demand for raw materials and new markets fueled European imperialism in Africa.",
+              "Describe how Social Darwinism was used by European writers and politicians to justify overseas conquest.",
+              "Explain the purpose and consequences of the Berlin Conference (1884–85) during the Scramble for Africa.",
+              "Summarize how King Leopold II (Congo) exploited central Africa for rubber and ivory.",
+              "Contrast Ethiopia’s victory under Menelik II at the Battle of Adwa (1896) with European victories in the Zulu Wars.",
+              "Explain how competition over gold, diamonds, and territory led to the Boer War in southern Africa."
+            ],
+            "checkUnderstanding": [
+              "Why were European powers able to conquer most of Africa in the late 19th century when earlier European presence had been limited mainly to coastal trading posts?",
+              "How did the decisions made at the Berlin Conference ignore existing African political boundaries, languages, and ethnic groups?",
+              "Why did Ethiopia succeed in preserving its independence in 1896 while most other African states fell under European colonial rule?"
+            ],
+            "discussion": [
+              "How did European justifications for empire—such as \"civilizing\" rhetoric—contradict the actual practices of colonial rule in places like the Congo Free State?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-9-1",
+              "sectionNumber": "9.1",
+              "title": "Motives & the Scramble for Africa",
+              "pages": "132–139",
+              "keyFacts": [
+                "In the late 1800s, industrializing European nations pursued new imperialism to secure raw materials—such as rubber, copper, palm oil, and cotton—along with captive markets for factory goods and strategic naval ports.",
+                "Advocates of empire promoted Social Darwinism, misapplying ideas of natural selection to human societies to claim that European nations had a right—or duty—to rule colonized peoples.",
+                "During the Scramble for Africa (1880s–1914), European diplomats met at the Berlin Conference (1884–85)—with no African leaders invited—to set rules for claiming African territory, drawing borders that cut across existing kingdoms and communities.",
+                "In central Africa, King Leopold II (Congo) turned the Congo Free State into a personal colony, forcing Congolese villagers to harvest rubber and ivory under brutal quotas that caused millions of deaths."
+              ],
+              "vocab": [
+                {
+                  "term": "imperialism",
+                  "definition": "A policy in which a stronger nation extends political, economic, or military control over weaker territories or peoples."
+                },
+                {
+                  "term": "raw materials",
+                  "definition": "Unprocessed natural resources—such as rubber, cotton, palm oil, copper, and minerals—extracted from colonies to supply industrial factories."
+                },
+                {
+                  "term": "Social Darwinism",
+                  "definition": "A 19th-century pseudoscientific belief that applied \"survival of the fittest\" to human societies and nations to justify racial hierarchy and imperial conquest."
+                },
+                {
+                  "term": "Berlin Conference (1884–85)",
+                  "definition": "A meeting of European powers in Berlin that established rules for partitioning Africa into European colonies without any African representation."
+                },
+                {
+                  "term": "Scramble for Africa",
+                  "definition": "The rapid invasion, partition, and colonization of nearly the entire African continent by European powers between roughly 1880 and 1914."
+                },
+                {
+                  "term": "King Leopold II (Congo)",
+                  "definition": "The Belgian monarch who claimed the Congo Free State as his private territory and oversaw forced-labor rubber extraction marked by extreme violence."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u5-africa-scramble-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Rudyard Kipling, \"The White Man’s Burden\" (1899)",
+                  "type": "Poem · Comparing Viewpoints",
+                  "hook": "Kipling portrays imperial rule as a noble, thankless duty carried out by Western powers to govern colonized peoples. What moral arguments does the poem use to defend empire?"
+                },
+                {
+                  "title": "E. D. Morel & the Casement Report on the Congo Free State (1903–1904)",
+                  "type": "Investigative Report · Comparing Viewpoints",
+                  "hook": "Investigators document forced rubber collection, hostage-taking, and mutilation inflicted on Congolese villagers under Leopold’s administration. How does this evidence directly contradict Kipling’s view of empire?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-9-2",
+              "sectionNumber": "9.2",
+              "title": "African Resistance & Ethiopia's Victory",
+              "pages": "140–147",
+              "keyFacts": [
+                "African societies resisted European encroachment through diplomacy, religious movements, and armed defense, even when outgunned by European Maxim machine guns and steamships.",
+                "In southern Africa, Zulu armies won a major early victory at Isandlwana during the Zulu Wars (1879) before British forces overwhelmed the Zulu Kingdom with superior firepower.",
+                "Also in southern Africa, Britain fought Dutch-descended Afrikaner republics in the Boer War (1899–1902) over gold, diamonds, and regional control, resulting in British victory and the later creation of the Union of South Africa.",
+                "In East Africa, Emperor Menelik II modernized his army with European-style rifles and artillery and united Ethiopian forces to defeat an invading Italian army at the Battle of Adwa (1896), preserving Ethiopia as an independent nation."
+              ],
+              "vocab": [
+                {
+                  "term": "Battle of Adwa (1896)",
+                  "definition": "A decisive battle in which Ethiopian forces defeated an invading Italian army, securing Ethiopia’s sovereignty against European colonization."
+                },
+                {
+                  "term": "Menelik II",
+                  "definition": "The emperor of Ethiopia (r. 1889–1913) who modernized Ethiopia’s military and led the victory over Italy at the Battle of Adwa."
+                },
+                {
+                  "term": "Ethiopia",
+                  "definition": "An East African empire that successfully defended its independence during the Scramble for Africa through diplomacy and military victory."
+                },
+                {
+                  "term": "Zulu Wars",
+                  "definition": "The 1879 conflict in southern Africa between the Zulu Kingdom and the British Empire, ending in British annexation of Zululand."
+                },
+                {
+                  "term": "Boer War",
+                  "definition": "A war (1899–1902) between Great Britain and Dutch-descended Boer (Afrikaner) republics over territory, gold, and diamond mines in southern Africa."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u5-political-cartoon"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Emperor Menelik II, Letter to European Powers (1891)",
+                  "type": "Diplomatic Letter · Comparing Viewpoints",
+                  "hook": "Menelik II declares Ethiopia’s historic borders and warns European monarchs that he will defend his Christian kingdom against any partition. How does he assert Ethiopia’s equal status among nations?"
+                },
+                {
+                  "title": "European Colonial Press Account of the Battle of Adwa (1896)",
+                  "type": "Newspaper Dispatch · Comparing Viewpoints",
+                  "hook": "European reporters express shock that an African army defeated a modern European force and attempt to explain away the loss. What assumptions about African states appear in their reaction?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-10",
+          "chapterNumber": 10,
+          "title": "South & Southeast Asia Under Imperial Rule",
+          "pageRange": "148–163",
+          "essentialQuestion": "How did British, Dutch, and French empires reshape economies and governance in South and Southeast Asia—and how did local leaders and populations respond?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain how the British East India Company expanded its political and military control across India before 1857.",
+              "Describe the causes and immediate outcomes of the Sepoy Rebellion (1857) and the shift to the British Raj.",
+              "Explain how colonial emphasis on cash crops reshaped agriculture and food security in South and Southeast Asia.",
+              "Describe the founding goals of the Indian National Congress in the late 19th century.",
+              "Compare colonial rule in the Dutch East Indies and French Indochina with the American takeover of the Philippines.",
+              "Explain how Siam (Thailand) preserved its independence while neighboring kingdoms were colonized, and why rubber & tin attracted imperial rivals."
+            ],
+            "checkUnderstanding": [
+              "How did British rule in India change after the Sepoy Rebellion of 1857 ended the authority of the British East India Company?",
+              "Why did colonial governments in South and Southeast Asia encourage plantation agriculture and export crops over local food production?",
+              "What diplomatic and modernizing strategies enabled Siam (Thailand) to remain independent between British Burma and French Indochina?"
+            ],
+            "discussion": [
+              "Why did early nationalist movements—such as the Indian National Congress and Emilio Aguinaldo’s movement in the Philippines—emerge out of different experiences of colonial rule?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-10-1",
+              "sectionNumber": "10.1",
+              "title": "British Raj & the Sepoy Rebellion",
+              "pages": "148–155",
+              "keyFacts": [
+                "From the 1750s to the 1850s, the British East India Company used private armies, alliances with local princes, and tax collection rights to dominate most of the Indian subcontinent.",
+                "In 1857, Indian soldiers (sepoys) sparked the Sepoy Rebellion (1857) over greased rifle cartridges, pay, and British interference in local customs and landholdings; Britain crushed the uprising and dissolved Company rule.",
+                "In 1858, the British government established the British Raj—direct Crown rule led by a viceroy—while expanding railways, telegraphs, and plantations that shifted Indian farmland toward cash crops such as cotton, indigo, tea, and opium.",
+                "Educated Indians formed the Indian National Congress in 1885 to press for greater Indian representation in government and eventually self-rule."
+              ],
+              "vocab": [
+                {
+                  "term": "British East India Company",
+                  "definition": "A British joint-stock trading company that gained political and military control over much of India before 1858."
+                },
+                {
+                  "term": "Sepoy Rebellion (1857)",
+                  "definition": "A widespread 1857 uprising by Indian soldiers and civilians against British East India Company rule, resulting in direct British Crown rule."
+                },
+                {
+                  "term": "British Raj",
+                  "definition": "The period of direct British Crown governance over India from 1858 until independence in 1947."
+                },
+                {
+                  "term": "cash crops",
+                  "definition": "Agricultural crops—such as cotton, tea, indigo, and rubber—grown primarily for export and profit rather than local food consumption."
+                },
+                {
+                  "term": "Indian National Congress",
+                  "definition": "A political organization founded in 1885 by Indian reformers that became the leading movement for Indian self-rule."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u5-asia-pacific-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "1857 Sepoy Rebellion Proclamation (Azamgarh Proclamation)",
+                  "type": "Rebel Manifesto · Comparing Viewpoints",
+                  "hook": "Rebel leaders call on Hindu and Muslim merchants, landowners, and soldiers to unite against British rule, citing lost livelihoods and disrespect for local traditions. What grievances unite the rebels?"
+                },
+                {
+                  "title": "British Parliamentary Report on Crown Rule in India (1858)",
+                  "type": "Government Report · Comparing Viewpoints",
+                  "hook": "British officials argue that ending East India Company rule and placing India under the Crown will bring order, legal fairness, and modern infrastructure. How does Parliament justify continuing British control?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-10-2",
+              "sectionNumber": "10.2",
+              "title": "Southeast Asia & Siam's Independence",
+              "pages": "156–163",
+              "keyFacts": [
+                "European powers sought Southeast Asia for spices, coffee, sugar, and industrial resources such as rubber & tin: the Dutch expanded plantation rule across the Dutch East Indies (modern Indonesia), while France conquered Vietnam, Laos, and Cambodia to form French Indochina.",
+                "After the Spanish-American War of 1898, the United States annexed the Philippines from Spain and fought a brutal war against Filipino nationalists led by Emilio Aguinaldo who sought full independence.",
+                "Between British-ruled Burma and French Indochina, King Mongkut and King Chulalongkorn of Siam (Thailand) modernized schools, laws, and railways while negotiating treaties that kept Siam independent as a neutral buffer state."
+              ],
+              "vocab": [
+                {
+                  "term": "Dutch East Indies",
+                  "definition": "The Dutch colonial empire in Southeast Asia (modern-day Indonesia), valued for spices, coffee, sugar, rubber, and oil."
+                },
+                {
+                  "term": "French Indochina",
+                  "definition": "A federation of French colonies in mainland Southeast Asia comprising Vietnam, Laos, and Cambodia."
+                },
+                {
+                  "term": "Siam (Thailand)",
+                  "definition": "The Southeast Asian kingdom that maintained its independence through domestic modernization and skilled diplomacy between Britain and France."
+                },
+                {
+                  "term": "Philippines",
+                  "definition": "An archipelago colonized by Spain and annexed by the United States in 1898 after the Spanish-American War, sparking a Filipino war for independence."
+                },
+                {
+                  "term": "rubber & tin",
+                  "definition": "Key industrial raw materials extracted from Southeast Asian plantations and mines to supply Western automobile, electrical, and canning industries."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Emilio Aguinaldo, Appeal for Philippine Independence (1899)",
+                  "type": "Political Appeal · Comparing Viewpoints",
+                  "hook": "Filipino leader Emilio Aguinaldo argues that Filipinos have already defeated Spanish rule and deserve self-government under the same principles of liberty the United States claims to uphold. Why does he reject U.S. annexation?"
+                },
+                {
+                  "title": "U.S. Senate Annexation Debate Excerpt (1899)",
+                  "type": "Legislative Speech · Comparing Viewpoints",
+                  "hook": "Supporters of annexation argue that the Philippines are not ready for self-rule and that U.S. control will protect Pacific trade routes and bring stability. How do senators defend keeping the islands?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-11",
+          "chapterNumber": 11,
+          "title": "East Asia, Meiji Japan & Oceania Resistance",
+          "pageRange": "164–179",
+          "essentialQuestion": "Why did Qing China suffer economic imperialism while Meiji Japan became an industrial empire—and how did Indigenous peoples in Oceania resist settler colonization?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain how the Opium Wars and the Treaty of Nanjing opened Qing China to foreign economic influence.",
+              "Define unequal treaties and extraterritoriality, and explain how they limited Chinese sovereignty.",
+              "Compare the causes and goals of the Taiping Rebellion and the Boxer Rebellion in Qing China.",
+              "Describe how Commodore Matthew Perry’s arrival prompted the Meiji Restoration (1868) in Japan.",
+              "Explain how rapid modernization led to Japanese imperialism in East Asia by the early 1900s.",
+              "Summarize how settler colonization in Australia & New Zealand affected Indigenous peoples, including Māori resistance."
+            ],
+            "checkUnderstanding": [
+              "Why did the British sell opium in China, and how did losing the Opium Wars weaken the Qing dynasty?",
+              "What political, economic, and military reforms enabled Meiji Japan to avoid the fate of Qing China?",
+              "How did Indigenous resistance in New Zealand (such as Māori treaty debates and wars) differ from colonial conflicts in Asia?"
+            ],
+            "discussion": [
+              "Why did Japan respond to Western pressure by building its own industrial empire, whereas Qing China struggled with internal rebellions and foreign spheres of influence?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-11-1",
+              "sectionNumber": "11.1",
+              "title": "Qing China, Opium Wars & Rebellions",
+              "pages": "164–171",
+              "keyFacts": [
+                "To reverse a silver trade deficit caused by British demand for Chinese tea and silk, British merchants smuggled Indian opium into China; when Qing officials banned the drug, Britain launched the Opium Wars (1839–1842, 1856–1860).",
+                "China’s defeat in the first war forced the Qing government to sign the Treaty of Nanjing (1842), the first of many unequal treaties that ceded Hong Kong, opened treaty ports, capped Chinese tariffs, and granted foreigners extraterritoriality.",
+                "Economic hardship and anger at Qing weakness fueled massive internal upheavals, including the Taiping Rebellion (1850–1864)—a devastating civil war that killed tens of millions—and the anti-foreign Boxer Rebellion (1899–1901), crushed by an eight-nation foreign coalition."
+              ],
+              "vocab": [
+                {
+                  "term": "Opium Wars",
+                  "definition": "Two mid-19th-century conflicts (1839–1842 and 1856–1860) between Britain and Qing China over the illegal British opium trade and foreign trade access."
+                },
+                {
+                  "term": "Treaty of Nanjing",
+                  "definition": "The 1842 peace treaty ending the First Opium War, forcing China to cede Hong Kong, open five treaty ports, and pay a large indemnity."
+                },
+                {
+                  "term": "unequal treaties",
+                  "definition": "Agreements imposed on East Asian states by Western powers (and later Japan) that granted one-sided trade, legal, and territorial privileges."
+                },
+                {
+                  "term": "extraterritoriality",
+                  "definition": "A legal privilege allowing foreign citizens in a host country to be tried in their own nation’s courts rather than under local laws."
+                },
+                {
+                  "term": "Taiping Rebellion",
+                  "definition": "A massive civil war in southern China (1850–1864) led by Hong Xiuquan against the Qing dynasty, resulting in at least 20 million deaths."
+                },
+                {
+                  "term": "Boxer Rebellion",
+                  "definition": "An anti-foreign, anti-imperialist uprising in northern China (1899–1901) suppressed by an international coalition of eight foreign powers."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Lin Zexu, Letter to Queen Victoria (1839)",
+                  "type": "Diplomatic Letter · Comparing Viewpoints",
+                  "hook": "Qing commissioner Lin Zexu appeals to Queen Victoria’s moral sense, asking why Britain profits from selling a poisonous drug in China that is banned inside Britain itself. What ethical argument does Lin make?"
+                },
+                {
+                  "title": "Treaty of Nanjing Commercial Terms (1842)",
+                  "type": "International Treaty · Comparing Viewpoints",
+                  "hook": "The treaty requires China to open coastal ports to British merchants, pay silver reparations, and accept fixed low tariffs. How do these terms prioritize British commercial interests over Qing authority?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-11-2",
+              "sectionNumber": "11.2",
+              "title": "Meiji Japan & Oceania Resistance",
+              "pages": "172–179",
+              "keyFacts": [
+                "In 1853, U.S. naval commander Commodore Matthew Perry sailed steam-powered warships into Edo Bay, pressuring Japan to end centuries of restricted trade and sign unequal treaties.",
+                "Reformers overthrew the Tokugawa shogunate in the Meiji Restoration (1868), centralizing power under the emperor and rapidly building railroads, factories, public schools, and a modern conscript army.",
+                "Once industrialized, Japan pursued Japanese imperialism to secure coal, iron, and regional dominance—defeating China (1894–1895) and Russia (1904–1905) and annexing Taiwan and Korea.",
+                "Meanwhile, in Oceania, British settler colonies expanded across Australia & New Zealand, displacing Aboriginal Australians and clashing with the Indigenous Māori, who negotiated the Treaty of Waitangi (1840) and fought the New Zealand Wars to defend their land."
+              ],
+              "vocab": [
+                {
+                  "term": "Commodore Matthew Perry",
+                  "definition": "The U.S. naval officer whose 1853 expedition forced Japan to open its ports to Western trade and diplomacy."
+                },
+                {
+                  "term": "Meiji Restoration (1868)",
+                  "definition": "The 1868 political revolution in Japan that ended shogunate rule, restored imperial authority, and launched rapid state-led industrialization."
+                },
+                {
+                  "term": "Japanese imperialism",
+                  "definition": "Japan’s late-19th- and early-20th-century expansion into Taiwan, Korea, and Manchuria to secure raw materials and strategic power."
+                },
+                {
+                  "term": "Australia & New Zealand",
+                  "definition": "British settler colonies in Oceania whose expansion displaced Indigenous Aboriginal Australians and Māori communities."
+                },
+                {
+                  "term": "Māori",
+                  "definition": "The Indigenous Polynesian people of New Zealand, who resisted British land seizures through diplomacy, the Treaty of Waitangi debates, and armed conflict."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The Meiji Charter Oath (1868)",
+                  "type": "Imperial Proclamation · Comparing Viewpoints",
+                  "hook": "Japan’s new government pledges to end outdated customs, seek knowledge throughout the world, and strengthen imperial rule. How does the oath frame modernization as a path to national strength?"
+                },
+                {
+                  "title": "Māori Perspective on the Treaty of Waitangi (1840s)",
+                  "type": "Oral & Written Testimony · Comparing Viewpoints",
+                  "hook": "Māori chiefs emphasize that the Māori-language text promised them ongoing authority over their lands and villages, contrasting with British claims of total sovereignty. How do differing translations fuel resistance?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-12",
+          "chapterNumber": 12,
+          "title": "Global Migration & Diasporas (~1750 – 1900)",
+          "pageRange": "180–195",
+          "essentialQuestion": "What pushed and pulled millions of people to migrate across oceans during the imperial era, and how did migration reshape labor, culture, and immigration laws?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Distinguish between push factors and pull factors in 19th-century global migration.",
+              "Explain how steamships and railways increased long-distance migration and created a global diaspora.",
+              "Describe how imperial plantations relied on indentured labor after the abolition of the transatlantic slave trade.",
+              "Explain how urbanization and industrial factory growth drew both domestic and international migrants to major cities.",
+              "Describe how ethnic enclaves such as Chinatown helped migrants preserve culture and mutual aid networks.",
+              "Compare how nativism shaped discriminatory laws like the Chinese Exclusion Act (1882) and the White Australia Policy."
+            ],
+            "checkUnderstanding": [
+              "Why did demand for indentured laborers from India and China surge across Caribbean, Pacific, and African plantations in the 1800s?",
+              "How did migrants and women within migrant communities build economic and social support systems in unfamiliar cities?",
+              "Why did governments in the United States and Australia pass race-based exclusion laws despite relying on Asian migrant labor?"
+            ],
+            "discussion": [
+              "How did 19th-century migration connect empires and economies across continents while also sparking new legal barriers against specific groups?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-12-1",
+              "sectionNumber": "12.1",
+              "title": "Push/Pull Factors & Labor Migrations",
+              "pages": "180–187",
+              "keyFacts": [
+                "Between 1750 and 1900, tens of millions undertook long-distance migration—driven by push factors such as famine, war, poverty, and population growth, and pull factors such as factory wages, farmland, and gold rushes—accelerated by cheaper steamships and railways.",
+                "After Britain and other empires abolished enslaved African labor, colonial plantations turned to indentured labor, recruiting over a million Indian, Chinese, and Pacific Islander workers on multi-year contracts across the Caribbean, Southeast Asia, Fiji, and East Africa.",
+                "Many migrants settled permanently overseas, forming global diaspora communities while others fueled rapid urbanization in industrial ports and cities."
+              ],
+              "vocab": [
+                {
+                  "term": "migration",
+                  "definition": "The movement of people from one region or country to another to live or work, temporarily or permanently."
+                },
+                {
+                  "term": "push factors",
+                  "definition": "Negative conditions—such as famine, war, poverty, or political persecution—that drive people to leave their homeland."
+                },
+                {
+                  "term": "pull factors",
+                  "definition": "Positive opportunities—such as jobs, higher wages, available land, or safety—that attract migrants to a new destination."
+                },
+                {
+                  "term": "diaspora",
+                  "definition": "The scattering or settlement of people with shared cultural origins across multiple regions outside their ancestral homeland."
+                },
+                {
+                  "term": "indentured labor",
+                  "definition": "A system in which workers signed multi-year contracts for transportation, food, and low wages, often under harsh plantation conditions."
+                },
+                {
+                  "term": "urbanization",
+                  "definition": "The rapid growth of cities as rural residents and international migrants moved to industrial and port centers for work."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u5-migration-flows-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "British Colonial Indentured Labor Contract (19th Century)",
+                  "type": "Legal Contract · Comparing Viewpoints",
+                  "hook": "A standard plantation contract specifies five years of fieldwork, fixed rations, and penalties for leaving the estate. What rights do workers give up under these terms?"
+                },
+                {
+                  "title": "Immigrant Letter Home to Family (Late 19th Century)",
+                  "type": "Personal Letter · Comparing Viewpoints",
+                  "hook": "A migrant worker describes grueling hours, unfamiliar food, and homesickness alongside sending money home to support relatives. How does the letter reveal both the costs and hopes of migration?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-12-2",
+              "sectionNumber": "12.2",
+              "title": "Ethnic Enclaves, Women & Nativist Backlash",
+              "pages": "188–195",
+              "keyFacts": [
+                "In destination cities, migrants formed supportive ethnic enclaves—such as Chinatown neighborhoods in San Francisco, Lima, and Melbourne—where shared languages, temples, mutual-aid societies, and family businesses helped newcomers survive, while migrant women often worked in textiles, domestic service, or family shops and sustained community life.",
+                "Economic competition and racial prejudice fueled nativism among native-born workers and politicians, who accused Asian and other non-European migrants of driving down wages.",
+                "Governments responded with sweeping legal restrictions, notably the U.S. Chinese Exclusion Act (1882)—which barred Chinese laborers from immigrating—and Australia’s White Australia Policy (1901), which used dictation tests to block non-European immigration."
+              ],
+              "vocab": [
+                {
+                  "term": "ethnic enclaves",
+                  "definition": "Neighborhoods where migrants from the same country or culture cluster together, preserving language, businesses, and mutual-aid networks."
+                },
+                {
+                  "term": "Chinatown",
+                  "definition": "A prominent type of ethnic enclave established by Chinese immigrants in cities across North America, Southeast Asia, and Oceania."
+                },
+                {
+                  "term": "nativism",
+                  "definition": "A political attitude favoring native-born inhabitants over immigrants, often accompanied by hostility toward minority cultures."
+                },
+                {
+                  "term": "Chinese Exclusion Act (1882)",
+                  "definition": "A U.S. federal law that banned Chinese laborers from entering the country and barred Chinese immigrants from becoming naturalized citizens."
+                },
+                {
+                  "term": "White Australia Policy",
+                  "definition": "A set of early-20th-century Australian laws designed to restrict non-European immigration and maintain a predominantly white population."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Chinese Merchant & Immigrant Petition Against Exclusion (1880s)",
+                  "type": "Public Petition · Comparing Viewpoints",
+                  "hook": "Chinese merchants and community leaders protest that Chinese workers built western railroads and paid taxes, arguing that exclusion violates fairness and treaty promises. What contributions do they highlight?"
+                },
+                {
+                  "title": "1880s Nativist Political Cartoon Caption",
+                  "type": "Editorial Cartoon · Comparing Viewpoints",
+                  "hook": "A nativist cartoon portrays Chinese immigrants as a threat to white laborers’ wages and demands closed borders. How does the cartoon use fear and stereotypes to build support for exclusion laws?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "unitNumber": 6,
+      "title": "Unit 6: World War I & the Interwar Era",
+      "summary": "How competing alliances, imperialism, and nationalism turned a Balkan assassination into a global industrial war (1914–1918), how the Russian Revolution and the Treaty of Versailles reshaped Europe and the Middle East, and how the Great Depression fueled totalitarian regimes and appeasement on the road to World War II (1914 – 1939).",
+      "chapters": [
+        {
+          "id": "ch-13",
+          "chapterNumber": 13,
+          "title": "World War I: Causes, Trench Warfare & Global Fronts (1914–1918)",
+          "pageRange": "196–211",
+          "essentialQuestion": "Why did a regional crisis in the Balkans escalate into a global industrial war, and how did total war transform both the battlefield and the home front?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain how the four M.A.I.N. causes—militarism, alliances, imperialism, and nationalism—created tension in Europe before 1914.",
+              "Identify the member nations of the Triple Entente and the Triple Alliance on the eve of World War I.",
+              "Describe why the Balkans were called a \"powder keg\" and how the assassination of Archduke Franz Ferdinand triggered a wider war.",
+              "Explain how machine guns, poison gas, tanks, and U-boats turned the Western Front into a deadly stalemate of trench warfare and no man's land.",
+              "Contrast fighting on the Western Front with the more mobile campaigns of the Eastern Front and global theaters.",
+              "Define total war and explain how governments used propaganda and rationing to mobilize entire societies."
+            ],
+            "checkUnderstanding": [
+              "Why did a localized conflict between Austria-Hungary and Serbia rapidly draw Germany, Russia, France, and Great Britain into war in August 1914?",
+              "How did industrial technology change the nature of combat between 1914 and 1918, and why did offensive assaults produce such massive casualties?",
+              "In what ways did World War I blur the line between soldiers at the front and civilians on the home front?"
+            ],
+            "discussion": [
+              "Which of the M.A.I.N. causes—militarism, alliances, imperialism, or nationalism—do you think made a general European war most likely by 1914, and why?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-13-1",
+              "sectionNumber": "13.1",
+              "title": "M.A.I.N. Causes & the Outbreak of War",
+              "pages": "196–203",
+              "keyFacts": [
+                "By 1914, four long-term forces—militarism, alliances, imperialism, and nationalism (M.A.I.N.)—had turned Europe into an armed camp, as industrial powers built massive armies and navies and competed for overseas colonies.",
+                "Two rival blocs divided the continent: the Triple Entente (Britain, France, and Russia) and the Triple Alliance (Germany, Austria-Hungary, and Italy, though Italy later switched sides), meaning a dispute between two states could pull in every major power.",
+                "Nationalist rivalries made the Balkans (\"powder keg\") especially volatile, as Serbia sought to unite Slavic peoples while Austria-Hungary tried to hold onto its multiethnic empire.",
+                "Although European powers dismissed the Ottoman Empire as the \"Sick Man of Europe,\" Ottoman leaders were active reformers—launching the nineteenth-century Tanzimat reforms and the 1908 Young Turks movement to modernize the military, law, and constitution in response to European pressure.",
+                "On June 28, 1914, Serbian nationalist Gavrilo Princip assassinated Austro-Hungarian heir Archduke Franz Ferdinand in Sarajevo; Austria-Hungary's ultimatum to Serbia set off a chain reaction of mobilizations and declarations of war across Europe."
+              ],
+              "vocab": [
+                {
+                  "term": "militarism",
+                  "definition": "The glorification of armed strength and the rapid buildup of standing armies, navies, and weapons stockpiles in preparation for war."
+                },
+                {
+                  "term": "alliances",
+                  "definition": "Formal mutual-defense agreements between nations that obligated allies to enter a conflict if a partner was attacked."
+                },
+                {
+                  "term": "imperialism",
+                  "definition": "Competition among European powers to conquer and control overseas colonies for raw materials, markets, and strategic prestige."
+                },
+                {
+                  "term": "nationalism",
+                  "definition": "Intense pride in and loyalty to one's nation or ethnic group, fueling both great-power rivalry and independence movements."
+                },
+                {
+                  "term": "Triple Entente",
+                  "definition": "The pre-World War I diplomatic and military alignment of Great Britain, France, and Russia, which formed the core of the Allied Powers."
+                },
+                {
+                  "term": "Triple Alliance",
+                  "definition": "The pre-World War I mutual-defense pact among Germany, Austria-Hungary, and Italy (later joined by the Ottoman Empire and Bulgaria as the Central Powers, while Italy joined the Allies in 1915)."
+                },
+                {
+                  "term": "Archduke Franz Ferdinand",
+                  "definition": "The heir to the Austro-Hungarian throne whose assassination in Sarajevo on June 28, 1914 triggered the July Crisis and World War I."
+                },
+                {
+                  "term": "Balkans (\"powder keg\")",
+                  "definition": "Southeastern Europe, where competing ethnic nationalisms and crumbling Ottoman power made the region prone to sparking a wider European war."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u6-ww1-fronts-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Austro-Hungarian Ultimatum to Serbia & German Alliance Pledge (July 1914)",
+                  "type": "Diplomatic Dispatch · Comparing Viewpoints",
+                  "hook": "Vienna demands sweeping concessions from Serbia after Sarajevo while Berlin pledges full support to Austria-Hungary. How do these documents frame honor, security, and alliance obligations?"
+                },
+                {
+                  "title": "European Socialist Anti-War Manifesto Against Mobilization (1914)",
+                  "type": "Political Manifesto · Comparing Viewpoints",
+                  "hook": "Anti-war socialists urge European workers not to slaughter one another for dynastic and imperial rivalries. How does their critique challenge the official arguments for mobilization?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-13-2",
+              "sectionNumber": "13.2",
+              "title": "Trench Warfare, Total War & Global Fronts",
+              "pages": "204–211",
+              "keyFacts": [
+                "After Germany's rapid advance stalled in France, armies on the Western Front dug hundreds of miles of fortified trenches separated by a cratered, barbed-wire zone called no man's land.",
+                "Industrial weapons—including rapid-fire machine guns, poison gas, heavy artillery, and later armored tanks—inflicted staggering casualties at battles like the Somme and Verdun, while the Eastern Front remained more mobile as German and Austro-Hungarian forces clashed with Russia.",
+                "World War I was a truly global conflict: German U-boats attacked Allied shipping across the Atlantic, colonial troops from Africa, India, Canada, and Australia fought across Europe, and major campaigns unfolded in the Middle East, East Asia, and Africa.",
+                "Governments waged total war by converting factories to munitions, enforcing civilian rationing of food and fuel, recruiting women into war industries, and using propaganda posters and censorship to sustain public morale."
+              ],
+              "vocab": [
+                {
+                  "term": "trench warfare",
+                  "definition": "A form of combat in which opposing armies fight from fortified, dug-in ditches, producing prolonged stalemates and high casualties."
+                },
+                {
+                  "term": "Western Front",
+                  "definition": "The main European theater of trench warfare stretching across Belgium and northeastern France from the North Sea to the Swiss border."
+                },
+                {
+                  "term": "Eastern Front",
+                  "definition": "The more fluid World War I battleground stretching across Central and Eastern Europe, where Germany and Austria-Hungary fought Russia."
+                },
+                {
+                  "term": "no man's land",
+                  "definition": "The barren, shell-cratered strip of ground between opposing trenches, exposed to sniper, artillery, and machine-gun fire."
+                },
+                {
+                  "term": "total war",
+                  "definition": "A conflict in which nations devote all economic, industrial, and civilian resources—not just armies—to achieving victory."
+                },
+                {
+                  "term": "propaganda",
+                  "definition": "One-sided information, posters, and media campaigns used by governments to shape public opinion, boost enlistment, and demonize enemies."
+                },
+                {
+                  "term": "machine guns",
+                  "definition": "Rapid-firing automatic weapons that mowed down advancing infantry and made open-field charges deadly during World War I."
+                },
+                {
+                  "term": "poison gas",
+                  "definition": "Toxic chemical weapons—such as chlorine and mustard gas—first deployed on a large scale in World War I to clear enemy trenches."
+                },
+                {
+                  "term": "tanks",
+                  "definition": "Armored, tracked combat vehicles introduced by Britain in 1916 to cross trenches and barbed wire and break the Western Front stalemate."
+                },
+                {
+                  "term": "U-boats",
+                  "definition": "German submarines used to blockade Great Britain and sink Allied merchant and passenger ships, helping draw the United States into the war in 1917."
+                },
+                {
+                  "term": "rationing",
+                  "definition": "Government limits on the amount of food, fuel, and consumer goods civilians could buy so supplies could be reserved for soldiers."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u6-casualties-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Wilfred Owen, \"Dulce et Decorum Est\" & Trench Soldier Letter (1917)",
+                  "type": "War Poetry & Letter · Comparing Viewpoints",
+                  "hook": "Frontline writing describes the terror of a poison gas attack and the exhaustion of life in the mud. How does this firsthand account portray the reality of industrial combat?"
+                },
+                {
+                  "title": "British Wartime Recruitment & Propaganda Poster (1915)",
+                  "type": "Propaganda Poster · Comparing Viewpoints",
+                  "hook": "Government posters appeal to duty, patriotism, and family pride to urge young men to enlist. What contrast emerges between official recruitment imagery and soldiers' frontline testimony?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-14",
+          "chapterNumber": 14,
+          "title": "The Russian Revolution & Postwar Settlement (1917–1924)",
+          "pageRange": "212–227",
+          "essentialQuestion": "How did World War I topple centuries-old empires and trigger the Russian Revolution, and why did the Treaty of Versailles leave Europe and the Middle East unstable?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain the military, economic, and political pressures that caused the Russian Revolution (1917) and ended the rule of Tsar Nicholas II.",
+              "Describe how Vladimir Lenin and the Bolsheviks gained support and withdrew Russia from World War I through the Treaty of Brest-Litovsk.",
+              "Summarize the transformation of the former Russian Empire into the Soviet Union (USSR).",
+              "Contrast Woodrow Wilson's Fourteen Points and the idea of self-determination with the harsher terms of the Treaty of Versailles.",
+              "Explain the purpose of the League of Nations and why it struggled to enforce international peace after 1919.",
+              "Describe how the war guilt clause and reparations angered Germany following the armistice (1918)."
+            ],
+            "checkUnderstanding": [
+              "Why did the Russian Provisional Government lose support in 1917 while the Bolsheviks gained backing from soldiers, workers, and peasants?",
+              "How did the goals of Britain and France at the Paris Peace Conference differ from Woodrow Wilson's vision in the Fourteen Points?",
+              "Why did redrawing borders in Eastern Europe and creating mandates in the Middle East leave lasting grievances after 1919?"
+            ],
+            "discussion": [
+              "Was the Treaty of Versailles a realistic attempt to secure lasting peace, or did its terms make future conflict in Europe more likely? Support your view with evidence from the settlement."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-14-1",
+              "sectionNumber": "14.1",
+              "title": "The Russian Revolution & Birth of the Soviet Union",
+              "pages": "212–219",
+              "keyFacts": [
+                "Catastrophic battlefield losses, food shortages, and inflation shattered public faith in Tsar Nicholas II, leading to protests and mutinies in March 1917 that forced the tsar to abdicate and brought a moderate Provisional Government to power.",
+                "When the Provisional Government kept Russia in World War I, Vladimir Lenin and the Bolsheviks rallied workers, soldiers, and peasants with the slogan \"Peace, Land, and Bread\" and seized power in November 1917.",
+                "In March 1918, the Bolshevik government signed the Treaty of Brest-Litovsk with Germany, giving up vast western territory in exchange for exiting the war.",
+                "After winning a brutal civil war between the Red Army and anti-Bolshevik White forces (1918–1921), the Communists established the Soviet Union (USSR) in 1922 as the world's first communist state.",
+                "Globally, Russia was not alone in overthrowing an old order: alongside China’s 1911 revolution, the Mexican Revolution (1910–1920) toppled longtime dictator Porfirio Díaz and reshaped Latin America through grassroots demands for land reform, workers’ rights, and a new democratic constitution."
+              ],
+              "vocab": [
+                {
+                  "term": "Russian Revolution (1917)",
+                  "definition": "The two-stage 1917 upheaval that overthrew Tsar Nicholas II in March and brought the Bolsheviks to power in November."
+                },
+                {
+                  "term": "Tsar Nicholas II",
+                  "definition": "The last emperor of Russia, whose autocratic rule collapsed in 1917 under the strain of World War I defeats and domestic unrest."
+                },
+                {
+                  "term": "Bolsheviks",
+                  "definition": "The radical Marxist faction led by Vladimir Lenin that overthrew the Provisional Government and established communist rule in Russia."
+                },
+                {
+                  "term": "Vladimir Lenin",
+                  "definition": "Revolutionary leader and founder of the Bolshevik Party who guided the 1917 takeover and became the first leader of Soviet Russia."
+                },
+                {
+                  "term": "Treaty of Brest-Litovsk",
+                  "definition": "The 1918 peace treaty between Bolshevik Russia and Germany that ended Russia's participation in World War I at the cost of huge territorial losses."
+                },
+                {
+                  "term": "Soviet Union (USSR)",
+                  "definition": "The Union of Soviet Socialist Republics, the communist federal state formed in 1922 from the former Russian Empire."
+                },
+                {
+                  "term": "Mexican Revolution (1910–1920)",
+                  "definition": "The decade-long armed struggle that overthrew dictator Porfirio Díaz, brought peasant and labor demands to the forefront, and produced Mexico's reformist 1917 Constitution."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Vladimir Lenin, \"April Theses\" / \"Peace, Land, and Bread\" (1917)",
+                  "type": "Revolutionary Program · Comparing Viewpoints",
+                  "hook": "Lenin demands an immediate end to the war, transfer of land to peasants, and all power to workers' and soldiers' soviets. Why did this message appeal to war-weary Russians?"
+                },
+                {
+                  "title": "Russian Provisional Government Declaration on Continuing the War (1917)",
+                  "type": "Government Statement · Comparing Viewpoints",
+                  "hook": "Provisional leaders pledge to honor Russia's treaties with the Allies and defend the new republic before holding elections. Why did this commitment alienate soldiers and urban workers?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-14-2",
+              "sectionNumber": "14.2",
+              "title": "The Treaty of Versailles & Redrawn Borders",
+              "pages": "220–227",
+              "keyFacts": [
+                "Following U.S. entry in 1917 and the collapse of the Central Powers, fighting ended with the armistice (1918) on November 11, leaving four empires—German, Austro-Hungarian, Russian, and Ottoman—shattered.",
+                "U.S. President Woodrow Wilson proposed his Fourteen Points—calling for free trade, reduced armaments, national self-determination, and a League of Nations—but Britain and France demanded security guarantees and compensation for wartime destruction.",
+                "The 1919 Treaty of Versailles forced Germany to accept the war guilt clause, pay massive reparations, give up territory and colonies, and sharply restrict its military.",
+                "Postwar treaties redrew the map of Europe into new nation-states such as Poland, Czechoslovakia, and Yugoslavia, while dividing former Ottoman Arab lands into British and French mandates—leaving ethnic minorities and colonized peoples frustrated by broken promises."
+              ],
+              "vocab": [
+                {
+                  "term": "armistice (1918)",
+                  "definition": "The November 11, 1918 ceasefire agreement that ended fighting on the Western Front and marked the defeat of Germany."
+                },
+                {
+                  "term": "Woodrow Wilson",
+                  "definition": "The U.S. president during World War I who championed the Fourteen Points and the creation of the League of Nations."
+                },
+                {
+                  "term": "Fourteen Points",
+                  "definition": "Woodrow Wilson's 1918 peace plan advocating open diplomacy, freedom of the seas, self-determination, and an international peacekeeping body."
+                },
+                {
+                  "term": "League of Nations",
+                  "definition": "The international organization created after World War I to resolve disputes peacefully, weakened by the absence of the United States and lack of enforcement power."
+                },
+                {
+                  "term": "Treaty of Versailles",
+                  "definition": "The 1919 peace treaty between the Allied Powers and Germany that imposed harsh territorial, military, and financial penalties on Germany."
+                },
+                {
+                  "term": "reparations",
+                  "definition": "War-damage payments demanded from defeated nations, especially Germany, to compensate the Allied Powers for wartime losses."
+                },
+                {
+                  "term": "war guilt clause",
+                  "definition": "Article 231 of the Treaty of Versailles, which forced Germany to accept sole responsibility for causing World War I."
+                },
+                {
+                  "term": "self-determination",
+                  "definition": "The principle that peoples and nationalities should have the right to choose their own government and form independent states."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u6-europe-1914-vs-1920"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Woodrow Wilson, \"Fourteen Points\" Address to Congress (January 1918)",
+                  "type": "Presidential Speech · Comparing Viewpoints",
+                  "hook": "Wilson calls for a \"just and lasting peace\" based on open diplomacy, self-determination, and a general association of nations. How does his vision aim to prevent another world war?"
+                },
+                {
+                  "title": "German Delegation Protest Against the Treaty of Versailles (May 1919)",
+                  "type": "Diplomatic Protest · Comparing Viewpoints",
+                  "hook": "German delegates argue that the treaty's war guilt clause and reparations violate Wilson's promised principles and will ruin Germany's new republic. What consequences do they warn will follow?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-15",
+          "chapterNumber": 15,
+          "title": "The Great Depression & Rise of Totalitarianism (1929–1939)",
+          "pageRange": "228–243",
+          "essentialQuestion": "How did the global economic collapse of the 1930s undermine democracies and enable fascist, communist, and militarist regimes to rise?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain how the 1929 stock market crash triggered the Great Depression (1929) and why high tariffs worsened the global downturn.",
+              "Describe how severe inflation and mass unemployment undermined public confidence in democratic governments during the interwar years.",
+              "Summarize how Franklin D. Roosevelt used the New Deal to stabilize the U.S. economy and protect democratic institutions.",
+              "Define totalitarianism and explain how dictatorships controlled media, education, and political opposition.",
+              "Compare the rise of fascism under Benito Mussolini in Italy and Adolf Hitler's Nazi Party in Germany with Joseph Stalin's Five-Year Plans in the Soviet Union.",
+              "Explain why Britain and France pursued appeasement at the Munich Agreement (1938) and how it failed to stop aggression."
+            ],
+            "checkUnderstanding": [
+              "Why did an economic crisis that began in the United States in 1929 spread so rapidly to Europe, Latin America, and colonial economies?",
+              "What similarities and differences existed between fascist regimes in Italy and Germany and communist rule under Stalin in the USSR?",
+              "Why did leaders like Neville Chamberlain believe the Munich Agreement would preserve peace, and why did critics warn against appeasement?"
+            ],
+            "discussion": [
+              "Why did the economic crisis of the 1930s lead some nations toward democratic reform like the New Deal while pushing others toward fascism, communism, or military dictatorship?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-15-1",
+              "sectionNumber": "15.1",
+              "title": "The Great Depression & Global Economic Crisis",
+              "pages": "228–235",
+              "keyFacts": [
+                "After the U.S. stock market crash of October 1929, bank failures, falling farm prices, and halted foreign loans triggered the Great Depression (1929)—the deepest global economic downturn of the modern era.",
+                "Nations raised protective tariffs to shield domestic industries, which caused world trade to collapse by more than half and spread mass unemployment across Europe, Latin America, and colonial raw-material exporters.",
+                "Memories of extreme postwar inflation in places like Weimar Germany, combined with tens of millions out of work, eroded trust in parliamentary democracies and made voters receptive to radical promises.",
+                "In the United States, President Franklin D. Roosevelt launched the New Deal—using public works jobs, banking reforms, and Social Security to relieve hardship while preserving democracy."
+              ],
+              "vocab": [
+                {
+                  "term": "Great Depression (1929)",
+                  "definition": "The severe worldwide economic collapse of the 1930s marked by bank failures, plummeting industrial output, and mass unemployment."
+                },
+                {
+                  "term": "stock market crash",
+                  "definition": "The sudden collapse of U.S. share prices in October 1929 that shattered investor confidence and helped trigger the Great Depression."
+                },
+                {
+                  "term": "unemployment",
+                  "definition": "The condition of being without paid work; during the 1930s, joblessness reached 25 percent or more in several major industrial economies."
+                },
+                {
+                  "term": "inflation",
+                  "definition": "A rapid, sustained rise in prices that erodes the purchasing power of money, devastating savers and wage earners in interwar Europe."
+                },
+                {
+                  "term": "New Deal",
+                  "definition": "President Franklin D. Roosevelt's series of federal relief, recovery, and reform programs designed to combat the Great Depression in the United States."
+                },
+                {
+                  "term": "tariffs",
+                  "definition": "Taxes on imported goods; high 1930s tariffs deepened the Great Depression by choking off international trade."
+                },
+                {
+                  "term": "Franklin D. Roosevelt",
+                  "definition": "The U.S. president (1933–1945) who led the New Deal response to the Great Depression and rallied democratic nations against Axis aggression."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Franklin D. Roosevelt, First Inaugural Address (March 1933)",
+                  "type": "Presidential Speech · Comparing Viewpoints",
+                  "hook": "Roosevelt tells Americans that \"the only thing we have to fear is fear itself\" and promises decisive federal action to put people back to work. How does he defend democratic action during crisis?"
+                },
+                {
+                  "title": "League of Nations World Economic Survey on Depression Unemployment (1932–1933)",
+                  "type": "Economic Report · Comparing Viewpoints",
+                  "hook": "International economists document falling industrial output, shrinking trade, and rising joblessness across Europe, the Americas, and Asia. How does this global data show the limits of national solutions alone?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-15-2",
+              "sectionNumber": "15.2",
+              "title": "Totalitarianism, Fascism & the Road to WWII",
+              "pages": "236–243",
+              "keyFacts": [
+                "During the 1920s and 1930s, totalitarianism—total state control over politics, media, education, and daily life—took root in several major powers through secret police, censorship, and mass propaganda.",
+                "In Italy, Benito Mussolini founded fascism, glorifying the state and military expansion; in Germany, Adolf Hitler and the Nazi Party exploited Depression misery and anti-Semitism to dismantle democracy, persecute Jews, and rearm.",
+                "In the Soviet Union, Joseph Stalin consolidated a communist dictatorship and launched rapid industrialization through Five-Year Plans and forced agricultural collectivization, silencing rivals in the Great Purge.",
+                "Meanwhile, Japan's military seized Manchuria and invaded China, Italy conquered Ethiopia, and Britain and France pursued appeasement—culminating in the 1938 Munich Agreement, which ceded Czech territory to Hitler without halting his drive toward World War II."
+              ],
+              "vocab": [
+                {
+                  "term": "totalitarianism",
+                  "definition": "A political system in which a single-party dictatorship exercises total control over government, media, economy, and citizens' private lives."
+                },
+                {
+                  "term": "fascism",
+                  "definition": "An authoritarian, ultranationalist political movement that rejects democracy, suppresses opposition, and glorifies the state and military conquest."
+                },
+                {
+                  "term": "Benito Mussolini",
+                  "definition": "The Italian dictator (\"Il Duce\") who founded the Fascist Party and ruled Italy from 1922 until 1943."
+                },
+                {
+                  "term": "Adolf Hitler",
+                  "definition": "The dictator of Nazi Germany (1933–1945) whose aggressive expansionism and racist ideology ignited World War II in Europe and the Holocaust."
+                },
+                {
+                  "term": "Nazi Party",
+                  "definition": "The National Socialist German Workers' Party led by Adolf Hitler, which established a fascist, anti-Semitic totalitarian regime in Germany."
+                },
+                {
+                  "term": "Joseph Stalin",
+                  "definition": "The totalitarian dictator of the Soviet Union (late 1920s–1953) who enforced rapid industrialization, collectivization, and political purges."
+                },
+                {
+                  "term": "Five-Year Plans",
+                  "definition": "Joseph Stalin's state-directed economic plans that set ambitious quotas to rapidly industrialize the USSR and collectivize farming."
+                },
+                {
+                  "term": "appeasement",
+                  "definition": "The 1930s diplomatic policy of granting territorial concessions to aggressive dictatorships in hopes of avoiding a major war."
+                },
+                {
+                  "term": "Munich Agreement",
+                  "definition": "The September 1938 pact in which Britain and France allowed Nazi Germany to annex the Sudetenland from Czechoslovakia in exchange for Hitler's promise of peace."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u6-totalitarian-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Neville Chamberlain, \"Peace for Our Time\" Speech (September 1938)",
+                  "type": "Prime Minister's Speech · Comparing Viewpoints",
+                  "hook": "Returning from Munich, Chamberlain declares that the agreement with Hitler secures \"peace with honour\" and spares Europe from another catastrophic war. What assumptions underlie his defense of appeasement?"
+                },
+                {
+                  "title": "Winston Churchill, House of Commons Speech Against the Munich Agreement (October 1938)",
+                  "type": "Parliamentary Speech · Comparing Viewpoints",
+                  "hook": "Churchill warns that Britain and France have suffered a \"total and unmitigated defeat\" and that conceding Czechoslovakia will only embolden further Nazi aggression. Why does he reject Chamberlain's optimism?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-7",
+      "unitNumber": 7,
+      "title": "Unit 7: World War II & the Holocaust",
+      "summary": "How Axis expansion across Europe, North Africa, and the Pacific met Allied turning points at Stalingrad, Midway, and Normandy; how total war mobilized home fronts and ushered in the atomic age; how Nazi ideology escalated into the Holocaust alongside wartime atrocities in Asia; and how postwar conferences, war crimes trials, and the United Nations shaped a new human rights order and the emerging Cold War (1939 – 1945).",
+      "chapters": [
+        {
+          "id": "ch-16",
+          "chapterNumber": 16,
+          "title": "World War II: Theaters of War & Global Mobilization (1939–1945)",
+          "pageRange": "244–259",
+          "essentialQuestion": "How did World War II become a truly global total war across Europe, North Africa, Asia, and the Pacific, and what turning points shifted momentum to the Allies?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Identify the major nations of the Axis Powers and the Allied Powers during World War II.",
+              "Explain how Germany's Blitzkrieg tactics led to rapid early conquests in Europe and how Britain resisted invasion during the Battle of Britain.",
+              "Describe why Operation Barbarossa and the Battle of Stalingrad marked a decisive turning point on the Eastern Front, and explain the significance of D-Day (Normandy) in Western Europe.",
+              "Explain how the attack on Pearl Harbor brought the United States into the war and how the Battle of Midway and island-hopping shifted momentum in the Pacific.",
+              "Define total war and explain how rationing, war bonds, propaganda, and figures like Rosie the Riveter mobilized the home front.",
+              "Explain why the U.S. government placed Japanese Americans in internment camps, and describe how the Manhattan Project led to Hiroshima & Nagasaki and V-J Day."
+            ],
+            "checkUnderstanding": [
+              "How did fighting across Europe, North Africa, the Soviet Union, and the Pacific make World War II a genuinely global conflict?",
+              "Why were Stalingrad, Midway, and D-Day (Normandy) crucial turning points in shifting the war from Axis expansion to Allied victory?",
+              "How did total war reshape daily life, work, and civil liberties on the home front, and how did the atomic bombings change the end of the war and the postwar world?"
+            ],
+            "discussion": [
+              "Was the use of atomic weapons at Hiroshima & Nagasaki justified to end World War II quickly, or did alternative paths to victory make their use unnecessary? Support your position with historical evidence."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-16-1",
+              "sectionNumber": "16.1",
+              "title": "Axis Expansion, Global Fronts & Turning Points",
+              "pages": "244–251",
+              "keyFacts": [
+                "World War II began in Europe on September 1, 1939, when Germany invaded Poland using Blitzkrieg (\"lightning war\")—coordinating tanks, aircraft, and fast-moving infantry—before conquering France and bombarding Britain in the 1940 Battle of Britain.",
+                "The conflict pitted the Axis Powers (Germany, Italy, and Japan) against the Allied Powers (led by Great Britain, the Soviet Union, the United States, and China), with major campaigns also fought across North Africa, the Mediterranean, and Southeast Asia.",
+                "In 1941, Germany launched Operation Barbarossa against the Soviet Union, and Japan attacked the U.S. naval base at Pearl Harbor on December 7, drawing both industrial giants fully into the war.",
+                "Allied turning points reversed Axis momentum: the Soviet victory at Stalingrad (1942–1943) broke the German advance in the east, the 1944 D-Day (Normandy) invasion opened a Western Front, and the U.S. victory at Midway (1942) launched an island-hopping campaign across the Pacific."
+              ],
+              "vocab": [
+                {
+                  "term": "Axis Powers",
+                  "definition": "The World War II military alliance led by Nazi Germany, Fascist Italy, and Imperial Japan."
+                },
+                {
+                  "term": "Allied Powers",
+                  "definition": "The World War II coalition led by Great Britain, the Soviet Union, the United States, and China that fought to defeat the Axis."
+                },
+                {
+                  "term": "Blitzkrieg",
+                  "definition": "\"Lightning war\"—a German military tactic combining surprise air strikes, fast-moving tanks, and mechanized infantry to overwhelm defenders rapidly."
+                },
+                {
+                  "term": "Battle of Britain",
+                  "definition": "The 1940–1941 air campaign in which the British Royal Air Force defended Great Britain against relentless German Luftwaffe bombing, preventing a German invasion."
+                },
+                {
+                  "term": "Operation Barbarossa",
+                  "definition": "Nazi Germany's massive June 1941 surprise invasion of the Soviet Union, which broke the Nazi-Soviet pact and opened the war's bloodiest front."
+                },
+                {
+                  "term": "Stalingrad",
+                  "definition": "The brutal 1942–1943 battle in southern Russia where Soviet forces encircled and defeated a German army, marking the decisive turning point on the Eastern Front."
+                },
+                {
+                  "term": "D-Day (Normandy)",
+                  "definition": "The June 6, 1944 Allied amphibious invasion of German-occupied France at Normandy, which opened a major Western Front and led to the liberation of Western Europe."
+                },
+                {
+                  "term": "Pearl Harbor",
+                  "definition": "The surprise Japanese air attack on the U.S. Pacific Fleet in Hawaii on December 7, 1941, which brought the United States directly into World War II."
+                },
+                {
+                  "term": "Midway",
+                  "definition": "The June 1942 naval and air battle in the central Pacific where U.S. forces sank four Japanese aircraft carriers, halting Japanese expansion."
+                },
+                {
+                  "term": "island-hopping",
+                  "definition": "The Allied Pacific strategy of capturing key Japanese-held islands while bypassing others to build airfields and advance steadily toward Japan."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u7-europe-north-africa-map",
+                "hist-g10-u7-pacific-asia-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Winston Churchill, \"We Shall Fight on the Beaches\" (June 1940)",
+                  "type": "Prime Minister's Speech · Comparing Viewpoints",
+                  "hook": "Addressing Parliament after the Dunkirk evacuation, Churchill vows never to surrender even as France falls. How does his rhetoric rally British resolve during Axis expansion?"
+                },
+                {
+                  "title": "Soviet Soldier's Letter from Stalingrad (1942–1943)",
+                  "type": "Frontline Letter · Comparing Viewpoints",
+                  "hook": "A Red Army soldier describes street-by-street combat in the freezing ruins of Stalingrad and the determination to hold the Volga. How does this frontline account compare with Churchill's national appeal?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-16-2",
+              "sectionNumber": "16.2",
+              "title": "Total War, Home Front & the Atomic Age",
+              "pages": "252–259",
+              "keyFacts": [
+                "World War II demanded total war: combatant nations converted civilian factories into arsenals producing tanks, ships, and planes, while civilians supported the effort through rationing of food, fuel, and rubber and by purchasing war bonds.",
+                "Millions of women entered heavy industry and war production—symbolized in the United States by Rosie the Riveter—while governments used radio, film, and poster propaganda to sustain morale and encourage sacrifice.",
+                "Wartime fear and racial prejudice also led to grave civil-liberties violations, including the forced relocation of roughly 120,000 Japanese Americans into U.S. internment camps without charges or trials.",
+                "In the secret Manhattan Project, Allied scientists built the first atomic bombs; after Germany's surrender in May 1945, the United States dropped atomic bombs on Hiroshima & Nagasaki in August 1945, leading to Japan's surrender on V-J Day and the dawn of the atomic age."
+              ],
+              "vocab": [
+                {
+                  "term": "total war",
+                  "definition": "A conflict in which entire nations mobilize their economies, industries, and civilian populations—not just armed forces—for victory."
+                },
+                {
+                  "term": "rationing",
+                  "definition": "Government-enforced limits on civilian purchases of food, gasoline, tires, and clothing so vital supplies could go to the military."
+                },
+                {
+                  "term": "war bonds",
+                  "definition": "Government-issued debt certificates bought by citizens to help finance military operations and curb wartime inflation."
+                },
+                {
+                  "term": "Rosie the Riveter",
+                  "definition": "The iconic U.S. wartime cultural symbol representing the millions of women who worked in factories and shipyards while men served in the military."
+                },
+                {
+                  "term": "propaganda",
+                  "definition": "Targeted media, posters, films, and broadcasts used by governments to build patriotism, encourage conservation, and demonize enemy nations."
+                },
+                {
+                  "term": "internment camps",
+                  "definition": "Guarded detention centers where the U.S. government forcibly confined around 120,000 Japanese Americans during World War II out of unfounded security fears."
+                },
+                {
+                  "term": "Manhattan Project",
+                  "definition": "The top-secret U.S.-led scientific and military program that developed the world's first nuclear weapons during World War II."
+                },
+                {
+                  "term": "Hiroshima & Nagasaki",
+                  "definition": "The two Japanese cities destroyed by U.S. atomic bombs on August 6 and August 9, 1945, killing over 100,000 people immediately and many more from radiation."
+                },
+                {
+                  "term": "V-J Day",
+                  "definition": "Victory over Japan Day (August 15 / September 2, 1945), marking Japan's surrender and the official end of World War II."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u7-ww2-casualties-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "President Harry S. Truman, Statement Announcing the Bombing of Hiroshima (August 1945)",
+                  "type": "Presidential Statement · Comparing Viewpoints",
+                  "hook": "Truman announces the use of an \"atomic bomb\" and frames it as a decisive weapon to shorten the war and save Allied lives. What reasons does he give for deploying this new technology?"
+                },
+                {
+                  "title": "Hibakusha (Atomic Bomb Survivor) Testimony from Hiroshima (1945)",
+                  "type": "Survivor Testimony · Comparing Viewpoints",
+                  "hook": "A civilian survivor recalls the blinding flash, firestorms, and long-term radiation suffering in Hiroshima. How does human-level testimony challenge or complicate official military justifications?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-17",
+          "chapterNumber": 17,
+          "title": "The Holocaust & Mass Atrocities (1933–1945)",
+          "pageRange": "260–275",
+          "essentialQuestion": "How did Nazi ideology and state power escalate from legal discrimination to industrialized genocide during the Holocaust—and how did the world respond to mass atrocities in Europe and Asia?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define antisemitism and explain how the Nuremberg Laws and Kristallnacht escalated persecution of Jews in Nazi Germany.",
+              "Distinguish between ghettos, concentration camps, and extermination camps such as Auschwitz.",
+              "Explain what Nazi leaders meant by the Final Solution and why the Holocaust is defined as genocide.",
+              "Describe the Rape of Nanjing and explain how Japanese imperial forces committed mass atrocities against civilians and POWs in Asia.",
+              "Explain the difference between war crimes and crimes against humanity as established after World War II.",
+              "Summarize the purpose and lasting legal legacy of the Nuremberg Trials and the Tokyo Trials."
+            ],
+            "checkUnderstanding": [
+              "What stages of escalation—from propaganda and discriminatory laws to forced segregation and mass murder—made the Holocaust possible?",
+              "How did ordinary bureaucrats, railroads, and industrial technology enable Nazi Germany to carry out the Final Solution on a continental scale?",
+              "Why did the Allied powers create international tribunals at Nuremberg and Tokyo instead of simply executing defeated leaders without trial?"
+            ],
+            "discussion": [
+              "Why is it important for historians and citizens to study both the bureaucratic planning of atrocities and the firsthand testimonies of survivors?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-17-1",
+              "sectionNumber": "17.1",
+              "title": "From Discrimination to the Final Solution",
+              "pages": "260–267",
+              "keyFacts": [
+                "Rooted in centuries of European antisemitism and Nazi racial ideology, persecution began in 1933 with boycotts and dismissals, then hardened into law with the 1935 Nuremberg Laws stripping German Jews of citizenship.",
+                "Violence escalated sharply during Kristallnacht (\"Night of Broken Glass\") in November 1938, when Nazi mobs burned synagogues, smashed Jewish-owned shops, and arrested 30,000 Jewish men for internment in early concentration camps.",
+                "After Germany conquered Poland and invaded the Soviet Union, Nazis forced millions of Jews into overcrowded, walled-off urban ghettos and deployed mobile killing squads before adopting the \"Final Solution\" in 1941–1942—a systematic plan for the total murder of Europe's Jews.",
+                "In the Holocaust, Nazi Germany murdered six million Jews—alongside millions of Roma, Soviet POWs, people with disabilities, and political prisoners—using industrialized extermination camps such as Auschwitz, establishing the modern concept of genocide."
+              ],
+              "vocab": [
+                {
+                  "term": "Holocaust",
+                  "definition": "The systematic, state-sponsored genocide of six million European Jews—and millions of others targeted by Nazi Germany—between 1933 and 1945."
+                },
+                {
+                  "term": "antisemitism",
+                  "definition": "Hostility, prejudice, or discrimination against Jewish people, which Nazi ideology turned into state policy."
+                },
+                {
+                  "term": "Nuremberg Laws",
+                  "definition": "The 1935 Nazi racial laws that stripped German Jews of citizenship and forbade marriage or relationships between Jews and non-Jewish Germans."
+                },
+                {
+                  "term": "Kristallnacht",
+                  "definition": "\"Night of Broken Glass\" (November 9–10, 1938)—a coordinated Nazi pogrom across Germany and Austria that destroyed synagogues, looted Jewish businesses, and sent thousands to camps."
+                },
+                {
+                  "term": "ghettos",
+                  "definition": "Closed-off, overcrowded urban districts in Nazi-occupied Europe where Jewish populations were confined under starvation and disease before deportation."
+                },
+                {
+                  "term": "concentration camps",
+                  "definition": "Nazi detention camps where political prisoners, Jews, and other targeted groups were subjected to forced labor, starvation, brutality, and death."
+                },
+                {
+                  "term": "extermination camps",
+                  "definition": "Specialized Nazi death camps—such as Auschwitz-Birkenau, Treblinka, and Sobibor—built with gas chambers and crematoria for industrialized mass murder."
+                },
+                {
+                  "term": "Final Solution",
+                  "definition": "The Nazi code name for the deliberate, systematic plan to murder every Jewish person in German-controlled Europe."
+                },
+                {
+                  "term": "Auschwitz",
+                  "definition": "The largest Nazi concentration and extermination camp complex, located in German-occupied Poland, where more than one million people were murdered."
+                },
+                {
+                  "term": "genocide",
+                  "definition": "The deliberate and systematic destruction, in whole or in part, of a national, ethnic, racial, or religious group."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u7-holocaust-camps-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Holocaust Survivor Testimony (Anne Frank / Elie Wiesel)",
+                  "type": "Diary & Memoir · Comparing Viewpoints",
+                  "hook": "Personal accounts from hiding in Amsterdam and surviving Auschwitz capture daily fear, loss of family, and resilience. What human truths do survivor voices preserve that official records cannot?"
+                },
+                {
+                  "title": "Wannsee Conference Protocol / Nazi Bureaucratic Record (January 1942)",
+                  "type": "Government Protocol · Comparing Viewpoints",
+                  "hook": "Senior Nazi officials coordinate rail transport, population lists, and \"evacuation\" across Europe in calm, administrative language. How does this cold bureaucratic record reveal the mechanics of state-sponsored genocide?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-17-2",
+              "sectionNumber": "17.2",
+              "title": "Atrocities in Asia & Accountability",
+              "pages": "268–275",
+              "keyFacts": [
+                "Mass atrocities also scarred the Asia-Pacific theater: during the 1937–1938 Rape of Nanjing, Imperial Japanese troops murdered tens to hundreds of thousands of Chinese civilians and disarmed soldiers and committed widespread sexual violence.",
+                "Across occupied Asia, Japanese forces subjected Allied prisoners of war to brutal forced labor and death marches, exploited forced laborers, and coerced tens of thousands of women (\"comfort women\") into military sexual slavery.",
+                "After 1945, Allied leaders resolved to hold perpetrators legally accountable by defining war crimes (violations of the laws of armed conflict) and crimes against humanity (systematic murder, enslavement, or persecution of civilians).",
+                "At the Nuremberg Trials (1945–1946) in Germany and the Tokyo Trials (1946–1948) in Japan, international tribunals convicted top military and political leaders—establishing the principle that \"following orders\" does not excuse atrocity."
+              ],
+              "vocab": [
+                {
+                  "term": "Rape of Nanjing",
+                  "definition": "The 1937–1938 massacre and mass sexual violence committed by Imperial Japanese forces against civilians and prisoners in China's capital, Nanjing."
+                },
+                {
+                  "term": "war crimes",
+                  "definition": "Violations of the established laws and customs of war, such as mistreating prisoners of war, executing hostages, or targeting undefended civilians."
+                },
+                {
+                  "term": "crimes against humanity",
+                  "definition": "Widespread or systematic atrocities—including murder, enslavement, deportation, and persecution—committed against any civilian population."
+                },
+                {
+                  "term": "Nuremberg Trials",
+                  "definition": "The 1945–1946 international military tribunals in Nuremberg, Germany, that prosecuted surviving Nazi leaders for war crimes and crimes against humanity."
+                },
+                {
+                  "term": "Tokyo Trials",
+                  "definition": "The 1946–1948 International Military Tribunal for the Far East in Tokyo that prosecuted Japanese wartime leaders for aggression and war crimes."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Robert H. Jackson, Opening Statement at the Nuremberg Trials (November 1945)",
+                  "type": "Courtroom Address · Comparing Viewpoints",
+                  "hook": "Chief U.S. prosecutor Jackson argues that civilization cannot survive if aggressive war and mass murder go unpunished by law. How does he justify trying defeated leaders in an international court?"
+                },
+                {
+                  "title": "Asian Wartime Civilian & Allied POW Testimony (1937–1945)",
+                  "type": "Survivor Testimony · Comparing Viewpoints",
+                  "hook": "Accounts from Nanjing civilians and Allied prisoners forced onto death marches document brutality far from European courtrooms. Why is pairing courtroom principles with survivor testimony essential for historical accountability?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-18",
+          "chapterNumber": 18,
+          "title": "Aftermath, Human Rights & the Postwar Order (1945–1948)",
+          "pageRange": "276–291",
+          "essentialQuestion": "How did the conferences, institutions, and ruins of 1945 create both a new human rights framework and the global rivalry that became the Cold War?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Compare the major agreements and tensions at the Yalta Conference and the Potsdam Conference in 1945.",
+              "Explain how the division of Germany reflected growing mistrust between Western Allies and the Soviet Union.",
+              "Describe the structure and purpose of the United Nations (1945), including the role of the Security Council.",
+              "Explain why the Universal Declaration of Human Rights (1948) was adopted after World War II and the Holocaust.",
+              "Describe how the Marshall Plan aimed to rebuild Western Europe and why the United States and the Soviet Union emerged as rival superpowers.",
+              "Explain how World War II weakened European colonial empires (decolonization (preview)) and led Western nations toward collective security (NATO (preview))."
+            ],
+            "checkUnderstanding": [
+              "How did Allied cooperation at Yalta begin to fracture by the time of the Potsdam Conference and the division of Germany?",
+              "In what ways was the United Nations (1945) designed to fix the weaknesses of the post–World War I League of Nations?",
+              "Why did the Marshall Plan simultaneously promote economic recovery in Western Europe and deepen the ideological divide with the Soviet Union?"
+            ],
+            "discussion": [
+              "Between 1945 and 1948, which had a greater long-term impact on world history: the creation of new international human rights institutions like the UN, or the emergence of the U.S.–Soviet superpower rivalry? Explain your reasoning."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-18-1",
+              "sectionNumber": "18.1",
+              "title": "Postwar Conferences & the United Nations",
+              "pages": "276–283",
+              "keyFacts": [
+                "At the Yalta Conference (February 1945) and Potsdam Conference (July–August 1945), Allied leaders—Roosevelt (later Truman), Churchill (later Attlee), and Stalin—planned postwar occupation, war-crimes trials, and borders, even as sharp disagreements grew over Eastern Europe.",
+                "To prevent future German aggression, the Allies agreed on the division of Germany—and its capital, Berlin—into four occupation zones controlled by the United States, Great Britain, France, and the Soviet Union.",
+                "Determined to replace the failed League of Nations, 50 nations founded the United Nations (1945) to maintain international peace, with a General Assembly for all members and a powerful Security Council featuring five permanent veto-holding members (U.S., USSR, Britain, France, and China).",
+                "In response to the horrors of the Holocaust and fascism, the UN adopted the Universal Declaration of Human Rights (1948), proclaiming that all people everywhere possess fundamental civil, political, economic, and social rights."
+              ],
+              "vocab": [
+                {
+                  "term": "Yalta Conference",
+                  "definition": "The February 1945 meeting of Roosevelt, Churchill, and Stalin that planned Germany's occupation, Soviet entry against Japan, and the founding of the United Nations."
+                },
+                {
+                  "term": "Potsdam Conference",
+                  "definition": "The July–August 1945 Allied summit where Truman, Stalin, and British leaders finalized postwar plans amid rising tensions over Soviet control in Eastern Europe."
+                },
+                {
+                  "term": "division of Germany",
+                  "definition": "The postwar partitioning of defeated Germany and Berlin into four Allied occupation zones—American, British, French, and Soviet."
+                },
+                {
+                  "term": "United Nations (1945)",
+                  "definition": "The international organization founded in 1945 by 50 nations to promote peace, international cooperation, and human rights."
+                },
+                {
+                  "term": "Security Council",
+                  "definition": "The UN's primary peacekeeping body, where five permanent members (the U.S., USSR, Britain, France, and China) hold veto power over binding resolutions."
+                },
+                {
+                  "term": "Universal Declaration of Human Rights (1948)",
+                  "definition": "The landmark 1948 UN document setting global standards for fundamental human rights, freedoms, and dignity for all people."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Universal Declaration of Human Rights (December 1948)",
+                  "type": "International Charter · Comparing Viewpoints",
+                  "hook": "Drafted after the Holocaust, the Declaration affirms that \"all human beings are born free and equal in dignity and rights.\" How does it attempt to build a shared moral foundation after global catastrophe?"
+                },
+                {
+                  "title": "Winston Churchill, \"Iron Curtain\" Speech at Fulton, Missouri (March 1946)",
+                  "type": "Political Speech · Comparing Viewpoints",
+                  "hook": "Churchill warns that an \"iron curtain has descended across the Continent,\" dividing Soviet-controlled Eastern Europe from the West. How does this speech signal the shift from wartime alliance to Cold War rivalry?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-18-2",
+              "sectionNumber": "18.2",
+              "title": "Superpowers, Reconstruction & Weakened Empires",
+              "pages": "284–291",
+              "keyFacts": [
+                "World War II left Europe and Japan in ruins and shattered traditional great powers, elevating the United States and the Soviet Union as the world's two rival superpowers with competing capitalist-democratic and communist systems.",
+                "To prevent economic collapse and the spread of communism in Western Europe, the United States launched the 1947 Marshall Plan, providing over $13 billion in aid to rebuild factories, railroads, and cities.",
+                "The Soviet Union rejected the Marshall Plan as U.S. economic imperialism and tightened control over Eastern Europe, while Western nations soon moved toward collective defense through NATO (preview) in 1949.",
+                "Meanwhile, wartime defeat and exhaustion gravely weakened British, French, and Dutch empires, inspiring nationalist movements across Asia and Africa to demand independence in a sweeping wave of decolonization (preview)."
+              ],
+              "vocab": [
+                {
+                  "term": "Marshall Plan",
+                  "definition": "The massive U.S. economic recovery program (1948–1951) that sent over $13 billion in aid to rebuild Western Europe after World War II and curb communist influence."
+                },
+                {
+                  "term": "superpowers",
+                  "definition": "Nations with unmatched global military, economic, and political reach—specifically the United States and the Soviet Union after 1945."
+                },
+                {
+                  "term": "United States",
+                  "definition": "The Western superpower that emerged from World War II with an intact industrial economy, nuclear weapons, and leadership of the democratic-capitalist bloc."
+                },
+                {
+                  "term": "Soviet Union",
+                  "definition": "The communist superpower (USSR) that suffered immense wartime losses yet emerged controlling Eastern Europe and challenging U.S. global leadership."
+                },
+                {
+                  "term": "decolonization (preview)",
+                  "definition": "The post–World War II process by which colonized nations across Asia and Africa won independence from weakened European empires."
+                },
+                {
+                  "term": "NATO (preview)",
+                  "definition": "The North Atlantic Treaty Organization, formed in 1949 as a mutual-defense military alliance uniting the United States, Canada, and Western European nations against Soviet expansion."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "George C. Marshall, Harvard Commencement Speech (June 1947)",
+                  "type": "Foreign Policy Speech · Comparing Viewpoints",
+                  "hook": "Secretary of State Marshall proposes U.S. aid to restore Europe's shattered economy, arguing that hunger and desperation threaten peace. How does he frame American aid as both humanitarian and strategic?"
+                },
+                {
+                  "title": "Soviet Rejection of the Marshall Plan & Anti-Colonial Nationalist Response (1947)",
+                  "type": "Diplomatic & Nationalist Statements · Comparing Viewpoints",
+                  "hook": "Soviet officials denounce U.S. aid as a tool to dominate Europe, while Asian and African nationalists demand why European freedom should not mean immediate freedom for colonies. What competing visions of the postwar world emerge?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-8",
+      "unitNumber": 8,
+      "title": "Unit 8: The Cold War & Global Decolonization",
+      "summary": "How ideological rivalry between the United States and the Soviet Union divided Europe and fueled a nuclear arms race, Space Race, and global proxy wars until Soviet reforms and the fall of the Berlin Wall ended the Cold War; how Asian and African peoples won independence through civil disobedience, negotiation, and armed struggle; and how communist revolution and economic reform reshaped China while anti-apartheid and civil rights movements challenged racial injustice worldwide (1945 – 1991).",
+      "chapters": [
+        {
+          "id": "ch-19",
+          "chapterNumber": 19,
+          "title": "The Cold War & Global Proxy Conflicts (1945–1991)",
+          "pageRange": "292–307",
+          "essentialQuestion": "How did ideological rivalry between capitalism and communism divide the world into rival blocs and proxy wars—and why did the Cold War end without direct nuclear war between the superpowers?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Cold War and explain why the United States and the Soviet Union emerged as rival superpowers after World War II.",
+              "Explain what Winston Churchill meant by the Iron Curtain and how U.S. containment and the Truman Doctrine shaped early Cold War policy.",
+              "Compare the purpose and membership of NATO and the Warsaw Pact, and explain why the Berlin Wall became a symbol of a divided Europe.",
+              "Describe how the nuclear arms race and the Space Race reflected superpower competition in technology and military power.",
+              "Explain what proxy wars were and how the Korean War and the Vietnam War drew superpower involvement without direct combat between U.S. and Soviet forces.",
+              "Explain how Mikhail Gorbachev's policies of glasnost and perestroika contributed to the fall of the Berlin Wall (1989) and the dissolution of the USSR (1991)."
+            ],
+            "checkUnderstanding": [
+              "How did competing political and economic systems—capitalist democracy versus one-party communism—divide Europe and the wider world into rival alliances?",
+              "Why did the superpowers avoid direct military conflict with each other while fighting costly proxy wars in Asia and elsewhere?",
+              "How did economic stagnation, reform under Mikhail Gorbachev, and popular protests in Eastern Europe bring the Cold War to a peaceful end?"
+            ],
+            "discussion": [
+              "Which factor played the greatest role in ending the Cold War without a nuclear war: Western deterrence and pressure, or internal Soviet reforms and popular resistance in Eastern Europe? Support your answer with historical evidence."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-19-1",
+              "sectionNumber": "19.1",
+              "title": "Alliances, Arms Race & Political Cartoons",
+              "pages": "292–299",
+              "keyFacts": [
+                "After World War II, the United States and the Soviet Union emerged as rival superpowers—locked in the Cold War, a decades-long ideological, political, and military standoff between democratic capitalism and Soviet-style communism.",
+                "Eastern Europe fell behind what Winston Churchill called the Iron Curtain of Soviet-backed communist regimes, prompting the U.S. strategy of containment and the 1947 Truman Doctrine pledging aid to nations resisting communism.",
+                "Europe split into opposing military alliances—NATO (1949) in the West and the Warsaw Pact (1955) in the East—while the 1961 Berlin Wall physically sealed communist East Berlin from democratic West Berlin.",
+                "Both superpowers competed fiercely in a nuclear arms race that built massive arsenals capable of mutual destruction, as well as the Space Race, highlighted by the Soviet launch of Sputnik (1957) and the U.S. Apollo 11 Moon landing (1969)."
+              ],
+              "vocab": [
+                {
+                  "term": "Cold War",
+                  "definition": "The period of intense political, ideological, and military rivalry (1947–1991) between the United States and the Soviet Union without direct large-scale warfare between them."
+                },
+                {
+                  "term": "superpowers",
+                  "definition": "Nations with dominant global military, economic, and political influence—specifically the United States and the Soviet Union after World War II."
+                },
+                {
+                  "term": "Iron Curtain",
+                  "definition": "The political and ideological barrier dividing Soviet-controlled communist Eastern Europe from democratic Western Europe during the Cold War."
+                },
+                {
+                  "term": "containment",
+                  "definition": "The U.S. Cold War foreign policy aimed at preventing the spread of communism beyond the regions where it already existed."
+                },
+                {
+                  "term": "Truman Doctrine",
+                  "definition": "President Harry Truman's 1947 pledge that the United States would provide economic and military aid to free nations threatened by communist takeover."
+                },
+                {
+                  "term": "NATO",
+                  "definition": "The North Atlantic Treaty Organization, a 1949 collective-defense military alliance of the United States, Canada, and Western European nations."
+                },
+                {
+                  "term": "Warsaw Pact",
+                  "definition": "The 1955 Soviet-led military alliance of Eastern European communist states formed in response to NATO."
+                },
+                {
+                  "term": "nuclear arms race",
+                  "definition": "The Cold War competition between the United States and the Soviet Union to build larger, deadlier arsenals of nuclear weapons and delivery missiles."
+                },
+                {
+                  "term": "Space Race",
+                  "definition": "The Cold War technological competition between the United States and the Soviet Union to achieve milestones in spaceflight, satellites, and lunar exploration."
+                },
+                {
+                  "term": "Berlin Wall",
+                  "definition": "The fortified concrete barrier built by East Germany in 1961 to stop citizens from fleeing communist East Berlin into democratic West Berlin."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u8-cold-war-world-map",
+                "hist-g10-u8-paired-cartoons"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "U.S. vs. Soviet Cold War Political Cartoons (Late 1940s–1950s)",
+                  "type": "Paired Political Cartoons · Comparing Viewpoints",
+                  "hook": "An American cartoon depicts the Soviet Union stretching an Iron Curtain across Europe, while a Soviet cartoon portrays a \"fat cat\" Western capitalist clutching dollars and nuclear bombs. What fears and stereotypes does each cartoon use to persuade its audience?"
+                },
+                {
+                  "title": "George Kennan, \"Long Telegram\" & Soviet Diplomatic Defense (1946–1947)",
+                  "type": "Diplomatic Sources · Comparing Viewpoints",
+                  "hook": "Kennan argues that Soviet expansionism must be met with firm containment, while Soviet leaders insist their Eastern European sphere is vital for security after German invasions. How does each side justify its Cold War posture?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-19-2",
+              "sectionNumber": "19.2",
+              "title": "Proxy Wars & the End of the Cold War",
+              "pages": "300–307",
+              "keyFacts": [
+                "Rather than fighting directly and risking nuclear annihilation, the superpowers backed rival sides in proxy wars across Asia, Africa, and Latin America.",
+                "In the Korean War (1950–1953), U.S.-led UN forces defended South Korea against communist North Korea backed by China and the Soviet Union; in the Vietnam War (1955–1975), the United States intervened to stop communist North Vietnam, which ultimately unified the country.",
+                "By the 1980s, Soviet economic stagnation and costly military commitments led Soviet leader Mikhail Gorbachev to introduce glasnost (\"openness\" in speech and media) and perestroika (\"restructuring\" of the economy and government).",
+                "As Gorbachev declined to use Soviet troops to prop up Eastern European regimes, peaceful revolutions swept the bloc, culminating in the fall of the Berlin Wall (1989) and the dissolution of the USSR (1991) into fifteen independent republics."
+              ],
+              "vocab": [
+                {
+                  "term": "proxy wars",
+                  "definition": "Regional conflicts in which rival superpowers support opposing local forces with weapons, funding, or troops rather than fighting each other directly."
+                },
+                {
+                  "term": "Korean War",
+                  "definition": "The 1950–1953 conflict in which North Korea, backed by China and the USSR, fought South Korea and U.S.-led UN forces, ending in a divided peninsula."
+                },
+                {
+                  "term": "Vietnam War",
+                  "definition": "The long conflict (1955–1975) in which communist North Vietnam and the Viet Cong fought South Vietnam and the United States, ending in Vietnamese unification under communist rule."
+                },
+                {
+                  "term": "Mikhail Gorbachev",
+                  "definition": "The final leader of the Soviet Union (1985–1991) whose political and economic reforms helped end the Cold War."
+                },
+                {
+                  "term": "glasnost",
+                  "definition": "\"Openness\"—Mikhail Gorbachev's policy allowing freer public discussion, media criticism, and transparency in Soviet society."
+                },
+                {
+                  "term": "perestroika",
+                  "definition": "\"Restructuring\"—Mikhail Gorbachev's effort to revitalize the stagnant Soviet economy by introducing limited market incentives and decentralizing control."
+                },
+                {
+                  "term": "fall of the Berlin Wall (1989)",
+                  "definition": "The November 1989 breaching of the barrier dividing Berlin by crowds of East and West Germans, symbolizing the collapse of communist rule in Eastern Europe."
+                },
+                {
+                  "term": "dissolution of the USSR (1991)",
+                  "definition": "The December 1991 breakup of the Soviet Union into 15 independent nations, formally ending the Cold War."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u8-nuclear-stockpile-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Ronald Reagan, \"Tear Down This Wall\" Speech at the Brandenburg Gate (1987)",
+                  "type": "Presidential Address · Comparing Viewpoints",
+                  "hook": "Standing beside the Berlin Wall, President Reagan challenges Mikhail Gorbachev to match talk of reform with action by opening the gate. How does Reagan frame freedom and Western resolve?"
+                },
+                {
+                  "title": "Mikhail Gorbachev, Speech on Perestroika and Openness (1987–1988)",
+                  "type": "Soviet Leader's Address · Comparing Viewpoints",
+                  "hook": "Gorbachev explains why the Soviet Union needs glasnost, perestroika, and \"new thinking\" in foreign policy to overcome stagnation and reduce nuclear danger. How do his goals compare with Reagan's demands?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-20",
+          "chapterNumber": 20,
+          "title": "Decolonization in Asia & Africa (1947–1975)",
+          "pageRange": "308–323",
+          "essentialQuestion": "Why did Asian and African peoples choose different paths—negotiation, civil disobedience, or armed struggle—to win independence, and what challenges faced newly independent states?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define decolonization and explain why European colonial empires weakened rapidly after World War II.",
+              "Explain how Mahatma Gandhi used civil disobedience and the Salt March to challenge British rule in India.",
+              "Describe why the Partition of India (1947) created both India and Pakistan and led to mass migration and violence.",
+              "Explain the role of Jawaharlal Nehru and the Non-Aligned Movement during the Cold War.",
+              "Define Pan-Africanism and explain how Kwame Nkrumah (Ghana) led the former Gold Coast to independence through peaceful political organizing.",
+              "Compare the independence struggles in Kenya under Jomo Kenyatta (Kenya), Algeria, and the Congo, and explain why colonial borders created lasting challenges."
+            ],
+            "checkUnderstanding": [
+              "Why did independence movements in India and Ghana rely largely on mass protest and negotiation, while Algeria and other territories turned to armed struggle?",
+              "How did the Cold War complicate decolonization, and why did newly independent nations form the Non-Aligned Movement?",
+              "What political, ethnic, and economic challenges did arbitrary colonial borders leave behind for new nations in South Asia and Africa?"
+            ],
+            "discussion": [
+              "Were newly independent Asian and African nations more hindered by the legacy of colonial borders and economic dependence, or by Cold War superpower interference? Support your argument with specific examples."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-20-1",
+              "sectionNumber": "20.1",
+              "title": "South Asia & the Non-Aligned Movement",
+              "pages": "308–315",
+              "keyFacts": [
+                "Weakened by World War II, European powers faced irresistible demands for decolonization across Asia and Africa as colonized peoples asserted their right to self-determination.",
+                "In British India, Mahatma Gandhi mobilized millions through nonviolent civil disobedience—exemplified by the 1930 Salt March—pressuring Britain to negotiate an end to colonial rule.",
+                "Deepening religious divisions between Hindu and Muslim leaders led to the Partition of India (1947), creating secular, Hindu-majority India and Muslim-majority Pakistan amid massive displacement and sectarian violence.",
+                "India's first prime minister, Jawaharlal Nehru, helped launch the Non-Aligned Movement at the 1955 Bandung Conference so newly independent nations could cooperate without joining either the U.S. or Soviet Cold War bloc."
+              ],
+              "vocab": [
+                {
+                  "term": "decolonization",
+                  "definition": "The post–World War II process by which colonized territories in Asia, Africa, and the Middle East gained political independence from European empires."
+                },
+                {
+                  "term": "Mahatma Gandhi",
+                  "definition": "The spiritual and political leader of India's independence movement who championed nonviolent resistance to British colonial rule."
+                },
+                {
+                  "term": "civil disobedience",
+                  "definition": "The deliberate, nonviolent refusal to obey unjust laws or government demands as a method of political protest."
+                },
+                {
+                  "term": "Salt March",
+                  "definition": "Gandhi's 1930 240-mile march to the sea to make salt in defiance of the British salt monopoly, sparking mass civil disobedience across India."
+                },
+                {
+                  "term": "Partition of India (1947)",
+                  "definition": "The 1947 division of British India into independent India and Pakistan along religious lines, triggering one of history's largest mass migrations."
+                },
+                {
+                  "term": "Pakistan",
+                  "definition": "The Muslim-majority nation created in 1947 during the Partition of British India, initially divided into West Pakistan and East Pakistan."
+                },
+                {
+                  "term": "Jawaharlal Nehru",
+                  "definition": "India's first prime minister (1947–1964), a close ally of Gandhi and a leading architect of the Non-Aligned Movement."
+                },
+                {
+                  "term": "Non-Aligned Movement",
+                  "definition": "A Cold War–era coalition of newly independent nations that refused formal military alliance with either the United States or the Soviet Union."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u8-decolonization-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Jawaharlal Nehru, \"Tryst with Destiny\" Speech (August 14, 1947)",
+                  "type": "Independence Address · Comparing Viewpoints",
+                  "hook": "On the eve of Indian independence, Nehru proclaims that a nation suppressed for generations now awakens to freedom and global responsibility. What hopes and duties does he emphasize?"
+                },
+                {
+                  "title": "Bandung Conference Ten Principles of Peaceful Coexistence (1955)",
+                  "type": "International Declaration · Comparing Viewpoints",
+                  "hook": "Asian and African leaders meeting in Indonesia pledge respect for sovereignty, racial equality, and non-interference by superpowers. How does this collective vision extend Nehru's goals to the wider postcolonial world?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-20-2",
+              "sectionNumber": "20.2",
+              "title": "Africa's Paths to Independence",
+              "pages": "316–323",
+              "keyFacts": [
+                "Inspired by Pan-Africanism—the movement promoting unity and solidarity among people of African descent—African nationalists pressed European empires for self-rule after 1945.",
+                "In West Africa, Kwame Nkrumah (Ghana) organized strikes, boycotts, and mass political parties in the British Gold Coast, winning independence peacefully in 1957 as the new nation of Ghana.",
+                "Elsewhere, settler resistance and colonial repression sparked armed conflict: in Kenya, the Mau Mau uprising and nationalist leadership under Jomo Kenyatta (Kenya) led to independence in 1963, while in Algeria the National Liberation Front (FLN) fought an eight-year war against France before winning independence in 1962.",
+                "Rapid withdrawal in places like the Belgian Congo (1960) left weak institutions and Cold War rivalries, while arbitrary colonial borders divided ethnic groups and sparked civil wars across newly independent Africa."
+              ],
+              "vocab": [
+                {
+                  "term": "Pan-Africanism",
+                  "definition": "A political and cultural movement advocating unity, pride, and mutual support among Africans and people of African descent worldwide."
+                },
+                {
+                  "term": "Kwame Nkrumah (Ghana)",
+                  "definition": "Ghana's first prime minister and president who led the Gold Coast to independence in 1957 and championed Pan-African unity."
+                },
+                {
+                  "term": "Gold Coast",
+                  "definition": "The British West African colony that became the independent nation of Ghana in 1957—the first sub-Saharan colony to win independence."
+                },
+                {
+                  "term": "Jomo Kenyatta (Kenya)",
+                  "definition": "The nationalist leader who guided Kenya to independence from Britain in 1963 and served as its first prime minister and president."
+                },
+                {
+                  "term": "Algeria",
+                  "definition": "The North African French colony that won independence in 1962 after a brutal eight-year war led by the National Liberation Front (FLN)."
+                },
+                {
+                  "term": "Congo",
+                  "definition": "The resource-rich central African nation that gained hurried independence from Belgium in 1960 and immediately faced political crisis and Cold War intervention."
+                },
+                {
+                  "term": "colonial borders",
+                  "definition": "National boundaries drawn by European imperial powers without regard for local ethnic, linguistic, or cultural communities, creating lasting tensions after independence."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Kwame Nkrumah, Ghana Independence Day Speech (March 6, 1957)",
+                  "type": "Independence Speech · Comparing Viewpoints",
+                  "hook": "Addressing jubilant crowds in Accra, Nkrumah declares that Ghana's freedom is meaningless unless linked to the total liberation of Africa. Why does he frame Ghana's victory as a Pan-African turning point?"
+                },
+                {
+                  "title": "FLN Proclamation of the Algerian Independence Struggle (November 1, 1954)",
+                  "type": "Revolutionary Manifesto · Comparing Viewpoints",
+                  "hook": "The Algerian National Liberation Front announces armed struggle to end French colonial rule and restore an independent Algerian state. Why does the FLN conclude that negotiation alone cannot win freedom?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-21",
+          "chapterNumber": 21,
+          "title": "Communism in China, Global Resistance & Anti-Apartheid (1949–1994)",
+          "pageRange": "324–339",
+          "essentialQuestion": "How did China transform under communist rule and economic reform—and how did grassroots movements challenge authoritarian and racial power structures around the world?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain how the Chinese Civil War ended with Mao Zedong establishing the People's Republic of China (1949).",
+              "Describe the goals and devastating consequences of Mao Zedong's Great Leap Forward.",
+              "Explain how the Cultural Revolution and the Red Guards reshaped Chinese society, education, and politics.",
+              "Describe how Deng Xiaoping's economic reforms transformed China's economy while maintaining Communist Party political control.",
+              "Define apartheid in South Africa and explain the role of Nelson Mandela and the African National Congress (ANC) in opposing it.",
+              "Explain how boycotts & sanctions, along with the influence of Martin Luther King Jr. and nonviolent protest, contributed to global civil rights and the end of apartheid."
+            ],
+            "checkUnderstanding": [
+              "Why did Mao Zedong's Great Leap Forward and Cultural Revolution cause widespread hardship, and how did Deng Xiaoping chart a different economic course?",
+              "How did South Africans inside the country and activists abroad combine protests, boycotts, and sanctions to dismantle apartheid?",
+              "What strategies connected nonviolent civil rights movements led by figures like Martin Luther King Jr. in the United States with anti-apartheid and anti-colonial struggles worldwide?"
+            ],
+            "discussion": [
+              "Compare the power of economic reform in Deng Xiaoping's China with grassroots protest and international sanctions in South Africa: how do different forms of pressure—top-down policy shifts versus bottom-up mobilization—transform societies?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-21-1",
+              "sectionNumber": "21.1",
+              "title": "Mao's China & Deng Xiaoping's Reforms",
+              "pages": "324–331",
+              "keyFacts": [
+                "In 1949, communist forces led by Mao Zedong defeated the Nationalists in the Chinese Civil War and founded the People's Republic of China (1949), while Nationalist leaders retreated to Taiwan.",
+                "To rapidly industrialize China, Mao launched the Great Leap Forward (1958–1962), organizing peasants into massive communes; unrealistic quotas and poor planning caused a catastrophic famine that killed tens of millions.",
+                "In 1966, Mao launched the Cultural Revolution to purge perceived \"bourgeois\" influences, mobilizing student Red Guards to attack teachers, officials, and traditional culture, shutting down schools and fracturing society.",
+                "After Mao's death, Deng Xiaoping introduced sweeping economic reforms starting in 1978—allowing private farming, foreign investment, and market zones—lifting hundreds of millions out of poverty while keeping strict Communist Party rule."
+              ],
+              "vocab": [
+                {
+                  "term": "Chinese Civil War",
+                  "definition": "The decades-long conflict between Mao Zedong's Chinese Communist Party and Chiang Kai-shek's Nationalists, ending in communist victory on the mainland in 1949."
+                },
+                {
+                  "term": "Mao Zedong",
+                  "definition": "The founder of the People's Republic of China and leader of the Chinese Communist Party from 1949 until his death in 1976."
+                },
+                {
+                  "term": "People's Republic of China (1949)",
+                  "definition": "The communist state established on mainland China by Mao Zedong on October 1, 1949."
+                },
+                {
+                  "term": "Great Leap Forward",
+                  "definition": "Mao Zedong's 1958–1962 campaign to rapidly industrialize China and collectivize agriculture into giant communes, resulting in economic collapse and mass famine."
+                },
+                {
+                  "term": "Cultural Revolution",
+                  "definition": "Mao Zedong's 1966–1976 political upheaval aimed at purging capitalist and traditional elements from Chinese society, causing widespread persecution and chaos."
+                },
+                {
+                  "term": "Red Guards",
+                  "definition": "Militant youth and student groups mobilized by Mao during the Cultural Revolution to denounce teachers, intellectuals, and party officials."
+                },
+                {
+                  "term": "Deng Xiaoping",
+                  "definition": "China's paramount leader after Mao who launched market-oriented economic reforms beginning in 1978."
+                },
+                {
+                  "term": "economic reforms",
+                  "definition": "Deng Xiaoping's post-1978 policies opening China to private enterprise, foreign trade, and Special Economic Zones to modernize the economy."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Mao Zedong, \"On the People's Democratic Dictatorship\" (June 1949)",
+                  "type": "Political Essay · Comparing Viewpoints",
+                  "hook": "On the eve of founding the People's Republic of China, Mao explains why China will ally with the Soviet bloc and suppress counterrevolutionaries. How does Mao define the role of the Communist Party?"
+                },
+                {
+                  "title": "Deng Xiaoping, Reform Remarks (\"Black Cat, White Cat\", 1962 / 1978)",
+                  "type": "Policy Remarks · Comparing Viewpoints",
+                  "hook": "Deng famously argues that \"it doesn't matter whether a cat is black or white, as long as it catches mice\"—prioritizing practical economic results over rigid ideology. How does this pragmatism depart from Mao's campaigns?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-21-2",
+              "sectionNumber": "21.2",
+              "title": "Anti-Apartheid & Global Civil Rights",
+              "pages": "332–339",
+              "keyFacts": [
+                "In 1948, South Africa's white-minority government institutionalized apartheid—a strict legal system of racial segregation and disenfranchisement that denied Black South Africans citizenship, land, and voting rights.",
+                "Led by the African National Congress (ANC) and figures like Nelson Mandela, South Africans resisted through strikes, marches, and later armed sabotage; imprisoned for 27 years, Mandela became the global symbol of the anti-apartheid struggle.",
+                "Worldwide anti-apartheid movements pressured governments, universities, and corporations to impose boycotts & sanctions, isolating South Africa economically and culturally until apartheid was dismantled and Mandela was elected president in 1994.",
+                "These struggles resonated with global civil rights movements—most notably in the United States, where Martin Luther King Jr. adapted Gandhian nonviolent protest to challenge racial segregation and win landmark civil rights legislation."
+              ],
+              "vocab": [
+                {
+                  "term": "apartheid",
+                  "definition": "The official system of legalized racial segregation and white-minority rule enforced in South Africa from 1948 to the early 1990s."
+                },
+                {
+                  "term": "South Africa",
+                  "definition": "The southern African nation where a white-minority government enforced apartheid until democratic, multiracial elections in 1994."
+                },
+                {
+                  "term": "Nelson Mandela",
+                  "definition": "Anti-apartheid leader imprisoned for 27 years who later negotiated the end of apartheid and became South Africa's first Black president in 1994."
+                },
+                {
+                  "term": "African National Congress (ANC)",
+                  "definition": "The primary political organization leading the struggle against apartheid in South Africa, which became the governing party in 1994."
+                },
+                {
+                  "term": "boycotts & sanctions",
+                  "definition": "Economic, cultural, and trade restrictions imposed by domestic activists and foreign nations to pressure South Africa to end apartheid."
+                },
+                {
+                  "term": "Martin Luther King Jr.",
+                  "definition": "The American Baptist minister and civil rights leader who championed nonviolent protest to end racial segregation and secure voting rights in the United States."
+                },
+                {
+                  "term": "nonviolent protest",
+                  "definition": "Political action—such as marches, sit-ins, and boycotts—that confronts injustice without using physical violence."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Nelson Mandela, Statement from the Dock at the Rivonia Trial (1964)",
+                  "type": "Courtroom Speech · Comparing Viewpoints",
+                  "hook": "Facing life imprisonment, Mandela explains why the ANC turned from peaceful protest to sabotage after decades of state violence, yet affirms his ideal of a free, nonracial democracy. Why was he willing to die for that ideal?"
+                },
+                {
+                  "title": "International Anti-Apartheid Divestment & Sanctions Statement (1980s)",
+                  "type": "Global Activist Declaration · Comparing Viewpoints",
+                  "hook": "Students, labor unions, and international leaders call on banks and corporations to pull investments out of South Africa until apartheid ends. How does economic pressure abroad reinforce resistance inside South Africa?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-9",
+      "unitNumber": 9,
+      "title": "Unit 9: Globalization & the Contemporary World",
+      "summary": "How post-Cold War trade agreements, multinational supply chains, and digital technologies connected economies and fostered multidirectional cultural exchange alongside inequality; how conflicts in the Middle East, the War on Terror, and the Arab Spring reshaped global security and triggered humanitarian crises; how hereditary dictatorships, democratic backsliding, and ethnic conflicts persisted even as democratization expanded; and how global institutions, NGOs, and nations confronted pandemics, human rights challenges, and climate change (1991 – Present).",
+      "chapters": [
+        {
+          "id": "ch-22",
+          "chapterNumber": 22,
+          "title": "Global Trade, Technology & Culture (1991–Present)",
+          "pageRange": "340–355",
+          "essentialQuestion": "How did global trade networks, digital technology, and rising economies reshape daily life and culture after the Cold War—and who benefited most from globalization?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define globalization and explain how free trade agreements and the World Trade Organization (WTO) accelerated cross-border commerce after 1991.",
+              "Explain how multinational corporations use outsourcing and global supply chains to lower production costs, and describe one benefit and one criticism of this model.",
+              "Describe the purpose of the European Union (EU) as a regional economic and political bloc.",
+              "Explain how the internet, smartphones, and e-commerce transformed daily communication, work, and retail.",
+              "Compare how social media accelerates cultural diffusion while raising concerns about misinformation and privacy.",
+              "Describe what global culture means today, using examples of multidirectional cultural exchange such as Bollywood, K-pop, anime, and the World Cup."
+            ],
+            "checkUnderstanding": [
+              "Why did rising economies such as China and India experience rapid industrial and service-sector growth after 1991, and how did that shift affect workers in older industrial nations?",
+              "How do pro-globalization economists and labor or environmental critics disagree about the impact of the WTO and free trade?",
+              "In what ways does modern cultural diffusion flow in multiple directions rather than only from Western nations to the rest of the world?"
+            ],
+            "discussion": [
+              "Has economic and digital globalization done more to widen opportunities across the world or to deepen inequality between and within nations? Support your position with specific evidence."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-22-1",
+              "sectionNumber": "22.1",
+              "title": "Global Trade, Supply Chains & Rising Economies",
+              "pages": "340–347",
+              "keyFacts": [
+                "After the Cold War ended in 1991, globalization accelerated as countries lowered tariffs through free trade agreements and joined the World Trade Organization (WTO), founded in 1995 to set and enforce global trade rules.",
+                "Regional blocs deepened economic integration, led by the European Union (EU), which created a single market and a shared currency (the euro) for most member states while expanding into Central and Eastern Europe.",
+                "Multinational corporations built complex international supply chains, relying on outsourcing—moving manufacturing, software development, and customer service to countries with lower wages or specialized hubs such as China and India.",
+                "In the 21st century, China’s Belt and Road Initiative financed ports, railways, and energy corridors across Asia, Africa, and Europe, reshaping global trade routes alongside older bodies like the WTO and EU. At the same time, regional and Global South institutions—such as the African Union (2002) and the BRICS coalition—expanded multipolar diplomacy and gave developing nations a stronger voice in global trade.",
+                "While global trade lifted hundreds of millions of people out of extreme poverty in rising economies, critics argued that unchecked free trade weakened labor protections, harmed the environment, and displaced manufacturing workers in older industrial regions."
+              ],
+              "vocab": [
+                {
+                  "term": "globalization",
+                  "definition": "The growing interconnectedness of the world’s economies, societies, technologies, and cultures through cross-border trade, investment, migration, and communication."
+                },
+                {
+                  "term": "free trade",
+                  "definition": "International commerce conducted with reduced or eliminated tariffs, quotas, and government barriers between participating nations."
+                },
+                {
+                  "term": "outsourcing",
+                  "definition": "The business practice of contracting work—such as manufacturing, IT support, or customer service—to outside suppliers, often in countries with lower labor costs."
+                },
+                {
+                  "term": "multinational corporations",
+                  "definition": "Large companies that operate production facilities, offices, or retail networks across multiple countries."
+                },
+                {
+                  "term": "World Trade Organization (WTO)",
+                  "definition": "The international body established in 1995 to regulate global trade rules, negotiate tariff reductions, and settle trade disputes among member nations."
+                },
+                {
+                  "term": "European Union (EU)",
+                  "definition": "A political and economic union of European countries that maintains a single market for goods, services, capital, and people, with a shared currency used by many members."
+                },
+                {
+                  "term": "supply chain",
+                  "definition": "The global network of suppliers, factories, shipping routes, and distributors involved in creating and delivering a product from raw materials to consumers."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u9-global-gdp-trade-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "WTO Ministerial Statement on Open Markets & Development (1990s)",
+                  "type": "Economic Policy · Comparing Viewpoints",
+                  "hook": "WTO leaders argue that lowering trade barriers boosts efficiency, lowers consumer prices, and helps developing nations grow through exports. What evidence do proponents emphasize to defend free trade?"
+                },
+                {
+                  "title": "Seattle WTO Protests: Labor & Environmental Coalition Broadside (1999)",
+                  "type": "Protest Pamphlet · Comparing Viewpoints",
+                  "hook": "Union organizers and environmental activists in Seattle warn that global trade rules prioritize corporate profits over factory wages, worker safety, and environmental standards. How does their critique challenge the WTO argument?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-22-2",
+              "sectionNumber": "22.2",
+              "title": "The Digital Revolution & Globalized Culture",
+              "pages": "348–355",
+              "keyFacts": [
+                "The rapid spread of the internet in the 1990s and smartphones in the late 2000s connected billions of people instantaneously, transforming how individuals access news, education, and entertainment.",
+                "Digital platforms powered the rise of e-commerce—allowing consumers and small businesses to buy and sell goods globally online—and social media, which reshaped political organizing, public debate, and youth culture.",
+                "Instant communication accelerated cultural diffusion, creating a shared global culture in which music, film, food, and sports cross borders daily: Indian Bollywood cinema, South Korean K-pop, Japanese anime, and the FIFA World Cup all command massive worldwide audiences.",
+                "Despite this connectivity, a persistent digital divide left billions in lower-income and rural regions with slower, costlier, or censored internet access, limiting who could fully participate in the digital economy."
+              ],
+              "vocab": [
+                {
+                  "term": "internet",
+                  "definition": "The global network of interconnected computers and servers that enables instant data sharing, communication, and access to information worldwide."
+                },
+                {
+                  "term": "smartphones",
+                  "definition": "Portable, internet-connected mobile devices combining computing power, cameras, and apps that became the primary gateway to digital life for billions of people."
+                },
+                {
+                  "term": "social media",
+                  "definition": "Online platforms and apps that allow users to create, share, and interact around text, photos, and videos in real time."
+                },
+                {
+                  "term": "e-commerce",
+                  "definition": "The buying and selling of goods and services over the internet, from global retail marketplaces to mobile payments."
+                },
+                {
+                  "term": "cultural diffusion",
+                  "definition": "The spread of ideas, customs, art, foods, and technologies from one society to another through trade, migration, and media."
+                },
+                {
+                  "term": "global culture",
+                  "definition": "Shared cultural trends, entertainment, consumer brands, and sporting events experienced simultaneously across many countries and regions."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u9-health-digital-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Cultural Critics on Multidirectional Pop Culture: Bollywood, K-Pop & Anime (2010s)",
+                  "type": "Cultural Essay · Comparing Viewpoints",
+                  "hook": "Media scholars highlight how Indian cinema, South Korean music groups, and Japanese animation attract global fanbases and reshape Western entertainment norms. How does this trend challenge older ideas of one-way cultural influence?"
+                },
+                {
+                  "title": "International Telecommunication Union Commentary on the Digital Divide (2020s)",
+                  "type": "Policy Report · Comparing Viewpoints",
+                  "hook": "Telecom analysts note that while urban hubs enjoy high-speed 5G and e-commerce, millions in rural and low-income communities still lack reliable internet access. Why does the digital divide matter for economic and educational equality?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-23",
+          "chapterNumber": 23,
+          "title": "The Contemporary Middle East & Global Security (1991–Present)",
+          "pageRange": "356–371",
+          "essentialQuestion": "How did post-Cold War conflicts, the War on Terror, and the Arab Spring reshape politics, security, and humanitarian crises across the contemporary Middle East?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain the cause and outcome of the Persian Gulf War (1990–91) involving Iraq and Saddam Hussein.",
+              "Describe the 9/11 attacks, the role of Al-Qaeda and Osama bin Laden, and how they triggered the U.S.-led War on Terror.",
+              "Compare the origins and outcomes of the Afghanistan War (against the Taliban) and the Iraq War (2003).",
+              "Define the Arab Spring (2011) and explain how social media protests helped spark uprisings in Tunisia and Egypt (Tahrir Square).",
+              "Explain why the Syrian Civil War and the conflict in Yemen produced severe humanitarian crises and millions of refugees.",
+              "Analyze how foreign military interventions and local political grievances interacted in the post-1991 Middle East."
+            ],
+            "checkUnderstanding": [
+              "How did the 9/11 attacks shift U.S. and international security priorities from Cold War deterrence to counterterrorism and prolonged wars in Afghanistan and Iraq?",
+              "Why did the Arab Spring lead to democratic reforms in Tunisia at first, while escalating into brutal civil wars in Syria and Yemen?",
+              "What human and political challenges have mass refugee movements from the Syrian Civil War created for neighboring Middle Eastern countries and Europe?"
+            ],
+            "discussion": [
+              "Why did the hopes of the 2011 Arab Spring for accountable government and economic opportunity prove so difficult to sustain across most of the Middle East and North Africa?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-23-1",
+              "sectionNumber": "23.1",
+              "title": "Post-Cold War Conflicts, 9/11 & the War on Terror",
+              "pages": "356–363",
+              "keyFacts": [
+                "In 1990, Iraqi dictator Saddam Hussein invaded neighboring Kuwait, prompting a U.S.-led United Nations coalition to expel Iraqi forces in the Persian Gulf War (1990–91) while leaving Hussein in power under strict sanctions.",
+                "On September 11, 2001, the extremist network Al-Qaeda, led by Osama bin Laden, carried out the 9/11 attacks by hijacking passenger planes in the United States, killing nearly 3,000 people and prompting the U.S.-declared War on Terror.",
+                "In October 2001, the United States and allied forces launched the Afghanistan War to topple the Taliban regime that sheltered Al-Qaeda; although the Taliban were ousted initially, a twenty-year insurgency ended with the Taliban returning to power in 2021.",
+                "In 2003, the United States and a smaller coalition launched the Iraq War (2003), overthrowing Saddam Hussein on the disputed claim that Iraq possessed weapons of mass destruction—a conflict that sparked sectarian violence, destabilized the region, and cost hundreds of thousands of lives."
+              ],
+              "vocab": [
+                {
+                  "term": "Persian Gulf War (1990–91)",
+                  "definition": "The UN-authorized military campaign led by the United States to liberate Kuwait after Iraq’s invasion in August 1990."
+                },
+                {
+                  "term": "Saddam Hussein",
+                  "definition": "The authoritarian president of Iraq (1979–2003) whose invasions of Iran and Kuwait and brutal rule led to international sanctions and his overthrow in 2003."
+                },
+                {
+                  "term": "9/11 attacks",
+                  "definition": "The coordinated September 11, 2001 terrorist attacks by Al-Qaeda hijackers on the World Trade Center, the Pentagon, and Flight 93 in the United States."
+                },
+                {
+                  "term": "Al-Qaeda",
+                  "definition": "A militant Islamist terrorist network founded in the late 1980s that carried out the 9/11 attacks and targeted Western and regional governments."
+                },
+                {
+                  "term": "Osama bin Laden",
+                  "definition": "The founder and leader of Al-Qaeda who directed the 9/11 attacks and was killed by U.S. special forces in Pakistan in 2011."
+                },
+                {
+                  "term": "War on Terror",
+                  "definition": "The global military, intelligence, and diplomatic campaign launched by the United States and allies after 9/11 to combat terrorist organizations and regimes backing them."
+                },
+                {
+                  "term": "Afghanistan War",
+                  "definition": "The 2001–2021 conflict in which U.S. and allied forces overthrew the Taliban after 9/11 and fought a prolonged insurgency before withdrawing."
+                },
+                {
+                  "term": "Taliban",
+                  "definition": "A hardline Islamist movement that ruled Afghanistan from 1996 to 2001, sheltered Al-Qaeda, and regained power in 2021."
+                },
+                {
+                  "term": "Iraq War (2003)",
+                  "definition": "The 2003–2011 U.S.-led invasion and occupation of Iraq that deposed Saddam Hussein and triggered years of insurgency and sectarian conflict."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u9-middle-east-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "UN Security Council Resolution 1368 & Global Solidarity Statements (September 2001)",
+                  "type": "Diplomatic Resolution · Comparing Viewpoints",
+                  "hook": "Immediately after 9/11, the UN Security Council condemned the attacks as a threat to international peace and recognized the right of self-defense. How did international solidarity shape the opening phase of the War on Terror?"
+                },
+                {
+                  "title": "Middle Eastern Civilian Voices on Sovereignty & Stability (2003–2006)",
+                  "type": "Oral History · Comparing Viewpoints",
+                  "hook": "Residents of Baghdad and Amman express frustration with both authoritarian rule and foreign military occupation, fearing civil conflict and loss of national sovereignty. How do local civilian priorities differ from superpower security goals?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-23-2",
+              "sectionNumber": "23.2",
+              "title": "The Arab Spring & Regional Humanitarian Crises",
+              "pages": "364–371",
+              "keyFacts": [
+                "Beginning in late 2010 and 2011, the Arab Spring (2011) swept across North Africa and the Middle East as citizens protested unemployment, corruption, and decades of authoritarian rule.",
+                "Starting in Tunisia—where protests forced President Zine El Abidine Ben Ali to step down—demonstrators used social media protests to coordinate massive rallies, most famously in Egypt (Tahrir Square), where President Hosni Mubarak resigned after 18 days.",
+                "While Tunisia achieved a fragile democratic transition for a time, military coups, economic strain, and counterrevolutions reversed gains in Egypt and elsewhere, showing the difficulty of building stable democratic institutions.",
+                "In Syria and Yemen, peaceful protests met violent state crackdowns and foreign intervention, igniting the devastating Syrian Civil War and a prolonged war in Yemen that displaced millions of refugees and created some of the world’s worst humanitarian emergencies."
+              ],
+              "vocab": [
+                {
+                  "term": "Arab Spring (2011)",
+                  "definition": "A wave of pro-democracy protests, uprisings, and rebellions across North Africa and the Middle East beginning in late 2010 and 2011."
+                },
+                {
+                  "term": "Tunisia",
+                  "definition": "The North African nation where the Arab Spring began in December 2010, toppling long-time ruler Ben Ali and briefly establishing a multi-party democracy."
+                },
+                {
+                  "term": "Egypt (Tahrir Square)",
+                  "definition": "The central Cairo plaza that became the iconic gathering site of mass 2011 protests demanding the resignation of President Hosni Mubarak."
+                },
+                {
+                  "term": "Syrian Civil War",
+                  "definition": "The brutal multi-sided conflict beginning in 2011 after Bashar al-Assad’s government violently suppressed protests, drawing in regional and global powers."
+                },
+                {
+                  "term": "refugees",
+                  "definition": "People forced to flee their home countries due to war, persecution, or violence and seek safety across international borders."
+                },
+                {
+                  "term": "Yemen",
+                  "definition": "The Arabian Peninsula nation plunged into civil war and severe famine after 2014 as Houthi rebels, government forces, and regional coalitions fought for control."
+                },
+                {
+                  "term": "social media protests",
+                  "definition": "Political demonstrations organized, documented, and amplified through platforms such as Facebook, Twitter, and YouTube to bypass state-controlled media."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Eyewitness Accounts from Tunis & Tahrir Square (January–February 2011)",
+                  "type": "Protestor Diaries · Comparing Viewpoints",
+                  "hook": "Young demonstrators in Tunisia and Egypt describe using smartphones to share rally times and demand \"bread, freedom, and social justice.\" What unified protesters across different social classes during those first weeks?"
+                },
+                {
+                  "title": "UNHCR Report on Syrian Displacement & Host Communities (2015)",
+                  "type": "Humanitarian Report · Comparing Viewpoints",
+                  "hook": "The UN refugee agency documents millions of Syrians fleeing to Jordan, Lebanon, Turkey, and Europe, straining schools, hospitals, and aid budgets. What responsibilities do neighboring states and wealthier nations share in a refugee crisis?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-24",
+          "chapterNumber": 24,
+          "title": "Persistent Authoritarianism & Regional Conflicts (1991–Present)",
+          "pageRange": "372–387",
+          "essentialQuestion": "Why did hereditary dictatorships, democratic backsliding, and ethnic conflicts persist after the Cold War—even as many nations transitioned toward multi-party democracy?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Trace the hereditary leadership of North Korea from Kim Il Sung to Kim Jong Il and Kim Jong Un, and explain how nuclear weapons and international sanctions shape the regime’s survival.",
+              "Explain how Cuba maintained one-party communist rule after the Soviet collapse and how Nicaragua experienced democratic backsliding under Daniel Ortega.",
+              "Define ethnic cleansing and explain how it occurred during the Yugoslav Wars in the 1990s.",
+              "Describe the causes and global failure to prevent the Rwandan Genocide (1994).",
+              "Explain the conflict in Sudan’s Darfur region and how decades of civil war led to the independence of South Sudan (2011).",
+              "Define democratization and give examples of regions where multi-party elections expanded in the 1990s alongside places where authoritarianism persisted."
+            ],
+            "checkUnderstanding": [
+              "How did isolated regimes like North Korea and Cuba survive the loss of Soviet economic subsidies after 1991?",
+              "Why did the breakup of Yugoslavia and ethnic divisions in Rwanda lead to mass atrocities despite the end of Cold War superpower rivalry?",
+              "What factors help explain why some countries consolidated multi-party democracy after 1991 while others experienced democratic backsliding?"
+            ],
+            "discussion": [
+              "After witnessing the Rwandan Genocide and the Yugoslav Wars in the 1990s, when—if ever—should the international community intervene militarily to stop mass atrocities inside a sovereign nation?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-24-1",
+              "sectionNumber": "24.1",
+              "title": "Post-Cold War Dictatorships: East Asia & Latin America",
+              "pages": "372–379",
+              "keyFacts": [
+                "Even after the Soviet Union dissolved in 1991, several authoritarian states endured by tightening political control and adapting their economies; in East Asia, North Korea remained a hereditary dictatorship ruled successively by founder Kim Il Sung, his son Kim Jong Il, and grandson Kim Jong Un.",
+                "Facing severe economic hardship and famine in the 1990s, North Korea prioritized building nuclear weapons and ballistic missiles to deter foreign intervention, triggering strict international sanctions that further isolated its economy.",
+                "In the Caribbean, Cuba survived the loss of Soviet aid by expanding tourism and modest private enterprise while preserving one-party communist rule and strict limits on political opposition.",
+                "In Central America, Nicaragua transitioned to multi-party elections in 1990, yet former Sandinista leader Daniel Ortega returned to the presidency in 2007 and dismantled judicial independence, press freedom, and opposition parties in a stark example of democratic backsliding."
+              ],
+              "vocab": [
+                {
+                  "term": "Kim Il Sung",
+                  "definition": "The founder and first supreme leader of communist North Korea (1948–1994), who established a personality cult and hereditary state."
+                },
+                {
+                  "term": "Kim Jong Il",
+                  "definition": "The son of Kim Il Sung who ruled North Korea from 1994 to 2011, prioritizing the military and nuclear program during severe economic crisis."
+                },
+                {
+                  "term": "Kim Jong Un",
+                  "definition": "The third-generation leader of North Korea (since 2011) who accelerated nuclear weapons and long-range missile testing."
+                },
+                {
+                  "term": "North Korea",
+                  "definition": "The isolated East Asian state officially called the Democratic People’s Republic of Korea, governed since 1948 as a totalitarian hereditary dictatorship."
+                },
+                {
+                  "term": "nuclear weapons",
+                  "definition": "Explosive devices deriving destructive power from nuclear fission or fusion, pursued by North Korea as a deterrent despite global opposition."
+                },
+                {
+                  "term": "sanctions",
+                  "definition": "Economic or diplomatic penalties—such as trade bans and asset freezes—imposed by countries or the UN to pressure a government to change its behavior."
+                },
+                {
+                  "term": "Cuba",
+                  "definition": "The Caribbean island nation governed by a one-party communist system since 1959 that adapted economically after losing Soviet subsidies in 1991."
+                },
+                {
+                  "term": "Nicaragua",
+                  "definition": "A Central American nation that held competitive elections in 1990 after a decade of Sandinista rule and civil war, before sliding back into authoritarianism."
+                },
+                {
+                  "term": "Daniel Ortega",
+                  "definition": "Nicaraguan revolutionary leader and president (1985–1990; 2007–present) who consolidated personal control by jailing rivals and silencing independent media."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u9-authoritarian-democracy-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "IAEA & UN Security Council Statements on North Korean Nuclear Tests (2006–2017)",
+                  "type": "International Statement · Comparing Viewpoints",
+                  "hook": "Nuclear inspectors and UN diplomats condemn North Korea’s weapons tests as violations of international law and impose tighter sanctions, while Pyongyang insists nuclear weapons are essential for regime survival. How do security fears drive this stalemate?"
+                },
+                {
+                  "title": "Latin American Journalists on Democratic Backsliding in Nicaragua (2018–2021)",
+                  "type": "Regional Commentary · Comparing Viewpoints",
+                  "hook": "Exiled Nicaraguan reporters describe how elections can be hollowed out when courts, police, and electoral boards are controlled by one leader. What distinguishes a genuine democracy from a state that merely holds elections?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-24-2",
+              "sectionNumber": "24.2",
+              "title": "Sub-Saharan Africa, the Balkans & Democratic Transitions",
+              "pages": "380–387",
+              "keyFacts": [
+                "The 1990s brought a major wave of democratization across Eastern Europe, Latin America, and parts of Africa—including South Africa’s first multiracial democratic election in 1994—as millions gained voting rights and multi-party competition.",
+                "Yet the decade also witnessed horrific ethnic conflicts: during the Rwandan Genocide (1994), Hutu extremists murdered roughly 800,000 Tutsis and moderate Hutus in 100 days while UN peacekeepers lacked the mandate and troops to stop the slaughter.",
+                "In Southeastern Europe, the collapse of Yugoslavia ignited the Yugoslav Wars (1991–2001), marked by ethnic cleansing—the forced removal or murder of rival ethnic groups in Bosnia and Kosovo—before international intervention and war-crimes tribunals helped restore peace.",
+                "In Northeast Africa, Sudan’s long civil wars and state-backed violence in the western region of Darfur displaced millions; in 2011, southern voters chose independence to create South Sudan (2011), though the new nation soon faced its own internal conflicts."
+              ],
+              "vocab": [
+                {
+                  "term": "Rwandan Genocide (1994)",
+                  "definition": "The 100-day mass murder of approximately 800,000 Tutsis and moderate Hutus by extremist militias and government forces in Rwanda in 1994."
+                },
+                {
+                  "term": "Sudan",
+                  "definition": "A large Northeast African nation wracked by decades of north-south civil war, military coups, and regional atrocities after independence."
+                },
+                {
+                  "term": "Darfur",
+                  "definition": "A western region of Sudan where government forces and allied militias carried out mass killings and displacement of non-Arab civilians starting in 2003."
+                },
+                {
+                  "term": "South Sudan (2011)",
+                  "definition": "The world’s newest internationally recognized nation, gaining independence from Sudan in 2011 following a referendum after decades of civil war."
+                },
+                {
+                  "term": "Yugoslav Wars",
+                  "definition": "A series of ethnic and nationalist wars (1991–2001) fought during the violent breakup of Yugoslavia into independent Balkan states."
+                },
+                {
+                  "term": "ethnic cleansing",
+                  "definition": "The systematic forced removal, intimidation, or murder of an ethnic or religious group from a territory to make it ethnically homogeneous."
+                },
+                {
+                  "term": "democratization",
+                  "definition": "The transition of a country from authoritarian or one-party rule toward competitive multi-party elections, rule of law, and civil liberties."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "UN Secretary-General Kofi Annan on Peacekeeping Failures in Rwanda & Bosnia (1999)",
+                  "type": "UN Reflection · Comparing Viewpoints",
+                  "hook": "Annan acknowledges that the international community failed to act decisively when warning signs of genocide appeared in Rwanda and Srebrenica. What political obstacles prevented UN member states from intervening sooner?"
+                },
+                {
+                  "title": "Juba Independence Day Celebrations: South Sudanese Voices (July 2011)",
+                  "type": "News Dispatch · Comparing Viewpoints",
+                  "hook": "Crowds in Juba celebrate raising South Sudan’s flag after decades of war, expressing hope for schools, peace, and self-rule. Why did winning formal independence prove only the first step toward lasting stability?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-25",
+          "chapterNumber": 25,
+          "title": "Human Rights, Public Health & Climate Challenges (1991–Present)",
+          "pageRange": "388–411",
+          "essentialQuestion": "How have international institutions, scientists, and citizens cooperated—and disagreed—over global health crises, human rights, and climate change in the 21st century?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Describe the role of the World Health Organization (WHO) during global health emergencies such as the HIV/AIDS epidemic and the COVID-19 pandemic.",
+              "Explain why access to vaccines and medical treatments highlighted global inequality during both HIV/AIDS and COVID-19.",
+              "Define human rights and explain how NGOs work to protect refugees and hold governments accountable.",
+              "Explain how burning fossil fuels releases greenhouse gases and increases carbon emissions that drive climate change.",
+              "Compare renewable energy sources with fossil fuels and explain the goal of sustainability.",
+              "Describe the purpose of the Paris Agreement (2015) and why countries disagree over how to share the costs of cutting emissions."
+            ],
+            "checkUnderstanding": [
+              "How did international cooperation speed up the development of COVID-19 vaccines, and why did unequal distribution remain a major global challenge?",
+              "In what ways do NGOs complement or pressure national governments and the UN on human rights and refugee protection?",
+              "Why do developing and island nations often argue for \"climate justice\" when negotiating carbon-emission targets with wealthy industrialized countries?"
+            ],
+            "discussion": [
+              "What is the fairest way to balance rapid economic growth in developing nations with the urgent global need to cut carbon emissions and limit climate change?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-25-1",
+              "sectionNumber": "25.1",
+              "title": "Global Health, Inequality & Human Rights",
+              "pages": "388–395",
+              "keyFacts": [
+                "Global travel and trade accelerated the spread of infectious diseases, making the World Health Organization (WHO) central to coordinating disease surveillance, emergency guidelines, and vaccination campaigns.",
+                "The HIV/AIDS epidemic devastated sub-Saharan Africa and communities worldwide in the 1990s and 2000s until international funding and generic antiretroviral drugs made life-saving treatment widely affordable.",
+                "In 2020, the COVID-19 pandemic disrupted global supply chains, closed schools, and caused millions of deaths; scientists developed effective vaccines in record time, yet wealthier nations secured doses far earlier than many low-income countries.",
+                "Alongside UN agencies, independent NGOs (non-governmental organizations) such as Amnesty International, Doctors Without Borders, and Human Rights Watch monitored abuses, delivered medical aid, and advocated for the human rights of civilians and refugees worldwide."
+              ],
+              "vocab": [
+                {
+                  "term": "World Health Organization (WHO)",
+                  "definition": "The specialized United Nations agency founded in 1948 that coordinates international public health responses, disease tracking, and health standards."
+                },
+                {
+                  "term": "HIV/AIDS",
+                  "definition": "A viral disease that attacks the immune system, causing a devastating global epidemic from the 1980s onward before wider access to antiretroviral therapy."
+                },
+                {
+                  "term": "COVID-19 pandemic",
+                  "definition": "The global outbreak of a novel coronavirus beginning in late 2019 that caused millions of deaths, lockdowns, and major economic disruption."
+                },
+                {
+                  "term": "vaccines",
+                  "definition": "Medical preparations that train the immune system to recognize and fight specific pathogens, preventing severe illness and slowing outbreaks."
+                },
+                {
+                  "term": "human rights",
+                  "definition": "Basic freedoms and protections—such as life, liberty, free expression, and fair trial—believed to belong inherently to every person."
+                },
+                {
+                  "term": "NGOs",
+                  "definition": "Non-governmental organizations: independent, nonprofit groups that operate outside government control to provide humanitarian aid, research, or advocacy."
+                },
+                {
+                  "term": "refugees",
+                  "definition": "People forced to flee across international borders to escape war, persecution, or life-threatening disasters, entitled to protection under international law."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "WHO Briefing on Global Vaccine Equity During COVID-19 (2021)",
+                  "type": "Public Health Briefing · Comparing Viewpoints",
+                  "hook": "WHO officials warn that hoarding vaccines in wealthy nations prolongs the pandemic globally and leaves vulnerable populations unprotected. What practical and moral arguments support sharing vaccines worldwide?"
+                },
+                {
+                  "title": "NGO Human Rights Report on Global Displacement & Asylum (2022)",
+                  "type": "Human Rights Report · Comparing Viewpoints",
+                  "hook": "Human rights monitors document rising border pushbacks against refugees fleeing conflict and persecution, urging governments to uphold international asylum treaties. How do states balance border security with humanitarian obligations?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-25-2",
+              "sectionNumber": "25.2",
+              "title": "Climate Change, Energy & the Future",
+              "pages": "396–403",
+              "keyFacts": [
+                "Burning coal, oil, and natural gas—known as fossil fuels—releases heat-trapping greenhouse gases into the atmosphere, raising carbon emissions and driving long-term climate change marked by rising temperatures, stronger storms, and melting glaciers.",
+                "To slow warming, nearly every nation signed the Paris Agreement (2015), pledging voluntary national targets to limit global temperature rise well below 2°C and transition toward cleaner economies.",
+                "Falling costs for renewable energy—especially solar, wind, and battery storage—accelerated the shift toward sustainability, enabling cities and countries to generate electricity without burning fossil fuels.",
+                "However, sharp disagreements persisted over climate justice: developing nations and low-lying island states argued that historically high-emitting wealthy nations should finance green transitions and compensate vulnerable communities facing rising seas."
+              ],
+              "vocab": [
+                {
+                  "term": "climate change",
+                  "definition": "Long-term shifts in global temperatures and weather patterns driven primarily since the Industrial Revolution by human-caused greenhouse gas emissions."
+                },
+                {
+                  "term": "greenhouse gases",
+                  "definition": "Atmospheric gases—such as carbon dioxide and methane—that trap outgoing heat from Earth’s surface and warm the planet."
+                },
+                {
+                  "term": "carbon emissions",
+                  "definition": "The release of carbon dioxide and related gases into the atmosphere, largely from burning fossil fuels, industry, and deforestation."
+                },
+                {
+                  "term": "fossil fuels",
+                  "definition": "Nonrenewable energy sources—coal, oil, and natural gas—formed from ancient organic matter and burned for electricity, heating, and transport."
+                },
+                {
+                  "term": "renewable energy",
+                  "definition": "Energy generated from naturally replenishing sources such as sunlight, wind, water, and geothermal heat with minimal carbon emissions."
+                },
+                {
+                  "term": "Paris Agreement (2015)",
+                  "definition": "The landmark international climate accord signed by nearly 200 nations committing to reduce greenhouse gas emissions and limit global warming."
+                },
+                {
+                  "term": "sustainability",
+                  "definition": "Meeting present economic and human needs without depleting natural resources or harming ecosystems for future generations."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u9-climate-emissions-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The Paris Agreement: Core Goals & National Commitments (2015)",
+                  "type": "International Accord · Comparing Viewpoints",
+                  "hook": "The accord calls on every country to submit and strengthen emissions-reduction plans every five years while supporting adaptation in vulnerable regions. Why does the agreement rely on voluntary pledges rather than binding penalties?"
+                },
+                {
+                  "title": "Alliance of Small Island States Statement on Climate Justice (2021)",
+                  "type": "Diplomatic Statement · Comparing Viewpoints",
+                  "hook": "Leaders of low-lying Pacific and Caribbean islands warn that rising sea levels threaten their very survival despite their tiny share of global carbon emissions. Why do they demand financial compensation and faster cuts from major emitters?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-25-3",
+              "sectionNumber": "25.3",
+              "title": "The Dot-Com Boom & the Age of AI (~1995–Present)",
+              "pages": "404–411",
+              "keyFacts": [
+                "In the late 1990s, excitement over the early internet sparked the dot-com boom, as investors poured money into new online startups before the dot-com bust (2000–2002) wiped out companies whose hype outpaced early digital infrastructure—even though survivors soon transformed daily life through e-commerce and search.",
+                "Unlike the fragmented startup era of the 1990s, today’s artificial intelligence (AI) revolution is led by giant Big Tech platforms with massive computing power and is shaped by intense U.S.–China competition over advanced semiconductors and AI systems.",
+                "Training and running AI models requires vast data centers that consume enormous amounts of electricity and water, directly connecting digital growth to the climate change and renewable energy challenges discussed in Section 25.2.",
+                "AI and automation offer major productivity gains and new industries, yet they also raise concerns about worker displacement, the need for job reskilling, and a widening technology gap between wealthy and developing nations."
+              ],
+              "vocab": [
+                {
+                  "term": "dot-com boom",
+                  "definition": "The rapid late-1990s surge in investment, stock prices, and startup creation driven by excitement over the commercial internet."
+                },
+                {
+                  "term": "dot-com bust (2000–2002)",
+                  "definition": "The sharp stock market crash between 2000 and 2002 when many unprofitable internet startups collapsed after investor expectations outpaced actual revenue."
+                },
+                {
+                  "term": "e-commerce",
+                  "definition": "The buying and selling of goods and services over the internet, which survived the dot-com crash to transform global retail and logistics."
+                },
+                {
+                  "term": "Big Tech",
+                  "definition": "The largest and most influential technology corporations—such as Alphabet, Amazon, Apple, Meta, and Microsoft—that dominate cloud computing, search, and AI."
+                },
+                {
+                  "term": "artificial intelligence (AI)",
+                  "definition": "Computer systems capable of performing tasks that typically require human intelligence, such as recognizing patterns, translating languages, and generating text or images."
+                },
+                {
+                  "term": "automation",
+                  "definition": "The use of machines, robotics, or software to perform tasks with minimal human intervention, reshaping both factory work and white-collar jobs."
+                },
+                {
+                  "term": "data centers",
+                  "definition": "Large facilities packed with networked computer servers and cooling systems that store data, run cloud services, and power AI models."
+                }
+              ],
+              "figureIds": [
+                "hist-g10-u9-tech-waves-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Tech Optimist Commentary on the \"Information Superhighway\" & Early E-Commerce (1998)",
+                  "type": "Magazine Essay · Comparing Viewpoints",
+                  "hook": "Late-1990s commentators celebrate the internet as a borderless marketplace that will empower small entrepreneurs and democratize information. What benefits of early digital growth do they highlight?"
+                },
+                {
+                  "title": "Contemporary Economic & Policy Report on AI, Jobs & Energy Costs (2024)",
+                  "type": "Policy Analysis · Comparing Viewpoints",
+                  "hook": "Economists and energy analysts weigh AI’s productivity promise against potential job disruption and soaring data-center electricity demand. How do their concerns complicate 1990s tech optimism?"
                 }
               ],
               "workedExamples": [],
