@@ -7,7 +7,17 @@
 // When a textbook.json is added, historyData.js picks it up automatically and
 // the Open Textbook / Build Assignment buttons enable themselves.
 
+import {
+  FIGURES as worldHistoryFigures,
+  renderFigure as renderWorldHistoryFigure
+} from './world_history/figures.js';
+
 export const HISTORY_TRACKS = ['standard', 'honors', 'advanced'];
+
+// Subject -> figure library. Other history subjects stay empty until authored.
+const HISTORY_FIGURES = {
+  world_history: { figures: worldHistoryFigures, render: renderWorldHistoryFigure }
+};
 
 export const HISTORY_TRACK_LABELS = {
   standard: 'STANDARD',
@@ -198,6 +208,7 @@ function normalizeDataPath(path) {
 export function toHistoryCourse(entry, textbook = null) {
   const hasTextbook = Boolean(textbook && Array.isArray(textbook.units));
   const resolved = hasTextbook ? textbook : null;
+  const figureSet = HISTORY_FIGURES[entry.subject] || null;
   return {
     subject: entry.subject,
     courseId: entry.courseId,
@@ -220,8 +231,8 @@ export function toHistoryCourse(entry, textbook = null) {
       track: entry.track,
       units: []
     },
-    figures: {},
-    renderFigure: () => ''
+    figures: figureSet ? figureSet.figures : {},
+    renderFigure: (figureId) => (figureSet ? figureSet.render(figureId) : '')
   };
 }
 

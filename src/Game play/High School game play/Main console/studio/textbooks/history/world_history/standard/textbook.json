@@ -1,0 +1,2833 @@
+{
+  "id": "world_history-standard",
+  "subject": "world_history",
+  "title": "World History: Foundations to 1500",
+  "shortTitle": "WORLD HISTORY",
+  "tagline": "Grade 9 · 9 Units · Standard Track",
+  "edition": "Retro Academy History · Grade 9",
+  "gradeBand": "High School · Grade 9 · Standard",
+  "track": "standard",
+  "units": [
+    {
+      "id": "unit-1",
+      "unitNumber": 1,
+      "title": "Unit 1: Human Origins & the Ancient Near East",
+      "summary": "From the first Homo sapiens to the Persian Empire: how migration, farming, writing, and law built the first states of the ancient world.",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "chapterNumber": 1,
+          "title": "Prehistory & the Neolithic Revolution",
+          "pageRange": "4–19",
+          "essentialQuestion": "How did early human migrations and the shift from foraging to farming reshape social roles, technology, and the environment?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Out of Africa theory and the Paleolithic Era.",
+              "Explain how hunter-gatherers (foragers) got their food, and give one reason they migrated.",
+              "Define the Neolithic Revolution and domestication.",
+              "Explain how agriculture produced a surplus, and describe one way a surplus changed village life.",
+              "Define primary source, and explain why historians study artifacts such as the Blombos ochre as evidence."
+            ],
+            "checkUnderstanding": [
+              "What is the Out of Africa theory, and what evidence supports it?",
+              "How did the end of the last Ice Age help make the Neolithic Revolution possible?",
+              "Name two environmental effects of early farming.",
+              "How did living in one place change the work people did?"
+            ],
+            "discussion": [
+              "Were early farming villages better places to live than hunter-gatherer bands? Use evidence from both ways of life.",
+              "Which mattered more for early humans: cooperation or competition? Give an example from Unit 1."
+            ],
+            "writingPrompt": "Write a short paragraph explaining how farming changed one part of daily life—such as food supply, work, or social roles—for a Neolithic village. Use at least two key terms in your answer."
+          },
+          "sections": [
+            {
+              "id": "sec-1-1",
+              "sectionNumber": "1.1",
+              "title": "Human Origins & Early Migrations",
+              "pages": "4–11",
+              "keyFacts": [
+                "Homo sapiens first appeared in Africa about 300,000 years ago; the Out of Africa theory says modern humans spread from Africa in waves.",
+                "During the Paleolithic Era (Old Stone Age), people lived as hunter-gatherers (foragers) who moved with seasons and animal herds.",
+                "Migration across land bridges and coastlines carried humans into Asia, Australia, Europe, and the Americas by about 15,000 years ago.",
+                "Early foragers used stone tools, fire, and spoken language, and they left art and symbols such as the engraved ochre from Blombos Cave."
+              ],
+              "vocab": [
+                {
+                  "term": "Out of Africa theory",
+                  "definition": "The idea that modern humans (Homo sapiens) began in Africa and migrated outward to settle the rest of the world."
+                },
+                {
+                  "term": "Paleolithic Era",
+                  "definition": "The \"Old Stone Age\" (about 2.5 million to 10,000 BCE), when humans used stone tools and lived mostly as foragers."
+                },
+                {
+                  "term": "hunter-gatherers (foragers)",
+                  "definition": "People who survive by hunting animals, fishing, and collecting wild plants rather than farming."
+                },
+                {
+                  "term": "migration",
+                  "definition": "The movement of people from one region to settle in another."
+                },
+                {
+                  "term": "primary source",
+                  "definition": "A firsthand object, document, or artwork created during the time being studied, such as the Blombos ochre or a settlement plan."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u1-migrations-map",
+                "hist-g9-u1-timeline"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Blombos Cave Engraved Ochre",
+                  "author": "Unknown early Homo sapiens artist",
+                  "date": "c. 75,000 BCE · Blombos Cave, South Africa",
+                  "excerpt": "A flattened piece of red ochre about 6 cm long is scraped and engraved with a cross-hatched pattern of crossing lines. Other ochre pieces from the same layer carry similar designs.",
+                  "question": "What does the repeated design suggest about the way early humans could think and communicate?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-1-2",
+              "sectionNumber": "1.2",
+              "title": "The Neolithic Revolution & Early Villages",
+              "pages": "12–19",
+              "keyFacts": [
+                "The Neolithic Revolution was the shift from foraging to farming and herding, which began around 10,000 BCE.",
+                "Domestication changed wild plants and animals so people could rely on them for food, wool, and labor.",
+                "Farming produced surplus food, so not everyone had to farm and villages could grow larger.",
+                "Sedentary village life changed social roles: people built permanent homes, stored food, and developed new crafts and religious practices."
+              ],
+              "vocab": [
+                {
+                  "term": "Neolithic Revolution",
+                  "definition": "The change from hunting and gathering to farming and herding that began around 10,000 BCE."
+                },
+                {
+                  "term": "domestication",
+                  "definition": "The process of taming wild plants and animals for human use."
+                },
+                {
+                  "term": "agriculture",
+                  "definition": "The practice of growing crops and raising animals for food and other products."
+                },
+                {
+                  "term": "surplus",
+                  "definition": "Extra food or goods beyond what a family needs to survive."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u1-neolithic-hearths"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Çatalhöyük Settlement Plan",
+                  "author": "Unknown Neolithic residents of Çatalhöyük",
+                  "date": "c. 7000–5700 BCE · Anatolia (modern Turkey)",
+                  "excerpt": "The houses of Çatalhöyük stand shoulder to shoulder. There are almost no streets; people walked across flat roofs and entered their homes through openings in the roof. Families buried their dead beneath the floors and painted the walls with scenes of hunting and bulls.",
+                  "question": "What does this village plan reveal about how Neolithic people organized family life and community space?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-2",
+          "chapterNumber": 2,
+          "title": "Mesopotamia, Egypt & Early Empires",
+          "pageRange": "20–43",
+          "essentialQuestion": "How did river valley geography, writing systems, and early law codes allow rulers to build and justify centralized states?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Fertile Crescent and city-state.",
+              "Explain what cuneiform and Hammurabi's Code were, and define polytheism.",
+              "Define the Nile River delta, pharaoh, and dynasty.",
+              "Explain what hieroglyphics were, and locate the Kingdom of Kush (Nubia).",
+              "Identify the Phoenicians, and define monotheism.",
+              "Define the Persian Empire and explain who Cyrus the Great was."
+            ],
+            "checkUnderstanding": [
+              "Why did the first cities grow in river valleys such as the Tigris–Euphrates and the Nile?",
+              "What was cuneiform, and why did rulers and scribes use it?",
+              "How did Hammurabi's Code treat people of different social classes?",
+              "What role did the Nile play in the power of the pharaoh?",
+              "How did the Persian Empire govern the lands it conquered?"
+            ],
+            "discussion": [
+              "Compare how Mesopotamian city-states and the Egyptian pharaoh used writing and religion to keep order.",
+              "The Cyrus Cylinder calls Cyrus a liberator, while the Assyrian annals boast of terror. Why might two kings describe their rule in opposite ways?"
+            ],
+            "writingPrompt": "Write a short essay that explains how geography and writing helped rulers control people in either Mesopotamia or ancient Egypt. Use at least three key terms and one piece of evidence from a primary source."
+          },
+          "sections": [
+            {
+              "id": "sec-2-1",
+              "sectionNumber": "2.1",
+              "title": "Mesopotamia: City-States, Law & Writing",
+              "pages": "20–27",
+              "keyFacts": [
+                "The Fertile Crescent is an arc of rich land between the Tigris and Euphrates rivers where Mesopotamian civilization began.",
+                "Sumerian city-states such as Ur and Uruk each had their own ruler and fought for control of water and farmland.",
+                "Cuneiform began as picture signs pressed into clay and became the world's first fully developed writing system.",
+                "Hammurabi's Code, carved on a stone stele about 1754 BCE, set public rules and punishments for crimes across social classes."
+              ],
+              "vocab": [
+                {
+                  "term": "Fertile Crescent",
+                  "definition": "A curved region of fertile land in the Middle East that includes the Tigris and Euphrates river valleys."
+                },
+                {
+                  "term": "city-state",
+                  "definition": "An independent city that controls the surrounding countryside and acts like its own country."
+                },
+                {
+                  "term": "cuneiform",
+                  "definition": "A system of writing that uses wedge-shaped marks pressed into clay tablets; it was invented in Sumer."
+                },
+                {
+                  "term": "Hammurabi's Code",
+                  "definition": "A set of about 282 laws carved on a stone stele by King Hammurabi of Babylon around 1754 BCE."
+                },
+                {
+                  "term": "polytheism",
+                  "definition": "The belief in many gods; most ancient Mesopotamian and Egyptian religions were polytheistic."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u1-fertile-crescent"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Hammurabi's Code — Laws 196–199",
+                  "author": "King Hammurabi of Babylon",
+                  "date": "c. 1754 BCE · Babylon",
+                  "excerpt": "196. If a man destroys the eye of another man of the same rank, they shall destroy his eye. 197. If he breaks the bone of a man of the same rank, they shall break his bone. 198. If he destroys the eye of a commoner, he shall pay one mina of silver. 199. If he destroys the eye of a slave, he shall pay half the slave’s value.",
+                  "question": "How does the punishment change when the victim is a noble, a commoner, or a slave? What does this show about Mesopotamian society?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-2-2",
+              "sectionNumber": "2.2",
+              "title": "Ancient Egypt & Nubia (Kush)",
+              "pages": "28–35",
+              "keyFacts": [
+                "The Nile River flooded in a regular yearly cycle, leaving rich black silt that made farming possible in the desert.",
+                "Ancient Egypt was divided into Lower Egypt in the north (the delta) and Upper Egypt in the south along the river.",
+                "The pharaoh was seen as a god-king who kept order (ma'at) and was served by a large government of priests and scribes.",
+                "The Kingdom of Kush (Nubia), south of Egypt, traded with Egypt, conquered Egypt in the 8th century BCE, and later built its own cities such as Meroë."
+              ],
+              "vocab": [
+                {
+                  "term": "Nile River delta",
+                  "definition": "The fan-shaped area of fertile land in northern Egypt where the Nile River splits and empties into the Mediterranean Sea."
+                },
+                {
+                  "term": "pharaoh",
+                  "definition": "The supreme ruler of ancient Egypt, believed to be a god-king who maintained order and justice."
+                },
+                {
+                  "term": "dynasty",
+                  "definition": "A line of rulers from the same family who pass power from one generation to the next; ancient Egypt was ruled by a series of dynasties."
+                },
+                {
+                  "term": "hieroglyphics",
+                  "definition": "A writing system of ancient Egypt that used pictures and symbols to represent words, sounds, and ideas."
+                },
+                {
+                  "term": "Kingdom of Kush (Nubia)",
+                  "definition": "An ancient African kingdom along the upper Nile, south of Egypt, known for trade, archery, and ruling Egypt during the 25th Dynasty."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u1-nile-civilizations"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Hymn to the Nile",
+                  "author": "Ancient Egyptian scribe",
+                  "date": "c. 2100 BCE · Middle Kingdom Egypt",
+                  "excerpt": "Hail to you, O Nile, that flows from the earth to keep Egypt alive! If he is sluggish, the nostrils are stopped up and everyone is poor; the harvest is small and the people suffer. But when he rises, the land rejoices and every home has bread.",
+                  "question": "What does this hymn tell us about how Egyptians depended on the Nile?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-2-3",
+              "sectionNumber": "2.3",
+              "title": "Trade, Faith & Early Empires of the Near East",
+              "pages": "36–43",
+              "keyFacts": [
+                "The Phoenicians, a seafaring people on the eastern Mediterranean coast, built trading colonies and spread their phonetic alphabet.",
+                "Early monotheism—belief in one god—developed among the Israelites and later shaped Judaism, Christianity, and Islam.",
+                "The Persian Empire, founded by Cyrus the Great about 550 BCE, became the largest empire of its time through conquest and tolerant rule.",
+                "Persian kings divided the empire into satrapies (provinces) linked by roads such as the Royal Road, which helped trade and communication."
+              ],
+              "vocab": [
+                {
+                  "term": "Phoenicians",
+                  "definition": "A seafaring people from the eastern Mediterranean coast (modern Lebanon) known for trade, colonies, glass, purple dye, and the phonetic alphabet."
+                },
+                {
+                  "term": "monotheism",
+                  "definition": "The belief in a single god."
+                },
+                {
+                  "term": "Persian Empire",
+                  "definition": "A large empire founded by Cyrus the Great around 550 BCE that stretched from Egypt and Anatolia to the Indus River."
+                },
+                {
+                  "term": "Cyrus the Great",
+                  "definition": "The first Persian king, who conquered Babylon in 539 BCE and was known for allowing conquered peoples to keep their customs and religions."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The Cyrus Cylinder",
+                  "author": "Cyrus the Great, king of Persia",
+                  "date": "c. 539 BCE · Babylon",
+                  "excerpt": "I am Cyrus, king of the world. I entered Babylon in peace. I returned the people of the conquered lands to their homes and returned the gods to their temples. I protected the people from harm so that each might live in peace.",
+                  "question": "What does Cyrus say he did for the peoples he conquered, and why would he want this written down?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "unitNumber": 2,
+      "title": "Unit 2: South Asia",
+      "summary": "From the Indus Valley cities to the Delhi Sultanate: how geography, belief systems, empires, and Indian Ocean trade shaped societies across South Asia.",
+      "chapters": [
+        {
+          "id": "ch-3",
+          "chapterNumber": 3,
+          "title": "Indus Valley, Vedic Age & Early Belief Systems",
+          "pageRange": "44–67",
+          "essentialQuestion": "How did geography, migration, and new belief systems shape early societies across South Asia?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Indus River and Harappa.",
+              "Explain what Mohenjo-Daro and urban planning show about Indus cities.",
+              "Define the Vedas and Hinduism.",
+              "Explain dharma and karma in your own words.",
+              "Identify Siddhartha Gautama (Buddha) and the Four Noble Truths.",
+              "Define nirvana and Jainism."
+            ],
+            "checkUnderstanding": [
+              "Why do historians know less about the Indus Valley than about ancient Egypt or Mesopotamia?",
+              "How did the Vedas shape religion and social order in early South Asia?",
+              "How were Buddhism and Jainism similar, and how did each challenge Vedic traditions?"
+            ],
+            "discussion": [
+              "The Indus cities had advanced drainage and planning, yet we cannot read their writing. Which source would teach you more about daily Indus life: buildings or texts? Explain."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-3-1",
+              "sectionNumber": "3.1",
+              "title": "The Indus Valley Civilization (India & Pakistan)",
+              "pages": "44–51",
+              "keyFacts": [
+                "The Indus River flows through modern Pakistan and northwest India; its yearly floods left fertile soil for early farming villages.",
+                "Harappa and Mohenjo-Daro were large planned cities of the Indus Valley Civilization, built about 2600–1900 BCE.",
+                "Cities had grid streets, brick houses, covered drains, and a raised citadel, showing careful urban planning.",
+                "Historians cannot read the Indus script, so much of what we know comes from buildings, tools, seals, and trade goods."
+              ],
+              "vocab": [
+                {
+                  "term": "Indus River",
+                  "definition": "A river that rises in the Himalayas and flows through Pakistan into the Arabian Sea; its valley was home to one of the world's earliest civilizations."
+                },
+                {
+                  "term": "Harappa",
+                  "definition": "One of the two largest excavated cities of the Indus Valley Civilization, located in modern Pakistan, known for its planned streets and brick buildings."
+                },
+                {
+                  "term": "Mohenjo-Daro",
+                  "definition": "A major Indus Valley city in modern Pakistan (c. 2500 BCE), known for its grid streets, brick houses, and complex drainage system."
+                },
+                {
+                  "term": "urban planning",
+                  "definition": "The organized design of a city, including its streets, housing, water supply, and waste removal."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u2-indus-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Indus Valley Steatite Seal",
+                  "author": "Unknown Indus Valley craftsperson",
+                  "date": "c. 2200 BCE · Indus Valley (modern Pakistan and India)",
+                  "excerpt": "A small square seal carved from steatite (soapstone) shows a humped bull standing before a row of signs. Similar seals with animals and signs are found in Mesopotamian cities, far from the Indus Valley.",
+                  "question": "What do the animal carvings and the findspots of these seals tell us about Indus trade? Why is it hard to know what the signs mean?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-3-2",
+              "sectionNumber": "3.2",
+              "title": "The Vedic Age, Hinduism & Social Order",
+              "pages": "52–59",
+              "keyFacts": [
+                "After the Indus cities declined (c. 1900 BCE), Indo-Aryan peoples migrated into South Asia and composed the Vedas, a large collection of hymns and rituals.",
+                "The Vedas shaped early Hinduism, and priests taught that people gained good karma by following their dharma, or duty.",
+                "Society was divided into varnas (social classes), a system that later became linked with karma and reincarnation.",
+                "Over time, new teachers wrote the Upanishads and later the Bhagavad Gita, which asked deeper questions about the self, duty, and how to reach moksha."
+              ],
+              "vocab": [
+                {
+                  "term": "Vedas",
+                  "definition": "The ancient sacred texts of Hinduism, composed in Sanskrit by Indo-Aryan peoples between about 1500 and 500 BCE; they contain hymns, prayers, and rituals."
+                },
+                {
+                  "term": "Hinduism",
+                  "definition": "The major religion of South Asia that developed from Vedic traditions and teaches ideas such as dharma, karma, and reincarnation."
+                },
+                {
+                  "term": "dharma",
+                  "definition": "A person's duty and right conduct in life, based on their role, age, and place in society."
+                },
+                {
+                  "term": "karma",
+                  "definition": "The idea that a person's actions in this life affect their fate in this life or in a future life."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Rigveda — Purusha Sukta",
+                  "author": "Vedic poet-priests (rishis)",
+                  "date": "c. 1200 BCE · Vedic South Asia",
+                  "excerpt": "When they divided Purusha, the cosmic being, into how many parts did they divide him? His mouth became the Brahmin, his arms the warrior, his thighs the common people, and from his feet the servants were born.",
+                  "question": "According to this hymn, how did the four social groups come into being? What does this teach about Vedic ideas of social order?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-3-3",
+              "sectionNumber": "3.3",
+              "title": "Buddhism, Jainism & Regional Spread (incl. Nepal & Sri Lanka)",
+              "pages": "60–67",
+              "keyFacts": [
+                "Siddhartha Gautama (Buddha) was born at Lumbini (modern Nepal) around 563 BCE and left his palace to seek an end to suffering.",
+                "He taught the Four Noble Truths and the Eightfold Path, which explain suffering and the way to reach nirvana (release from rebirth).",
+                "Jainism, founded by Mahavira around the same time, taught ahimsa (nonviolence) and challenged Vedic animal sacrifice and social hierarchy.",
+                "Buddhism and Jainism both rejected the highest authority of Vedic priests and spread through trade, monasteries (sanghas), and royal support to Sri Lanka and beyond."
+              ],
+              "vocab": [
+                {
+                  "term": "Siddhartha Gautama (Buddha)",
+                  "definition": "An Indian prince and teacher (c. 563–483 BCE), known as the Buddha (\"the Enlightened One\"), who founded Buddhism."
+                },
+                {
+                  "term": "Four Noble Truths",
+                  "definition": "The Buddha's core teaching: life includes suffering; suffering comes from craving; suffering can end; and the Eightfold Path leads to its end."
+                },
+                {
+                  "term": "nirvana",
+                  "definition": "In Buddhism, the state of release from suffering and the cycle of rebirth."
+                },
+                {
+                  "term": "Jainism",
+                  "definition": "An Indian religion founded by Mahavira that teaches strict nonviolence, honesty, and self-control."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u2-religions-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The Buddha's First Sermon (Deer Park)",
+                  "author": "Siddhartha Gautama (the Buddha)",
+                  "date": "c. 528 BCE · Sarnath, near Varanasi",
+                  "excerpt": "The Buddha told five holy men: \"Life is filled with suffering: birth, aging, sickness, and death. Suffering comes from craving. But if craving ends, suffering ends. The way to end suffering is the Noble Eightfold Path: right understanding, right thought, right speech, right action, right livelihood, right effort, right mindfulness, and right concentration.\"",
+                  "question": "What does the Buddha say causes suffering, and how does he say people can end it?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-4",
+          "chapterNumber": 4,
+          "title": "Empires, Trade & Regional Kingdoms of South Asia",
+          "pageRange": "68–91",
+          "essentialQuestion": "How did empires, kingdoms, and Indian Ocean trade connect India with Sri Lanka, Bengal, and the Himalayas?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Mauryan Empire and Chandragupta Maurya.",
+              "Identify Ashoka and explain what the Edicts of Ashoka taught.",
+              "Define the Gupta Empire and the term golden age.",
+              "Explain the decimal system and the idea of zero.",
+              "Define Indian Ocean trade and monsoon winds.",
+              "Describe the Delhi Sultanate and define cultural diffusion."
+            ],
+            "checkUnderstanding": [
+              "How did Ashoka's view of rule change after the Kalinga War?",
+              "Why is the Gupta period called a golden age?",
+              "How did monsoon winds help ideas and goods move between India and its neighbors?"
+            ],
+            "discussion": [
+              "Ashoka chose to teach dhamma instead of fighting more wars. Was that a wise choice for an empire? Explain your reasoning."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-4-1",
+              "sectionNumber": "4.1",
+              "title": "The Mauryan Empire & Ashoka",
+              "pages": "68–75",
+              "keyFacts": [
+                "The Mauryan Empire was the first empire to unite most of the Indian subcontinent, founded about 322 BCE by Chandragupta Maurya.",
+                "Chandragupta built a strong central government and a large army, based at the capital Pataliputra.",
+                "His grandson Ashoka expanded the empire, but after the bloody Kalinga War (c. 261 BCE) he turned to nonviolence and Buddhism.",
+                "Ashoka carved the Edicts of Ashoka on rocks and pillars across the empire, teaching dhamma (moral duty) and tolerance."
+              ],
+              "vocab": [
+                {
+                  "term": "Mauryan Empire",
+                  "definition": "The first Indian empire (c. 322–185 BCE) that united most of the subcontinent under a strong central government."
+                },
+                {
+                  "term": "Chandragupta Maurya",
+                  "definition": "The founder of the Mauryan Empire and its first ruler, who took power about 322 BCE and built a large army and government."
+                },
+                {
+                  "term": "Ashoka",
+                  "definition": "The Mauryan emperor (c. 268–232 BCE) who spread Buddhism and wrote moral edicts after the Kalinga War."
+                },
+                {
+                  "term": "Edicts of Ashoka",
+                  "definition": "Rock and pillar inscriptions commissioned by Ashoka that taught dhamma (moral duty), nonviolence, and respect for all religions."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u2-maurya-gupta-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Ashoka's Rock Edict XIII",
+                  "author": "King Ashoka of the Mauryan Empire",
+                  "date": "c. 261 BCE · India",
+                  "excerpt": "When the Kalingans were conquered, 150,000 of their people were deported and many were killed. The Beloved of the Gods felt great remorse. He now teaches the practice of dhamma, so that people may live in peace and respect one another.",
+                  "question": "Why did Ashoka want his remorse written on rock for people to read? What does he say he will do instead of war?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-4-2",
+              "sectionNumber": "4.2",
+              "title": "The Kushan Crossroads & Gupta Golden Age (India & Gandhara)",
+              "pages": "76–83",
+              "keyFacts": [
+                "The Kushan Empire (c. 1st–3rd century CE) controlled the trade crossroads between India, Central Asia, and Rome through Gandhara.",
+                "The Gupta Empire (c. 320–550 CE) brought a period of peace and prosperity often called a golden age of Indian achievements.",
+                "Gupta advances included the decimal system, the idea of zero, and major work in astronomy, mathematics, and medicine.",
+                "Chinese Buddhist pilgrims such as Faxian travelled to India during the Gupta era and wrote about cities, rulers, and daily life."
+              ],
+              "vocab": [
+                {
+                  "term": "Gupta Empire",
+                  "definition": "An Indian empire (c. 320–550 CE) known for a golden age of arts, science, mathematics, and literature."
+                },
+                {
+                  "term": "decimal system",
+                  "definition": "A number system based on ten digits in which the value of a digit depends on its place; developed in India and spread through trade."
+                },
+                {
+                  "term": "zero",
+                  "definition": "The idea of using a symbol for \"nothing\" as a place holder in numbers, developed by Indian mathematicians and essential to modern mathematics."
+                },
+                {
+                  "term": "golden age",
+                  "definition": "A period of great peace, wealth, and achievement in the arts, science, and culture."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Faxian's Travel Account",
+                  "author": "Faxian, Chinese Buddhist pilgrim",
+                  "date": "c. 405 CE · Gupta India",
+                  "excerpt": "The people of this country are rich and happy. They do not kill living creatures, they do not drink wine, and they grow onions and garlic. The cities are crowded and the Buddhist monasteries are endowed by the kings.",
+                  "question": "What did Faxian admire about India? How might his own background as a Buddhist monk affect what he noticed and wrote?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-4-3",
+              "sectionNumber": "4.3",
+              "title": "Regional Kingdoms & Maritime Trade (Sri Lanka, Bengal & Chola)",
+              "pages": "84–91",
+              "keyFacts": [
+                "Indian Ocean trade linked India to Arabia, East Africa, Southeast Asia, and China, using monsoon winds that changed direction with the seasons.",
+                "The island kingdom of Sri Lanka became an important Buddhist center, while the Pala Empire in Bengal supported Buddhist learning.",
+                "The Chola Dynasty of southern India built a strong navy and controlled trade routes to Sri Lanka and Southeast Asia.",
+                "By the 1200s, the Delhi Sultanate ruled much of northern India; contact through trade and conquest spread goods, faiths, and ideas (cultural diffusion), including the growth of the Bhakti movement."
+              ],
+              "vocab": [
+                {
+                  "term": "Indian Ocean trade",
+                  "definition": "The long-distance exchange of goods and ideas across the Indian Ocean between India, Arabia, Africa, and Southeast Asia."
+                },
+                {
+                  "term": "monsoon winds",
+                  "definition": "Seasonal winds of the Indian Ocean that blow from one direction in summer and the opposite direction in winter, enabling sailing ships to travel."
+                },
+                {
+                  "term": "Delhi Sultanate",
+                  "definition": "A Muslim empire that ruled northern India from about 1206 to 1526 CE, founded by Turkic rulers from Central Asia."
+                },
+                {
+                  "term": "cultural diffusion",
+                  "definition": "The spread of ideas, customs, technologies, and religions from one culture to another through trade, migration, or conquest."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u2-indian-ocean-trade"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Ibn Battuta's Account of the Delhi Sultanate",
+                  "author": "Ibn Battuta, Moroccan traveler",
+                  "date": "c. 1334 CE · Delhi, India",
+                  "excerpt": "The city of Delhi is enormous and beautiful. The sultan holds great power, and his palace is open to visitors. The people are many and the markets are full of goods. The roads are safe for travelers because the sultan punishes robbers severely.",
+                  "question": "What does Ibn Battuta praise about Delhi? Why would a traveler from Morocco describe the sultan's power this way?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "unitNumber": 3,
+      "title": "Unit 3: East Asia — China",
+      "summary": "From the Shang dynasty to the early Qing: how dynasties, philosophies, technology, and global trade shaped Chinese civilization and connected it to the wider world.",
+      "chapters": [
+        {
+          "id": "ch-5",
+          "chapterNumber": 5,
+          "title": "Classical China — Early Dynasties & Philosophies (~1600 BCE – ~220 CE)",
+          "pageRange": "92–115",
+          "essentialQuestion": "How did early Chinese dynasties and philosophies balance order, tradition, and state power?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Shang and Zhou dynasties and explain the Mandate of Heaven.",
+              "Explain the dynastic cycle and describe how it shaped ideas of legitimate rule.",
+              "Define Confucianism, Daoism, Legalism, and filial piety.",
+              "Explain what Qin Shi Huangdi standardized and why the Great Wall was built.",
+              "Define the Han Dynasty and the Silk Road."
+            ],
+            "checkUnderstanding": [
+              "How did the Mandate of Heaven justify the Zhou conquest of the Shang and later rebellions?",
+              "How did Confucianism, Daoism, and Legalism each answer the question of how to create order?",
+              "How did the Qin and Han dynasties build and maintain a unified Chinese state?"
+            ],
+            "discussion": [
+              "Which school of thought—Confucianism, Daoism, or Legalism—would you choose to advise a ruler? Explain using evidence from the chapter."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-5-1",
+              "sectionNumber": "5.1",
+              "title": "Shang & Zhou: Early Dynasties & the Mandate of Heaven",
+              "pages": "92–99",
+              "keyFacts": [
+                "The Shang Dynasty (c. 1600–1046 BCE) was the first historically documented Chinese dynasty, centered on the Yellow River valley and known for bronze casting and oracle bones.",
+                "The Zhou Dynasty (c. 1046–256 BCE) overthrew the Shang and claimed the Mandate of Heaven, the idea that heaven grants rule to a just and effective king.",
+                "The Mandate of Heaven created the dynastic cycle: a dynasty rises, rules well, declines through corruption and disaster, loses heaven's favor, and is replaced.",
+                "Oracle bones were heated and cracked to ask ancestors about the future, and their inscriptions are the earliest surviving Chinese writing."
+              ],
+              "vocab": [
+                {
+                  "term": "Shang Dynasty",
+                  "definition": "The first historically documented Chinese dynasty (c. 1600–1046 BCE), known for bronze casting, oracle bones, and capital cities in the Yellow River valley."
+                },
+                {
+                  "term": "Zhou Dynasty",
+                  "definition": "The dynasty (c. 1046–256 BCE) that overthrew the Shang and ruled through the Mandate of Heaven and feudal lords."
+                },
+                {
+                  "term": "Mandate of Heaven",
+                  "definition": "The Chinese belief that a ruler holds power only with the approval of heaven; poor rule, disaster, or disorder could justify rebellion."
+                },
+                {
+                  "term": "dynastic cycle",
+                  "definition": "The pattern in Chinese history in which a dynasty rises, rules well, declines through corruption and disorder, loses the Mandate of Heaven, and is replaced."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u3-dynastic-cycle"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Shang Oracle Bone Inscription",
+                  "author": "Shang royal diviners",
+                  "date": "c. 1200 BCE · Yin (Anyang), Shang China",
+                  "excerpt": "On the day gui-chou, the king made a crack and asked: \"Will it rain this month?\" The crack showed a sign. The king read it and said: \"It will rain.\" Again he asked: \"Will the harvest be abundant?\" The crack answered: \"The ancestors are pleased.\" The king ordered ten cattle and five sheep to be offered to the royal ancestors.",
+                  "question": "What does the king ask the oracle bones, and what does he do after receiving the answer? What does this show about royal power and ancestor veneration?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-5-2",
+              "sectionNumber": "5.2",
+              "title": "Three Schools of Thought: Confucianism, Daoism & Legalism",
+              "pages": "100–107",
+              "keyFacts": [
+                "Confucianism, based on the teachings of Confucius (c. 551–479 BCE), taught that virtue, ritual, respect for family, and social harmony create a good society.",
+                "Daoism, associated with Laozi, taught that people should live in harmony with the Dao, or \"the Way,\" and avoid forcing or interfering with nature.",
+                "Legalism held that strict laws, clear rewards and punishments, and strong state power are needed to keep people orderly.",
+                "Filial piety, the duty of children to respect and care for parents and elders, became a core value shared across Chinese society."
+              ],
+              "vocab": [
+                {
+                  "term": "Confucianism",
+                  "definition": "The philosophy based on the teachings of Confucius that emphasizes virtue, ritual, respect for family, and social harmony."
+                },
+                {
+                  "term": "Daoism",
+                  "definition": "A Chinese philosophy and religion associated with Laozi that teaches people to live in harmony with the Dao, or \"the Way,\" and to avoid forcing things."
+                },
+                {
+                  "term": "Legalism",
+                  "definition": "A Chinese political philosophy that says strict laws, clear rewards and punishments, and strong state power are needed to keep order."
+                },
+                {
+                  "term": "filial piety",
+                  "definition": "The duty of children to respect, obey, and care for their parents and elders; a core value in Confucianism."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Comparing Viewpoints: The Analects, the Dao De Jing, and the Han Feizi",
+                  "author": "Confucius, Laozi, and Han Feizi (traditional attributions)",
+                  "date": "c. 5th–3rd century BCE · China",
+                  "excerpt": "The Analects: \"The gentleman seeks harmony, not agreement.\" The Dao De Jing: \"The best ruler is like water: he benefits all things without contending.\" The Han Feizi: \"Rewards must be certain and punishments clear; then the people will do what is right.\"",
+                  "question": "What does each thinker say is the best way to keep people good and society orderly? How do their answers differ?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-5-3",
+              "sectionNumber": "5.3",
+              "title": "Qin Unification & the Han Golden Age",
+              "pages": "108–115",
+              "keyFacts": [
+                "Qin Shi Huangdi (r. 221–210 BCE) unified China by conquest and standardized writing, weights, measures, coinage, and law.",
+                "The Qin built roads and began the Great Wall to defend China's northern frontier against nomadic raids.",
+                "The Han Dynasty (206 BCE–220 CE) expanded the empire, promoted Confucianism, and created a civil service based on examinations.",
+                "The Silk Road was a network of trade routes linking China to Central Asia, the Middle East, and the Mediterranean, carrying silk, ideas, and faiths."
+              ],
+              "vocab": [
+                {
+                  "term": "Qin Shi Huangdi",
+                  "definition": "The first emperor of a unified China (r. 221–210 BCE), who standardized writing, weights, and laws and began the Great Wall."
+                },
+                {
+                  "term": "Great Wall",
+                  "definition": "A long fortification wall on China's northern frontier, begun under Qin Shi Huangdi and rebuilt and expanded by later dynasties to defend against nomadic raids."
+                },
+                {
+                  "term": "Han Dynasty",
+                  "definition": "The Chinese dynasty (206 BCE–220 CE) that expanded the empire, created a civil service, and opened the Silk Road; a model of classical Chinese rule."
+                },
+                {
+                  "term": "Silk Road",
+                  "definition": "The network of land and sea trade routes that linked China to Central Asia, the Middle East, and the Mediterranean, named for the silk that traveled on it."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u3-qin-han-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Records of the Grand Historian — On Qin Shi Huangdi",
+                  "author": "Sima Qian",
+                  "date": "c. 94 BCE · Han China",
+                  "excerpt": "The First Emperor united the world and made the laws uniform. He standardized weights and measures and built roads and walls. Yet he taxed the people heavily, burned books, and buried scholars alive. His dynasty fell only a few years after his death.",
+                  "question": "What does Sima Qian praise and criticize about Qin Shi Huangdi? Why might a Han historian write this way?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-6",
+          "chapterNumber": 6,
+          "title": "Medieval China — Tang & Song Golden Ages (~581 CE – ~1279 CE)",
+          "pageRange": "116–131",
+          "essentialQuestion": "How did reunified dynasties, new technology, and expanding trade drive golden ages in medieval China?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Sui Dynasty, Tang Dynasty, and Grand Canal.",
+              "Explain how Buddhism in China grew and how the Sui and Tang reunited China.",
+              "Define the Song Dynasty and explain gunpowder, the magnetic compass, and movable type.",
+              "Describe how Song innovations changed trade, travel, and learning."
+            ],
+            "checkUnderstanding": [
+              "How did the Sui and Tang dynasties reunite China and build a strong central state?",
+              "Why did Buddhism grow in China, and how did it connect China to South Asia?",
+              "How did Song innovations such as gunpowder, the compass, and movable type change society?"
+            ],
+            "discussion": [
+              "Which Song invention changed daily life the most—gunpowder, the compass, or movable type? Explain your choice with evidence."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-6-1",
+              "sectionNumber": "6.1",
+              "title": "Period of Division Bridge, Sui & Tang Reunification",
+              "pages": "116–123",
+              "keyFacts": [
+                "After the Han Dynasty fell (220 CE), China split into rival states during the Period of Division, until the Sui Dynasty (581–618 CE) reunited it.",
+                "The Sui built the Grand Canal, a long waterway linking the Yellow River and Yangtze regions so grain and goods could move north to the capital.",
+                "The Tang Dynasty (618–907 CE) built a powerful, cosmopolitan empire with its capital at Chang'an, a center of trade, poetry, and international exchange.",
+                "Buddhism in China grew along the Silk Road, blended with Chinese traditions, and linked China to South Asia through pilgrims and translators."
+              ],
+              "vocab": [
+                {
+                  "term": "Sui Dynasty",
+                  "definition": "The short Chinese dynasty (581–618 CE) that reunited China after the Period of Division and built the Grand Canal."
+                },
+                {
+                  "term": "Tang Dynasty",
+                  "definition": "The Chinese dynasty (618–907 CE) known for a reunified empire, the capital Chang'an, cosmopolitan trade, and a flowering of poetry and art."
+                },
+                {
+                  "term": "Grand Canal",
+                  "definition": "A long artificial waterway linking the Yellow River and Yangtze River regions, built under the Sui to move grain and goods north to the capital."
+                },
+                {
+                  "term": "Buddhism in China",
+                  "definition": "The spread of Buddhism from India into China along the Silk Road, where it blended with Chinese ideas and became a major religion."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Buddhist Records of the Western Regions — On the Journey to India",
+                  "author": "Xuanzang, Tang Buddhist monk",
+                  "date": "c. 646 CE · Tang China",
+                  "excerpt": "I traveled west from Chang'an through the desert and over the mountains to reach the land of the Buddha. In India I studied with Buddhist teachers and collected sacred texts. When I returned, the emperor welcomed me to Chang'an, where scholars helped translate the texts into Chinese.",
+                  "question": "Why did Xuanzang travel to India, and how did the Tang court receive him? What does his journey show about contact between China and South Asia?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-6-2",
+              "sectionNumber": "6.2",
+              "title": "Song Dynasty: Innovation, Urbanization & Society",
+              "pages": "124–131",
+              "keyFacts": [
+                "The Song Dynasty (960–1279 CE) brought a long period of economic growth, city life, and remarkable technological invention.",
+                "Gunpowder, invented in China, was used in Song weapons and fireworks, while the magnetic compass helped sailors navigate the open sea.",
+                "Movable type, invented by Bi Sheng in the 11th century, allowed printers to compose pages with reusable characters and spread knowledge faster.",
+                "Song cities grew large and busy, with markets, paper money, and shops that sold printed books, tea, and imported goods."
+              ],
+              "vocab": [
+                {
+                  "term": "Song Dynasty",
+                  "definition": "The Chinese dynasty (960–1279 CE) known for technological innovation, a market economy, urbanization, and a refined elite culture."
+                },
+                {
+                  "term": "gunpowder",
+                  "definition": "A mixture of saltpeter, sulfur, and charcoal invented in Tang-era China and used for fireworks, weapons, and explosives in the Song period."
+                },
+                {
+                  "term": "magnetic compass",
+                  "definition": "A navigation device using a magnetized needle that points north, developed in China and used by Song sailors to find direction at sea."
+                },
+                {
+                  "term": "movable type",
+                  "definition": "A printing method that uses reusable individual characters to compose pages, invented in China by Bi Sheng in the 11th century."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u3-song-innovations"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "A Song Merchant Describes Hangzhou",
+                  "author": "Anonymous Song-era urban account",
+                  "date": "c. 1235 CE · Southern Song China",
+                  "excerpt": "The city of Hangzhou has many gates, and every day crowds come through them carrying fish, rice, silk, and firewood from the countryside. In the markets, shops selling paper money, tea, and printed books stay open late. Along the main street, houses of two or three stories stand close together, and men and women flock to the night markets.",
+                  "question": "What goods and activities does the account describe? What does this tell you about cities and trade in Song China?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-7",
+          "chapterNumber": 7,
+          "title": "Yuan, Ming & Early Qing — Empires & Global Trade (~1279 CE – ~1750 CE)",
+          "pageRange": "132–155",
+          "essentialQuestion": "How did Mongol rule, maritime voyages, and global silver trade reshape China and its ties to the wider world?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Mongol Empire, Kublai Khan, and the Yuan Dynasty.",
+              "Identify Marco Polo and describe what he wrote about China.",
+              "Define the Ming Dynasty, Zheng He, and the Forbidden City.",
+              "Explain what isolationism means and give one example from Ming or Qing China.",
+              "Define the Qing Dynasty, the Manchus, global trade, and silver."
+            ],
+            "checkUnderstanding": [
+              "How did the Mongols build and rule their empire, and what role did Kublai Khan play in China?",
+              "Why did the Ming sponsor Zheng He's voyages, and why did the voyages stop?",
+              "How did global trade and silver affect China under the Ming and early Qing?"
+            ],
+            "discussion": [
+              "Was Ming isolationism a wise policy or a missed opportunity? Use evidence about Zheng He's voyages and foreign trade."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-7-1",
+              "sectionNumber": "7.1",
+              "title": "The Yuan Dynasty: Mongol Rule & Exchange",
+              "pages": "132–139",
+              "keyFacts": [
+                "The Mongol Empire, founded by Genghis Khan in the early 1200s, grew into the largest land empire in history and connected Eurasia through trade and conquest.",
+                "Kublai Khan (r. 1260–1294) completed the conquest of China in 1279 and founded the Yuan Dynasty (1271–1368 CE).",
+                "The Yuan blended Mongol, Chinese, and Central Asian ways of rule, and Mongol peace made Silk Road travel safer for merchants and missionaries.",
+                "Marco Polo, a Venetian merchant, traveled through Mongol Asia and described Kublai Khan's court and Chinese cities in a book that shaped European ideas about China."
+              ],
+              "vocab": [
+                {
+                  "term": "Mongol Empire",
+                  "definition": "The vast empire founded by Genghis Khan in the early 1200s that, at its height, stretched from China to eastern Europe and connected Eurasia."
+                },
+                {
+                  "term": "Kublai Khan",
+                  "definition": "The Mongol ruler (r. 1260–1294) who completed the conquest of China and established the Yuan Dynasty."
+                },
+                {
+                  "term": "Yuan Dynasty",
+                  "definition": "The Mongol-led dynasty of China (1271–1368 CE), founded by Kublai Khan, that blended Mongol, Chinese, and Central Asian rule."
+                },
+                {
+                  "term": "Marco Polo",
+                  "definition": "A Venetian merchant who traveled through Mongol Asia in the late 1200s and described China and the court of Kublai Khan in a famous book."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Comparing Viewpoints: Marco Polo and Ibn Battuta on Mongol-Ruled China",
+                  "author": "Marco Polo and Ibn Battuta",
+                  "date": "c. 1298 and c. 1355 · Mongol-ruled China",
+                  "excerpt": "Marco Polo: \"The city of Kinsai is the greatest city in the world. Its streets are filled with merchants, and its markets offer spices, silk, and pearls.\" Ibn Battuta: \"The cities of this land are busy and full of crafts, but the customs of its rulers are very different from those of the lands of Islam.\"",
+                  "question": "How does Marco Polo describe the cities of Mongol China? How does Ibn Battuta's view differ, and why might two foreign travelers describe the same region differently?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-7-2",
+              "sectionNumber": "7.2",
+              "title": "Ming Dynasty: Maritime Voyages & the Forbidden City",
+              "pages": "140–147",
+              "keyFacts": [
+                "The Ming Dynasty (1368–1644 CE) restored Chinese rule after the Yuan and rebuilt the Great Wall and the Grand Canal.",
+                "Zheng He (c. 1371–1433) led seven large treasure fleets across the Indian Ocean, reaching Southeast Asia, India, Arabia, and East Africa.",
+                "The Forbidden City, built in Beijing in the early 1400s, became the imperial palace where Ming and Qing emperors lived and ruled.",
+                "After Zheng He's voyages, Ming rulers restricted maritime trade and turned toward isolationism, limiting contact with foreign countries."
+              ],
+              "vocab": [
+                {
+                  "term": "Ming Dynasty",
+                  "definition": "The Chinese dynasty (1368–1644 CE) that restored Chinese rule after the Yuan, rebuilt the Great Wall, and sponsored great maritime voyages."
+                },
+                {
+                  "term": "Zheng He",
+                  "definition": "A Ming admiral and explorer (c. 1371–1433) who led seven large treasure fleets across the Indian Ocean from China to Southeast Asia, India, Arabia, and East Africa."
+                },
+                {
+                  "term": "Forbidden City",
+                  "definition": "The imperial palace complex in Beijing built by the Ming in the early 1400s, where emperors lived and ruled for nearly 500 years."
+                },
+                {
+                  "term": "isolationism",
+                  "definition": "A policy of limiting contact and trade with foreign countries; Ming and later Qing rulers restricted maritime trade and foreign influence at times."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u3-zheng-he-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The Changle Inscription",
+                  "author": "Zheng He, Ming admiral",
+                  "date": "1431 CE · Changle, Fujian, China",
+                  "excerpt": "I have been ordered by the emperor to lead ships to the countries beyond the seas. We have crossed the ocean and reached more than thirty countries, bringing gifts and receiving envoys in return. The seas have been peaceful, and the people of distant lands have come to offer tribute.",
+                  "question": "What does Zheng He say the emperor sent him to do? What does the inscription claim about the results of the voyages?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-7-3",
+              "sectionNumber": "7.3",
+              "title": "Early Qing & the Global Silver Economy (~1644 – ~1750 CE)",
+              "pages": "148–155",
+              "keyFacts": [
+                "The Qing Dynasty (1644–1912 CE) was founded by the Manchus, a people from northeast China who conquered the Ming and expanded China's territory.",
+                "Global trade grew rapidly in the 1600s and 1700s, linking China to the Americas, Europe, and Japan through ocean routes.",
+                "Silver flowed into China from the Americas and Japan because foreign buyers paid for Chinese silk, tea, and porcelain in silver.",
+                "Qing emperors such as Kangxi managed this trade carefully, allowing foreign merchants at selected ports while limiting their contact with ordinary Chinese society."
+              ],
+              "vocab": [
+                {
+                  "term": "Qing Dynasty",
+                  "definition": "The last imperial dynasty of China (1644–1912 CE), founded by the Manchus, that expanded China's territory and economy."
+                },
+                {
+                  "term": "Manchus",
+                  "definition": "A people from northeast China (Manchuria) who conquered China in 1644 and founded the Qing Dynasty."
+                },
+                {
+                  "term": "global trade",
+                  "definition": "The exchange of goods, money, and ideas across oceans and continents; in the 1600s–1700s, a growing share of the world's silver flowed to China through this trade."
+                },
+                {
+                  "term": "silver",
+                  "definition": "A precious metal used as money in China and across the world; in the Ming–Qing era, silver from the Americas and Japan paid for Chinese silk, tea, and porcelain."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Kangxi Emperor's Edict to Foreign Traders",
+                  "author": "Kangxi Emperor of the Qing Dynasty",
+                  "date": "c. 1685 · Beijing, Qing China",
+                  "excerpt": "Traders from distant countries may come to our ports to buy tea, silk, and porcelain. They must obey our laws and be respectful. We permit trade because it brings goods to our people and shows the greatness of the empire. But we do not allow foreigners to settle and disturb our customs.",
+                  "question": "What does the Kangxi Emperor allow foreign traders to do, and what limits does he set? What does this show about Qing views of foreign trade?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "unitNumber": 4,
+      "title": "Unit 4: Korea, Japan & Southeast Asia",
+      "summary": "From the Korean Three Kingdoms and classical Japan to Joseon, Tokugawa Japan, and the maritime kingdoms of Southeast Asia: how these societies borrowed from India and China while building their own states, beliefs, writing, and trade.",
+      "chapters": [
+        {
+          "id": "ch-8",
+          "chapterNumber": 8,
+          "title": "Korea & Japan (~500 BCE – ~1750 CE)",
+          "pageRange": "156–179",
+          "essentialQuestion": "How did Korea and Japan borrow from Chinese culture while preserving their own political structures, beliefs, and identities?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Three Kingdoms and explain how Silla unified the Korean Peninsula.",
+              "Describe the Goryeo and Joseon dynasties and name one achievement of each.",
+              "Explain who King Sejong was and why he created Hangul.",
+              "Define Shinto, Buddhism in Japan, and the Heian Period.",
+              "Explain the role of the emperor (ceremonial), shogun, daimyo, and samurai, and define bushido.",
+              "Describe how the Tokugawa Shogunate limited foreign trade."
+            ],
+            "checkUnderstanding": [
+              "How did Korea and Japan each borrow from Chinese culture while keeping their own identity?",
+              "How did Shinto and Buddhism mix in Japan, and what did the Heian court value?",
+              "How did feudalism and the Tokugawa Shogunate bring order to Japan?"
+            ],
+            "discussion": [
+              "Evaluate this statement: \"Korea and Japan preserved their own identity mainly by limiting Chinese influence.\" Use evidence from at least two sections."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-8-1",
+              "sectionNumber": "8.1",
+              "title": "Ancient & Medieval Korea: Three Kingdoms to Joseon",
+              "pages": "156–163",
+              "keyFacts": [
+                "The Three Kingdoms—Goguryeo, Baekje, and Silla—fought for control of the Korean Peninsula from about the 1st century BCE; Silla won with Tang Chinese help and unified Korea in 668 CE.",
+                "The Goryeo Dynasty (918–1392 CE) adopted Buddhism and Chinese systems of government and produced fine celadon pottery and the Tripitaka Koreana.",
+                "The Joseon Dynasty (1392–1910 CE) was founded by Yi Seong-gye; it made Confucianism the state belief and invited Chinese learning.",
+                "King Sejong (r. 1418–1450) created Hangul, a native Korean alphabet, so that ordinary people could read and write more easily."
+              ],
+              "vocab": [
+                {
+                  "term": "Three Kingdoms (Goguryeo, Baekje, Silla)",
+                  "definition": "The three early Korean kingdoms that fought for control of the peninsula; Silla unified Korea in 668 CE with Tang Chinese help."
+                },
+                {
+                  "term": "Goryeo Dynasty",
+                  "definition": "The Korean dynasty (918–1392 CE) that adopted Buddhism and Chinese government models and produced celadon pottery and the Tripitaka Koreana."
+                },
+                {
+                  "term": "Joseon Dynasty",
+                  "definition": "The Korean dynasty (1392–1910 CE), founded by Yi Seong-gye, that made Confucianism the state belief and ruled from Hanyang (Seoul)."
+                },
+                {
+                  "term": "King Sejong",
+                  "definition": "The Joseon king (r. 1418–1450) who created Hangul so that ordinary Koreans could read and write easily."
+                },
+                {
+                  "term": "Hangul",
+                  "definition": "The Korean alphabet created under King Sejong and proclaimed in 1446, designed so that common people could learn to read and write."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u4-korea-japan-map",
+                "hist-g9-u4-hangul-kana-strip"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "King Sejong's Hunminjeongeum Preface (1446)",
+                  "author": "King Sejong of Joseon",
+                  "date": "1446 CE · Joseon Korea",
+                  "excerpt": "The sounds of our language are different from those of Chinese, and do not fit the Chinese characters. Therefore, even people who wish to express themselves cannot easily do so. Moved by this, I have created twenty-eight new letters, so that every person may easily learn them and use them every day, making their lives more convenient.",
+                  "question": "Why did King Sejong create Hangul, and whom did he want to help? What does this show about his goals for Joseon society?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-8-2",
+              "sectionNumber": "8.2",
+              "title": "Early Japan: Shinto, Nara & Heian Court Culture",
+              "pages": "164–171",
+              "keyFacts": [
+                "Japan is an archipelago of four main islands off the coast of East Asia, separated from Korea and China by sea.",
+                "Shinto, the native religion of Japan, honors kami (spirits) in nature and ancestors; the sun goddess Amaterasu is honored as the imperial ancestor.",
+                "Buddhism came to Japan from Korea and China in the 6th century and blended with Shinto, while Japan also borrowed Chinese writing, law, and city planning.",
+                "During the Heian Period (794–1185 CE), the imperial court at Heian (Kyoto) produced refined art, poetry, and literature, including Murasaki Shikibu's The Tale of Genji."
+              ],
+              "vocab": [
+                {
+                  "term": "archipelago",
+                  "definition": "A group of islands; Japan is an archipelago of four main islands and many smaller ones off the coast of East Asia."
+                },
+                {
+                  "term": "Shinto",
+                  "definition": "The native religion of Japan that honors kami (spirits) in nature and ancestors and emphasizes purity and ritual."
+                },
+                {
+                  "term": "Buddhism in Japan",
+                  "definition": "The form of Buddhism that came to Japan from Korea and China in the 6th century and blended with Shinto and Japanese traditions."
+                },
+                {
+                  "term": "Heian Period",
+                  "definition": "The period of Japanese history (794–1185 CE) when the imperial court at Heian (Kyoto) produced refined art, poetry, and court literature."
+                },
+                {
+                  "term": "Murasaki Shikibu",
+                  "definition": "A Heian court lady and author of The Tale of Genji, often called the world's first novel."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Murasaki Shikibu's The Tale of Genji (excerpt)",
+                  "author": "Murasaki Shikibu",
+                  "date": "c. 1010 CE · Heian Japan",
+                  "excerpt": "The rooms were arranged with care: screens painted with scenes of the seasons, fans and writing paper chosen for their colors, and incense that drifted through the hall. The ladies spoke of the moon, of fading flowers, and of the poems that best matched the moment. Even the paper and brushwork of a letter could reveal a person's taste and heart.",
+                  "question": "What does this passage show about the values and daily life of the Heian court? Why might court ladies write stories like this?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-8-3",
+              "sectionNumber": "8.3",
+              "title": "Feudal Japan & the Tokugawa Shogunate",
+              "pages": "172–179",
+              "keyFacts": [
+                "Japanese feudalism organized society into ranks: the emperor was a ceremonial figure, the shogun held real military power, and daimyo lords ruled lands with their samurai warriors.",
+                "Samurai followed bushido, a code of loyalty, honor, courage, and respect for their daimyo.",
+                "The Tokugawa Shogunate (1603–1868) united Japan under one strong shogun family, with its capital at Edo (Tokyo).",
+                "Tokugawa rulers limited foreign contact and controlled trade; Japan closed most ports to Europeans while trade with China and the Dutch continued at Nagasaki."
+              ],
+              "vocab": [
+                {
+                  "term": "feudalism",
+                  "definition": "A system of rule in which lords hold land and warriors serve them in exchange for land and protection; in Japan, daimyo relied on samurai."
+                },
+                {
+                  "term": "emperor (ceremonial)",
+                  "definition": "The Japanese emperor, honored as a sacred symbol of Japan but holding little real political power during the shogunate."
+                },
+                {
+                  "term": "shogun",
+                  "definition": "The military leader who held real power in feudal Japan and ruled through a warrior government."
+                },
+                {
+                  "term": "daimyo",
+                  "definition": "A powerful Japanese lord who controlled land and ruled a domain with the service of samurai."
+                },
+                {
+                  "term": "samurai",
+                  "definition": "A trained Japanese warrior who served a daimyo and followed the code of bushido."
+                },
+                {
+                  "term": "bushido",
+                  "definition": "The samurai code of loyalty, honor, courage, and discipline."
+                },
+                {
+                  "term": "Tokugawa Shogunate",
+                  "definition": "The military government (1603–1868) that united Japan under the Tokugawa family, ruled from Edo, and limited foreign contact."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u4-japan-feudal-pyramid"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Toyotomi Hideyoshi's Expulsion of Missionaries (1587)",
+                  "author": "Toyotomi Hideyoshi",
+                  "date": "1587 CE · Japan",
+                  "excerpt": "Having learned that foreign missionaries have come to our country to spread a doctrine different from ours, and that they persuade people to destroy the shrines and temples of Japan, we order them to leave. We do not forbid trade: merchants from foreign lands may continue to come and trade, for our ports remain open to ships carrying goods.",
+                  "question": "What does Hideyoshi order the missionaries to do, and what does he allow? Why might he want to keep trade open while expelling missionaries?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-9",
+          "chapterNumber": 9,
+          "title": "Southeast Asian Kingdoms (~500 BCE – ~1750 CE)",
+          "pageRange": "180–195",
+          "essentialQuestion": "How did monsoon winds, Indian and Chinese influences, and maritime trade shape Southeast Asia's mainland and island kingdoms?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define Southeast Asia and explain how monsoon winds shaped travel and trade.",
+              "Describe rice paddies, the Khmer Empire, and Angkor Wat.",
+              "Define Champa rice and explain its effect on farming and population.",
+              "Define maritime, the Strait of Malacca, and Srivijaya.",
+              "Describe Majapahit, Borobudur, and the Spice Islands.",
+              "Explain how kingdoms along the Strait of Malacca controlled sea trade."
+            ],
+            "checkUnderstanding": [
+              "How did monsoon winds, rice farming, and geography shape the mainland kingdoms?",
+              "How did the Khmer Empire build and support Angkor Wat?",
+              "How did maritime kingdoms such as Srivijaya and Majapahit gain wealth and power from trade?"
+            ],
+            "discussion": [
+              "Which factor shaped Southeast Asia more—Indian and Chinese influences or monsoon trade? Use evidence from the chapter."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-9-1",
+              "sectionNumber": "9.1",
+              "title": "Geography, Early Farming & Mainland Kingdoms (Khmer, Dai Viet, Champa)",
+              "pages": "180–187",
+              "keyFacts": [
+                "Southeast Asia lies between India and China; monsoon winds blow one direction in summer and the other in winter, making long-distance sea trade possible.",
+                "Rice paddies and farming supported large populations and early kingdoms in mainland Southeast Asia.",
+                "The Khmer Empire (802–1431 CE) built Angkor Wat, a vast temple to the Hindu god Vishnu, and used barays (huge rainwater tanks) to support farming.",
+                "Dai Viet in northern Vietnam and Champa in the south adopted Indian and Chinese ideas in different ways; Champa rice later spread to China and beyond."
+              ],
+              "vocab": [
+                {
+                  "term": "Southeast Asia",
+                  "definition": "The region between India and China that includes the mainland and the island chains of Indonesia, the Philippines, and nearby seas."
+                },
+                {
+                  "term": "monsoon winds",
+                  "definition": "Seasonal winds that blow in one direction in summer and the opposite direction in winter, allowing sailors to travel across the Indian Ocean and South China Sea."
+                },
+                {
+                  "term": "rice paddies",
+                  "definition": "Flooded fields where rice is grown; rice farming supported large populations and early kingdoms in Southeast Asia."
+                },
+                {
+                  "term": "Khmer Empire",
+                  "definition": "The powerful kingdom (802–1431 CE) in mainland Southeast Asia that built Angkor Wat and used large water tanks to support farming."
+                },
+                {
+                  "term": "Angkor Wat",
+                  "definition": "The great temple complex built by the Khmer Empire in the 1100s, first dedicated to the Hindu god Vishnu and later used by Buddhists."
+                },
+                {
+                  "term": "Champa rice",
+                  "definition": "A fast-ripening, drought-resistant rice variety grown in Champa (southern Vietnam) that spread to China and allowed more harvests each year."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u4-sea-kingdoms-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Zhou Daguan's Customs of Cambodia (1296)",
+                  "author": "Zhou Daguan, Chinese envoy",
+                  "date": "1296 CE · Angkor, Khmer Empire",
+                  "excerpt": "The king holds court beneath towers of gold and stone. In the markets, women sit before stalls selling silk, salt, fish, and rice; they are the ones who buy and sell, for trade is chiefly in their hands. The people bathe often and dress simply, and they honor the Buddhist monks and the spirits of the land.",
+                  "question": "What does Zhou Daguan describe in the markets and at court? What does his account show about Khmer society and religion?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-9-2",
+              "sectionNumber": "9.2",
+              "title": "Maritime Empires: Srivijaya, Majapahit & Trade (Indonesia & Malay World)",
+              "pages": "188–195",
+              "keyFacts": [
+                "Southeast Asia's sea trade depended on the Strait of Malacca, a narrow sea lane between the Malay Peninsula and Sumatra.",
+                "The Srivijaya Empire controlled the Malacca Strait and maritime trade from the 7th to the 13th century.",
+                "The Majapahit Empire ruled Java and much of the Indonesian islands in the 1300s and 1400s, and the Borobudur temple was built in Java by an earlier dynasty.",
+                "The Spice Islands (Maluku) produced cloves and nutmeg, and sailors from the Malay world carried these valuable goods across the Indian Ocean."
+              ],
+              "vocab": [
+                {
+                  "term": "maritime",
+                  "definition": "Having to do with the sea, ships, and sea trade; Southeast Asian kingdoms that depended on sea trade are called maritime states."
+                },
+                {
+                  "term": "Strait of Malacca",
+                  "definition": "The narrow sea passage between the Malay Peninsula and Sumatra that linked the Indian Ocean with the South China Sea."
+                },
+                {
+                  "term": "Srivijaya",
+                  "definition": "The maritime empire (c. 682–1100 CE) that controlled the Strait of Malacca and sea trade from its base at Palembang on Sumatra."
+                },
+                {
+                  "term": "Majapahit",
+                  "definition": "The Javanese empire (1293–1527 CE) that ruled Java and much of the Indonesian archipelago through trade and naval power."
+                },
+                {
+                  "term": "Borobudur",
+                  "definition": "A huge Buddhist temple built in central Java in the 9th century, one of the largest Buddhist monuments in the world."
+                },
+                {
+                  "term": "Spice Islands",
+                  "definition": "The Maluku Islands in eastern Indonesia, famous for cloves and nutmeg that were traded across Asia and later to Europe."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Srivijaya Maritime Trade Inscription",
+                  "author": "Srivijaya rulers (Kedukan Bukit tradition)",
+                  "date": "c. 682 CE · Palembang, Sumatra",
+                  "excerpt": "On the seventh day of the month, the king of Srivijaya set out with a fleet of many ships. He conquered and brought the region under his rule, and he ordered that ships passing through these waters should come to the harbor and offer tribute. By this the kingdom grew great and prospered, and the sea lanes lay under its protection.",
+                  "question": "What does the inscription say the king did, and what did he demand from passing ships? What does this show about Srivijaya's control of sea trade?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "unitNumber": 5,
+      "title": "Unit 5: The Mediterranean & Europe",
+      "summary": "From Greek city-states and the Roman Empire to Byzantium, feudal Europe, the Crusades, the Renaissance, the Reformation, and the rise of early modern states: how Mediterranean and European societies shaped politics, belief, art, and science.",
+      "chapters": [
+        {
+          "id": "ch-10",
+          "chapterNumber": 10,
+          "title": "Classical Mediterranean — Greece & Rome (~800 BCE – ~476 CE)",
+          "pageRange": "196–219",
+          "essentialQuestion": "How did Greek city-states, Hellenistic conquests, and Roman law and empire shape politics, culture, and belief across the Mediterranean?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define polis (city-state) and describe Athens and Sparta.",
+              "Explain democracy in Athens and name the roles of Alexander the Great and Hellenistic culture.",
+              "Describe the Roman Republic and the roles of patricians, plebeians, Julius Caesar, and Augustus.",
+              "Define Pax Romana and explain how it affected trade and unity.",
+              "Describe Jesus of Nazareth, Christianity, Constantine, the Edict of Milan, and the fall of Rome in 476 CE."
+            ],
+            "checkUnderstanding": [
+              "How did the Greek city-states and Alexander the Great shape the Mediterranean world?",
+              "How did the Roman Republic change into an empire, and what did Pax Romana bring?",
+              "How did Christianity grow inside the Roman Empire, and why did the Western Empire fall?"
+            ],
+            "discussion": [
+              "Evaluate this statement: \"Rome fell mainly because of invasions from outside.\" Use evidence from at least two sections."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-10-1",
+              "sectionNumber": "10.1",
+              "title": "Ancient Greece & the Hellenistic World",
+              "pages": "196–203",
+              "keyFacts": [
+                "Greece is a mountainous peninsula and island region, so people formed separate polis (city-states) such as Athens and Sparta, each with its own laws and army.",
+                "Athens developed democracy, where citizens voted directly on laws, while Sparta was a military society ruled by an oligarchy and trained boys for war.",
+                "The Persian Wars (490–479 BCE) united the Greeks against Persia; afterwards Athens entered the Golden Age of Pericles and built the Parthenon, while the Peloponnesian War (431–404 BCE) weakened the city-states.",
+                "Philip II of Macedon and his son Alexander the Great conquered Greece, Egypt, Persia, and lands to the Indus; Alexander's conquests spread Hellenistic culture, a blend of Greek, Egyptian, Persian, and Indian ideas, centered on cities such as Alexandria."
+              ],
+              "vocab": [
+                {
+                  "term": "polis (city-state)",
+                  "definition": "An independent Greek city and the land around it, with its own government, laws, and army; Athens and Sparta were rival poleis."
+                },
+                {
+                  "term": "Athens",
+                  "definition": "The Greek city-state known for democracy, philosophy, and the arts, and for leading Greece in the Persian Wars."
+                },
+                {
+                  "term": "Sparta",
+                  "definition": "The Greek military city-state that trained boys for war, ruled through an oligarchy, and distrusted outside ideas."
+                },
+                {
+                  "term": "democracy",
+                  "definition": "A system of government in which citizens hold power and vote on laws; Athens practiced direct democracy."
+                },
+                {
+                  "term": "Alexander the Great",
+                  "definition": "The Macedonian king (r. 336–323 BCE) who conquered Egypt, Persia, and land to the Indus and spread Greek culture."
+                },
+                {
+                  "term": "Hellenistic culture",
+                  "definition": "The blend of Greek, Egyptian, Persian, and Indian culture that spread across the Mediterranean and Near East after Alexander's conquests."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u5-greece-hellenistic-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Pericles' Funeral Oration (from Thucydides)",
+                  "author": "Thucydides",
+                  "date": "c. 430 BCE · Athens",
+                  "excerpt": "Our constitution is called a democracy because power is in the hands not of a few but of the whole people. In our private disputes we are all equal before the law. We do not hate the stranger who seeks our city, and we offer our enemies a fair fight. We love beauty without losing our strength, and we love wisdom without losing our courage.",
+                  "question": "What does Pericles praise about Athens, and what does he claim makes the city great? Why might a leader say this at a public funeral?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-10-2",
+              "sectionNumber": "10.2",
+              "title": "The Roman Republic & Empire",
+              "pages": "204–211",
+              "keyFacts": [
+                "The Roman Republic (509–27 BCE) shared power among the Senate, consuls, and citizen assemblies, but patricians (nobles) held most power while plebeians (commoners) gained rights through protest and the Twelve Tables.",
+                "Rome expanded across Italy and the Mediterranean, defeating Carthage in the Punic Wars (264–146 BCE) and conquering Greece, Spain, Egypt, and Gaul.",
+                "Julius Caesar won civil war and made himself dictator for life, then was assassinated in 44 BCE; his adopted son Octavian defeated his rivals and became Augustus, the first Roman emperor, in 27 BCE.",
+                "Augustus and later emperors created the Pax Romana, a long period of Roman peace that linked the Mediterranean with roads, aqueducts, trade, and Roman law."
+              ],
+              "vocab": [
+                {
+                  "term": "Roman Republic",
+                  "definition": "The Roman system of government (509–27 BCE) in which citizens elected officials and the Senate advised, with power shared among several offices."
+                },
+                {
+                  "term": "patricians",
+                  "definition": "The wealthy noble families of Rome who held most land and political power in the early Republic."
+                },
+                {
+                  "term": "plebeians",
+                  "definition": "The common citizens of Rome, including farmers and artisans, who gained legal rights and a voice in government through protest."
+                },
+                {
+                  "term": "Julius Caesar",
+                  "definition": "The Roman general and politician who conquered Gaul, won civil war, and ruled as dictator until his assassination in 44 BCE."
+                },
+                {
+                  "term": "Augustus",
+                  "definition": "The title taken by Octavian, Rome's first emperor (r. 27 BCE–14 CE), who ended the Republic and began a long era of peace and reform."
+                },
+                {
+                  "term": "Pax Romana",
+                  "definition": "The Roman peace (c. 27 BCE–180 CE) when the Mediterranean world was united by Roman rule, roads, trade, and law."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u5-roman-empire-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The Twelve Tables",
+                  "author": "Roman plebeian leaders (compiled by the decemvirs)",
+                  "date": "c. 450 BCE · Rome",
+                  "excerpt": "If a man is summoned to court, he shall go. If he does not go, a witness may be called. A father shall hold power over his lawful children. If anyone sings or composes a charm to harm another's crops, he shall be put to death. A person who breaks a limb shall pay a penalty. No law may be made for one man alone.",
+                  "question": "What kinds of rules appear in the Twelve Tables? Why was it important for common Romans that the laws were written down?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-10-3",
+              "sectionNumber": "10.3",
+              "title": "Rise of Christianity & the Fall of the Western Empire",
+              "pages": "212–219",
+              "keyFacts": [
+                "Jesus of Nazareth, a Jew in Roman Judea, taught about love, forgiveness, and the kingdom of God; his followers believed he rose from the dead and spread Christianity.",
+                "Christianity grew across the empire through missionaries such as Paul of Tarsus, even though Roman officials sometimes persecuted Christians; it offered hope and community to all classes.",
+                "Emperor Constantine won a key battle in 312 CE and issued the Edict of Milan in 313 CE, which allowed Christians to worship freely; he also founded Constantinople as a new capital in the East.",
+                "The Western Roman Empire faced economic troubles, weak rulers, and Germanic invasions; in 476 CE the last western emperor was removed, but the Eastern empire survived for nearly a thousand more years."
+              ],
+              "vocab": [
+                {
+                  "term": "Jesus of Nazareth",
+                  "definition": "A Jewish teacher in Roman Judea whose life and teachings became the foundation of Christianity."
+                },
+                {
+                  "term": "Christianity",
+                  "definition": "The religion based on the teachings of Jesus, which spread across the Roman Empire and taught love and salvation."
+                },
+                {
+                  "term": "Constantine",
+                  "definition": "The Roman emperor (r. 306–337 CE) who legalized Christianity and founded Constantinople as a new capital."
+                },
+                {
+                  "term": "Edict of Milan",
+                  "definition": "The 313 CE decree by Constantine and Licinius that allowed Christians in the Roman Empire to worship freely."
+                },
+                {
+                  "term": "fall of Rome (476 CE)",
+                  "definition": "The date when the last Western Roman emperor was removed, marking the end of the Western Empire."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Pliny the Younger to Emperor Trajan (Letters, Book 10)",
+                  "author": "Pliny the Younger, Roman governor of Bithynia",
+                  "date": "c. 112 CE · Bithynia, Roman Empire",
+                  "excerpt": "I have never been present at the examination of Christians, so I am not sure what is usually punished. I asked whether they were Christians; those who repeated it three times I ordered to be taken away, for I thought their stubbornness deserved punishment. But some said they met before dawn and sang hymns to Christ as to a god. I released those who agreed to pray to our gods, so I ask your advice.",
+                  "question": "What is Pliny unsure about, and how does he treat the accused? What does this letter show about how Roman officials viewed Christianity?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-11",
+          "chapterNumber": 11,
+          "title": "Byzantium & Medieval Europe (~330 CE – ~1450 CE)",
+          "pageRange": "220–243",
+          "essentialQuestion": "How did the Byzantine Empire preserve Roman traditions in the East while feudalism, the Church, and crises reshaped Western Europe?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Byzantine Empire, Justinian I, Justinian's Code, Hagia Sophia, and the Eastern Orthodox Church.",
+              "Define the Middle Ages, Charlemagne, feudalism, manorialism, serfs, and the Roman Catholic Church.",
+              "Explain the crusades, Pope Urban II, and Saladin.",
+              "Describe Magna Carta, the Black Death, the Hundred Years' War, and Joan of Arc."
+            ],
+            "checkUnderstanding": [
+              "How did the Byzantine Empire keep Roman traditions while developing its own church and culture?",
+              "How did feudalism, manorialism, and the Church organize life in medieval Europe?",
+              "How did the Crusades, Magna Carta, and the Black Death change Europe?"
+            ],
+            "discussion": [
+              "Evaluate this statement: \"The Black Death was a disaster with no positive results.\" Use evidence from the chapter."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-11-1",
+              "sectionNumber": "11.1",
+              "title": "The Byzantine Empire & Kievan Rus",
+              "pages": "220–227",
+              "keyFacts": [
+                "The Byzantine Empire grew from the Eastern Roman Empire, with its capital at Constantinople; it was rich in trade and preserved Greek and Roman learning.",
+                "Justinian I (r. 527–565) reconquered parts of Italy and North Africa, built the Hagia Sophia, and ordered Justinian's Code, a collection of Roman laws that guided later legal systems.",
+                "Byzantines were largely Christian and developed the Eastern Orthodox Church, which honored icons and was led with the emperor's close involvement in church affairs.",
+                "Byzantine missionaries brought their faith to the Slavic peoples; the Slavs of Kievan Rus under Vladimir I adopted Orthodox Christianity around 988 CE, and the Cyrillic alphabet helped spread the faith and literacy."
+              ],
+              "vocab": [
+                {
+                  "term": "Byzantine Empire",
+                  "definition": "The Eastern Roman Empire, ruled from Constantinople, that preserved Greek and Roman traditions and lasted until 1453 CE."
+                },
+                {
+                  "term": "Justinian I",
+                  "definition": "The Byzantine emperor (r. 527–565) who reconquered parts of the West, built the Hagia Sophia, and ordered Justinian's Code."
+                },
+                {
+                  "term": "Justinian's Code",
+                  "definition": "The collection of Roman laws ordered by Justinian I that influenced later European legal systems."
+                },
+                {
+                  "term": "Hagia Sophia",
+                  "definition": "The great domed church built in Constantinople under Justinian I, later an Ottoman mosque."
+                },
+                {
+                  "term": "Eastern Orthodox Church",
+                  "definition": "The Christian church of the Byzantine East, which divided from the Roman Catholic Church in the Great Schism of 1054."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Procopius on Empress Theodora and the Nika Riots",
+                  "author": "Procopius, Byzantine court historian",
+                  "date": "c. 550 CE · Constantinople",
+                  "excerpt": "When the rioters set fire to the city, Justinian wanted to flee by sea. Theodora, who was more clever than any man of her time, rose and said: \"If you wish to save yourself, Caesar, the sea is ready. But consider: those who have worn the purple do not well endure to be exiles. I think that flight is unworthy of us. If it is your pleasure to flee, then take your treasure, but I shall stay. For I hold that the purple is a good burial garment.\" With these words she gave courage to the emperor and his council.",
+                  "question": "What does Theodora say to stop Justinian from fleeing, and what does she value most? What does this passage show about her role at court?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-11-2",
+              "sectionNumber": "11.2",
+              "title": "Feudal Europe & the Medieval Church",
+              "pages": "228–235",
+              "keyFacts": [
+                "After the fall of the Western Empire, the Middle Ages (c. 500–1500 CE) began; Germanic kingdoms such as the Franks rose, and Charlemagne was crowned emperor in 800 CE.",
+                "Feudalism organized society through vassals and fiefs: a lord gave land to a vassal in exchange for loyalty, military service, and advice.",
+                "Manorialism organized the economy of the manor: serfs farmed the lord's land and paid dues, while they were tied to the land and could not leave freely.",
+                "The Roman Catholic Church was the center of religious life, ran monasteries and schools, and claimed authority over kings on religious matters."
+              ],
+              "vocab": [
+                {
+                  "term": "Middle Ages",
+                  "definition": "The period of European history from about 500 to 1500 CE, between the fall of Rome and the Renaissance."
+                },
+                {
+                  "term": "Charlemagne",
+                  "definition": "The king of the Franks (r. 768–814) crowned emperor by the pope in 800 CE, who united much of Western Europe and promoted learning."
+                },
+                {
+                  "term": "feudalism",
+                  "definition": "The system of rule based on personal loyalty and land: lords granted fiefs to vassals in return for service and protection."
+                },
+                {
+                  "term": "manorialism",
+                  "definition": "The economic system of the medieval manor, in which serfs farmed the lord's land and owed labor and dues."
+                },
+                {
+                  "term": "serfs",
+                  "definition": "Peasants tied to a lord's land under manorialism who owed labor and could not leave the manor freely."
+                },
+                {
+                  "term": "Roman Catholic Church",
+                  "definition": "The Christian church of Western Europe, led by the pope in Rome, which shaped medieval religion, law, and learning."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u5-feudal-manor-diagram"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Medieval Feudal Oath of Fealty",
+                  "author": "Feudal lord and vassal (customary text)",
+                  "date": "c. 1000–1200 CE · Western Europe",
+                  "excerpt": "The vassal placed his hands between those of the lord and spoke: \"I swear that I shall be loyal to you as my lord, and that I shall guard your body, your honor, and your lands. I shall serve you in council and in war, and I shall not conceal from you any plan that may harm you. In return, you shall defend me and grant me the land that I may hold in your name.\"",
+                  "question": "What promises does the vassal make, and what does the lord promise in return? Why was this oath important in feudal society?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-11-3",
+              "sectionNumber": "11.3",
+              "title": "The Crusades, Magna Carta & the Black Death",
+              "pages": "236–243",
+              "keyFacts": [
+                "In 1095 Pope Urban II called for a crusade to retake Jerusalem and protect Byzantine lands; the Crusades sent armies from Europe to the eastern Mediterranean.",
+                "Crusaders and Muslim armies fought over Jerusalem and the Holy Land for centuries; leaders such as Saladin and Richard the Lionheart became famous.",
+                "English nobles forced King John to agree to Magna Carta in 1215 CE, which limited the king's power and protected some rights of the barons and the Church.",
+                "The Black Death (bubonic plague) reached Europe in 1347 and killed about a third of the population; the Hundred Years' War (1337–1453) between England and France ended with French victory, helped by Joan of Arc."
+              ],
+              "vocab": [
+                {
+                  "term": "Crusades",
+                  "definition": "A series of religious wars from 1096 to about 1291 in which European Christians tried to take control of Jerusalem and the Holy Land."
+                },
+                {
+                  "term": "Pope Urban II",
+                  "definition": "The pope who called the First Crusade in 1095 CE."
+                },
+                {
+                  "term": "Magna Carta",
+                  "definition": "The 1215 charter forced on King John of England that limited royal power and protected certain legal rights."
+                },
+                {
+                  "term": "Black Death (bubonic plague)",
+                  "definition": "The plague that spread through Europe from 1347, killing about a third of Europe's people and changing society."
+                },
+                {
+                  "term": "Hundred Years' War",
+                  "definition": "The long war (1337–1453) between England and France over French lands and the French throne."
+                },
+                {
+                  "term": "Joan of Arc",
+                  "definition": "A French peasant girl who led French armies during the Hundred Years' War and was captured and burned at the stake."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Pope Urban II's Call to Crusade (Council of Clermont)",
+                  "author": "Pope Urban II",
+                  "date": "1095 CE · Clermont, France",
+                  "excerpt": "A terrible report has come from the East: a foreign people, the Turks, have invaded the lands of the Christians, destroyed churches, and killed the faithful. The holy city of Jerusalem, which the Lord honored, has been taken. Let those who have fought among themselves turn their arms to this war. Whoever sets out and dies on the journey shall have forgiveness of his sins.",
+                  "question": "Why does Urban II call for war, and what reward does he promise? What does this speech show about the pope's authority?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-12",
+          "chapterNumber": 12,
+          "title": "Renaissance, Reformation & Early Modern Europe (~1300 CE – ~1750 CE)",
+          "pageRange": "244–259",
+          "essentialQuestion": "How did new ideas in art, religion, science, and government transform European society and power between 1300 and 1750?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Renaissance, humanism, and the printing press of Johannes Gutenberg.",
+              "Explain the Protestant Reformation, Martin Luther, and the 95 Theses.",
+              "Describe the Scientific Revolution and the ideas of Copernicus, Galileo, and Newton.",
+              "Define absolute monarchy, Louis XIV, and the rise of early modern states."
+            ],
+            "checkUnderstanding": [
+              "How did humanism and the printing press support the Renaissance and the Reformation?",
+              "How did the Reformation divide Europe religiously and politically?",
+              "How did the Scientific Revolution and absolute monarchy change how people understood nature and government?"
+            ],
+            "discussion": [
+              "Evaluate this statement: \"New printing technology changed Europe more than any king or army.\" Use evidence from the chapter."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-12-1",
+              "sectionNumber": "12.1",
+              "title": "The Renaissance & Protestant Reformation",
+              "pages": "244–251",
+              "keyFacts": [
+                "The Renaissance (c. 1350–1600) began in Italian cities such as Florence, where artists and scholars rediscovered Greek and Roman learning and celebrated human potential.",
+                "Humanism focused on the value of human reason, literature, and civic life; Johannes Gutenberg's printing press (c. 1440) spread books and new ideas across Europe quickly.",
+                "In 1517 Martin Luther criticized church corruption and the sale of indulgences in his 95 Theses, launching the Protestant Reformation.",
+                "The Reformation split Western Christianity into Catholic and Protestant parts and led to reforms and conflicts across Europe."
+              ],
+              "vocab": [
+                {
+                  "term": "Renaissance",
+                  "definition": "The European cultural movement (c. 1350–1600) that revived Greek and Roman learning and celebrated art, reason, and human potential."
+                },
+                {
+                  "term": "humanism",
+                  "definition": "The Renaissance intellectual movement that studied classical texts and stressed human reason, education, and civic responsibility."
+                },
+                {
+                  "term": "Johannes Gutenberg (printing press)",
+                  "definition": "The German inventor who introduced movable-type printing in Europe about 1440, making books faster and cheaper to produce."
+                },
+                {
+                  "term": "Protestant Reformation",
+                  "definition": "The religious movement of the 1500s that criticized the Catholic Church and created Protestant churches."
+                },
+                {
+                  "term": "Martin Luther",
+                  "definition": "The German monk and professor whose 95 Theses in 1517 began the Protestant Reformation."
+                },
+                {
+                  "term": "95 Theses",
+                  "definition": "The list of complaints Martin Luther posted in 1517 against the sale of indulgences and other church practices."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u5-reformation-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Martin Luther's 95 Theses (excerpt)",
+                  "author": "Martin Luther",
+                  "date": "1517 CE · Wittenberg, Holy Roman Empire",
+                  "excerpt": "Out of love for the truth and the desire to bring it to light, the following propositions will be discussed at Wittenberg. Our Lord and Master Jesus Christ said, \"Repent,\" meaning that the whole life of believers should be one of repentance. Those who believe that money can secure forgiveness for sin are mistaken. Christians should be taught that the Pope's power concerns sins and not money.",
+                  "question": "What does Luther criticize, and what does he say Christians should do? Why did his ideas spread quickly?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-12-2",
+              "sectionNumber": "12.2",
+              "title": "The Scientific Revolution & Rise of Early Modern States",
+              "pages": "252–259",
+              "keyFacts": [
+                "The Scientific Revolution (c. 1543–1700) challenged old ideas about the universe; Nicolaus Copernicus argued that the sun, not the earth, is at the center.",
+                "Galileo Galilei used telescopes to observe the skies and supported Copernicus, while Isaac Newton's laws explained motion and gravity in one system of math.",
+                "The new science relied on observation, experiments, and mathematics; it slowly changed how educated Europeans understood nature and knowledge.",
+                "Early modern states grew stronger: absolute monarchy claimed the ruler held total power, and Louis XIV of France, who built the palace of Versailles, became its model."
+              ],
+              "vocab": [
+                {
+                  "term": "Scientific Revolution",
+                  "definition": "The period from about 1543 to 1700 when new observations and experiments transformed European ideas about nature and the universe."
+                },
+                {
+                  "term": "Nicolaus Copernicus",
+                  "definition": "The Polish astronomer (1473–1543) who argued that the earth and planets move around the sun."
+                },
+                {
+                  "term": "Galileo Galilei",
+                  "definition": "The Italian scientist (1564–1642) who used telescopes to study the skies and defended Copernicus's sun-centered model."
+                },
+                {
+                  "term": "Isaac Newton",
+                  "definition": "The English mathematician and scientist (1643–1727) whose laws of motion and gravity explained how objects move."
+                },
+                {
+                  "term": "absolute monarchy",
+                  "definition": "A system of government in which the monarch holds total power and is not limited by a parliament or written law."
+                },
+                {
+                  "term": "Louis XIV",
+                  "definition": "The king of France (r. 1643–1715) who built Versailles and became the model of absolute monarchy."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Galileo's Letter to the Grand Duchess Christina",
+                  "author": "Galileo Galilei",
+                  "date": "1615 CE · Florence",
+                  "excerpt": "Certain men say that the new observations of the heavens contradict the Bible. I answer that the Bible and nature both come from God, and they cannot contradict each other. The Bible was written for simple people and often uses common speech, while the book of nature is written in the language of mathematics. If we seek the truth with care and observation, we shall see that the heavens declare the glory of the Creator.",
+                  "question": "What does Galileo argue about the Bible and nature, and why? How does he defend his observations against his critics?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "unitNumber": 6,
+      "title": "Unit 6: The Islamic World",
+      "summary": "From the origins of Islam and the early caliphates to the Golden Age of science and trade, and then to the Ottoman, Safavid, and Mughal gunpowder empires: how Islamic societies connected Asia, Africa, and Europe.",
+      "chapters": [
+        {
+          "id": "ch-13",
+          "chapterNumber": 13,
+          "title": "Origins of Islam, Caliphates & the Golden Age (~600 CE – ~1258 CE)",
+          "pageRange": "260–275",
+          "essentialQuestion": "How did the birth of Islam, the early caliphates, and expanding trade networks spark a Golden Age of science, philosophy, and cultural exchange across three continents?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define Muhammad, Mecca, Medina, and the Hijra.",
+              "Explain the Quran and the Five Pillars of Islam.",
+              "Define caliphate and describe the Umayyad and Abbasid Caliphates.",
+              "Describe Baghdad, the House of Wisdom, and algebra.",
+              "Explain what made the Islamic Golden Age a time of learning and trade."
+            ],
+            "checkUnderstanding": [
+              "How did the life of Muhammad and the Hijra shape the early Muslim community?",
+              "How did the Umayyad and Abbasid Caliphates expand and govern a large empire?",
+              "How did the House of Wisdom and trade networks create the Islamic Golden Age?"
+            ],
+            "discussion": [
+              "Evaluate this statement: \"The Islamic Golden Age was caused mainly by trade.\" Use evidence from at least two sections."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-13-1",
+              "sectionNumber": "13.1",
+              "title": "Origins of Islam & the Five Pillars",
+              "pages": "260–267",
+              "keyFacts": [
+                "Muhammad was born in Mecca around 570 CE, worked as a merchant, and became known for honesty and fair dealing.",
+                "In 610 CE he received revelations that he and his followers believed came from the one God; he taught monotheism, moral living, and care for the poor and weak.",
+                "In 622 CE Muhammad and his followers made the Hijra from Mecca to Medina, where he built a united community and agreed to the Constitution of Medina.",
+                "Muhammad's teachings were gathered in the Quran, and Muslims follow the Five Pillars of Islam: declaring faith in one God and Muhammad as his messenger, praying five times a day, giving alms, fasting during Ramadan, and making a pilgrimage to Mecca."
+              ],
+              "vocab": [
+                {
+                  "term": "Muhammad",
+                  "definition": "The 7th-century prophet of Islam, born in Mecca around 570 CE, whose teachings formed the basis of the Muslim faith."
+                },
+                {
+                  "term": "Mecca",
+                  "definition": "The holy city in the Arabian Peninsula where Muhammad was born and where Muslims make the hajj pilgrimage."
+                },
+                {
+                  "term": "Medina",
+                  "definition": "The city where Muhammad and his followers settled after the Hijra in 622 CE and built the first Muslim community."
+                },
+                {
+                  "term": "Hijra",
+                  "definition": "The migration of Muhammad and his followers from Mecca to Medina in 622 CE, which marks the start of the Islamic calendar."
+                },
+                {
+                  "term": "Quran",
+                  "definition": "The holy book of Islam, containing the revelations that Muslims believe God gave to Muhammad."
+                },
+                {
+                  "term": "Five Pillars of Islam",
+                  "definition": "The five core duties of Muslims: declaring faith, daily prayer, charity, fasting in Ramadan, and the pilgrimage to Mecca."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u6-islam-expansion-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The Constitution of Medina",
+                  "author": "Muhammad and the clans of Medina (agreement text)",
+                  "date": "622 CE · Medina",
+                  "excerpt": "This is a book from Muhammad, the Prophet, between the believers and those who follow them, and the Jews of Medina. They shall form one community (umma) apart from other people. Each group shall keep its own religion and shall not be harmed. Together they shall defend the city against any attack, and disputes among them shall be brought to Muhammad for judgment.",
+                  "question": "What groups does the Constitution unite, and how does it protect them? Why was this agreement important for building a community in Medina?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-13-2",
+              "sectionNumber": "13.2",
+              "title": "Umayyad, Abbasid & the Islamic Golden Age",
+              "pages": "268–275",
+              "keyFacts": [
+                "After Muhammad died in 632 CE, caliphs led the Muslim community and expanded the caliphate across Arabia, the Middle East, North Africa, and Persia.",
+                "The Umayyad Caliphate (661–750 CE) ruled from Damascus and spread Muslim rule from Spain to the Indus; in 732 CE Frankish forces stopped its advance at the Battle of Tours.",
+                "The Abbasid Caliphate (750–1258 CE) moved the capital to Baghdad, where the House of Wisdom brought together scholars who translated Greek, Persian, and Indian works into Arabic.",
+                "During the Islamic Golden Age, scholars such as al-Khwarizmi developed algebra, physicians such as Ibn Sina wrote medical texts, and craft workers made astrolabes, calligraphy, and arabesque art as trade linked Asia, Africa, and Europe."
+              ],
+              "vocab": [
+                {
+                  "term": "caliphate",
+                  "definition": "The territory and government led by a caliph, who was seen as the successor to Muhammad and leader of the Muslim community."
+                },
+                {
+                  "term": "Umayyad Caliphate",
+                  "definition": "The first great hereditary Muslim dynasty (661–750 CE), ruled from Damascus, that expanded Muslim rule from Spain to the Indus."
+                },
+                {
+                  "term": "Abbasid Caliphate",
+                  "definition": "The Muslim dynasty (750–1258 CE) that moved the capital to Baghdad and supported learning, science, and trade during the Islamic Golden Age."
+                },
+                {
+                  "term": "Baghdad",
+                  "definition": "The capital of the Abbasid Caliphate, founded in 762 CE, which became a great center of trade, learning, and culture."
+                },
+                {
+                  "term": "House of Wisdom",
+                  "definition": "The famous library and center of learning in Baghdad where scholars translated and studied Greek, Persian, and Indian works."
+                },
+                {
+                  "term": "algebra",
+                  "definition": "A branch of mathematics developed by Islamic scholars such as al-Khwarizmi, using symbols and equations to solve problems."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u6-golden-age-innovations"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Caliph al-Ma'mun's Foundation of the House of Wisdom",
+                  "author": "Abbasid court tradition (attributed to al-Ma'mun)",
+                  "date": "c. 830 CE · Baghdad",
+                  "excerpt": "We have brought together in our House of Wisdom books from Greece, Persia, and India. Our scholars translate them into Arabic, and they check what is true by reasoning and measurement. We have learned astronomy from India, medicine from Greece, and administration from Persia. Knowledge has no country; it belongs to all who seek truth.",
+                  "question": "Why did Abbasid rulers gather foreign works and translate them? What does this account show about how knowledge traveled in the Golden Age?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-14",
+          "chapterNumber": 14,
+          "title": "The Gunpowder Empires (~1450 CE – ~1750 CE)",
+          "pageRange": "276–291",
+          "essentialQuestion": "How did the Ottoman, Safavid, and Mughal empires combine gunpowder weapons, centralized bureaucracies, and religious policies to conquer and govern diverse lands?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Ottoman Empire and explain the conquest of Constantinople / Istanbul (1453).",
+              "Describe Mehmed II and Suleiman the Magnificent.",
+              "Explain the Janissaries and how they strengthened the Ottoman army.",
+              "Define the Safavid Empire, Shia Islam, and Isfahan.",
+              "Describe the Mughal Empire, Akbar the Great, and the Taj Mahal."
+            ],
+            "checkUnderstanding": [
+              "How did the Ottomans build an empire across Europe, Asia, and Africa?",
+              "How did the Safavid and Mughal empires use religion, military power, and government to rule?",
+              "How did Akbar the Great and Shah Jahan shape the Mughal Empire?"
+            ],
+            "discussion": [
+              "Evaluate this statement: \"Gunpowder weapons were the main reason the three empires grew so powerful.\" Use evidence from at least two sections."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-14-1",
+              "sectionNumber": "14.1",
+              "title": "The Ottoman Empire: Crossroads of Europe, Asia & Africa",
+              "pages": "276–283",
+              "keyFacts": [
+                "The Ottoman Empire grew from Turkish warrior states in Anatolia after 1300 CE and expanded into the Balkans, the Middle East, and North Africa.",
+                "In 1453 CE Mehmed II captured Constantinople and renamed it Istanbul, making it the Ottoman capital and a center of trade between Europe and Asia.",
+                "Suleiman the Magnificent (r. 1520–1566) brought the empire to its height, conquered lands in Europe and Mesopotamia, and issued law codes and supported art and architecture.",
+                "The Janissaries were an elite Ottoman infantry made of young men taken through the devshirme system; with gunpowder weapons and siege cannons, they helped the empire win many wars, and the sultan ruled through a grand vizier and a large bureaucracy."
+              ],
+              "vocab": [
+                {
+                  "term": "Ottoman Empire",
+                  "definition": "The Turkish Muslim empire (c. 1300–1922) that ruled Anatolia, the Balkans, the Middle East, and North Africa from Istanbul."
+                },
+                {
+                  "term": "Constantinople / Istanbul (1453)",
+                  "definition": "The Byzantine capital conquered by Mehmed II in 1453 and renamed Istanbul, becoming the Ottoman capital."
+                },
+                {
+                  "term": "Mehmed II",
+                  "definition": "The Ottoman sultan (r. 1451–1481) who conquered Constantinople in 1453 and expanded the empire in Europe and Asia."
+                },
+                {
+                  "term": "Suleiman the Magnificent",
+                  "definition": "The Ottoman sultan (r. 1520–1566) who expanded the empire to its height and became famous for his laws and building projects."
+                },
+                {
+                  "term": "Janissaries",
+                  "definition": "Elite Ottoman soldiers recruited through the devshirme system, trained as infantry and known for discipline and loyalty to the sultan."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u6-gunpowder-empires-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Ogier Ghiselin de Busbecq's Turkish Letters",
+                  "author": "Ogier Ghiselin de Busbecq, Habsburg ambassador",
+                  "date": "1555–1562 CE · Istanbul, Ottoman Empire",
+                  "excerpt": "The Turks are careful to keep their army ready and their laws firm. The Janissaries live in barracks, obey their officers, and receive regular pay. They are trained from youth to endure hardship and to use their guns well. In the sultan's court, the greatest officials wait on him in silence, and his word is law. I saw no sign that the empire was weak; rather, it seemed strong and well ordered.",
+                  "question": "What does Busbecq admire about the Ottoman army and court? Why might a European ambassador write such a report?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-14-2",
+              "sectionNumber": "14.2",
+              "title": "Safavid Persia & Mughal India",
+              "pages": "284–291",
+              "keyFacts": [
+                "The Safavid Empire (1501–1736) rose in Persia under Shah Ismail I, who made Shia Islam the state religion and united the region against its Sunni Ottoman rivals.",
+                "Shah Abbas I strengthened the Safavid state and moved the capital to Isfahan, which became a center of trade, architecture, and the arts.",
+                "The Mughal Empire was founded by Babur, who won the Battle of Panipat in 1526 and built a Muslim state across much of northern India; Akbar the Great (r. 1556–1605) expanded and strengthened it through tolerance and reform.",
+                "Akbar abolished the jizya tax on non-Muslims and promoted peace among religions; his son Shah Jahan built the Taj Mahal, while later rulers such as Aurangzeb expanded the empire but faced growing conflicts."
+              ],
+              "vocab": [
+                {
+                  "term": "Safavid Empire",
+                  "definition": "The Shia Muslim empire (1501–1736) that ruled Persia and became a rival of the Sunni Ottoman Empire."
+                },
+                {
+                  "term": "Shia Islam",
+                  "definition": "The branch of Islam that believes leadership should pass through the family of Muhammad; it became the state religion of the Safavid Empire."
+                },
+                {
+                  "term": "Isfahan",
+                  "definition": "The Safavid capital under Shah Abbas I, famous for its beautiful mosques, palaces, and royal square."
+                },
+                {
+                  "term": "Mughal Empire",
+                  "definition": "The Muslim empire (1526–1857) that ruled much of the Indian subcontinent and produced famous art and architecture."
+                },
+                {
+                  "term": "Akbar the Great",
+                  "definition": "The Mughal emperor (r. 1556–1605) who expanded the empire, strengthened the government, and promoted tolerance among religions."
+                },
+                {
+                  "term": "Taj Mahal",
+                  "definition": "The white marble tomb built in Agra by Shah Jahan for his wife, one of the great monuments of the Mughal Empire."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u6-gunpowder-comparison"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Jahangir's Memoirs on Akbar's Religious Tolerance",
+                  "author": "Jahangir, Mughal emperor",
+                  "date": "c. 1620 CE · Mughal India",
+                  "excerpt": "My father, the Emperor Akbar, gathered scholars of many faiths in his court and listened to their debates. He ordered that no one should be forced into a religion, and he allowed Hindu temples and Muslim mosques to stand in peace. He stopped the tax on non-Muslims, and he said that the ruler should be a father to all his people, whatever their faith. Thus he won loyalty from Hindus, Muslims, and others in his realm.",
+                  "question": "How does Jahangir describe Akbar's religious policy? Why might this account build a positive picture of Akbar?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-7",
+      "unitNumber": 7,
+      "title": "Unit 7: Africa",
+      "summary": "From Nok, Kush, and Aksum to the West African empires of Ghana, Mali, and Songhai, and the Swahili coast, Great Zimbabwe, and Kongo: how farming, iron, gold, and trade shaped African states.",
+      "chapters": [
+        {
+          "id": "ch-15",
+          "chapterNumber": 15,
+          "title": "Early African Civilizations & West African Kingdoms (~1000 BCE – ~1500 CE)",
+          "pageRange": "292–307",
+          "essentialQuestion": "How did farming, ironworking, and trans-Saharan trade shape early African states and the great West African empires?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define Nok culture, Kush, Meroë, and Aksum.",
+              "Explain King Ezana, trans-Saharan trade, and the role of trade in Aksum.",
+              "Define the Ghana Empire, Mali Empire, and Mansa Musa.",
+              "Describe the Songhai Empire, Timbuktu, and griots.",
+              "Explain how gold and salt trade built the West African empires."
+            ],
+            "checkUnderstanding": [
+              "How did geography and trade shape Kush, Aksum, and the Swahili coast?",
+              "How did Ghana, Mali, and Songhai gain and keep power?",
+              "How did Mansa Musa and Timbuktu spread Islam and learning in West Africa?"
+            ],
+            "discussion": [
+              "Evaluate this statement: \"Trade was the main reason West African empires grew powerful.\" Use evidence from at least two sections."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-15-1",
+              "sectionNumber": "15.1",
+              "title": "Early Africa: Nok, Kush & Aksum",
+              "pages": "292–299",
+              "keyFacts": [
+                "Early African societies developed farming, herding, pottery, and ironworking; the Nok culture in West Africa made terracotta figures and iron tools from about 500 BCE.",
+                "Kush grew along the Nile south of Egypt, ruled Egypt for a time, and later thrived at Meroë through ironworking and trade with the Mediterranean and the Red Sea.",
+                "Aksum grew in the Ethiopian Highlands from Red Sea trade, minted its own coins, and traded ivory, gold, and incense through its port at Adulis.",
+                "King Ezana converted to Christianity in the 300s CE, and Aksum's Ge'ez script, churches, and tall carved stelae show its wealth and faith."
+              ],
+              "vocab": [
+                {
+                  "term": "Nok culture",
+                  "definition": "An early West African culture (c. 500 BCE–200 CE) known for terracotta figures and early iron smelting."
+                },
+                {
+                  "term": "Kush",
+                  "definition": "An ancient kingdom along the Nile south of Egypt that grew strong through trade and ironworking, with its later center at Meroë."
+                },
+                {
+                  "term": "Meroë",
+                  "definition": "The capital of Kush after 590 BCE, known for ironworking, farming, and trade routes to the Red Sea and Egypt."
+                },
+                {
+                  "term": "Aksum",
+                  "definition": "A trading kingdom in the Ethiopian Highlands (c. 100–900 CE) that grew rich on Red Sea trade and became Christian."
+                },
+                {
+                  "term": "King Ezana",
+                  "definition": "The Aksumite king (4th century CE) who converted to Christianity and made it the state religion."
+                },
+                {
+                  "term": "trans-Saharan trade",
+                  "definition": "The caravan trade across the Sahara Desert that linked West Africa with North Africa and the Mediterranean in gold, salt, and other goods."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u7-africa-kingdoms-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The Periplus of the Erythraean Sea (on Adulis and Aksum)",
+                  "author": "An anonymous Greek merchant",
+                  "date": "c. 1st century CE · Red Sea",
+                  "excerpt": "At the port of Adulis, on the Red Sea coast, traders bring ivory, incense, hides, and gold from the interior. The king of Aksum rules the inland country and controls the roads that bring these goods to the sea. Arab, Indian, and Greek merchants come to buy them and bring cloth, metal, and wine to sell.",
+                  "question": "What goods did Adulis trade, and who controlled the routes? Why did Aksum become a wealthy kingdom?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-15-2",
+              "sectionNumber": "15.2",
+              "title": "West African Kingdoms: Ghana, Mali & Songhai",
+              "pages": "300–307",
+              "keyFacts": [
+                "The Ghana Empire grew rich in the 700s–1200s by taxing trans-Saharan trade in gold and salt and by controlling trade routes between the savanna and the desert.",
+                "The Mali Empire rose in the 1200s under Sundiata and became wealthy from gold; Mansa Musa (r. 1312–1337) made a famous hajj to Mecca that spread Mali's wealth and image.",
+                "The Songhai Empire took power in the 1400s under Sonni Ali and Askia Muhammad, built a strong central government, and controlled trade along the Niger River.",
+                "Timbuktu became a great center of trade and Islamic learning, and griots (oral historians) preserved the stories and history of West African kings and families."
+              ],
+              "vocab": [
+                {
+                  "term": "Ghana Empire",
+                  "definition": "A West African empire (c. 700–1200s) that became rich by taxing gold and salt trade across the Sahara."
+                },
+                {
+                  "term": "Mali Empire",
+                  "definition": "A West African empire (c. 1235–1600) founded by Sundiata that grew rich from gold and trade."
+                },
+                {
+                  "term": "Mansa Musa",
+                  "definition": "The Mali emperor (r. 1312–1337) whose hajj to Mecca in 1324 displayed Mali's wealth and spread its fame."
+                },
+                {
+                  "term": "Songhai Empire",
+                  "definition": "A West African empire (c. 1464–1591) that controlled trade along the Niger River and had its center at Gao."
+                },
+                {
+                  "term": "Timbuktu",
+                  "definition": "A city in Mali and Songhai that became a famous center of trade, scholarship, and libraries."
+                },
+                {
+                  "term": "griots",
+                  "definition": "West African oral historians, storytellers, and musicians who preserved the history and traditions of their people."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u7-west-african-kingdoms-diagram"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Al-Umari's Account of Mansa Musa's Hajj",
+                  "author": "Shihab al-Din al-Umari",
+                  "date": "c. 1340 CE · Cairo, Mamluk Sultanate",
+                  "excerpt": "When the king of Mali, Mansa Musa, passed through Cairo on his way to Mecca, he brought with him many servants, soldiers, and camels loaded with gold. He gave gifts of gold to officials and the poor, and in Cairo the price of gold fell because so much was spent. Before his journey he had ruled a rich country, and his fame spread to every land.",
+                  "question": "What does al-Umari describe about Mansa Musa's wealth, and why did his hajj matter?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-16",
+          "chapterNumber": 16,
+          "title": "East, Central & Southern Africa (~1000 CE – ~1750 CE)",
+          "pageRange": "308–323",
+          "essentialQuestion": "How did Indian Ocean trade, gold, and local states shape East, Central, and Southern Africa?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Swahili Coast, Kilwa, monsoon winds, and dhow.",
+              "Explain how Indian Ocean trade shaped Swahili language and culture.",
+              "Define Great Zimbabwe, the Kingdom of Kongo, and Afonso I.",
+              "Describe dry-stone walls and the gold trade in southern Africa.",
+              "Explain how the Portuguese and the slave trade changed Kongo."
+            ],
+            "checkUnderstanding": [
+              "How did monsoon winds and Indian Ocean trade shape the Swahili Coast?",
+              "How did Great Zimbabwe and its gold trade connect southern Africa to the coast?",
+              "How did the Kingdom of Kongo and Afonso I deal with Portuguese contact and the slave trade?"
+            ],
+            "discussion": [
+              "Evaluate this statement: \"External trade did more harm than good for African states after 1500.\" Use evidence from at least two sections."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-16-1",
+              "sectionNumber": "16.1",
+              "title": "Swahili Coast & Indian Ocean Trade",
+              "pages": "308–315",
+              "keyFacts": [
+                "Swahili Coast towns such as Mogadishu, Mombasa, Zanzibar, and Kilwa grew from Indian Ocean trade linking Africa with Arabia, India, and China.",
+                "Monsoon winds allowed dhows (sailing ships) to cross the Indian Ocean in season; African ports exported gold, ivory, timber, and enslaved people and imported cloth, beads, and pottery.",
+                "Kilwa became one of the richest Swahili towns by controlling the gold trade from Sofala and taxing goods that passed through its harbor.",
+                "The Swahili language and culture blended African Bantu roots with Arabic and Persian words and Islamic beliefs, creating a cosmopolitan coastal society."
+              ],
+              "vocab": [
+                {
+                  "term": "Swahili Coast",
+                  "definition": "The eastern coast of Africa where Bantu-speaking peoples mixed with Arab, Persian, and Indian traders and built cities such as Kilwa and Mombasa."
+                },
+                {
+                  "term": "Kilwa",
+                  "definition": "A wealthy Swahili city-state on the coast of modern Tanzania, known for its gold trade and coral-stone buildings."
+                },
+                {
+                  "term": "monsoon winds",
+                  "definition": "Seasonal winds that blow in opposite directions in summer and winter, allowing dhows to sail across the Indian Ocean."
+                },
+                {
+                  "term": "dhow",
+                  "definition": "A traditional sailing ship with a lateen (triangular) sail used by Arab and Swahili traders on the Indian Ocean."
+                },
+                {
+                  "term": "Indian Ocean trade",
+                  "definition": "The sea trade network linking East Africa, Arabia, India, Southeast Asia, and China through monsoon winds."
+                },
+                {
+                  "term": "Swahili language",
+                  "definition": "A Bantu language with many Arabic words that became the trade language of the East African coast."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u7-swahili-coast-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Ibn Battuta on Kilwa",
+                  "author": "Ibn Battuta, Moroccan traveler",
+                  "date": "1331 CE · Kilwa, Swahili Coast",
+                  "excerpt": "Kilwa is one of the most beautiful and strongly built towns in the world. Its people are devout Muslims, and the sultan receives visitors with honor. The town is built of coral stone, with fine houses and a great mosque. Its merchants trade in gold and ivory with ships that come from many lands.",
+                  "question": "What does Ibn Battuta praise about Kilwa, and what does his account show about its wealth and culture?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-16-2",
+              "sectionNumber": "16.2",
+              "title": "Great Zimbabwe, Kongo & Southern Africa",
+              "pages": "316–323",
+              "keyFacts": [
+                "Great Zimbabwe (c. 1100–1450) was a powerful trading city in southern Africa with massive dry-stone walls and a royal enclosure, built by Shona ancestors.",
+                "Its people traded gold, ivory, and cattle with Swahili coast merchants through Sofala, linking the interior to Indian Ocean trade.",
+                "The Kingdom of Kongo formed in west-central Africa; its king Afonso I converted to Christianity and tried to limit the Portuguese slave trade.",
+                "Kongo and other African states faced growing Portuguese influence and the slave trade, which reshaped local politics, trade, and society."
+              ],
+              "vocab": [
+                {
+                  "term": "Great Zimbabwe",
+                  "definition": "A large stone-walled trading city in southern Africa (c. 1100–1450) linked to the gold and ivory trade with the Swahili coast."
+                },
+                {
+                  "term": "Kingdom of Kongo",
+                  "definition": "A powerful kingdom in west-central Africa (c. 1390–1914) that traded with Portugal and adopted Christianity."
+                },
+                {
+                  "term": "Afonso I",
+                  "definition": "The king of Kongo (r. 1509–1543) who converted to Christianity and wrote to Portugal asking to stop the kidnapping and sale of his people."
+                },
+                {
+                  "term": "dry-stone walls",
+                  "definition": "Walls built from stacked granite stones without mortar, used to enclose Great Zimbabwe and show its wealth and power."
+                },
+                {
+                  "term": "gold trade",
+                  "definition": "The trade in gold from the southern African interior that connected Great Zimbabwe and the Swahili coast to world markets."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u7-great-zimbabwe-card"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Afonso I's Letter to King Manuel I of Portugal",
+                  "author": "Afonso I, King of Kongo",
+                  "date": "1526 CE · Mbanza Kongo",
+                  "excerpt": "Your Majesty should know that many of our subjects are being seized and sold as slaves by Portuguese traders, even though they are free people. I have asked that this stop, but it continues. We want trade and friendship, not the destruction of our land. Please send men who will keep order and trade fairly with us.",
+                  "question": "What problem does Afonso I describe, and what does he ask Portugal to do? What does his letter show about the effects of the slave trade?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-8",
+      "unitNumber": 8,
+      "title": "Unit 8: The Americas",
+      "summary": "From the first migrations across Beringia to the Olmec, Maya, Aztec, and Inca civilizations, and to the mound builders, Pueblo peoples, Plains hunters, and Pacific Northwest cultures of North America.",
+      "chapters": [
+        {
+          "id": "ch-17",
+          "chapterNumber": 17,
+          "title": "Mesoamerica & the Andes (Prehistory – ~1750 CE)",
+          "pageRange": "324–339",
+          "essentialQuestion": "How did maize and potato agriculture, complex calendars, and state-run tribute or labor systems sustain empires across Mesoamerica and the Andes?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define Beringia (land bridge), maize, and the Olmec.",
+              "Describe the Maya and their city-states.",
+              "Explain hieroglyphs and what they recorded.",
+              "Define the Aztec (Mexica), Tenochtitlán, and chinampas.",
+              "Describe the Inca Empire, the Andes Mountains, terrace farming, and quipu.",
+              "Explain how farming and tribute or labor systems sustained Mesoamerican and Andean states."
+            ],
+            "checkUnderstanding": [
+              "How did maize farming support the growth of Mesoamerican civilizations?",
+              "How did the Aztec and Inca states collect tribute and organize labor?",
+              "How did people in the Andes adapt to life in the mountains?"
+            ],
+            "discussion": [
+              "Evaluate this statement: \"Farming was the foundation of every early American civilization.\" Use evidence from at least two sections."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-17-1",
+              "sectionNumber": "17.1",
+              "title": "Early Americas, Olmec & Maya City-States",
+              "pages": "324–331",
+              "keyFacts": [
+                "During the last Ice Age, people crossed Beringia, a land bridge between Asia and North America, and spread through the Americas; they learned to farm maize, which supported settled villages.",
+                "The Olmec (c. 1200–400 BCE) built the first large towns and carved huge stone heads in the Gulf Coast lowlands of Mexico.",
+                "The Maya built many city-states across Mesoamerica; each city-state had its own king and traded with its neighbors.",
+                "Maya scholars developed hieroglyphs, a writing system of signs, and used complex calendars to track farming seasons and religious events."
+              ],
+              "vocab": [
+                {
+                  "term": "Beringia (land bridge)",
+                  "definition": "The land bridge between Asia and North America that people crossed during the last Ice Age to reach the Americas."
+                },
+                {
+                  "term": "maize",
+                  "definition": "Corn, first domesticated in Mesoamerica; it became the main food crop of many American civilizations."
+                },
+                {
+                  "term": "Olmec",
+                  "definition": "The earliest major Mesoamerican civilization (c. 1200–400 BCE), known for large towns and colossal stone heads."
+                },
+                {
+                  "term": "Maya",
+                  "definition": "A Mesoamerican civilization that built many city-states and made advances in writing, calendars, and mathematics."
+                },
+                {
+                  "term": "city-states",
+                  "definition": "Independent cities that each control their own surrounding land, as the Maya cities did."
+                },
+                {
+                  "term": "hieroglyphs",
+                  "definition": "A writing system that uses picture signs and symbols, used by the Maya to record history and religion."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u8-americas-migration-map",
+                "hist-g9-u8-mesoamerica-andes-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Popol Vuh (Maya creation and hero-twin epic)",
+                  "author": "K'iche' Maya tradition, recorded in the 1500s",
+                  "date": "c. 1550s CE · Guatemala",
+                  "excerpt": "In the beginning there was only sky and sea, and the gods wished to make beings who would remember and praise them. They made people of maize, and the Hero Twins journeyed to the underworld and defeated the lords of death. Thus the gods gave the Maya their story of creation and their sacred maize.",
+                  "question": "What does the Popol Vuh teach about the Maya view of creation and the importance of maize?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-17-2",
+              "sectionNumber": "17.2",
+              "title": "The Aztec Empire & Andean Civilizations (Inca)",
+              "pages": "332–339",
+              "keyFacts": [
+                "The Aztec (Mexica) built their capital, Tenochtitlán, on an island in Lake Texcoco and used chinampas, floating farm plots, to grow maize and other crops.",
+                "The Aztec Empire collected tribute from conquered peoples and grew into a powerful state in central Mexico.",
+                "The Inca Empire rose in the Andes Mountains of South America and built terrace farming steps on steep slopes to grow potatoes and maize.",
+                "The Inca used quipu, knotted cords, to record tribute and labor, and organized large projects through state labor systems."
+              ],
+              "vocab": [
+                {
+                  "term": "Aztec (Mexica)",
+                  "definition": "A Mesoamerican people who built a large empire in central Mexico with the capital city of Tenochtitlán."
+                },
+                {
+                  "term": "Tenochtitlán",
+                  "definition": "The Aztec capital, built on an island in Lake Texcoco and connected to the mainland by causeways."
+                },
+                {
+                  "term": "chinampas",
+                  "definition": "Floating or raised farm plots built in shallow lake water to grow crops such as maize."
+                },
+                {
+                  "term": "Inca Empire",
+                  "definition": "A large empire in the Andes of South America, centered at Cuzco and linked by roads and labor systems."
+                },
+                {
+                  "term": "Andes Mountains",
+                  "definition": "The long mountain chain along the western edge of South America where the Inca built their empire."
+                },
+                {
+                  "term": "terrace farming",
+                  "definition": "Cutting flat steps into mountain slopes so that crops can be grown on steep land."
+                },
+                {
+                  "term": "quipu",
+                  "definition": "A set of knotted cords used by the Inca to record numbers, tribute, and labor."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u8-chinampa-terrace-diagram",
+                "hist-g9-u8-maya-aztec-inca-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Florentine Codex (Aztec market and tribute accounts)",
+                  "author": "Bernardino de Sahagún and Nahua students and elders",
+                  "date": "c. 1545–1590 CE · New Spain",
+                  "excerpt": "In the great market of Tlatelolco, people sold maize, beans, cacao, cloth, feathers, and pottery. The merchants paid tribute to the lord of Tenochtitlán, and the city received goods from many towns. The elders remembered how the Aztec ruled and how the gods were honored.",
+                  "question": "What does the Florentine Codex show about Aztec markets and the tribute system, and who provided the information?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-18",
+          "chapterNumber": 18,
+          "title": "North America (~1000 BCE – ~1750 CE)",
+          "pageRange": "340–355",
+          "essentialQuestion": "How did Indigenous societies across North America adapt to river valleys, arid deserts, and eastern woodlands to build complex trade networks, towns, and confederacies?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Eastern Woodlands, mound builders, and Cahokia.",
+              "Explain the Three Sisters (corn, beans, squash).",
+              "Define Ancestral Puebloans (Anasazi), adobe / cliff dwellings, Chaco Canyon, and Mesa Verde.",
+              "Define potlatch and explain how it was used.",
+              "Explain how different North American societies adapted to their environments."
+            ],
+            "checkUnderstanding": [
+              "How did the mound builders of the Eastern Woodlands organize large towns and trade?",
+              "How did Ancestral Puebloans adapt to the dry Southwest?",
+              "How did Plains hunters and Pacific Northwest peoples use their environments?"
+            ],
+            "discussion": [
+              "Evaluate this statement: \"Environment shaped every part of life for early North American peoples.\" Use evidence from at least two sections."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-18-1",
+              "sectionNumber": "18.1",
+              "title": "Eastern Woodlands & Mississippi Mound Builders",
+              "pages": "340–347",
+              "keyFacts": [
+                "In the Eastern Woodlands, Indigenous peoples built large earthen mounds as monuments and burial places, and they farmed the Three Sisters: corn, beans, and squash.",
+                "Cahokia, near the Mississippi River, became the largest mound-builder city north of Mexico and traded with distant regions.",
+                "Mound-builder societies used rivers for travel and trade, and their towns showed organized government and religion.",
+                "Later Mississippian towns continued these traditions with strong chiefs, river trade, and large ceremonial centers."
+              ],
+              "vocab": [
+                {
+                  "term": "Eastern Woodlands",
+                  "definition": "The forested region of eastern North America, home to many Indigenous farming and hunting societies."
+                },
+                {
+                  "term": "mound builders",
+                  "definition": "Indigenous peoples of the Eastern Woodlands and Mississippi valley who built large earthen mounds and towns."
+                },
+                {
+                  "term": "Cahokia",
+                  "definition": "The largest pre-Columbian mound-builder city north of Mexico, near the Mississippi River, which traded across long distances."
+                },
+                {
+                  "term": "Three Sisters (corn, beans, squash)",
+                  "definition": "The three crops grown together by many North American farmers: corn, beans, and squash."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The Great Law of Peace (Gayanashagowa)",
+                  "author": "Haudenosaunee (Iroquois) Confederacy oral tradition",
+                  "date": "c. 1100–1450 CE · northeastern North America",
+                  "excerpt": "We come to join our minds together as one mind, and we shall govern our affairs by the consent of the people. The chiefs shall gather in council, and no decision shall be made until all have spoken. The Great Law binds our nations in peace and friendship, and the leaders must serve the people and the generations to come.",
+                  "question": "What does the Great Law of Peace say about how the Haudenosaunee made decisions, and why is consensus important?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-18-2",
+              "sectionNumber": "18.2",
+              "title": "American Southwest, Plains & Pacific Northwest",
+              "pages": "348–355",
+              "keyFacts": [
+                "Ancestral Puebloans (Anasazi) adapted to the dry Southwest with irrigation, adobe houses, and cliff dwellings built into canyon walls.",
+                "Chaco Canyon and Mesa Verde were major centers of Ancestral Puebloan life, linked by roads, trade, and shared ceremonies.",
+                "On the Great Plains, Indigenous peoples hunted bison and used every part of the animal for food, shelter, and tools.",
+                "In the Pacific Northwest, peoples such as the Chinook and Tlingit built cedar plank houses and fishing economies, and held potlatches to share wealth and mark important events."
+              ],
+              "vocab": [
+                {
+                  "term": "Ancestral Puebloans (Anasazi)",
+                  "definition": "Indigenous peoples of the American Southwest who built adobe and cliff homes and traded across the region."
+                },
+                {
+                  "term": "adobe / cliff dwellings",
+                  "definition": "Homes built from sun-dried mud brick or built into cliffs, used by peoples of the American Southwest."
+                },
+                {
+                  "term": "Chaco Canyon",
+                  "definition": "A major Ancestral Puebloan center in New Mexico with large stone buildings and roads linking surrounding communities."
+                },
+                {
+                  "term": "Mesa Verde",
+                  "definition": "A cliff-dwelling center of the Ancestral Puebloans in southwestern Colorado."
+                },
+                {
+                  "term": "potlatch",
+                  "definition": "A Pacific Northwest ceremony in which hosts give gifts and share food to mark events and gain status."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Chaco Canyon & Mesa Verde Archaeological Evidence",
+                  "author": "Archaeological excavation reports",
+                  "date": "c. 850–1300 CE · American Southwest",
+                  "excerpt": "At Chaco Canyon, archaeologists found large stone buildings with hundreds of rooms, roads running across the desert, and pottery and turquoise from distant regions. At Mesa Verde, families built rooms under cliff overhangs and grew maize on nearby terraces. By about 1300 CE, drought and unstable rainfall led many people to move away.",
+                  "question": "What does the archaeological evidence show about Ancestral Puebloan farming, trade, and migration?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-9",
+      "unitNumber": 9,
+      "title": "Unit 9: Global Connections & Bridge to 1750",
+      "summary": "How maritime exploration, the Columbian Exchange, global silver and labor networks, and colonial resistance linked the hemispheres for the first time and set the stage for modern world history.",
+      "chapters": [
+        {
+          "id": "ch-19",
+          "chapterNumber": 19,
+          "title": "Global Connections & the Bridge to 1750 (~1450 CE – ~1750 CE)",
+          "pageRange": "356–371",
+          "essentialQuestion": "How did maritime exploration, the Columbian Exchange, global silver and labor networks, and colonial resistance link the hemispheres for the first time—and set the stage for modern world history?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define the Age of Exploration, caravel & compass, and Christopher Columbus.",
+              "Explain the Columbian Exchange, smallpox, and Old World vs. New World.",
+              "Define the Atlantic slave trade, Middle Passage, Triangular Trade, and plantation economy.",
+              "Explain sugar & silver and the Enlightenment (preview).",
+              "Explain how maritime exploration and the Columbian Exchange changed the world."
+            ],
+            "checkUnderstanding": [
+              "How did the Columbian Exchange change life in both the Old World and the New World?",
+              "How did silver and the Atlantic slave trade connect Europe, Africa, Asia, and the Americas?",
+              "How did people resist colonial rule, and what ideas later grew from these changes?"
+            ],
+            "discussion": [
+              "Evaluate this statement: \"Global connections after 1492 brought more benefits than harms.\" Use evidence from both sections."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-19-1",
+              "sectionNumber": "19.1",
+              "title": "Maritime Exploration & the Columbian Exchange",
+              "pages": "356–363",
+              "keyFacts": [
+                "In the Age of Exploration, European sailors used the caravel & compass—tools adapted from China and the Islamic world—to sail to Africa, Asia, and the Americas.",
+                "Christopher Columbus sailed west for Spain in 1492, and the voyages began the Columbian Exchange: the movement of crops, animals, people, and diseases between the Old World vs. New World.",
+                "European sailors adapted the compass, astrolabe, and lateen sail from China and the Islamic world; Portugal built coastal trading-post empires in Africa and Asia, while Spain built territorial colonies in the Americas. In Asia, the Qing, Mughals, and Ottomans remained dominant land powers through 1750.",
+                "The Columbian Exchange spread maize and potatoes to the Old World, but smallpox and other diseases caused a huge population collapse among Native peoples; sugar and silver soon linked the Atlantic and global economies."
+              ],
+              "vocab": [
+                {
+                  "term": "Age of Exploration",
+                  "definition": "The period from about 1400 to 1600 when European sailors explored sea routes to Africa, Asia, and the Americas."
+                },
+                {
+                  "term": "caravel & compass",
+                  "definition": "A fast Portuguese sailing ship and the magnetic compass, tools that helped sailors cross oceans; the compass was adapted from China."
+                },
+                {
+                  "term": "Christopher Columbus",
+                  "definition": "The Genoese sailor who reached the Caribbean for Spain in 1492, starting European colonization of the Americas."
+                },
+                {
+                  "term": "Columbian Exchange",
+                  "definition": "The movement of crops, animals, people, and diseases between the Americas and Europe, Africa, and Asia after 1492."
+                },
+                {
+                  "term": "smallpox",
+                  "definition": "A deadly disease brought from Europe that killed millions of Native Americans in the Columbian Exchange."
+                },
+                {
+                  "term": "Old World vs. New World",
+                  "definition": "The Old World means Europe, Africa, and Asia; the New World means the Americas; the term describes their contact after 1492."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u9-columbian-exchange-diagram",
+                "hist-g9-u9-exploration-routes-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Christopher Columbus's 1492 Journal (excerpt)",
+                  "author": "Christopher Columbus",
+                  "date": "1492 CE · Atlantic Ocean and the Caribbean",
+                  "excerpt": "Thursday, 11 October: The land appeared, and we gave thanks to God. At dawn we landed and took possession of the island for the king and queen. The people here are gentle and friendly, and they have no weapons. They brought us parrots, cotton thread, and food, and we gave them glass beads. I believe they will easily become Christians and servants of Spain, and that this land will bring great wealth.",
+                  "question": "What does Columbus say about the land and its people, and what does his view show about how he planned to use them?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-19-2",
+              "sectionNumber": "19.2",
+              "title": "The Atlantic World, Silver, Resistance & Global Trade Networks",
+              "pages": "364–371",
+              "keyFacts": [
+                "The Atlantic slave trade forced about 12 million Africans across the Middle Passage to work on plantations in the Americas, where sugar & silver became key products of the plantation economy.",
+                "Triangular Trade linked Europe, Africa, and the Americas: manufactured goods went to Africa, enslaved people to the Americas, and plantation crops back to Europe.",
+                "Silver from the Americas flowed to Europe and to Asia through Manila galleons, enriching empires and connecting the world economy.",
+                "Some people resisted colonial rule, and new ideas about reason and natural rights later grew into the Enlightenment (preview), setting the stage for modern world history."
+              ],
+              "vocab": [
+                {
+                  "term": "Atlantic slave trade",
+                  "definition": "The forced transportation of millions of enslaved Africans to the Americas across the Atlantic Ocean from the 1500s to the 1800s."
+                },
+                {
+                  "term": "Middle Passage",
+                  "definition": "The brutal sea voyage that carried enslaved Africans from Africa to the Americas."
+                },
+                {
+                  "term": "Triangular Trade",
+                  "definition": "The Atlantic trade pattern linking Europe, Africa, and the Americas: manufactured goods to Africa, enslaved people to the Americas, and raw goods to Europe."
+                },
+                {
+                  "term": "plantation economy",
+                  "definition": "Large farms worked by enslaved laborers that grew cash crops such as sugar and tobacco for sale in distant markets."
+                },
+                {
+                  "term": "sugar & silver",
+                  "definition": "Two key products of the Atlantic and global economy: sugar from slave-worked plantations and silver from American mines."
+                },
+                {
+                  "term": "Enlightenment (preview)",
+                  "definition": "The 1700s intellectual movement that used reason and natural rights to question tradition and to shape modern ideas about government."
+                }
+              ],
+              "figureIds": [
+                "hist-g9-u9-triangular-trade-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Olaudah Equiano's Interesting Narrative (excerpt)",
+                  "author": "Olaudah Equiano",
+                  "date": "1789 CE · Britain",
+                  "excerpt": "When we were taken on board the ship, I was filled with fear and wonder. The hold was crowded with people, and the air was so thick that we could scarcely breathe. I feared I would never see my family again. Later I purchased my freedom and wrote this account so that people would know what slavery truly is, and so that the trade might be ended.",
+                  "question": "What does Equiano describe about the Middle Passage, and why did he publish his story?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

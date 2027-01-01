@@ -160,6 +160,19 @@ export default function TextbookView({
   const sectionFigures = (current.section.figureIds || [])
     .map((figureId) => entry.figures?.[figureId])
     .filter(Boolean);
+  const chapterSections = current.chapter.sections || [];
+  const isChapterEnd = chapterSections.length > 0
+    && chapterSections[chapterSections.length - 1].id === current.section.id;
+  const reviewQuestions = current.chapter.reviewQuestions || null;
+  const reviewBlocks = reviewQuestions ? [
+    { label: 'VOCAB CHECK', items: reviewQuestions.vocabCheck, numbered: true },
+    { label: 'TIMELINE ORDER', items: reviewQuestions.timelineOrder, numbered: true },
+    { label: 'VISUAL ANALYSIS', items: reviewQuestions.visualAnalysis, numbered: false },
+    { label: 'SOURCE ANALYSIS', items: reviewQuestions.sourceAnalysis, numbered: false },
+    { label: 'CHECK UNDERSTANDING', items: reviewQuestions.checkUnderstanding, numbered: true },
+    { label: 'DISCUSSION', items: reviewQuestions.discussion, numbered: false }
+  ].filter((block) => Array.isArray(block.items) && block.items.length > 0) : [];
+  const primarySources = current.section.primarySources || [];
   const selectSection = (unit, chapter, section) => {
     setSelection({ unitId: unit.id, chapterId: chapter.id, sectionId: section.id });
     setExpandedUnits((existing) => new Set(existing).add(unit.id));
@@ -488,6 +501,12 @@ export default function TextbookView({
                 <span style={styles.metaText}>{`${sectionFigures.length} FIGURE${sectionFigures.length === 1 ? '' : 'S'}`}</span>
               </div>
               {current.unit.summary ? <div style={styles.unitSummary}>{current.unit.summary}</div> : null}
+              {current.chapter.essentialQuestion ? (
+                <div style={styles.eqPanel}>
+                  <span style={styles.eqLabel}>ESSENTIAL QUESTION · CH. {current.chapter.chapterNumber}</span>
+                  <div style={styles.eqText}>{current.chapter.essentialQuestion}</div>
+                </div>
+              ) : null}
             </div>
 
             <div style={{ ...styles.factPanel, ...(highlightActive ? styles.matchPanel : {}) }}>
@@ -557,6 +576,32 @@ export default function TextbookView({
               </div>
             </div>
 
+            {primarySources.length > 0 ? (
+              <div style={{ ...styles.sourcesPanel, ...(highlightActive ? styles.matchPanel : {}) }}>
+                <div style={styles.sourcesHeadRow}>
+                  <span style={styles.sourcesHead}>PRIMARY SOURCES · COMPARING VIEWPOINTS</span>
+                  <span style={styles.sourcesHint}>READ THE EXCERPT · ANSWER THE QUESTION</span>
+                </div>
+                {primarySources.map((source, index) => (
+                  <div key={`${source.title}-${index}`} style={styles.sourceCard}>
+                    <div style={styles.sourceTitle}>{`SOURCE ${index + 1} · ${String(source.title || '').toUpperCase()}`}</div>
+                    <div style={styles.sourceMeta}>{`${source.author || 'Unknown'} · ${source.date || ''}`}</div>
+                    <div style={styles.sourceExcerpt}>{source.excerpt}</div>
+                    {source.hipp ? (
+                      <div style={styles.sourceHipp}>
+                        <div style={styles.sourceHippHead}>HIPP SOURCING</div>
+                        <div style={styles.sourceHippLine}><b>H</b> · {source.hipp.historicalSituation}</div>
+                        <div style={styles.sourceHippLine}><b>I</b> · {source.hipp.intendedAudience}</div>
+                        <div style={styles.sourceHippLine}><b>P</b> · {source.hipp.purpose}</div>
+                        <div style={styles.sourceHippLine}><b>P</b> · {source.hipp.pointOfView}</div>
+                      </div>
+                    ) : null}
+                    <div style={styles.sourceQuestion}>{`? ${source.question}`}</div>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+
             <div style={{ ...styles.figuresBlock, ...(highlightActive ? styles.matchPanelBlock : {}) }}>
               <div style={styles.figuresHeadRow}>
                 <span style={styles.figuresHead}>VISUAL FIGURES</span>
@@ -591,6 +636,7 @@ export default function TextbookView({
               })}
             </div>
 
+            {(!isHistorySubject(entry?.subject) || (current.section.workedExamples || []).length > 0) ? (
             <div style={styles.examplesBlock}>
               <div style={styles.examplesHeadRow}>
                 <span style={styles.examplesHead}>WORKED EXAMPLES</span>
@@ -646,7 +692,9 @@ export default function TextbookView({
                 );
               })}
             </div>
+            ) : null}
 
+            {(!isHistorySubject(entry?.subject) || (current.section.practiceProblems || []).length > 0) ? (
             <div style={styles.examplesBlock}>
               <div style={styles.examplesHeadRow}>
                 <span style={styles.examplesHead}>PRACTICE PROBLEMS</span>
@@ -708,6 +756,30 @@ export default function TextbookView({
                 );
               })}
             </div>
+            ) : null}
+
+            {isChapterEnd && reviewQuestions ? (
+              <div style={styles.reviewPanel}>
+                <div style={styles.reviewHeadRow}>
+                  <span style={styles.reviewHead}>CHAPTER {current.chapter.chapterNumber} REVIEW</span>
+                  <span style={styles.reviewHint}>{String(current.chapter.title || '').toUpperCase()}</span>
+                </div>
+                {reviewBlocks.map((block) => (
+                  <div key={block.label} style={styles.reviewBlock}>
+                    <div style={styles.reviewBlockTitle}>{block.label}</div>
+                    {block.items.map((item, index) => (
+                      <div key={index} style={styles.reviewItem}>{block.numbered ? `${index + 1}. ${item}` : `• ${item}`}</div>
+                    ))}
+                  </div>
+                ))}
+                {reviewQuestions.writingPrompt ? (
+                  <div style={styles.reviewBlock}>
+                    <div style={styles.reviewBlockTitle}>WRITING PROMPT</div>
+                    <div style={styles.reviewWriting}>{reviewQuestions.writingPrompt}</div>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </div>
 
           <div style={styles.actionBar}>
@@ -2582,6 +2654,164 @@ const styles = {
     fontSize: '0.56rem',
     lineHeight: 1.5,
     overflowWrap: 'break-word'
+  },
+  eqPanel: {
+    marginTop: '9px',
+    backgroundColor: '#111a10',
+    border: '1px solid #3a4a2a',
+    borderLeft: '3px solid #f6d365',
+    borderRadius: '7px',
+    padding: '9px 11px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px'
+  },
+  eqLabel: {
+    color: '#f6d365',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.4px'
+  },
+  eqText: {
+    color: '#f5f1dd',
+    fontSize: '0.68rem',
+    lineHeight: 1.45,
+    fontWeight: 'bold'
+  },
+  sourcesPanel: {
+    backgroundColor: '#0d1616',
+    border: '1px solid #1f3a3a',
+    borderLeft: '3px solid #f6d365',
+    borderRadius: '8px',
+    padding: '11px 13px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px'
+  },
+  sourcesHeadRow: {
+    display: 'flex',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '4px'
+  },
+  sourcesHead: {
+    color: '#f6d365',
+    fontSize: '0.68rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.6px'
+  },
+  sourcesHint: {
+    color: '#5e7e5e',
+    fontSize: '0.5rem',
+    letterSpacing: '0.8px'
+  },
+  sourceCard: {
+    backgroundColor: '#0a1212',
+    border: '1px solid #1a2f2f',
+    borderRadius: '6px',
+    padding: '9px 10px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '5px'
+  },
+  sourceTitle: {
+    color: '#00FFFF',
+    fontSize: '0.62rem',
+    fontWeight: 'bold',
+    letterSpacing: '0.9px'
+  },
+  sourceMeta: {
+    color: '#7ca37f',
+    fontSize: '0.54rem',
+    letterSpacing: '0.5px'
+  },
+  sourceExcerpt: {
+    color: '#e6e2cf',
+    fontSize: '0.6rem',
+    lineHeight: 1.55,
+    fontStyle: 'italic',
+    borderLeft: '2px solid #2f6f2f',
+    paddingLeft: '8px'
+  },
+  sourceQuestion: {
+    color: '#f6d365',
+    fontSize: '0.58rem',
+    lineHeight: 1.45,
+    fontWeight: 'bold'
+  },
+  sourceHipp: {
+    backgroundColor: '#0d130d',
+    border: '1px dashed #2f6f2f',
+    borderRadius: '5px',
+    padding: '7px 8px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '3px'
+  },
+  sourceHippHead: {
+    color: '#39FF14',
+    fontSize: '0.52rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.2px'
+  },
+  sourceHippLine: {
+    color: '#9ab09a',
+    fontSize: '0.54rem',
+    lineHeight: 1.45
+  },
+  reviewPanel: {
+    backgroundColor: '#111a10',
+    border: '1px solid #3a4a2a',
+    borderLeft: '3px solid #39FF14',
+    borderRadius: '8px',
+    padding: '11px 13px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '9px'
+  },
+  reviewHeadRow: {
+    display: 'flex',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '4px'
+  },
+  reviewHead: {
+    color: '#39FF14',
+    fontSize: '0.68rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.6px'
+  },
+  reviewHint: {
+    color: '#5e7e5e',
+    fontSize: '0.5rem',
+    letterSpacing: '0.8px'
+  },
+  reviewBlock: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px'
+  },
+  reviewBlockTitle: {
+    color: '#f6d365',
+    fontSize: '0.55rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.2px'
+  },
+  reviewItem: {
+    color: '#bfd0c4',
+    fontSize: '0.6rem',
+    lineHeight: 1.5
+  },
+  reviewWriting: {
+    color: '#f5f1dd',
+    fontSize: '0.6rem',
+    lineHeight: 1.5,
+    backgroundColor: '#0a1212',
+    border: '1px solid #1a2f2f',
+    borderRadius: '5px',
+    padding: '8px 9px'
   },
   vocabPanel: {
     backgroundColor: '#0d1616',
