@@ -1,0 +1,919 @@
+{
+  "id": "us_history-honors",
+  "subject": "us_history",
+  "title": "U.S. History: Pre-1491 to Present — Honors",
+  "shortTitle": "U.S. HISTORY",
+  "tagline": "Grade 11 · 15 Units · Pre-1491 to Present",
+  "edition": "Retro Academy History · Grade 11 Honors",
+  "gradeBand": "High School · Grade 11 · Honors",
+  "track": "honors",
+  "units": [
+    {
+      "id": "unit-1",
+      "unitNumber": 1,
+      "title": "Unit 1: Indigenous North America & Colonial Foundations",
+      "summary": "Before 1492, diverse Indigenous civilizations across North America built complex agricultural, urban, and political networks adapted to regional environments. Following European contact, the Columbian Exchange and competing Spanish, French, Dutch, and British colonization models reshaped the Atlantic World, giving rise to distinct British colonial regions, mercantilist trade, chattel slavery alongside African resistance, and new religious and political identities by 1754.",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "chapterNumber": 1,
+          "title": "Diverse Indigenous Societies & European Encounters (Pre-1491 – 1607)",
+          "pageRange": "4–19",
+          "essentialQuestion": "How did geography shape distinct Indigenous societies across North America, and how did the Columbian Exchange and Spanish colonization transform the Atlantic World?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain how the spread of maize cultivation and Three Sisters farming supported larger, more sedentary populations across parts of North America.",
+              "Compare how Cahokia and the Iroquois Confederacy each organized political authority, trade, or diplomacy before European arrival.",
+              "How did environmental conditions shape the distinct lifeways of societies in the Great Plains, Southwest irrigation communities, and the Pacific Northwest?",
+              "Trace how the Columbian Exchange altered ecosystems, diets, and Indigenous populations on both sides of the Atlantic following the voyages of Christopher Columbus.",
+              "Explain how the Treaty of Tordesillas attempted to divide overseas claims between Spain and Portugal and what assumptions it reflected about Indigenous sovereignty.",
+              "How did the encomienda system and the casta system work together to extract labor and enforce racialized social hierarchies in Spanish America?",
+              "Why did Spain establish St. Augustine in 1565, and how did its strategic purpose differ from Spanish mining and plantation centers in Mexico and the Andes?"
+            ],
+            "timelineOrder": [
+              "c. 1050–1250 CE: Cahokia flourishes near the confluence of the Mississippi and Missouri rivers as North America’s largest pre-Columbian urban center, linking continental trade networks.",
+              "1492: Christopher Columbus reaches the Caribbean, initiating sustained transatlantic contact and the biological and demographic upheavals of the Columbian Exchange.",
+              "1494: Spain and Portugal sign the Treaty of Tordesillas, drawing a papal-backed meridian across the globe to divide non-European lands and maritime trade routes.",
+              "1550–1551: At the Valladolid Debate in Spain, Bartolomé de las Casas and Juan Ginés de Sepúlveda argue over the legal and moral status of Indigenous peoples under the encomienda system.",
+              "1565: Spanish forces establish St. Augustine in Florida—the oldest continuously inhabited European-founded settlement in the continental United States—to defend treasure-fleet sea lanes against French rivals."
+            ],
+            "visualAnalysis": [
+              "Examine the North American Indigenous regions map (hist-g11-u1-native-regions-map). How did regional climate and natural resources—such as arid river valleys, temperate forests, coastal fisheries, and interior grasslands—produce contrasting settlement patterns and economies?",
+              "Inspect the colonial comparison matrix (hist-g11-u1-colonial-comparison-matrix). How did Spanish, French, Dutch, and English colonization models differ in their primary economic goals, settlement density, and relationships with Indigenous nations?"
+            ],
+            "checkUnderstanding": [
+              "Why is it inaccurate to describe pre-1492 North America as an untouched wilderness or a single homogeneous culture?",
+              "What ecological and demographic factors caused the Columbian Exchange to benefit European states and populations while devastating Indigenous societies in the Americas?",
+              "How did Spanish imperial priorities—extracting silver, converting souls, and controlling labor through the encomienda system—shape colonial society and the casta system?",
+              "In what ways did Indigenous nations adapt, resist, or negotiate with European newcomers during the sixteenth century rather than simply disappearing?"
+            ],
+            "discussion": [
+              "How did the Iroquois Confederacy’s Great Law of Peace demonstrate sophisticated constitutional governance long before European Enlightenment political theory reached North America?",
+              "At the Valladolid Debate, Bartolomé de las Casas condemned Spanish atrocities while still advocating Spanish Catholic conversion. What do the limits and significance of his critique reveal about early modern debates over empire and human rights?"
+            ],
+            "writingPrompt": "Write a well-structured comparative paragraph comparing Spanish and French colonization in North America between 1492 and the early seventeenth century. Address how each empire’s economic goals, settlement patterns, and approaches to trade, religion, and diplomacy with Indigenous peoples produced different colonial societies, using at least four vocabulary terms and specific historical evidence."
+          },
+          "sections": [
+            {
+              "id": "sec-1-1",
+              "sectionNumber": "1.1",
+              "title": "Native North America Before 1491",
+              "pages": "4–11",
+              "keyFacts": [
+                "Before 1492, millions of Indigenous people lived across North America in hundreds of distinct nations speaking diverse languages and practicing varied forms of governance, diplomacy, and spiritual life.",
+                "The northward spread of maize cultivation from Mesoamerica—often paired with beans and squash in Three Sisters farming—generated reliable agricultural surpluses that supported dense, sedentary towns in the Eastern Woodlands and the Southwest.",
+                "Along the Mississippi River, Cahokia grew into a planned urban center of tens of thousands of residents, anchored by monumental earthen mounds, craft specialization, and long-distance trade networks.",
+                "In the Northeast, the Haudenosaunee (Iroquois Confederacy) united five—later six—nations under a participatory constitutional framework known as the Great Law of Peace, balancing local autonomy with collective diplomacy.",
+                "Across varied environments, societies adapted ingeniously: Southwest irrigation networks sustained Pueblo cliff and adobe towns, Pacific Northwest communities built wealthy cedar-plank settlements around salmon and potlatch ceremonies, and Great Plains peoples combined river-valley farming with seasonal bison hunting before horses arrived from Europe."
+              ],
+              "vocab": [
+                {
+                  "term": "maize cultivation",
+                  "definition": "The domestication and spread of corn from Mesoamerica northward, providing high-yield caloric surpluses that enabled population growth, specialized labor, and permanent settlements."
+                },
+                {
+                  "term": "Three Sisters farming",
+                  "definition": "An Indigenous intercropping technique planting maize, beans, and squash together so cornstalks support climbing beans, beans replenish soil nitrogen, and broad squash leaves retain moisture and suppress weeds."
+                },
+                {
+                  "term": "Cahokia",
+                  "definition": "A major Mississippian urban center (peak c. 1050–1250 CE) near modern St. Louis, featuring Monks Mound, plazas, and continental trade links extending from the Great Lakes to the Gulf Coast."
+                },
+                {
+                  "term": "Iroquois Confederacy",
+                  "definition": "A powerful Haudenosaunee alliance of the Mohawk, Oneida, Onondaga, Cayuga, and Seneca (later joined by the Tuscarora) governed by consensus councils under the Great Law of Peace."
+                },
+                {
+                  "term": "Great Plains",
+                  "definition": "The vast central grassland of North America where Indigenous nations practiced riverine agriculture and cooperative bison hunting—lifeways later transformed by the reintroduction of horses."
+                },
+                {
+                  "term": "Southwest irrigation",
+                  "definition": "Canals, check dams, and terracing engineered by Ancestral Puebloan and Hohokam societies to channel scarce desert water for maize agriculture in the arid American Southwest."
+                },
+                {
+                  "term": "Pacific Northwest",
+                  "definition": "A resource-rich coastal region where nations such as the Chinook and Haida sustained permanent villages, intricate woodworking, and status-affirming potlatch feasts without relying on row-crop agriculture."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u1-native-regions-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The Great Law of Peace (Haudenosaunee Oral Tradition)",
+                  "type": "Oral Constitutional Tradition (Comparing Civilizations)",
+                  "hook": "Analyze how the Iroquois Confederacy structured council consensus, checks on leaders, and clan-based representation—offering a vivid Indigenous model of federal governance."
+                },
+                {
+                  "title": "Archaeological Overview of Cahokia’s Urban Trade Network",
+                  "type": "Material Culture & Archaeological Record (Comparing Civilizations)",
+                  "hook": "Examine how copper from Lake Superior, marine shells from the Gulf of Mexico, and monumental mound architecture reveal Cahokia’s reach and social organization."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-1-2",
+              "sectionNumber": "1.2",
+              "title": "The Columbian Exchange & Spanish Colonization",
+              "pages": "12–19",
+              "keyFacts": [
+                "Beginning with Christopher Columbus’s 1492 voyage, sustained contact across the Atlantic triggered the Columbian Exchange—a massive transfer of crops, livestock, peoples, technologies, and pathogens between the Americas and Afro-Eurasia.",
+                "While American crops such as potatoes, maize, and cassava fueled population growth across Europe, Africa, and Asia, Old World diseases—including smallpox, measles, and influenza—combined with warfare and forced labor to cause catastrophic demographic collapse among Indigenous populations.",
+                "Seeking to prevent rivalry between Catholic maritime powers, the 1494 Treaty of Tordesillas divided overseas spheres between Spain and Portugal, ignoring existing Indigenous polities and legitimizing European claims to conquest.",
+                "In New Spain and Peru, conquistadors and crown officials extracted wealth through the encomienda system—granting colonists Indigenous labor and tribute—and later relied on enslaved Africans, while regulating colonial hierarchy through the racialized casta system.",
+                "To guard its silver fleets and counter French and English encroachment, Spain established St. Augustine in 1565 and expanded mission-presidio networks into Florida and the Southwest, even as French fur traders in Canada and Dutch merchants in the Hudson Valley later pursued commerce-focused alliances with Indigenous nations."
+              ],
+              "vocab": [
+                {
+                  "term": "Columbian Exchange",
+                  "definition": "The post-1492 transatlantic transfer of plants, animals, microbes, people, and ideas that transformed global diets, ecosystems, and demographics."
+                },
+                {
+                  "term": "Christopher Columbus",
+                  "definition": "The Genoese navigator sailing for Spain in 1492 whose Caribbean landfall initiated sustained European colonization of the Americas and devastating disruption for Indigenous peoples."
+                },
+                {
+                  "term": "Treaty of Tordesillas",
+                  "definition": "A 1494 agreement between Spain and Portugal, brokered by the pope, that drew an Atlantic meridian dividing newly claimed non-European territories between the two crowns."
+                },
+                {
+                  "term": "encomienda system",
+                  "definition": "A Spanish colonial labor institution granting conquistadors and settlers rights to demand tribute and forced labor from designated Indigenous communities in exchange for nominal protection and Catholic instruction."
+                },
+                {
+                  "term": "St. Augustine",
+                  "definition": "Founded by Spain in 1565 on Florida’s Atlantic coast to protect silver convoys and expel French Huguenots, making it the oldest continuously occupied European-established city in the continental United States."
+                },
+                {
+                  "term": "casta system",
+                  "definition": "A rigid Spanish colonial social hierarchy classifying people by European, Indigenous, and African ancestry to allocate legal privileges, taxes, and status."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u1-colonial-comparison-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Bartolomé de las Casas, Brief Account of the Devastation of the Indies (1542 / Valladolid Debate)",
+                  "type": "Reformist Critique (Valladolid Debate, 1550–51)",
+                  "hook": "Evaluate how Dominican friar Bartolomé de las Casas documented encomienda abuses and argued for Indigenous humanity and legal rights before the Spanish crown."
+                },
+                {
+                  "title": "Juan Ginés de Sepúlveda, Democrates Alter (Valladolid Debate, 1550–51)",
+                  "type": "Imperial Defense of Conquest (Valladolid Debate, 1550–51)",
+                  "hook": "Examine how Sepúlveda invoked Aristotelian hierarchy and religious conversion to justify Spanish military conquest and forced subjugation of Indigenous nations."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-2",
+          "chapterNumber": 2,
+          "title": "The Thirteen Colonies, Atlantic Slavery & Colonial Culture (1607 – 1754)",
+          "pageRange": "20–35",
+          "essentialQuestion": "Why did distinct colonial regions develop across British North America, and how did mercantilism, chattel slavery, and religious revivals shape colonial identity by 1754?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain how a joint-stock company financed Jamestown, and why early survival depended on John Smith’s leadership and John Rolfe (tobacco).",
+              "How did the headright system accelerate land acquisition, conflict with Powhatan peoples, and demand for bound labor in the Chesapeake?",
+              "Compare the founding ideals of Plymouth and the Mayflower Compact with the broader religious mission of the Puritans in New England.",
+              "Contrast the economies, labor systems, and social structures of New England, the Middle Colonies (including Quaker Pennsylvania), and the Southern Colonies.",
+              "How did New France’s fur-trade diplomacy and sparse settler population differ from British settler expansion along the Atlantic seaboard?",
+              "Explain the relationship between mercantilism, the Navigation Acts, and the informal British policy of salutary neglect.",
+              "Trace how Triangular Trade, cash crops, and the Middle Passage entrenched racialized chattel slavery in British North America.",
+              "How did the Great Awakening, the Enlightenment, the Salem Witch Trials, and the Albany Plan of Union (1754) reflect both tensions and emerging shared identities in colonial society?"
+            ],
+            "timelineOrder": [
+              "1607: The Virginia Company establishes Jamestown, the first permanent English settlement in North America, later stabilized economically by tobacco cultivation.",
+              "1620: Pilgrims aboard the Mayflower sign the Mayflower Compact at Plymouth, establishing a self-governing civil body politic based on majority consent.",
+              "1651: Parliament passes the first of the Navigation Acts to enforce mercantilism, channeling colonial cash crops and imports through English ports and ships.",
+              "1692: Anxiety over religious conformity, gender roles, and frontier conflict erupts in the Salem Witch Trials in Massachusetts Bay, resulting in twenty executions.",
+              "1754: Representatives from seven colonies meet at the Albany Congress and debate Benjamin Franklin’s Albany Plan of Union (1754) as imperial rivalry with New France intensifies."
+            ],
+            "visualAnalysis": [
+              "Analyze the colonial regions and Atlantic trade map (hist-g11-u1-colonies-triangle-map). How did regional geography—rocky harbors, fertile river valleys, and long subtropical growing seasons—channel New England, the Middle Colonies, and the Southern Colonies into distinct roles within Triangular Trade?",
+              "Examine Benjamin Franklin’s 1754 political cartoon \"Join, or Die\" (hist-g11-u1-join-or-die-cartoon). Why did Franklin depict the colonies as a severed snake, and what obstacles prevented the colonies from adopting the Albany Plan of Union at that moment?"
+            ],
+            "checkUnderstanding": [
+              "Why did the Chesapeake and Southern Colonies transition from relying primarily on European indentured servants to entrenching hereditary chattel slavery by the late seventeenth century?",
+              "In what ways did enslaved Africans resist chattel slavery both overtly—such as the Stono Rebellion (1739)—and covertly through work slowdowns, escape, and cultural preservation?",
+              "How did the Great Awakening challenge established church hierarchies while simultaneously fostering a shared, cross-colonial religious culture?",
+              "Why did salutary neglect allow colonial assemblies to gain practical self-governing power even as the Navigation Acts formally tightened imperial trade rules?"
+            ],
+            "discussion": [
+              "John Winthrop envisioned Massachusetts Bay as a \"City upon a Hill\" bound by collective moral covenant, while Roger Williams argued for separation of church and state and fair land purchases from Indigenous nations. Which vision had the greater long-term impact on American political culture?",
+              "How did both Enlightenment rationalism and Great Awakening evangelicalism—despite their differing views on reason and emotion—encourage colonists to question traditional authority before 1754?"
+            ],
+            "writingPrompt": "Write a well-structured comparative paragraph comparing the New England and Chesapeake colonies in the seventeenth century. Address how differing founding motives, environments, labor systems, and relationships with Indigenous peoples shaped their social structures and political institutions, using at least four vocabulary terms and specific historical evidence."
+          },
+          "sections": [
+            {
+              "id": "sec-2-1",
+              "sectionNumber": "2.1",
+              "title": "Competing Empires & Regional British Colonies",
+              "pages": "20–27",
+              "keyFacts": [
+                "England’s first permanent North American settlement at Jamestown (1607) was financed by a joint-stock company—the Virginia Company—whose investors sought quick mineral wealth before John Smith imposed work discipline and John Rolfe (tobacco) introduced a profitable export crop.",
+                "To attract settlers and expand tobacco estates, Virginia’s headright system awarded fifty acres per passage paid, fueling rapid encroachment on Powhatan Confederacy lands and growing demand for indentured and enslaved labor.",
+                "In New England, separatists at Plymouth drafted the Mayflower Compact (1620) as a covenant of self-government, followed by thousands of Puritans in Massachusetts Bay who built town-centered, family-farm communities around strict congregational churches.",
+                "Across the Atlantic seaboard, geography and migration produced three distinct British regions: New England (mixed farming, timber, fishing, and shipbuilding), the diverse Middle Colonies (grain exports, port commerce, and Quaker religious toleration in Pennsylvania), and the Southern Colonies (plantation agriculture dependent on bound labor).",
+                "Meanwhile, New France in the St. Lawrence and Great Lakes basins—alongside Dutch New Netherland until 1664—relied on smaller settler populations and fur-trade alliances with Indigenous nations, creating recurring imperial friction along colonial borderlands."
+              ],
+              "vocab": [
+                {
+                  "term": "Jamestown",
+                  "definition": "Founded in Virginia in 1607 as the first permanent English settlement in North America, surviving early famine and conflict with the Powhatan Confederacy to become a tobacco-exporting colony."
+                },
+                {
+                  "term": "joint-stock company",
+                  "definition": "A business organization in which multiple investors pool capital and share profits and risks, used by the Virginia Company to finance overseas colonization without exhausting crown funds."
+                },
+                {
+                  "term": "John Smith",
+                  "definition": "An English soldier and early leader at Jamestown whose strict discipline (\"he that will not work shall not eat\") and diplomacy helped the colony survive its earliest crises."
+                },
+                {
+                  "term": "John Rolfe (tobacco)",
+                  "definition": "The Jamestown colonist who cultivated a marketable strain of West Indian tobacco in Virginia, transforming the Chesapeake economy into a land-hungry plantation society."
+                },
+                {
+                  "term": "headright system",
+                  "definition": "A land-grant policy in Virginia and Maryland awarding fifty acres to anyone who paid for their own or another person’s transatlantic passage, enriching wealthy planters who imported laborers."
+                },
+                {
+                  "term": "Plymouth",
+                  "definition": "The 1620 settlement founded by English Separatists (Pilgrims) in Massachusetts, surviving its first winter with critical agricultural and diplomatic aid from Wampanoag neighbors such as Tisquantum (Squanto)."
+                },
+                {
+                  "term": "Mayflower Compact",
+                  "definition": "A 1620 agreement signed by adult male passengers aboard the Mayflower pledging to form a \"civil body politic\" and obey laws enacted for the general good of the colony."
+                },
+                {
+                  "term": "Puritans",
+                  "definition": "English Calvinist reformers who sought to purify the Church of England and migrated in large family groups to New England in the 1630s to build disciplined religious commonwealths."
+                },
+                {
+                  "term": "New England",
+                  "definition": "The northern British colonial region (Massachusetts, Connecticut, Rhode Island, New Hampshire) characterized by rocky soil, town meetings, maritime commerce, and family-based labor."
+                },
+                {
+                  "term": "Middle Colonies",
+                  "definition": "The ethnically and religiously diverse region (New York, New Jersey, Pennsylvania, Delaware) known as the colonial \"breadbasket\" for its fertile grain farms and bustling ports."
+                },
+                {
+                  "term": "Southern Colonies",
+                  "definition": "The region from Maryland to Georgia whose long growing seasons and coastal lowlands supported plantation cash crops—tobacco, rice, and indigo—and entrenched slave labor."
+                },
+                {
+                  "term": "Quakers",
+                  "definition": "Members of the Society of Friends, led in Pennsylvania by William Penn, who practiced egalitarian worship, pacifism, and broad religious toleration."
+                },
+                {
+                  "term": "New France",
+                  "definition": "France’s North American empire centered along the St. Lawrence River, Great Lakes, and Mississippi Valley, sustained by Catholic missions, the fur trade, and military alliances with Indigenous nations."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u1-colonies-triangle-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "John Winthrop, \"A Model of Christian Charity\" (\"City upon a Hill,\" 1630)",
+                  "type": "Puritan Sermon (Comparing Colonial Visions)",
+                  "hook": "Examine how Winthrop framed Massachusetts Bay as a communal moral covenant under divine scrutiny, balancing hierarchy with mutual obligation."
+                },
+                {
+                  "title": "Roger Williams, Plea for Religious Liberty & Indigenous Land Rights (1630s–1640s)",
+                  "type": "Dissenting Treatise & Correspondence (Comparing Colonial Visions)",
+                  "hook": "Compare Williams’s argument for \"soul liberty,\" separation of church and state, and paying Indigenous nations fairly for land against Winthrop’s orthodox commonwealth."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-2-2",
+              "sectionNumber": "2.2",
+              "title": "Mercantilism, Chattel Slavery & the Great Awakening",
+              "pages": "28–35",
+              "keyFacts": [
+                "Under mercantilism, Britain sought to maximize national wealth and naval power by passing the Navigation Acts, which required key colonial cash crops to travel on British ships and pass through English ports—though periods of salutary neglect allowed colonial merchants and assemblies wide latitude.",
+                "Through Triangular Trade, New England merchants, Caribbean sugar planters, and European shippers profited from an Atlantic economy anchored by the Middle Passage, which forcibly transported millions of Africans in brutal shipboard conditions.",
+                "By the early 1700s, hereditary, race-based chattel slavery had largely replaced indentured servitude in the Chesapeake and Lowcountry; enslaved Africans resisted dehumanization both overtly—through armed uprisings like the 1739 Stono Rebellion—and covertly through work slowdowns, tool-breaking, self-emancipation, and preserving African cultural traditions.",
+                "Colonial society also experienced sharp cultural and intellectual shifts: the 1692 Salem Witch Trials exposed anxieties over religious conformity and social change, while the 18th-century Enlightenment promoted natural rights and print culture, and the Great Awakening sparked emotional revivals that crossed denominational and colonial lines.",
+                "As imperial rivalry with France deepened in 1754, Benjamin Franklin’s Albany Plan of Union (1754) proposed an intercolonial council for defense and Indigenous diplomacy—rejected by colonial assemblies and the crown alike, yet foreshadowing future debates over colonial unity."
+              ],
+              "vocab": [
+                {
+                  "term": "mercantilism",
+                  "definition": "An economic doctrine holding that colonies exist to enrich the parent country by supplying raw materials, buying manufactured goods, and maintaining a favorable balance of trade."
+                },
+                {
+                  "term": "Navigation Acts",
+                  "definition": "A series of English laws beginning in 1651 restricting colonial trade to English or colonial ships and requiring enumerated goods such as tobacco and sugar to pass through England."
+                },
+                {
+                  "term": "salutary neglect",
+                  "definition": "Britain’s informal early-18th-century practice of loosely enforcing trade regulations so long as colonies remained loyal and economically profitable, fostering colonial self-government."
+                },
+                {
+                  "term": "Triangular Trade",
+                  "definition": "The multi-legged Atlantic trading network linking European manufactured goods, enslaved Africans, and American plantation commodities such as sugar, rum, and tobacco."
+                },
+                {
+                  "term": "Middle Passage",
+                  "definition": "The harrowing forced oceanic voyage across the Atlantic endured by millions of enslaved Africans packed into the holds of slave ships."
+                },
+                {
+                  "term": "chattel slavery",
+                  "definition": "A legal system treating enslaved people and their descendants as permanent, inheritable property without civil rights, codified across British colonies by the late 1600s."
+                },
+                {
+                  "term": "cash crops",
+                  "definition": "Agricultural commodities—such as tobacco in the Chesapeake and rice and indigo in South Carolina—grown primarily for export sale rather than local subsistence."
+                },
+                {
+                  "term": "Great Awakening",
+                  "definition": "A wave of fervent Protestant revivals in the 1730s–1740s, led by preachers such as George Whitefield and Jonathan Edwards, that emphasized personal conversion and challenged established clergy."
+                },
+                {
+                  "term": "Enlightenment",
+                  "definition": "An 18th-century transatlantic intellectual movement emphasizing reason, empirical science, and natural rights, influencing colonial thinkers like Benjamin Franklin."
+                },
+                {
+                  "term": "Salem Witch Trials",
+                  "definition": "A 1692 moral and legal panic in Massachusetts Bay in which accusations of witchcraft led to over 150 arrests and twenty executions, reflecting social, gender, and frontier tensions."
+                },
+                {
+                  "term": "Albany Plan of Union (1754)",
+                  "definition": "Benjamin Franklin’s proposal at the 1754 Albany Congress to create a unified intercolonial council for defense and diplomacy; rejected by both the colonies and Britain."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u1-join-or-die-cartoon"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Olaudah Equiano, The Interesting Narrative (Account of the Middle Passage, 1789)",
+                  "type": "Autobiographical Narrative (Atlantic Voices & Political Print)",
+                  "hook": "Analyze Equiano’s firsthand testimony of capture, the Middle Passage, and survival—illuminating both the brutality of the slave trade and African agency."
+                },
+                {
+                  "title": "Benjamin Franklin, \"Join, or Die\" Political Cartoon (Pennsylvania Gazette, 1754)",
+                  "type": "Political Print / Woodcut (Atlantic Voices & Political Print)",
+                  "hook": "Examine how Franklin used visual rhetoric in 1754 to urge intercolonial cooperation during the imperial crisis with France, laying groundwork for the Albany Plan of Union."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "unitNumber": 2,
+      "title": "Unit 2: Revolution & the New Nation",
+      "summary": "Between 1754 and 1800, Britain’s victory in the Seven Years’ War ended salutary neglect and triggered an imperial crisis over taxation, sovereignty, and western lands. Across multiple military theaters and a divided home front, Patriots, Loyalists, British forces, Indigenous nations, enslaved Black Americans, and women reshaped the meaning of liberty—culminating in the failure of the Articles of Confederation, the drafting and ratification of the U.S. Constitution, and the emergence of the first party system.",
+      "chapters": [
+        {
+          "id": "ch-3",
+          "chapterNumber": 3,
+          "title": "Imperial Crisis & the Road to Revolution (1754 – 1775)",
+          "pageRange": "36–51",
+          "essentialQuestion": "How did Britain's victory in the Seven Years' War transform its relationship with the colonies and push diverse colonists toward armed resistance?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain how competing French, British, and Indigenous claims to the Ohio River Valley sparked the French and Indian War (1754–1763), and describe George Washington’s early role in the conflict.",
+              "How did the Treaty of Paris (1763) redraw North American imperial boundaries, and why did it alarm Indigenous nations such as those allied in Pontiac’s Rebellion?",
+              "Why did Britain issue the Proclamation of 1763, and how did British imperial officials, land-hungry colonists, and Native leaders view the boundary differently?",
+              "Define salutary neglect (end) and explain how Britain’s massive wartime debt reshaped parliamentary policy toward colonial trade and taxation.",
+              "Compare the constitutional and economic objections colonists raised against the Sugar Act, Stamp Act, Quartering Act, and Townshend Acts.",
+              "Trace how the Boston Massacre and the Tea Act escalated tensions from street protests and boycotts to the Boston Tea Party.",
+              "How did Parliament’s Intolerable (Coercive) Acts unintentionally unify the colonies and lead directly to the First Continental Congress?"
+            ],
+            "timelineOrder": [
+              "1754: Fighting erupts in the Ohio River Valley between Virginia militia under George Washington and French forces, igniting the French and Indian War (1754–1763).",
+              "1763: The Treaty of Paris (1763) ends the Seven Years’ War; Pontiac’s Rebellion challenges British occupation in the Great Lakes, and the Crown issues the Proclamation of 1763.",
+              "1765: Parliament passes the Stamp Act and Quartering Act, provoking coordinated colonial boycotts, the Stamp Act Congress, and resistance over \"no taxation without representation.\"",
+              "1770: British soldiers fire into a hostile Boston crowd during the Boston Massacre, killing five civilians and deepening anti-imperial sentiment.",
+              "1773–1774: Following the Tea Act and the Boston Tea Party, Parliament enacts the Intolerable (Coercive) Acts, prompting twelve colonies to convene the First Continental Congress."
+            ],
+            "visualAnalysis": [
+              "Examine the 1763 North American territorial map (hist-g11-u2-1763-border-map). How did the Proclamation Line along the Appalachian Mountains attempt to separate colonial settlement from Indigenous homelands, and why was that boundary difficult for Britain to enforce?",
+              "Using hist-g11-u2-1763-border-map, explain how France’s loss of mainland North America altered the diplomatic leverage of Native nations who had previously played Britain and France against each other."
+            ],
+            "checkUnderstanding": [
+              "From a British imperial perspective, why did parliamentary taxation and troop deployments in North America after 1763 seem both financially necessary and constitutionally legitimate?",
+              "Why did colonial protests shift between 1764 and 1774 from petitions for the repeal of specific taxes to coordinated intercolonial boycotts and extralegal committees?",
+              "How did Indigenous nations in the Great Lakes and Ohio River Valley respond to the transfer of French-claimed territory to Britain, and what did Pontiac’s Rebellion achieve?",
+              "Why did Parliament’s response to the Boston Tea Party—the Intolerable (Coercive) Acts—convince many moderate colonists outside Massachusetts that their own liberties were at risk?"
+            ],
+            "discussion": [
+              "Was the American Revolution primarily a constitutional dispute over parliamentary sovereignty and taxation, or a struggle over western land, imperial trade, and local self-rule? Support your position with evidence from 1763–1775.",
+              "How do Paul Revere’s 1770 engraving of the Boston Massacre and John Adams’s courtroom defense of the British soldiers demonstrate the tension between political propaganda and legal due process in pre-Revolutionary Boston?"
+            ],
+            "writingPrompt": "Write a well-structured comparative paragraph contrasting the British imperial perspective after 1763 with colonial Patriot and Indigenous perspectives. Address how each group interpreted war debt, western land policy, and parliamentary authority, using at least four vocabulary terms and specific historical evidence."
+          },
+          "sections": [
+            {
+              "id": "sec-3-1",
+              "sectionNumber": "3.1",
+              "title": "The French and Indian War & Aftermath",
+              "pages": "36–43",
+              "keyFacts": [
+                "Competing British, French, and Indigenous claims to the fertile Ohio River Valley triggered the French and Indian War (1754–1763)—the North American theater of the global Seven Years’ War—beginning with skirmishes involving young Virginia officer George Washington.",
+                "Under the Treaty of Paris (1763), France ceded Canada and its lands east of the Mississippi River to Britain (and Louisiana to Spain), leaving Britain dominant in eastern North America but saddled with a massive national debt and vast new territories to administer.",
+                "With French diplomatic counterbalance gone, an intertribal coalition led by Odawa leader Pontiac launched Pontiac’s Rebellion (1763) against British forts in the Great Lakes and Ohio country, demonstrating that Native nations would actively defend their sovereignty against settler encroachment.",
+                "To halt frontier warfare and avoid costly military commitments, King George III issued the Proclamation of 1763 forbidding colonial settlement west of the Appalachian Mountains—a decree welcomed by many Indigenous leaders as a formal boundary yet resented by land speculators, backcountry settlers, and veterans.",
+                "Concurrently, Britain ended decades of salutary neglect (end), tightening customs enforcement and stationing permanent troops in North America to assert imperial authority and require colonists to share the cost of empire."
+              ],
+              "vocab": [
+                {
+                  "term": "French and Indian War (1754–1763)",
+                  "definition": "The North American conflict of the Seven Years’ War pitting Britain, its colonies, and Haudenosaunee allies against France and allied Indigenous nations over control of the Ohio River Valley and continental dominance."
+                },
+                {
+                  "term": "Ohio River Valley",
+                  "definition": "A strategic, fur-rich and fertile frontier basin west of the Appalachians contested by Native nations, French traders, and British colonial land companies in the 1750s."
+                },
+                {
+                  "term": "George Washington",
+                  "definition": "A young Virginia militia officer whose 1754 clash at Jumonville Glen helped ignite the French and Indian War and who gained hard-won military experience serving alongside British regulars."
+                },
+                {
+                  "term": "Treaty of Paris (1763)",
+                  "definition": "The peace settlement ending the Seven Years’ War, under which France surrendered Canada and all claims east of the Mississippi River to Great Britain."
+                },
+                {
+                  "term": "Proclamation of 1763",
+                  "definition": "A royal decree prohibiting British colonists from settling west of the Appalachian Mountains in order to stabilize relations with Indigenous nations and curb frontier defense costs."
+                },
+                {
+                  "term": "Pontiac’s Rebellion",
+                  "definition": "A 1763–1766 pan-Indigenous armed resistance across the Great Lakes and Ohio country led by Odawa chief Pontiac and inspired by prophet Neolin to expel British garrisons and settlers."
+                },
+                {
+                  "term": "salutary neglect (end)",
+                  "definition": "Britain’s post-1763 shift away from lax enforcement of imperial trade laws toward strict customs policing, parliamentary taxation, and standing military oversight."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u2-1763-border-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "King George III, The Royal Proclamation of 1763",
+                  "type": "Imperial Decree (Boundary & Sovereignty)",
+                  "hook": "Examine how the British Crown framed the Appalachian boundary as a protective measure to prevent settler frauds and maintain peace with allied Native nations."
+                },
+                {
+                  "title": "Pontiac’s Speech to the Allied Nations (1763, recorded account)",
+                  "type": "Indigenous Resistance Oratory (Boundary & Sovereignty)",
+                  "hook": "Analyze how Pontiac and the teachings of Neolin rallied diverse Great Lakes nations to reject British trade dependency and defend ancestral lands."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-3-2",
+              "sectionNumber": "3.2",
+              "title": "Taxation, Protest & the Continental Congresses",
+              "pages": "44–51",
+              "keyFacts": [
+                "To pay down wartime debt, Parliament enacted the Sugar Act (1764) to curb smuggling through vice-admiralty courts without juries, followed by the Stamp Act (1765)—the first direct internal tax on colonial paper goods—and the Quartering Act (1765), requiring colonies to house and supply British troops.",
+                "Patriot organizers, including the Sons of Liberty and Daughters of Liberty, argued that internal taxes violated English constitutional rights because colonists lacked representation in Parliament, pairing street protests and nonimportation boycotts with home-spun manufacturing.",
+                "After repealing the Stamp Act while asserting full legislative authority, Parliament passed the Townshend Acts (1767) taxing imported glass, lead, paint, paper, and tea; renewed boycotts and British troop deployments in Boston culminated in the Boston Massacre (1770), where soldiers fired on a menacing crowd and killed five civilians.",
+                "Although tensions briefly cooled, the Tea Act (1773) granted the British East India Company a tea-trade monopoly that undercut colonial merchants; Patriots responded with the Boston Tea Party, dumping 342 chests of tea into Boston Harbor.",
+                "Parliament retaliated with the Intolerable (Coercive) Acts (1774)—closing Boston Harbor, curbing Massachusetts self-government, and expanding royal power—which prompted twelve colonies to send delegates to the First Continental Congress (1774) to coordinate a continental boycott and defend colonial rights."
+              ],
+              "vocab": [
+                {
+                  "term": "Sugar Act",
+                  "definition": "A 1764 parliamentary law lowering the duty on foreign molasses while strictly enforcing collection and trying smugglers in juryless vice-admiralty courts."
+                },
+                {
+                  "term": "Stamp Act",
+                  "definition": "A 1765 direct tax requiring colonists to purchase stamped paper for legal documents, newspapers, and pamphlets, sparking the Stamp Act Congress and widespread boycotts."
+                },
+                {
+                  "term": "Quartering Act",
+                  "definition": "A 1765 law requiring colonial assemblies to provide barracks and supplies for British regular troops stationed in North America."
+                },
+                {
+                  "term": "Townshend Acts",
+                  "definition": "1767 parliamentary duties on imported glass, lead, paint, paper, and tea intended to pay royal governors and judges independently of colonial assemblies."
+                },
+                {
+                  "term": "Boston Massacre",
+                  "definition": "The March 5, 1770 confrontation in which British sentries surrounded by an angry crowd fired into the street, killing five colonists including Crispus Attucks."
+                },
+                {
+                  "term": "Tea Act",
+                  "definition": "A 1773 measure allowing the struggling British East India Company to sell tea directly to the colonies at a low price while retaining the Townshend tea tax."
+                },
+                {
+                  "term": "Boston Tea Party",
+                  "definition": "The December 1773 protest in which Sons of Liberty members, some disguised as Mohawks, dumped East India Company tea into Boston Harbor to oppose parliamentary taxation."
+                },
+                {
+                  "term": "Intolerable (Coercive) Acts",
+                  "definition": "Four 1774 punitive statutes closing Boston Harbor, altering Massachusetts’s charter, and strengthening royal authority to punish Boston after the Tea Party."
+                },
+                {
+                  "term": "First Continental Congress",
+                  "definition": "A September 1774 assembly of delegates from twelve colonies in Philadelphia that condemned the Coercive Acts, organized the Continental Association boycott, and petitioned the king."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Paul Revere, \"The Bloody Massacre Perpetrated in King Street\" (1770)",
+                  "type": "Patriot Engraving (Propaganda vs. Due Process)",
+                  "hook": "Analyze how Revere’s widely circulated print portrayed British troops firing in an organized volley on peaceful citizens—shaping colonial outrage while omitting crowd provocation."
+                },
+                {
+                  "title": "John Adams, Argument for the Defense in Rex v. Wemms (1770) & \"The Bostonians in Distress\" (British Cartoon, 1774)",
+                  "type": "Courtroom Defense & British Satirical Print (Propaganda vs. Due Process)",
+                  "hook": "Contrast Adams’s insistence on fair legal representation for British soldiers (\"facts are stubborn things\") with British satirical cartoons mocking Boston’s blockade."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-4",
+          "chapterNumber": 4,
+          "title": "The American Revolutionary War: Theaters, Diplomacy & Society (1775 – 1783)",
+          "pageRange": "52–67",
+          "essentialQuestion": "How did the Continental Army and its allies overcome British military superiority across multiple theaters—and how did the Revolution affect women, enslaved people, and Native nations?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain the dual role of the Second Continental Congress in managing the war effort and moving toward formal independence.",
+              "How did Thomas Paine’s Common Sense (Thomas Paine) shift public debate, and what core Enlightenment principles did the Declaration of Independence (1776) advance?",
+              "Compare the strategic lessons of Bunker Hill and the Battle of Long Island (NY) during the war’s opening campaigns.",
+              "Why were the victories at Trenton & Princeton and the endurance of Valley Forge critical to the survival of the Continental Army?",
+              "How did the Battle of Saratoga (1777) transform the conflict from a colonial rebellion into an international war?",
+              "Trace the shift in British strategy toward the South under Lord Cornwallis, and explain how Nathanael Greene wore down British forces at Battle of Kings Mountain, Cowpens, and Guilford Courthouse.",
+              "How did French naval and land support—including Marquis de Lafayette—enable the decisive Franco-American victory at the Battle of Yorktown (1781) and the Treaty of Paris (1783)?"
+            ],
+            "timelineOrder": [
+              "1775–1776: Fighting at Bunker Hill demonstrates colonial resolve; the Second Continental Congress convenes, Thomas Paine publishes Common Sense, and Congress adopts the Declaration of Independence (1776).",
+              "1776–1777: After defeat at the Battle of Long Island (NY), George Washington revives Patriot morale with surprise winter strikes at Trenton & Princeton.",
+              "1777–1778: The American victory at the Battle of Saratoga (1777) secures a formal alliance with France as the Continental Army endures and trains through the winter at Valley Forge.",
+              "1780–1781: Patriot forces turn the tide in the Southern backcountry at Battle of Kings Mountain, Cowpens, and Guilford Courthouse before trapping Lord Cornwallis at the Battle of Yorktown (1781).",
+              "1783: The Treaty of Paris (1783) formally recognizes United States independence and sets national boundaries at the Mississippi River."
+            ],
+            "visualAnalysis": [
+              "Compare the Northern/Mid-Atlantic campaign map (hist-g11-u2-rev-north-map) and the Southern/Western theaters map (hist-g11-u2-rev-south-west-map). How did geography—coastal ports, river corridors, and backcountry terrain—shape Washington’s Fabian strategy in the North versus Nathanael Greene’s war of attrition in the South?",
+              "Using hist-g11-u2-rev-south-west-map, trace how French naval supremacy off the Chesapeake Bay sealed Lord Cornwallis’s fate at Yorktown while western campaigns affected Indigenous nations."
+            ],
+            "checkUnderstanding": [
+              "Why did approximately one-fifth of colonial Americans remain Loyalists, and what political, economic, or religious arguments did they make against independence?",
+              "How did the Franco-American alliance after Saratoga alter British military calculations across North America, the Caribbean, and Europe?",
+              "In what ways did enslaved Black Americans—whether escaping to British lines under Lord Dunmore’s Proclamation or serving in Patriot units—pursue freedom during the Revolution?",
+              "Why did most Native nations, including a majority of the Haudenosaunee Confederacy and the Cherokee, ally with Britain, and how did the Treaty of Paris (1783) affect their sovereignty?"
+            ],
+            "discussion": [
+              "Evaluate the paradox of the Declaration of Independence (1776): how did its universal language of natural rights inspire abolitionist petitions and women’s advocacy even as the new nation preserved slavery and denied women political equality?",
+              "Compare the roles of Patriot women on the home front—managing farms, boycotting goods, and serving as camp followers—with Abigail Adams’s plea to \"Remember the Ladies.\" How revolutionary was the war for women’s legal status?"
+            ],
+            "writingPrompt": "Write a well-structured comparative paragraph comparing the Northern/Mid-Atlantic theater and the Southern theater of the American Revolutionary War. Address differences in British strategy, Patriot leadership, loyalist-patriot civil conflict, and decisive battles, using at least four vocabulary terms and specific historical evidence."
+          },
+          "sections": [
+            {
+              "id": "sec-4-1",
+              "sectionNumber": "4.1",
+              "title": "Independence & the Northern/Mid-Atlantic Campaigns",
+              "pages": "52–59",
+              "keyFacts": [
+                "After fighting erupted in Massachusetts in 1775 and Patriot militia inflicted heavy British casualties at Bunker Hill, the Second Continental Congress appointed George Washington to command the Continental Army while still seeking reconciliation.",
+                "Public opinion shifted decisively in January 1776 when Common Sense (Thomas Paine) attacked monarchy in plain language, paving the way for the Declaration of Independence (1776)—drafted primarily by Thomas Jefferson—which grounded American sovereignty in natural rights and the consent of the governed, even as roughly 20 percent of colonists remained Loyalists.",
+                "Britain’s superior army and navy routed Washington at the Battle of Long Island (NY) in August 1776, forcing a perilous retreat across New Jersey; Washington salvaged the cause with bold winter counterattacks at Trenton & Princeton.",
+                "In October 1777, American forces surrounded and captured a British army at the Battle of Saratoga (1777), providing the diplomatic breakthrough Benjamin Franklin needed to secure a formal military and financial alliance with France.",
+                "During the harsh winter of 1777–1778 at Valley Forge, disease and supply shortages tested the army, yet Baron von Steuben’s Prussian drill transformed surviving regiments into a disciplined fighting force."
+              ],
+              "vocab": [
+                {
+                  "term": "Second Continental Congress",
+                  "definition": "The intercolonial assembly convening in May 1775 that organized the Continental Army, issued paper currency, negotiated foreign alliances, and adopted the Declaration of Independence."
+                },
+                {
+                  "term": "Common Sense (Thomas Paine)",
+                  "definition": "A bestselling January 1776 pamphlet by Thomas Paine arguing in accessible prose that hereditary monarchy was absurd and urging immediate American independence."
+                },
+                {
+                  "term": "Declaration of Independence (1776)",
+                  "definition": "The July 4, 1776 manifesto drafted by Thomas Jefferson asserting that all people possess unalienable rights and that the thirteen colonies were free and independent states."
+                },
+                {
+                  "term": "Bunker Hill",
+                  "definition": "A June 1775 battle outside Boston in which British troops eventually took Breed’s Hill but suffered over 1,000 casualties, proving colonial militia could stand against regulars."
+                },
+                {
+                  "term": "Battle of Long Island (NY)",
+                  "definition": "An August 1776 British amphibious victory in New York that forced Washington’s outnumbered army to evacuate Manhattan and retreat across New Jersey."
+                },
+                {
+                  "term": "Trenton & Princeton",
+                  "definition": "Daring December 1776 and January 1777 surprise victories by Washington’s army across the Delaware River that revived Patriot morale and reenlistments."
+                },
+                {
+                  "term": "Valley Forge",
+                  "definition": "The 1777–1778 winter encampment in Pennsylvania where hunger, cold, and disease killed thousands, but Baron von Steuben’s training forged a professional Continental Army."
+                },
+                {
+                  "term": "Battle of Saratoga (1777)",
+                  "definition": "The October 1777 Patriot victory in upstate New York that halted Britain’s northern invasion and convinced France to sign an open alliance with the United States."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u2-rev-north-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Thomas Paine, Common Sense (January 1776)",
+                  "type": "Revolutionary Pamphlet (Independence vs. Loyalism)",
+                  "hook": "Examine how Paine rejected reconciliation with Britain, attacked hereditary kingship, and framed American independence as a global asylum for liberty."
+                },
+                {
+                  "title": "Charles Inglis, The True Interest of America Impartially Stated (1776)",
+                  "type": "Loyalist Rebuttal (Independence vs. Loyalism)",
+                  "hook": "Contrast Loyalist arguments warning that separation from the British Empire would bring economic ruin, civil war, and loss of constitutional protections."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-4-2",
+              "sectionNumber": "4.2",
+              "title": "The Southern & Western Theaters, Yorktown & Home Front",
+              "pages": "60–67",
+              "keyFacts": [
+                "Stalemated in the North, Britain shifted to a Southern strategy hoping to rally Loyalists and capture port cities, but bitter civil war in the backcountry and Patriot victories at Battle of Kings Mountain (1780) and Cowpens (1781) disrupted British control.",
+                "Continental commander Nathanael Greene used mobile, hit-and-run tactics to exhaust Lord Cornwallis’s army, inflicting pyrrhic British casualties at Guilford Courthouse (1781) before Cornwallis marched north to Virginia.",
+                "At the Battle of Yorktown (1781), Washington, French General Rochambeau, and French volunteer Marquis de Lafayette coordinated a siege backed by Admiral de Grasse’s French fleet, forcing Cornwallis’s surrender and ending major combat.",
+                "In the Treaty of Paris (1783), Britain recognized U.S. independence and ceded territory east of the Mississippi River—ignoring Native nations who had largely allied with Britain to defend their homelands against settler expansion.",
+                "On the home front, women sustained farms, businesses, and boycotts while questioning male-only political power; meanwhile, tens of thousands of enslaved Black Americans seized wartime chaos to flee toward British emancipation offers or petition state legislatures for freedom using Revolutionary rhetoric."
+              ],
+              "vocab": [
+                {
+                  "term": "Battle of Kings Mountain",
+                  "definition": "An October 1780 victory in South Carolina where Patriot frontier militia defeated a Loyalist force, halting British momentum in the Carolina backcountry."
+                },
+                {
+                  "term": "Cowpens",
+                  "definition": "A January 1781 South Carolina battle in which Daniel Morgan used a double-envelopment tactic with militia and regulars to crush Banastre Tarleton’s British legion."
+                },
+                {
+                  "term": "Guilford Courthouse",
+                  "definition": "A March 1781 North Carolina clash where Lord Cornwallis held the field against Nathanael Greene but lost a quarter of his troops, forcing his withdrawal to the coast."
+                },
+                {
+                  "term": "Battle of Yorktown (1781)",
+                  "definition": "The decisive October 1781 siege in Virginia where combined American and French land and naval forces trapped Cornwallis and compelled British surrender."
+                },
+                {
+                  "term": "Treaty of Paris (1783)",
+                  "definition": "The 1783 peace treaty in which Great Britain recognized American independence and established U.S. borders from the Atlantic to the Mississippi River."
+                },
+                {
+                  "term": "Lord Cornwallis",
+                  "definition": "The senior British general whose Southern campaign ended in entrapment and surrender at Yorktown in October 1781."
+                },
+                {
+                  "term": "Nathanael Greene",
+                  "definition": "The Rhode Island Quaker-born general who rebuilt the Southern Continental Army and wore down Cornwallis through strategic retreats and attrition."
+                },
+                {
+                  "term": "Marquis de Lafayette",
+                  "definition": "A young French aristocrat and major general in the Continental Army who helped secure French aid and commanded troops in the Virginia and Yorktown campaigns."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u2-rev-south-west-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Abigail Adams, \"Remember the Ladies\" Letter to John Adams (March 31, 1776)",
+                  "type": "Private Correspondence (Home Front & Revolutionary Ideals)",
+                  "hook": "Analyze how Abigail Adams urged the Continental Congress to reform coverture laws and limit male legal tyranny while John Adams dismissed her plea as playful."
+                },
+                {
+                  "title": "Prince Hall & Enslaved Petitioners, Freedom Petition to the Massachusetts General Court (1777)",
+                  "type": "Abolitionist Petition (Home Front & Revolutionary Ideals)",
+                  "hook": "Examine how enslaved Black Americans invoked the Declaration’s natural-rights language to demand immediate emancipation in the midst of the Revolutionary War."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-5",
+          "chapterNumber": 5,
+          "title": "The Constitution & the Early Republic (1781 – 1800)",
+          "pageRange": "68–83",
+          "essentialQuestion": "Why did the Articles of Confederation fail, how did compromises shape the U.S. Constitution, and how did the first political parties define America's early domestic and foreign policy?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain why the Articles of Confederation deliberately created a weak central government, and evaluate its major achievements under the Land Ordinance (1785) and Northwest Ordinance (1787).",
+              "How did Shays’ Rebellion expose structural weaknesses in the Articles and motivate calls for the Constitutional Convention (1787)?",
+              "Compare how the Great Compromise and the Three-Fifths Compromise resolved disputes over representation and slavery at the Philadelphia convention.",
+              "Contrast the core arguments of Federalists and Anti-Federalists during ratification, and explain why the Bill of Rights proved essential to securing approval.",
+              "Trace how Alexander Hamilton (financial plan) and Thomas Jefferson clashed over national debt, the Bank of the United States, and constitutional interpretation.",
+              "How did George Washington’s response to the Whiskey Rebellion and his Farewell Address define executive authority and early foreign policy?",
+              "Explain how the rise of Democratic-Republicans, the XYZ Affair, and the Alien and Sedition Acts intensified partisan conflict under John Adams."
+            ],
+            "timelineOrder": [
+              "1781–1785: The Articles of Confederation take effect (1781), and Congress passes the Land Ordinance (1785) to survey and sell western public lands.",
+              "1786–1787: Shays’ Rebellion in western Massachusetts alarms national elites; Congress passes the Northwest Ordinance (1787) while delegates draft a new frame of government at the Constitutional Convention (1787).",
+              "1788–1791: Following fierce debate between Federalists and Anti-Federalists, the Constitution is ratified (1788) and the Bill of Rights is adopted (1791).",
+              "1794–1796: President George Washington suppresses the Whiskey Rebellion (1794) and warns against permanent foreign alliances and political factions in his Farewell Address (1796).",
+              "1797–1798: Under President John Adams, the XYZ Affair sparks an undeclared naval Quasi-War with France, and Federalists pass the Alien and Sedition Acts (1798)."
+            ],
+            "visualAnalysis": [
+              "Examine the Constitutional compromises matrix (hist-g11-u2-const-compromise-matrix). How did the Great Compromise and Three-Fifths Compromise balance power between large and small states and between Northern and Southern slaveholding interests?",
+              "Inspect the Federalist vs. Democratic-Republican party matrix (hist-g11-u2-party-matrix). How did the two parties’ differing visions of federal power, economic development, and foreign alignment (Britain vs. France) reflect regional and class divisions?"
+            ],
+            "checkUnderstanding": [
+              "How did the Northwest Ordinance (1787) establish an orderly path to statehood and ban slavery in the Northwest Territory while simultaneously accelerating conflict with Indigenous nations?",
+              "Why did Anti-Federalists fear that a distant national government without a Bill of Rights would reproduce British-style tyranny?",
+              "How did Alexander Hamilton’s financial program—assuming state debts, chartering a national bank, and taxing whiskey—promote commercial growth while alienating agrarian Democratic-Republicans?",
+              "Why did the Alien and Sedition Acts provoke the Virginia and Kentucky Resolutions, and what constitutional principle did those resolutions assert?"
+            ],
+            "discussion": [
+              "In Federalist No. 10, James Madison argued that an \"extended republic\" would control the dangers of faction, whereas Brutus No. 1 warned that a large republic would become remote and despotic. Whose prediction appears more persuasive in light of the 1790s?",
+              "Evaluate the Alien and Sedition Acts (1798) in the context of the XYZ Affair: how should a constitutional republic balance national security fears during a foreign crisis against First Amendment protections for political dissent?"
+            ],
+            "writingPrompt": "Write a well-structured comparative paragraph contrasting the Federalists and the Democratic-Republicans in the 1790s. Address their differing views on constitutional interpretation, economic policy, federal versus state power, and foreign affairs, using at least four vocabulary terms and specific historical evidence."
+          },
+          "sections": [
+            {
+              "id": "sec-5-1",
+              "sectionNumber": "5.1",
+              "title": "From the Articles of Confederation to the Constitution",
+              "pages": "68–75",
+              "keyFacts": [
+                "Ratified in 1781, the Articles of Confederation created a loose league of sovereign states with a unicameral Congress lacking the power to tax, regulate interstate commerce, or raise a standing army.",
+                "Despite fiscal weakness, Confederation Congress passed the Land Ordinance (1785)—establishing a rectangular survey grid and funding public schools—and the Northwest Ordinance (1787), which outlined equal statehood north of the Ohio River and prohibited slavery there while ignoring Native land claims.",
+                "When indebted Massachusetts farmers closed courts during Shays’ Rebellion (1786–1787), national leaders feared social disorder and convened the Constitutional Convention (1787) in Philadelphia, moving beyond revising the Articles to draft a stronger federal system.",
+                "Delegates bridged bitter divisions through the Great Compromise (creating a bicameral Congress with proportional House representation and equal state representation in the Senate) and the Three-Fifths Compromise, which counted three-fifths of enslaved people for both representation and taxation while deferring any federal ban on the Atlantic slave trade until 1808.",
+                "During ratification, Federalists defended checks and balances and a strong union, while Anti-Federalists warned against centralized power and a distant executive—leading Federalists to promise a Bill of Rights (ratified 1791) protecting individual and state liberties."
+              ],
+              "vocab": [
+                {
+                  "term": "Articles of Confederation",
+                  "definition": "The first U.S. national constitution (1781–1789), establishing a weak central Congress with no power to levy taxes, regulate commerce, or enforce laws directly."
+                },
+                {
+                  "term": "Land Ordinance (1785)",
+                  "definition": "A Confederation law organizing western lands into six-mile-square townships for orderly sale, reserving one section per township to support public education."
+                },
+                {
+                  "term": "Northwest Ordinance (1787)",
+                  "definition": "A landmark statute establishing rules for territories north of the Ohio River to achieve equal statehood, guaranteeing civil liberties and banning slavery in the region."
+                },
+                {
+                  "term": "Shays’ Rebellion",
+                  "definition": "A 1786–1787 armed uprising of indebted western Massachusetts farmers led by Daniel Shays against foreclosures and taxes, highlighting the Articles’ inability to maintain order."
+                },
+                {
+                  "term": "Constitutional Convention (1787)",
+                  "definition": "The May–September 1787 Philadelphia gathering of state delegates that drafted the U.S. Constitution, establishing federalism and three branches of government."
+                },
+                {
+                  "term": "Great Compromise",
+                  "definition": "The Philadelphia convention agreement blending the Virginia and New Jersey Plans into a bicameral Congress: population-based House and equal-representation Senate."
+                },
+                {
+                  "term": "Three-Fifths Compromise",
+                  "definition": "A constitutional bargain counting three-fifths of a state’s enslaved population toward House apportionment and direct taxes, inflating Southern political power."
+                },
+                {
+                  "term": "Federalists",
+                  "definition": "Supporters of ratifying the U.S. Constitution—including Hamilton, Madison, and Jay—who favored a strong national government capable of regulating commerce and defense."
+                },
+                {
+                  "term": "Anti-Federalists",
+                  "definition": "Critics of the 1787 Constitution—such as Patrick Henry and George Mason—who feared centralized tyranny and demanded an explicit Bill of Rights."
+                },
+                {
+                  "term": "Bill of Rights",
+                  "definition": "The first ten amendments to the U.S. Constitution (ratified 1791), safeguarding freedoms of speech, press, religion, due process, and powers reserved to states and the people."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u2-const-compromise-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "James Madison, Federalist No. 10 (1787)",
+                  "type": "Ratification Essay (Federalist vs. Anti-Federalist Debate)",
+                  "hook": "Analyze Madison’s argument that a large republic with competing interests prevents any single majority faction from tyrannizing minorities."
+                },
+                {
+                  "title": "Brutus No. 1 (Attributed to Robert Yates, 1787)",
+                  "type": "Anti-Federalist Essay (Federalist vs. Anti-Federalist Debate)",
+                  "hook": "Examine Brutus’s warning that the Necessary and Proper Clause and Supremacy Clause would erode state autonomy and concentrate unchecked power in a distant capital."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-5-2",
+              "sectionNumber": "5.2",
+              "title": "The Early Republic & Rise of Political Parties",
+              "pages": "76–83",
+              "keyFacts": [
+                "As the nation’s first president, George Washington set enduring precedents—forming a cabinet, asserting executive authority, and using federalized militia to disperse Pennsylvania grain farmers protesting an excise tax during the Whiskey Rebellion (1794).",
+                "Treasury Secretary Alexander Hamilton (financial plan) proposed federal assumption of state debts, a protective tariff, and a national bank under a \"loose\" reading of the Constitution, sparking fierce opposition from Secretary of State Thomas Jefferson and James Madison, who favored a \"strict\" reading and an agrarian republic.",
+                "These disputes over finance, federal power, and the French Revolution crystallized the first party system: Hamilton’s Federalists versus Jefferson and Madison’s Democratic-Republicans.",
+                "Before retiring, Washington issued his Farewell Address (1796), warning Americans against entangling permanent foreign alliances and the corrosive spirit of political party faction.",
+                "Under Federalist President John Adams, French demands for bribes in the XYZ Affair sparked an undeclared naval Quasi-War, prompting Federalists to pass the Alien and Sedition Acts (1798) to curb immigrants and silence Republican critics—measures denounced as unconstitutional by Jefferson and Madison in the Virginia and Kentucky Resolutions."
+              ],
+              "vocab": [
+                {
+                  "term": "George Washington",
+                  "definition": "The first U.S. president (1789–1797), whose two-term precedent, cabinet system, and neutrality policy shaped executive power in the early republic."
+                },
+                {
+                  "term": "Alexander Hamilton (financial plan)",
+                  "definition": "The first Treasury Secretary’s program to fund national debt at par, assume state debts, levy an excise tax, and charter a Bank of the United States to build national credit."
+                },
+                {
+                  "term": "Thomas Jefferson",
+                  "definition": "Washington’s Secretary of State and leader of the Democratic-Republicans, who championed strict constitutional construction, agrarian democracy, and sympathy for the French Revolution."
+                },
+                {
+                  "term": "Democratic-Republicans",
+                  "definition": "The political party led by Thomas Jefferson and James Madison opposing Hamilton’s financial centralization and favoring states’ rights and small-farmer interests."
+                },
+                {
+                  "term": "Whiskey Rebellion",
+                  "definition": "A 1794 tax protest by western Pennsylvania farmers against Hamilton’s whiskey excise; Washington’s show of federal force demonstrated the new government’s authority."
+                },
+                {
+                  "term": "Farewell Address",
+                  "definition": "George Washington’s 1796 public letter advising the nation to avoid permanent foreign alliances and warning against sectionalism and partisan division."
+                },
+                {
+                  "term": "John Adams",
+                  "definition": "The second U.S. president (1797–1801) and Federalist leader who navigated the Quasi-War with France and signed the controversial Alien and Sedition Acts."
+                },
+                {
+                  "term": "XYZ Affair",
+                  "definition": "A 1797–1798 diplomatic scandal in which French agents demanded bribes from American envoys, inflaming anti-French sentiment and triggering the naval Quasi-War."
+                },
+                {
+                  "term": "Alien and Sedition Acts",
+                  "definition": "Four 1798 Federalist laws extending naturalization residency, authorizing deportation of noncitizens, and criminalizing \"false, scandalous, and malicious\" criticism of the federal government."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u2-party-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "George Washington, Farewell Address (1796)",
+                  "type": "Presidential Valedictory (National Unity & Constitutional Dissent)",
+                  "hook": "Examine Washington’s counsel on commercial neutrality, avoiding permanent alliances, and preserving national union against partisan and sectional loyalties."
+                },
+                {
+                  "title": "Thomas Jefferson & James Madison, Virginia and Kentucky Resolutions (1798)",
+                  "type": "State Legislative Resolutions (National Unity & Constitutional Dissent)",
+                  "hook": "Analyze how Republican leaders challenged the Alien and Sedition Acts as First Amendment violations and asserted states’ authority to judge federal constitutionality."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

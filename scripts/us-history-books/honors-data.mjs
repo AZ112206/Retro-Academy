@@ -1,0 +1,14 @@
+// honors-data.mjs — Grade 11 U.S. History [Honors].
+// Add Units 2–15 by importing more u*-honors.mjs modules and appending to units.
+import u1 from './u1-honors.mjs';
+import u2 from './u2-honors.mjs';
+
+export default {
+  id: 'us_history-honors',
+  title: 'U.S. History: Pre-1491 to Present — Honors',
+  shortTitle: 'U.S. HISTORY',
+  tagline: 'Grade 11 · 15 Units · Pre-1491 to Present',
+  edition: 'Retro Academy History · Grade 11 Honors',
+  gradeBand: 'High School · Grade 11 · Honors',
+  units: [u1, u2]
+};
