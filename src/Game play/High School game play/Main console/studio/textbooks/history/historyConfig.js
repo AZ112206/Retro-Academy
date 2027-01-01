@@ -55,7 +55,7 @@ export const HISTORY_COURSE_CONFIG = [
     grade: 9, group: 'world_history', groupTitle: 'GRADE 9 — WORLD HISTORY',
     subject: 'world_history', shortLabel: 'WORLD HIST', track: 'advanced',
     courseId: 'world_history-advanced', unitCount: 9, unitNote: 'FOUNDATIONS TO 1500 · ADVANCED',
-    title: 'World History: Advanced Seminar',
+    title: 'World History: Foundations to 1500 — Advanced',
     tagline: 'Grade 9 · 9 Units · Advanced Track',
     edition: 'Retro Academy History · Grade 9 Advanced',
     dataFile: 'world_history/advanced/textbook.json'
@@ -84,7 +84,7 @@ export const HISTORY_COURSE_CONFIG = [
     grade: 10, group: 'modern_world_history', groupTitle: 'GRADE 10 — MODERN WORLD HISTORY',
     subject: 'modern_world_history', shortLabel: 'MODERN WORLD', track: 'advanced',
     courseId: 'modern_world_history-advanced', unitCount: 10, unitNote: '1500 TO PRESENT · ADVANCED',
-    title: 'Modern World History: Advanced Seminar',
+    title: 'Modern World History: 1500 to Present — Advanced',
     tagline: 'Grade 10 · 10 Units · Advanced Track',
     edition: 'Retro Academy History · Grade 10 Advanced',
     dataFile: 'modern_world_history/advanced/textbook.json'
