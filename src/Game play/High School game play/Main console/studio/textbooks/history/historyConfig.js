@@ -19,6 +19,10 @@ import {
   FIGURES as usHistoryFigures,
   renderFigure as renderUsHistoryFigure
 } from './us_history/figures.js';
+import {
+  FIGURES as civicsFigures,
+  renderFigure as renderCivicsFigure
+} from '../civics/figures.js';
 
 export const HISTORY_TRACKS = ['standard', 'honors', 'advanced'];
 
@@ -26,7 +30,8 @@ export const HISTORY_TRACKS = ['standard', 'honors', 'advanced'];
 const HISTORY_FIGURES = {
   world_history: { figures: worldHistoryFigures, render: renderWorldHistoryFigure },
   modern_world_history: { figures: modernWorldHistoryFigures, render: renderModernWorldHistoryFigure },
-  us_history: { figures: usHistoryFigures, render: renderUsHistoryFigure }
+  us_history: { figures: usHistoryFigures, render: renderUsHistoryFigure },
+  civics: { figures: civicsFigures, render: renderCivicsFigure }
 };
 
 export const HISTORY_TRACK_LABELS = {

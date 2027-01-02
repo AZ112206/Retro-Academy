@@ -5,11 +5,11 @@
 
 import { resolveHistoryCourses } from './historyConfig.js';
 
-const textbookModules = import.meta.glob('./**/textbook.json', { eager: true, import: 'default' });
+const textbookModules = import.meta.glob(['./**/textbook.json', '../civics/**/textbook.json'], { eager: true, import: 'default' });
 
 const textbookByFile = {};
 Object.entries(textbookModules).forEach(([path, data]) => {
-  textbookByFile[path.replace(/^\.\//, '')] = data;
+  textbookByFile[path.replace(/^\.\.\//, '').replace(/^\.\//, '')] = data;
 });
 
 export const HISTORY_COURSES = resolveHistoryCourses(textbookByFile);
