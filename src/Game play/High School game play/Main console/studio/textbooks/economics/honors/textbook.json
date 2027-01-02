@@ -1,0 +1,1747 @@
+{
+  "id": "economics-honors",
+  "subject": "economics",
+  "title": "Economics: Micro & Macro — Honors",
+  "shortTitle": "ECONOMICS",
+  "tagline": "Grade 12 · Semester 2 · Honors Track",
+  "edition": "Retro Academy Economics · Grade 12 Honors",
+  "gradeBand": "High School · Grade 12 · Honors",
+  "track": "honors",
+  "units": [
+    {
+      "id": "unit-1",
+      "unitNumber": 1,
+      "title": "Unit 1: Basic Economic Concepts",
+      "summary": "Scarcity · PPC · Trade · Marginal Analysis. Scarcity, Economic Systems & the PPC · Comparative Advantage, Trade & Marginal Analysis",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "chapterNumber": 1,
+          "title": "Scarcity, Economic Systems & the PPC",
+          "pageRange": "4–19",
+          "essentialQuestion": "How does scarcity force individuals and societies to make trade-offs, and how does the Production Possibilities Curve visualize efficiency, opportunity cost, and growth?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "scarcity",
+              "opportunity cost",
+              "factors of production",
+              "invisible hand",
+              "The Wealth of Nations",
+              "three economic questions",
+              "Production Possibilities Curve (PPC)",
+              "constant vs. increasing opportunity cost",
+              "capital vs. consumer goods"
+            ],
+            "timelineOrder": [
+              "Identify unlimited wants colliding with scarce factors of production",
+              "Select an economic system (command, market, or mixed) to answer the three economic questions",
+              "Map feasible output combinations on a Production Possibilities Curve (PPC)",
+              "Invest in capital goods and technology to shift the PPC outward (economic growth)"
+            ],
+            "visualAnalysis": [
+              "Using the Production Possibilities Curve (PPC) graph, explain what points A/B, point I, point U, and the outward shift to PPC₂ indicate about employment, efficiency, and growth."
+            ],
+            "checkUnderstanding": [
+              "Why did Adam Smith argue in The Wealth of Nations (1776) that an \"invisible hand\" coordinates market outcomes without central planners?",
+              "Why does a bowed-out PPC reflect increasing opportunity cost whereas a straight-line PPC reflects constant opportunity cost?",
+              "Suppose an economy moves along its PPC from 100 consumer goods and 40 capital goods to 130 consumer goods and 25 capital goods. What is the opportunity cost of 1 additional consumer good?"
+            ],
+            "discussion": [
+              "How should a mixed economy balance market efficiency driven by price signals against government regulations and social safety nets?",
+              "Should a developing nation prioritize capital-goods investment for future PPC growth or consumer goods for immediate living standards?"
+            ],
+            "writingPrompt": "Write a comparative paragraph contrasting how command, market, and mixed economies answer what, how, and for whom to produce, noting one strength and one trade-off of each."
+          },
+          "sections": [
+            {
+              "id": "sec-1-1",
+              "sectionNumber": "1.1",
+              "title": "Scarcity, Factors of Production & Economic Systems",
+              "pages": "4–11",
+              "keyFacts": [
+                "Scarcity forces every society to make trade-offs and incur opportunity costs across limited resources.",
+                "Every economic system must answer three economic questions using four factors of production.",
+                "Adam Smith's The Wealth of Nations (1776) explained how self-interest and competition act as an invisible hand in market systems.",
+                "Modern nations operate mixed economies balancing private price signals with public regulation and safety nets."
+              ],
+              "paragraphs": [
+                "## Scarcity and the Factors of Production",
+                "Every economic decision begins with **scarcity**: human desires for housing, healthcare, education, and leisure are boundless, while the resources to satisfy them are finite. Scarcity forces **trade-offs** and creates an **opportunity cost**—the value of the next-best alternative forgone. For instance, if a city spends $10 million repaving highways instead of upgrading school science labs, the labs represent the opportunity cost. To produce any output, societies combine four **factors of production**: land (natural resources), labor (human time and skill), capital (tools, factories, and human training), and entrepreneurship (innovators who organize inputs and bear financial risk).",
+                "## The Three Economic Questions",
+                "Because inputs are scarce, every nation must answer **three economic questions**: (1) *What* goods and services should be produced? (2) *How* should they be produced? (3) *For whom* should they be produced? Societies answer these questions along a spectrum of **command vs. market vs. mixed** systems. In a command economy, central planners own major industries and set production quotas; in a market economy, private households and firms respond to profit incentives and flexible prices.",
+                "> **Competing Viewpoints.** In ***The Wealth of Nations* (1776)**, Scottish philosopher Adam Smith argued that when individuals pursue their own economic interest under competitive rules, an **invisible hand** guides resources toward what consumers value most—producing bread, shoes, and tools far more efficiently than government ministries. Defenders of mixed and command systems counter that unregulated markets neglect public goods like clean air, tolerate monopolies, and leave low-income workers vulnerable without minimum wages, antitrust laws, and social safety nets.",
+                "## Mixed Economies in Practice",
+                "Virtually all modern nations therefore operate mixed economies, blending private markets with targeted public oversight. Recognizing how prices, competition, and government rules interact equips citizens to evaluate debates over taxes, healthcare, and regulation.",
+                "## Applying Scarcity and Systems to Real Policy",
+                "Consider how different systems respond when energy prices spike or housing becomes scarce. In a market-oriented system, rising prices signal builders to construct more apartments and encourage households to conserve fuel, whereas price controls without new supply can create persistent waiting lines. Yet mixed economies also step in with targeted vouchers, building-safety codes, and antitrust enforcement when private markets leave low-income families priced out or allow dominant firms to restrict competition. Every policy choice therefore carries an opportunity cost—spending more on public subsidies means fewer resources elsewhere—making clear economic reasoning essential for voters and lawmakers alike. Comparing how command, market, and mixed systems distribute scarce land, labor, capital, and entrepreneurship also illuminates why property rights, competition, and transparent legal institutions remain central to rising living standards across generations. Without reliable rules and price signals, even resource-rich nations struggle to turn raw inputs into broad prosperity, higher wages, and innovation over time."
+              ],
+              "vocab": [
+                {
+                  "term": "scarcity",
+                  "definition": "Condition in which unlimited human wants exceed limited productive resources."
+                },
+                {
+                  "term": "trade-offs",
+                  "definition": "All alternatives sacrificed whenever an individual, firm, or government chooses one course of action."
+                },
+                {
+                  "term": "opportunity cost",
+                  "definition": "The value of the next-best alternative forgone when a choice is made."
+                },
+                {
+                  "term": "factors of production",
+                  "definition": "Land, labor, physical/human capital, and entrepreneurship combined to produce goods and services."
+                },
+                {
+                  "term": "command vs. market vs. mixed",
+                  "definition": "Command economies rely on central state plans, market economies rely on private prices, and mixed economies combine both."
+                },
+                {
+                  "term": "invisible hand",
+                  "definition": "Adam Smith's metaphor for how self-interested buyers and sellers, guided by competition and prices, unintentionally promote social welfare."
+                },
+                {
+                  "term": "*The Wealth of Nations* (Adam Smith, 1776)",
+                  "definition": "Foundational 1776 treatise arguing that specialization, free markets, and limited mercantilist barriers expand national prosperity."
+                },
+                {
+                  "term": "three economic questions",
+                  "definition": "The core allocation questions every society must answer: what to produce, how to produce, and for whom to produce."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u1-economic-systems-spectrum"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Adam Smith's Invisible Hand vs. Central Planning & Safety Nets",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast Adam Smith's defense of market self-regulation in *The Wealth of Nations* (1776) with arguments for government planning and social safety nets."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-1-2",
+              "sectionNumber": "1.2",
+              "title": "The Production Possibilities Curve (PPC) & Growth",
+              "pages": "12–19",
+              "keyFacts": [
+                "The Production Possibilities Curve (PPC) models trade-offs, productive efficiency, inefficiency, and unattainable output.",
+                "Constant vs. increasing opportunity cost determines whether a PPC is drawn as a straight line or a bowed-out curve.",
+                "Calculating opportunity cost divides what is given up by what is gained along the frontier.",
+                "Investing in capital vs. consumer goods shifts the PPC outward over time, generating long-run economic growth."
+              ],
+              "paragraphs": [
+                "## Mapping Efficiency and Opportunity Cost",
+                "The **Production Possibilities Curve (PPC)** graphs the trade-off between two goods—say, robots and grain—when an economy uses all resources and current technology. Points directly on the frontier show productive **efficiency**, points inside show **inefficiency** (such as recessionary unemployment), and points outside are **unattainable** today. Moving along the frontier reveals exact opportunity costs: if producing 10 more robots requires giving up 30 tons of grain, the opportunity cost of 1 robot is 30 ÷ 10 = 3 tons of grain.",
+                "## Straight vs. Bowed-Out Curves",
+                "The shape of the curve captures **constant vs. increasing opportunity cost**, producing **straight vs. bowed-out PPC** models. A straight-line PPC assumes resources are equally skilled at making either good—for example, dough shaped into pizzas or calzones. Real economies, however, display a bowed-out (concave) PPC because resources are specialized: shifting fertile farmland and agronomists into microchip manufacturing yields tiny chip gains at enormous agricultural cost, so opportunity cost rises as output expands.",
+                "## Capital vs. Consumer Goods and Growth",
+                "Long-run **economic growth**—an outward shift of the PPC—occurs when an economy expands labor, builds infrastructure, discovers resources, or invents better technology. Choices between **capital vs. consumer goods** directly affect that shift: devoting more resources to machinery, research, and education sacrifices some consumer goods today in exchange for a larger PPC tomorrow.",
+                "> **Competing Viewpoints.** Growth-focused policymakers argue that restraining current consumption to fund capital investment, factories, and STEM education compounds national wealth for future generations. Critics counter that excessive austerity or forced capital drives—such as historic five-year plans—can impose severe hardship on today's households who need food, healthcare, and housing now.",
+                "By separating short-run recessions (moving inside the curve) from long-run capacity expansion (shifting the curve outward), the PPC clarifies why growth and employment require distinct policies. For example, stimulus spending or interest-rate cuts can help pull idle workers back from an inefficient interior point toward the existing frontier, whereas tax incentives for research, vocational training, and modern power grids expand the frontier itself. Moreover, the PPC illustrates why wartime or emergency mobilization forces rapid trade-offs: shifting factories from civilian automobiles to defense equipment moves an economy sharply along its curve without necessarily creating new total capacity. Understanding both movement along the curve and shifts of the curve gives citizens a clear visual framework for evaluating national budget priorities and long-run living standards. When governments invest wisely in education, broadband, and reliable energy networks—while avoiding policies that leave workers idle inside the frontier—they help sustain higher output of both capital and consumer goods over time, raising real wages and expanding economic opportunity for future generations while illustrating the permanent trade-off between present consumption and future growth."
+              ],
+              "vocab": [
+                {
+                  "term": "Production Possibilities Curve (PPC)",
+                  "definition": "Model graphing maximum feasible output combinations of two goods given fixed resources and technology."
+                },
+                {
+                  "term": "efficiency",
+                  "definition": "Operating on the PPC frontier where more of one good requires sacrificing some of the other."
+                },
+                {
+                  "term": "inefficiency",
+                  "definition": "Operating inside the PPC due to unemployed labor, idle factories, or misallocated inputs."
+                },
+                {
+                  "term": "unattainable",
+                  "definition": "Output combinations beyond the current PPC that cannot be reached without new resources or technology."
+                },
+                {
+                  "term": "economic growth",
+                  "definition": "Outward shift of the PPC reflecting expanded productive capacity over time."
+                },
+                {
+                  "term": "constant vs. increasing opportunity cost",
+                  "definition": "Constant cost gives up the same amount of Y per X; increasing cost gives up progressively more Y as X expands."
+                },
+                {
+                  "term": "straight vs. bowed-out PPC",
+                  "definition": "Straight PPCs reflect identical, adaptable inputs; bowed-out (concave) PPCs reflect specialized resources suited to different goods."
+                },
+                {
+                  "term": "capital vs. consumer goods",
+                  "definition": "Capital goods (machinery, factories) expand future productive capacity; consumer goods (food, clothing) satisfy immediate wants."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u1-ppc-curve"
+              ],
+              "formulas": [
+                {
+                  "id": "form-econ-1-2-oc-output",
+                  "name": "Opportunity Cost (Output)",
+                  "equation": "OC_X = Give Up (Y) ÷ Gain (X)",
+                  "latex": "\\text{OC}_X = \\dfrac{\\text{Give Up } (Y)}{\\text{Gain } (X)}",
+                  "variables": "OC_X = opportunity cost per unit of good X, Y = units of good Y given up, X = units of good X gained"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Capital Investment vs. Current Consumption",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast long-run growth strategies favoring capital-goods investment with policies prioritizing immediate consumer well-being."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-2",
+          "chapterNumber": 2,
+          "title": "Comparative Advantage, Trade & Marginal Analysis",
+          "pageRange": "20–35",
+          "essentialQuestion": "Why can two nations both gain from specializing and trading even when one is better at producing everything, and how does marginal analysis guide rational decisions?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "absolute advantage",
+              "comparative advantage",
+              "specialization",
+              "gains from trade",
+              "terms of trade",
+              "output tables",
+              "marginal benefit (MB)",
+              "marginal cost (MC)",
+              "sunk costs",
+              "budget constraint"
+            ],
+            "timelineOrder": [
+              "Measure maximum output combinations in an output table for two producers",
+              "Calculate each producer's opportunity cost using OC_X = Y / X",
+              "Assign specialization to the producer with the lower opportunity cost",
+              "Negotiate terms of trade strictly between the two countries' opportunity costs"
+            ],
+            "visualAnalysis": [
+              "Using the Comparative Advantage Output Table and the MB = MC graph, explain how mutually beneficial terms of trade let both countries consume beyond their PPCs and why rational actors stop at Q*."
+            ],
+            "checkUnderstanding": [
+              "Using an output table where Nation A makes 30 wheat or 10 chips and Nation B makes 10 wheat or 5 chips, calculate both opportunity costs and identify a valid terms-of-trade price for 1 chip.",
+              "Why should a business or student ignore sunk costs when applying cost–benefit analysis at the margin?",
+              "How does diminishing marginal utility interact with a consumer's budget constraint when deciding how much of two goods to buy?"
+            ],
+            "discussion": [
+              "When comparative advantage lowers consumer prices but disrupts specific domestic industries, what combination of trade policy and worker support is fairest?",
+              "Do behavioral biases mean marginal cost–benefit models fail to describe real life, or do they still predict broad market trends accurately?"
+            ],
+            "writingPrompt": "Write a comparative paragraph evaluating free trade based on comparative advantage versus domestic protectionism for strategic industries and workers."
+          },
+          "sections": [
+            {
+              "id": "sec-2-1",
+              "sectionNumber": "2.1",
+              "title": "Absolute vs. Comparative Advantage & Terms of Trade",
+              "pages": "20–27",
+              "keyFacts": [
+                "Absolute advantage measures total productivity, while comparative advantage measures lower opportunity cost.",
+                "Output tables allow economists to compute opportunity cost via OC_X = Y / X and identify specialization.",
+                "Mutually beneficial terms of trade must lie strictly between the two trading partners' opportunity costs.",
+                "Trade allows both nations to enjoy gains from trade and consume beyond their domestic PPCs."
+              ],
+              "paragraphs": [
+                "## Absolute vs. Comparative Advantage",
+                "Even if one nation is more productive in every industry, trade still benefits both partners. **Absolute advantage** asks who produces *more* output per worker or acre, whereas **comparative advantage** asks who gives up *less*—who has the lower opportunity cost. Using **output tables**, economists apply the *Other Over* (*OOO*) rule (`OC_X = Y / X`). Suppose Country A produces 30 wheat or 10 microchips per day, while Country B produces 10 wheat or 5 microchips. Country A holds the absolute advantage in both goods, yet Country A sacrifices 30 ÷ 10 = 3 wheat per microchip, whereas Country B sacrifices only 10 ÷ 5 = 2 wheat per microchip.",
+                "## Specialization and Terms of Trade",
+                "Because 2 wheat < 3 wheat, Country B holds the comparative advantage in microchips, while Country A holds the comparative advantage in wheat (giving up 1/3 chip per wheat versus Country B's 1/2 chip). Through **specialization**, Country A focuses on wheat and Country B focuses on microchips. For voluntary exchange to create **gains from trade**, the **terms of trade**—the price of 1 microchip in wheat—must fall strictly between the two nations' opportunity costs: between 2 and 3 wheat. At 1 chip = 2.5 wheat, Country B sells a chip for 2.5 wheat instead of settling for 2 domestically, while Country A buys a chip for 2.5 wheat instead of sacrificing 3 domestically.",
+                "> **Competing Viewpoints.** Free-trade advocates argue that comparative advantage raises global output, lowers everyday consumer prices, and lets both nations consume outside their individual PPCs. Critics counter that concentrated job losses in import-competing factories, wage pressure, and geopolitical risks in critical industries like semiconductors or pharmaceuticals justify targeted tariffs and domestic industrial subsidies.",
+                "## Trade in the Real World",
+                "Understanding terms of trade explains why nations with vastly different productivity levels trade profitably every day—and why domestic politics often centers on how those gains are shared across workers and regions.",
+                "## Worked Example: Moving Beyond the Domestic PPC",
+                "To see **gains from trade** numerically, return to Country A (max 30 wheat or 10 microchips) and Country B (max 10 wheat or 5 microchips). Without trade, if Country A splits its resources evenly, it produces 15 wheat and 5 chips; Country B produces 5 wheat and 2.5 chips—a combined world total of 20 wheat and 7.5 chips. If instead Country A specializes completely in 30 wheat and Country B in 5 chips, world wheat output jumps by 10 bushels at zero loss of chips. When Country A trades 10 wheat for 4 chips (an acceptable price of 2.5 wheat per chip), Country A ends with 20 wheat and 4 chips, while Country B keeps 10 wheat and 1 chip—putting both nations outside their self-sufficient frontiers and proving how specialization expands mutual well-being."
+              ],
+              "vocab": [
+                {
+                  "term": "absolute advantage",
+                  "definition": "Ability to produce more total output of a good than another producer using identical inputs."
+                },
+                {
+                  "term": "comparative advantage",
+                  "definition": "Ability to produce a good at a lower opportunity cost than a trading partner."
+                },
+                {
+                  "term": "specialization",
+                  "definition": "Focusing resources on producing the good in which an economy has a comparative advantage."
+                },
+                {
+                  "term": "gains from trade",
+                  "definition": "Increased combined output and consumption achieved through specialization and voluntary exchange."
+                },
+                {
+                  "term": "terms of trade",
+                  "definition": "Exchange ratio at which two goods trade between nations, benefiting both when set between their opportunity costs."
+                },
+                {
+                  "term": "output tables",
+                  "definition": "Data tables showing how many units of two goods different producers can make with fixed time or resources."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u1-comparative-advantage-table"
+              ],
+              "formulas": [
+                {
+                  "id": "form-econ-2-1-oc-ooo",
+                  "name": "Opportunity Cost (Output Method — OOO)",
+                  "equation": "OC_X = Y ÷ X",
+                  "latex": "\\text{OC}_X = \\dfrac{Y}{X}",
+                  "variables": "OC_X = opportunity cost of 1 unit of X, Y = max output of Y, X = max output of X"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Free Trade & Specialization vs. Domestic Job Protection",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast Ricardian comparative-advantage gains from free trade with arguments for tariffs and domestic supply-chain resilience."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-2-2",
+              "sectionNumber": "2.2",
+              "title": "Marginal Analysis & Consumer Choice",
+              "pages": "28–35",
+              "keyFacts": [
+                "Cost–benefit analysis compares marginal benefit (MB) against marginal cost (MC), stopping where MB = MC.",
+                "Diminishing marginal utility explains why marginal benefit declines as additional units are consumed.",
+                "Rational decision-makers ignore sunk costs and respond to changes in incentives.",
+                "A consumer's budget constraint limits affordable combinations, guiding optimal allocation across goods via MU_x / P_x = MU_y / P_y."
+              ],
+              "paragraphs": [
+                "## Thinking at the Margin and Sunk Costs",
+                "Rather than making all-or-nothing choices, rational actors use **cost–benefit analysis** at the margin, comparing **marginal benefit (MB)** against **marginal cost (MC)** unit by unit. For example, if staying open an extra hour brings $220 in café sales (MB) and costs $150 in wages and electricity (MC), the owner stays open; if the next hour brings $120 against $150 in cost, the owner closes right where MB = MC. Crucially, rational actors ignore **sunk costs**—such as a nonrefundable $15 movie ticket—because past spending cannot be recovered and should not trap someone in a bad two-hour film.",
+                "## Diminishing Utility, Incentives, and Budget Constraints",
+                "Because of **diminishing marginal utility**, each extra slice of pizza or hour of streaming adds less satisfaction than the last, causing the MB curve to slope downward. Consumers also face a **budget constraint** determined by income and prices. To squeeze maximum total satisfaction from limited dollars, buyers compare marginal utility per dollar across goods (`MU_x / P_x = MU_y / P_y`) and shift spending whenever price **incentives** change.",
+                "> **Competing Viewpoints.** Classical rational-choice models assume households and firms respond predictably to marginal incentives and maximize net utility within budget limits. Behavioral economists counter that real people frequently fall for the sunk-cost fallacy, misjudge probabilities, or succumb to present bias under imperfect information.",
+                "## Everyday Applications",
+                "Even when individuals make occasional errors, marginal thinking accurately explains why businesses adjust shifts, why taxes alter consumer habits, and how households stretch tight budgets.",
+                "## Worked Example: Budget Constraints and Marginal Utility",
+                "Suppose a student has a $12 weekly snack **budget constraint** with tacos priced at $4 and smoothies at $2. Buying only tacos yields 3 tacos; buying only smoothies yields 6 smoothies. As the student buys a second and third smoothie, **diminishing marginal utility** lowers the extra satisfaction from each cup, while the first taco delivers high marginal utility per dollar. By comparing `MU / P` across both items—and ignoring any **sunk costs** such as a lost coupon from last week—the student adjusts purchases until the last dollar spent on tacos yields the same satisfaction as the last dollar spent on smoothies (`MU_x / P_x = MU_y / P_y`), squeezing maximum value from limited income. Even as prices rise or fall across the week, applying the marginal rule (`MB = MC`) and comparing `MU / P` across alternatives equips households to adapt quickly—buying more of goods whose price dropped and cutting back on goods whose marginal cost now exceeds their marginal benefit. Understanding these core consumer principles prepares students for supply, demand, and market equilibrium in the next unit, where marginal decisions across millions of households and competing businesses shape everyday market prices and resource allocation."
+              ],
+              "vocab": [
+                {
+                  "term": "marginal benefit (MB)",
+                  "definition": "Extra satisfaction or revenue gained from one additional unit of an activity or good."
+                },
+                {
+                  "term": "marginal cost (MC)",
+                  "definition": "Extra cost—in dollars, time, or forgone alternatives—of one additional unit."
+                },
+                {
+                  "term": "incentives",
+                  "definition": "Financial or nonfinancial rewards and penalties that alter marginal costs or benefits."
+                },
+                {
+                  "term": "diminishing marginal utility",
+                  "definition": "Principle that each additional unit consumed yields smaller extra satisfaction than the prior unit."
+                },
+                {
+                  "term": "sunk costs",
+                  "definition": "Past expenses already paid and unrecoverable, which rational decision-makers ignore when weighing future marginal choices."
+                },
+                {
+                  "term": "cost–benefit analysis",
+                  "definition": "Systematic comparison of marginal benefits and marginal costs to select the option maximizing net gain."
+                },
+                {
+                  "term": "budget constraint",
+                  "definition": "Limit on total consumption combinations imposed by a consumer's fixed income and market prices."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u1-mb-mc-intersection"
+              ],
+              "formulas": [
+                {
+                  "id": "form-econ-2-2-mb-mc",
+                  "name": "Optimal Decision Rule",
+                  "equation": "MB = MC",
+                  "latex": "\\text{MB} = \\text{MC}",
+                  "variables": "MB = marginal benefit of the next unit, MC = marginal cost of the next unit"
+                },
+                {
+                  "id": "form-econ-2-2-utility-rule",
+                  "name": "Utility-Maximizing Rule",
+                  "equation": "MU_x ÷ P_x = MU_y ÷ P_y",
+                  "latex": "\\dfrac{MU_x}{P_x} = \\dfrac{MU_y}{P_y}",
+                  "variables": "MU = marginal utility of each good, P = price of each good"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Rational Self-Interest Models vs. Behavioral Limits",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast neoclassical marginal-utility optimization with behavioral-economics findings on sunk-cost fallacies and imperfect information."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "unitNumber": 2,
+      "title": "Unit 2: Supply, Demand & Market Equilibrium",
+      "summary": "Markets · Elasticity · Surplus & Policy. Demand, Supply & Market Equilibrium · Elasticity & Total Revenue · Surplus, Government Intervention & Trade",
+      "chapters": [
+        {
+          "id": "ch-3",
+          "chapterNumber": 3,
+          "title": "Demand, Supply & Market Equilibrium",
+          "pageRange": "36–51",
+          "essentialQuestion": "How do buyers and sellers interact to set market prices, and what happens to equilibrium price and quantity when supply, demand, or both shift at once?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "law of demand",
+              "law of supply",
+              "income effect vs. substitution effect",
+              "five demand shifters",
+              "supply shifters",
+              "market equilibrium",
+              "surplus",
+              "shortage",
+              "simultaneous (double) shifts",
+              "indeterminate price or quantity"
+            ],
+            "timelineOrder": [
+              "Identify whether an event affects buyers (demand shifter) or sellers (supply shifter)",
+              "Shift the appropriate curve left (decrease) or right (increase)",
+              "Observe the temporary surplus or shortage at the old equilibrium price",
+              "Track the new equilibrium price and quantity—noting any indeterminate variable in double shifts"
+            ],
+            "visualAnalysis": [
+              "Using the Supply, Demand & Equilibrium graph, trace how a rightward demand shift from D₁ to D₂ creates a temporary shortage at P* before price rises to E₂."
+            ],
+            "checkUnderstanding": [
+              "How do the income effect, substitution effect, and diminishing marginal utility together explain why the demand curve slopes downward?",
+              "Distinguish the five demand shifters from the major supply shifters using real-world examples for each.",
+              "If consumer income rises for a normal good at the same time input costs fall, what happens to equilibrium price and quantity—and which variable becomes indeterminate?"
+            ],
+            "discussion": [
+              "During natural disasters, should flexible prices be allowed to eliminate shortages rapidly, or should anti-price-gouging laws cap prices despite longer lines?",
+              "Why do real-world wages and retail prices sometimes adjust slowly even when market demand shifts sharply?"
+            ],
+            "writingPrompt": "Write a comparative paragraph explaining why simultaneous (double) shifts in supply and demand always make one equilibrium variable predictable and the other indeterminate unless curve magnitudes are known."
+          },
+          "sections": [
+            {
+              "id": "sec-3-1",
+              "sectionNumber": "3.1",
+              "title": "Demand, Supply & Non-Price Shifters",
+              "pages": "36–43",
+              "keyFacts": [
+                "The law of demand is driven by the income effect vs. substitution effect and diminishing marginal utility.",
+                "The law of supply reflects rising marginal production costs as firms expand output.",
+                "A price change causes a change in quantity demanded or supplied along a curve, whereas five demand shifters and supply shifters move entire curves.",
+                "Substitutes, complements, normal vs. inferior goods, and input costs shift real-world market curves predictably."
+              ],
+              "paragraphs": [
+                "## Why Demand Slopes Down and Supply Slopes Up",
+                "Every market rests on the *law of demand* (**law of demand**) and *law of supply* (**law of supply**). Demand slopes downward for three reinforcing reasons: the **income effect vs. substitution effect**—when pizza prices fall, consumers feel richer in real purchasing power (income effect) and switch away from pricier burgers (substitution effect)—paired with **diminishing marginal utility**, meaning buyers will only purchase extra slices if price drops to match lower added satisfaction. Supply slopes upward because expanding output pushes firms into higher marginal costs, requiring higher prices to justify extra shifts or overtime.",
+                "## Movements Along Curves vs. Shifters",
+                "Students must separate **change in quantity demanded vs. change in demand**. A change in the good's own price moves along the curve; non-price determinants shift the whole curve. The **five demand shifters** are tastes, number of buyers, expectations, income (**normal vs. inferior goods**), and related-goods prices (**substitutes** and **complements**). Meanwhile, **supply shifters** include **input costs**, technology, taxes or subsidies, seller expectations, and the number of producers.",
+                "> **Competing Viewpoints.** Classical economists argue that flexible prices rapidly transmit scarcity information across millions of buyers and sellers without central direction. Critics note that real-world labor contracts, long-term leases, and \"menu costs\" make prices sticky in the short run, delaying smooth adjustment.",
+                "## Worked Example: Identifying Shifters",
+                "Consider the electric-vehicle (EV) market when lithium battery costs drop by 30 percent while gasoline prices surge. Lower battery **input costs** shift EV supply right, while higher gasoline prices (a complement to gas cars, making EVs stronger **substitutes**) shift EV demand right. Separating supply shifters from demand shifters keeps market predictions disciplined.",
+                "## Real-World Application",
+                "Whether analyzing coffee harvests, smartphone launches, or housing markets, checking whether a news event changes own-price or a non-price shifter prevents faulty predictions. For example, if a freeze damages Florida orange groves, the supply curve for orange juice shifts left, raising equilibrium price and causing consumers to move *along* the demand curve to a smaller quantity demanded—not a shift of demand itself. At the same time, higher orange juice prices may push shoppers toward apple juice as a substitute, shifting apple juice demand right. Tracing those primary and secondary effects cleanly across related markets is the foundation of microeconomic reasoning and business forecasting. Similarly, when a new smartphone model triggers higher expectations of future discounts, buyers delay purchases today—shifting current demand left—whereas an influx of new software developers shifts app supply right. Understanding how each non-price shifter operates independently equips students to read real-world supply and demand graphs with precision and avoid confusing movements along a curve with shifts of the curve itself across changing market conditions, empowering consumers and business owners to interpret price news accurately every day."
+              ],
+              "vocab": [
+                {
+                  "term": "law of demand",
+                  "definition": "Inverse relationship between price and quantity demanded, *ceteris paribus*."
+                },
+                {
+                  "term": "law of supply",
+                  "definition": "Direct relationship between price and quantity supplied, *ceteris paribus*."
+                },
+                {
+                  "term": "change in quantity demanded vs. change in demand",
+                  "definition": "Price changes move buyers along a fixed demand curve; non-price determinants shift the entire demand curve."
+                },
+                {
+                  "term": "substitutes",
+                  "definition": "Competing goods where a price increase in one raises demand for the other."
+                },
+                {
+                  "term": "complements",
+                  "definition": "Paired goods consumed together where a price increase in one lowers demand for the other."
+                },
+                {
+                  "term": "normal vs. inferior goods",
+                  "definition": "Goods whose demand rises with income (normal) versus goods whose demand falls as income rises (inferior)."
+                },
+                {
+                  "term": "input costs",
+                  "definition": "Costs of raw materials, wages, and energy that shift supply when they rise or fall."
+                },
+                {
+                  "term": "income effect vs. substitution effect",
+                  "definition": "Lower prices raise purchasing power (income effect) and make a good cheaper relative to alternatives (substitution effect)."
+                },
+                {
+                  "term": "diminishing marginal utility",
+                  "definition": "Declining extra satisfaction from each additional unit, requiring lower prices to induce larger purchases."
+                },
+                {
+                  "term": "five demand shifters",
+                  "definition": "Tastes/preferences, related-goods prices (substitutes/complements), income, number of buyers, and future expectations."
+                },
+                {
+                  "term": "supply shifters",
+                  "definition": "Input costs, technology, government taxes/subsidies, expectations, number of sellers, and prices of related outputs."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u2-supply-demand-shifts"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Flexible Price Signals vs. Sticky Prices",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast classical market coordination through flexible price signals with New Keynesian observations on sticky wages and menu costs."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-3-2",
+              "sectionNumber": "3.2",
+              "title": "Equilibrium, Surplus, Shortage & Double Shifts",
+              "pages": "44–51",
+              "keyFacts": [
+                "Market equilibrium occurs where Q_d = Q_s, establishing equilibrium price & quantity (P*, Q*).",
+                "Prices above P* produce a surplus that drives prices down; prices below P* produce a shortage that bids prices up.",
+                "Single-curve shifts predict both P* and Q* unambiguously.",
+                "Simultaneous (double) shifts always leave either price or quantity indeterminate without knowing curve magnitudes."
+              ],
+              "paragraphs": [
+                "## Reaching Market Equilibrium",
+                "At **market equilibrium**, buyers' plans match sellers' plans (`Q_d = Q_s`), setting the **equilibrium price & quantity** (`P*`, `Q*`). If price sits above `P*`—for example, $18 for a meal whose equilibrium is $12—sellers produce a **surplus** (`Q_s > Q_d`) and cut prices to clear unsold food. If price sits below `P*`, a **shortage** (`Q_d > Q_s`) emerges as eager buyers outnumber available supply, bidding price upward toward `P*`.",
+                "## Worked Example: Simultaneous (Double) Shifts",
+                "Real markets often experience **simultaneous (double) shifts**. Suppose health studies boost demand for avocados (demand shifts right: `P ↑, Q ↑`) at the exact same time ideal weather yields a bumper harvest (supply shifts right: `P ↓, Q ↑`). Both shifts push `Q*` upward, so equilibrium quantity unambiguously rises. However, demand pushes price up while supply pushes price down, making price an **indeterminate price or quantity** unless we know which shift was larger. Conversely, if demand rises (`P ↑, Q ↑`) while supply falls (`P ↑, Q ↓`), price rises unambiguously while quantity becomes indeterminate.",
+                "> **Competing Viewpoints.** Market advocates argue that letting equilibrium prices rise during sudden shortages—such as post-storm bottled water or generator spikes—rewards rapid restocking and discourages hoarding. Critics counter that unchecked emergency price spikes lock low-income families out of essentials, supporting temporary anti-gouging caps.",
+                "## Market Self-Correction in Practice",
+                "From holiday toy crazes to microchip shortages, tracking single and double shifts explains why prices sometimes jump while quantities expand, and why one variable remains uncertain until magnitudes are measured.",
+                "## Worked Example: Supply Falls While Demand Rises",
+                "Consider the rental-housing market in a fast-growing city when remote-work migration increases apartment demand (`P ↑, Q ↑`) at the same time higher lumber and borrowing costs reduce new apartment construction (`P ↑, Q ↓`). Because both shifts push equilibrium price upward, rents unambiguously rise. Equilibrium quantity, however, becomes indeterminate: if migration outpaces construction slowdowns, more units are rented overall; if construction collapses more sharply than demand grows, total occupied units fall. Checking each curve independently—and then combining their directional arrows—ensures accurate equilibrium predictions without guessing. In addition, understanding how surpluses and shortages automatically self-correct when prices are free to move explains why competitive markets rarely experience permanent empty shelves or overflowing warehouses. Whenever a new tax, technology shock, or seasonal surge alters buying or selling conditions, tracking `P*` and `Q*` from the initial intersection to the new equilibrium reveals exactly how prices coordinate scarce goods across households and firms. Whether a shift stems from rising incomes, new technology, or changing input prices, equilibrium analysis keeps market predictions grounded in supply-and-demand logic rather than guesswork whenever external shocks disrupt local or global commerce, helping consumers, business owners, and policymakers interpret price signals accurately."
+              ],
+              "vocab": [
+                {
+                  "term": "market equilibrium",
+                  "definition": "State where quantity demanded equals quantity supplied (Q_d = Q_s) and market price stabilizes."
+                },
+                {
+                  "term": "equilibrium price & quantity",
+                  "definition": "Market-clearing price (P*) and quantity (Q*) at the intersection of demand and supply."
+                },
+                {
+                  "term": "surplus",
+                  "definition": "Condition where Q_s > Q_d at a price above equilibrium, pushing prices downward."
+                },
+                {
+                  "term": "shortage",
+                  "definition": "Condition where Q_d > Q_s at a price below equilibrium, bidding prices upward."
+                },
+                {
+                  "term": "simultaneous (double) shifts",
+                  "definition": "Market event in which both demand and supply shift at the same time."
+                },
+                {
+                  "term": "indeterminate price or quantity",
+                  "definition": "Outcome in a double shift where one variable moves predictably while the other depends on which curve shifted farther."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u2-supply-demand-shifts"
+              ],
+              "formulas": [
+                {
+                  "id": "form-econ-3-2-equilibrium",
+                  "name": "Market Equilibrium Condition",
+                  "equation": "Q_d = Q_s",
+                  "latex": "Q_d = Q_s",
+                  "variables": "Q_d = quantity demanded, Q_s = quantity supplied at equilibrium price P*"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Self-Correcting Markets vs. Emergency Price Spikes",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast arguments that rising prices cure shortages quickly with equity concerns over emergency price gouging."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-4",
+          "chapterNumber": 4,
+          "title": "Elasticity & Total Revenue",
+          "pageRange": "52–67",
+          "essentialQuestion": "How do economists measure how strongly buyers and sellers respond to price changes—and why does elasticity determine whether raising prices increases or decreases revenue?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "elastic vs. inelastic vs. unit elastic",
+              "total revenue test",
+              "midpoint formula",
+              "perfectly elastic vs. perfectly inelastic",
+              "substitutes & necessity",
+              "price elasticity of supply",
+              "income elasticity (normal vs. inferior)",
+              "cross-price elasticity (substitutes vs. complements)"
+            ],
+            "timelineOrder": [
+              "Record initial and new price–quantity pairs (P₁, Q₁) and (P₂, Q₂)",
+              "Compute percentage changes using the midpoint formula to avoid direction bias",
+              "Evaluate |E_d| against 1 to classify elastic, unit elastic, or inelastic demand",
+              "Apply the total revenue test (TR = P × Q) to predict how price changes affect revenue"
+            ],
+            "visualAnalysis": [
+              "Using the Elasticity & Total Revenue Arch figure, explain why cutting price increases Total Revenue in the upper elastic segment, peaks at |E_d| = 1, and lowers Total Revenue in the lower inelastic segment."
+            ],
+            "checkUnderstanding": [
+              "Using the midpoint formula, calculate |E_d| if price rises from $8 to $10 and quantity demanded falls from 120 to 80 units, and state whether Total Revenue rises or falls.",
+              "How do perfectly elastic (horizontal) and perfectly inelastic (vertical) demand curves differ conceptually?",
+              "Given an income elasticity of +1.8 and a cross-price elasticity of -0.6, classify each good accurately."
+            ],
+            "discussion": [
+              "Should governments regulate prices on goods with near-inelastic demand—such as life-saving drugs or municipal water—even if caps reduce long-run investment incentives?",
+              "Why does housing supply appear inelastic in the short run yet become far more elastic over a ten-year horizon?"
+            ],
+            "writingPrompt": "Write a comparative paragraph contrasting how the signs (+ or -) of income elasticity and cross-price elasticity distinguish normal vs. inferior goods and substitutes vs. complements."
+          },
+          "sections": [
+            {
+              "id": "sec-4-1",
+              "sectionNumber": "4.1",
+              "title": "Price Elasticity of Demand & Total Revenue",
+              "pages": "52–59",
+              "keyFacts": [
+                "Price elasticity of demand measures percentage quantity responsiveness using the direction-free midpoint formula.",
+                "Demand ranges from perfectly inelastic (vertical, |E_d| = 0) through inelastic, unit elastic, and elastic to perfectly elastic (horizontal).",
+                "The total revenue test shows TR rises with price when demand is inelastic and falls with price when demand is elastic.",
+                "Substitutes & necessity, budget share, and time horizon determine how elastic buyer demand is."
+              ],
+              "paragraphs": [
+                "## Measuring Responsiveness with the Midpoint Formula",
+                "Economists measure buyer sensitivity via price elasticity of demand (`|E_d| = |%ΔQ_d / %ΔP|`), classifying results as **elastic vs. inelastic vs. unit elastic**, with extremes of **perfectly elastic vs. perfectly inelastic** (horizontal vs. vertical curves). Because standard percent changes differ depending on whether price rises or falls, economists use the **midpoint formula**, dividing changes by the average of old and new values.",
+                "## Worked Example and the Total Revenue Test",
+                "Suppose concert ticket prices rise from $8 to $10 (`ΔP / avg P = 2 / 9 ≈ 22.2%`) and attendance drops from 120 to 80 (`ΔQ / avg Q = -40 / 100 = -40%`). Then `|E_d| = 40% / 22.2% = 1.80`, indicating elastic demand. Checking **total revenue** via the **total revenue test** (`TR = P × Q`): at $8, `TR = $960`; at $10, `TR = $800`. Because demand is elastic (`|E_d| > 1`), raising price *reduced* total revenue. By contrast, when **substitutes & necessity** make demand inelastic (such as insulin), raising price increases total revenue.",
+                "> **Competing Viewpoints.** Defenders of market pricing argue that high revenue on inelastic innovations—like breakthrough pharmaceuticals—rewards risky R&D and encourages conservation on scarce utilities. Consumer advocates counter that unchecked pricing on life-saving necessities exploits captive buyers who have zero substitutes.",
+                "## Business and Tax Strategy",
+                "Businesses use elasticity to target discounts toward elastic customers while cities rely on inelastic goods like fuel and tobacco for predictable tax revenue.",
+                "## Elasticity Along a Linear Demand Curve",
+                "Even along a straight-line demand curve with constant slope, elasticity varies continuously from top to bottom. At high prices and low quantities near the upper intercept, a `$1` price cut represents a small percentage drop in price but a large percentage jump in quantity, making demand elastic (`|E_d| > 1`). Near the midpoint, percentage changes balance (`|E_d| = 1`), maximizing total revenue. Below the midpoint, at low prices and high quantities, demand becomes inelastic (`|E_d| < 1`), so further price cuts shrink total revenue—explaining why firms rarely slash prices all the way down into the inelastic zone. Moreover, time horizon strongly shapes demand elasticity: when gasoline prices jump overnight, commuters have few immediate alternatives and buy nearly the same amount, whereas over several years drivers purchase hybrid vehicles, move closer to transit, or carpool, making long-run demand substantially more elastic. Recognizing both the midpoint formula and the Total Revenue Test gives students a practical toolkit for analyzing pricing decisions. Whenever a firm considers raising ticket prices, subscription fees, or retail markups, estimating whether buyers sit in the elastic or inelastic zone determines whether revenues rise or fall, making elasticity essential for pricing and tax policy across both competitive and regulated industries nationwide."
+              ],
+              "vocab": [
+                {
+                  "term": "elastic vs. inelastic vs. unit elastic",
+                  "definition": "Elastic demand has |E_d| > 1, inelastic has |E_d| < 1, and unit elastic has |E_d| = 1."
+                },
+                {
+                  "term": "total revenue",
+                  "definition": "Seller receipts equal to price multiplied by quantity sold (TR = P × Q)."
+                },
+                {
+                  "term": "substitutes & necessity",
+                  "definition": "Key elasticity determinants: close substitutes and luxuries raise elasticity; necessities with few substitutes lower it."
+                },
+                {
+                  "term": "perfectly elastic vs. perfectly inelastic",
+                  "definition": "Perfectly elastic demand (horizontal) drops to zero on any price hike; perfectly inelastic (vertical) buys the same quantity at any price."
+                },
+                {
+                  "term": "total revenue test",
+                  "definition": "Rule that TR moves with P when demand is inelastic, opposite P when elastic, and peaks at unit elasticity."
+                },
+                {
+                  "term": "midpoint formula",
+                  "definition": "Elasticity calculation dividing percentage changes by the average of starting and ending values so results match regardless of direction."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u2-elasticity-total-revenue"
+              ],
+              "formulas": [
+                {
+                  "id": "form-econ-4-1-ed",
+                  "name": "Price Elasticity of Demand",
+                  "equation": "|E_d| = |%ΔQ_d ÷ %ΔP|",
+                  "latex": "|E_d| = \\left|\\dfrac{\\%\\Delta Q_d}{\\%\\Delta P}\\right|",
+                  "variables": "E_d = price elasticity of demand, %ΔQ_d = percent change in quantity demanded, %ΔP = percent change in price"
+                },
+                {
+                  "id": "form-econ-4-1-midpoint",
+                  "name": "Midpoint Formula",
+                  "equation": "E_d = ((Q_2 - Q_1)/((Q_2 + Q_1)/2)) ÷ ((P_2 - P_1)/((P_2 + P_1)/2))",
+                  "latex": "E_d = \\dfrac{\\frac{Q_2 - Q_1}{(Q_2 + Q_1)/2}}{\\frac{P_2 - P_1}{(P_2 + P_1)/2}}",
+                  "variables": "P_1, Q_1 = initial price and quantity; P_2, Q_2 = new price and quantity"
+                },
+                {
+                  "id": "form-econ-4-1-tr",
+                  "name": "Total Revenue Test",
+                  "equation": "TR = P × Q",
+                  "latex": "\\text{TR} = P \\times Q",
+                  "variables": "TR = total revenue, P = price per unit, Q = quantity sold"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Pricing Power on Inelastic Necessities vs. Consumer Protection",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast arguments that pricing power on inelastic goods finances R&D and conservation with consumer-protection concerns."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-4-2",
+              "sectionNumber": "4.2",
+              "title": "Supply, Income & Cross-Price Elasticity",
+              "pages": "60–67",
+              "keyFacts": [
+                "Price elasticity of supply (E_s = %ΔQ_s / %ΔP) rises with greater short-run vs. long-run flexibility.",
+                "Income elasticity (E_I = %ΔQ_d / %ΔI) is positive for normal goods and negative for inferior goods.",
+                "Cross-price elasticity (E_xy = %ΔQ_x / %ΔP_y) is positive for substitutes and negative for complements.",
+                "Time horizons and capacity constraints determine whether supply shocks trigger lasting shortages or rapid expansion."
+              ],
+              "paragraphs": [
+                "## Supply Elasticity and Time Horizons",
+                "**Price elasticity of supply** (`E_s = %ΔQ_s / %ΔP`) measures how aggressively producers expand output when prices climb. The decisive determinant is **short-run vs. long-run flexibility**: over a weekend, apartment or semiconductor supply is nearly fixed (inelastic), whereas over several years builders construct new complexes and chipmakers open new fabs, making long-run supply highly elastic.",
+                "## Income and Cross-Price Elasticities",
+                "Unlike price elasticity of demand (where absolute value is standard), *signs* matter critically for income and cross-price elasticities. **Income elasticity (normal vs. inferior)** (`E_I = %ΔQ_d / %ΔI`) is positive for normal goods—if a 10 percent income rise boosts restaurant dining by 15 percent, `E_I = +1.5`—and negative for inferior goods like bus passes or budget ramen (`E_I < 0`). Meanwhile, **cross-price elasticity (substitutes vs. complements)** (`E_xy = %ΔQ_x / %ΔP_y`) is positive for substitutes (higher butter prices raise margarine sales, `E_xy > 0`) and negative for complements (higher printer-ink prices reduce printer demand, `E_xy < 0`).",
+                "> **Competing Viewpoints.** Housing advocates point out that inelastic short-run supply lets sudden population inflows drive painful rent spikes long before builders finish projects. Market economists counter that higher rents signal developers to build more units in the long run, whereas capping rents freezes supply permanently.",
+                "## Forecasting Market Shifts",
+                "Businesses rely on income and cross-price coefficients to anticipate how recessions or competitor price cuts will reshape demand across product lines.",
+                "## Worked Example: Computing Income and Cross-Price Coefficients",
+                "Suppose median household income rises by 8 percent during an economic expansion, causing restaurant sales to climb 12 percent while generic canned-soup sales fall 4 percent. Using `E_I = %ΔQ_d / %ΔI`, restaurant meals have `E_I = +12% / +8% = +1.5` (a normal luxury good), whereas canned soup has `E_I = -4% / +8% = -0.5` (an inferior good). Meanwhile, if a 10 percent drop in streaming-bundle price boosts smart-TV sales by 6 percent, `E_xy = +6% / -10% = -0.6`, confirming that streaming bundles and smart TVs are complements whose demand moves together. Together, price elasticity of supply, income elasticity, and cross-price elasticity give firms and policymakers a complete map of market responsiveness. Whether predicting how a recession will shift shoppers from sit-down restaurants to discount grocers, or estimating how quickly solar manufacturers can expand output when subsidies raise prices, retaining exact elasticity signs and comparing short-run versus long-run flexibility prevents costly forecasting errors across industries. In practice, manufacturers, city planners, and tax agencies all depend on supply, income, and cross-price elasticities to anticipate how growth, recessions, and rival prices reshape markets across industries, helping businesses plan production and helping cities evaluate local housing and transit policies with clear empirical expectations over both short and long time horizons."
+              ],
+              "vocab": [
+                {
+                  "term": "price elasticity of supply",
+                  "definition": "Percentage change in quantity supplied divided by percentage change in price (E_s = %ΔQ_s / %ΔP)."
+                },
+                {
+                  "term": "short-run vs. long-run flexibility",
+                  "definition": "Supply is inelastic in the short run due to fixed plants, becoming much more elastic in the long run as firms expand capacity."
+                },
+                {
+                  "term": "income elasticity (normal vs. inferior)",
+                  "definition": "Measures %ΔQ_d / %ΔI: positive for normal goods (E_I > 0) and negative for inferior goods (E_I < 0)."
+                },
+                {
+                  "term": "cross-price elasticity (substitutes vs. complements)",
+                  "definition": "Measures %ΔQ_x / %ΔP_y: positive for substitutes (E_xy > 0) and negative for complements (E_xy < 0)."
+                },
+                {
+                  "term": "time horizon",
+                  "definition": "Length of time producers and consumers have to adjust behavior after a price change, raising elasticity over time."
+                },
+                {
+                  "term": "capacity constraints",
+                  "definition": "Short-run physical limits on factories, skilled labor, or land that keep E_s low until new investment arrives."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "form-econ-4-2-es",
+                  "name": "Price Elasticity of Supply",
+                  "equation": "E_s = %ΔQ_s ÷ %ΔP",
+                  "latex": "E_s = \\dfrac{\\%\\Delta Q_s}{\\%\\Delta P}",
+                  "variables": "E_s = price elasticity of supply, %ΔQ_s = percent change in quantity supplied, %ΔP = percent change in price"
+                },
+                {
+                  "id": "form-econ-4-2-ei",
+                  "name": "Income Elasticity",
+                  "equation": "E_I = %ΔQ_d ÷ %ΔI",
+                  "latex": "E_I = \\dfrac{\\%\\Delta Q_d}{\\%\\Delta I}",
+                  "variables": "E_I = income elasticity of demand, %ΔQ_d = percent change in quantity demanded, %ΔI = percent change in income"
+                },
+                {
+                  "id": "form-econ-4-2-exy",
+                  "name": "Cross-Price Elasticity",
+                  "equation": "E_xy = %ΔQ_x ÷ %ΔP_y",
+                  "latex": "E_xy = \\dfrac{\\%\\Delta Q_x}{\\%\\Delta P_y}",
+                  "variables": "E_xy = cross-price elasticity, %ΔQ_x = percent change in quantity demanded of X, %ΔP_y = percent change in price of Y"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Short-Run Supply Inelasticity vs. Long-Run Expansion",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast short-run price spikes in housing and energy with long-run supply expansion once new capacity is built."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-5",
+          "chapterNumber": 5,
+          "title": "Surplus, Government Intervention & Trade",
+          "pageRange": "68–83",
+          "essentialQuestion": "How do price controls, excise taxes, subsidies, and tariffs redistribute consumer and producer surplus—and why do they create deadweight loss?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "consumer surplus",
+              "producer surplus",
+              "deadweight loss",
+              "binding vs. non-binding controls",
+              "persistent shortages vs. surpluses",
+              "black markets",
+              "excise tax",
+              "tax incidence",
+              "tariff",
+              "import quota"
+            ],
+            "timelineOrder": [
+              "Identify competitive equilibrium (P*, Q*) where consumer plus producer surplus is maximized",
+              "Apply a binding price control, excise tax, or tariff that alters the market price",
+              "Measure the drop in quantity traded below Q* and resulting deadweight loss triangle",
+              "Compare consumer vs. producer tax incidence or domestic winners vs. losers"
+            ],
+            "visualAnalysis": [
+              "Using the Binding Price Controls and Excise Tax Wedge graphs, explain why a binding ceiling creates a shortage and DWL while an excise tax places a larger burden on the more inelastic side of the market."
+            ],
+            "checkUnderstanding": [
+              "Why is a price ceiling above P* non-binding, whereas a price ceiling below P* creates persistent shortages, black markets, and deadweight loss?",
+              "If a $2 per-unit excise tax shrinks quantity traded from 100 to 80 units, calculate total tax revenue and deadweight loss.",
+              "How do domestic consumers, domestic producers, and government revenue fare under a tariff versus an import quota?"
+            ],
+            "discussion": [
+              "Do the equity benefits of minimum wages and rent control outweigh the efficiency losses shown by deadweight loss triangles?",
+              "When should a country accept higher consumer prices from tariffs to protect domestic producers and strategic supply chains?"
+            ],
+            "writingPrompt": "Write a comparative paragraph evaluating the economic trade-offs of rent control or minimum wages using consumer surplus, producer surplus, shortages/surpluses, and deadweight loss."
+          },
+          "sections": [
+            {
+              "id": "sec-5-1",
+              "sectionNumber": "5.1",
+              "title": "Consumer/Producer Surplus & Price Controls",
+              "pages": "68–75",
+              "keyFacts": [
+                "Consumer surplus and producer surplus are maximized at market equilibrium (P*, Q*).",
+                "Only binding vs. non-binding controls—ceilings below P* and floors above P*—distort market outcomes.",
+                "Binding controls create persistent shortages vs. surpluses, black markets, and deadweight loss.",
+                "Minimum wage and rent control debates weigh immediate equity goals against reduced quantity and efficiency loss."
+              ],
+              "paragraphs": [
+                "## Measuring Welfare: CS, PS, and Deadweight Loss",
+                "At competitive equilibrium, **consumer surplus** (`CS = 0.5 × base × height`) and **producer surplus** (`PS = 0.5 × base × height`) together reach their maximum possible sum. Any policy that prevents trades between `Q_restricted` and `Q*` creates **deadweight loss** (`DWL = 0.5 × base × height`)—value destroyed rather than transferred.",
+                "## Binding vs. Non-Binding Price Controls",
+                "Only **binding vs. non-binding controls** alter market outcomes: a **price ceiling** above `P*` or a **price floor** below `P*` is non-binding and leaves equilibrium untouched. By contrast, a binding ceiling below `P*`—like **rent control**—triggers **persistent shortages vs. surpluses** (`Q_d > Q_s`), deteriorating maintenance, and **black markets** (such as illegal key-money fees). A binding floor above `P*`—like a **minimum wage** set well above market clearing pay—raises wages for employed workers while creating a labor surplus if firms hire fewer workers.",
+                "> **Competing Viewpoints.** Supporters argue that rent control prevents sudden displacement of working-class tenants and that living wages lift families out of poverty while boosting morale. Critics counter that caps shrink housing supply and create deadweight loss, while high wage floors can reduce youth hiring—urging targeted vouchers or wage subsidies instead.",
+                "## Worked Example: Area Math",
+                "If equilibrium `P* = $10` at `Q* = 100` (with Demand intercept `$20` and Supply intercept `$0`), `CS = 0.5 × 100 × 10 = $500` and `PS = 0.5 × 100 × 10 = $500`. A binding ceiling at `$6` shrinks quantity supplied to `60`, creating a `40`-unit drop and `DWL = 0.5 × 40 × (14 - 6) = $160` in lost welfare.",
+                "## Comparing Non-Binding Controls and Alternative Policies",
+                "By contrast, if a city sets a price ceiling of `$14` when `P* = $10`, the ceiling is non-binding and equilibrium stays at `($10, 100)` with zero deadweight loss. Similarly, a `$7` minimum wage where market wages already clear at `$15` has no direct market effect. When policymakers want to help low-income renters or workers without creating shortages or surpluses, economists often highlight targeted housing vouchers or earned-income tax credits, which boost purchasing power directly while preserving price signals at `Q*`. Ultimately, comparing consumer surplus, producer surplus, and deadweight loss across alternative policies equips citizens to evaluate whether a proposed law achieves fairness efficiently or creates unintended side effects—such as deteriorating apartment quality, long waitlists, or reduced hiring—that fall hardest on the very households the policy aimed to help, turning abstract welfare geometry into practical tools for evaluating housing and labor laws while comparing price controls against targeted subsidies or vouchers. By tracking consumer surplus, producer surplus, and deadweight loss triangles visually and numerically, students can separate well-meaning policy intentions from actual market consequences across housing, labor, and agricultural markets."
+              ],
+              "vocab": [
+                {
+                  "term": "consumer surplus",
+                  "definition": "Area below Demand and above price P*, calculated as CS = 0.5 × base × height."
+                },
+                {
+                  "term": "producer surplus",
+                  "definition": "Area above Supply and below price P*, calculated as PS = 0.5 × base × height."
+                },
+                {
+                  "term": "deadweight loss",
+                  "definition": "Lost total surplus from mutually beneficial trades prevented by intervention (DWL = 0.5 × base × height)."
+                },
+                {
+                  "term": "price ceiling",
+                  "definition": "Legal maximum price, binding only when set below equilibrium P*."
+                },
+                {
+                  "term": "price floor",
+                  "definition": "Legal minimum price, binding only when set above equilibrium P*."
+                },
+                {
+                  "term": "minimum wage",
+                  "definition": "Price floor in labor markets setting a legal minimum hourly wage."
+                },
+                {
+                  "term": "rent control",
+                  "definition": "Price ceiling capping residential apartment rents below market-clearing levels."
+                },
+                {
+                  "term": "binding vs. non-binding controls",
+                  "definition": "A control is binding only when it prevents the market from reaching P* (ceiling < P* or floor > P*)."
+                },
+                {
+                  "term": "persistent shortages vs. surpluses",
+                  "definition": "Chronic excess demand under binding ceilings versus chronic excess supply under binding floors."
+                },
+                {
+                  "term": "black markets",
+                  "definition": "Illegal underground markets emerging when binding price ceilings create severe shortages."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u2-price-controls-cs-ps"
+              ],
+              "formulas": [
+                {
+                  "id": "form-econ-5-1-cs",
+                  "name": "Consumer Surplus",
+                  "equation": "CS = 0.5 × base × height",
+                  "latex": "\\text{CS} = \\tfrac{1}{2} \\times \\text{base} \\times \\text{height}",
+                  "variables": "CS = consumer surplus triangle area above P* and below Demand"
+                },
+                {
+                  "id": "form-econ-5-1-ps",
+                  "name": "Producer Surplus",
+                  "equation": "PS = 0.5 × base × height",
+                  "latex": "\\text{PS} = \\tfrac{1}{2} \\times \\text{base} \\times \\text{height}",
+                  "variables": "PS = producer surplus triangle area below P* and above Supply"
+                },
+                {
+                  "id": "form-econ-5-1-dwl",
+                  "name": "Deadweight Loss",
+                  "equation": "DWL = 0.5 × base × height",
+                  "latex": "\\text{DWL} = \\tfrac{1}{2} \\times \\text{base} \\times \\text{height}",
+                  "variables": "DWL = lost total surplus triangle between restricted quantity and Q*"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Affordability & Living Wages vs. Shortages & Deadweight Loss",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast equity goals of rent control and minimum wages against reduced housing supply, unemployment risks, and deadweight loss."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-5-2",
+              "sectionNumber": "5.2",
+              "title": "Excise Taxes, Subsidies & International Trade",
+              "pages": "76–83",
+              "keyFacts": [
+                "An excise tax creates a price wedge yielding Tax Revenue = (Tax) × Q_after_tax alongside a deadweight loss of a tax.",
+                "Tax incidence falls more heavily on whichever side of the market—buyers or sellers—is more price inelastic.",
+                "A subsidy lowers costs and expands output beyond Q*, creating a different DWL from overproduction.",
+                "A tariff or import quota raises domestic prices above the world price, creating distinct domestic winners vs. losers."
+              ],
+              "paragraphs": [
+                "## Excise Taxes, Incidence, and Deadweight Loss",
+                "An **excise tax** shifts supply vertically by the tax amount, driving a wedge between the higher buyer price (`P_c`) and lower seller price (`P_p`). Even if collected from sellers, **tax incidence** depends on relative elasticity: whichever side is more inelastic bears the larger share of the tax burden. Suppose a `$2` per-unit tax reduces sales from `100` to `80` units, raising `P_c` from `$10` to `$11.50` and lowering `P_p` to `$9.50`. Consumers bear `$1.50` per unit (`$120`), sellers bear `$0.50` (`$40`), government collects `$2 × 80 = $160` in tax revenue, and the **deadweight loss of a tax** equals `0.5 × 20 × $2 = $20`.",
+                "## Subsidies and Trade Interventions",
+                "Conversely, a **subsidy** lowers firm costs and expands output beyond `Q*`, boosting consumer and producer surplus at taxpayer cost. In international trade, when the **world price** is below the domestic price, free trade expands consumer surplus. Imposing a **tariff** or **import quota** pushes domestic prices upward, creating **domestic winners vs. losers**: local producers gain surplus and governments collect tariff revenue (whereas quotas hand \"quota rents\" to import license holders), while consumers pay more and DWL emerges.",
+                "> **Competing Viewpoints.** Proponents of tariffs and subsidies argue that shielding domestic steel, green tech, or semiconductors protects regional jobs and national security. Critics counter that protectionism raises family living costs, triggers foreign retaliation, and destroys net national surplus.",
+                "## Policy Evaluation",
+                "Tracking tax incidence boxes and DWL triangles shows why policymakers weigh both revenue needs and efficiency costs before taxing or restricting markets.",
+                "## Worked Comparison: Tariff vs. Import Quota",
+                "Suppose domestic equilibrium for steel sits at `$800` per ton, while the **world price** is `$500`. At `$500`, domestic mills supply 20 tons and domestic buyers purchase 100 tons, importing 80 tons. If Congress imposes a `$100` per-ton **tariff**, domestic price rises to `$600`, domestic mills expand to 35 tons, imports shrink to 50 tons, and the treasury collects `$100 × 50 = $5,000` in tariff revenue alongside two small DWL triangles. If instead Congress imposes a 50-ton **import quota**, prices still rise to `$600`, but the `$5,000` windfall goes as quota rent to import-license holders rather than taxpayers. Likewise, when governments levy domestic excise taxes on gasoline, soda, or hotel rooms, comparing the buyer price increase against the seller net price drop reveals who truly bears the tax burden. Because the more inelastic side of the market cannot easily walk away, relative elasticity—not who writes the check to the government—always determines actual tax incidence and total deadweight loss across every taxed or regulated market, giving citizens a clear framework for evaluating gasoline taxes, subsidies, and international trade barriers, clarifying both who bears the burden and how much total surplus is lost."
+              ],
+              "vocab": [
+                {
+                  "term": "excise tax",
+                  "definition": "Per-unit tax imposed on specific goods such as fuel, alcohol, or tobacco."
+                },
+                {
+                  "term": "subsidy",
+                  "definition": "Per-unit government payment lowering production costs to expand output or consumption."
+                },
+                {
+                  "term": "tariff",
+                  "definition": "Tax on imported goods raising domestic prices above the world price."
+                },
+                {
+                  "term": "import quota",
+                  "definition": "Physical cap limiting the maximum quantity of an imported good."
+                },
+                {
+                  "term": "world price",
+                  "definition": "Global market price of a traded good."
+                },
+                {
+                  "term": "tax incidence",
+                  "definition": "Distribution of a tax's actual economic burden between buyers (higher P_c) and sellers (lower P_p)."
+                },
+                {
+                  "term": "deadweight loss of a tax",
+                  "definition": "Lost total surplus from mutually beneficial trades eliminated by an excise tax wedge."
+                },
+                {
+                  "term": "domestic winners vs. losers",
+                  "definition": "Under tariffs/quotas, domestic producers gain surplus while domestic consumers pay higher prices; total national surplus falls."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u2-excise-tax-incidence"
+              ],
+              "formulas": [
+                {
+                  "id": "form-econ-5-2-tax-rev",
+                  "name": "Tax Revenue",
+                  "equation": "Tax Revenue = (Per-Unit Tax) × Q_after_tax",
+                  "latex": "\\text{Tax Revenue} = \\text{Tax} \\times Q_{\\text{after-tax}}",
+                  "variables": "Tax = per-unit excise tax, Q_after_tax = quantity traded after tax"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Supporting Domestic Industries vs. Higher Consumer Prices",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast arguments for tariffs and subsidies to protect domestic jobs and security against consumer costs and deadweight loss."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "unitNumber": 3,
+      "title": "Unit 3: Unit 3: Production, Costs & Market Structures",
+      "summary": "undefined. Production Functions, Costs & Profit · Perfect Competition & Monopoly · Monopolistic Competition & Oligopoly",
+      "chapters": [
+        {
+          "id": "ch-6",
+          "chapterNumber": 6,
+          "title": "Production Functions, Costs & Profit",
+          "pageRange": "84–99",
+          "essentialQuestion": "How do diminishing marginal returns shape a firm's cost curves, and how do firms use MR = MC to decide how much to produce and when to shut down?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              [
+                "short run vs. long run",
+                "Short run has at least one fixed input; long run allows all inputs and plant size to vary."
+              ],
+              [
+                "marginal product (MP)",
+                "Extra output produced by hiring one more unit of labor (ΔTP / ΔL)."
+              ],
+              [
+                "diminishing marginal returns",
+                "Short-run law stating marginal product eventually falls as variable inputs crowd fixed capital."
+              ],
+              [
+                "average total/variable/fixed costs (ATC, AVC, AFC)",
+                "Per-unit total, variable, and fixed costs where ATC = AFC + AVC."
+              ],
+              [
+                "marginal cost (MC)",
+                "Extra cost of producing one more unit of output (ΔTC / ΔQ)."
+              ],
+              [
+                "accounting profit vs. economic profit",
+                "Revenue minus explicit costs versus revenue minus both explicit and implicit opportunity costs."
+              ],
+              [
+                "shutdown rule (P < AVC)",
+                "Short-run rule to halt production if market price falls below minimum average variable cost."
+              ],
+              [
+                "long-run exit (P < ATC)",
+                "Long-run decision to leave an industry permanently when price remains below average total cost."
+              ]
+            ],
+            "timelineOrder": [
+              "Firm adds workers to fixed capital; specialization initially raises marginal product (MP) and lowers marginal cost (MC).",
+              "Crowding triggers diminishing marginal returns; MP falls and MC begins rising.",
+              "Rising MC intersects AVC and ATC at their respective minimum points.",
+              "Manager compares MR to MC to pick optimal output, then checks P vs. AVC to decide whether to operate or shut down."
+            ],
+            "visualAnalysis": [
+              "Using the Short-Run Cost Curves graph, explain why the vertical distance between ATC and AVC shrinks as output increases, and identify where MC intersects both curves."
+            ],
+            "checkUnderstanding": [
+              "If 4 workers produce 40 units and 5 workers produce 48 units, what is the marginal product of the 5th worker and average product at 5 workers?",
+              "A firm has $100 in fixed costs and $260 in variable costs when producing 20 units. Calculate TC, ATC, AVC, and AFC.",
+              "If market price is $14, ATC is $16, and AVC is $11 at the MR = MC output, should the firm operate or shut down in the short run? Explain."
+            ],
+            "discussion": [
+              "Why do some unprofitable airlines or hotels keep operating during off-peak seasons instead of shutting down immediately?",
+              "How can a firm earn $50,000 in accounting profit yet still decide to close in the long run?"
+            ],
+            "writingPrompt": "Explain how diminishing marginal returns shape short-run MC, AVC, and ATC curves, and why a firm losing money may stay open in the short run while exiting in the long run."
+          },
+          "sections": [
+            {
+              "id": "sec-6-1",
+              "sectionNumber": "6.1",
+              "title": "Production Function & Short-Run Costs",
+              "pages": "84–91",
+              "keyFacts": [
+                "Marginal product rises with specialization, then falls due to diminishing marginal returns.",
+                "Rising marginal cost mirrors falling marginal product in the short run.",
+                "MC intersects both AVC and ATC at their minimum points.",
+                "Long-run LRATC reflects economies, constant returns, and diseconomies of scale."
+              ],
+              "paragraphs": [
+                "## Short-Run Production and Diminishing Returns",
+                "To plan output, firms track how inputs convert into goods across the **short run vs. long run**. In the short run, capital such as a bakery oven or factory line stays fixed while managers adjust labor. Adding the first few workers lifts **total product (TP)** sharply through specialization—for instance, moving from 12 loaves with one baker to 30 loaves with two—raising **marginal product (MP)** (`18`) and **average product (AP)** (`15`). Once workstations become crowded, **diminishing marginal returns** take hold: a fourth or fifth baker still adds output, but by smaller increments as workers wait for oven space.",
+                "## Linking Marginal Product to Cost Curves",
+                "Suppose a shop pays `$100` in daily rent (**fixed vs. variable costs**) and hires workers at `$120` per day. If the second worker adds 20 units (`MP = 20`) while the fourth worker adds only 10 units (`MP = 10`), the **marginal cost (MC)** of extra units doubles from `$6` (`$120 / 20`) to `$12` (`$120 / 10`). Adding fixed and variable expenses yields **total cost (TC)** (`TC = FC + VC`), and dividing by quantity produces **average total/variable/fixed costs (ATC, AVC, AFC)**.",
+                "As quantity rises, `AFC` (`FC / Q`) falls continuously because fixed rent spreads across more units, pulling `AVC` and `ATC` closer together without ever touching. Meanwhile, whenever `MC` lies below `ATC` or `AVC`, it pulls the average down; once `MC` rises above the average, it pulls the average up—so `MC` always intersects both `AVC` and `ATC` at their minimum points. Notice also that fixed costs never change `MC`, because rent does not rise when one more unit is produced.",
+                "## Competing Viewpoints on Firm Scale",
+                "In the long run, firms can expand plant size to capture **economies of scale**, where specialized machinery, assembly-line division of labor, and bulk purchasing lower long-run average total cost (`LRATC`). Yet critics of corporate mega-mergers emphasize that oversized firms frequently suffer **diseconomies of scale**, as layered bureaucracy slows decisions, weakens oversight, and duplicates administrative expenses. Understanding both short-run diminishing returns and long-run scale limits guides realistic expansion decisions.",
+                "## Real-World Cost Tracking in Action",
+                "Consider a regional cold-brew coffee bottler evaluating whether to add a night shift or lease a second warehouse. In the short run, adding workers to the existing canning line quickly runs into diminishing marginal returns, pushing marginal cost above average total cost. Only by comparing short-run `MC` spikes against the long-run `LRATC` savings of a larger automated plant can managers choose the lowest-cost growth path without overextending fixed commitments. Tracking marginal product alongside average total cost keeps expansion decisions grounded in real unit economics. Knowing where `MC` crosses `AVC` and `ATC` gives managers a clear roadmap for scaling production."
+              ],
+              "vocab": [
+                {
+                  "term": "short run vs. long run",
+                  "definition": "Time horizons separated by whether at least one input is fixed (short run) or all inputs are variable (long run)."
+                },
+                {
+                  "term": "total product (TP)",
+                  "definition": "Total output produced by a given combination of fixed and variable inputs."
+                },
+                {
+                  "term": "marginal product (MP)",
+                  "definition": "Additional output generated by adding one more unit of labor (ΔTP / ΔL)."
+                },
+                {
+                  "term": "diminishing marginal returns",
+                  "definition": "Short-run decline in marginal product as more variable workers share a fixed amount of capital."
+                },
+                {
+                  "term": "fixed vs. variable costs",
+                  "definition": "Costs independent of output in the short run (FC) versus costs that vary directly with output (VC)."
+                },
+                {
+                  "term": "total cost (TC)",
+                  "definition": "Combined fixed and variable costs at a given output level (TC = FC + VC)."
+                },
+                {
+                  "term": "average product (AP)",
+                  "definition": "Output per worker, calculated as total product divided by labor units (TP / L)."
+                },
+                {
+                  "term": "average total/variable/fixed costs (ATC, AVC, AFC)",
+                  "definition": "Per-unit cost measures where ATC = TC / Q, AVC = VC / Q, and AFC = FC / Q."
+                },
+                {
+                  "term": "marginal cost (MC)",
+                  "definition": "Change in total cost resulting from producing one additional unit of output (ΔTC / ΔQ)."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u3-cost-curves-set"
+              ],
+              "formulas": [
+                {
+                  "id": "econ-f-mp",
+                  "name": "Marginal Product",
+                  "equation": "MP = ΔTP / ΔL",
+                  "latex": "MP = \\frac{\\Delta TP}{\\Delta L}",
+                  "variables": "MP = marginal product of labor, ΔTP = change in total product, ΔL = change in labor"
+                },
+                {
+                  "id": "econ-f-ap",
+                  "name": "Average Product",
+                  "equation": "AP = TP / L",
+                  "latex": "AP = \\frac{TP}{L}",
+                  "variables": "AP = average product of labor, TP = total product, L = units of labor"
+                },
+                {
+                  "id": "econ-f-tc",
+                  "name": "Total Cost",
+                  "equation": "TC = FC + VC",
+                  "latex": "TC = FC + VC",
+                  "variables": "TC = total cost, FC = fixed cost, VC = variable cost"
+                },
+                {
+                  "id": "econ-f-mc",
+                  "name": "Marginal Cost",
+                  "equation": "MC = ΔTC / ΔQ",
+                  "latex": "MC = \\frac{\\Delta TC}{\\Delta Q}",
+                  "variables": "MC = marginal cost, ΔTC = change in total cost, ΔQ = change in output"
+                },
+                {
+                  "id": "econ-f-atc",
+                  "name": "Average Total Cost",
+                  "equation": "ATC = TC / Q = AFC + AVC",
+                  "latex": "ATC = \\frac{TC}{Q} = AFC + AVC",
+                  "variables": "ATC = average total cost, AFC = average fixed cost, AVC = average variable cost"
+                },
+                {
+                  "id": "econ-f-avc-afc",
+                  "name": "Average Variable & Fixed Cost",
+                  "equation": "AVC = VC / Q, AFC = FC / Q",
+                  "latex": "AVC = \\frac{VC}{Q},\\quad AFC = \\frac{FC}{Q}",
+                  "variables": "AVC = average variable cost, AFC = average fixed cost, Q = quantity of output"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Economies of Scale vs. Bureaucratic Diseconomies",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare how larger factories spread fixed costs and specialize labor against how bloated management structures raise long-run average cost."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-6-2",
+              "sectionNumber": "6.2",
+              "title": "Profit Maximization & Shutdown Rules",
+              "pages": "92–99",
+              "keyFacts": [
+                "Economic profit includes implicit opportunity costs alongside explicit cash bills.",
+                "Firms maximize profit or minimize loss at the output where MR = MC.",
+                "In the short run, firms shut down if P < AVC; in the long run, they exit if P < ATC.",
+                "Normal profit occurs when total revenue covers all explicit and implicit costs (economic profit = $0)."
+              ],
+              "paragraphs": [
+                "## Accounting vs. Economic Profit",
+                "Evaluating whether a business truly succeeds requires distinguishing **accounting profit vs. economic profit**. Suppose a bike shop earns `$240,000` in revenue and pays `$175,000` for inventory, rent, and staff (**explicit vs. implicit costs**). Accounting profit equals `$65,000`. However, if the owner gave up a `$70,000` engineering salary, implicit costs total `$70,000`, leaving an economic loss of `-$5,000`. Only when revenue covers both explicit and implicit costs does the firm earn a **normal profit** (`economic profit = $0`) or positive economic profit.",
+                "## Choosing Output with MR = MC",
+                "To maximize profit—or minimize losses during a downturn—managers apply the **profit-maximization rule (MR = MC)**. Every unit where `MR > MC` adds net profit; every unit where `MR < MC` subtracts from it. Suppose at `MR = MC`, output is `Q = 30`, price is `P = $18`, and `ATC = $15`; profit equals `($18 - $15) × 30 = $90`. When price drops to equal minimum `ATC`, the firm hits the **break-even condition** (`P = ATC`), earning zero economic profit.",
+                "## Short-Run Shutdown vs. Long-Run Exit",
+                "When `P < ATC`, the firm suffers a loss, yet it should not always close immediately. Because fixed rent must be paid even at zero output, the **shutdown rule (P < AVC)** states that a firm should keep operating in the short run as long as `P ≥ AVC`, using any surplus above variable cost to offset fixed expenses. For example, if `P = $13`, `AVC = $10`, and `ATC = $15`, operating pays `$3` per unit toward fixed rent rather than losing the full fixed cost. Only if `P < AVC` does operating lose more than closing. In the long run, all costs become variable, triggering **long-run exit (P < ATC)**.",
+                "## Competing Viewpoints on Profit Signals",
+                "Investors and tax authorities rely on accounting profit to track cash flow, solvency, and taxable income, whereas economists emphasize economic profit to explain why entrepreneurs enter booming sectors and exit stagnant ones. Both perspectives together reveal whether a firm is merely paying bills or genuinely outperforming its next-best opportunity.",
+                "## Real-World Shutdown vs. Exit Decisions",
+                "Seasonal resorts, restaurants, and regional airlines illustrate the shutdown rule every year. A ski lodge operating in late April may earn ticket revenue below its full `ATC`—showing a paper loss—yet remain open as long as daily lift revenue exceeds variable staffing and electricity costs (`P ≥ AVC`). Once the season ends and long-term leases expire, however, persistent losses below `ATC` force owners to decide whether to renovate or exit the market permanently. Applying `MR = MC` alongside the `P < AVC` shutdown threshold explains why firms stay open temporarily even while losing money overall. Over time, only firms covering both explicit and implicit costs remain in the industry."
+              ],
+              "vocab": [
+                {
+                  "term": "accounting profit vs. economic profit",
+                  "definition": "Total revenue minus explicit costs only versus total revenue minus both explicit and implicit costs."
+                },
+                {
+                  "term": "explicit vs. implicit costs",
+                  "definition": "Direct cash outlays (wages, supplies) versus foregone returns on owner time and capital."
+                },
+                {
+                  "term": "normal profit",
+                  "definition": "Zero economic profit, indicating resources earn exactly their opportunity cost."
+                },
+                {
+                  "term": "profit-maximization rule (MR = MC)",
+                  "definition": "Output rule where firms expand until marginal revenue equals marginal cost."
+                },
+                {
+                  "term": "shutdown rule (P < AVC)",
+                  "definition": "Short-run rule to cease production temporarily when price cannot cover average variable cost."
+                },
+                {
+                  "term": "break-even condition",
+                  "definition": "Output level where price equals minimum average total cost (P = ATC), yielding zero economic profit."
+                },
+                {
+                  "term": "long-run exit (P < ATC)",
+                  "definition": "Long-run decision to leave an industry permanently when price stays below average total cost."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u3-cost-curves-set"
+              ],
+              "formulas": [
+                {
+                  "id": "econ-f-acct-profit",
+                  "name": "Accounting Profit",
+                  "equation": "Accounting Profit = TR - Explicit Costs",
+                  "latex": "\\text{Accounting Profit} = TR - \\text{Explicit Costs}",
+                  "variables": "TR = total revenue, Explicit Costs = direct cash outlays"
+                },
+                {
+                  "id": "econ-f-econ-profit",
+                  "name": "Economic Profit",
+                  "equation": "Economic Profit = TR - (Explicit Costs + Implicit Costs)",
+                  "latex": "\\text{Economic Profit} = TR - (\\text{Explicit} + \\text{Implicit})",
+                  "variables": "TR = total revenue, Implicit Costs = opportunity costs of owner resources"
+                },
+                {
+                  "id": "econ-f-mr-mc",
+                  "name": "Profit Maximization Rule",
+                  "equation": "MR = MC",
+                  "latex": "MR = MC",
+                  "variables": "MR = marginal revenue, MC = marginal cost"
+                },
+                {
+                  "id": "econ-f-profit-rect",
+                  "name": "Profit / Loss Rectangle",
+                  "equation": "π = (P - ATC) * Q",
+                  "latex": "\\pi = (P - ATC) \\times Q",
+                  "variables": "π = economic profit or loss, P = market price, ATC = average total cost at Q"
+                },
+                {
+                  "id": "econ-f-shutdown",
+                  "name": "Short-Run Shutdown Rule",
+                  "equation": "Shut down if P < AVC",
+                  "latex": "P < AVC \\Rightarrow \\text{Shut down}",
+                  "variables": "P = market price, AVC = average variable cost at MR = MC"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Financial Statements vs. Opportunity Cost",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast how accounting profit reports cash performance to investors with how economic profit tests whether capital belongs in another industry."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-7",
+          "chapterNumber": 7,
+          "title": "Perfect Competition & Monopoly",
+          "pageRange": "100–115",
+          "essentialQuestion": "Why do perfectly competitive firms earn zero economic profit in the long run, and how does monopoly pricing create deadweight loss?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              [
+                "perfect competition",
+                "Market with many small price-taking firms, identical goods, and free entry and exit."
+              ],
+              [
+                "price taker",
+                "Firm that accepts the market equilibrium price and faces a horizontal demand curve (MR = D = AR = P)."
+              ],
+              [
+                "productive efficiency (P = min ATC)",
+                "Producing goods at the lowest possible average total cost in long-run equilibrium."
+              ],
+              [
+                "long-run zero economic profit",
+                "Outcome where free entry and exit push market price to minimum ATC."
+              ],
+              [
+                "monopoly",
+                "Single seller of a unique good protected by high barriers to entry."
+              ],
+              [
+                "MR below Demand curve",
+                "Feature of single-price monopolies where cutting price to sell more reduces revenue on prior units."
+              ],
+              [
+                "socially optimal (P = MC) vs. fair return (P = ATC) regulation",
+                "Regulatory pricing targets balancing allocative efficiency against breaking even without subsidies."
+              ],
+              [
+                "deadweight loss",
+                "Surplus lost because a monopoly restricts output below the socially optimal quantity."
+              ]
+            ],
+            "timelineOrder": [
+              "Market demand shifts right, raising equilibrium price P* above firms' ATC.",
+              "Existing price-taking firms expand output to the new MR = MC and earn short-run economic profits.",
+              "Positive profits attract new entrants because of free entry and exit.",
+              "Market supply shifts right, lowering price back to minimum ATC and restoring long-run zero economic profit."
+            ],
+            "visualAnalysis": [
+              "Inspecting the Side-by-Side Perfect Competition graphs and the Single-Price Monopoly graph, explain why the monopoly produces Q_M < Q_soc and charges P_M > MC."
+            ],
+            "checkUnderstanding": [
+              "Using side-by-side market and firm graphs, trace what happens to firm price, quantity, and profit after a permanent drop in market demand.",
+              "Why does a single-price monopoly never produce in the inelastic portion of its demand curve?",
+              "If regulators force a natural monopoly to charge the socially optimal price (P = MC) where P < ATC, what financial problem occurs and how do fair-return rules (P = ATC) differ?"
+            ],
+            "discussion": [
+              "Do temporary monopoly profits from patents justify higher short-run drug prices if they incentivize life-saving medical research?",
+              "Which real-world markets come closest to perfect competition, and what happens when online platforms lower search costs?"
+            ],
+            "writingPrompt": "Write a structured paragraph comparing perfect competition and single-price monopoly in terms of price, output, allocative efficiency (P = MC), productive efficiency (P = min ATC), and long-run economic profit."
+          },
+          "sections": [
+            {
+              "id": "sec-7-1",
+              "sectionNumber": "7.1",
+              "title": "Perfect Competition: Short Run to Long Run",
+              "pages": "100–107",
+              "keyFacts": [
+                "Price-taking firms face horizontal demand where P = MR = AR.",
+                "Free entry and exit eliminate short-run profits or losses in the long run.",
+                "Long-run equilibrium achieves both allocative and productive efficiency.",
+                "Side-by-side graphs link market equilibrium P* directly to the individual firm's MR = D line."
+              ],
+              "paragraphs": [
+                "## Price Takers and Side-by-Side Graphs",
+                "In **perfect competition**, thousands of small producers sell **identical products** such as wheat, corn, or standardized memory chips with **free entry & exit**. Because no individual seller can move market price, each firm is a **price taker**. On **side-by-side market & firm graphs**, industry supply and demand set equilibrium price `P*`, which transfers horizontally to the firm as a flat demand line (`MR = D = AR = P`). Raising price by even one cent would send all buyers to rival producers.",
+                "## Short-Run Profits to Long-Run Equilibrium",
+                "Suppose rising consumer demand lifts market price from `$10` to `$14`, above the firm's minimum `ATC` of `$10`. The firm expands output along its rising `MC` curve to the new `MR = MC` and earns positive short-run economic profit (`(14 - ATC) × q`). However, those profits attract new entrants, shifting market supply right and pushing price back down to `$10`. Conversely, if demand falls and price drops below `$10`, losses drive some firms to exit, shifting supply left until price rebounds. At `P = MR = MC = min ATC`, the industry settles into **long-run zero economic profit**, where firms earn normal profit and have no incentive to enter or exit.",
+                "## Dual Efficiency in the Long Run",
+                "Competitive long-run equilibrium satisfies two key efficiency standards simultaneously. First, **allocative efficiency** (`P = MC`) ensures resources produce the exact mix of goods buyers value at marginal cost, leaving zero deadweight loss. Second, **productive efficiency (P = min ATC)** guarantees every unit is made at the lowest possible average cost, leaving no wasted capacity.",
+                "## Competing Viewpoints on the Competitive Model",
+                "Supporters of the competitive model view it as an essential yardstick for judging market performance in agriculture, commodities, and digital marketplaces. Critics counter that real-world firms rarely sell truly identical products or enjoy frictionless entry, and tiny price-taking firms earning zero economic profit may lack retained earnings for major research projects.",
+                "## Real-World Competitive Adjustment",
+                "Global commodity markets—such as wheat, soybeans, and copper—demonstrate how side-by-side market and firm adjustment unfolds over multiple seasons. When biofuel demand or export orders push crop prices upward, farmers earn strong short-run profits and expand acreage. Within a few harvests, expanded global supply pushes prices back toward average production cost, protecting consumers from permanent markups while rewarding only the lowest-cost producers. This self-correcting entry-and-exit mechanism is why long-run equilibrium in perfect competition delivers both allocative efficiency (`P = MC`) and productive efficiency (`P = min ATC`). Even when real-world industries fall short of every assumption, the competitive model clarifies how free entry protects consumers from lasting markups and forces producers to minimize waste across competitive goods, agricultural harvests, and commodity exchanges."
+              ],
+              "vocab": [
+                {
+                  "term": "perfect competition",
+                  "definition": "Market structure with many small firms, identical products, full information, and free entry and exit."
+                },
+                {
+                  "term": "price taker",
+                  "definition": "Firm that cannot affect market price and sells all units at the equilibrium price (MR = D = AR = P)."
+                },
+                {
+                  "term": "identical products",
+                  "definition": "Homogeneous goods across sellers so consumers choose strictly on price."
+                },
+                {
+                  "term": "free entry & exit",
+                  "definition": "Unrestricted movement of firms into profitable markets and out of loss-making markets."
+                },
+                {
+                  "term": "allocative efficiency",
+                  "definition": "Producing the exact output society values most where price equals marginal cost (P = MC)."
+                },
+                {
+                  "term": "productive efficiency (P = min ATC)",
+                  "definition": "Producing at the lowest possible average total cost, achieved in competitive long-run equilibrium."
+                },
+                {
+                  "term": "long-run zero economic profit",
+                  "definition": "Long-run outcome where entry and exit drive price to minimum ATC, leaving normal profit only."
+                },
+                {
+                  "term": "side-by-side market & firm graphs",
+                  "definition": "Dual diagram linking industry supply-and-demand equilibrium to an individual firm's horizontal demand line."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u3-perfect-comp-side-by-side"
+              ],
+              "formulas": [
+                {
+                  "id": "econ-f-pc-lr",
+                  "name": "Long-Run Equilibrium Condition",
+                  "equation": "P = MR = MC = min ATC",
+                  "latex": "P = MR = MC = \\min ATC",
+                  "variables": "P = market price, MR = marginal revenue, MC = marginal cost, min ATC = minimum average total cost"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Efficiency Benchmark vs. Real-World Assumptions",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Evaluate why economists use perfect competition as a welfare benchmark while recognizing that few real markets satisfy all four assumptions."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-7-2",
+              "sectionNumber": "7.2",
+              "title": "Monopoly, Natural Monopoly & Price Discrimination",
+              "pages": "108–115",
+              "keyFacts": [
+                "Barriers to entry make a monopoly a price maker with MR below Demand.",
+                "Monopolies set MR = MC, charge P_M on Demand, and generate deadweight loss.",
+                "Regulators weigh socially optimal (P = MC) pricing against fair return (P = ATC).",
+                "Price discrimination charges different buyer groups according to willingness to pay."
+              ],
+              "paragraphs": [
+                "## Barriers to Entry and Marginal Revenue",
+                "A **monopoly** exists when one firm supplies a unique product protected by strong **barriers to entry**, such as patents, exclusive resource ownership, or government franchises. As a **price maker**, the monopolist faces the downward-sloping market demand curve. To sell an extra unit, a single-price monopolist must lower the price on all previous units too; for example, cutting price from `$22` to `$20` to sell a fifth unit adds `$20` from the new buyer but subtracts `$2 × 4 = $8` from prior units, giving `MR = $12 < $20` and placing **MR below Demand curve** at every positive quantity.",
+                "## Profit Maximization and Deadweight Loss",
+                "Suppose a monopolist finds `MR = MC` at `Q_M = 40` units, where `ATC = $12`, while buyers on the demand curve are willing to pay `P_M = $20`. Economic profit equals `(20 - 12) × 40 = $320`. Because `P_M > MC` and `Q_M` lies below the socially optimal output (`Q_soc`) where `P = MC`, mutually beneficial trades go unrealized, creating **deadweight loss** and transferring consumer surplus to producer profit.",
+                "## Regulating Natural Monopolies",
+                "When economies of scale span the entire market—as in water mains or electrical transmission—a **natural monopoly** emerges with `ATC` still falling where `MC` crosses demand. Regulators face a classic choice under **socially optimal (P = MC) vs. fair return (P = ATC) regulation**. Setting `P = MC` eliminates deadweight loss, yet because `MC < ATC`, the utility suffers a loss requiring a taxpayer subsidy. Setting `P = ATC` allows a fair-return break-even price with no subsidy, leaving only a small deadweight loss.",
+                "## Competing Viewpoints on Monopoly Power",
+                "Consumer advocates urge strict utility oversight and shorter patent exclusivity to curb monopoly markups and deadweight loss. Defenders of temporary monopoly power counter that without patent protection and above-normal profits, pharmaceutical and technology firms would never risk billions on uncertain research that produces new medicines and technologies.",
+                "## Price Discrimination in Everyday Markets",
+                "Even without pure monopoly, firms with market power routinely segment customers through **price discrimination**—offering student movie discounts, early-bird restaurant specials, or advance-purchase airline fares. By charging higher prices to business travelers with inelastic demand and lower prices to flexible leisure travelers, airlines fill empty seats that would otherwise go unsold while capturing more of the market's total surplus. Comparing single-price monopoly deadweight loss against regulated utility pricing and price discrimination shows how market power reshapes both efficiency and consumer welfare. Policymakers must therefore weigh short-run price fairness against long-run incentives to build networks and fund new discoveries, balancing deadweight loss against innovation across regulated and patent-protected markets in modern economies. Tracking `MR = MC`, `P_M`, and `ATC` clarifies every monopoly outcome."
+              ],
+              "vocab": [
+                {
+                  "term": "monopoly",
+                  "definition": "Single firm selling a unique good with no close substitutes behind high barriers to entry."
+                },
+                {
+                  "term": "barriers to entry",
+                  "definition": "Legal, resource, or cost obstacles—such as patents, licenses, or infrastructure—that prevent entry."
+                },
+                {
+                  "term": "price maker",
+                  "definition": "Firm with market power able to raise price by restricting output along a downward-sloping demand curve."
+                },
+                {
+                  "term": "natural monopoly",
+                  "definition": "Industry where continuously falling ATC makes a single firm the lowest-cost supplier for the entire market."
+                },
+                {
+                  "term": "deadweight loss",
+                  "definition": "Total surplus lost when monopoly output falls short of the socially optimal quantity."
+                },
+                {
+                  "term": "MR below Demand curve",
+                  "definition": "Result of lowering price on all prior units to sell one more unit under single-price monopoly."
+                },
+                {
+                  "term": "socially optimal (P = MC) vs. fair return (P = ATC) regulation",
+                  "definition": "Competing utility-pricing rules: P = MC maximizes total surplus (often needing subsidies), while P = ATC lets the firm break even."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u3-monopoly-graph"
+              ],
+              "formulas": [
+                {
+                  "id": "econ-f-mono-profit",
+                  "name": "Monopoly Profit Rectangle",
+                  "equation": "π = (P_M - ATC) * Q_M",
+                  "latex": "\\pi = (P_M - ATC) \\times Q_M",
+                  "variables": "π = monopoly economic profit, P_M = monopoly price on Demand, ATC = average total cost at Q_M, Q_M = profit-maximizing monopoly output"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Regulating Natural Monopolies vs. Patent Incentives",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare consumer-protection rate regulation in utilities with patent-protected monopoly profits that finance innovation."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-8",
+          "chapterNumber": 8,
+          "title": "Monopolistic Competition & Oligopoly",
+          "pageRange": "116–131",
+          "essentialQuestion": "How do product differentiation and strategic interdependence change firm behavior in monopolistic competition and oligopoly?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              [
+                "monopolistic competition",
+                "Market with many firms, differentiated products, and free entry and exit."
+              ],
+              [
+                "product differentiation",
+                "Distinguishing goods via quality, branding, design, or convenience."
+              ],
+              [
+                "non-price competition",
+                "Competing through advertising, service, and features instead of price cuts."
+              ],
+              [
+                "long-run tangency (P = ATC)",
+                "Zero-profit equilibrium where a downward-sloping demand curve touches ATC above minimum ATC."
+              ],
+              [
+                "excess capacity",
+                "Gap between a monopolistically competitive firm's output and its productively efficient minimum-ATC output."
+              ],
+              [
+                "oligopoly",
+                "Market dominated by a few large firms protected by high barriers to entry."
+              ],
+              [
+                "payoff matrix",
+                "Table displaying each firm's profits under every combination of rivals' strategies."
+              ],
+              [
+                "dominant strategy",
+                "Strategy that yields a higher payoff regardless of what rivals choose."
+              ],
+              [
+                "prisoners' dilemma",
+                "Game where rational individual incentives lead rivals to a worse joint outcome than cooperation."
+              ]
+            ],
+            "timelineOrder": [
+              "Write down the 2x2 payoff matrix showing payoffs for Firm A and Firm B.",
+              "Hold Firm B's first strategy fixed and identify Firm A's best response; repeat for Firm B's second strategy.",
+              "Repeat from Firm B's perspective to check whether either player has a dominant strategy.",
+              "Locate the stable outcome where neither firm can improve its payoff by changing strategy alone."
+            ],
+            "visualAnalysis": [
+              "Using the 2x2 Oligopoly Payoff Matrix, identify each firm's dominant strategy and explain why both firms end up earning $5M instead of $10M."
+            ],
+            "checkUnderstanding": [
+              "Why does long-run tangency (P = ATC) in monopolistic competition leave firms with excess capacity?",
+              "In the payoff matrix where Cooperate/Cooperate pays ($10M, $10M) and Cheat/Cheat pays ($5M, $5M), what happens to Firm A's payoff if Firm B cooperates and Firm A cheats?",
+              "Explain why cartels such as OPEC often struggle to enforce production quotas over time."
+            ],
+            "discussion": [
+              "Is the excess capacity of monopolistic competition a worthwhile price to pay for product variety and neighborhood convenience?",
+              "When two large telecom or airline rivals merge, how should regulators weigh potential cost savings against higher market concentration?"
+            ],
+            "writingPrompt": "Compare monopolistic competition and oligopoly in terms of number of firms, barriers to entry, pricing power, and long-run economic profit."
+          },
+          "sections": [
+            {
+              "id": "sec-8-1",
+              "sectionNumber": "8.1",
+              "title": "Monopolistic Competition & Excess Capacity",
+              "pages": "116–123",
+              "keyFacts": [
+                "Differentiated goods give firms downward-sloping demand despite many rivals.",
+                "Free entry shifts demand left until long-run tangency (P = ATC) yields zero profit.",
+                "Firms operate with excess capacity because output falls short of minimum ATC.",
+                "Non-price competition relies on advertising, quality, and branding rather than price wars."
+              ],
+              "paragraphs": [
+                "## Differentiation and Non-Price Competition",
+                "Restaurants, salons, and apparel brands operate in **monopolistic competition**. Many sellers compete with **free entry & exit**, yet each firm achieves **product differentiation** through distinctive quality, atmosphere, or location. That differentiation slopes the firm's demand curve downward and places `MR` below `D`, encouraging **non-price competition**—such as targeted advertising, warranties, loyalty apps, and store design—to attract loyal customers and make demand less price-sensitive without starting destructive price wars.",
+                "## Short-Run Profits and Long-Run Tangency",
+                "In the short run, a popular new bakery can earn positive economic profit where `MR = MC` and `P > ATC`. Because startup barriers are low, however, those profits attract rival bakeries into the neighborhood. As new shops open and split customer traffic, each incumbent's demand and marginal revenue curves shift leftward until economic profit disappears.",
+                "## Excess Capacity and Allocative Inefficiency",
+                "Entry stops at **long-run tangency (P = ATC)**, where `MR = MC` yields zero economic profit (`TR = TC`). Because the demand curve slopes downward, it touches the U-shaped `ATC` curve to the left of minimum `ATC`, creating **excess capacity**: each shop could lower per-unit cost by baking more loaves, yet chooses a smaller output where `P > MC`. Unlike perfect competition, firms charge a markup above marginal cost even while earning only normal profit.",
+                "## Competing Viewpoints on Variety vs. Cost",
+                "Defenders of monopolistic competition argue that consumers gladly pay slightly above minimum cost for diverse menus, tailored styles, and neighborhood convenience, and that advertising informs buyers about new choices. Critics reply that heavy advertising budgets and duplicated storefronts waste resources compared with standardized, productively efficient production.",
+                "## Everyday Branding and Non-Price Rivalry",
+                "Walk down any commercial corridor or browse any app store and monopolistic competition is immediately visible. Fitness studios, sneaker brands, and streaming services constantly refresh designs, bundle perks, and run targeted campaigns to hold customer loyalty. Whenever one concept proves unusually profitable, imitators enter rapidly, eroding economic profit back toward zero while keeping product variety high. Recognizing how long-run tangency (`P = ATC`) balances zero economic profit with excess capacity and markups (`P > MC`) clarifies why monopolistic competition sits squarely between perfect competition and monopoly. Evaluating branding, convenience, and unit costs together equips students to analyze everyday retail markets rigorously. Because new competitors can enter whenever profits appear, long-run tangency keeps economic profit at zero even as firms continue investing in advertising, packaging, and customer loyalty to defend their market niche against rival brands and shifting consumer tastes in retail and service industries. Understanding excess capacity and `P > MC` explains why variety carries a modest cost. Comparing long-run zero economic profit in monopolistic competition against perfect competition and monopoly clarifies how product differentiation reshapes both pricing power and productive efficiency across everyday markets."
+              ],
+              "vocab": [
+                {
+                  "term": "monopolistic competition",
+                  "definition": "Market structure with many competing firms, differentiated products, and free entry and exit."
+                },
+                {
+                  "term": "product differentiation",
+                  "definition": "Real or perceived differences in quality, branding, style, or location that create downward-sloping firm demand."
+                },
+                {
+                  "term": "non-price competition",
+                  "definition": "Advertising, loyalty perks, and design upgrades used to shift demand rightward without cutting price."
+                },
+                {
+                  "term": "free entry & exit",
+                  "definition": "Unrestricted entry and exit that eliminates economic profits or losses in the long run."
+                },
+                {
+                  "term": "long-run tangency (P = ATC)",
+                  "definition": "Long-run equilibrium where a firm's downward-sloping demand curve is tangent to ATC at the MR = MC output."
+                },
+                {
+                  "term": "excess capacity",
+                  "definition": "Difference between minimum-ATC output and the smaller output actually produced by a monopolistically competitive firm."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [
+                {
+                  "id": "econ-f-mc-lr",
+                  "name": "Long-Run Tangency Condition",
+                  "equation": "MR = MC, P = ATC",
+                  "latex": "MR = MC,\\quad P = ATC",
+                  "variables": "MR = marginal revenue, MC = marginal cost, P = price on Demand, ATC = average total cost"
+                }
+              ],
+              "primarySources": [
+                {
+                  "title": "Consumer Variety vs. Excess Capacity",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Weigh the benefits of diverse products and branding against higher unit costs from operating below minimum ATC."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-8-2",
+              "sectionNumber": "8.2",
+              "title": "Oligopoly, Collusion & Game Theory",
+              "pages": "124–131",
+              "keyFacts": [
+                "Oligopolies feature a few large interdependent firms behind high entry barriers.",
+                "Payoff matrices and dominant strategies model strategic pricing rivalries.",
+                "The prisoners' dilemma explains why cartels face constant pressure to cheat.",
+                "Antitrust laws prohibit price-fixing cartels and anticompetitive horizontal mergers."
+              ],
+              "paragraphs": [
+                "## Strategic Interdependence in Concentrated Markets",
+                "In an **oligopoly**—such as commercial aviation, wireless service, or global semiconductors—a few large firms share the market behind steep startup costs, scale economies, or patents. Because each firm is big enough to move industry prices, **interdependence** shapes every decision: cutting prices, expanding factory capacity, or launching a major promotion immediately invites retaliation from rivals.",
+                "## Payoff Matrices and Dominant Strategies",
+                "To model these rivalries, economists use **game theory** and a 2×2 **payoff matrix**. Suppose Firm A and Firm B consider **collusion** via a **cartel**, agreeing to keep prices high and earn `$10M` each. However, if Firm B keeps prices high while Firm A secretly discounts, Firm A steals customers and earns `$14M` while Firm B drops to `$3M`. If both discount, each earns only `$5M`. Because discounting yields `$14M > $10M` when the rival cooperates and `$5M > $3M` when the rival cheats, discounting is each firm's **dominant strategy**.",
+                "## The Prisoners' Dilemma and Cartel Instability",
+                "Following their dominant strategies traps both rivals in a **prisoners' dilemma** at `($5M, $5M)`, earning far less than mutual cooperation (`$10M` each). This strategic tension explains why real-world cartels like OPEC frequently struggle to enforce production quotas: whenever cartel price exceeds marginal cost, individual members face a powerful temptation to cheat quietly on output limits.",
+                "## Competing Viewpoints on Antitrust Policy",
+                "Antitrust enforcers argue that vigilant merger review and strict bans on price-fixing protect households from cartel markups, restricted output, and stagnant quality. Industry defenders counter that capital-intensive sectors—from jetliners to semiconductor fabs—need massive scale to fund multi-billion-dollar research, absorb cyclical downturns, and lower long-run unit costs.",
+                "## Real-World Oligopoly Strategies",
+                "In practice, oligopolists look for legal ways to avoid mutually destructive price wars without crossing into illegal price-fixing. Airlines match baggage fees transparently, wireless carriers bundle streaming subscriptions instead of slashing monthly rates, and OPEC members meet regularly to negotiate production quotas—even though individual oil producers still face constant temptation to pump above their assigned limits. Applying payoff matrices, dominant strategies, and the prisoners' dilemma explains why oligopoly markets alternate between tense price stability and sudden discounting wars, and why antitrust authorities monitor concentrated industries closely. Whenever rivals face strong incentives to undercut cartel prices, market forces naturally push concentrated industries toward lower prices and higher output unless barriers or repeated retaliation hold discipline. Comparing non-cooperative game outcomes against collusive targets shows why antitrust vigilance and market entry remain vital safeguards for consumers and competitive pricing in concentrated industries. Recognizing dominant strategies and the prisoners' dilemma equips students to analyze real-world oligopoly rivalries. Tracing each player's best response across a 2×2 payoff matrix also reveals why informal price-fixing agreements collapse without strong monitoring or legal barriers."
+              ],
+              "vocab": [
+                {
+                  "term": "oligopoly",
+                  "definition": "Concentrated market controlled by a few large firms protected by high barriers to entry."
+                },
+                {
+                  "term": "interdependence",
+                  "definition": "Mutual dependence where one firm's pricing or output decision directly affects rivals' profits."
+                },
+                {
+                  "term": "collusion",
+                  "definition": "Agreement among rival firms to restrict output or fix prices above competitive levels."
+                },
+                {
+                  "term": "cartel",
+                  "definition": "Formal group of producers coordinating output quotas and prices to capture monopoly-like profits."
+                },
+                {
+                  "term": "game theory",
+                  "definition": "Mathematical study of strategic interaction where payoffs depend on all players' choices."
+                },
+                {
+                  "term": "payoff matrix",
+                  "definition": "Grid showing the profit outcomes for two firms under every pair of strategic choices."
+                },
+                {
+                  "term": "dominant strategy",
+                  "definition": "Choice that produces a better payoff for a player no matter what strategy the rival selects."
+                },
+                {
+                  "term": "prisoners' dilemma",
+                  "definition": "Strategic scenario in which individually rational choices lead both players to a worse outcome than mutual cooperation."
+                }
+              ],
+              "figureIds": [
+                "econ-g12-u3-prisoners-dilemma-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Antitrust Enforcement vs. Scale Efficiencies",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast antitrust breakups and merger blocks aimed at protecting competition with industry arguments for capital-intensive scale."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
