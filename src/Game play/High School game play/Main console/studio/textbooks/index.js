@@ -190,6 +190,7 @@ function sectionSearchText(course, { unit, chapter, section }) {
     `ch ${chapter.chapterNumber}`, `chapter ${chapter.chapterNumber}`, chapter.title,
     section.sectionNumber, section.title, section.pages,
     ...(section.keyFacts || []),
+    ...(section.paragraphs || []),
     ...((section.formulas || []).flatMap((formula) => [
       formula.id, formula.name, formula.equation, formula.latex, formula.variables
     ])),

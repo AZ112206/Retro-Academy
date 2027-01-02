@@ -12,6 +12,7 @@ import { FIGURE_IDS } from '../../src/Game play/High School game play/Main conso
 import standard from './standard-data.mjs';
 import honors from './honors-data.mjs';
 import advanced from './advanced-data.mjs';
+import { loadProse, paragraphsField } from '../shared/prose.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..', 'src', 'Game play', 'High School game play', 'Main console', 'studio', 'textbooks', 'history', 'modern_world_history');
@@ -70,6 +71,7 @@ function buildTrack(track, data) {
   if (!q) fail(`${track}: unknown track`);
   if (!data?.units?.length) fail(`${track}: no units`);
   let page = 4;
+  const prose = loadProse(here, track);
   let chapterCount = 0;
 
   const units = data.units.map((unit, ui) => {
@@ -166,6 +168,7 @@ function buildTrack(track, data) {
           title: sec.title,
           pages,
           keyFacts: facts,
+          ...paragraphsField(prose, sectionNumber),
           vocab,
           figureIds,
           formulas: [],

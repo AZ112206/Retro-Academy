@@ -4,6 +4,31 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import MathFormula from '../MathFormula.jsx';
+
+// Minimal inline markdown for section prose: **bold**, *italic*.
+function renderProseInline(text) {
+  const out = [];
+  const re = /(\*\*[^*]+\*\*|\*[^*]+\*)/g;
+  let last = 0;
+  let m;
+  let k = 0;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const tok = m[0];
+    if (tok.startsWith('**')) out.push(<strong key={k++} style={{ color: '#39FF14' }}>{tok.slice(2, -2)}</strong>);
+    else out.push(<em key={k++}>{tok.slice(1, -1)}</em>);
+    last = m.index + tok.length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+function renderProseBlock(para, index) {
+  const text = String(para);
+  if (text.startsWith('## ')) return <div key={index} style={styles.proseH}>{renderProseInline(text.slice(3))}</div>;
+  if (text.startsWith('> ')) return <div key={index} style={styles.proseCallout}>{renderProseInline(text.slice(2))}</div>;
+  return <p key={index} style={styles.proseP}>{renderProseInline(text)}</p>;
+}
 import ScienceAssessmentStudio from './science/ScienceAssessmentStudio.jsx';
 import HistoryAssessmentStudio from './history/HistoryAssessmentStudio.jsx';
 import { askTextbook } from '../../../../../services/agents/textbookAgent/index.js';
@@ -526,6 +551,13 @@ export default function TextbookView({
                 ))}
               </ol>
             </div>
+
+            {Array.isArray(current.section.paragraphs) && current.section.paragraphs.length > 0 ? (
+              <div style={styles.proseCard}>
+                <div style={styles.proseHead}>SECTION READING</div>
+                {current.section.paragraphs.map((para, index) => renderProseBlock(para, index))}
+              </div>
+            ) : null}
 
             {sectionFormulas.length > 0 ? (
               <div style={{ ...styles.formulaPanel, ...(highlightActive ? styles.matchPanel : {}) }}>
@@ -2536,6 +2568,44 @@ const styles = {
     fontSize: '0.62rem',
     lineHeight: 1.45,
     fontStyle: 'italic'
+  },
+  proseCard: {
+    backgroundColor: '#0d150d',
+    border: '1px solid #233a23',
+    borderRadius: '8px',
+    padding: '12px 14px'
+  },
+  proseHead: {
+    color: '#39FF14',
+    fontSize: '0.68rem',
+    fontWeight: 'bold',
+    letterSpacing: '1.6px',
+    marginBottom: '8px'
+  },
+  proseP: {
+    color: '#e6efe0',
+    fontSize: '0.72rem',
+    lineHeight: 1.65,
+    margin: '0 0 9px 0'
+  },
+  proseH: {
+    color: '#ffd24a',
+    fontSize: '0.7rem',
+    fontWeight: 'bold',
+    letterSpacing: '1px',
+    textTransform: 'uppercase',
+    margin: '12px 0 5px 0'
+  },
+  proseCallout: {
+    color: '#e6efe0',
+    fontSize: '0.72rem',
+    lineHeight: 1.6,
+    margin: '4px 0 10px 0',
+    padding: '8px 11px',
+    backgroundColor: '#161f10',
+    border: '1px solid #3a4a1c',
+    borderLeft: '3px solid #ffd24a',
+    borderRadius: '6px'
   },
   factPanel: {
     backgroundColor: '#101a10',
