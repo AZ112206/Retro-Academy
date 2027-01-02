@@ -152,7 +152,7 @@ export default {
           [
             'England’s first permanent North American settlement at Jamestown (1607) was financed by a joint-stock company—the Virginia Company—whose investors sought quick mineral wealth before John Smith imposed work discipline and John Rolfe (tobacco) introduced a profitable export crop.',
             'To attract settlers and expand tobacco estates, Virginia’s headright system awarded fifty acres per passage paid, fueling rapid encroachment on Powhatan Confederacy lands and growing demand for indentured and enslaved labor.',
-            'In New England, separatists at Plymouth drafted the Mayflower Compact (1620) as a covenant of self-government, followed by thousands of Puritans in Massachusetts Bay who built town-centered, family-farm communities around strict congregational churches.',
+            'In New England, separatists at Plymouth drafted the Mayflower Compact (1620) as a covenant of self-government, followed by thousands of Puritans in Massachusetts Bay who built town-centered, family-farm communities around strict congregational churches—though rapid settler expansion sparked devastating conflict with Indigenous nations, culminating in Metacom’s / King Philip’s War (1675).',
             'Across the Atlantic seaboard, geography and migration produced three distinct British regions: New England (mixed farming, timber, fishing, and shipbuilding), the diverse Middle Colonies (grain exports, port commerce, and Quaker religious toleration in Pennsylvania), and the Southern Colonies (plantation agriculture dependent on bound labor).',
             'Meanwhile, New France in the St. Lawrence and Great Lakes basins—alongside Dutch New Netherland until 1664—relied on smaller settler populations and fur-trade alliances with Indigenous nations, creating recurring imperial friction along colonial borderlands.'
           ],
@@ -169,7 +169,8 @@ export default {
             ['Middle Colonies', 'The ethnically and religiously diverse region (New York, New Jersey, Pennsylvania, Delaware) known as the colonial "breadbasket" for its fertile grain farms and bustling ports.'],
             ['Southern Colonies', 'The region from Maryland to Georgia whose long growing seasons and coastal lowlands supported plantation cash crops—tobacco, rice, and indigo—and entrenched slave labor.'],
             ['Quakers', 'Members of the Society of Friends, led in Pennsylvania by William Penn, who practiced egalitarian worship, pacifism, and broad religious toleration.'],
-            ['New France', 'France’s North American empire centered along the St. Lawrence River, Great Lakes, and Mississippi Valley, sustained by Catholic missions, the fur trade, and military alliances with Indigenous nations.']
+            ['New France', 'France’s North American empire centered along the St. Lawrence River, Great Lakes, and Mississippi Valley, sustained by Catholic missions, the fur trade, and military alliances with Indigenous nations.'],
+            ['Metacom’s / King Philip’s War (1675)', 'A devastating 1675–1676 conflict between a Wampanoag-led Indigenous coalition under Metacom (King Philip) and New England colonists over land encroachment, breaking Indigenous power in southern New England at enormous human cost.']
           ],
           ['hist-g11-u1-colonies-triangle-map'],
           [
@@ -190,7 +191,7 @@ export default {
           [
             'Under mercantilism, Britain sought to maximize national wealth and naval power by passing the Navigation Acts, which required key colonial cash crops to travel on British ships and pass through English ports—though periods of salutary neglect allowed colonial merchants and assemblies wide latitude.',
             'Through Triangular Trade, New England merchants, Caribbean sugar planters, and European shippers profited from an Atlantic economy anchored by the Middle Passage, which forcibly transported millions of Africans in brutal shipboard conditions.',
-            'By the early 1700s, hereditary, race-based chattel slavery had largely replaced indentured servitude in the Chesapeake and Lowcountry; enslaved Africans resisted dehumanization both overtly—through armed uprisings like the 1739 Stono Rebellion—and covertly through work slowdowns, tool-breaking, self-emancipation, and preserving African cultural traditions.',
+            'By the early 1700s, hereditary, race-based chattel slavery had largely replaced indentured servitude in the Chesapeake and Lowcountry—a shift accelerated after Bacon’s Rebellion (1676) alarmed Virginia’s planter elite about landless former servants; enslaved Africans resisted dehumanization both overtly—through armed uprisings like the 1739 Stono Rebellion—and covertly through work slowdowns, tool-breaking, self-emancipation, and preserving African cultural traditions.',
             'Colonial society also experienced sharp cultural and intellectual shifts: the 1692 Salem Witch Trials exposed anxieties over religious conformity and social change, while the 18th-century Enlightenment promoted natural rights and print culture, and the Great Awakening sparked emotional revivals that crossed denominational and colonial lines.',
             'As imperial rivalry with France deepened in 1754, Benjamin Franklin’s Albany Plan of Union (1754) proposed an intercolonial council for defense and Indigenous diplomacy—rejected by colonial assemblies and the crown alike, yet foreshadowing future debates over colonial unity.'
           ],
@@ -201,6 +202,7 @@ export default {
             ['Triangular Trade', 'The multi-legged Atlantic trading network linking European manufactured goods, enslaved Africans, and American plantation commodities such as sugar, rum, and tobacco.'],
             ['Middle Passage', 'The harrowing forced oceanic voyage across the Atlantic endured by millions of enslaved Africans packed into the holds of slave ships.'],
             ['chattel slavery', 'A legal system treating enslaved people and their descendants as permanent, inheritable property without civil rights, codified across British colonies by the late 1600s.'],
+            ['Bacon’s Rebellion (1676)', 'A 1676 uprising of Virginia frontier settlers and former indentured servants led by Nathaniel Bacon against Governor William Berkeley, prompting planters to rely more heavily on enslaved African labor.'],
             ['cash crops', 'Agricultural commodities—such as tobacco in the Chesapeake and rice and indigo in South Carolina—grown primarily for export sale rather than local subsistence.'],
             ['Great Awakening', 'A wave of fervent Protestant revivals in the 1730s–1740s, led by preachers such as George Whitefield and Jonathan Edwards, that emphasized personal conversion and challenged established clergy.'],
             ['Enlightenment', 'An 18th-century transatlantic intellectual movement emphasizing reason, empirical science, and natural rights, influencing colonial thinkers like Benjamin Franklin.'],

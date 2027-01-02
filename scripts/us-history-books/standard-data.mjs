@@ -6,6 +6,13 @@ import u5 from './u5-standard.mjs';
 import u6 from './u6-standard.mjs';
 import u7 from './u7-standard.mjs';
 import u8 from './u8-standard.mjs';
+import u9 from './u9-standard.mjs';
+import u10 from './u10-standard.mjs';
+import u11 from './u11-standard.mjs';
+import u12 from './u12-standard.mjs';
+import u13 from './u13-standard.mjs';
+import u14 from './u14-standard.mjs';
+import u15 from './u15-standard.mjs';
 
 export default {
   id: 'us_history-standard',
@@ -16,5 +23,5 @@ export default {
   gradeBand: 'High School · Grade 11 · Standard',
   unitStart: 4,
   chapterStart: 11,
-  units: [u4, u5, u6, u7, u8]
+  units: [u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15]
 };

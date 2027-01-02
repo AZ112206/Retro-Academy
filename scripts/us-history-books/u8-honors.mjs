@@ -161,7 +161,8 @@ export default {
             'Federal power expanded rapidly through the Selective Service Act (draft), the War Industries Board, and Herbert Hoover (Food Administration), while civilians planted Victory Gardens and bought Liberty Bonds.',
             'Directed by George Creel, the Committee on Public Information (CPI) flooded the nation with patriotic propaganda that also stoked harsh anti-German sentiment—banning German language classes and harassing German Americans.',
             'Under the Espionage Act (1917) and Sedition Act (1918), over two thousand critics faced prosecution, including Eugene V. Debs (imprisonment) for an anti-war speech.',
-            'In Schenck v. United States (1919), Justice Oliver Wendell Holmes Jr. upheld draft-leaflet convictions, formulating the "clear and present danger" test.'
+            'In Schenck v. United States (1919), Justice Oliver Wendell Holmes Jr. upheld draft-leaflet convictions, formulating the "clear and present danger" test.',
+            'Meanwhile, wartime troop mobilization accelerated the 1918 Influenza Pandemic, killing roughly 675,000 Americans and straining local hospitals and public health authorities across the home front.'
           ],
           [
             ['Selective Service Act (draft)', '1917 conscription statute that registered 24 million men and drafted nearly 3 million.'],
@@ -176,7 +177,8 @@ export default {
             ['George Creel', 'Journalist appointed by Wilson to direct the Committee on Public Information.'],
             ['Eugene V. Debs (imprisonment)', '1918 conviction and ten-year sentence of the Socialist leader under the Sedition Act for an anti-war speech in Canton, Ohio.'],
             ['anti-German sentiment', 'Wartime hostility targeting German language schools, music, businesses, and German American citizens.'],
-            ['"clear and present danger"', 'Supreme Court legal standard from Schenck holding that speech may be restricted if it creates an immediate, substantive danger.']
+            ['"clear and present danger"', 'Supreme Court legal standard from Schenck holding that speech may be restricted if it creates an immediate, substantive danger.'],
+            ['1918 Influenza Pandemic', 'Global viral pandemic spread along WWI military routes in 1918–1919, killing an estimated 675,000 Americans and 50 million people worldwide.']
           ],
           [],
           [

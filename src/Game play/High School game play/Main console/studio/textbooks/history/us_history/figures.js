@@ -3096,6 +3096,1773 @@ function renderUnit8Timeline() {
 }
 
 // ---------------------------------------------------------------------------
+// 48. Unit 9 — Great Depression Unemployment & Dow Jones Chart (1929–1941)
+// ---------------------------------------------------------------------------
+function renderDepressionChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · ROOSEVELT RECESSION & WWII RECOVERY' : tier === 'standard' ? 'STANDARD · UNEMPLOYMENT & CRASH' : 'HONORS · UNEMPLOYMENT & DOW JONES (1929–1941)';
+
+  const years = [
+    { x: 42, yr: '1929', unemp: 3.2, dow: 381, color: CRT.green },
+    { x: 108, yr: '1931', unemp: 15.9, dow: 78, color: CRT.amber },
+    { x: 174, yr: '1933', unemp: 24.9, dow: 60, color: CRT.red },
+    { x: 240, yr: '1936', unemp: 16.9, dow: 180, color: CRT.cyan },
+    { x: 306, yr: '1938', unemp: 19.0, dow: 154, color: CRT.amber },
+    { x: 372, yr: '1941', unemp: 9.9, dow: 111, color: CRT.green }
+  ];
+
+  const baseY = 166;
+  const maxH = 104;
+  const bars = years.map((y) => {
+    const hUnemp = Math.max(5, Math.round((y.unemp / 30) * maxH));
+    const hDow = Math.max(5, Math.round((y.dow / 400) * maxH));
+    return [
+      `<rect x="${y.x}" y="${baseY - hUnemp}" width="22" height="${hUnemp}" rx="2" fill="${y.color}" fill-opacity="0.32" stroke="${y.color}" stroke-width="1.3"/>`,
+      label(y.x + 11, baseY - hUnemp - 4, `${y.unemp}%`, { fill: y.color, size: 4.1, anchor: 'middle' }),
+      `<rect x="${y.x + 25}" y="${baseY - hDow}" width="22" height="${hDow}" rx="2" fill="${CRT.cyan}" fill-opacity="0.20" stroke="${CRT.cyan}" stroke-width="1.1"/>`,
+      label(y.x + 36, baseY - hDow - 4, `${y.dow}`, { fill: CRT.cyan, size: 3.9, anchor: 'middle' }),
+      label(y.x + 23, baseY + 13, y.yr, { fill: CRT.green, size: 4.9, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'U.S. UNEMPLOYMENT RATE & DOW JONES PEAK/TROUGH (1929–1941)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · ~25% PEAK UNEMPLOYMENT IN 1933`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="176" y="40" width="8" height="8" rx="1" fill="${CRT.red}" fill-opacity="0.35" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(188, 47, 'UNEMPLOYMENT %', { fill: CRT.red, size: 4.5 }),
+    `<rect x="284" y="40" width="8" height="8" rx="1" fill="${CRT.cyan}" fill-opacity="0.25" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(296, 47, 'DOW JONES INDEX', { fill: CRT.cyan, size: 4.5 }),
+    `<line x1="30" y1="${baseY}" x2="438" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    ...[25, 50, 75, 100].map((t) => {
+      const ty = baseY - Math.round((t / 100) * maxH);
+      return `<line x1="30" y1="${ty}" x2="438" y2="${ty}" stroke="${CRT.green}" stroke-opacity="0.12" stroke-width="0.9"/>`;
+    }),
+    bars,
+    `<rect x="14" y="190" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 205, 'UNEMPLOYMENT HIT ~25% IN 1933, DIPPED UNDER THE NEW DEAL, SPIKED IN 1938, AND FELL SHARPLY ONLY WITH WWII MOBILIZATION.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Dual data chart showing U.S. unemployment peaking at nearly 25 percent in 1933 and rebounding during the 1937-1938 Roosevelt Recession alongside the 1929 Dow Jones crash and slow recovery through 1941', body, '0 0 460 224');
+}
+
+// ---------------------------------------------------------------------------
+// 49. Unit 9 — The Dust Bowl & Okie Migration Map (1930s)
+// ---------------------------------------------------------------------------
+function renderDustBowlMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · ECOLOGICAL MISMANAGEMENT & ROUTE 66' : tier === 'standard' ? 'STANDARD · DUST BOWL & OKIE MIGRATION' : 'HONORS · GREAT PLAINS DROUGHT & MIGRATION';
+
+  const body = [
+    label(14, 18, 'THE DUST BOWL & OKIE MIGRATION ROUTES (1931–1939)', { fill: CRT.green, size: 8.1 }),
+    label(14, 30, `${tierLabel} · BLACK BLIZZARDS & CALIFORNIA CENTRAL VALLEY`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // Severe Dust Bowl core
+    `<ellipse cx="294" cy="110" rx="54" ry="38" fill="${CRT.red}" fill-opacity="0.18" stroke="${CRT.red}" stroke-width="1.4"/>`,
+    label(294, 98, 'DUST BOWL CORE', { fill: CRT.red, size: 5.1, anchor: 'middle' }),
+    label(294, 110, 'OK · TX PANHANDLE', { fill: CRT.amber, size: 4.2, anchor: 'middle' }),
+    label(294, 122, 'KS · CO · NM', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    // California Central Valley destination
+    `<rect x="34" y="76" width="84" height="62" rx="4" fill="${CRT.cyan}" fill-opacity="0.14" stroke="${CRT.cyan}" stroke-width="1.3"/>`,
+    label(76, 98, 'CALIFORNIA', { fill: CRT.cyan, size: 5.2, anchor: 'middle' }),
+    label(76, 110, 'CENTRAL VALLEY', { fill: CRT.green, size: 4.3, anchor: 'middle' }),
+    label(76, 124, 'BAKERSFIELD /', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    label(76, 133, 'SALINAS', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    // Route 66 arrow
+    `<path d="M242 124 Q180 144 120 118" fill="none" stroke="${CRT.amber}" stroke-width="2"/>`,
+    arrow(132, 124, 120, 118, CRT.amber, 2.0),
+    label(182, 146, 'U.S. ROUTE 66 ("MOTHER ROAD")', { fill: CRT.amber, size: 4.4, anchor: 'middle' }),
+    // Context notes
+    `<rect x="24" y="156" width="412" height="26" rx="3" fill="${CRT.bg}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(34, 172, '300,000+ "OKIES" FLED DROUGHT & FORECLOSURE; MEXICAN REPATRIATION ALSO FORCED ~1M+ OUT OF THE SOUTHWEST.', { fill: CRT.muted, size: 4.1, weight: 'normal' }),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'DEEP PLOWING STRIPPED NATIVE PRAIRIE GRASSES BEFORE MULTI-YEAR DROUGHT TURNED TOPSOIL INTO DUST STORMS.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Map of the 1930s Dust Bowl centered on the Oklahoma and Texas Panhandles, Kansas, Colorado, and New Mexico, tracing Okie migration along Route 66 to California Central Valley', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 50. Unit 9 — New Deal "Alphabet Soup" 3 R's Matrix
+// ---------------------------------------------------------------------------
+function renderAlphabetSoupMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · FIRST & SECOND NEW DEALS' : tier === 'standard' ? 'STANDARD · RELIEF, RECOVERY, REFORM' : 'HONORS · NEW DEAL "ALPHABET SOUP"';
+
+  const cols = [
+    {
+      title: 'RELIEF (IMMEDIATE AID)',
+      color: CRT.red,
+      x: 14,
+      rows: [
+        '• Bank Holiday (1933):',
+        '  Halted bank runs',
+        '• CCC: Conservation jobs for',
+        '  young men (segregated camps)',
+        '• WPA: 8.5M jobs in roads,',
+        '  schools, murals & theater'
+      ]
+    },
+    {
+      title: 'RECOVERY (RESTART ECONOMY)',
+      color: CRT.amber,
+      x: 162,
+      rows: [
+        '• AAA: Paid farmers to cut',
+        '  surplus crops (hurt tenants)',
+        '• NRA: Industry wage/price',
+        '  codes (struck in Schechter)',
+        '• PWA & TVA: Dams, flood',
+        '  control & rural electricity'
+      ]
+    },
+    {
+      title: 'REFORM (PREVENT CRASHES)',
+      color: CRT.green,
+      x: 310,
+      rows: [
+        '• FDIC & SEC: Insured bank',
+        '  deposits & policed Wall St.',
+        '• Social Security Act (1935):',
+        '  Pensions (excluded farm/dom.)',
+        '• Wagner Act & FLSA: Union',
+        '  rights & minimum wage'
+      ]
+    }
+  ];
+
+  const colBlocks = cols.map((c) => [
+    `<rect x="${c.x}" y="42" width="136" height="142" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.3"/>`,
+    `<rect x="${c.x}" y="42" width="136" height="22" rx="4" fill="${c.color}" fill-opacity="0.16" stroke="${c.color}" stroke-width="1"/>`,
+    label(c.x + 68, 56, c.title, { fill: c.color, size: 4.8, anchor: 'middle' }),
+    ...c.rows.map((r, i) => label(c.x + 8, 80 + i * 16, r, { fill: i % 2 === 0 ? CRT.green : CRT.muted, size: 4.1, weight: 'normal' }))
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'NEW DEAL "ALPHABET SOUP": RELIEF, RECOVERY & REFORM (1933–1938)', { fill: CRT.green, size: 8.1 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    colBlocks,
+    `<rect x="14" y="194" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, 'THE NEW DEAL BUILT A LASTING FEDERAL SAFETY NET WHILE REFLECTING CONGRESSIONAL COMPROMISES ON RACE & LABOR.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Three-column matrix sorting New Deal Alphabet Soup agencies into Relief (Bank Holiday, CCC, WPA), Recovery (AAA, NRA, PWA, TVA), and Reform (FDIC, SEC, Social Security Act, Wagner Act, FLSA)', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 51. Unit 9 — Court-Packing Cartoon Analysis (1937)
+// ---------------------------------------------------------------------------
+function renderCourtPackingCartoon(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · CHECKS & BALANCES CRISIS' : 'HONORS · FDR COURT-PACKING PLAN (1937)';
+
+  const callouts = [
+    { y: 46, title: '1. FDR AS QUARTERBACK', line1: 'Roosevelt changes the rules', line2: 'after losing Schechter & Butler', color: CRT.amber },
+    { y: 94, title: '2. ADDING 6 NEW JUSTICES', line1: 'Plan to expand Court from 9', line2: 'to 15 for justices over age 70', color: CRT.red },
+    { y: 142, title: '3. BIPARTISAN BACKLASH', line1: 'Even New Deal allies defend', line2: 'judicial independence & checks', color: CRT.cyan }
+  ].map((c) => [
+    `<rect x="266" y="${c.y}" width="200" height="40" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.1"/>`,
+    label(274, c.y + 13, c.title, { fill: c.color, size: 5.1 }),
+    label(274, c.y + 24, c.line1, { fill: CRT.green, size: 4.4, weight: 'normal' }),
+    label(274, c.y + 34, c.line2, { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'POLITICAL CARTOON: "THE INGENIOUS QUARTERBACK" — COURT-PACKING (1937)', { fill: CRT.green, size: 7.7 }),
+    label(14, 30, `${tierLabel} · EXECUTIVE OVERREACH DEBATE`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="242" height="162" rx="4" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1.3"/>`,
+    label(135, 56, 'SUPREME COURT BENCH', { fill: CRT.cyan, size: 5.2, anchor: 'middle' }),
+    // 9 existing justices
+    `<rect x="26" y="68" width="128" height="36" rx="3" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(90, 84, '9 EXISTING JUSTICES', { fill: CRT.cyan, size: 4.6, anchor: 'middle' }),
+    label(90, 96, 'STRUCK NRA & AAA', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    // +6 proposed justices
+    `<rect x="162" y="68" width="82" height="36" rx="3" fill="${CRT.red}" fill-opacity="0.16" stroke="${CRT.red}" stroke-width="1.3" stroke-dasharray="3 2"/>`,
+    label(203, 84, '+6 FDR', { fill: CRT.red, size: 5.0, anchor: 'middle' }),
+    label(203, 96, 'APPOINTEES', { fill: CRT.red, size: 4.1, anchor: 'middle' }),
+    // FDR quarterback box
+    `<rect x="44" y="122" width="182" height="68" rx="3" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="1.2"/>`,
+    label(135, 138, 'FDR: "PUT IN 6 MORE PLAYERS!"', { fill: CRT.amber, size: 4.8, anchor: 'middle' }),
+    label(135, 152, 'CONGRESS REJECTS BILL (JULY 1937)', { fill: CRT.red, size: 4.3, anchor: 'middle' }),
+    label(135, 166, '"SWITCH IN TIME THAT SAVED NINE":', { fill: CRT.green, size: 4.1, anchor: 'middle' }),
+    label(135, 178, 'COURT LATER UPHOLDS WAGNER & SSA', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    callouts,
+    arrow(256, 68, 264, 68, CRT.amber, 1.3),
+    arrow(256, 114, 264, 114, CRT.red, 1.3),
+    arrow(256, 162, 264, 162, CRT.cyan, 1.3),
+    `<rect x="14" y="212" width="452" height="20" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 225, 'THE COURT-PACKING DEFEAT COST FDR POLITICAL CAPITAL AND FUELED A CONSERVATIVE COALITION IN CONGRESS.', { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('');
+
+  return frame('Retro-OS CRT analysis of 1937 political cartoon critiquing FDRs Court-Packing Plan to add up to six new Supreme Court justices after Schechter and Butler', body, '0 0 480 242');
+}
+
+// ---------------------------------------------------------------------------
+// 52. Unit 9 — Critics of the New Deal Matrix (Left vs. Right)
+// ---------------------------------------------------------------------------
+function renderCriticsMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · POPULIST LEFT VS. CONSERVATIVE RIGHT' : 'HONORS · CRITICS OF THE NEW DEAL';
+
+  const cols = [
+    {
+      title: 'CRITICS FROM THE LEFT (NOT ENOUGH)',
+      color: CRT.amber,
+      x: 14,
+      rows: [
+        '• Huey Long ("Share Our Wealth"):',
+        '  Tax fortunes to guarantee $5,000/home',
+        '• Francis Townsend: $200/month',
+        '  pensions for seniors over age 60',
+        '• Father Charles Coughlin: Radio',
+        '  attacks on banks (later antisemitic)'
+      ]
+    },
+    {
+      title: 'CRITICS FROM THE RIGHT (TOO MUCH)',
+      color: CRT.red,
+      x: 236,
+      rows: [
+        '• American Liberty League: Business',
+        '  leaders warning of "socialism"',
+        '• Supreme Court: Struck down NRA',
+        '  (Schechter) & AAA (U.S. v. Butler)',
+        '• Conservative Coalition: Blocked',
+        '  new reforms after 1937–1938'
+      ]
+    }
+  ];
+
+  const blocks = cols.map((c) => [
+    `<rect x="${c.x}" y="42" width="210" height="142" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.3"/>`,
+    `<rect x="${c.x}" y="42" width="210" height="22" rx="4" fill="${c.color}" fill-opacity="0.16" stroke="${c.color}" stroke-width="1"/>`,
+    label(c.x + 105, 56, c.title, { fill: c.color, size: 4.8, anchor: 'middle' }),
+    ...c.rows.map((r, i) => label(c.x + 10, 80 + i * 17, r, { fill: i % 2 === 0 ? CRT.green : CRT.muted, size: 4.2, weight: 'normal' }))
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'CRITICS OF THE NEW DEAL: LEFT-WING POPULISTS VS. CONSERVATIVE RIGHT', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    blocks,
+    `<rect x="14" y="194" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, 'CHALLENGES FROM LONG & TOWNSEND HELPED PUSH FDR TOWARD THE SECOND NEW DEAL (SOCIAL SECURITY & WAGNER ACT).', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Two-column comparison matrix contrasting New Deal critics from the Left (Huey Long Share Our Wealth, Francis Townsend, Father Coughlin) with critics from the Right (American Liberty League, Supreme Court, conservative coalition)', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 53. Unit 9 — Horizontal Timeline (1929 → 1941)
+// ---------------------------------------------------------------------------
+function renderUnit9Timeline() {
+  const events = [
+    { x: 44, date: '1929', title: 'BLACK TUESDAY', sub: 'MARKET CRASHES', color: CRT.red, up: true },
+    { x: 116, date: '1932', title: 'BONUS ARMY', sub: '& FDR ELECTED', color: CRT.amber, up: false },
+    { x: 190, date: '1933', title: 'HUNDRED DAYS', sub: 'FDIC / CCC / TVA', color: CRT.cyan, up: true },
+    { x: 264, date: '1935', title: 'SOCIAL SECURITY', sub: '& WAGNER ACT', color: CRT.green, up: false },
+    { x: 338, date: '1937', title: 'COURT-PACKING', sub: '& CIO SIT-DOWNS', color: CRT.amber, up: true },
+    { x: 412, date: '1941', title: 'WWII ECONOMY', sub: 'DEPRESSION ENDS', color: CRT.green, up: false }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.4, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 4.3, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 3.7, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'UNIT 9 TIMELINE · THE GREAT DEPRESSION & THE NEW DEAL (1929 → 1941)', { fill: CRT.green, size: 8.0 }),
+    `<line x1="16" y1="104" x2="438" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="448,104 437,99 437,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '1929–1933 COLLAPSE OF BANKS, FARMS & JOBS LED TO A REALIGNING MANDATE FOR FEDERAL INTERVENTION.', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    label(24, 204, '1933–1941 CREATED THE MODERN LIBERAL WELFARE STATE; FULL EMPLOYMENT ARRIVED WITH WWII DEFENSE PRODUCTION.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline of Unit 9 from 1929 Black Tuesday through 1932 Bonus Army and FDR election, 1933 Hundred Days, 1935 Social Security and Wagner Act, and 1937 Court-Packing to 1941 WWII mobilization', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 54. Unit 10 — European & North African Theater Map (1942–1945)
+// ---------------------------------------------------------------------------
+function renderEuropeTheaterMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · BIG THREE & SECOND FRONT' : tier === 'standard' ? 'STANDARD · "EUROPE FIRST" CAMPAIGNS' : 'HONORS · EUROPEAN & N. AFRICAN THEATER';
+
+  const nodes = [
+    { x: 64, y: 58, title: 'BRITAIN', sub: 'D-DAY STAGING', color: CRT.cyan },
+    { x: 126, y: 92, title: 'NORMANDY (1944)', sub: 'JUNE 6 D-DAY', color: CRT.green },
+    { x: 204, y: 84, title: 'BULGE (1944)', sub: 'ARDENNES', color: CRT.amber },
+    { x: 274, y: 76, title: 'BERLIN (1945)', sub: 'V-E DAY MAY 8', color: CRT.red },
+    { x: 382, y: 82, title: 'STALINGRAD', sub: '1942–43 TURNING PT.', color: CRT.red },
+    { x: 108, y: 156, title: 'OP. TORCH (1942)', sub: 'N. AFRICA / EL ALAMEIN', color: CRT.amber },
+    { x: 230, y: 146, title: 'SICILY & ITALY', sub: '1943–44 CAMPAIGN', color: CRT.cyan }
+  ];
+
+  const markers = nodes.map((n) => [
+    `<circle cx="${n.x}" cy="${n.y}" r="4.2" fill="${n.color}" stroke="${CRT.bg}" stroke-width="1"/>`,
+    label(n.x, n.y - 8, n.title, { fill: n.color, size: 4.4, anchor: 'middle' }),
+    label(n.x, n.y + 12, n.sub, { fill: CRT.muted, size: 3.7, anchor: 'middle', weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'WWII WAR MAP 1: EUROPEAN & NORTH AFRICAN THEATER (1942–1945)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · EISENHOWER, TWO-FRONT ALLIED ADVANCE`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    arrow(68, 64, 120, 88, CRT.green, 1.8),
+    arrow(132, 92, 198, 84, CRT.amber, 1.6),
+    arrow(210, 84, 268, 76, CRT.red, 1.8),
+    arrow(376, 82, 282, 76, CRT.red, 1.8),
+    arrow(114, 154, 224, 146, CRT.cyan, 1.6),
+    arrow(230, 140, 266, 84, CRT.cyan, 1.2, true),
+    markers,
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'OPERATION TORCH, ITALY, D-DAY & SOVIET ADVANCES FROM STALINGRAD CRUSHED NAZI GERMANY BY MAY 8, 1945.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('War map of the European and North African theater from 1942 to 1945 showing Operation Torch, Sicily and Italy, D-Day at Normandy, Battle of the Bulge, Stalingrad, and Berlin', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 55. Unit 10 — Pacific Island-Hopping Theater Map (1942–1945)
+// ---------------------------------------------------------------------------
+function renderPacificTheaterMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · COMBINED AMPHIBIOUS DOCTRINE' : tier === 'standard' ? 'STANDARD · ISLAND-HOPPING' : 'HONORS · PACIFIC THEATER (1942–1945)';
+
+  const stops = [
+    { x: 392, y: 92, title: 'PEARL HARBOR', sub: 'DEC. 7, 1941', color: CRT.red },
+    { x: 304, y: 74, title: 'MIDWAY (1942)', sub: 'TURNING POINT', color: CRT.cyan },
+    { x: 288, y: 156, title: 'GUADALCANAL', sub: '1942–43', color: CRT.amber },
+    { x: 184, y: 132, title: 'LEYTE GULF (1944)', sub: 'PHILIPPINES', color: CRT.green },
+    { x: 152, y: 88, title: 'IWO JIMA (1945)', sub: 'AIRFIELD', color: CRT.amber },
+    { x: 112, y: 108, title: 'OKINAWA (1945)', sub: 'KAMIKAZES', color: CRT.red },
+    { x: 64, y: 76, title: 'HIROSHIMA / NAGASAKI', sub: 'AUG. 1945 · V-J DAY', color: CRT.red }
+  ];
+
+  const stopEls = stops.map((s) => [
+    `<circle cx="${s.x}" cy="${s.y}" r="4.1" fill="${s.color}" stroke="${CRT.bg}" stroke-width="1"/>`,
+    label(s.x, s.y - 8, s.title, { fill: s.color, size: 4.2, anchor: 'middle' }),
+    label(s.x, s.y + 11, s.sub, { fill: CRT.muted, size: 3.6, anchor: 'middle', weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'WWII WAR MAP 2: PACIFIC ISLAND-HOPPING THEATER (1941–1945)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · MACARTHUR & NIMITZ DUAL ADVANCE`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    arrow(386, 90, 310, 76, CRT.cyan, 1.5),
+    arrow(300, 80, 158, 88, CRT.amber, 1.6),
+    arrow(386, 96, 294, 152, CRT.amber, 1.5),
+    arrow(282, 154, 190, 134, CRT.green, 1.6),
+    arrow(178, 128, 118, 110, CRT.red, 1.6),
+    arrow(146, 88, 72, 78, CRT.red, 1.6),
+    stopEls,
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'ISLAND-HOPPING BYPASSED HEAVILY FORTIFIED BASES TO SEIZE AIRFIELDS WITHIN B-29 RANGE OF MAINLAND JAPAN.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('War map of the Pacific Theater from Pearl Harbor and Midway through Guadalcanal, Leyte Gulf, Iwo Jima, and Okinawa to Hiroshima and Nagasaki in August 1945', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 56. Unit 10 — Executive Order 9066 & WRA Incarceration Camps Map
+// ---------------------------------------------------------------------------
+function renderInternmentMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · KOREMATSU & CIVIL LIBERTIES ACT (1988)' : tier === 'standard' ? 'STANDARD · EO 9066 & WRA CAMPS' : 'HONORS · JAPANESE AMERICAN INCARCERATION';
+
+  const camps = [
+    { x: 108, y: 74, name: 'TULE LAKE (CA)' },
+    { x: 104, y: 112, name: 'MANZANAR (CA)' },
+    { x: 162, y: 58, name: 'MINIDOKA (ID)' },
+    { x: 170, y: 94, name: 'TOPAZ (UT)' },
+    { x: 166, y: 136, name: 'POSTON / GILA (AZ)' },
+    { x: 248, y: 66, name: 'HEART MTN (WY)' },
+    { x: 256, y: 104, name: 'AMACHE (CO)' },
+    { x: 342, y: 122, name: 'ROHWER / JEROME (AR)' }
+  ];
+
+  const campEls = camps.map((c) => [
+    `<rect x="${c.x - 4}" y="${c.y - 4}" width="8" height="8" rx="1" fill="${CRT.red}" fill-opacity="0.35" stroke="${CRT.red}" stroke-width="1.1"/>`,
+    label(c.x + 8, c.y + 3, c.name, { fill: CRT.amber, size: 4.1 })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'EXECUTIVE ORDER 9066: EXCLUSION ZONE & WRA CAMPS (1942–1945)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · ~120,000 INCARCERATED (2/3 U.S. CITIZENS)`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // Exclusion zone strip along West Coast
+    `<path d="M28 50 L82 50 L82 162 L44 162 L28 112 Z" fill="${CRT.red}" fill-opacity="0.16" stroke="${CRT.red}" stroke-width="1.3"/>`,
+    label(54, 96, 'WEST', { fill: CRT.red, size: 4.8, anchor: 'middle' }),
+    label(54, 107, 'COAST', { fill: CRT.red, size: 4.8, anchor: 'middle' }),
+    label(54, 118, 'EXCLUSION', { fill: CRT.red, size: 4.2, anchor: 'middle' }),
+    label(54, 128, 'ZONE', { fill: CRT.red, size: 4.2, anchor: 'middle' }),
+    arrow(84, 96, 100, 78, CRT.amber, 1.3),
+    arrow(84, 112, 98, 112, CRT.amber, 1.3),
+    arrow(84, 124, 156, 134, CRT.amber, 1.3),
+    campEls,
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'UPHELD IN KOREMATSU (1944) UNDER "MILITARY NECESSITY"; FORMAL APOLOGY & REPARATIONS ENACTED IN 1988.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Map of the West Coast military exclusion zone under Executive Order 9066 and the 10 War Relocation Authority incarceration camps including Manzanar, Tule Lake, Topaz, Minidoka, Heart Mountain, Amache, Poston, Gila River, Rohwer, and Jerome', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 57. Unit 10 — U.S. Wartime Industrial Output & Unemployment Chart
+// ---------------------------------------------------------------------------
+function renderProductionChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · COST-PLUS PARTNERSHIP & SUNBELT BOOM' : 'HONORS · ARSENAL OF DEMOCRACY OUTPUT';
+
+  const items = [
+    { x: 42, title: 'AIRCRAFT / YR', v40: '12,800 (1940)', v44: '96,300 (1944)', pct: 95, color: CRT.cyan },
+    { x: 146, title: 'TANKS / YR', v40: '~400 (1940)', v44: '29,500 (1943)', pct: 84, color: CRT.green },
+    { x: 250, title: 'LIBERTY SHIPS', v40: '53 (1940)', v44: '1,900+ (1943)', pct: 90, color: CRT.amber },
+    { x: 354, title: 'UNEMPLOYMENT', v40: '14.6% (1940)', v44: '1.2% (1944)', pct: 16, color: CRT.red }
+  ];
+
+  const baseY = 164;
+  const maxH = 104;
+  const bars = items.map((it) => {
+    const h = Math.round((it.pct / 100) * maxH);
+    const y = baseY - h;
+    return [
+      `<rect x="${it.x}" y="${y}" width="66" height="${h}" rx="2" fill="${it.color}" fill-opacity="0.28" stroke="${it.color}" stroke-width="1.4"/>`,
+      label(it.x + 33, y - 14, it.v44, { fill: it.color, size: 4.3, anchor: 'middle' }),
+      label(it.x + 33, y - 5, `vs ${it.v40}`, { fill: CRT.muted, size: 3.7, anchor: 'middle', weight: 'normal' }),
+      label(it.x + 33, baseY + 13, it.title, { fill: CRT.green, size: 4.8, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'U.S. WARTIME INDUSTRIAL OUTPUT & FULL EMPLOYMENT (1940–1944)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · WAR PRODUCTION BOARD & ROSIE THE RIVETER`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    `<line x1="32" y1="${baseY}" x2="438" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    bars,
+    `<rect x="14" y="188" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 203, 'MASSIVE FEDERAL DEFENSE SPENDING ENDED THE GREAT DEPRESSION, DROPPING JOBLESSNESS FROM 14.6% TO 1.2% BY 1944.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Bar chart illustrating U.S. wartime industrial output from 1940 to 1944 across military aircraft, tanks, and Liberty ships alongside the drop in unemployment from 14.6 percent to 1.2 percent', body, '0 0 460 222');
+}
+
+// ---------------------------------------------------------------------------
+// 58. Unit 10 — Dr. Seuss WWII Editorial Cartoons Analysis (1941–1942)
+// ---------------------------------------------------------------------------
+function renderDrSeussCartoon(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · PROPAGANDA & RACIAL CONTRADICTIONS' : 'HONORS · DR. SEUSS PM CARTOONS (1941–1942)';
+
+  const body = [
+    label(14, 18, 'EDITORIAL CARTOONS: DR. SEUSS IN PM MAGAZINE (1941–1942)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · ANTI-ISOLATIONISM VS. WARTIME STEREOTYPES`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    // Left panel: 1941 anti-America First cartoon
+    `<rect x="14" y="42" width="210" height="146" rx="4" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="1.3"/>`,
+    label(119, 58, '1941: ANTI-ISOLATIONISM', { fill: CRT.cyan, size: 5.2, anchor: 'middle' }),
+    label(119, 76, '"ADOLF THE WOLF"', { fill: CRT.amber, size: 5.0, anchor: 'middle' }),
+    label(119, 94, '• Satirized America First', { fill: CRT.green, size: 4.3, anchor: 'middle', weight: 'normal' }),
+    label(119, 108, '  & Charles Lindbergh', { fill: CRT.muted, size: 4.2, anchor: 'middle', weight: 'normal' }),
+    label(119, 126, '• Warned Nazi aggression', { fill: CRT.green, size: 4.3, anchor: 'middle', weight: 'normal' }),
+    label(119, 140, '  threatened U.S. security', { fill: CRT.muted, size: 4.2, anchor: 'middle', weight: 'normal' }),
+    label(119, 162, 'Backed Lend-Lease &', { fill: CRT.cyan, size: 4.3, anchor: 'middle' }),
+    label(119, 174, 'Allied aid against fascism', { fill: CRT.cyan, size: 4.3, anchor: 'middle' }),
+    // Right panel: 1942 anti-Japanese stereotype
+    `<rect x="236" y="42" width="210" height="146" rx="4" fill="${CRT.panel}" stroke="${CRT.red}" stroke-width="1.3"/>`,
+    label(341, 58, '1942: WARTIME STEREOTYPING', { fill: CRT.red, size: 5.2, anchor: 'middle' }),
+    label(341, 76, '"WAITING FOR THE SIGNAL"', { fill: CRT.amber, size: 5.0, anchor: 'middle' }),
+    label(341, 94, '• Depicted Japanese Americans', { fill: CRT.green, size: 4.3, anchor: 'middle', weight: 'normal' }),
+    label(341, 108, '  as fifth-column saboteurs', { fill: CRT.muted, size: 4.2, anchor: 'middle', weight: 'normal' }),
+    label(341, 126, '• Echoed racial caricatures', { fill: CRT.green, size: 4.3, anchor: 'middle', weight: 'normal' }),
+    label(341, 140, '  justifying EO 9066 camps', { fill: CRT.muted, size: 4.2, anchor: 'middle', weight: 'normal' }),
+    label(341, 162, 'Later expressed regret for', { fill: CRT.amber, size: 4.3, anchor: 'middle' }),
+    label(341, 174, 'wartime anti-Japanese bias', { fill: CRT.amber, size: 4.3, anchor: 'middle' }),
+    `<rect x="14" y="196" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 210, 'DR. SEUSS’S CARTOONS REVEAL BOTH SHARP CRITIQUE OF FASCISM AND HOW WARTIME FEAR FUELED RACIAL INJUSTICE.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Two-panel CRT comparison of Dr. Seuss editorial cartoons in PM magazine contrasting his 1941 critique of America First isolationism with his 1942 racialized cartoons supporting Japanese American removal', body, '0 0 460 228');
+}
+
+// ---------------------------------------------------------------------------
+// 59. Unit 10 — Horizontal Timeline (1939 → 1945)
+// ---------------------------------------------------------------------------
+function renderUnit10Timeline() {
+  const events = [
+    { x: 44, date: '1939', title: 'WAR BEGINS', sub: 'NEUTRALITY / ST. LOUIS', color: CRT.amber, up: true },
+    { x: 118, date: '1941', title: 'LEND-LEASE', sub: '& PEARL HARBOR', color: CRT.red, up: false },
+    { x: 194, date: '1942', title: 'EO 9066 / MIDWAY', sub: 'HOME & PACIFIC', color: CRT.cyan, up: true },
+    { x: 270, date: '1944', title: 'D-DAY / KOREMATSU', sub: '& G.I. BILL', color: CRT.green, up: false },
+    { x: 346, date: 'MAY 1945', title: 'YALTA & V-E DAY', sub: 'CAMPS LIBERATED', color: CRT.cyan, up: true },
+    { x: 416, date: 'AUG 1945', title: 'HIROSHIMA / V-J', sub: '& UNITED NATIONS', color: CRT.red, up: false }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.1, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 4.1, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 3.5, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'UNIT 10 TIMELINE · WORLD WAR II AT HOME & ABROAD (1939 → 1945)', { fill: CRT.green, size: 8.0 }),
+    `<line x1="16" y1="104" x2="438" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="448,104 437,99 437,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '1939–1942 SHIFTED THE U.S. FROM ISOLATIONISM TO TWO-OCEAN TOTAL WAR & HOME-FRONT MOBILIZATION.', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    label(24, 204, '1944–1945 ENDED AXIS RULE, REVEALED THE HOLOCAUST & LAUNCHED THE ATOMIC AGE AND UNITED NATIONS.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline of Unit 10 from 1939 WWII outbreak through 1941 Lend-Lease and Pearl Harbor, 1942 EO 9066 and Midway, 1944 D-Day and Korematsu, May 1945 Yalta and V-E Day, to August 1945 Hiroshima, V-J Day, and the United Nations', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 60. Unit 11 — Divided Europe: NATO vs. Warsaw Pact Map (1949–1955)
+// ---------------------------------------------------------------------------
+function renderEuropeColdWarMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · CONTAINMENT VS. BUFFER ZONE' : tier === 'standard' ? 'STANDARD · IRON CURTAIN & BERLIN AIRLIFT' : 'HONORS · DIVIDED EUROPE (1949–1955)';
+
+  const body = [
+    label(14, 18, 'DIVIDED EUROPE: NATO VS. WARSAW PACT & IRON CURTAIN (1949–1955)', { fill: CRT.green, size: 7.8 }),
+    label(14, 30, `${tierLabel} · MARSHALL PLAN & COLLECTIVE DEFENSE`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // NATO West
+    `<rect x="26" y="54" width="178" height="124" rx="4" fill="${CRT.cyan}" fill-opacity="0.14" stroke="${CRT.cyan}" stroke-width="1.3"/>`,
+    label(115, 72, 'NATO ALLIANCE (1949)', { fill: CRT.cyan, size: 5.5, anchor: 'middle' }),
+    label(115, 86, 'UK · FRANCE · W. GERMANY (1955)', { fill: CRT.green, size: 4.3, anchor: 'middle' }),
+    label(115, 98, 'ITALY · BELGIUM · NETHERLANDS', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(115, 118, 'MARSHALL PLAN ($13B)', { fill: CRT.amber, size: 4.4, anchor: 'middle' }),
+    label(115, 130, 'ARTICLE 5 COLLECTIVE DEFENSE', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    // Iron Curtain dividing line
+    `<line x1="218" y1="48" x2="218" y2="184" stroke="${CRT.amber}" stroke-width="2.2" stroke-dasharray="5 3"/>`,
+    label(218, 174, 'IRON CURTAIN', { fill: CRT.amber, size: 4.4, anchor: 'middle' }),
+    // Warsaw Pact East
+    `<rect x="234" y="54" width="200" height="124" rx="4" fill="${CRT.red}" fill-opacity="0.14" stroke="${CRT.red}" stroke-width="1.3"/>`,
+    label(334, 72, 'WARSAW PACT (1955)', { fill: CRT.red, size: 5.5, anchor: 'middle' }),
+    label(334, 86, 'USSR & SATELLITE NATIONS', { fill: CRT.amber, size: 4.3, anchor: 'middle' }),
+    label(334, 98, 'POLAND · E. GERMANY · HUNGARY · CZECH.', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    label(334, 118, 'SOVIET BUFFER ZONE', { fill: CRT.red, size: 4.4, anchor: 'middle' }),
+    label(334, 130, 'SECURITY AGAINST INVASION', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    // Berlin Airlift corridor
+    `<rect x="266" y="142" width="126" height="28" rx="3" fill="${CRT.bg}" stroke="${CRT.green}" stroke-width="1.1"/>`,
+    label(329, 154, 'BERLIN AIRLIFT (1948–49)', { fill: CRT.green, size: 4.3, anchor: 'middle' }),
+    label(329, 164, '277,000+ FLIGHTS TO W. BERLIN', { fill: CRT.muted, size: 3.8, anchor: 'middle', weight: 'normal' }),
+    arrow(194, 156, 264, 156, CRT.green, 1.5),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'EUROPE SPLIT INTO RIVAL MILITARY BLOCS AS TRUMAN’S CONTAINMENT CLASHED WITH SOVIET SPHERES OF INFLUENCE.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Map of Cold War divided Europe showing NATO (1949), the Warsaw Pact (1955), the Iron Curtain, Marshall Plan aid, and the Berlin Airlift corridor (1948-1949)', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 61. Unit 11 — Korean War Map (1950–1953)
+// ---------------------------------------------------------------------------
+function renderKoreanWarMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · LIMITED WAR & MACARTHUR DISMISSAL' : tier === 'standard' ? 'STANDARD · 38TH PARALLEL & DMZ' : 'HONORS · KOREAN WAR PHASES (1950–1953)';
+
+  const phases = [
+    { x: 34, y: 128, title: '1. JUNE 1950', sub: 'N. Korea crosses 38th', sub2: 'UN pinned at Pusan', color: CRT.red },
+    { x: 140, y: 128, title: '2. SEPT. 1950', sub: 'MacArthur Inchon', sub2: 'landing pushes to Yalu', color: CRT.cyan },
+    { x: 246, y: 128, title: '3. NOV. 1950', sub: 'China intervenes;', sub2: 'front pushed south', color: CRT.amber },
+    { x: 352, y: 128, title: '4. JULY 1953', sub: 'Armistice at DMZ', sub2: 'near 38th parallel', color: CRT.green }
+  ];
+
+  const cards = phases.map((p) => [
+    `<rect x="${p.x}" y="${p.y}" width="92" height="52" rx="3" fill="${CRT.bg}" stroke="${p.color}" stroke-width="1.2"/>`,
+    label(p.x + 46, p.y + 14, p.title, { fill: p.color, size: 4.5, anchor: 'middle' }),
+    label(p.x + 46, p.y + 28, p.sub, { fill: CRT.green, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(p.x + 46, p.y + 40, p.sub2, { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'KOREAN WAR: PHASES, INCHON LANDING & 1953 DMZ (1950–1953)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · FIRST HOT WAR OF CONTAINMENT`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // Peninsula schematic strip across top
+    `<rect x="34" y="54" width="110" height="54" rx="3" fill="${CRT.red}" fill-opacity="0.14" stroke="${CRT.red}" stroke-width="1.1"/>`,
+    label(89, 76, 'YALU RIVER (CHINA)', { fill: CRT.red, size: 4.6, anchor: 'middle' }),
+    label(89, 90, 'NORTH KOREA', { fill: CRT.amber, size: 4.4, anchor: 'middle' }),
+    `<rect x="148" y="54" width="164" height="54" rx="3" fill="${CRT.amber}" fill-opacity="0.12" stroke="${CRT.amber}" stroke-width="1.3"/>`,
+    label(230, 74, '38TH PARALLEL / 1953 DMZ', { fill: CRT.amber, size: 5.0, anchor: 'middle' }),
+    label(230, 90, 'SEOUL & INCHON LANDING', { fill: CRT.cyan, size: 4.2, anchor: 'middle' }),
+    `<rect x="316" y="54" width="128" height="54" rx="3" fill="${CRT.cyan}" fill-opacity="0.14" stroke="${CRT.cyan}" stroke-width="1.1"/>`,
+    label(380, 76, 'PUSAN PERIMETER', { fill: CRT.cyan, size: 4.6, anchor: 'middle' }),
+    label(380, 90, 'SOUTH KOREA (UN)', { fill: CRT.green, size: 4.3, anchor: 'middle' }),
+    cards,
+    arrow(128, 154, 138, 154, CRT.cyan, 1.4),
+    arrow(234, 154, 244, 154, CRT.amber, 1.4),
+    arrow(340, 154, 350, 154, CRT.green, 1.4),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'TRUMAN FIRED MACARTHUR TO KEEP KOREA A LIMITED WAR; ~36,500 U.S. & MILLIONS OF KOREAN/CHINESE LIVES WERE LOST.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('War map and four-phase diagram of the Korean War (1950-1953) showing North Korea, the Yalu River, the Inchon landing, Pusan Perimeter, and the 1953 Demilitarized Zone near the 38th parallel', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 62. Unit 11 — Postwar Baby Boom & Homeownership Chart (1945–1964)
+// ---------------------------------------------------------------------------
+function renderBabyBoomChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · G.I. BILL & REDLINING GAP' : tier === 'standard' ? 'STANDARD · BABY BOOM & SUBURBIA' : 'HONORS · BIRTHS & HOMEOWNERSHIP (1945–1964)';
+
+  const periods = [
+    { x: 44, yr: '1940', births: '2.5M', homePct: 44, bPct: 58, color: CRT.amber },
+    { x: 148, yr: '1946', births: '3.4M', homePct: 53, bPct: 78, color: CRT.cyan },
+    { x: 252, yr: '1957 (PEAK)', births: '4.3M', homePct: 60, bPct: 98, color: CRT.green },
+    { x: 356, yr: '1964', births: '4.0M', homePct: 63, bPct: 90, color: CRT.cyan }
+  ];
+
+  const baseY = 166;
+  const maxH = 104;
+  const bars = periods.map((p) => {
+    const hB = Math.round((p.bPct / 100) * maxH);
+    const hH = Math.round((p.homePct / 100) * maxH);
+    return [
+      `<rect x="${p.x}" y="${baseY - hB}" width="26" height="${hB}" rx="2" fill="${p.color}" fill-opacity="0.28" stroke="${p.color}" stroke-width="1.3"/>`,
+      label(p.x + 13, baseY - hB - 5, p.births, { fill: p.color, size: 4.4, anchor: 'middle' }),
+      `<rect x="${p.x + 30}" y="${baseY - hH}" width="26" height="${hH}" rx="2" fill="${CRT.amber}" fill-opacity="0.24" stroke="${CRT.amber}" stroke-width="1.2"/>`,
+      label(p.x + 43, baseY - hH - 5, `${p.homePct}%`, { fill: CRT.amber, size: 4.4, anchor: 'middle' }),
+      label(p.x + 28, baseY + 13, p.yr, { fill: CRT.green, size: 4.7, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'POSTWAR BABY BOOM & U.S. HOMEOWNERSHIP GROWTH (1940–1964)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · LEVITTOWN, HIGHWAYS & FHA MORTGAGES`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    `<rect x="196" y="40" width="8" height="8" rx="1" fill="${CRT.green}" fill-opacity="0.28" stroke="${CRT.green}" stroke-width="1"/>`,
+    label(208, 47, 'ANNUAL U.S. BIRTHS', { fill: CRT.green, size: 4.5 }),
+    `<rect x="310" y="40" width="8" height="8" rx="1" fill="${CRT.amber}" fill-opacity="0.28" stroke="${CRT.amber}" stroke-width="1"/>`,
+    label(322, 47, 'HOMEOWNERSHIP %', { fill: CRT.amber, size: 4.5 }),
+    `<line x1="32" y1="${baseY}" x2="438" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    bars,
+    `<rect x="14" y="190" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 205, 'G.I. BILL LOANS & LEVITTOWN DROVE HOMEOWNERSHIP TO 63%, YET REDLINING & COVENANTS EXCLUDED BLACK VETERANS.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Grouped bar chart tracking annual U.S. births during the Baby Boom (peaking at 4.3 million in 1957) alongside U.S. homeownership rising from 44 percent in 1940 to 63 percent by 1964', body, '0 0 460 224');
+}
+
+// ---------------------------------------------------------------------------
+// 63. Unit 11 — Herblock, "Fire!" McCarthyism Cartoon Analysis (1950)
+// ---------------------------------------------------------------------------
+function renderMccarthyCartoon(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · CIVIL LIBERTIES & LAVENDER SCARE' : 'HONORS · HERBLOCK "FIRE!" (1950)';
+
+  const callouts = [
+    { y: 46, title: '1. FLAMING TORCH', line1: 'McCarthyism & reckless', line2: 'charges fuel public panic', color: CRT.red },
+    { y: 94, title: '2. BUCKET OF WATER', line1: 'GOP & Senate leaders try', line2: 'to steady the Statue of Liberty', color: CRT.cyan },
+    { y: 142, title: '3. STATUE OF LIBERTY', line1: 'Constitutional freedoms', line2: 'threatened by witch hunts', color: CRT.amber }
+  ].map((c) => [
+    `<rect x="266" y="${c.y}" width="200" height="40" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.1"/>`,
+    label(274, c.y + 13, c.title, { fill: c.color, size: 5.1 }),
+    label(274, c.y + 24, c.line1, { fill: CRT.green, size: 4.4, weight: 'normal' }),
+    label(274, c.y + 34, c.line2, { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'POLITICAL CARTOON: HERBLOCK, "FIRE!" — McCARTHYISM (1950)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · WASHINGTON POST (JUNE 17, 1950)`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="242" height="162" rx="4" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1.3"/>`,
+    label(135, 56, '"HYSTERIA" TORCH', { fill: CRT.red, size: 5.4, anchor: 'middle' }),
+    `<rect x="40" y="70" width="190" height="42" rx="3" fill="${CRT.bg}" stroke="${CRT.red}" stroke-width="1.2"/>`,
+    label(135, 88, 'McCARTHYISM: UNPROVEN LISTS', { fill: CRT.amber, size: 4.7, anchor: 'middle' }),
+    label(135, 102, 'BLACKLISTS · LOYALTY OATHS', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    `<rect x="40" y="124" width="190" height="66" rx="3" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(135, 142, '1954: ARMY–McCARTHY HEARINGS', { fill: CRT.cyan, size: 4.7, anchor: 'middle' }),
+    label(135, 156, 'MURROW TV BROADCAST & WELCH:', { fill: CRT.green, size: 4.2, anchor: 'middle' }),
+    label(135, 169, '"HAVE YOU NO SENSE OF DECENCY?"', { fill: CRT.amber, size: 4.1, anchor: 'middle' }),
+    label(135, 182, 'SENATE CENSURES McCARTHY (1954)', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    callouts,
+    arrow(256, 68, 264, 68, CRT.red, 1.3),
+    arrow(256, 114, 264, 114, CRT.cyan, 1.3),
+    arrow(256, 162, 264, 162, CRT.amber, 1.3),
+    `<rect x="14" y="212" width="452" height="20" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 225, 'HERBLOCK COINED "McCARTHYISM" IN 1950 TO WARN THAT ANTICOMMUNIST HYSTERIA ERODED FREE SPEECH & DUE PROCESS.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Retro-OS CRT analysis of Herblocks June 1950 Washington Post cartoon Fire critiquing McCarthyism, loyalty oaths, blacklists, and the 1954 Army-McCarthy Hearings', body, '0 0 480 242');
+}
+
+// ---------------------------------------------------------------------------
+// 64. Unit 11 — 1950s Civil Rights Milestones Matrix
+// ---------------------------------------------------------------------------
+function renderCivilRightsMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · NAACP PRECEDENT & COLD WAR PRESSURE' : 'HONORS · 1950S CIVIL RIGHTS BREAKTHROUGHS';
+
+  const rows = [
+    { yr: '1948', event: 'EXEC. ORDER 9981', desc: 'Truman desegregates U.S. armed forces (1947: Jackie Robinson)', color: CRT.cyan },
+    { yr: '1954', event: 'BROWN V. BOARD', desc: 'Thurgood Marshall wins 9–0 ruling overturning Plessy in schools', color: CRT.green },
+    { yr: '1955', event: 'EMMETT TILL', desc: 'Mamie Till-Mobley’s open-casket funeral shocks the nation', color: CRT.red },
+    { yr: '1955–56', event: 'MONTGOMERY BOYCOTT', desc: 'Rosa Parks & MLK Jr. win bus desegregation; SCLC forms (1957)', color: CRT.amber },
+    { yr: '1957', event: 'LITTLE ROCK NINE', desc: 'Eisenhower sends 101st Airborne to enforce Central High integration', color: CRT.green }
+  ];
+
+  const rowEls = rows.map((r, i) => {
+    const y = 44 + i * 29;
+    return [
+      `<rect x="14" y="${y}" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${r.color}" stroke-width="1.1"/>`,
+      label(24, y + 15, r.yr, { fill: r.color, size: 5.0 }),
+      label(78, y + 15, r.event, { fill: CRT.green, size: 4.8 }),
+      label(198, y + 15, r.desc, { fill: CRT.muted, size: 4.3, weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, '1950S CIVIL RIGHTS MILESTONES MATRIX (1947–1957)', { fill: CRT.green, size: 8.2 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    rowEls,
+    `<rect x="14" y="194" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, 'LEGAL VICTORIES & GRASSROOTS BOYCOTTS MET "MASSIVE RESISTANCE," SETTING UP THE 1960S MOVEMENT.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Five-row milestone matrix of 1950s Civil Rights breakthroughs: Executive Order 9981 (1948), Brown v. Board of Education (1954), Emmett Till (1955), Montgomery Bus Boycott (1955-1956), and Little Rock Nine (1957)', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 65. Unit 11 — Horizontal Timeline (1947 → 1957)
+// ---------------------------------------------------------------------------
+function renderUnit11Timeline() {
+  const events = [
+    { x: 48, date: '1947', title: 'TRUMAN DOCTRINE', sub: 'CONTAINMENT', color: CRT.cyan, up: true },
+    { x: 142, date: '1949', title: 'NATO / CHINA', sub: 'SOVIET A-BOMB', color: CRT.red, up: false },
+    { x: 236, date: '1950', title: 'KOREA / McCARTHY', sub: 'WHEELING SPEECH', color: CRT.amber, up: true },
+    { x: 326, date: '1954', title: 'BROWN V. BOARD', sub: '& SENATE CENSURE', color: CRT.green, up: false },
+    { x: 410, date: '1957', title: 'SPUTNIK / ROCK', sub: 'SPACE & LITTLE ROCK', color: CRT.cyan, up: true }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.4, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 4.3, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 3.7, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'UNIT 11 TIMELINE · EARLY COLD WAR & 1950S AMERICA (1947 → 1957)', { fill: CRT.green, size: 8.0 }),
+    `<line x1="16" y1="104" x2="438" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="448,104 437,99 437,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '1947–1953 LOCKED IN CONTAINMENT, NUCLEAR RIVALRY, KOREAN STALEMATE & SECOND RED SCARE.', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    label(24, 204, '1954–1957 COMBINED SUBURBAN BOOM & SPACE RACE WITH HISTORIC EARLY CIVIL RIGHTS BREAKTHROUGHS.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline of Unit 11 from 1947 Truman Doctrine through 1949 NATO and China, 1950 Korea and McCarthy, and 1954 Brown v. Board and censure to 1957 Sputnik and Little Rock', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 66. Unit 12 — Vietnam War Map (1964–1975)
+// ---------------------------------------------------------------------------
+function renderVietnamWarMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · NATIONALIST INSURGENCY & TET' : tier === 'standard' ? 'STANDARD · 17TH PARALLEL & HO CHI MINH TRAIL' : 'HONORS · VIETNAM WAR THEATER (1964–1975)';
+
+  const body = [
+    label(14, 18, 'VIETNAM WAR MAP: 17TH PARALLEL, HO CHI MINH TRAIL & TET (1964–1975)', { fill: CRT.green, size: 7.7 }),
+    label(14, 30, `${tierLabel} · NORTH VS. SOUTH VIETNAM`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // North & South Vietnam schematic blocks
+    `<rect x="234" y="52" width="144" height="52" rx="3" fill="${CRT.red}" fill-opacity="0.14" stroke="${CRT.red}" stroke-width="1.2"/>`,
+    label(306, 70, 'NORTH VIETNAM (HANOI)', { fill: CRT.red, size: 4.9, anchor: 'middle' }),
+    label(306, 84, 'HO CHI MINH · GULF OF TONKIN', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    `<line x1="220" y1="110" x2="392" y2="110" stroke="${CRT.amber}" stroke-width="1.8" stroke-dasharray="4 3"/>`,
+    label(306, 120, '17TH PARALLEL (DMZ)', { fill: CRT.amber, size: 4.4, anchor: 'middle' }),
+    `<rect x="234" y="128" width="144" height="54" rx="3" fill="${CRT.cyan}" fill-opacity="0.14" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(306, 146, 'SOUTH VIETNAM (SAIGON)', { fill: CRT.cyan, size: 4.9, anchor: 'middle' }),
+    label(306, 160, 'TET TARGETS: HUẾ · KHE SANH · SAIGON', { fill: CRT.green, size: 3.9, anchor: 'middle' }),
+    label(306, 172, 'FALL OF SAIGON (APRIL 1975)', { fill: CRT.red, size: 3.9, anchor: 'middle' }),
+    // Laos & Cambodia + Ho Chi Minh Trail
+    `<rect x="44" y="64" width="150" height="108" rx="3" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="1.1"/>`,
+    label(119, 82, 'LAOS & CAMBODIA', { fill: CRT.amber, size: 4.8, anchor: 'middle' }),
+    label(119, 98, 'HO CHI MINH TRAIL', { fill: CRT.red, size: 4.6, anchor: 'middle' }),
+    label(119, 112, 'Supply route bypassing DMZ', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    label(119, 126, '1970 U.S. Cambodia Incursion', { fill: CRT.cyan, size: 3.9, anchor: 'middle' }),
+    label(119, 140, 'sparked Kent State protests', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    arrow(234, 78, 170, 96, CRT.red, 1.5),
+    arrow(170, 122, 232, 152, CRT.red, 1.5),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'THE 1968 TET OFFENSIVE SHATTERED U.S. OFFICIAL OPTIMISM, WIDENING THE CREDIBILITY GAP AT HOME.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('War map of the Vietnam War (1964-1975) showing North Vietnam, the 17th parallel DMZ, the Ho Chi Minh Trail through Laos and Cambodia, Tet Offensive targets, and Saigon', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 67. Unit 12 — Cuban Missile Crisis Map (Oct. 1962)
+// ---------------------------------------------------------------------------
+function renderCubanMissileMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · QUARANTINE & TURKEY BACKCHANNEL' : tier === 'standard' ? 'STANDARD · 13 DAYS ON THE BRINK' : 'HONORS · CUBAN MISSILE CRISIS (OCT. 1962)';
+
+  const body = [
+    label(14, 18, 'CUBAN MISSILE CRISIS: 90 MILES & NAVAL QUARANTINE (OCT. 1962)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · JFK, EXCOMM & KHRUSHCHEV`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // US cities range ring
+    `<rect x="28" y="54" width="180" height="62" rx="3" fill="${CRT.cyan}" fill-opacity="0.14" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(118, 72, 'UNITED STATES (90 MI. NORTH)', { fill: CRT.cyan, size: 4.8, anchor: 'middle' }),
+    label(118, 86, 'MRBM RANGE (1,100 MI): DC · ATL · DALLAS', { fill: CRT.amber, size: 4.0, anchor: 'middle' }),
+    label(118, 100, 'IRBM RANGE (2,200 MI): MOST OF U.S.', { fill: CRT.red, size: 4.0, anchor: 'middle' }),
+    // Cuba missile sites
+    `<rect x="52" y="132" width="134" height="44" rx="3" fill="${CRT.red}" fill-opacity="0.18" stroke="${CRT.red}" stroke-width="1.3"/>`,
+    label(119, 150, 'CUBA (CASTRO)', { fill: CRT.red, size: 5.0, anchor: 'middle' }),
+    label(119, 164, 'SOVIET MISSILE SITES (U-2 PHOTOS)', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    // Naval quarantine arc & Soviet ships
+    `<path d="M220 56 Q266 116 220 176" fill="none" stroke="${CRT.green}" stroke-width="2" stroke-dasharray="4 3"/>`,
+    label(264, 118, 'U.S. NAVAL QUARANTINE', { fill: CRT.green, size: 4.4 }),
+    arrow(364, 116, 260, 116, CRT.red, 1.6, true),
+    label(366, 104, 'SOVIET SHIPS', { fill: CRT.red, size: 4.6 }),
+    label(366, 116, 'HALTED AT LINE', { fill: CRT.muted, size: 4.0, weight: 'normal' }),
+    // Resolution box
+    `<rect x="258" y="136" width="176" height="42" rx="3" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="1.1"/>`,
+    label(346, 152, 'BACKCHANNEL DEAL:', { fill: CRT.amber, size: 4.5, anchor: 'middle' }),
+    label(346, 164, 'USSR removes Cuba missiles;', { fill: CRT.green, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(346, 174, 'U.S. pledges no invasion + removes Turkey Jupiter missiles', { fill: CRT.muted, size: 3.7, anchor: 'middle', weight: 'normal' }),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'AFTER 13 DAYS ON THE NUCLEAR BRINK, BOTH SIDES CREATED A HOTLINE & SIGNED THE 1963 LIMITED TEST BAN TREATY.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Crisis map of the October 1962 Cuban Missile Crisis showing Soviet missile range over U.S. cities, the U.S. naval quarantine line halting Soviet ships, and the diplomatic settlement', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 68. Unit 12 — 1960s Civil Rights Flashpoints Map
+// ---------------------------------------------------------------------------
+function renderCivilRightsTimelineMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · DE JURE & DE FACTO FLASHPOINTS' : tier === 'standard' ? 'STANDARD · KEY 1960S PROTEST SITES' : 'HONORS · 1960S CIVIL RIGHTS FLASHPOINTS';
+
+  const sites = [
+    { x: 356, y: 88, title: 'GREENSBORO (1960)', sub: 'SNCC SIT-INS', color: CRT.cyan },
+    { x: 344, y: 60, title: 'WASHINGTON (1963)', sub: 'MARCH ON WASH.', color: CRT.green },
+    { x: 250, y: 112, title: 'BIRMINGHAM (1963)', sub: 'MLK JAIL LETTER', color: CRT.amber },
+    { x: 244, y: 146, title: 'SELMA (1965)', sub: 'BLOODY SUNDAY', color: CRT.red },
+    { x: 184, y: 132, title: 'MISSISSIPPI (1964)', sub: 'FREEDOM SUMMER', color: CRT.cyan },
+    { x: 64, y: 120, title: 'WATTS / L.A. (1965)', sub: 'URBAN REBELLION', color: CRT.red }
+  ];
+
+  const els = sites.map((s) => [
+    `<circle cx="${s.x}" cy="${s.y}" r="4.2" fill="${s.color}" stroke="${CRT.bg}" stroke-width="1"/>`,
+    label(s.x, s.y - 8, s.title, { fill: s.color, size: 4.3, anchor: 'middle' }),
+    label(s.x, s.y + 11, s.sub, { fill: CRT.muted, size: 3.7, anchor: 'middle', weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, '1960S CIVIL RIGHTS FLASHPOINTS: SOUTH TO URBAN NORTH/WEST', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · NONVIOLENT DIRECT ACTION & BLACK POWER`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // Freedom Rides route across South
+    `<path d="M344 64 L356 88 L250 112 L244 146 L184 132" fill="none" stroke="${CRT.amber}" stroke-width="1.4" stroke-dasharray="4 3"/>`,
+    label(292, 92, 'FREEDOM RIDES (1961)', { fill: CRT.amber, size: 4.0, anchor: 'middle' }),
+    els,
+    `<rect x="24" y="160" width="412" height="22" rx="3" fill="${CRT.bg}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(34, 174, 'GRASSROOTS PROTESTS WON THE 1964 CIVIL RIGHTS ACT & 1965 VOTING RIGHTS ACT; URBAN INEQUALITY SPARKED BLACK POWER.', { fill: CRT.muted, size: 4.0, weight: 'normal' }),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'SCLC, SNCC, CORE & NAACP COORDINATED MARCHES, VOTER DRIVES & LITIGATION FROM GREENSBORO TO SELMA.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Map of 1960s Civil Rights flashpoints showing Greensboro sit-ins (1960), Freedom Rides (1961), Birmingham and March on Washington (1963), Mississippi Freedom Summer (1964), Selma Bloody Sunday (1965), and Watts (1965)', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 69. Unit 12 — U.S. Troop Levels vs. Public Opposition in Vietnam (1964–1973)
+// ---------------------------------------------------------------------------
+function renderVietnamOpinionChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · CREDIBILITY GAP & TET CROSSOVER' : 'HONORS · TROOPS VS. PUBLIC SUPPORT (1964–1973)';
+
+  const pts = [
+    { x: 48, yr: '1964', troops: '23K', tPct: 6, opp: 24, color: CRT.cyan },
+    { x: 126, yr: '1966', troops: '385K', tPct: 72, opp: 35, color: CRT.amber },
+    { x: 204, yr: '1968 (TET)', troops: '536K', tPct: 98, opp: 54, color: CRT.red },
+    { x: 282, yr: '1970', troops: '335K', tPct: 62, opp: 58, color: CRT.amber },
+    { x: 360, yr: '1973', troops: '24K', tPct: 6, opp: 62, color: CRT.green }
+  ];
+
+  const baseY = 166;
+  const maxH = 104;
+  const bars = pts.map((p) => {
+    const hT = Math.max(5, Math.round((p.tPct / 100) * maxH));
+    const hO = Math.round((p.opp / 100) * maxH);
+    return [
+      `<rect x="${p.x}" y="${baseY - hT}" width="24" height="${hT}" rx="2" fill="${p.color}" fill-opacity="0.28" stroke="${p.color}" stroke-width="1.3"/>`,
+      label(p.x + 12, baseY - hT - 5, p.troops, { fill: p.color, size: 4.3, anchor: 'middle' }),
+      `<rect x="${p.x + 28}" y="${baseY - hO}" width="24" height="${hO}" rx="2" fill="${CRT.red}" fill-opacity="0.24" stroke="${CRT.red}" stroke-width="1.2"/>`,
+      label(p.x + 40, baseY - hO - 5, `${p.opp}%`, { fill: CRT.red, size: 4.3, anchor: 'middle' }),
+      label(p.x + 26, baseY + 13, p.yr, { fill: CRT.green, size: 4.6, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'U.S. TROOPS IN VIETNAM VS. PUBLIC "MISTAKE" POLLING (1964–1973)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · VIETNAMIZATION & ANTIWAR MOVEMENT`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    `<rect x="176" y="40" width="8" height="8" rx="1" fill="${CRT.cyan}" fill-opacity="0.30" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(188, 47, 'U.S. TROOPS (PEAK 536K)', { fill: CRT.cyan, size: 4.4 }),
+    `<rect x="294" y="40" width="8" height="8" rx="1" fill="${CRT.red}" fill-opacity="0.28" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(306, 47, '% CALLING WAR A "MISTAKE"', { fill: CRT.red, size: 4.4 }),
+    `<line x1="32" y1="${baseY}" x2="438" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    bars,
+    `<rect x="14" y="190" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 205, 'AFTER THE 1968 TET OFFENSIVE, A MAJORITY OF AMERICANS VIEWED THE WAR AS A MISTAKE—DRIVING VIETNAMIZATION.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Grouped bar chart comparing U.S. troop deployments in Vietnam (peaking at 536,000 in 1968) with rising public opposition calling the war a mistake from 1964 to 1973', body, '0 0 460 224');
+}
+
+// ---------------------------------------------------------------------------
+// 70. Unit 12 — LBJ's Great Society Matrix
+// ---------------------------------------------------------------------------
+function renderGreatSocietyMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · GREAT SOCIETY VS. GUNS & BUTTER' : 'HONORS · LBJ’S GREAT SOCIETY PROGRAMS';
+
+  const rows = [
+    { area: 'WAR ON POVERTY', prog: 'Economic Opportunity Act (1964) · Job Corps · VISTA', color: CRT.amber },
+    { area: 'HEALTHCARE', prog: 'Medicare (seniors 65+) & Medicaid (low-income families, 1965)', color: CRT.cyan },
+    { area: 'EDUCATION', prog: 'Elementary & Secondary Education Act (1965) & Head Start', color: CRT.green },
+    { area: 'CIVIL RIGHTS', prog: 'Civil Rights Act (1964), Voting Rights Act (1965), Fair Housing (1968)', color: CRT.green },
+    { area: 'IMMIGRATION', prog: 'Immigration Act of 1965 (ended 1924 national-origin quotas)', color: CRT.cyan }
+  ];
+
+  const rowEls = rows.map((r, i) => {
+    const y = 44 + i * 29;
+    return [
+      `<rect x="14" y="${y}" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${r.color}" stroke-width="1.1"/>`,
+      label(24, y + 15, r.area, { fill: r.color, size: 4.8 }),
+      label(138, y + 15, r.prog, { fill: CRT.green, size: 4.4, weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'LBJ’S GREAT SOCIETY: EXPANDING THE LIBERAL STATE (1964–1968)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    rowEls,
+    `<rect x="14" y="194" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, 'GREAT SOCIETY CUT POVERTY SHARPLY BEFORE VIETNAM "GUNS VS. BUTTER" SPENDING SQUEEZED DOMESTIC FUNDING.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Five-row matrix summarizing LBJs Great Society legislation across War on Poverty, Medicare and Medicaid, Education and Head Start, Civil Rights, and the Immigration Act of 1965', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 71. Unit 12 — Horizontal Timeline (1961 → 1973)
+// ---------------------------------------------------------------------------
+function renderUnit12Timeline() {
+  const events = [
+    { x: 44, date: '1961', title: 'BAY OF PIGS', sub: '& BERLIN WALL', color: CRT.amber, up: true },
+    { x: 118, date: '1962', title: 'MISSILE CRISIS', sub: '13 DAYS BRINK', color: CRT.red, up: false },
+    { x: 194, date: '1963', title: 'MARCH ON WASH.', sub: '& JFK ASSASSIN.', color: CRT.cyan, up: true },
+    { x: 270, date: '1964–65', title: 'CRA / VRA / TONKIN', sub: 'GREAT SOCIETY', color: CRT.green, up: false },
+    { x: 346, date: '1968', title: 'TET / MLK / RFK', sub: 'CHICAGO DNC', color: CRT.red, up: true },
+    { x: 416, date: '1973', title: 'PARIS ACCORDS', sub: '& WAR POWERS ACT', color: CRT.cyan, up: false }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.0, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 4.1, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 3.5, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'UNIT 12 TIMELINE · THE 1960S, CIVIL RIGHTS & VIETNAM (1961 → 1973)', { fill: CRT.green, size: 8.0 }),
+    `<line x1="16" y1="104" x2="438" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="448,104 437,99 437,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '1961–1965 BROUGHT CUBAN BRINKMANSHIP, GREAT SOCIETY REFORMS & LANDMARK CIVIL RIGHTS LAWS.', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    label(24, 204, '1968–1973 SAW VIETNAM ESCALATION, EXPANDING RIGHTS MOVEMENTS & EROSION OF TRUST IN GOVERNMENT.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline of Unit 12 from 1961 Bay of Pigs and Berlin Wall through 1962 Cuban Missile Crisis, 1963 March on Washington and JFK assassination, 1964-1965 CRA/VRA/Tonkin, and 1968 Tet/MLK/RFK to 1973 Paris Accords and War Powers Act', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 72. Unit 13 — The Reagan Coalition Hub Diagram (1980)
+// ---------------------------------------------------------------------------
+function renderReaganCoalitionDiagram(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · SUN BELT REALIGNMENT & NEOCONSERVATIVES' : tier === 'standard' ? 'STANDARD · CONSERVATIVE RESURGENCE' : 'HONORS · THE 1980 REAGAN COALITION';
+
+  const pillars = [
+    { x: 18, y: 46, title: 'FISCAL CONSERVATIVES', sub: 'Tax cuts, deregulation,', sub2: 'supply-side economics', color: CRT.cyan },
+    { x: 266, y: 46, title: 'RELIGIOUS RIGHT', sub: 'Moral Majority (Falwell),', sub2: 'traditional family values', color: CRT.amber },
+    { x: 18, y: 136, title: 'COLD WAR HAWKS', sub: 'Military buildup, SDI,', sub2: 'rollback & neoconservatives', color: CRT.red },
+    { x: 266, y: 136, title: 'REAGAN DEMOCRATS', sub: 'Working-class & Sun Belt', sub2: 'voters leaving liberalism', color: CRT.green }
+  ];
+
+  const boxes = pillars.map((p) => [
+    `<rect x="${p.x}" y="${p.y}" width="176" height="48" rx="4" fill="${CRT.panel}" stroke="${p.color}" stroke-width="1.3"/>`,
+    label(p.x + 88, p.y + 14, p.title, { fill: p.color, size: 5.0, anchor: 'middle' }),
+    label(p.x + 88, p.y + 27, p.sub, { fill: CRT.green, size: 4.2, anchor: 'middle', weight: 'normal' }),
+    label(p.x + 88, p.y + 39, p.sub2, { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'THE REAGAN COALITION: UNITING CONSERVATIVE AMERICA (1980)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    boxes,
+    // Center hub
+    `<rect x="166" y="96" width="128" height="38" rx="5" fill="${CRT.bg}" stroke="${CRT.green}" stroke-width="1.6"/>`,
+    label(230, 113, 'REAGAN COALITION', { fill: CRT.green, size: 5.3, anchor: 'middle' }),
+    label(230, 125, '1980 & 1984 LANDSLIDES', { fill: CRT.amber, size: 4.0, anchor: 'middle' }),
+    arrow(194, 72, 206, 94, CRT.cyan, 1.4),
+    arrow(266, 72, 254, 94, CRT.amber, 1.4),
+    arrow(194, 156, 206, 136, CRT.red, 1.4),
+    arrow(266, 156, 254, 136, CRT.green, 1.4),
+    `<rect x="14" y="194" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, 'STAGFLATION, WATERGATE & IRAN HOSTAGE CRISIS HELPED FUSE FOUR CONSERVATIVE STREAMS INTO A GOVERNING MAJORITY.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Hub diagram showing the four pillars of the 1980 Reagan Coalition: Fiscal Conservatives, Religious Right (Moral Majority), Cold War Hawks, and Reagan Democrats', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 73. Unit 13 — U.S. National Debt & Top Tax Rate Chart (1976–1992)
+// ---------------------------------------------------------------------------
+function renderDebtDeficitChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · SUPPLY-SIDE DEFICIT EXPLOSION' : tier === 'standard' ? 'STANDARD · TAX CUTS & NATIONAL DEBT' : 'HONORS · TOP TAX RATE VS. NATIONAL DEBT (1976–1992)';
+
+  const pts = [
+    { x: 48, yr: '1976', tax: '70%', debt: '$0.6T', tPct: 70, dPct: 16, color: CRT.cyan },
+    { x: 136, yr: '1980', tax: '70%', debt: '$0.9T', tPct: 70, dPct: 24, color: CRT.amber },
+    { x: 224, yr: '1984', tax: '50%', debt: '$1.6T', tPct: 50, dPct: 42, color: CRT.amber },
+    { x: 312, yr: '1988', tax: '28%', debt: '$2.6T', tPct: 28, dPct: 68, color: CRT.red },
+    { x: 400, yr: '1992', tax: '31%', debt: '$4.0T', tPct: 31, dPct: 98, color: CRT.red }
+  ];
+
+  const baseY = 166;
+  const maxH = 104;
+  const bars = pts.map((p) => {
+    const hT = Math.round((p.tPct / 100) * maxH);
+    const hD = Math.round((p.dPct / 100) * maxH);
+    return [
+      `<rect x="${p.x - 24}" y="${baseY - hT}" width="22" height="${hT}" rx="2" fill="${CRT.cyan}" fill-opacity="0.24" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+      label(p.x - 13, baseY - hT - 5, p.tax, { fill: CRT.cyan, size: 4.3, anchor: 'middle' }),
+      `<rect x="${p.x + 2}" y="${baseY - hD}" width="22" height="${hD}" rx="2" fill="${p.color}" fill-opacity="0.30" stroke="${p.color}" stroke-width="1.3"/>`,
+      label(p.x + 13, baseY - hD - 5, p.debt, { fill: p.color, size: 4.3, anchor: 'middle' }),
+      label(p.x, baseY + 13, p.yr, { fill: CRT.green, size: 4.9, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'REAGANOMICS: TOP INCOME TAX RATE VS. NATIONAL DEBT (1976–1992)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · ERTA (1981), TAX REFORM (1986) & DEFENSE BUILDUP`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    `<rect x="176" y="40" width="8" height="8" rx="1" fill="${CRT.cyan}" fill-opacity="0.28" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(188, 47, 'TOP MARGINAL TAX RATE %', { fill: CRT.cyan, size: 4.4 }),
+    `<rect x="304" y="40" width="8" height="8" rx="1" fill="${CRT.red}" fill-opacity="0.30" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(316, 47, 'FEDERAL DEBT ($ TRILLIONS)', { fill: CRT.red, size: 4.4 }),
+    `<line x1="24" y1="${baseY}" x2="438" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    bars,
+    `<rect x="14" y="190" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 205, 'TAX CUTS + DEFENSE SPENDING + UNTOUCHED SOCIAL SECURITY/MEDICARE NEARLY TRIPLED THE NATIONAL DEBT UNDER REAGAN.', { fill: CRT.muted, size: 4.0, weight: 'normal' })
+  ].join('');
+
+  return frame('Grouped bar chart comparing top U.S. marginal income tax rates dropping from 70 percent to 28 percent against the federal national debt rising from 0.9 trillion to 2.6 trillion under Reagan and 4.0 trillion by 1992', body, '0 0 460 224');
+}
+
+// ---------------------------------------------------------------------------
+// 74. Unit 13 — End of the Cold War in Europe Map (1989–1991)
+// ---------------------------------------------------------------------------
+function renderColdWarEndMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · HISTORIOGRAPHY OF SOVIET COLLAPSE' : tier === 'standard' ? 'STANDARD · FALL OF BERLIN WALL & USSR' : 'HONORS · END OF THE COLD WAR (1989–1991)';
+
+  const body = [
+    label(14, 18, 'END OF THE COLD WAR IN EUROPE (1989–1991)', { fill: CRT.green, size: 8.3 }),
+    label(14, 30, `${tierLabel} · GLASNOST, PERESTROIKA & 15 REPUBLICS`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // Germany reunified
+    `<rect x="28" y="54" width="114" height="70" rx="4" fill="${CRT.cyan}" fill-opacity="0.16" stroke="${CRT.cyan}" stroke-width="1.3"/>`,
+    label(85, 74, 'GERMANY REUNIFIED', { fill: CRT.cyan, size: 4.8, anchor: 'middle' }),
+    label(85, 88, 'BERLIN WALL FALLS', { fill: CRT.amber, size: 4.3, anchor: 'middle' }),
+    label(85, 100, '(NOV. 9, 1989)', { fill: CRT.green, size: 4.1, anchor: 'middle' }),
+    label(85, 114, 'REAGAN: "TEAR DOWN!"', { fill: CRT.muted, size: 3.8, anchor: 'middle', weight: 'normal' }),
+    // Eastern Europe revolutions
+    `<rect x="154" y="54" width="128" height="70" rx="4" fill="${CRT.green}" fill-opacity="0.14" stroke="${CRT.green}" stroke-width="1.3"/>`,
+    label(218, 72, '1989 REVOLUTIONS', { fill: CRT.green, size: 4.8, anchor: 'middle' }),
+    label(218, 86, 'POLAND (SOLIDARITY)', { fill: CRT.cyan, size: 4.0, anchor: 'middle' }),
+    label(218, 98, 'HUNGARY · CZECH. · ROM.', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    label(218, 112, 'WARSAW PACT DISSOLVES', { fill: CRT.amber, size: 3.9, anchor: 'middle' }),
+    // USSR dissolves into 15 republics
+    `<rect x="294" y="54" width="138" height="70" rx="4" fill="${CRT.red}" fill-opacity="0.16" stroke="${CRT.red}" stroke-width="1.3"/>`,
+    label(363, 72, 'USSR DISSOLVES (1991)', { fill: CRT.red, size: 4.8, anchor: 'middle' }),
+    label(363, 86, '15 INDEPENDENT REPUBLICS', { fill: CRT.amber, size: 4.1, anchor: 'middle' }),
+    label(363, 98, 'RUSSIA · UKRAINE · BALTICS', { fill: CRT.muted, size: 3.8, anchor: 'middle', weight: 'normal' }),
+    label(363, 112, 'GORBACHEV RESIGNS DEC. 1991', { fill: CRT.green, size: 3.8, anchor: 'middle' }),
+    // Bottom comparison strip
+    `<rect x="28" y="136" width="404" height="44" rx="3" fill="${CRT.bg}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(230, 152, 'WHY DID THE COLD WAR END? HISTORIANS WEIGH THREE FACTORS:', { fill: CRT.amber, size: 4.3, anchor: 'middle' }),
+    label(230, 166, '1) REAGAN ARMS & DIPLOMATIC PRESSURE  |  2) GORBACHEV’S GLASNOST/PERESTROIKA  |  3) INTERNAL SOVIET COLLAPSE', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'THE 1987 INF TREATY & PEACEFUL 1989 REVOLUTIONS ENDED 45 YEARS OF BIPOLAR SUPERPOWER STANDOFF.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Map of the end of the Cold War in Europe (1989-1991) showing the fall of the Berlin Wall, German reunification, 1989 Eastern European revolutions, and dissolution of the USSR into 15 republics', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 75. Unit 13 — Iran–Contra Affair Flow Diagram (1985–1987)
+// ---------------------------------------------------------------------------
+function renderIranContraFlow(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · BOLAND AMENDMENT & OVERSIGHT' : 'HONORS · THE IRAN–CONTRA AFFAIR (1985–1987)';
+
+  const nodes = [
+    { x: 18, y: 54, w: 128, title: '1. SECRET ARMS TO IRAN', sub: 'NSC aides sell missiles to', sub2: 'Iran to free U.S. hostages', color: CRT.amber },
+    { x: 166, y: 54, w: 128, title: '2. DIVERTED PROFITS', sub: 'Oliver North & staff channel', sub2: 'millions off-the-books', color: CRT.red },
+    { x: 314, y: 54, w: 128, title: '3. NICARAGUAN CONTRAS', sub: 'Funded anti-Sandinista rebels', sub2: 'violating Boland Amendment', color: CRT.cyan }
+  ];
+
+  const boxes = nodes.map((n) => [
+    `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="56" rx="4" fill="${CRT.panel}" stroke="${n.color}" stroke-width="1.3"/>`,
+    label(n.x + n.w / 2, n.y + 16, n.title, { fill: n.color, size: 4.8, anchor: 'middle' }),
+    label(n.x + n.w / 2, n.y + 30, n.sub, { fill: CRT.green, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(n.x + n.w / 2, n.y + 42, n.sub2, { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'THE IRAN–CONTRA AFFAIR: COVERT DIVERSION FLOW (1985–1987)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · EXECUTIVE OVERREACH VS. CONGRESS`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    boxes,
+    arrow(148, 82, 164, 82, CRT.red, 1.8),
+    arrow(296, 82, 312, 82, CRT.cyan, 1.8),
+    `<rect x="18" y="126" width="424" height="54" rx="4" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="1.1"/>`,
+    label(230, 143, 'CONSTITUTIONAL & POLITICAL FALLOUT (1987)', { fill: CRT.amber, size: 4.9, anchor: 'middle' }),
+    label(230, 157, '• Violated U.S. policy against arms-for-hostages & Congress’s Boland Amendment ban on Contra aid', { fill: CRT.green, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(230, 170, '• Televised hearings convicted Oliver North & John Poindexter (later overturned on immunity/pardoned)', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    `<rect x="14" y="192" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 206, 'LIKE WATERGATE, IRAN–CONTRA REVIVED CONSTITUTIONAL DEBATE OVER CONGRESSIONAL OVERSIGHT OF THE PRESIDENCY.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Flow diagram of the 1985-1987 Iran-Contra affair tracing secret missile sales to Iran, diverted funds managed by Oliver North, and illegal aid to the Nicaraguan Contras violating the Boland Amendment', body, '0 0 460 224');
+}
+
+// ---------------------------------------------------------------------------
+// 76. Unit 13 — Reagan's 1980 & 1984 Electoral Landslides Map
+// ---------------------------------------------------------------------------
+function render19801984ElectionMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · SUN BELT & WORKING-CLASS REALIGNMENT' : 'HONORS · 1980 & 1984 ELECTORAL LANDSLIDES';
+
+  const body = [
+    label(14, 18, 'REAGAN’S ELECTORAL LANDSLIDES: 1980 (489 EV) & 1984 (525 EV)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · "MORNING IN AMERICA"`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    // Left: 1980
+    `<rect x="14" y="44" width="210" height="142" rx="4" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="1.2"/>`,
+    label(119, 62, '1980: REAGAN VS. CARTER', { fill: CRT.amber, size: 5.3, anchor: 'middle' }),
+    label(119, 82, 'REAGAN (R): 489 EV (44 STATES)', { fill: CRT.red, size: 4.7, anchor: 'middle' }),
+    label(119, 96, 'CARTER (D): 49 EV (6 STATES + DC)', { fill: CRT.cyan, size: 4.4, anchor: 'middle' }),
+    label(119, 118, '• Won South, West & suburbs', { fill: CRT.green, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(119, 132, '• Stagflation + Iran Hostage Crisis', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(119, 146, '• GOP won Senate majority', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(119, 168, '"ARE YOU BETTER OFF?"', { fill: CRT.amber, size: 4.3, anchor: 'middle' }),
+    // Right: 1984
+    `<rect x="236" y="44" width="210" height="142" rx="4" fill="${CRT.panel}" stroke="${CRT.red}" stroke-width="1.3"/>`,
+    label(341, 62, '1984: REAGAN VS. MONDALE', { fill: CRT.red, size: 5.3, anchor: 'middle' }),
+    label(341, 82, 'REAGAN (R): 525 EV (49 STATES)', { fill: CRT.red, size: 4.7, anchor: 'middle' }),
+    label(341, 96, 'MONDALE (D): 13 EV (MN + DC)', { fill: CRT.cyan, size: 4.4, anchor: 'middle' }),
+    label(341, 118, '• Geraldine Ferraro: 1st woman', { fill: CRT.green, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(341, 132, '  major-party VP nominee', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(341, 146, '• Economic rebound & optimism', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(341, 168, '"MORNING IN AMERICA"', { fill: CRT.amber, size: 4.3, anchor: 'middle' }),
+    `<rect x="14" y="196" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 210, 'REAGAN’S 49-STATE SWEEP IN 1984 CONSOLIDATED A DURABLE CONSERVATIVE REALIGNMENT IN THE SOUTH & WEST.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Two-panel electoral comparison of Ronald Reagans 1980 victory over Jimmy Carter (489 electoral votes) and his 1984 49-state landslide over Walter Mondale and Geraldine Ferraro (525 electoral votes)', body, '0 0 460 228');
+}
+
+// ---------------------------------------------------------------------------
+// 77. Unit 13 — Horizontal Timeline (1972 → 1991)
+// ---------------------------------------------------------------------------
+function renderUnit13Timeline() {
+  const events = [
+    { x: 44, date: '1972–74', title: 'CHINA & WATERGATE', sub: 'NIXON RESIGNS', color: CRT.amber, up: true },
+    { x: 118, date: '1979', title: 'IRAN HOSTAGE', sub: '& STAGFLATION', color: CRT.red, up: false },
+    { x: 194, date: '1981', title: 'ERTA / PATCO', sub: 'REAGANOMICS', color: CRT.cyan, up: true },
+    { x: 270, date: '1987', title: 'INF TREATY', sub: '"TEAR DOWN WALL"', color: CRT.green, up: false },
+    { x: 346, date: '1989', title: 'BERLIN WALL', sub: 'FALLS NOV. 9', color: CRT.cyan, up: true },
+    { x: 416, date: '1991', title: 'USSR ENDS', sub: '& GULF WAR', color: CRT.green, up: false }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.0, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 4.1, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 3.5, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'UNIT 13 TIMELINE · THE 1970S & CONSERVATIVE RESURGENCE (1972 → 1991)', { fill: CRT.green, size: 7.9 }),
+    `<line x1="16" y1="104" x2="438" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="448,104 437,99 437,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '1972–1980 WATERGATE, STAGFLATION & IRAN CRISIS FUELED THE NEW RIGHT & REAGAN’S 1980 VICTORY.', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    label(24, 204, '1981–1991 RESHAPED TAX/REGULATORY POLICY AND ENDED THE COLD WAR WITH THE 1991 SOVIET COLLAPSE.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline of Unit 13 from 1972 China visit and Watergate through 1979 Iran Hostage Crisis, 1981 ERTA and PATCO strike, 1987 INF Treaty, and 1989 fall of the Berlin Wall to 1991 dissolution of the USSR and Gulf War', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 78. Unit 14 — Post-9/11 Middle East & Central Asia War Map (2001–2008)
+// ---------------------------------------------------------------------------
+function renderMiddleEastWarMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · ASYMMETRIC WARFARE & WMD DEBATE' : tier === 'standard' ? 'STANDARD · AFGHANISTAN & IRAQ WARS' : 'HONORS · POST-9/11 WAR ON TERROR (2001–2008)';
+
+  const body = [
+    label(14, 18, 'POST-9/11 MIDDLE EAST & CENTRAL ASIA WAR MAP (2001–2008)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · ENDURING FREEDOM & IRAQI FREEDOM`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // Iraq
+    `<rect x="28" y="56" width="122" height="90" rx="4" fill="${CRT.red}" fill-opacity="0.16" stroke="${CRT.red}" stroke-width="1.3"/>`,
+    label(89, 76, 'IRAQ (2003)', { fill: CRT.red, size: 5.2, anchor: 'middle' }),
+    label(89, 90, 'OP. IRAQI FREEDOM', { fill: CRT.amber, size: 4.1, anchor: 'middle' }),
+    label(89, 104, 'Saddam Hussein ousted', { fill: CRT.green, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    label(89, 116, 'No WMDs found;', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    label(89, 128, 'prolonged insurgency', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    // Kuwait staging
+    `<rect x="76" y="154" width="74" height="26" rx="3" fill="${CRT.cyan}" fill-opacity="0.14" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(113, 170, 'KUWAIT STAGING', { fill: CRT.cyan, size: 4.0, anchor: 'middle' }),
+    arrow(113, 152, 104, 148, CRT.cyan, 1.5),
+    // Iran in middle
+    `<rect x="164" y="64" width="104" height="82" rx="4" fill="${CRT.bg}" stroke="${CRT.muted}" stroke-width="1.1"/>`,
+    label(216, 100, 'IRAN', { fill: CRT.muted, size: 5.4, anchor: 'middle' }),
+    label(216, 116, '(BETWEEN BOTH WARS)', { fill: CRT.muted, size: 3.8, anchor: 'middle', weight: 'normal' }),
+    // Afghanistan & Pakistan
+    `<rect x="282" y="54" width="148" height="78" rx="4" fill="${CRT.amber}" fill-opacity="0.16" stroke="${CRT.amber}" stroke-width="1.3"/>`,
+    label(356, 72, 'AFGHANISTAN (2001)', { fill: CRT.amber, size: 5.0, anchor: 'middle' }),
+    label(356, 86, 'OP. ENDURING FREEDOM', { fill: CRT.cyan, size: 4.1, anchor: 'middle' }),
+    label(356, 100, 'Taliban & al-Qaeda targeted;', { fill: CRT.green, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    label(356, 114, 'NATO Art. 5 & N. Alliance', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    `<rect x="282" y="140" width="148" height="40" rx="3" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="1"/>`,
+    label(356, 156, 'PAKISTAN BORDER REGION', { fill: CRT.amber, size: 4.2, anchor: 'middle' }),
+    label(356, 170, 'Supply routes & militant sanctuaries', { fill: CRT.muted, size: 3.8, anchor: 'middle', weight: 'normal' }),
+    arrow(356, 138, 356, 133, CRT.amber, 1.3),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'POST-9/11 OPERATIONS SHIFTED FROM BROAD ALLIED ACTION IN AFGHANISTAN TO UNILATERAL-LED INVASION OF IRAQ.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('War map of the post-9/11 Middle East and Central Asia showing Afghanistan (Operation Enduring Freedom, 2001), Pakistan border, Iran, Kuwait, and Iraq (Operation Iraqi Freedom, 2003)', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 79. Unit 14 — 1990s Dot-Com Boom vs. 2008 Housing Crash Chart
+// ---------------------------------------------------------------------------
+function renderTechBoomChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · DEREGULATION & SUBPRIME FREEZE' : tier === 'standard' ? 'STANDARD · 1990S SURPLUS VS. 2008 CRASH' : 'HONORS · DOT-COM BOOM VS. 2008 CRASH';
+
+  const pts = [
+    { x: 48, yr: '1992', sp: '435', budget: '-$290B', sPct: 30, uPct: 75, color: CRT.amber },
+    { x: 136, yr: '2000 (DOT-COM)', sp: '1,469', budget: '+$236B SURPLUS', sPct: 95, uPct: 40, color: CRT.green },
+    { x: 224, yr: '2002', sp: '880', budget: '-$158B', sPct: 58, uPct: 58, color: CRT.cyan },
+    { x: 312, yr: '2007 (PEAK)', sp: '1,565', budget: '-$161B', sPct: 98, uPct: 46, color: CRT.amber },
+    { x: 400, yr: '2008–09 CRASH', sp: '676 LOW', budget: '-$1.4T DEF.', sPct: 44, uPct: 96, color: CRT.red }
+  ];
+
+  const baseY = 166;
+  const maxH = 104;
+  const bars = pts.map((p) => {
+    const hS = Math.round((p.sPct / 100) * maxH);
+    const hU = Math.round((p.uPct / 100) * maxH);
+    return [
+      `<rect x="${p.x - 24}" y="${baseY - hS}" width="22" height="${hS}" rx="2" fill="${p.color}" fill-opacity="0.28" stroke="${p.color}" stroke-width="1.3"/>`,
+      label(p.x - 13, baseY - hS - 5, p.sp, { fill: p.color, size: 4.1, anchor: 'middle' }),
+      `<rect x="${p.x + 2}" y="${baseY - hU}" width="22" height="${hU}" rx="2" fill="${CRT.red}" fill-opacity="0.22" stroke="${CRT.red}" stroke-width="1.1"/>`,
+      label(p.x + 13, baseY - hU - 5, p.budget, { fill: CRT.muted, size: 3.6, anchor: 'middle', weight: 'normal' }),
+      label(p.x, baseY + 13, p.yr, { fill: CRT.green, size: 4.4, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, '1990S DOT-COM BOOM VS. 2008 FINANCIAL CRASH (1992–2009)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · S&P 500 & FEDERAL BUDGET SHIFT`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    `<rect x="176" y="40" width="8" height="8" rx="1" fill="${CRT.green}" fill-opacity="0.28" stroke="${CRT.green}" stroke-width="1"/>`,
+    label(188, 47, 'S&P 500 LEVEL', { fill: CRT.green, size: 4.4 }),
+    `<rect x="276" y="40" width="8" height="8" rx="1" fill="${CRT.red}" fill-opacity="0.24" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(288, 47, 'JOBLESS / BUDGET STRAIN', { fill: CRT.red, size: 4.4 }),
+    `<line x1="24" y1="${baseY}" x2="438" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    bars,
+    `<rect x="14" y="190" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 205, '1990S TECH GROWTH & SURPLUS GAVE WAY TO SUBPRIME MORTGAGE COLLAPSE, LEHMAN FAILURE & 2008 TARP BAILOUT.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Grouped bar chart comparing S&P 500 booms and busts with federal budget shifts from 1992 through the 2000 dot-com surplus and the 2008-2009 Great Recession crash', body, '0 0 460 224');
+}
+
+// ---------------------------------------------------------------------------
+// 80. Unit 14 — Post-9/11 Security vs. Civil Liberties Matrix
+// ---------------------------------------------------------------------------
+function renderSecurityLibertiesMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · FOURTH AMENDMENT & ABU GHRAIB' : tier === 'standard' ? 'STANDARD · PATRIOT ACT & DHS' : 'HONORS · SECURITY VS. CIVIL LIBERTIES';
+
+  const cols = [
+    {
+      title: 'NATIONAL SECURITY EXPANSION',
+      color: CRT.amber,
+      x: 14,
+      rows: [
+        '• USA PATRIOT Act (2001): Expanded',
+        '  wiretaps, roving surveillance & records',
+        '• DHS (2002) & TSA: Unified border,',
+        '  airport & intelligence screening',
+        '• AUMF (2001) & Guantanamo Bay:',
+        '  Indefinite detention of detainees'
+      ]
+    },
+    {
+      title: 'CIVIL LIBERTIES & CRITICISMS',
+      color: CRT.cyan,
+      x: 236,
+      rows: [
+        '• Fourth Amendment: ACLU & critics',
+        '  challenged warrantless data collection',
+        '• Profiling & Islamophobia: Arab,',
+        '  Muslim & Sikh Americans targeted',
+        '• Interrogation & Abu Ghraib (2004):',
+        '  Torture debates & Supreme Court checks'
+      ]
+    }
+  ];
+
+  const blocks = cols.map((c) => [
+    `<rect x="${c.x}" y="42" width="210" height="142" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.3"/>`,
+    `<rect x="${c.x}" y="42" width="210" height="22" rx="4" fill="${c.color}" fill-opacity="0.16" stroke="${c.color}" stroke-width="1"/>`,
+    label(c.x + 105, 56, c.title, { fill: c.color, size: 5.0, anchor: 'middle' }),
+    ...c.rows.map((r, i) => label(c.x + 10, 80 + i * 17, r, { fill: i % 2 === 0 ? CRT.green : CRT.muted, size: 4.2, weight: 'normal' }))
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'POST-9/11 SECURITY VS. CIVIL LIBERTIES MATRIX (2001–2008)', { fill: CRT.green, size: 8.1 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    blocks,
+    `<rect x="14" y="194" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, 'AS IN 1917 & 1942, WARTIME FEAR TESTED CONSTITUTIONAL LIMITS ON SURVEILLANCE, DETENTION & DUE PROCESS.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Two-column comparison matrix contrasting post-9/11 national security measures (USA PATRIOT Act, DHS, TSA, AUMF, Guantanamo Bay) with civil liberties concerns (Fourth Amendment, racial profiling, Islamophobia, and Abu Ghraib)', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 81. Unit 14 — Election of 2000 (Bush v. Gore) Map
+// ---------------------------------------------------------------------------
+function render2000ElectionMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · EQUAL PROTECTION & POLARIZATION' : 'HONORS · ELECTION OF 2000 (BUSH V. GORE)';
+
+  const body = [
+    label(14, 18, 'ELECTION OF 2000: BUSH (271 EV) VS. GORE (266 EV)', { fill: CRT.green, size: 8.1 }),
+    label(14, 30, `${tierLabel} · RAZOR-THIN FLORIDA RECOUNT`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    // Left: Electoral Map blocks
+    `<rect x="14" y="44" width="268" height="142" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    `<rect x="24" y="54" width="118" height="72" rx="3" fill="${CRT.red}" fill-opacity="0.16" stroke="${CRT.red}" stroke-width="1.2"/>`,
+    label(83, 82, 'SOUTH, PLAINS & ROCKIES', { fill: CRT.red, size: 4.5, anchor: 'middle' }),
+    label(83, 96, 'GEORGE W. BUSH (R)', { fill: CRT.amber, size: 4.4, anchor: 'middle' }),
+    label(83, 110, '246 EV BEFORE FLORIDA', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    `<rect x="150" y="54" width="122" height="72" rx="3" fill="${CRT.cyan}" fill-opacity="0.16" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(211, 82, 'NORTHEAST, COAST & GL', { fill: CRT.cyan, size: 4.5, anchor: 'middle' }),
+    label(211, 96, 'AL GORE (D)', { fill: CRT.cyan, size: 4.4, anchor: 'middle' }),
+    label(211, 110, '48.4% POPULAR VOTE', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    `<rect x="24" y="134" width="248" height="42" rx="3" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="1.3"/>`,
+    label(148, 150, 'FLORIDA (25 EV) DECIDES THE PRESIDENCY:', { fill: CRT.amber, size: 4.6, anchor: 'middle' }),
+    label(148, 164, '537-VOTE MARGIN · "HANGING CHADS" · 5–4 BUSH V. GORE', { fill: CRT.green, size: 4.1, anchor: 'middle' }),
+    // Right tally panel
+    `<rect x="292" y="44" width="154" height="142" rx="4" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1.2"/>`,
+    label(369, 62, 'FINAL RESULT', { fill: CRT.green, size: 5.5, anchor: 'middle' }),
+    label(302, 84, 'BUSH (R): 271 EV', { fill: CRT.red, size: 5.0 }),
+    label(302, 96, '47.9% Popular Vote', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    label(302, 116, 'GORE (D): 266 EV', { fill: CRT.cyan, size: 5.0 }),
+    label(302, 128, '48.4% Popular Vote', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    label(302, 148, 'DEC. 12, 2000 RULING:', { fill: CRT.amber, size: 4.4 }),
+    label(302, 162, 'Halted FL recount citing', { fill: CRT.green, size: 4.0, weight: 'normal' }),
+    label(302, 173, 'Equal Protection Clause', { fill: CRT.muted, size: 4.0, weight: 'normal' }),
+    `<rect x="14" y="196" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 210, 'THE CLOSEST ELECTORAL FINISH SINCE 1876 DEEPENED PARTISAN POLARIZATION HEADING INTO THE 2000S.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Schematic electoral map of the 2000 presidential election showing Al Gore winning the popular vote (48.4%) and George W. Bush winning 271 electoral votes after the 537-vote Florida recount and Bush v. Gore ruling', body, '0 0 460 228');
+}
+
+// ---------------------------------------------------------------------------
+// 82. Unit 14 — NAFTA & Global Supply Chains Flow Diagram (1993–2000s)
+// ---------------------------------------------------------------------------
+function renderNaftaTradeDiagram(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · GLOBALIZATION GAINS VS. RUST BELT LOSSES' : 'HONORS · NAFTA & GLOBALIZATION (1993)';
+
+  const body = [
+    label(14, 18, 'NAFTA & GLOBAL SUPPLY CHAINS: TRADE GROWTH VS. JOB SHIFTS', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · CANADA · UNITED STATES · MEXICO`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    // Three nations
+    `<rect x="24" y="48" width="122" height="44" rx="4" fill="${CRT.panel}" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(85, 67, 'CANADA', { fill: CRT.cyan, size: 5.4, anchor: 'middle' }),
+    label(85, 81, 'ENERGY & AUTO PARTS', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    `<rect x="169" y="48" width="122" height="44" rx="4" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1.3"/>`,
+    label(230, 67, 'UNITED STATES', { fill: CRT.green, size: 5.4, anchor: 'middle' }),
+    label(230, 81, 'TECH, FINANCE & AG.', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    `<rect x="314" y="48" width="122" height="44" rx="4" fill="${CRT.panel}" stroke="${CRT.amber}" stroke-width="1.2"/>`,
+    label(375, 67, 'MEXICO', { fill: CRT.amber, size: 5.4, anchor: 'middle' }),
+    label(375, 81, 'ASSEMBLY & MAQUILADORAS', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    arrow(148, 70, 167, 70, CRT.cyan, 1.5),
+    arrow(293, 70, 312, 70, CRT.amber, 1.5),
+    // Two outcomes below
+    `<rect x="24" y="112" width="198" height="72" rx="4" fill="${CRT.bg}" stroke="${CRT.green}" stroke-width="1.2"/>`,
+    label(123, 128, 'PROPONENTS (CLINTON / WTO)', { fill: CRT.green, size: 4.8, anchor: 'middle' }),
+    label(123, 144, '• Tripled trilateral trade volume', { fill: CRT.cyan, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(123, 158, '• Lower consumer prices & exports', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(123, 172, '• Tech & service-sector expansion', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    `<rect x="238" y="112" width="198" height="72" rx="4" fill="${CRT.bg}" stroke="${CRT.red}" stroke-width="1.2"/>`,
+    label(337, 128, 'CRITICS (UNIONS / PEROT)', { fill: CRT.red, size: 4.8, anchor: 'middle' }),
+    label(337, 144, '• Rust Belt factory offshoring', { fill: CRT.amber, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(337, 158, '• Wage pressure & union decline', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(337, 172, '• Small Mexican farm displacement', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    `<rect x="14" y="194" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, 'NAFTA (1993) & CHINA’S 2001 WTO ENTRY INTEGRATED SUPPLY CHAINS WHILE RESHAPING WORKING-CLASS POLITICS.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Flow diagram of NAFTA (1993) linking Canada, the United States, and Mexico and contrasting trade/consumer gains against Rust Belt manufacturing job losses and Mexican farm displacement', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 83. Unit 14 — Horizontal Timeline (1993 → 2008)
+// ---------------------------------------------------------------------------
+function renderUnit14Timeline() {
+  const events = [
+    { x: 40, date: '1993', title: 'NAFTA SIGNED', sub: 'GLOBALIZATION', color: CRT.cyan, up: true },
+    { x: 102, date: '1998', title: 'IMPEACHMENT', sub: 'PARTISAN CLASH', color: CRT.amber, up: false },
+    { x: 164, date: '2000', title: 'BUSH V. GORE', sub: 'FL RECOUNT', color: CRT.amber, up: true },
+    { x: 226, date: '2001', title: '9/11 & PATRIOT', sub: 'AFGHANISTAN WAR', color: CRT.red, up: false },
+    { x: 288, date: '2003', title: 'IRAQ WAR', sub: 'WMD CONTROVERSY', color: CRT.red, up: true },
+    { x: 350, date: '2005', title: 'KATRINA', sub: 'NEW ORLEANS', color: CRT.cyan, up: false },
+    { x: 414, date: '2008', title: 'GREAT RECESS.', sub: 'BANK BAILOUT', color: CRT.red, up: true }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.1, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 4.0, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 3.5, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'UNIT 14 TIMELINE · THE 1990S & EARLY 2000S (1993 → 2008)', { fill: CRT.green, size: 8.0 }),
+    `<line x1="16" y1="104" x2="438" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="448,104 437,99 437,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '1993–2000 COMBINED TECH BOOM & SURPLUSES WITH PARTISAN IMPEACHMENT & THE 2000 RECOUNT.', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    label(24, 204, '2001–2008 BROUGHT THE WAR ON TERROR, PATRIOT ACT DEBATES, KATRINA & THE 2008 FINANCIAL CRASH.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline of Unit 14 from 1993 NAFTA through 1998 Clinton impeachment, 2000 Bush v. Gore, 2001 9/11 and Patriot Act, 2003 Iraq War, and 2005 Hurricane Katrina to the 2008 Great Recession', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 84. Unit 15 — U.S. Unemployment & Recovery Chart (2008–2024)
+// ---------------------------------------------------------------------------
+function render2008RecoveryChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · STIMULUS, COVID SHOCK & INFLATION' : tier === 'standard' ? 'STANDARD · RECESSION RECOVERY & COVID SPIKE' : 'HONORS · U.S. UNEMPLOYMENT (2008–2024)';
+
+  const pts = [
+    { x: 40, yr: '2009', rate: 9.9, note: 'GREAT RECESS.', color: CRT.red },
+    { x: 112, yr: '2012', rate: 8.1, note: 'SLOW RECOVERY', color: CRT.amber },
+    { x: 184, yr: '2019', rate: 3.7, note: '50-YR LOW', color: CRT.green },
+    { x: 256, yr: 'APR 2020', rate: 14.8, note: 'COVID SPIKE', color: CRT.red },
+    { x: 328, yr: '2022', rate: 3.6, note: 'REBOUND / INFL.', color: CRT.cyan },
+    { x: 400, yr: '2024', rate: 4.0, note: 'LOW UNEMP.', color: CRT.green }
+  ];
+
+  const baseY = 166;
+  const maxH = 104;
+  const bars = pts.map((p) => {
+    const h = Math.max(8, Math.round((p.rate / 16) * maxH));
+    const y = baseY - h;
+    return [
+      `<rect x="${p.x}" y="${y}" width="44" height="${h}" rx="2" fill="${p.color}" fill-opacity="0.28" stroke="${p.color}" stroke-width="1.3"/>`,
+      label(p.x + 22, y - 13, `${p.rate}%`, { fill: p.color, size: 4.6, anchor: 'middle' }),
+      label(p.x + 22, y - 4, p.note, { fill: CRT.muted, size: 3.5, anchor: 'middle', weight: 'normal' }),
+      label(p.x + 22, baseY + 13, p.yr, { fill: CRT.green, size: 4.5, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'U.S. UNEMPLOYMENT RATE: GREAT RECESSION TO COVID-19 (2008–2024)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · 2009 STIMULUS, 2020 CARES ACT & POST-COVID INFLATION`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    `<line x1="28" y1="${baseY}" x2="442" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    bars,
+    `<rect x="14" y="190" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 205, 'UNEMPLOYMENT FELL STEADILY FROM 2009 TO 2019, SPIKED TO 14.8% IN APRIL 2020, AND REBOUNDED AMID INFLATION.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Bar chart tracking U.S. unemployment from the 2009 Great Recession peak (9.9%) down to 3.7% in 2019, spiking to 14.8% during April 2020 COVID lockdowns, and rebounding to 3.6-4.0% in 2022-2024', body, '0 0 460 224');
+}
+
+// ---------------------------------------------------------------------------
+// 85. Unit 15 — Growing Ideological Polarization Chart (1994–2024)
+// ---------------------------------------------------------------------------
+function renderPolarizationChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · MEDIA FRAGMENTATION & SORTING' : tier === 'standard' ? 'STANDARD · GROWING PARTISAN GAP' : 'HONORS · IDEOLOGICAL POLARIZATION (1994–2024)';
+
+  const pts = [
+    { x: 56, yr: '1994', d: 44, r: 56, gap: 'SMALL OVERLAP', color: CRT.green },
+    { x: 162, yr: '2004', d: 38, r: 62, gap: 'WIDENING', color: CRT.amber },
+    { x: 268, yr: '2014', d: 28, r: 74, gap: 'SHARP SPLIT', color: CRT.amber },
+    { x: 374, yr: '2024', d: 22, r: 80, gap: 'DEEP POLARIZATION', color: CRT.red }
+  ];
+
+  const baseY = 166;
+  const bars = pts.map((p) => [
+    `<rect x="${p.x - 24}" y="${baseY - p.d}" width="22" height="${p.d}" rx="2" fill="${CRT.cyan}" fill-opacity="0.28" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(p.x - 13, baseY - p.d - 5, 'DEM', { fill: CRT.cyan, size: 4.1, anchor: 'middle' }),
+    `<rect x="${p.x + 2}" y="${baseY - p.r}" width="22" height="${p.r}" rx="2" fill="${CRT.red}" fill-opacity="0.28" stroke="${CRT.red}" stroke-width="1.2"/>`,
+    label(p.x + 13, baseY - p.r - 5, 'GOP', { fill: CRT.red, size: 4.1, anchor: 'middle' }),
+    label(p.x, baseY + 13, p.yr, { fill: CRT.green, size: 4.9, anchor: 'middle' }),
+    label(p.x, baseY + 23, p.gap, { fill: p.color, size: 3.7, anchor: 'middle' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'GROWING IDEOLOGICAL POLARIZATION IN U.S. POLITICS (1994–2024)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · SMARTPHONES, SOCIAL MEDIA & ALGORITHMIC ECHO CHAMBERS`, { fill: CRT.muted, size: 4.7, weight: 'normal' }),
+    `<line x1="28" y1="${baseY}" x2="438" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    bars,
+    `<rect x="14" y="196" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 210, 'MEDIAN DEMOCRATIC & REPUBLICAN VOTERS DRIFTED FURTHER APART AS PARTISAN MEDIA & SOCIAL PLATFORMS EXPANDED.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Chart illustrating growing ideological polarization between median Democratic and Republican voters from 1994 through 2004, 2014, and 2024', body, '0 0 460 228');
+}
+
+// ---------------------------------------------------------------------------
+// 86. Unit 15 — 21st-Century Tech Waves Matrix
+// ---------------------------------------------------------------------------
+function renderTechShiftMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · INFORMATION ECOSYSTEMS & WORKFORCE' : tier === 'standard' ? 'STANDARD · THREE DIGITAL WAVES' : 'HONORS · 21ST-CENTURY TECH WAVES';
+
+  const cols = [
+    {
+      title: '1990S: DOT-COM & WEB',
+      color: CRT.cyan,
+      x: 14,
+      rows: [
+        '• Personal computers & early internet',
+        '• E-commerce & tech stock boom',
+        '• Globalized supply chains',
+        '• Digital divide (access gaps)'
+      ]
+    },
+    {
+      title: '2010S: SMARTPHONES & SOCIAL',
+      color: CRT.amber,
+      x: 162,
+      rows: [
+        '• Mobile web & app gig economy',
+        '• Algorithmic feeds & echo chambers',
+        '• Grassroots viral movements',
+        '• Disinformation & privacy debates'
+      ]
+    },
+    {
+      title: '2020S: GENERATIVE AI BOOM',
+      color: CRT.green,
+      x: 310,
+      rows: [
+        '• Large language & media models',
+        '• Automation & white-collar shifts',
+        '• Massive data-center energy demand',
+        '• AI innovation vs. regulation debate'
+      ]
+    }
+  ];
+
+  const blocks = cols.map((c) => [
+    `<rect x="${c.x}" y="42" width="136" height="132" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.3"/>`,
+    `<rect x="${c.x}" y="42" width="136" height="22" rx="4" fill="${c.color}" fill-opacity="0.16" stroke="${c.color}" stroke-width="1"/>`,
+    label(c.x + 68, 56, c.title, { fill: c.color, size: 4.8, anchor: 'middle' }),
+    ...c.rows.map((r, i) => label(c.x + 8, 82 + i * 21, r, { fill: i % 2 === 0 ? CRT.green : CRT.muted, size: 4.1, weight: 'normal' }))
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, '21ST-CENTURY TECH WAVES: WEB TO SOCIAL MEDIA TO GENERATIVE AI', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    blocks,
+    `<rect x="14" y="186" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 201, 'EACH DIGITAL WAVE BOOSTED PRODUCTIVITY WHILE SPARKING NEW DEBATES OVER JOBS, ENERGY, PRIVACY & DEMOCRACY.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Three-column comparison matrix of 21st-century technology waves: 1990s Dot-Com Web, 2010s Smartphones and Social Media, and 2020s Generative AI boom', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 87. Unit 15 — Contemporary Policy Debates Matrix (2008–2027)
+// ---------------------------------------------------------------------------
+function renderContemporaryDebatesMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · COMPETING 21ST-CENTURY FRAMEWORKS' : tier === 'standard' ? 'STANDARD · KEY POLICY DEBATES' : 'HONORS · CONTEMPORARY U.S. POLICY DEBATES';
+
+  const rows = [
+    { topic: 'HEALTHCARE', sideA: 'ACA: Expand coverage & preexisting protections', sideB: 'Critics: Individual mandate & federal costs', color: CRT.cyan },
+    { topic: 'TRADE / TARIFFS', sideA: '"America First": Protect domestic factories', sideB: 'Free trade: Lower prices & avoid retaliation', color: CRT.amber },
+    { topic: 'PANDEMIC', sideA: 'Lockdowns/mandates: Save lives & curb spread', sideB: 'Reopening: Protect jobs, schools & liberty', color: CRT.red },
+    { topic: 'DOGE (2025–26)', sideA: 'Supporters: Cut bureaucracy & federal waste', sideB: 'Critics: Data security, oversight & savings disputes', color: CRT.green },
+    { topic: 'AI & FOREIGN POL.', sideA: 'Innovation & peace-through-strength deterrence', sideB: 'AI guardrails, war powers & diplomacy warnings', color: CRT.cyan }
+  ];
+
+  const rowEls = rows.map((r, i) => {
+    const y = 44 + i * 29;
+    return [
+      `<rect x="14" y="${y}" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${r.color}" stroke-width="1.1"/>`,
+      label(22, y + 15, r.topic, { fill: r.color, size: 4.4 }),
+      label(102, y + 15, r.sideA, { fill: CRT.green, size: 3.9, weight: 'normal' }),
+      label(280, y + 15, `|  ${r.sideB}`, { fill: CRT.muted, size: 3.9, weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'CONTEMPORARY POLICY DEBATES: COMPETING VIEWPOINTS (2008–2027)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    rowEls,
+    `<rect x="14" y="194" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, 'RECENT HISTORY REMAINS ONGOING—CITIZENS WEIGH COMPETING CLAIMS ON GOVERNANCE, LIBERTY & GLOBAL ROLE.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Five-row balanced policy matrix contrasting competing viewpoints on Healthcare (ACA), Trade and Tariffs, COVID-19 Pandemic response, DOGE efficiency vs. oversight, and AI/foreign policy', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 88. Unit 15 — Battleground States Shift Map (2016–2026)
+// ---------------------------------------------------------------------------
+function render20162024ElectionMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · WORKING-CLASS & SUBURBAN REALIGNMENT' : 'HONORS · RUST BELT & SUN BELT BATTLEGROUNDS';
+
+  const body = [
+    label(14, 18, 'BATTLEGROUND SHIFTS: RUST BELT & SUN BELT SWINGS (2016–2026)', { fill: CRT.green, size: 7.8 }),
+    label(14, 30, `${tierLabel} · AFFORDABILITY & COALITION SHIFTS`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // Rust Belt Blue Wall
+    `<rect x="28" y="56" width="194" height="72" rx="4" fill="${CRT.cyan}" fill-opacity="0.14" stroke="${CRT.cyan}" stroke-width="1.3"/>`,
+    label(125, 74, 'RUST BELT "BLUE WALL"', { fill: CRT.cyan, size: 5.0, anchor: 'middle' }),
+    label(125, 88, 'PA · MI · WI', { fill: CRT.amber, size: 4.6, anchor: 'middle' }),
+    label(125, 102, '2016: Trump | 2020: Biden', { fill: CRT.green, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(125, 114, '2024: Trump | 2026: Dem Midterms', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    // Sun Belt Swing States
+    `<rect x="238" y="56" width="194" height="72" rx="4" fill="${CRT.amber}" fill-opacity="0.14" stroke="${CRT.amber}" stroke-width="1.3"/>`,
+    label(335, 74, 'SUN BELT BATTLEGROUNDS', { fill: CRT.amber, size: 5.0, anchor: 'middle' }),
+    label(335, 88, 'AZ · GA · NV · NC (+ 2026 TX/SC)', { fill: CRT.red, size: 4.4, anchor: 'middle' }),
+    label(335, 102, 'Suburban growth vs. inflation', { fill: CRT.green, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(335, 114, '2026: "Blue Wave" flips House/Senate', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    // Bottom summary strip
+    `<rect x="28" y="140" width="404" height="40" rx="3" fill="${CRT.bg}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(230, 156, 'SWING-VOTER SHIFT: 2016–2024 WORKING-CLASS GOP REALIGNMENT', { fill: CRT.amber, size: 4.3, anchor: 'middle' }),
+    label(230, 170, '2026 MIDTERMS: AFFORDABILITY & COST-OF-LIVING CONCERNS PRODUCED DIVIDED GOVERNMENT (2027)', { fill: CRT.cyan, size: 4.0, anchor: 'middle' }),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'RAZOR-THIN MARGINS IN BOTH THE RUST BELT AND SUN BELT KEPT NATIONAL POWER CLOSELY CONTESTED THROUGH 2027.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Comparison map of U.S. battleground states from 2016 to 2026 contrasting the Rust Belt Blue Wall (PA, MI, WI) and Sun Belt battlegrounds (AZ, GA, NV, NC, plus 2026 midterm flips)', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 89. Unit 15 — Horizontal Timeline (2008 → 2026/2027)
+// ---------------------------------------------------------------------------
+function renderUnit15Timeline() {
+  const events = [
+    { x: 34, date: '2008–10', title: 'CRASH & ACA', sub: 'OBAMA ELECTED', color: CRT.cyan, up: true },
+    { x: 96, date: '2016', title: 'TRUMP / MAGA', sub: 'POPULIST SHIFT', color: CRT.amber, up: false },
+    { x: 158, date: '2020–21', title: 'COVID & JAN. 6', sub: 'BIDEN TAKES OFF.', color: CRT.red, up: true },
+    { x: 220, date: '2022', title: 'DOBBS RULING', sub: '& INFLATION', color: CRT.amber, up: false },
+    { x: 284, date: '2024', title: 'AI BOOM / TRUMP ATTEMPTS', sub: '& 2024 ELECTION', color: CRT.green, up: true },
+    { x: 348, date: '2025', title: 'DOGE & KIRK', sub: 'OREM ASSASSIN.', color: CRT.red, up: false },
+    { x: 414, date: '2026–27', title: 'WHCD / IRAN / 250TH', sub: 'MADURO & BLUE WAVE', color: CRT.cyan, up: true }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 4.8, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 3.9, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 3.4, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'UNIT 15 TIMELINE · CONTEMPORARY AMERICA (2008 → 2027)', { fill: CRT.green, size: 8.1 }),
+    `<line x1="16" y1="104" x2="438" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="448,104 437,99 437,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '2008–2024 SPAN RECESSION RECOVERY, MAGA POPULISM, COVID-19, DOBBS & THE GENERATIVE AI BOOM.', { fill: CRT.muted, size: 4.1, weight: 'normal' }),
+    label(24, 204, '2025–2027 FEATURE DOGE, KIRK’S ASSASSINATION, MADURO/IRAN FLASHPOINTS, AMERICA 250 & DIVIDED GOV.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline of Unit 15 from 2008 crash and 2010 ACA through 2016 Trump MAGA, 2020 COVID-19 and Jan 6, 2022 Dobbs, 2024 AI boom and Trump return, 2025 DOGE and Kirk assassination, to 2026 Maduro removal, Iran conflict, America 250, and Blue Wave midterms', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
 // Registry & Export API
 // ---------------------------------------------------------------------------
 export const FIGURES = {
@@ -3380,6 +5147,258 @@ export const FIGURES = {
     title: 'Unit 8 Timeline: World War I & the Roaring Twenties (1915–1929)',
     caption: 'Horizontal timeline from 1915 Lusitania through 1917 U.S. entry, 1919 Versailles/Red Scare, 1920 19th Amendment, 1924 Quota Act, and 1925 Scopes Trial to 1929 crash eve.',
     render: renderUnit8Timeline
+  },
+  'hist-g11-u9-depression-chart': {
+    id: 'hist-g11-u9-depression-chart',
+    title: 'U.S. Unemployment Rate & Dow Jones Index (1929–1941)',
+    caption: 'Dual data chart showing U.S. unemployment peaking at ~25% in 1933 and rebounding during 1938 alongside the 1929 Dow Jones crash and slow recovery.',
+    render: renderDepressionChart
+  },
+  'hist-g11-u9-dust-bowl-map': {
+    id: 'hist-g11-u9-dust-bowl-map',
+    title: 'The Dust Bowl & Okie Migration Routes (1931–1939)',
+    caption: 'Map of the Dust Bowl core in the Southern Plains tracing migration along Route 66 to California’s Central Valley.',
+    render: renderDustBowlMap
+  },
+  'hist-g11-u9-alphabet-soup-matrix': {
+    id: 'hist-g11-u9-alphabet-soup-matrix',
+    title: 'New Deal "Alphabet Soup": Relief, Recovery & Reform (1933–1938)',
+    caption: 'Three-column matrix sorting New Deal programs into Relief (Bank Holiday, CCC, WPA), Recovery (AAA, NRA, PWA, TVA), and Reform (FDIC, SEC, Social Security, Wagner Act, FLSA).',
+    render: renderAlphabetSoupMatrix
+  },
+  'hist-g11-u9-court-packing-cartoon': {
+    id: 'hist-g11-u9-court-packing-cartoon',
+    title: 'Political Cartoon Analysis: FDR’s Court-Packing Plan (1937)',
+    caption: 'Retro-OS CRT analysis of 1937 cartoon critiquing FDR’s proposal to add up to six Supreme Court justices after Schechter and Butler.',
+    render: renderCourtPackingCartoon
+  },
+  'hist-g11-u9-critics-matrix': {
+    id: 'hist-g11-u9-critics-matrix',
+    title: 'Critics of the New Deal: Left vs. Right',
+    caption: 'Comparison matrix contrasting Huey Long, Francis Townsend, and Father Coughlin with the American Liberty League and Supreme Court.',
+    render: renderCriticsMatrix
+  },
+  'hist-g11-u9-timeline': {
+    id: 'hist-g11-u9-timeline',
+    title: 'Unit 9 Timeline: The Great Depression & the New Deal (1929–1941)',
+    caption: 'Horizontal timeline from 1929 Black Tuesday through 1932 Bonus Army/FDR, 1933 Hundred Days, 1935 Social Security/Wagner Act, and 1937 Court-Packing to 1941 WWII mobilization.',
+    render: renderUnit9Timeline
+  },
+  'hist-g11-u10-europe-theater-map': {
+    id: 'hist-g11-u10-europe-theater-map',
+    title: 'WWII War Map 1: European & North African Theater (1942–1945)',
+    caption: 'War map of Operation Torch, Sicily/Italy, D-Day at Normandy, Battle of the Bulge, Stalingrad context, and the Allied advance to Berlin.',
+    render: renderEuropeTheaterMap
+  },
+  'hist-g11-u10-pacific-theater-map': {
+    id: 'hist-g11-u10-pacific-theater-map',
+    title: 'WWII War Map 2: Pacific Island-Hopping Theater (1941–1945)',
+    caption: 'War map of Pearl Harbor, Midway, Guadalcanal, Leyte Gulf, Iwo Jima, Okinawa, and Hiroshima & Nagasaki.',
+    render: renderPacificTheaterMap
+  },
+  'hist-g11-u10-internment-map': {
+    id: 'hist-g11-u10-internment-map',
+    title: 'Executive Order 9066: Exclusion Zone & WRA Camps (1942–1945)',
+    caption: 'Map of the West Coast exclusion zone and the 10 War Relocation Authority incarceration camps holding roughly 120,000 Japanese Americans.',
+    render: renderInternmentMap
+  },
+  'hist-g11-u10-production-chart': {
+    id: 'hist-g11-u10-production-chart',
+    title: 'U.S. Wartime Industrial Output & Full Employment (1940–1944)',
+    caption: 'Bar chart contrasting 1940 vs. 1944 aircraft, tank, and Liberty ship output alongside the drop in unemployment from 14.6% to 1.2%.',
+    render: renderProductionChart
+  },
+  'hist-g11-u10-dr-seuss-cartoon': {
+    id: 'hist-g11-u10-dr-seuss-cartoon',
+    title: 'Editorial Cartoons: Dr. Seuss in PM Magazine (1941–1942)',
+    caption: 'Two-panel CRT analysis contrasting Dr. Seuss’s 1941 anti-isolationist cartoons with his 1942 anti-Japanese wartime stereotypes.',
+    render: renderDrSeussCartoon
+  },
+  'hist-g11-u10-timeline': {
+    id: 'hist-g11-u10-timeline',
+    title: 'Unit 10 Timeline: World War II at Home & Abroad (1939–1945)',
+    caption: 'Horizontal timeline from 1939 WWII outbreak through 1941 Lend-Lease/Pearl Harbor, 1942 EO 9066/Midway, 1944 D-Day/Korematsu, and 1945 Yalta/V-E/Hiroshima/V-J/UN.',
+    render: renderUnit10Timeline
+  },
+  'hist-g11-u11-europe-cold-war-map': {
+    id: 'hist-g11-u11-europe-cold-war-map',
+    title: 'Divided Europe: NATO vs. Warsaw Pact & Iron Curtain (1949–1955)',
+    caption: 'Map of Cold War Europe showing NATO, the Warsaw Pact, the Iron Curtain, Marshall Plan aid, and the Berlin Airlift corridor.',
+    render: renderEuropeColdWarMap
+  },
+  'hist-g11-u11-korean-war-map': {
+    id: 'hist-g11-u11-korean-war-map',
+    title: 'Korean War: Phases, Inchon Landing & 1953 DMZ (1950–1953)',
+    caption: 'Four-phase war map of Korea showing the 38th parallel, Pusan Perimeter, Inchon landing, Yalu River, and 1953 Demilitarized Zone.',
+    render: renderKoreanWarMap
+  },
+  'hist-g11-u11-baby-boom-chart': {
+    id: 'hist-g11-u11-baby-boom-chart',
+    title: 'Postwar Baby Boom & U.S. Homeownership Growth (1940–1964)',
+    caption: 'Grouped bar chart tracking annual U.S. births (peaking at 4.3M in 1957) alongside homeownership rising from 44% to 63%.',
+    render: renderBabyBoomChart
+  },
+  'hist-g11-u11-mccarthy-cartoon': {
+    id: 'hist-g11-u11-mccarthy-cartoon',
+    title: 'Political Cartoon Analysis: Herblock, "Fire!" — McCarthyism (1950)',
+    caption: 'Retro-OS CRT analysis of Herblock’s 1950 Washington Post cartoon critiquing McCarthyism, blacklists, and the 1954 Army–McCarthy Hearings.',
+    render: renderMccarthyCartoon
+  },
+  'hist-g11-u11-civil-rights-matrix': {
+    id: 'hist-g11-u11-civil-rights-matrix',
+    title: '1950s Civil Rights Milestones Matrix (1947–1957)',
+    caption: 'Five-row milestone matrix covering Executive Order 9981, Brown v. Board, Emmett Till, Montgomery Bus Boycott, and the Little Rock Nine.',
+    render: renderCivilRightsMatrix
+  },
+  'hist-g11-u11-timeline': {
+    id: 'hist-g11-u11-timeline',
+    title: 'Unit 11 Timeline: Early Cold War & 1950s America (1947–1957)',
+    caption: 'Horizontal timeline from 1947 Truman Doctrine through 1949 NATO/China, 1950 Korea/McCarthy, and 1954 Brown v. Board/Censure to 1957 Sputnik/Little Rock.',
+    render: renderUnit11Timeline
+  },
+  'hist-g11-u12-vietnam-war-map': {
+    id: 'hist-g11-u12-vietnam-war-map',
+    title: 'Vietnam War Map: 17th Parallel, Ho Chi Minh Trail & Tet (1964–1975)',
+    caption: 'War map of North vs. South Vietnam, the 17th parallel DMZ, the Ho Chi Minh Trail through Laos and Cambodia, Tet Offensive targets, and Saigon.',
+    render: renderVietnamWarMap
+  },
+  'hist-g11-u12-cuban-missile-map': {
+    id: 'hist-g11-u12-cuban-missile-map',
+    title: 'Cuban Missile Crisis: 90 Miles & Naval Quarantine (Oct. 1962)',
+    caption: 'Crisis map showing Soviet missile range over U.S. cities, the U.S. naval quarantine line, and the backchannel settlement.',
+    render: renderCubanMissileMap
+  },
+  'hist-g11-u12-civil-rights-timeline-map': {
+    id: 'hist-g11-u12-civil-rights-timeline-map',
+    title: '1960s Civil Rights Flashpoints: South to Urban North/West',
+    caption: 'Movement map covering Greensboro sit-ins, Freedom Rides, Birmingham, March on Washington, Freedom Summer, Selma, and Watts.',
+    render: renderCivilRightsTimelineMap
+  },
+  'hist-g11-u12-vietnam-opinion-chart': {
+    id: 'hist-g11-u12-vietnam-opinion-chart',
+    title: 'U.S. Troops in Vietnam vs. Public Opposition (1964–1973)',
+    caption: 'Grouped bar chart comparing troop deployments (peaking at 536K in 1968) with rising public polling calling the war a mistake.',
+    render: renderVietnamOpinionChart
+  },
+  'hist-g11-u12-great-society-matrix': {
+    id: 'hist-g11-u12-great-society-matrix',
+    title: 'LBJ’s Great Society: Expanding the Liberal State (1964–1968)',
+    caption: 'Five-row matrix covering the War on Poverty, Medicare/Medicaid, Education/Head Start, Civil Rights, and the Immigration Act of 1965.',
+    render: renderGreatSocietyMatrix
+  },
+  'hist-g11-u12-timeline': {
+    id: 'hist-g11-u12-timeline',
+    title: 'Unit 12 Timeline: The 1960s, Civil Rights & Vietnam (1961–1973)',
+    caption: 'Horizontal timeline from 1961 Bay of Pigs through 1962 Missile Crisis, 1963 March on Wash./JFK, 1964–65 CRA/VRA/Tonkin, and 1968 Tet/MLK/RFK to 1973 Accords/War Powers.',
+    render: renderUnit12Timeline
+  },
+  'hist-g11-u13-reagan-coalition-diagram': {
+    id: 'hist-g11-u13-reagan-coalition-diagram',
+    title: 'The Reagan Coalition: Uniting Conservative America (1980)',
+    caption: 'Hub diagram uniting Fiscal Conservatives, the Religious Right (Moral Majority), Cold War Hawks, and Reagan Democrats.',
+    render: renderReaganCoalitionDiagram
+  },
+  'hist-g11-u13-debt-deficit-chart': {
+    id: 'hist-g11-u13-debt-deficit-chart',
+    title: 'Reaganomics: Top Income Tax Rate vs. National Debt (1976–1992)',
+    caption: 'Grouped bar chart contrasting top marginal tax rate cuts (70% to 28%) against the tripling of the federal debt under Reagan.',
+    render: renderDebtDeficitChart
+  },
+  'hist-g11-u13-cold-war-end-map': {
+    id: 'hist-g11-u13-cold-war-end-map',
+    title: 'End of the Cold War in Europe (1989–1991)',
+    caption: 'Map of the 1989 fall of the Berlin Wall, German reunification, Eastern European revolutions, and dissolution of the USSR into 15 republics.',
+    render: renderColdWarEndMap
+  },
+  'hist-g11-u13-iran-contra-flow': {
+    id: 'hist-g11-u13-iran-contra-flow',
+    title: 'The Iran–Contra Affair: Covert Diversion Flow (1985–1987)',
+    caption: 'Flow diagram tracing secret arms sales to Iran, diverted funds managed by Oliver North, and illegal aid to Nicaraguan Contras.',
+    render: renderIranContraFlow
+  },
+  'hist-g11-u13-1980-1984-election-map': {
+    id: 'hist-g11-u13-1980-1984-election-map',
+    title: 'Reagan’s Electoral Landslides: 1980 (489 EV) & 1984 (525 EV)',
+    caption: 'Two-panel electoral comparison of 1980 (Reagan vs. Carter) and 1984 (49-state sweep over Mondale & Geraldine Ferraro).',
+    render: render19801984ElectionMap
+  },
+  'hist-g11-u13-timeline': {
+    id: 'hist-g11-u13-timeline',
+    title: 'Unit 13 Timeline: The 1970s & Conservative Resurgence (1972–1991)',
+    caption: 'Horizontal timeline from 1972 China/Watergate through 1979 Iran Hostage, 1981 ERTA/PATCO, 1987 INF Treaty, and 1989 Berlin Wall to 1991 USSR dissolution/Gulf War.',
+    render: renderUnit13Timeline
+  },
+  'hist-g11-u14-middle-east-war-map': {
+    id: 'hist-g11-u14-middle-east-war-map',
+    title: 'Post-9/11 Middle East & Central Asia War Map (2001–2008)',
+    caption: 'War map showing Afghanistan (Operation Enduring Freedom, 2001), Pakistan border, Iran, Kuwait, and Iraq (Operation Iraqi Freedom, 2003).',
+    render: renderMiddleEastWarMap
+  },
+  'hist-g11-u14-tech-boom-chart': {
+    id: 'hist-g11-u14-tech-boom-chart',
+    title: '1990s Dot-Com Boom vs. 2008 Financial Crash (1992–2009)',
+    caption: 'Grouped bar chart comparing S&P 500 levels and federal budget shifts from 1992 through the 2000 surplus and 2008 Great Recession.',
+    render: renderTechBoomChart
+  },
+  'hist-g11-u14-security-liberties-matrix': {
+    id: 'hist-g11-u14-security-liberties-matrix',
+    title: 'Post-9/11 Security vs. Civil Liberties Matrix (2001–2008)',
+    caption: 'Comparison matrix contrasting USA PATRIOT Act, DHS, TSA, and Guantanamo Bay against Fourth Amendment privacy, profiling, and Abu Ghraib debates.',
+    render: renderSecurityLibertiesMatrix
+  },
+  'hist-g11-u14-2000-election-map': {
+    id: 'hist-g11-u14-2000-election-map',
+    title: 'Election of 2000: Bush (271 EV) vs. Gore (266 EV)',
+    caption: 'Electoral map highlighting Al Gore’s popular-vote lead and George W. Bush’s 271 EV victory via the 537-vote Florida recount and Bush v. Gore.',
+    render: render2000ElectionMap
+  },
+  'hist-g11-u14-nafta-trade-diagram': {
+    id: 'hist-g11-u14-nafta-trade-diagram',
+    title: 'NAFTA & Global Supply Chains (1993–2000s)',
+    caption: 'Flow diagram linking Canada, the United States, and Mexico while contrasting trade/consumer gains with Rust Belt job shifts.',
+    render: renderNaftaTradeDiagram
+  },
+  'hist-g11-u14-timeline': {
+    id: 'hist-g11-u14-timeline',
+    title: 'Unit 14 Timeline: The 1990s & Early 2000s (1993–2008)',
+    caption: 'Horizontal timeline from 1993 NAFTA through 1998 Impeachment, 2000 Bush v. Gore, 2001 9/11/Patriot Act, 2003 Iraq War, and 2005 Katrina to 2008 Great Recession.',
+    render: renderUnit14Timeline
+  },
+  'hist-g11-u15-2008-recovery-chart': {
+    id: 'hist-g11-u15-2008-recovery-chart',
+    title: 'U.S. Unemployment Rate: Great Recession to COVID-19 (2008–2024)',
+    caption: 'Bar chart tracking U.S. unemployment from the 2009 Great Recession peak (9.9%) down to 3.7% (2019), spiking to 14.8% (April 2020), and rebounding in 2022–2024.',
+    render: render2008RecoveryChart
+  },
+  'hist-g11-u15-polarization-chart': {
+    id: 'hist-g11-u15-polarization-chart',
+    title: 'Growing Ideological Polarization in U.S. Politics (1994–2024)',
+    caption: 'Chart illustrating the widening ideological gap between median Democratic and Republican voters alongside smartphone and social-media adoption.',
+    render: renderPolarizationChart
+  },
+  'hist-g11-u15-tech-shift-matrix': {
+    id: 'hist-g11-u15-tech-shift-matrix',
+    title: '21st-Century Tech Waves: Web to Social Media to Generative AI',
+    caption: 'Three-column matrix comparing the 1990s Dot-Com Web, 2010s Smartphones/Social Media, and 2020s Generative AI boom.',
+    render: renderTechShiftMatrix
+  },
+  'hist-g11-u15-contemporary-debates-matrix': {
+    id: 'hist-g11-u15-contemporary-debates-matrix',
+    title: 'Contemporary Policy Debates: Competing Viewpoints (2008–2027)',
+    caption: 'Five-row balanced matrix contrasting competing viewpoints on ACA healthcare, tariffs, pandemic response, DOGE, and AI/foreign policy.',
+    render: renderContemporaryDebatesMatrix
+  },
+  'hist-g11-u15-2016-2024-election-map': {
+    id: 'hist-g11-u15-2016-2024-election-map',
+    title: 'Battleground Shifts: Rust Belt & Sun Belt Swings (2016–2026)',
+    caption: 'Comparison map of Rust Belt Blue Wall (PA, MI, WI) and Sun Belt battlegrounds (AZ, GA, NV, NC, plus 2026 midterm flips).',
+    render: render20162024ElectionMap
+  },
+  'hist-g11-u15-timeline': {
+    id: 'hist-g11-u15-timeline',
+    title: 'Unit 15 Timeline: Contemporary America (2008–2027)',
+    caption: 'Horizontal timeline from 2008 Crash/Obama through 2016 Trump/MAGA, 2020 COVID/Jan. 6, 2022 Dobbs, 2024 AI Boom/Trump Attempts/Election, 2025 DOGE/Kirk, and 2026–27 Maduro/Iran War/WHCD Shooting/Graham/America 250/Blue Wave Midterms.',
+    render: renderUnit15Timeline
   }
 };
 

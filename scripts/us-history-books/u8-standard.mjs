@@ -115,7 +115,8 @@ export default {
           [
             'To fight a total war, Congress passed the Selective Service Act (draft) registering millions of men, created the War Industries Board to coordinate factories, and rallied civilians to plant Victory Gardens and buy Liberty Bonds.',
             'The government\'s Committee on Public Information (CPI) produced posters, films, and speeches promoting patriotism while fueling anti-German suspicion.',
-            'Congress also passed the Espionage Act (1917) and Sedition Act (1918) criminalizing anti-war speech; in Schenck v. United States (1919), the Supreme Court upheld limits on speech posing a "clear and present danger."'
+            'Congress also passed the Espionage Act (1917) and Sedition Act (1918) criminalizing anti-war speech; in Schenck v. United States (1919), the Supreme Court upheld limits on speech posing a "clear and present danger."',
+            'At the same time, wartime troop movements accelerated the 1918 Influenza Pandemic, which killed roughly 675,000 Americans—and tens of millions worldwide—testing local public health systems much like later global pandemics.'
           ],
           [
             ['Selective Service Act (draft)', '1917 law requiring young men to register for military conscription, raising nearly three million soldiers.'],
@@ -125,7 +126,8 @@ export default {
             ['Committee on Public Information (CPI)', 'Wartime federal propaganda agency that used posters, pamphlets, and "Four-Minute Men" speakers to build war support.'],
             ['Espionage Act (1917)', 'Federal law punishing interference with military recruitment or the war effort, used to silence anti-war critics.'],
             ['Sedition Act (1918)', '1918 amendment banning "disloyal" or abusive speech against the U.S. government, flag, or military.'],
-            ['Schenck v. United States (1919)', 'Supreme Court ruling upholding the Espionage Act and establishing the "clear and present danger" limit on free speech.']
+            ['Schenck v. United States (1919)', 'Supreme Court ruling upholding the Espionage Act and establishing the "clear and present danger" limit on free speech.'],
+            ['1918 Influenza Pandemic', 'Deadly global flu outbreak spread during WWI troop mobilization that killed an estimated 675,000 Americans and reshaped public health awareness.']
           ],
           [],
           [

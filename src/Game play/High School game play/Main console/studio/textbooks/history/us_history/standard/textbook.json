@@ -1701,7 +1701,8 @@
               "keyFacts": [
                 "To fight a total war, Congress passed the Selective Service Act (draft) registering millions of men, created the War Industries Board to coordinate factories, and rallied civilians to plant Victory Gardens and buy Liberty Bonds.",
                 "The government's Committee on Public Information (CPI) produced posters, films, and speeches promoting patriotism while fueling anti-German suspicion.",
-                "Congress also passed the Espionage Act (1917) and Sedition Act (1918) criminalizing anti-war speech; in Schenck v. United States (1919), the Supreme Court upheld limits on speech posing a \"clear and present danger.\""
+                "Congress also passed the Espionage Act (1917) and Sedition Act (1918) criminalizing anti-war speech; in Schenck v. United States (1919), the Supreme Court upheld limits on speech posing a \"clear and present danger.\"",
+                "At the same time, wartime troop movements accelerated the 1918 Influenza Pandemic, which killed roughly 675,000 Americans—and tens of millions worldwide—testing local public health systems much like later global pandemics."
               ],
               "vocab": [
                 {
@@ -1735,6 +1736,10 @@
                 {
                   "term": "Schenck v. United States (1919)",
                   "definition": "Supreme Court ruling upholding the Espionage Act and establishing the \"clear and present danger\" limit on free speech."
+                },
+                {
+                  "term": "1918 Influenza Pandemic",
+                  "definition": "Deadly global flu outbreak spread during WWI troop mobilization that killed an estimated 675,000 Americans and reshaped public health awareness."
                 }
               ],
               "figureIds": [],
@@ -1958,6 +1963,3031 @@
                   "title": "Langston Hughes, *\"The Negro Artist and the Racial Mountain\"* (1926) & Scopes Trial Transcript (1925)",
                   "type": "Literary Manifesto & Courtroom Transcript",
                   "hook": "Hughes urges Black writers to embrace their own culture without fear or apology, while Clarence Darrow questions William Jennings Bryan on science and scripture in Dayton, Tennessee."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-9",
+      "unitNumber": 9,
+      "title": "Unit 9: The Great Depression & the New Deal",
+      "summary": "What caused the 1929 Stock Market Crash and the Great Depression, how the Dust Bowl and mass unemployment devastated families, and how Franklin D. Roosevelt's First and Second New Deals expanded federal Relief, Recovery, and Reform—while facing critics from both the left and right, Supreme Court challenges, and uneven racial and labor exclusions.",
+      "chapters": [
+        {
+          "id": "ch-25",
+          "chapterNumber": 25,
+          "title": "The Stock Market Crash & the Great Depression (1929 – 1933)",
+          "pageRange": "220–235",
+          "essentialQuestion": "What caused the Great Depression, how did it devastate diverse American communities, and why did Herbert Hoover's response fall short?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Great Depression",
+              "Black Tuesday (Oct. 29, 1929)",
+              "buying on margin",
+              "bank runs",
+              "\"rugged individualism\"",
+              "Hoovervilles",
+              "Dust Bowl"
+            ],
+            "checkUnderstanding": [
+              "How did buying on margin, Black Tuesday (Oct. 29, 1929), and bank runs turn a stock crash into the Great Depression?",
+              "Why did Herbert Hoover's belief in \"rugged individualism\" make Americans blame him for Hoovervilles?",
+              "How did the Dust Bowl and Great Plains drought force Okies to leave their farms while cities saw breadlines / soup kitchens and mass unemployment (~25%)?"
+            ],
+            "discussion": [
+              "Why did Americans living in Hoovervilles feel that Herbert Hoover's \"rugged individualism\" was not enough to solve a nationwide economic collapse?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-25-1",
+              "sectionNumber": "25.1",
+              "title": "Causes of the Crash & Hoover's Response",
+              "pages": "220–227",
+              "keyFacts": [
+                "In the late 1920s, risky buying on margin inflated stock prices far above real company earnings, ending in panic on Black Tuesday (Oct. 29, 1929).",
+                "Terrified depositors triggered nationwide bank runs that wiped out savings, closed thousands of banks, and plunged the nation into the Great Depression.",
+                "President Herbert Hoover believed in \"rugged individualism\"—preferring voluntary charity and business cooperation over direct federal relief—so desperate families living in shantytowns bitterly nicknamed them Hoovervilles."
+              ],
+              "vocab": [
+                {
+                  "term": "Great Depression",
+                  "definition": "Severe global economic collapse from 1929 to 1941 marked by bank failures, plummeting production, and mass unemployment."
+                },
+                {
+                  "term": "Black Tuesday (Oct. 29, 1929)",
+                  "definition": "Day of record stock-market panic when 16 million shares were dumped, wiping out billions in paper wealth."
+                },
+                {
+                  "term": "buying on margin",
+                  "definition": "Borrowing money from a broker to buy stocks with only a small cash down payment."
+                },
+                {
+                  "term": "bank runs",
+                  "definition": "Panicked crowds rushing to withdraw savings all at once, forcing banks with depleted cash to fail."
+                },
+                {
+                  "term": "Herbert Hoover",
+                  "definition": "31st U.S. President (1929–1933) whose cautious, voluntary response failed to halt the Great Depression."
+                },
+                {
+                  "term": "\"rugged individualism\"",
+                  "definition": "Hoover's philosophy that citizens and local charities—not direct federal handouts—should solve economic hardship."
+                },
+                {
+                  "term": "Hoovervilles",
+                  "definition": "Makeshift shantytowns of scrap wood and tin built by homeless Americans during the Great Depression."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u9-depression-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Herbert Hoover's *\"Rugged Individualism\"* Speech (1928) vs. Bonus Army Veteran Account (1932)",
+                  "type": "Campaign Speech & Veteran Testimony",
+                  "hook": "Hoover warns that direct federal aid weakens self-reliance, while a 1932 Bonus Army veteran describes camping with his family in Washington before troops cleared the encampment."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-25-2",
+              "sectionNumber": "25.2",
+              "title": "The Human Toll & the Dust Bowl",
+              "pages": "228–235",
+              "keyFacts": [
+                "By 1933, mass unemployment (~25%) left millions of workers waiting in breadlines / soup kitchens for food, with Black and Mexican American workers often hit hardest by job losses.",
+                "On the Southern Plains, years of Great Plains drought and over-plowed soil created the Dust Bowl—massive dust storms that buried crops and ruined thousands of family farms.",
+                "Hundreds of thousands of displaced Plains families—often called Okies—packed into battered cars for California, where photographer Dorothea Lange (\"Migrant Mother\") captured their struggle for survival."
+              ],
+              "vocab": [
+                {
+                  "term": "Dust Bowl",
+                  "definition": "1930s ecological disaster of severe drought and choking dust storms across Oklahoma, Texas, Kansas, Colorado, and New Mexico."
+                },
+                {
+                  "term": "Okies",
+                  "definition": "Nickname for displaced Plains farm families—many from Oklahoma and Arkansas—who migrated west seeking farmwork."
+                },
+                {
+                  "term": "Great Plains drought",
+                  "definition": "Multi-year dry spell in the 1930s that turned stripped prairie topsoil into towering \"black blizzards.\""
+                },
+                {
+                  "term": "breadlines / soup kitchens",
+                  "definition": "Free food lines run by charities and cities for unemployed families during the 1930s."
+                },
+                {
+                  "term": "mass unemployment (~25%)",
+                  "definition": "Peak 1933 joblessness affecting one in four American workers, alongside widespread wage cuts."
+                },
+                {
+                  "term": "Dorothea Lange (\"Migrant Mother\")",
+                  "definition": "Documentary photographer whose 1936 portrait of Florence Owens Thompson became the iconic image of Depression hardship."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u9-dust-bowl-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Dorothea Lange's *\"Migrant Mother\"* (1936) & Mexican Repatriation Family Testimony",
+                  "type": "Documentary Photograph & Oral History",
+                  "hook": "Lange's portrait captures a mother's quiet resilience in a California pea-pickers' camp, while Mexican American families recount being pressured or deported out of the Southwest."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-26",
+          "chapterNumber": 26,
+          "title": "FDR, the New Deal & Its Critics (1933 – 1941)",
+          "pageRange": "236–251",
+          "essentialQuestion": "How did the First and Second New Deals expand federal power through Relief, Recovery, and Reform—and what were the limits and criticisms of Roosevelt's agenda?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Franklin D. Roosevelt (FDR)",
+              "First Hundred Days",
+              "Relief, Recovery, Reform",
+              "FDIC",
+              "Social Security Act (1935)",
+              "Wagner Act (unions)",
+              "Huey Long (\"Share Our Wealth\")",
+              "Court-Packing Plan (1937)"
+            ],
+            "checkUnderstanding": [
+              "How did Franklin D. Roosevelt (FDR) use the First Hundred Days, bank holiday, FDIC, CCC, PWA, TVA, and WPA to deliver Relief, Recovery, Reform?",
+              "How did the Social Security Act (1935) and Wagner Act (unions) create a lasting liberal welfare state—while still leaving out domestic and farm workers?",
+              "Why did critics like Huey Long (\"Share Our Wealth\"), Charles Coughlin, Francis Townsend, and the Supreme Court (Schechter Poultry v. U.S.) challenge FDR's New Deal?"
+            ],
+            "discussion": [
+              "Did the New Deal give the federal government too much power, or did the Great Depression require bold national action like Social Security and the WPA?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-26-1",
+              "sectionNumber": "26.1",
+              "title": "The First & Second New Deals (\"3 R's\")",
+              "pages": "236–243",
+              "keyFacts": [
+                "Elected in 1932, Franklin D. Roosevelt (FDR) promised a \"New Deal\" focused on Relief, Recovery, Reform, launching his First Hundred Days with a national bank holiday and the FDIC to restore trust in banks.",
+                "Alphabet agencies put millions to work: the CCC hired young men for conservation, the PWA and WPA built schools, bridges, and murals, and the TVA brought flood control and electricity to the rural South.",
+                "In the Second New Deal, FDR signed the Wagner Act (unions) protecting workers' right to organize and the Social Security Act (1935) for old-age pensions and unemployment insurance—though Southern lawmakers insisted on excluding domestic and agricultural workers, leaving out many Black and Hispanic workers."
+              ],
+              "vocab": [
+                {
+                  "term": "Franklin D. Roosevelt (FDR)",
+                  "definition": "32nd U.S. President (1933–1945) who led the nation through the Great Depression and World War II."
+                },
+                {
+                  "term": "First Hundred Days",
+                  "definition": "Burst of 15 major laws passed in spring 1933 during FDR's opening months in office."
+                },
+                {
+                  "term": "Relief, Recovery, Reform",
+                  "definition": "The \"3 R's\" of the New Deal: immediate aid for the unemployed (Relief), restarting the economy (Recovery), and preventing future crashes (Reform)."
+                },
+                {
+                  "term": "bank holiday",
+                  "definition": "1933 temporary four-day closure of all U.S. banks so federal inspectors could reopen only sound institutions."
+                },
+                {
+                  "term": "FDIC",
+                  "definition": "Federal Deposit Insurance Corporation, created in 1933 to insure personal bank deposits and stop bank runs."
+                },
+                {
+                  "term": "CCC",
+                  "definition": "Civilian Conservation Corps, employing young men in forestry, park trails, and flood-control camps."
+                },
+                {
+                  "term": "PWA",
+                  "definition": "Public Works Administration, funding large-scale bridges, dams, hospitals, and schools."
+                },
+                {
+                  "term": "TVA",
+                  "definition": "Tennessee Valley Authority, building hydroelectric dams to modernize and electrify the impoverished Tennessee Valley."
+                },
+                {
+                  "term": "WPA",
+                  "definition": "Works Progress Administration, employing 8.5 million Americans on roads, airports, public art, and theater projects."
+                },
+                {
+                  "term": "Social Security Act (1935)",
+                  "definition": "Landmark 1935 law creating federal retirement pensions, unemployment insurance, and aid for dependent children and disabled citizens."
+                },
+                {
+                  "term": "Wagner Act (unions)",
+                  "definition": "1935 National Labor Relations Act guaranteeing workers' right to form unions and bargain collectively."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u9-alphabet-soup-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "FDR's First Inaugural Address (1933) & Social Security Worker Eligibility Critique",
+                  "type": "Inaugural Speech & Policy Critique",
+                  "hook": "FDR rallies Americans that \"the only thing we have to fear is fear itself,\" while civil rights leaders point out that excluding farm and domestic workers leaves most Black workers uncovered."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-26-2",
+              "sectionNumber": "26.2",
+              "title": "Critics, the Supreme Court & the New Deal's Legacy",
+              "pages": "244–251",
+              "keyFacts": [
+                "Critics attacked from both sides: Huey Long (\"Share Our Wealth\"), radio priest Charles Coughlin, and Francis Townsend argued FDR did too little for the poor and elderly, while conservatives warned of excessive federal spending.",
+                "When the Supreme Court struck down major New Deal laws in Schechter Poultry v. U.S., FDR proposed his 1937 Court-Packing Plan (1937) to add up to six justices—a move Congress rejected to protect checks and balances.",
+                "Even though full employment did not return until World War II, the New Deal built a lasting liberal welfare state that reshaped Americans' expectations of government."
+              ],
+              "vocab": [
+                {
+                  "term": "Huey Long (\"Share Our Wealth\")",
+                  "definition": "Louisiana senator who proposed taxing large fortunes to guarantee every family a $5,000 home and annual income."
+                },
+                {
+                  "term": "Charles Coughlin",
+                  "definition": "Detroit radio priest who initially backed FDR before attacking New Deal banking policies to millions of listeners."
+                },
+                {
+                  "term": "Francis Townsend",
+                  "definition": "California physician who proposed $200 monthly government pensions for citizens over age 60, spurring Social Security."
+                },
+                {
+                  "term": "Court-Packing Plan (1937)",
+                  "definition": "FDR's controversial 1937 proposal to appoint up to six additional Supreme Court justices for justices over age 70."
+                },
+                {
+                  "term": "Schechter Poultry v. U.S.",
+                  "definition": "1935 Supreme Court ruling striking down the National Recovery Administration (NRA) as an unconstitutional delegation of power."
+                },
+                {
+                  "term": "liberal welfare state",
+                  "definition": "System in which the federal government accepts ongoing responsibility for economic stability, labor rights, and citizens' basic security."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Huey Long's *\"Every Man a King\"* Speech (1934) vs. FDR's *\"Court-Packing\"* Fireside Chat (1937)",
+                  "type": "Radio Address & Fireside Chat",
+                  "hook": "Long demands sweeping wealth redistribution to end poverty, while FDR argues an aging Supreme Court is blocking democratic laws needed for national recovery."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-10",
+      "unitNumber": 10,
+      "title": "Unit 10: World War II",
+      "summary": "How the United States moved from 1930s isolationism to global war after Pearl Harbor; how wartime mobilization ended the Great Depression and expanded roles for women and minorities alongside Japanese American incarceration under Executive Order 9066; how Allied victories in Europe and the Pacific defeated Nazi Germany and Imperial Japan; and how the Holocaust, the atomic bombs, and the United Nations shaped the postwar world.",
+      "chapters": [
+        {
+          "id": "ch-27",
+          "chapterNumber": 27,
+          "title": "From Isolationism to Pearl Harbor (1933 – 1941)",
+          "pageRange": "252–267",
+          "essentialQuestion": "Why did the United States cling to neutrality during the 1930s, and how did escalating global aggression pull the nation into World War II?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "isolationism",
+              "appeasement",
+              "Neutrality Acts",
+              "Cash and Carry",
+              "Lend-Lease Act (1941)",
+              "Pearl Harbor (Dec. 7, 1941)",
+              "Axis Powers vs. Allies"
+            ],
+            "checkUnderstanding": [
+              "Why did Congress pass the Neutrality Acts in the 1930s, and how did Cash and Carry and the Lend-Lease Act (1941) gradually shift U.S. policy?",
+              "How did aggressive expansion by Adolf Hitler, Benito Mussolini, and Hideki Tojo challenge European appeasement?",
+              "What happened at Pearl Harbor (Dec. 7, 1941), and why did FDR call it \"a date which will live in infamy\"?"
+            ],
+            "discussion": [
+              "Should the United States have entered World War II earlier to stop fascist aggression, or was staying neutral until Pearl Harbor the right decision?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-27-1",
+              "sectionNumber": "27.1",
+              "title": "Global Fascism & U.S. Neutrality",
+              "pages": "252–259",
+              "keyFacts": [
+                "Still scarred by World War I and focused on the Great Depression, most Americans favored isolationism during the 1930s, leading Congress to pass Neutrality Acts banning arms sales and loans to warring nations.",
+                "Meanwhile, dictatorships expanded aggressively: Adolf Hitler in Nazi Germany, Benito Mussolini in fascist Italy, and military leader Hideki Tojo in Japan, while Britain and France initially tried appeasement to avoid war.",
+                "After Germany invaded Poland in 1939, President Roosevelt pushed Congress to allow Cash and Carry arms sales and then passed the Lend-Lease Act (1941) to supply Britain and later the Soviet Union with planes, ships, and food."
+              ],
+              "vocab": [
+                {
+                  "term": "isolationism",
+                  "definition": "Foreign policy of avoiding political and military alliances or conflicts abroad."
+                },
+                {
+                  "term": "Adolf Hitler",
+                  "definition": "Nazi dictator of Germany whose invasion of Poland in September 1939 triggered World War II in Europe."
+                },
+                {
+                  "term": "Benito Mussolini",
+                  "definition": "Fascist dictator of Italy who allied with Nazi Germany and invaded Ethiopia."
+                },
+                {
+                  "term": "Hideki Tojo",
+                  "definition": "Japanese army general and prime minister who backed Japan's expansion in China and the 1941 attack on Pearl Harbor."
+                },
+                {
+                  "term": "appeasement",
+                  "definition": "Diplomatic policy of granting territorial concessions to an aggressor (such as Hitler at Munich) in hopes of avoiding war."
+                },
+                {
+                  "term": "Neutrality Acts",
+                  "definition": "1935–1937 laws barring U.S. weapons sales, loans, and travel on ships of nations at war."
+                },
+                {
+                  "term": "Cash and Carry",
+                  "definition": "1939 policy allowing warring nations to buy U.S. arms if they paid cash and hauled them on their own ships."
+                },
+                {
+                  "term": "Lend-Lease Act (1941)",
+                  "definition": "1941 law authorizing the president to lend or lease weapons and supplies to nations vital to U.S. defense, making America the \"arsenal of democracy.\""
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "FDR's *\"Four Freedoms\"* / Lend-Lease Speech (1941) vs. Charles Lindbergh's America First Speech",
+                  "type": "Presidential Address & Isolationist Speech",
+                  "hook": "Roosevelt argues supporting Britain defends freedom of speech, worship, and safety worldwide, while aviator Charles Lindbergh warns U.S. involvement will bring ruin at home."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-27-2",
+              "sectionNumber": "27.2",
+              "title": "Pearl Harbor & Entering the War",
+              "pages": "260–267",
+              "keyFacts": [
+                "As Japan seized parts of China and Southeast Asia, the United States cut off vital oil and steel shipments, raising tensions across the Pacific.",
+                "On Sunday morning, December 7, 1941, Japanese carrier planes launched a surprise attack on the U.S. naval base at Pearl Harbor (Dec. 7, 1941) in Hawaii, killing over 2,400 Americans and sinking or damaging eight battleships.",
+                "The next day, FDR addressed Congress calling December 7 \"a date which will live in infamy,\" winning an immediate declaration of war and uniting the Allies against the Axis Powers vs. Allies."
+              ],
+              "vocab": [
+                {
+                  "term": "Pearl Harbor (Dec. 7, 1941)",
+                  "definition": "Surprise Japanese air raid on the U.S. Pacific Fleet in Hawaii that brought the United States into World War II."
+                },
+                {
+                  "term": "\"a date which will live in infamy\"",
+                  "definition": "Famous opening line of FDR's December 8, 1941 speech asking Congress to declare war on Japan."
+                },
+                {
+                  "term": "Axis Powers vs. Allies",
+                  "definition": "World War II coalitions pitting Germany, Italy, and Japan (Axis) against the U.S., Britain, the Soviet Union, China, and partners (Allies)."
+                },
+                {
+                  "term": "declaration of war",
+                  "definition": "Congressional vote on December 8, 1941 formally entering World War II against Japan, followed days later by Germany and Italy declaring war on the U.S."
+                },
+                {
+                  "term": "U.S. oil & steel embargo on Japan",
+                  "definition": "1941 U.S. freeze on oil and scrap metal exports to Japan in response to Japanese expansion in China and Southeast Asia."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "FDR's War Message (Dec. 8, 1941) & Pearl Harbor Eyewitness Account",
+                  "type": "Presidential Address & Survivor Testimony",
+                  "hook": "Roosevelt pledges absolute victory after the unprovoked strike, while a sailor aboard the USS West Virginia describes smoke, burning oil, and rescue efforts."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-28",
+          "chapterNumber": 28,
+          "title": "The WWII Home Front — Opportunity & Injustice (1941 – 1945)",
+          "pageRange": "268–283",
+          "essentialQuestion": "How did wartime mobilization pull the U.S. out of the Great Depression and expand opportunities for women and minorities—while also producing stark civil-liberties violations?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "War Production Board",
+              "rationing",
+              "Rosie the Riveter",
+              "Executive Order 9066",
+              "Korematsu v. United States (1944)",
+              "Double V Campaign",
+              "Tuskegee Airmen",
+              "A. Philip Randolph"
+            ],
+            "checkUnderstanding": [
+              "How did the War Production Board, rationing, victory gardens, war bonds, OPA (price controls), and Rosie the Riveter mobilize the economy and bring the end of Great Depression?",
+              "Why did the U.S. government force ~120,000 people into Japanese American internment/incarceration under Executive Order 9066, and how did the Supreme Court rule in Korematsu v. United States (1944)?",
+              "How did the Double V Campaign, Tuskegee Airmen, Navajo Code Talkers, and A. Philip Randolph push for civil rights during the war?"
+            ],
+            "discussion": [
+              "How could the United States fight for freedom abroad while forcing Japanese Americans into incarceration camps and maintaining segregated military units at home?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-28-1",
+              "sectionNumber": "28.1",
+              "title": "Mobilization, Rationing & Women at Work",
+              "pages": "268–275",
+              "keyFacts": [
+                "Wartime spending brought the end of Great Depression almost overnight as the War Production Board converted auto and appliance factories to build tanks, planes, and ships.",
+                "To curb inflation and supply troops, the OPA (price controls) managed prices and rationing coupons for gas, sugar, meat, and tires, while families planted victory gardens and bought war bonds.",
+                "With millions of men in uniform, women entered factories, shipyards, and offices in record numbers, symbolized by the cultural icon Rosie the Riveter."
+              ],
+              "vocab": [
+                {
+                  "term": "War Production Board",
+                  "definition": "Federal agency directing factories to shift from civilian consumer goods to weapons, tanks, and aircraft."
+                },
+                {
+                  "term": "rationing",
+                  "definition": "Government limits on the amount of scarce goods—like sugar, meat, coffee, and gasoline—civilians could buy during the war."
+                },
+                {
+                  "term": "victory gardens",
+                  "definition": "Backyard and community vegetable gardens planted by millions of Americans to free up farm crops for soldiers."
+                },
+                {
+                  "term": "war bonds",
+                  "definition": "Government savings bonds sold to civilians to finance the war effort and soak up extra spending money."
+                },
+                {
+                  "term": "Rosie the Riveter",
+                  "definition": "Wartime cultural symbol representing millions of women working in defense factories, shipyards, and welding shops."
+                },
+                {
+                  "term": "OPA (price controls)",
+                  "definition": "Office of Price Administration, which froze prices and rents and ran wartime rationing to prevent inflation."
+                },
+                {
+                  "term": "end of Great Depression",
+                  "definition": "Return to full employment during 1941–1944 driven by massive federal defense production."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Rosie the Riveter Propaganda Poster & Female Shipyard Worker Oral History",
+                  "type": "Wartime Poster & Oral History",
+                  "hook": "Wartime posters celebrate women's strength in defense plants, while a female welder recalls the pride of earning high wages alongside pressure to step aside when men returned."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-28-2",
+              "sectionNumber": "28.2",
+              "title": "Japanese American Incarceration, Double V & Civil Rights",
+              "pages": "276–283",
+              "keyFacts": [
+                "Amid wartime panic and anti-Asian prejudice, President Roosevelt signed Executive Order 9066 in 1942, forcing ~120,000 people—two-thirds U.S.-born citizens—into guarded Japanese American internment/incarceration camps, upheld in Korematsu v. United States (1944).",
+                "Black Americans launched the Double V Campaign—victory over fascism abroad and victory over racism at home—while labor leader A. Philip Randolph threatened a March on Washington to win fairer defense jobs.",
+                "Despite segregation and discrimination, heroes including the Black Tuskegee Airmen pilots and the Navajo Code Talkers—whose unbreakable Indigenous language protected Pacific military messages—made vital contributions to Allied victory."
+              ],
+              "vocab": [
+                {
+                  "term": "Executive Order 9066",
+                  "definition": "1942 presidential order authorizing the U.S. Army to remove Japanese Americans from the West Coast into inland detention camps."
+                },
+                {
+                  "term": "Japanese American internment/incarceration",
+                  "definition": "Forced wartime confinement of ~120,000 Japanese Americans in 10 isolated camps without charges or trials."
+                },
+                {
+                  "term": "Korematsu v. United States (1944)",
+                  "definition": "1944 Supreme Court ruling upholding Japanese American exclusion as a wartime \"military necessity.\""
+                },
+                {
+                  "term": "Double V Campaign",
+                  "definition": "African American wartime campaign calling for double victory: defeating fascism overseas and ending racism at home."
+                },
+                {
+                  "term": "Tuskegee Airmen",
+                  "definition": "First African American military aviators in the U.S. Army Air Forces, famed for protecting Allied bombers over Europe."
+                },
+                {
+                  "term": "Navajo Code Talkers",
+                  "definition": "Navajo Marines who used their complex unwritten language to transmit secure, unbroken military codes in the Pacific."
+                },
+                {
+                  "term": "A. Philip Randolph",
+                  "definition": "Black labor leader whose 1941 threatened March on Washington pressured FDR to ban discrimination in defense industries."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u10-internment-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "*Korematsu v. United States* Majority Opinion (1944) vs. Justice Robert Jackson's Dissent",
+                  "type": "Supreme Court Opinions",
+                  "hook": "Justice Hugo Black upholds removal on grounds of military urgency, while Justice Jackson warns the ruling lies around \"like a loaded weapon\" against civil liberties."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-29",
+          "chapterNumber": 29,
+          "title": "The European & North African Theaters (1942 – 1945)",
+          "pageRange": "284–299",
+          "essentialQuestion": "How did the Allies coordinate strategy across North Africa, Italy, and Western Europe to defeat Nazi Germany—and what did the liberation of Europe reveal?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "\"Europe First\" strategy",
+              "Dwight D. Eisenhower",
+              "D-Day (June 6, 1944)",
+              "Battle of the Bulge",
+              "V-E Day (May 8, 1945)",
+              "Yalta Conference",
+              "Holocaust",
+              "Nuremberg Trials"
+            ],
+            "checkUnderstanding": [
+              "Why did the Allies adopt a \"Europe First\" strategy, moving from North Africa (El Alamein) to D-Day (June 6, 1944) at Normandy and the Battle of the Bulge?",
+              "What did Allied troops discover during the liberation of camps, and how did the Nuremberg Laws lead to the Holocaust?",
+              "How did the Nuremberg Trials establish accountability for war crimes and genocide?"
+            ],
+            "discussion": [
+              "Why is it important to study both Allied military victories like D-Day and the failures of Western nations to rescue more Jewish refugees during the Holocaust?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-29-1",
+              "sectionNumber": "29.1",
+              "title": "\"Europe First,\" D-Day & Victory in Europe",
+              "pages": "284–291",
+              "keyFacts": [
+                "Even after Pearl Harbor, Roosevelt and British Prime Minister Winston Churchill agreed on a \"Europe First\" strategy, seeing Nazi Germany as the most dangerous threat.",
+                "After pushing Axis forces out of North Africa (El Alamein) and invading Italy, Allied commander Dwight D. Eisenhower launched D-Day (June 6, 1944)—a massive amphibious landing across the beaches of Normandy, France.",
+                "Despite a fierce German counterattack in the Battle of the Bulge, Allied forces from the west and Soviet troops from the east met in Germany, forcing Nazi surrender on V-E Day (May 8, 1945) shortly after the Yalta Conference mapped postwar occupation."
+              ],
+              "vocab": [
+                {
+                  "term": "\"Europe First\" strategy",
+                  "definition": "Allied decision to concentrate primary resources on defeating Nazi Germany before turning full strength on Japan."
+                },
+                {
+                  "term": "Dwight D. Eisenhower",
+                  "definition": "Supreme Allied Commander in Europe who directed Operation Torch, D-Day, and the liberation of Western Europe."
+                },
+                {
+                  "term": "North Africa (El Alamein)",
+                  "definition": "1942–1943 desert campaigns where British and U.S. forces defeated German and Italian armies, opening the Mediterranean."
+                },
+                {
+                  "term": "D-Day (June 6, 1944)",
+                  "definition": "Largest amphibious invasion in history, landing over 150,000 Allied troops on Normandy beaches to liberate France."
+                },
+                {
+                  "term": "Normandy",
+                  "definition": "Coastal region of northern France where Allied forces established a permanent Western Front foothold in June 1944."
+                },
+                {
+                  "term": "Battle of the Bulge",
+                  "definition": "Germany's last major winter offensive in December 1944, repelled by Allied troops in Belgium's Ardennes Forest."
+                },
+                {
+                  "term": "V-E Day (May 8, 1945)",
+                  "definition": "Victory in Europe Day, celebrating Germany's unconditional surrender."
+                },
+                {
+                  "term": "Yalta Conference",
+                  "definition": "February 1945 meeting of Roosevelt, Churchill, and Stalin agreeing to divide Germany and hold free elections in Eastern Europe."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u10-europe-theater-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "General Eisenhower's D-Day Order of the Day (June 6, 1944) & Infantry Soldier's Letter",
+                  "type": "Military Order & Soldier Letter",
+                  "hook": "Eisenhower tells troops the \"eyes of the world are upon you,\" while an infantryman describes wading ashore through surf and machine-gun fire at Omaha Beach."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-29-2",
+              "sectionNumber": "29.2",
+              "title": "The Holocaust & U.S. Response",
+              "pages": "292–299",
+              "keyFacts": [
+                "Beginning with discriminatory Nuremberg Laws in 1935, Nazi Germany escalated persecution into the Holocaust—the systematic genocide of six million European Jews alongside millions of Roma, disabled people, Soviet prisoners, and political dissidents.",
+                "Across occupied Europe, Nazis built concentration & extermination camps such as Auschwitz–Birkenau, while strict 1930s U.S. immigration quotas turned away many Jewish refugees.",
+                "After the 1945 liberation of camps shocked the world, Allied judges held the Nuremberg Trials, establishing that \"following orders\" is no defense for war crimes and genocide."
+              ],
+              "vocab": [
+                {
+                  "term": "Holocaust",
+                  "definition": "State-sponsored Nazi genocide during WWII that murdered six million European Jews and millions of others."
+                },
+                {
+                  "term": "concentration & extermination camps",
+                  "definition": "Nazi prison, forced-labor, and mass-murder camps—such as Dachau and Auschwitz–Birkenau—used to enslave and kill targeted groups."
+                },
+                {
+                  "term": "Nuremberg Laws",
+                  "definition": "1935 Nazi racial laws stripping German Jews of citizenship, civil rights, and marriage rights."
+                },
+                {
+                  "term": "genocide",
+                  "definition": "Deliberate, systematic destruction of a racial, ethnic, religious, or national group."
+                },
+                {
+                  "term": "liberation of camps",
+                  "definition": "1945 Allied and Soviet entry into Nazi camps, exposing mass graves and starving survivors to the world."
+                },
+                {
+                  "term": "Nuremberg Trials",
+                  "definition": "1945–1946 international war-crimes trials in Germany prosecuting Nazi leaders for crimes against peace and humanity."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Allied Camp Liberator Testimony (1945) & Debate Over U.S. Refugee Policy (*SS St. Louis*)",
+                  "type": "Liberator Account & Historical Policy Debate",
+                  "hook": "An American soldier recounts the horror of liberating Buchenwald, paired with accounts of the 1939 ship MS St. Louis turned away from U.S. shores."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-30",
+          "chapterNumber": 30,
+          "title": "The Pacific Theater, Atomic Bombs & Postwar Order (1942 – 1945)",
+          "pageRange": "300–315",
+          "essentialQuestion": "How did the U.S. defeat Japan across the Pacific—and why does the decision to drop the atomic bombs remain one of history's most debated moments?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Battle of Midway (1942)",
+              "island-hopping",
+              "Iwo Jima",
+              "Okinawa",
+              "Manhattan Project",
+              "Hiroshima & Nagasaki (Aug. 1945)",
+              "United Nations (1945)",
+              "G.I. Bill (1944)"
+            ],
+            "checkUnderstanding": [
+              "How did the Battle of Midway (1942) and the island-hopping strategy led by Douglas MacArthur and Chester Nimitz push Allied forces toward Japan?",
+              "Why did fierce fighting at Guadalcanal, Iwo Jima, and Okinawa—including kamikaze attacks—shape debate over invading Japan?",
+              "What was the Manhattan Project, and why do historians debate President Truman's decision to drop atomic bombs on Hiroshima & Nagasaki (Aug. 1945)?"
+            ],
+            "discussion": [
+              "Did the United States need to drop atomic bombs on Hiroshima and Nagasaki to end World War II, or should leaders have pursued a non-combat demonstration or negotiated surrender?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-30-1",
+              "sectionNumber": "30.1",
+              "title": "Island-Hopping Across the Pacific",
+              "pages": "300–307",
+              "keyFacts": [
+                "After early Japanese victories, the U.S. Navy sank four Japanese aircraft carriers at the Battle of Midway (1942), turning the tide of the Pacific war.",
+                "Led by General Douglas MacArthur and Admiral Chester Nimitz, U.S. forces used island-hopping—bypassing heavily fortified islands to seize strategic airfields from Guadalcanal to the Philippines.",
+                "By 1945, brutal battles at Iwo Jima and Okinawa—marked by desperate Japanese kamikaze suicide pilots and massive casualties—convinced U.S. planners an invasion of mainland Japan would cost huge numbers of Allied and Japanese lives."
+              ],
+              "vocab": [
+                {
+                  "term": "Battle of Midway (1942)",
+                  "definition": "June 1942 naval-air victory in which U.S. carriers sank four Japanese carriers, halting Japan's Pacific advance."
+                },
+                {
+                  "term": "island-hopping",
+                  "definition": "Allied Pacific strategy of capturing key islands for airbases while bypassing heavily defended Japanese strongholds."
+                },
+                {
+                  "term": "Douglas MacArthur",
+                  "definition": "U.S. Army general commanding Allied forces in the Southwest Pacific and later overseeing occupied Japan."
+                },
+                {
+                  "term": "Chester Nimitz",
+                  "definition": "Commander-in-Chief of the U.S. Pacific Fleet who directed the Central Pacific island-hopping drive."
+                },
+                {
+                  "term": "Guadalcanal",
+                  "definition": "Six-month 1942–1943 battle in the Solomon Islands marking the first major U.S. land offensive in the Pacific."
+                },
+                {
+                  "term": "Iwo Jima",
+                  "definition": "Tiny volcanic island captured by U.S. Marines in early 1945 at high cost to provide emergency B-29 bomber runways."
+                },
+                {
+                  "term": "Okinawa",
+                  "definition": "Bloody 1945 island battle just south of Japan involving heavy civilian losses and fierce kamikaze attacks."
+                },
+                {
+                  "term": "kamikaze",
+                  "definition": "Japanese suicide pilots who deliberately crashed explosive-laden planes into Allied warships."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u10-pacific-theater-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "U.S. Marine Account of Iwo Jima & Japanese Perspective from Okinawa (1945)",
+                  "type": "Combat Memoirs",
+                  "hook": "A Marine describes inch-by-inch fighting across volcanic ash, while a Japanese survivor recounts the devastation of civilian communities on Okinawa."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-30-2",
+              "sectionNumber": "30.2",
+              "title": "The Manhattan Project, Atomic Bombs & Legacy",
+              "pages": "308–315",
+              "keyFacts": [
+                "Working in secret under physicist J. Robert Oppenheimer, the Manhattan Project built the world's first atomic weapons by July 1945.",
+                "After Japan rejected the Potsdam Declaration warning of \"prompt and utter destruction,\" President Harry Truman ordered atomic bombings of Hiroshima & Nagasaki (Aug. 1945), killing over 100,000 people immediately and prompting Japan's surrender.",
+                "At home, the G.I. Bill (1944) helped millions of returning veterans attend college and buy homes, while abroad the United Nations (1945) formed to preserve peace—even as tensions from Yalta/Potsdam, Soviet entry into the Pacific war, and the U.S. atomic monopoly set up Unit 11: The Early Cold War (1945–1960)."
+              ],
+              "vocab": [
+                {
+                  "term": "Manhattan Project",
+                  "definition": "Top-secret U.S. wartime scientific program that developed the atomic bomb."
+                },
+                {
+                  "term": "J. Robert Oppenheimer",
+                  "definition": "Theoretical physicist who directed the Los Alamos laboratory that built the atomic bomb."
+                },
+                {
+                  "term": "Hiroshima & Nagasaki (Aug. 1945)",
+                  "definition": "Two Japanese cities destroyed by U.S. atomic bombs on August 6 and August 9, 1945, forcing Japan's surrender."
+                },
+                {
+                  "term": "Potsdam Declaration",
+                  "definition": "July 1945 Allied ultimatum demanding Japan's unconditional surrender or facing total destruction."
+                },
+                {
+                  "term": "United Nations (1945)",
+                  "definition": "International peacekeeping organization founded in 1945 to replace the failed League of Nations."
+                },
+                {
+                  "term": "G.I. Bill (1944)",
+                  "definition": "Servicemen's Readjustment Act providing WWII veterans with college tuition, job training, and low-interest home loans."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Harry Truman's Hiroshima Announcement (Aug. 1945) vs. Scientists' *Franck Report* Petition",
+                  "type": "Presidential Statement & Scientist Petition",
+                  "hook": "Truman declares the bomb shortened the war and saved lives, while Manhattan Project scientists urge a non-combat demonstration first to avoid an atomic arms race."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-11",
+      "unitNumber": 11,
+      "title": "Unit 11: The Early Cold War & 1950s America",
+      "summary": "How the United States adopted containment from the Marshall Plan and Berlin Airlift to the Korean War; how domestic fears of communism fueled HUAC, loyalty checks, and McCarthyism; and how 1950s suburban prosperity and the baby boom unfolded alongside redlining and historic early Civil Rights breakthroughs.",
+      "chapters": [
+        {
+          "id": "ch-31",
+          "chapterNumber": 31,
+          "title": "Origins of the Cold War & the Korean War (1945 – 1953)",
+          "pageRange": "316–331",
+          "essentialQuestion": "How did the United States move from wartime cooperation with the Soviet Union to a global policy of containment—and how did that strategy play out in Europe and Korea?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Cold War",
+              "Iron Curtain",
+              "containment",
+              "Truman Doctrine (1947)",
+              "Marshall Plan",
+              "NATO (1949)",
+              "Korean War (1950–1953)",
+              "brinkmanship"
+            ],
+            "checkUnderstanding": [
+              "How did the Truman Doctrine (1947), Marshall Plan, Berlin Airlift (1948–49), and NATO (1949) put containment into practice against the Iron Curtain and Warsaw Pact?",
+              "Why did the Chinese Revolution (1949) under Mao Zedong and North Korea's 1950 invasion across the 38th parallel lead to the Korean War (1950–1953)?",
+              "How did President Truman and General Douglas MacArthur disagree over fighting a limited war versus brinkmanship?"
+            ],
+            "discussion": [
+              "Was the Cold War caused primarily by Soviet expansion in Eastern Europe, U.S. economic and atomic power, or mutual suspicion after World War II?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-31-1",
+              "sectionNumber": "31.1",
+              "title": "Containment, the Marshall Plan & NATO",
+              "pages": "316–323",
+              "keyFacts": [
+                "After 1945, wartime cooperation collapsed into the Cold War as Soviet leader Joseph Stalin established pro-Soviet governments across Eastern Europe as a defensive buffer, prompting Winston Churchill to warn of an Iron Curtain dividing the continent.",
+                "President Truman adopted containment—stopping communism from spreading further—by announcing the Truman Doctrine (1947) to aid Greece and Turkey and launching the Marshall Plan ($13 billion) to rebuild Western Europe's economies.",
+                "When the USSR blockaded West Berlin in 1948, the U.S. and Britain supplied the city by plane in the Berlin Airlift (1948–49), leading Western nations to form NATO (1949) while the Soviet bloc later formed the Warsaw Pact."
+              ],
+              "vocab": [
+                {
+                  "term": "Cold War",
+                  "definition": "45-year ideological, diplomatic, and nuclear rivalry (1945–1991) between the United States and the Soviet Union without direct superpower combat."
+                },
+                {
+                  "term": "Iron Curtain",
+                  "definition": "Winston Churchill's 1946 phrase describing the political and military barrier dividing Soviet-controlled Eastern Europe from the West."
+                },
+                {
+                  "term": "containment",
+                  "definition": "U.S. Cold War strategy aimed at preventing communism from spreading into new countries rather than invading existing communist states."
+                },
+                {
+                  "term": "Truman Doctrine (1947)",
+                  "definition": "1947 pledge by President Truman to provide military and economic aid to nations resisting communist pressure, starting with Greece and Turkey."
+                },
+                {
+                  "term": "Marshall Plan",
+                  "definition": "U.S. program (1948–1951) investing ~$13 billion to rebuild war-torn Western Europe and deter communist electoral gains."
+                },
+                {
+                  "term": "Berlin Airlift (1948–49)",
+                  "definition": "Yearlong Anglo-American airlift delivering food and coal to blockaded West Berlin until Stalin lifted the blockade."
+                },
+                {
+                  "term": "NATO (1949)",
+                  "definition": "North Atlantic Treaty Organization, a collective military alliance uniting the U.S., Canada, and Western Europe."
+                },
+                {
+                  "term": "Warsaw Pact",
+                  "definition": "1955 Soviet-led military alliance of Eastern European communist states formed in response to West Germany joining NATO."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u11-europe-cold-war-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "George Kennan's *\"Long Telegram\"* (1946) / Truman Doctrine vs. Soviet Ambassador Novikov's Telegram",
+                  "type": "Diplomatic Cables & Policy Speech",
+                  "hook": "Kennan argues Soviet power is inherently expansionist and must be firmly contained, while Soviet Ambassador Nikolai Novikov warns that U.S. overseas bases and atomic power seek world dominance."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-31-2",
+              "sectionNumber": "31.2",
+              "title": "The Korean War & Eisenhower's \"New Look\"",
+              "pages": "324–331",
+              "keyFacts": [
+                "Containment faced a major test in Asia in 1949 when Mao Zedong won the Chinese Revolution (1949), establishing the People's Republic of China.",
+                "In June 1950, communist North Korea crossed the 38th parallel to invade South Korea, launching the Korean War (1950–1953) in which U.S. and UN troops under General Douglas MacArthur pushed north before Chinese forces intervened.",
+                "After Truman dismissed MacArthur to avoid a wider war with China and signed a 1953 armistice, President Dwight D. Eisenhower shifted toward brinkmanship—relying on nuclear deterrence to contain communism while keeping defense budgets in check."
+              ],
+              "vocab": [
+                {
+                  "term": "Chinese Revolution (1949)",
+                  "definition": "1949 victory of Mao Zedong's Chinese Communist Party over U.S.-backed Nationalists, creating the People's Republic of China."
+                },
+                {
+                  "term": "Mao Zedong",
+                  "definition": "Communist revolutionary leader who founded the People's Republic of China in 1949."
+                },
+                {
+                  "term": "Korean War (1950–1953)",
+                  "definition": "Conflict between UN/U.S.-backed South Korea and Soviet/Chinese-backed North Korea ending in a 1953 stalemate."
+                },
+                {
+                  "term": "38th parallel",
+                  "definition": "Line of latitude dividing North and South Korea after World War II."
+                },
+                {
+                  "term": "Douglas MacArthur",
+                  "definition": "U.S. general who led UN forces in Korea until Truman fired him in 1951 for publicly challenging limited-war policy."
+                },
+                {
+                  "term": "armistice",
+                  "definition": "July 1953 ceasefire halting Korean War fighting near the 38th parallel without a formal peace treaty."
+                },
+                {
+                  "term": "brinkmanship",
+                  "definition": "Eisenhower-era Cold War tactic of pushing crises to the edge of nuclear war to force Soviet concessions."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u11-korean-war-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Truman's Defense of Limited War in Korea vs. MacArthur's *\"No Substitute for Victory\"* Speech (1951)",
+                  "type": "Presidential Address & Congressional Speech",
+                  "hook": "Truman warns that attacking China risks World War III, while MacArthur tells Congress that appeasing aggression in Asia invites defeat."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-32",
+          "chapterNumber": 32,
+          "title": "The Second Red Scare & McCarthyism (1947 – 1954)",
+          "pageRange": "332–347",
+          "essentialQuestion": "Why did fears of communism at home lead to loyalty checks, blacklists, and McCarthyism—and how did those policies challenge constitutional civil liberties?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Second Red Scare",
+              "HUAC",
+              "Hollywood Ten",
+              "blacklisting",
+              "Julius & Ethel Rosenberg",
+              "Joseph McCarthy",
+              "McCarthyism",
+              "Army–McCarthy Hearings (1954)"
+            ],
+            "checkUnderstanding": [
+              "How did HUAC, the Federal Loyalty Program, the Hollywood Ten, blacklisting, and the Julius & Ethel Rosenberg trial reflect Second Red Scare fears?",
+              "How did Senator Joseph McCarthy use McCarthyism and witch hunt tactics to attack government officials and private citizens?",
+              "Why did journalist Edward R. Murrow and the televised Army–McCarthy Hearings (1954) lead to McCarthy's Senate censure?"
+            ],
+            "discussion": [
+              "Why were so many politicians and citizens afraid to speak out against McCarthyism during the early 1950s—and what finally broke his influence?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-32-1",
+              "sectionNumber": "32.1",
+              "title": "Loyalty Programs, HUAC & Hollywood",
+              "pages": "332–339",
+              "keyFacts": [
+                "During the Second Red Scare, real Cold War espionage concerns—including the spy trial and execution of Julius & Ethel Rosenberg—mixed with widespread panic over domestic subversion.",
+                "President Truman created the Federal Loyalty Program to screen millions of federal workers, while Congress's House Un-American Activities Committee (HUAC) investigated labor unions, teachers, and the film industry.",
+                "When ten writers and directors—the Hollywood Ten—refused to answer HUAC questions about their political beliefs, they were jailed for contempt and studios enforced blacklisting against hundreds of suspected leftists."
+              ],
+              "vocab": [
+                {
+                  "term": "Second Red Scare",
+                  "definition": "Late-1940s and 1950s wave of intense fear of domestic communist infiltration and espionage."
+                },
+                {
+                  "term": "HUAC",
+                  "definition": "House Un-American Activities Committee, congressional panel that investigated alleged communist influence in government, labor, and Hollywood."
+                },
+                {
+                  "term": "Hollywood Ten",
+                  "definition": "Ten screenwriters and directors jailed for refusing to testify before HUAC on First Amendment grounds in 1947."
+                },
+                {
+                  "term": "blacklisting",
+                  "definition": "Practice by employers and movie studios of banning suspected communists or leftists from working."
+                },
+                {
+                  "term": "Federal Loyalty Program",
+                  "definition": "1947 Truman executive program investigating federal employees' political associations for \"loyalty\" risks."
+                },
+                {
+                  "term": "Julius & Ethel Rosenberg",
+                  "definition": "American couple convicted and executed in 1953 for conspiring to pass atomic secrets to the Soviet Union."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "HUAC Interrogation Excerpt vs. Hollywood Ten / ACLU Defense (1947)",
+                  "type": "Committee Transcript & Civil Liberties Defense",
+                  "hook": "HUAC members demand witnesses name political associates, while the Hollywood Ten argue the First Amendment protects citizens' right to private political beliefs."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-32-2",
+              "sectionNumber": "32.2",
+              "title": "McCarthyism & the Army–McCarthy Hearings",
+              "pages": "340–347",
+              "keyFacts": [
+                "In 1950, Wisconsin Senator Joseph McCarthy claimed to hold a list of communists in the State Department, launching McCarthyism—a reckless witch hunt built on unsupported accusations.",
+                "For four years, fear of being labeled \"soft on communism\" kept many politicians quiet while careers were ruined by rumor and guilt by association.",
+                "In 1954, television journalist Edward R. Murrow exposed McCarthy's tactics on air, and the televised Army–McCarthy Hearings (1954) turned public opinion against him—leading to his Senate censure later that year."
+              ],
+              "vocab": [
+                {
+                  "term": "Joseph McCarthy",
+                  "definition": "Republican senator from Wisconsin whose sweeping anti-communist accusations dominated U.S. politics from 1950 to 1954."
+                },
+                {
+                  "term": "McCarthyism",
+                  "definition": "Practice of making sensational, unproven accusations of treason or disloyalty without proper evidence."
+                },
+                {
+                  "term": "witch hunt",
+                  "definition": "Campaign of public persecution targeting suspected dissidents based on fear rather than proof."
+                },
+                {
+                  "term": "Edward R. Murrow",
+                  "definition": "CBS broadcast journalist whose 1954 See It Now program challenged McCarthy using McCarthy's own recorded words."
+                },
+                {
+                  "term": "Army–McCarthy Hearings (1954)",
+                  "definition": "Televised 1954 Senate hearings investigating McCarthy's clashes with the U.S. Army that exposed his bullying tactics to millions."
+                },
+                {
+                  "term": "Senate censure",
+                  "definition": "Formal 1954 Senate condemnation of Senator McCarthy, effectively ending his political power."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "McCarthy's Wheeling Speech (1950) vs. Senator Margaret Chase Smith's *\"Declaration of Conscience\"* (1950)",
+                  "type": "Political Speech & Senate Address",
+                  "hook": "McCarthy claims traitors inside Washington are losing the Cold War, while Republican Senator Margaret Chase Smith warns against turning the Senate into a forum of character assassination."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-33",
+          "chapterNumber": 33,
+          "title": "1950s Prosperity, Suburbia & Early Civil Rights (1945 – 1960)",
+          "pageRange": "348–363",
+          "essentialQuestion": "Who benefited from the postwar economic boom and suburbanization—and how did early Civil Rights activists challenge segregation during the 1950s?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "G.I. Bill (1944)",
+              "baby boom",
+              "suburbanization",
+              "Levittown",
+              "Interstate Highway Act (1956)",
+              "Brown v. Board of Education (1954)",
+              "Montgomery Bus Boycott",
+              "Little Rock Nine (1957)"
+            ],
+            "checkUnderstanding": [
+              "How did the G.I. Bill (1944), baby boom, Levittown, Interstate Highway Act (1956), television, and rock and roll reshape 1950s life—and who was excluded from suburban growth?",
+              "How did Jackie Robinson, the desegregation of military (EO 9981), and Thurgood Marshall's victory in Brown v. Board of Education (1954) challenge Jim Crow?",
+              "How did Emmett Till (1955), Rosa Parks, the Montgomery Bus Boycott, Martin Luther King Jr., and the Little Rock Nine (1957) advance the Civil Rights movement?"
+            ],
+            "discussion": [
+              "Why did teenagers embrace rock and roll and writers criticize 1950s suburban conformity even during a period of strong economic growth?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-33-1",
+              "sectionNumber": "33.1",
+              "title": "The G.I. Bill, Suburbia & Countercultural Critics",
+              "pages": "348–355",
+              "keyFacts": [
+                "Fueled by war savings and the G.I. Bill (1944), postwar America experienced a massive baby boom and rapid suburbanization in planned communities like Levittown, connected by the 1956 Interstate Highway Act (1956).",
+                "Television entered nearly every living room with shared sitcoms and ads, while young people embraced rock and roll pioneered by Black and white artists like Chuck Berry, Little Richard, and Elvis Presley.",
+                "Yet postwar prosperity was unequal: discriminatory bank redlining and unequal G.I. Bill access shut many Black veterans out of suburban homeownership, while Beat writers questioned middle-class conformity."
+              ],
+              "vocab": [
+                {
+                  "term": "G.I. Bill (1944)",
+                  "definition": "Federal law providing WWII veterans with college tuition and low-interest home mortgages—though local administration often discriminated against Black veterans."
+                },
+                {
+                  "term": "baby boom",
+                  "definition": "Sharp surge in U.S. birthrates between 1946 and 1964, adding over 75 million Americans."
+                },
+                {
+                  "term": "suburbanization",
+                  "definition": "Mass movement of middle-class families from cities and rural towns to newly built suburbs."
+                },
+                {
+                  "term": "Levittown",
+                  "definition": "Mass-produced, affordable postwar suburban housing developments—initially restricted to white buyers by restrictive covenants."
+                },
+                {
+                  "term": "Interstate Highway Act (1956)",
+                  "definition": "1956 law funding 41,000 miles of high-speed highways for cars, trucking, and Cold War defense."
+                },
+                {
+                  "term": "television",
+                  "definition": "Dominant 1950s household medium that shaped national consumer tastes, politics, and family culture."
+                },
+                {
+                  "term": "rock and roll",
+                  "definition": "1950s youth music blending rhythm and blues, gospel, and country that alarmed traditionalists and bridged cultural lines."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u11-baby-boom-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "1950s Levittown Brochure vs. Beat Generation & Housing Redlining Critique",
+                  "type": "Sales Brochure & Cultural/Housing Critique",
+                  "hook": "Levittown ads promise affordable suburban bliss for returning veterans, while critics highlight racial exclusion clauses and stifling social conformity."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-33-2",
+              "sectionNumber": "33.2",
+              "title": "Early Civil Rights Breakthroughs",
+              "pages": "356–363",
+              "keyFacts": [
+                "In 1947–1948, Jackie Robinson broke Major League Baseball's color barrier and President Truman issued the desegregation of military (EO 9981), while NAACP lawyer Thurgood Marshall won Brown v. Board of Education (1954) declaring segregated public schools unconstitutional.",
+                "In 1955, the brutal lynching of 14-year-old Emmett Till (1955) in Mississippi shocked the nation after his mother insisted on an open-casket funeral, months before Rosa Parks sparked the 381-day Montgomery Bus Boycott led by Martin Luther King Jr.",
+                "When Arkansas's governor blocked nine Black students—the Little Rock Nine (1957)—from entering Central High School, President Eisenhower sent federal paratroopers to enforce the Supreme Court's ruling."
+              ],
+              "vocab": [
+                {
+                  "term": "desegregation of military (EO 9981)",
+                  "definition": "1948 Truman executive order ending racial segregation in the U.S. armed forces."
+                },
+                {
+                  "term": "Jackie Robinson",
+                  "definition": "Baseball star who broke Major League Baseball's color barrier with the Brooklyn Dodgers in 1947."
+                },
+                {
+                  "term": "Brown v. Board of Education (1954)",
+                  "definition": "Unanimous 1954 Supreme Court decision ruling segregated public schools unconstitutional under the 14th Amendment."
+                },
+                {
+                  "term": "Thurgood Marshall",
+                  "definition": "Chief NAACP legal strategist who argued Brown v. Board and later became the first Black Supreme Court Justice."
+                },
+                {
+                  "term": "Emmett Till (1955)",
+                  "definition": "14-year-old Black boy murdered in Mississippi in 1955; his open-casket funeral galvanized a generation of Civil Rights activists."
+                },
+                {
+                  "term": "Rosa Parks",
+                  "definition": "NAACP activist whose 1955 arrest for refusing to give up her Montgomery bus seat launched the bus boycott."
+                },
+                {
+                  "term": "Montgomery Bus Boycott",
+                  "definition": "Yearlong 1955–1956 Black boycott in Alabama that desegregated city buses and launched MLK Jr. to national prominence."
+                },
+                {
+                  "term": "Martin Luther King Jr.",
+                  "definition": "Baptist minister and nonviolent Civil Rights leader who rose to prominence leading the Montgomery Bus Boycott."
+                },
+                {
+                  "term": "Little Rock Nine (1957)",
+                  "definition": "Nine Black students escorted by U.S. Army paratroopers to integrate Little Rock's Central High School in 1957."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "*Brown v. Board of Education* Unanimous Opinion (1954) vs. Southern Manifesto (1956)",
+                  "type": "Supreme Court Opinion & Congressional Protest",
+                  "hook": "Chief Justice Earl Warren declares separate educational facilities inherently unequal, while 101 Southern lawmakers pledge to resist integration by all \"lawful means.\""
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-12",
+      "unitNumber": 12,
+      "title": "Unit 12: The 1960s, Civil Rights & Vietnam",
+      "summary": "How JFK's New Frontier and LBJ's Great Society expanded federal programs amid Cold War crises; how Civil Rights activists dismantled legal segregation while Black Power debated new paths; how the Vietnam War fractured public trust; and how feminist, Chicano, Indigenous, environmental, and youth movements reshaped American society.",
+      "chapters": [
+        {
+          "id": "ch-34",
+          "chapterNumber": 34,
+          "title": "JFK, LBJ & the Cold War Brink (1960 – 1968)",
+          "pageRange": "364–379",
+          "essentialQuestion": "How did the Kennedy and Johnson administrations pursue both ambitious domestic reform and high-stakes Cold War containment?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "John F. Kennedy (JFK)",
+              "New Frontier",
+              "Bay of Pigs (1961)",
+              "Cuban Missile Crisis (1962)",
+              "Lyndon B. Johnson (LBJ)",
+              "Great Society",
+              "Medicare",
+              "Miranda v. Arizona (1966)"
+            ],
+            "checkUnderstanding": [
+              "How did the Election of 1960 (TV debates) elect JFK, and how did he respond to the Bay of Pigs (1961), Berlin Wall (1961), and Cuban Missile Crisis (1962)?",
+              "How did LBJ's Great Society—including the War on Poverty, Medicare, Medicaid, Head Start, and Immigration Act of 1965—expand the federal safety net?",
+              "How did the Warren Court expand rights for accused citizens in cases like Miranda v. Arizona (1966)?"
+            ],
+            "discussion": [
+              "Why did the Great Society cut poverty significantly in the 1960s while still drawing sharp criticism from conservatives?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-34-1",
+              "sectionNumber": "34.1",
+              "title": "JFK's New Frontier & the Cuban Missile Crisis",
+              "pages": "364–371",
+              "keyFacts": [
+                "In the Election of 1960 (TV debates), Democrat John F. Kennedy (JFK) narrowly defeated Richard Nixon, launching his New Frontier agenda with the Peace Corps and a Space Race (moon goal) to land Americans on the Moon.",
+                "Abroad, Kennedy suffered a humiliating defeat in the 1961 CIA-backed Bay of Pigs (1961) invasion of Cuba and watched East Germany erect the Berlin Wall (1961).",
+                "In October 1962, U.S. spy planes spotted Soviet nuclear missiles in Cuba, sparking the 13-day Cuban Missile Crisis (1962)—resolved peacefully through a U.S. naval blockade and diplomacy—just a year before the 1963 JFK assassination (1963) in Dallas."
+              ],
+              "vocab": [
+                {
+                  "term": "John F. Kennedy (JFK)",
+                  "definition": "35th U.S. President (1961–1963) whose youthful image and Cold War crises defined the early 1960s."
+                },
+                {
+                  "term": "Election of 1960 (TV debates)",
+                  "definition": "First televised presidential debates, helping JFK win a razor-thin victory over Richard Nixon."
+                },
+                {
+                  "term": "New Frontier",
+                  "definition": "JFK's domestic and global program calling for space exploration, civil rights, and aid to developing nations."
+                },
+                {
+                  "term": "Peace Corps",
+                  "definition": "1961 volunteer program sending Americans abroad to teach, farm, and build clinics in developing countries."
+                },
+                {
+                  "term": "Space Race (moon goal)",
+                  "definition": "JFK's 1961 pledge to land an American on the Moon before 1970, achieved by Apollo 11 in 1969."
+                },
+                {
+                  "term": "Bay of Pigs (1961)",
+                  "definition": "Failed 1961 CIA-backed invasion of Cuba by anti-Castro exiles that embarrassed the Kennedy administration."
+                },
+                {
+                  "term": "Berlin Wall (1961)",
+                  "definition": "Concrete barrier built by East Germany in August 1961 to stop citizens from fleeing to West Berlin."
+                },
+                {
+                  "term": "Cuban Missile Crisis (1962)",
+                  "definition": "October 1962 nuclear standoff over Soviet missiles in Cuba, resolved when Moscow withdrew missiles in exchange for a U.S. non-invasion pledge."
+                },
+                {
+                  "term": "JFK assassination (1963)",
+                  "definition": "November 22, 1963 murder of President Kennedy in Dallas, Texas, elevating Vice President Lyndon B. Johnson."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u12-cuban-missile-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "JFK's Inaugural Address (*\"Ask Not...\"*, 1961) & Cuban Missile Crisis Correspondence (1962)",
+                  "type": "Inaugural Speech & Diplomatic Letters",
+                  "hook": "Kennedy urges Americans to \"bear any burden\" for liberty, while 1962 crisis letters show Kennedy and Khrushchev stepping back from nuclear catastrophe."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-34-2",
+              "sectionNumber": "34.2",
+              "title": "LBJ's Great Society & the Warren Court",
+              "pages": "372–379",
+              "keyFacts": [
+                "Stepping into the presidency, Lyndon B. Johnson (LBJ) pushed through an ambitious Great Society legislative agenda aimed at ending poverty and racial injustice.",
+                "LBJ's War on Poverty funded Head Start for preschoolers, job training, Medicare for seniors, and Medicaid for low-income families, while the Immigration Act of 1965 ended the 1924 racial quotas.",
+                "Meanwhile, Chief Justice Earl Warren's Warren Court expanded constitutional protections for defendants—ruling in Miranda v. Arizona (1966) that police must inform suspects of their right to remain silent and have a lawyer."
+              ],
+              "vocab": [
+                {
+                  "term": "Lyndon B. Johnson (LBJ)",
+                  "definition": "36th U.S. President (1963–1969) who passed landmark civil rights and Great Society laws while escalating the Vietnam War."
+                },
+                {
+                  "term": "Great Society",
+                  "definition": "LBJ's sweeping 1964–1966 domestic program targeting poverty, healthcare, education, and civil rights."
+                },
+                {
+                  "term": "War on Poverty",
+                  "definition": "1964 initiative creating Head Start, Job Corps, and community action agencies to fight poverty."
+                },
+                {
+                  "term": "Medicare",
+                  "definition": "1965 federal health insurance program for Americans aged 65 and older."
+                },
+                {
+                  "term": "Medicaid",
+                  "definition": "1965 joint federal-state health insurance program for low-income families and individuals."
+                },
+                {
+                  "term": "Head Start",
+                  "definition": "Great Society preschool program preparing children from low-income families for school."
+                },
+                {
+                  "term": "Immigration Act of 1965",
+                  "definition": "Law abolishing the 1924 national-origin quotas and opening immigration from Asia, Latin America, and Africa."
+                },
+                {
+                  "term": "Warren Court",
+                  "definition": "Supreme Court under Chief Justice Earl Warren (1953–1969) known for expanding civil rights, voting equality, and defendants' rights."
+                },
+                {
+                  "term": "Miranda v. Arizona (1966)",
+                  "definition": "1966 Supreme Court ruling requiring police to inform arrested suspects of their constitutional rights before questioning."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "LBJ's Great Society Speech (1964) vs. Barry Goldwater's Conservative Critique",
+                  "type": "University Address & Political Book",
+                  "hook": "Johnson calls on America to use its abundance to end poverty and build better schools, while Senator Goldwater warns big government threatens individual freedom."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-35",
+          "chapterNumber": 35,
+          "title": "The Peak Civil Rights Movement & Black Power (1960 – 1968)",
+          "pageRange": "380–395",
+          "essentialQuestion": "How did grassroots activists force the federal government to dismantle legal segregation—and why did the movement split over strategy after 1965?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "sit-ins (Greensboro)",
+              "SNCC",
+              "Freedom Rides",
+              "March on Washington (1963)",
+              "Civil Rights Act of 1964",
+              "Voting Rights Act of 1965",
+              "Malcolm X",
+              "Black Power"
+            ],
+            "checkUnderstanding": [
+              "How did sit-ins (Greensboro), SNCC, CORE, Freedom Rides, and the Birmingham Campaign build pressure for the March on Washington (1963) and Civil Rights Act of 1964?",
+              "How did the Selma to Montgomery marches lead to the Voting Rights Act of 1965?",
+              "Why did leaders like Malcolm X, Stokely Carmichael, and the Black Panther Party embrace Black Power after the Watts Rebellion (1965) and the 1968 tragedies?"
+            ],
+            "discussion": [
+              "Compare Martin Luther King Jr.'s nonviolent integration strategy with Malcolm X's focus on self-defense and Black pride—why did both appeal to different people?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-35-1",
+              "sectionNumber": "35.1",
+              "title": "Nonviolent Direct Action & Landmark Laws",
+              "pages": "380–387",
+              "keyFacts": [
+                "In 1960, four Black college students launched sit-ins (Greensboro) at a segregated lunch counter, inspiring young activists to form SNCC alongside CORE, which organized integrated 1961 Freedom Rides across Southern bus lines.",
+                "During the 1963 Birmingham Campaign, police dogs and fire hoses used against peaceful demonstrators shocked television viewers before 250,000 people rallied at the March on Washington (1963) to hear MLK Jr.'s \"I Have a Dream\" speech.",
+                "These protests forced Congress to pass the Civil Rights Act of 1964 banning public segregation, and after the 1965 Selma to Montgomery marches, the Voting Rights Act of 1965 protecting Black voting rights."
+              ],
+              "vocab": [
+                {
+                  "term": "sit-ins (Greensboro)",
+                  "definition": "1960 nonviolent protest by Black college students sitting at a whites-only Woolworth's lunch counter in North Carolina."
+                },
+                {
+                  "term": "SNCC",
+                  "definition": "Student Nonviolent Coordinating Committee, youth-led civil rights group organizing sit-ins and Southern voter drives."
+                },
+                {
+                  "term": "CORE",
+                  "definition": "Congress of Racial Equality, interracial group that launched the 1961 Freedom Rides."
+                },
+                {
+                  "term": "Freedom Rides",
+                  "definition": "1961 integrated bus trips testing Supreme Court bans on segregated interstate bus terminals."
+                },
+                {
+                  "term": "Birmingham Campaign",
+                  "definition": "1963 SCLC nonviolent protests in Alabama met by brutal police force, swaying national opinion."
+                },
+                {
+                  "term": "March on Washington (1963)",
+                  "definition": "August 1963 rally of 250,000 Americans demanding jobs and freedom at the Lincoln Memorial."
+                },
+                {
+                  "term": "\"I Have a Dream\"",
+                  "definition": "MLK Jr.'s iconic March on Washington speech envisioning racial equality and justice."
+                },
+                {
+                  "term": "Civil Rights Act of 1964",
+                  "definition": "Landmark federal law outlawing segregation in public accommodations and banning employment discrimination."
+                },
+                {
+                  "term": "Selma to Montgomery",
+                  "definition": "1965 voting-rights marches in Alabama that overcame violent police attacks to win federal voting protection."
+                },
+                {
+                  "term": "Voting Rights Act of 1965",
+                  "definition": "1965 law banning literacy tests and authorizing federal oversight of Southern voter registration."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u12-civil-rights-timeline-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "MLK's *\"Letter from Birmingham Jail\"* (1963) & Fannie Lou Hamer's 1964 DNC Testimony",
+                  "type": "Prison Letter & Convention Testimony",
+                  "hook": "King explains why citizens have a moral duty to disobey unjust laws, while sharecropper Fannie Lou Hamer describes being beaten for trying to register to vote in Mississippi."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-35-2",
+              "sectionNumber": "35.2",
+              "title": "Malcolm X, Black Power & 1968",
+              "pages": "388–395",
+              "keyFacts": [
+                "Even after legal segregation fell, poverty, police brutality, and segregated housing sparked anger in Northern and Western cities, erupting in the 1965 Watts Rebellion (1965) in Los Angeles.",
+                "Leaders such as Malcolm X and SNCC's Stokely Carmichael urged Black Power—emphasizing racial pride, self-defense, and community control—while the Black Panther Party organized free breakfast programs and armed neighborhood patrols.",
+                "The turbulent year of 1968 brought deep national grief with the MLK assassination (1968) in April and the RFK assassination (1968) in June."
+              ],
+              "vocab": [
+                {
+                  "term": "Malcolm X",
+                  "definition": "Charismatic Black nationalist leader who urged self-defense, racial pride, and human rights before his 1965 assassination."
+                },
+                {
+                  "term": "Black Power",
+                  "definition": "1960s movement calling for Black political self-determination, economic independence, and cultural pride."
+                },
+                {
+                  "term": "Stokely Carmichael",
+                  "definition": "SNCC chairman who popularized the slogan \"Black Power\" in 1966."
+                },
+                {
+                  "term": "Black Panther Party",
+                  "definition": "Organization founded in Oakland in 1966 combining community survival programs with armed self-defense against police brutality."
+                },
+                {
+                  "term": "Watts Rebellion (1965)",
+                  "definition": "Six-day 1965 uprising in Los Angeles sparked by police brutality and urban poverty, leaving 34 dead."
+                },
+                {
+                  "term": "MLK assassination (1968)",
+                  "definition": "April 4, 1968 murder of Martin Luther King Jr. in Memphis, sparking grief and unrest in over 100 cities."
+                },
+                {
+                  "term": "RFK assassination (1968)",
+                  "definition": "June 1968 murder of Democratic presidential candidate Robert F. Kennedy in Los Angeles."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "MLK's Integrationist Vision vs. Malcolm X's *\"The Ballot or the Bullet\"* (1964)",
+                  "type": "Speeches",
+                  "hook": "King appeals to American constitutional ideals through nonviolence, while Malcolm X warns Black citizens must secure voting rights or self-defense against systemic racism."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-36",
+          "chapterNumber": 36,
+          "title": "The Vietnam War & Domestic Turmoil (1964 – 1975)",
+          "pageRange": "396–411",
+          "essentialQuestion": "Why did U.S. containment escalate into a protracted war in Vietnam, and how did the war fracture American politics and public trust?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Vietnam War",
+              "domino theory",
+              "Gulf of Tonkin Resolution (1964)",
+              "Tet Offensive (1968)",
+              "antiwar movement",
+              "Pentagon Papers (1971)",
+              "Vietnamization",
+              "War Powers Act (1973)"
+            ],
+            "checkUnderstanding": [
+              "How did the domino theory and Gulf of Tonkin Resolution (1964) lead to massive U.S. escalation against Ho Chi Minh and the Viet Cong?",
+              "Why did the 1968 Tet Offensive (1968) and Walter Cronkite's broadcast undermine support for the war?",
+              "How did Kent State (1970), the Pentagon Papers (1971), Vietnamization, the Fall of Saigon (1975), and the War Powers Act (1973) reflect the war's political impact?"
+            ],
+            "discussion": [
+              "Why did the War Powers Act (1973) try to limit presidential war-making after the Gulf of Tonkin Resolution?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-36-1",
+              "sectionNumber": "36.1",
+              "title": "Escalation, the Draft & the Tet Offensive",
+              "pages": "396–403",
+              "keyFacts": [
+                "Fearing the domino theory—that one communist victory would topple neighboring nations—U.S. leaders backed South Vietnam against North Vietnamese leader Ho Chi Minh and southern Viet Cong guerrillas.",
+                "After reported naval clashes in 1964, Congress passed the Gulf of Tonkin Resolution (1964), giving LBJ broad power to escalate the Vietnam War with over 500,000 U.S. troops, defoliants like Agent Orange, and fiery napalm.",
+                "In January 1968, North Vietnam's surprise Tet Offensive (1968) shocked Americans who had been told victory was near—prompting trusted news anchor Walter Cronkite to declare the war stalemated."
+              ],
+              "vocab": [
+                {
+                  "term": "Vietnam War",
+                  "definition": "Long Cold War conflict (1955–1975) pitting U.S.-backed South Vietnam against communist North Vietnam and Viet Cong insurgents."
+                },
+                {
+                  "term": "domino theory",
+                  "definition": "Cold War belief that if one country fell to communism, neighboring nations would soon follow."
+                },
+                {
+                  "term": "Ho Chi Minh",
+                  "definition": "Vietnamese nationalist and communist leader who fought French colonialism and led North Vietnam."
+                },
+                {
+                  "term": "Viet Cong",
+                  "definition": "Communist-led guerrilla fighters inside South Vietnam allied with North Vietnam."
+                },
+                {
+                  "term": "Gulf of Tonkin Resolution (1964)",
+                  "definition": "1964 congressional measure authorizing President Johnson to use military force in Vietnam without a formal declaration of war."
+                },
+                {
+                  "term": "Agent Orange",
+                  "definition": "Toxic chemical herbicide sprayed by U.S. planes to strip jungle cover, causing severe health and environmental harm."
+                },
+                {
+                  "term": "napalm",
+                  "definition": "Jellied gasoline weapon dropped in airstrikes that caused devastating burns."
+                },
+                {
+                  "term": "Tet Offensive (1968)",
+                  "definition": "January 1968 coordinated attack by North Vietnamese and Viet Cong forces across South Vietnam that shattered U.S. public confidence."
+                },
+                {
+                  "term": "Walter Cronkite",
+                  "definition": "Respected CBS news anchor whose 1968 broadcast calling Vietnam a stalemate swayed public opinion and LBJ."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u12-vietnam-war-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "LBJ's Gulf of Tonkin Defense (1964) vs. MLK Jr.'s *\"Beyond Vietnam\"* Speech (1967)",
+                  "type": "Presidential Address & Antiwar Sermon",
+                  "hook": "Johnson frames U.S. intervention as defending South Vietnamese freedom, while King argues the war drains antipoverty funds and inflicts immense suffering on Vietnamese civilians."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-36-2",
+              "sectionNumber": "36.2",
+              "title": "Antiwar Protests, Vietnamization & Legacy",
+              "pages": "404–411",
+              "keyFacts": [
+                "At home, the antiwar movement divided hawks vs. doves, erupting in tragedy when National Guardsmen killed four students during protests at Kent State (1970) in Ohio.",
+                "Public trust fell further in 1971 when the leaked Pentagon Papers (1971) revealed years of government deception about the war's progress.",
+                "President Nixon pursued Vietnamization—gradually withdrawing U.S. troops—leading to the 1973 Paris Peace Accords (1973), the congressional War Powers Act (1973), and finally the communist Fall of Saigon (1975)."
+              ],
+              "vocab": [
+                {
+                  "term": "antiwar movement",
+                  "definition": "Nationwide 1960s–1970s protest movement of students, veterans, and clergy demanding U.S. withdrawal from Vietnam."
+                },
+                {
+                  "term": "hawks vs. doves",
+                  "definition": "Cold War labels for supporters of escalating military force in Vietnam (hawks) versus advocates of withdrawal and diplomacy (doves)."
+                },
+                {
+                  "term": "Kent State (1970)",
+                  "definition": "May 1970 shooting by Ohio National Guardsmen that killed four Kent State University students protesting the Cambodia invasion."
+                },
+                {
+                  "term": "Pentagon Papers (1971)",
+                  "definition": "Classified Defense Department study leaked by Daniel Ellsberg exposing decades of official dishonesty about Vietnam."
+                },
+                {
+                  "term": "Vietnamization",
+                  "definition": "Nixon's policy of training South Vietnamese forces to take over fighting while withdrawing U.S. ground troops."
+                },
+                {
+                  "term": "Paris Peace Accords (1973)",
+                  "definition": "1973 ceasefire agreement ending direct U.S. military involvement in Vietnam."
+                },
+                {
+                  "term": "Fall of Saigon (1975)",
+                  "definition": "April 1975 capture of South Vietnam's capital by North Vietnamese forces, reunifying Vietnam under communist rule."
+                },
+                {
+                  "term": "War Powers Act (1973)",
+                  "definition": "1973 federal law requiring presidents to notify Congress within 48 hours of sending troops abroad and obtain approval within 60 days."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Nixon's *\"Silent Majority\"* Speech (1969) vs. John Kerry's Senate Testimony (1971)",
+                  "type": "Presidential Address & Veteran Testimony",
+                  "hook": "Nixon appeals to quiet Americans to support gradual withdrawal with honor, while veteran John Kerry asks Congress \"how do you ask a man to be the last man to die for a mistake?\""
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-37",
+          "chapterNumber": 37,
+          "title": "Expanding Rights Movements & Counterculture (1960 – 1975)",
+          "pageRange": "412–427",
+          "essentialQuestion": "How did the African American Civil Rights Movement inspire parallel struggles for gender, Latino, Indigenous, environmental, and LGBTQ+ rights?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Betty Friedan (The Feminine Mystique)",
+              "Title IX (1972)",
+              "Cesar Chavez",
+              "American Indian Movement (AIM)",
+              "Earth Day (1970)",
+              "EPA",
+              "counterculture",
+              "SDS (Students for a Democratic Society)"
+            ],
+            "checkUnderstanding": [
+              "How did Betty Friedan (The Feminine Mystique), NOW, and Title IX (1972) expand women's opportunities in education and work?",
+              "How did Cesar Chavez and the UFW (grape boycott) and the American Indian Movement (AIM) fight for dignity and treaty rights, while Earth Day (1970) and the EPA launched modern environmentalism?",
+              "How did hippies, Woodstock (1969), the generation gap, and SDS (Students for a Democratic Society) reflect 1960s youth rebellion?"
+            ],
+            "discussion": [
+              "How did the tactics of the Black Civil Rights Movement—boycotts, marches, and legal challenges—inspire women, farmworkers, Indigenous activists, and students?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-37-1",
+              "sectionNumber": "37.1",
+              "title": "Feminism, Chicano, Indigenous & Environmental Movements",
+              "pages": "412–419",
+              "keyFacts": [
+                "Inspired by Civil Rights, Betty Friedan (The Feminine Mystique) helped found NOW to challenge workplace discrimination, winning Title IX (1972) banning sex discrimination in federally funded schools and sports.",
+                "In California, Cesar Chavez and Dolores Huerta led the UFW (grape boycott) to win better wages and safety for migrant farmworkers, while the American Indian Movement (AIM) protested poverty and broken federal treaties.",
+                "Growing alarm over polluted rivers and air also sparked the first Earth Day (1970) and creation of the federal EPA (Environmental Protection Agency)."
+              ],
+              "vocab": [
+                {
+                  "term": "Betty Friedan (The Feminine Mystique)",
+                  "definition": "1963 book challenging the idea that women could only find fulfillment as suburban homemakers, sparking second-wave feminism."
+                },
+                {
+                  "term": "NOW",
+                  "definition": "National Organization for Women, founded in 1966 to campaign for equal pay, jobs, and legal rights."
+                },
+                {
+                  "term": "Title IX (1972)",
+                  "definition": "1972 federal law prohibiting sex discrimination in any education program receiving federal funds, transforming women's athletics and college access."
+                },
+                {
+                  "term": "Cesar Chavez",
+                  "definition": "Mexican American labor leader who co-founded the United Farm Workers and championed nonviolent boycotts."
+                },
+                {
+                  "term": "UFW (grape boycott)",
+                  "definition": "1965–1970 United Farm Workers strike and national consumer boycott that won union contracts for California grape pickers."
+                },
+                {
+                  "term": "American Indian Movement (AIM)",
+                  "definition": "Activist organization founded in 1968 advocating Indigenous sovereignty, treaty rights, and cultural pride."
+                },
+                {
+                  "term": "Earth Day (1970)",
+                  "definition": "April 22, 1970 nationwide teach-in and rally of 20 million Americans launching modern environmentalism."
+                },
+                {
+                  "term": "EPA",
+                  "definition": "Environmental Protection Agency, created in 1970 to enforce federal air, water, and antipollution standards."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Cesar Chavez's *\"Wrath of Grapes\"* Address & Betty Friedan vs. Phyllis Schlafly on the ERA",
+                  "type": "Labor Speech & Constitutional Debate",
+                  "hook": "Chavez highlights pesticide dangers facing farmworker families, while Friedan and conservative Phyllis Schlafly debate whether the Equal Rights Amendment helps or harms women."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-37-2",
+              "sectionNumber": "37.2",
+              "title": "Youth Culture & the 1960s Counterculture",
+              "pages": "420–427",
+              "keyFacts": [
+                "With millions of Baby Boomers entering college, a sharp generation gap emerged between youth and older Americans.",
+                "Politically, SDS (Students for a Democratic Society) issued the Port Huron Statement calling for \"participatory democracy\" and led campus antiwar protests.",
+                "Culturally, the counterculture of hippies rejected materialism and suburban conformity through communal living, rock music, and the 1969 Woodstock (1969) festival."
+              ],
+              "vocab": [
+                {
+                  "term": "counterculture",
+                  "definition": "1960s youth movement rejecting mainstream consumerism, corporate careers, and traditional social rules."
+                },
+                {
+                  "term": "hippies",
+                  "definition": "Participants in the 1960s counterculture known for long hair, peace symbols, rock music, and communal lifestyles."
+                },
+                {
+                  "term": "Woodstock (1969)",
+                  "definition": "Iconic three-day 1969 music and arts festival in upstate New York drawing over 400,000 young people."
+                },
+                {
+                  "term": "generation gap",
+                  "definition": "Sharp 1960s divide in values, politics, music, and morals between Baby Boomer youth and their parents."
+                },
+                {
+                  "term": "SDS (Students for a Democratic Society)",
+                  "definition": "Leading New Left student organization campaigning for civil rights, campus free speech, and ending the Vietnam War."
+                },
+                {
+                  "term": "Port Huron Statement",
+                  "definition": "1962 founding manifesto of SDS criticizing Cold War militarism and calling for participatory democracy."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Port Huron Statement Excerpt (1962) vs. 1960s Mainstream Editorial Critique",
+                  "type": "Student Manifesto & Newspaper Editorial",
+                  "hook": "SDS students declare \"we are people of this generation, bred in at least modest comfort, looking uncomfortably to the world we inherit,\" while critics condemn campus disruption."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-13",
+      "unitNumber": 13,
+      "title": "Unit 13: The 1970s & the Conservative Resurgence",
+      "summary": "How Nixon's détente and the Watergate scandal eroded public trust alongside 1970s stagflation and the Iran Hostage Crisis; how Ronald Reagan built a conservative coalition around tax cuts, deregulation, and social conservatism—with mixed results on debt and social crises; and how diplomacy with Mikhail Gorbachev and internal Soviet collapse ended the Cold War.",
+      "chapters": [
+        {
+          "id": "ch-38",
+          "chapterNumber": 38,
+          "title": "Nixon, Ford, Carter & the 1970s Crisis of Confidence (1968 – 1980)",
+          "pageRange": "428–443",
+          "essentialQuestion": "How did Watergate, stagflation, and international crises weaken Americans' faith in the federal government—and set the stage for a conservative realignment?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Richard Nixon",
+              "détente",
+              "Watergate scandal",
+              "U.S. v. Nixon (1974)",
+              "stagflation",
+              "Iran Hostage Crisis (1979–81)",
+              "New Right",
+              "Moral Majority"
+            ],
+            "checkUnderstanding": [
+              "How did Richard Nixon pursue détente with his visit to China (1972) and SALT I—and why did the Watergate scandal force his resignation?",
+              "How did the OPEC oil embargo (1973), stagflation, and the Iran Hostage Crisis (1979–81) overshadow Jimmy Carter's Camp David Accords (1978)?",
+              "Why did the New Right and Moral Majority gain strength by 1980?"
+            ],
+            "discussion": [
+              "Why was the Supreme Court's unanimous ruling in U.S. v. Nixon (1974) so important for the rule of law and presidential accountability?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-38-1",
+              "sectionNumber": "38.1",
+              "title": "Nixon, Détente & the Watergate Scandal",
+              "pages": "428–435",
+              "keyFacts": [
+                "In foreign policy, President Richard Nixon pursued détente—easing Cold War tensions through a historic 1972 visit to China (1972) and the SALT I arms-control treaty with the Soviet Union.",
+                "At home, Nixon's reelection aides broke into Democratic headquarters at the Watergate complex, sparking the Watergate scandal and a White House cover-up.",
+                "When Nixon claimed executive privilege to withhold secret Oval Office tapes, the Supreme Court ruled against him in U.S. v. Nixon (1974), leading to his 1974 resignation and the presidency of Gerald Ford."
+              ],
+              "vocab": [
+                {
+                  "term": "Richard Nixon",
+                  "definition": "37th U.S. President (1969–1974) who opened relations with China and became the only president to resign from office."
+                },
+                {
+                  "term": "détente",
+                  "definition": "1970s Cold War policy of relaxing tensions and negotiating arms agreements with the Soviet Union and China."
+                },
+                {
+                  "term": "SALT I",
+                  "definition": "1972 Strategic Arms Limitation Treaty freezing the number of U.S. and Soviet long-range nuclear missiles."
+                },
+                {
+                  "term": "visit to China (1972)",
+                  "definition": "Nixon's groundbreaking 1972 trip to Beijing, opening diplomatic and trade ties with Communist China."
+                },
+                {
+                  "term": "Watergate scandal",
+                  "definition": "1972–1974 political scandal involving a break-in at Democratic headquarters and an illegal White House cover-up."
+                },
+                {
+                  "term": "executive privilege",
+                  "definition": "Claim that a president may withhold confidential communications from Congress or the courts."
+                },
+                {
+                  "term": "U.S. v. Nixon (1974)",
+                  "definition": "Unanimous 1974 Supreme Court decision ordering Nixon to hand over Watergate tapes, affirming that no president is above the law."
+                },
+                {
+                  "term": "resignation",
+                  "definition": "Nixon's August 9, 1974 resignation to avoid near-certain impeachment and removal."
+                },
+                {
+                  "term": "Gerald Ford",
+                  "definition": "38th President (1974–1977) who took office after Nixon's resignation and controversially pardoned him."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Nixon's Defense of Executive Privilege vs. *U.S. v. Nixon* Unanimous Ruling (1974)",
+                  "type": "Presidential Statement & Supreme Court Opinion",
+                  "hook": "Nixon argues tapes must remain secret to protect presidential advice, while Chief Justice Warren Burger rules that criminal justice outweighs generalized confidentiality."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-38-2",
+              "sectionNumber": "38.2",
+              "title": "Stagflation, Carter & the Rise of the New Right",
+              "pages": "436–443",
+              "keyFacts": [
+                "During the 1970s, the OPEC oil embargo (1973) triggered gas lines and stagflation—a painful mix of rising prices and slow economic growth.",
+                "President Jimmy Carter brokered the historic Camp David Accords (1978) between Egypt and Israel, but his presidency was battered by inflation and the 444-day Iran Hostage Crisis (1979–81).",
+                "Frustrated by economic malaise and social change, fiscal and religious conservatives united in the New Right and Moral Majority, setting up a 1980 conservative shift."
+              ],
+              "vocab": [
+                {
+                  "term": "stagflation",
+                  "definition": "Unusual 1970s economic crisis combining high inflation, high unemployment, and stagnant growth."
+                },
+                {
+                  "term": "OPEC oil embargo (1973)",
+                  "definition": "1973 decision by Arab oil-producing nations to halt oil shipments to the U.S., quadrupling fuel prices."
+                },
+                {
+                  "term": "Jimmy Carter",
+                  "definition": "39th U.S. President (1977–1981) who championed human rights and Middle East peace amid 1970s economic crises."
+                },
+                {
+                  "term": "Camp David Accords (1978)",
+                  "definition": "1978 peace framework brokered by President Carter leading to a treaty between Egypt and Israel."
+                },
+                {
+                  "term": "Iran Hostage Crisis (1979–81)",
+                  "definition": "444-day standoff after Iranian revolutionaries seized the U.S. embassy in Tehran and held 52 Americans hostage."
+                },
+                {
+                  "term": "New Right",
+                  "definition": "Grassroots conservative movement uniting anti-tax activists, evangelical Christians, and Cold War hawks in the late 1970s."
+                },
+                {
+                  "term": "Moral Majority",
+                  "definition": "Political organization founded by Jerry Falwell in 1979 mobilizing evangelical Christians against abortion, feminism, and secularism."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u13-reagan-coalition-diagram"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Jimmy Carter's *\"Crisis of Confidence\"* Speech (1979) vs. Ronald Reagan's 1980 Debate Close",
+                  "type": "Presidential Address & Debate Closing",
+                  "hook": "Carter urges Americans to conserve energy and confront spiritual malaise, while Reagan asks voters simply: \"Are you better off than you were four years ago?\""
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-39",
+          "chapterNumber": 39,
+          "title": "The Reagan Revolution & Domestic Conservatism (1980 – 1988)",
+          "pageRange": "444–459",
+          "essentialQuestion": "How did Ronald Reagan reshape American economic and social policy—and what were the measurable achievements, costs, and limits of the Reagan Revolution?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Ronald Reagan",
+              "Reaganomics",
+              "supply-side (\"trickle-down\") economics",
+              "deregulation",
+              "national debt",
+              "Sandra Day O'Connor",
+              "War on Drugs",
+              "HIV/AIDS crisis"
+            ],
+            "checkUnderstanding": [
+              "How did Reaganomics—using supply-side (\"trickle-down\") economics, the Economic Recovery Tax Act (1981), deregulation, and breaking the PATCO strike (1981)—change U.S. policy while tripling the national debt?",
+              "How did Reagan's appointment of Sandra Day O'Connor and support from the Religious Right reshape the courts and social policy?",
+              "How did the War on Drugs, the HIV/AIDS crisis, ACT UP, and Geraldine Ferraro's 1984 nomination reflect major 1980s social debates?"
+            ],
+            "discussion": [
+              "What were the biggest successes and biggest costs of Reaganomics during the 1980s?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-39-1",
+              "sectionNumber": "39.1",
+              "title": "Reaganomics, Deregulation & the National Debt",
+              "pages": "444–451",
+              "keyFacts": [
+                "Winning the Election of 1980, Ronald Reagan promised smaller government and launched Reaganomics based on supply-side (\"trickle-down\") economics—slashing top income tax rates in the Economic Recovery Tax Act (1981) and cutting business regulation through deregulation.",
+                "Reagan also weakened organized labor's leverage by firing over 11,000 striking air-traffic controllers in the 1981 PATCO strike (1981).",
+                "Inflation fell and the economy rebounded after 1983, yet steep tax cuts combined with massive defense spending and untouched Social Security/Medicare nearly tripled the national debt and widened income inequality."
+              ],
+              "vocab": [
+                {
+                  "term": "Ronald Reagan",
+                  "definition": "40th U.S. President (1981–1989) whose tax cuts, deregulation, and Cold War buildup defined 1980s conservatism."
+                },
+                {
+                  "term": "Election of 1980",
+                  "definition": "Landslide 1980 election bringing Ronald Reagan to the White House and Republicans to a Senate majority."
+                },
+                {
+                  "term": "Reaganomics",
+                  "definition": "Reagan's economic program combining tax cuts, business deregulation, domestic budget cuts, and high defense spending."
+                },
+                {
+                  "term": "supply-side (\"trickle-down\") economics",
+                  "definition": "Theory arguing that cutting taxes on businesses and high earners spurs investment, jobs, and growth for everyone."
+                },
+                {
+                  "term": "Economic Recovery Tax Act (1981)",
+                  "definition": "1981 law cutting federal income tax rates by 25% over three years."
+                },
+                {
+                  "term": "deregulation",
+                  "definition": "Reduction or removal of federal rules on banking, airlines, telecommunications, and environmental standards."
+                },
+                {
+                  "term": "PATCO strike (1981)",
+                  "definition": "1981 air-traffic controllers' strike broken when Reagan fired over 11,000 federal workers, accelerating union decline."
+                },
+                {
+                  "term": "national debt",
+                  "definition": "Total money owed by the federal government, which rose from roughly $900 billion in 1981 to ~$2.7 trillion by 1989."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u13-debt-deficit-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Reagan's First Inaugural (*\"Government Is the Problem\"*, 1981) vs. Critique of Inequality & Debt",
+                  "type": "Inaugural Address & Economic Critique",
+                  "hook": "Reagan declares government is not the solution to economic trouble, while critics warn tax cuts and rising debt enrich top earners while straining public programs."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-39-2",
+              "sectionNumber": "39.2",
+              "title": "Social Conservatism, the Courts & the 1980s Home Front",
+              "pages": "452–459",
+              "keyFacts": [
+                "Backed by the Religious Right, Reagan appointed conservative judges—including Sandra Day O'Connor, the first woman on the Supreme Court—while Democrats nominated Geraldine Ferraro as the first woman major-party vice-presidential candidate in 1984.",
+                "To combat crime and drug abuse, the government expanded the War on Drugs with harsh mandatory prison sentences that fell disproportionately on Black and Latino communities.",
+                "Meanwhile, as the deadly HIV/AIDS crisis emerged in the 1980s, delayed federal action prompted grassroots groups like ACT UP to stage bold protests demanding research funding and healthcare access."
+              ],
+              "vocab": [
+                {
+                  "term": "Religious Right",
+                  "definition": "Politically active evangelical and traditionalist coalition advocating conservative judicial appointments and social policies."
+                },
+                {
+                  "term": "Sandra Day O'Connor",
+                  "definition": "First woman appointed to the U.S. Supreme Court, nominated by Ronald Reagan in 1981."
+                },
+                {
+                  "term": "War on Drugs",
+                  "definition": "1980s federal anti-drug campaign emphasizing strict law enforcement and mandatory minimum prison sentences."
+                },
+                {
+                  "term": "HIV/AIDS crisis",
+                  "definition": "Deadly viral epidemic emerging in the 1980s that killed tens of thousands of Americans amid slow initial government action."
+                },
+                {
+                  "term": "ACT UP",
+                  "definition": "AIDS Coalition to Unleash Power, activist group founded in 1987 using direct-action protests to demand AIDS treatment and funding."
+                },
+                {
+                  "term": "Geraldine Ferraro",
+                  "definition": "New York congresswoman nominated by Democrats in 1984 as the first woman on a major-party presidential ticket."
+                },
+                {
+                  "term": "immigration reform",
+                  "definition": "1986 Simpson–Mazzoli Act granting legal status to ~2.7 million undocumented immigrants while penalizing employers who hired unauthorized workers."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Moral Majority Defense of Traditional Values vs. ACT UP / AIDS Activist Testimony",
+                  "type": "Movement Statement & Activist Testimony",
+                  "hook": "Moral Majority leaders call for returning to traditional family morality, while ACT UP activists demand urgent federal medical research and end-of-stigma care."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-40",
+          "chapterNumber": 40,
+          "title": "Reagan's Cold War Finale & George H.W. Bush (1981 – 1992)",
+          "pageRange": "460–475",
+          "essentialQuestion": "How did Reagan shift from Cold War confrontation to nuclear diplomacy with Mikhail Gorbachev—and how did the Cold War finally end?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "\"Evil Empire\" speech",
+              "Strategic Defense Initiative (SDI / \"Star Wars\")",
+              "Iran–Contra affair",
+              "Mikhail Gorbachev",
+              "glasnost & perestroika",
+              "Fall of the Berlin Wall (1989)",
+              "dissolution of the Soviet Union (1991)",
+              "Persian Gulf War (1991)"
+            ],
+            "checkUnderstanding": [
+              "How did Reagan's \"Evil Empire\" speech, military buildup, Strategic Defense Initiative (SDI / \"Star Wars\"), and Reagan Doctrine escalate Cold War pressure—and why did the Iran–Contra affair erupt?",
+              "How did Mikhail Gorbachev's glasnost & perestroika, the INF Treaty (1987), and Reagan's \"Tear down this wall!\" (1987) lead to the Fall of the Berlin Wall (1989) and dissolution of the Soviet Union (1991)?",
+              "How did President George H.W. Bush lead the Persian Gulf War (1991) abroad and sign the Americans with Disabilities Act (ADA, 1990) at home?"
+            ],
+            "discussion": [
+              "Who deserves the most credit for ending the Cold War—Reagan's military pressure and diplomacy, Mikhail Gorbachev's reforms, or internal Soviet economic collapse?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-40-1",
+              "sectionNumber": "40.1",
+              "title": "The \"Evil Empire,\" SDI & Iran–Contra",
+              "pages": "460–467",
+              "keyFacts": [
+                "Early in his presidency, Reagan called the Soviet Union an \"Evil Empire\" speech, launched a massive military buildup, and proposed the Strategic Defense Initiative (SDI / \"Star Wars\") to shoot down nuclear missiles from space.",
+                "Under the Reagan Doctrine, the U.S. backed anti-communist fighters worldwide, including the Contras in Nicaragua.",
+                "When White House aides secretly sold weapons to Iran to free hostages and illegally funneled the profits to the Contras, the 1986 Iran–Contra affair rocked Reagan's second term."
+              ],
+              "vocab": [
+                {
+                  "term": "\"Evil Empire\" speech",
+                  "definition": "Reagan's 1983 address framing the Cold War in stark moral terms against Soviet communism."
+                },
+                {
+                  "term": "military buildup",
+                  "definition": "Huge 1980s expansion of U.S. defense spending on bombers, missiles, and naval fleets."
+                },
+                {
+                  "term": "Strategic Defense Initiative (SDI / \"Star Wars\")",
+                  "definition": "1983 Reagan proposal for a space-based missile defense shield against nuclear attack."
+                },
+                {
+                  "term": "Reagan Doctrine",
+                  "definition": "Policy of supplying weapons and aid to anti-communist rebels fighting Soviet-backed governments."
+                },
+                {
+                  "term": "Iran–Contra affair",
+                  "definition": "1985–1987 scandal in which Reagan aides secretly sold arms to Iran and diverted profits to Nicaraguan Contras."
+                },
+                {
+                  "term": "Contras",
+                  "definition": "U.S.-backed rebel forces fighting Nicaragua's leftist Sandinista government in the 1980s."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Reagan's *\"Evil Empire\"* / SDI Address (1983) vs. Nuclear Freeze & Iran–Contra Findings",
+                  "type": "Presidential Speech & Congressional Findings",
+                  "hook": "Reagan argues SDI will make nuclear weapons obsolete, while Nuclear Freeze advocates warn of an arms race and Congress condemns Iran–Contra's covert defiance of law."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-40-2",
+              "sectionNumber": "40.2",
+              "title": "Gorbachev, Fall of the Wall & George H.W. Bush",
+              "pages": "468–475",
+              "keyFacts": [
+                "In 1985, new Soviet leader Mikhail Gorbachev launched glasnost & perestroika to open political speech and reform the stagnant Soviet economy, signing the 1987 INF Treaty (1987) with Reagan to eliminate intermediate-range nuclear missiles.",
+                "Following Reagan's 1987 challenge—\"Tear down this wall!\" (1987)—peaceful revolutions swept Eastern Europe, culminating in the Fall of the Berlin Wall (1989) and the 1991 dissolution of the Soviet Union (1991).",
+                "At home and abroad, President George H.W. Bush signed the landmark Americans with Disabilities Act (ADA, 1990) and led an international coalition to liberate Kuwait in the 1991 Persian Gulf War (1991)."
+              ],
+              "vocab": [
+                {
+                  "term": "Mikhail Gorbachev",
+                  "definition": "Last Soviet leader (1985–1991) whose reforms and nuclear treaties helped bring a peaceful end to the Cold War."
+                },
+                {
+                  "term": "glasnost & perestroika",
+                  "definition": "Gorbachev's twin reforms of political \"openness\" (glasnost) and economic \"restructuring\" (perestroika)."
+                },
+                {
+                  "term": "INF Treaty (1987)",
+                  "definition": "1987 U.S.–Soviet treaty eliminating an entire class of intermediate-range nuclear missiles in Europe."
+                },
+                {
+                  "term": "\"Tear down this wall!\" (1987)",
+                  "definition": "Reagan's famous 1987 Berlin speech challenging Gorbachev to dismantle the Berlin Wall."
+                },
+                {
+                  "term": "Fall of the Berlin Wall (1989)",
+                  "definition": "November 9, 1989 opening of the Berlin Wall by celebrating crowds, symbolizing the end of Cold War division."
+                },
+                {
+                  "term": "dissolution of the Soviet Union (1991)",
+                  "definition": "December 1991 breakup of the USSR into 15 independent republics, formally ending the Cold War."
+                },
+                {
+                  "term": "George H.W. Bush",
+                  "definition": "41st U.S. President (1989–1993) who oversaw the end of the Cold War, the ADA, and the Persian Gulf War."
+                },
+                {
+                  "term": "Persian Gulf War (1991)",
+                  "definition": "1991 U.S.-led coalition war that expelled Iraqi forces from Kuwait."
+                },
+                {
+                  "term": "Americans with Disabilities Act (ADA, 1990)",
+                  "definition": "Landmark 1990 civil rights law prohibiting discrimination against people with disabilities and requiring accessible public spaces."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u13-cold-war-end-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Reagan's Berlin Wall Speech (1987) & Gorbachev's Final Address Dissolving the USSR (1991)",
+                  "type": "Diplomatic Speeches",
+                  "hook": "Reagan challenges Moscow to prove reform by tearing down the Berlin Wall, while Gorbachev resigns in 1991 hoping the new republics find peace and democracy."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-14",
+      "unitNumber": 14,
+      "title": "Unit 14: The 1990s & Early 2000s",
+      "summary": "How Bill Clinton's \"New Democrat\" policies, NAFTA, and the dot-com boom reshaped the 1990s economy amid partisan impeachment and Bush v. Gore; how the September 11 attacks launched the War on Terror in Afghanistan and Iraq alongside debates over the USA PATRIOT Act; and how Hurricane Katrina and subprime mortgages triggered the 2008 Great Recession.",
+      "chapters": [
+        {
+          "id": "ch-41",
+          "chapterNumber": 41,
+          "title": "The 1990s — Globalization, Tech Boom & Polarization (1992 – 2000)",
+          "pageRange": "476–491",
+          "essentialQuestion": "How did Bill Clinton's \"New Democrat\" policies, NAFTA, and the internet revolution reshape the U.S. economy—while deepening partisan divides?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Bill Clinton",
+              "NAFTA (1993)",
+              "internet / dot-com boom",
+              "budget surplus",
+              "Newt Gingrich",
+              "Clinton impeachment (1998)",
+              "Bush v. Gore (2000)"
+            ],
+            "checkUnderstanding": [
+              "How did Bill Clinton, NAFTA (1993), the World Trade Organization (WTO), the internet / dot-com boom, and welfare reform (1996) produce a budget surplus alongside debates over factory offshoring?",
+              "How did Newt Gingrich's Contract with America, government shutdowns, and the Clinton impeachment (1998) deepen partisan conflict?",
+              "Why did the Supreme Court's ruling in Bush v. Gore (2000) decide the 2000 presidential election?"
+            ],
+            "discussion": [
+              "Did globalization agreements like NAFTA (1993) and the WTO help American workers and consumers overall, or hurt too many manufacturing towns?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-41-1",
+              "sectionNumber": "41.1",
+              "title": "Clinton, NAFTA & the Dot-Com Boom",
+              "pages": "476–483",
+              "keyFacts": [
+                "Winning the Election of 1992, Democrat Bill Clinton governed as a centrist—signing the 1993 NAFTA (1993) free-trade pact with Canada and Mexico, backing the World Trade Organization (WTO), and passing 1996 welfare reform (1996) with Republicans.",
+                "Fueled by the rapid internet / dot-com boom and rising tax revenues, the federal government achieved its first budget surplus in decades by 1998–2000.",
+                "Yet globalization brought real trade-offs: while consumers enjoyed lower prices and tech jobs expanded, many U.S. manufacturing communities lost factory jobs to overseas plants."
+              ],
+              "vocab": [
+                {
+                  "term": "Bill Clinton",
+                  "definition": "42nd U.S. President (1993–2001) who combined centrist fiscal policies, free-trade deals, and welfare reform during the 1990s tech boom."
+                },
+                {
+                  "term": "Election of 1992",
+                  "definition": "Three-way presidential race in which Bill Clinton defeated incumbent George H.W. Bush and independent Ross Perot."
+                },
+                {
+                  "term": "NAFTA (1993)",
+                  "definition": "North American Free Trade Agreement eliminating most tariffs among the United States, Canada, and Mexico."
+                },
+                {
+                  "term": "World Trade Organization (WTO)",
+                  "definition": "International body created in 1995 to set global trade rules and resolve commercial disputes."
+                },
+                {
+                  "term": "internet / dot-com boom",
+                  "definition": "1990s surge in personal computers, the World Wide Web, and technology startups that fueled rapid stock and job growth."
+                },
+                {
+                  "term": "budget surplus",
+                  "definition": "Excess of federal tax revenues over government spending achieved from 1998 to 2001."
+                },
+                {
+                  "term": "welfare reform (1996)",
+                  "definition": "1996 law replacing traditional federal welfare guarantees with time-limited, work-required state grants."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u14-tech-boom-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Bill Clinton's Pro-NAFTA Trade Defense (1993) vs. Labor Union & Ross Perot Critique",
+                  "type": "Presidential Speech & Economic Critique",
+                  "hook": "Clinton argues free trade creates high-skill export jobs, while labor unions and Ross Perot warn NAFTA will pull U.S. factories into low-wage plants abroad."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-41-2",
+              "sectionNumber": "41.2",
+              "title": "Partisan Politics, Impeachment & the 2000 Election",
+              "pages": "484–491",
+              "keyFacts": [
+                "In 1994, House Republicans led by Newt Gingrich campaigned on the Contract with America and won control of Congress, clashing with Clinton in two bitter government shutdowns.",
+                "Even as the nation mourned the 1995 domestic terrorist Oklahoma City bombing (1995), partisan battles escalated into the 1998 Clinton impeachment (1998) over perjury and obstruction in the Monica Lewinsky investigation—ending in Senate acquittal.",
+                "In 2000, the razor-thin presidential race came down to Florida, where the Supreme Court's 5–4 Bush v. Gore (2000) decision halted the recount and handed George W. Bush the presidency."
+              ],
+              "vocab": [
+                {
+                  "term": "Newt Gingrich",
+                  "definition": "Republican Speaker of the House (1995–1999) who led the 1994 conservative congressional takeover."
+                },
+                {
+                  "term": "Contract with America",
+                  "definition": "1994 GOP campaign pledge promising tax cuts, welfare reform, and balanced budgets."
+                },
+                {
+                  "term": "government shutdowns",
+                  "definition": "1995–1996 closures of federal offices during budget standoffs between Clinton and congressional Republicans."
+                },
+                {
+                  "term": "Clinton impeachment (1998)",
+                  "definition": "1998 House impeachment of President Clinton on perjury and obstruction charges; acquitted by the Senate in 1999."
+                },
+                {
+                  "term": "Oklahoma City bombing (1995)",
+                  "definition": "Deadly 1995 domestic anti-government terrorist bombing of the Murrah Federal Building killing 168 people."
+                },
+                {
+                  "term": "Bush v. Gore (2000)",
+                  "definition": "Controversial 5–4 Supreme Court ruling halting Florida's manual recount and deciding the 2000 presidential election for George W. Bush."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "House Impeachment Articles (1998) vs. Senate Acquittal & *Bush v. Gore* Dissent (2000)",
+                  "type": "Congressional Articles & Court Dissent",
+                  "hook": "House managers argue no president is above the law, while Senate defenders and Justice John Paul Stevens's 2000 dissent warn against partisan overreach and eroding public confidence in the Court."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-42",
+          "chapterNumber": 42,
+          "title": "9/11, the War on Terror & the Great Recession (2001 – 2008)",
+          "pageRange": "492–507",
+          "essentialQuestion": "How did the September 11 attacks transform U.S. foreign policy and domestic civil liberties—and what caused the 2008 financial crisis?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "September 11 attacks (2001)",
+              "War on Terror",
+              "Afghanistan War (2001)",
+              "Iraq War (2003)",
+              "USA PATRIOT Act",
+              "civil liberties vs. security",
+              "Great Recession (2008)",
+              "TARP bank bailout"
+            ],
+            "checkUnderstanding": [
+              "How did the September 11 attacks (2001) by al-Qaeda lead to the War on Terror, the Afghanistan War (2001) against the Taliban, and the 2003 Iraq War over WMDs (weapons of mass destruction)?",
+              "How did the USA PATRIOT Act and Department of Homeland Security (DHS) spark debate over civil liberties vs. security?",
+              "How did Hurricane Katrina (2005) and risky subprime mortgages trigger the Great Recession (2008) and the TARP bank bailout?"
+            ],
+            "discussion": [
+              "After 9/11, where should the United States draw the line between giving intelligence agencies stronger tools and protecting citizens' privacy and civil liberties?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-42-1",
+              "sectionNumber": "42.1",
+              "title": "9/11, Afghanistan & the Iraq War",
+              "pages": "492–499",
+              "keyFacts": [
+                "On September 11, 2001, hijackers from Osama bin Laden's al-Qaeda network crashed planes into the World Trade Center, the Pentagon, and a Pennsylvania field—killing nearly 3,000 people in the September 11 attacks (2001).",
+                "President George W. Bush launched the global War on Terror, invading Afghanistan in the Afghanistan War (2001) to oust the Taliban government sheltering bin Laden.",
+                "In 2003, Bush ordered the Iraq War (2003) to topple dictator Saddam Hussein over claims he possessed WMDs (weapons of mass destruction)—though no stockpiles of WMDs were ever found, plunging U.S. forces into a long insurgency."
+              ],
+              "vocab": [
+                {
+                  "term": "George W. Bush",
+                  "definition": "43rd U.S. President (2001–2009) who led the post-9/11 War on Terror and responded to the 2008 financial crash."
+                },
+                {
+                  "term": "September 11 attacks (2001)",
+                  "definition": "Coordinated al-Qaeda hijackings and suicide attacks on New York and Washington killing 2,977 people."
+                },
+                {
+                  "term": "al-Qaeda",
+                  "definition": "Militant Islamist terrorist network founded by Osama bin Laden that orchestrated the 9/11 attacks."
+                },
+                {
+                  "term": "Osama bin Laden",
+                  "definition": "Leader of al-Qaeda who planned 9/11 and was killed by U.S. Navy SEALs in 2011."
+                },
+                {
+                  "term": "War on Terror",
+                  "definition": "Global U.S. military, intelligence, and diplomatic campaign launched after 9/11 against terrorist groups and states harboring them."
+                },
+                {
+                  "term": "Afghanistan War (2001)",
+                  "definition": "U.S.-led invasion beginning in October 2001 that toppled the Taliban and became the longest war in U.S. history (2001–2021)."
+                },
+                {
+                  "term": "Taliban",
+                  "definition": "Fundamentalist Islamist movement that ruled Afghanistan from 1996 to 2001 and sheltered al-Qaeda."
+                },
+                {
+                  "term": "Iraq War (2003)",
+                  "definition": "2003–2011 U.S.-led invasion and occupation of Iraq that removed Saddam Hussein amid fierce debate over faulty intelligence."
+                },
+                {
+                  "term": "Saddam Hussein",
+                  "definition": "Authoritarian dictator of Iraq overthrown by U.S.-led forces in 2003 and executed in 2006."
+                },
+                {
+                  "term": "WMDs (weapons of mass destruction)",
+                  "definition": "Nuclear, chemical, or biological weapons; U.S. claims that Iraq held active WMDs proved false after the 2003 invasion."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u14-middle-east-war-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "George W. Bush's Post-9/11 Address to Congress (Sept. 20, 2001) & 2003 Iraq War Debate",
+                  "type": "Presidential Address & Congressional Debate",
+                  "hook": "Bush pledges relentless pursuit of al-Qaeda and regimes aiding terror, while critics in 2002–2003 question rushing to war in Iraq without UN inspection proof."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-42-2",
+              "sectionNumber": "42.2",
+              "title": "The Patriot Act, Katrina & the 2008 Crash",
+              "pages": "500–507",
+              "keyFacts": [
+                "At home, Congress created the Department of Homeland Security (DHS) and passed the USA PATRIOT Act—expanding government surveillance and sparking fierce debate over civil liberties vs. security.",
+                "In 2005, Hurricane Katrina (2005) devastated New Orleans when levees failed, exposing stark racial and economic inequalities in federal disaster response.",
+                "In 2008, a housing bubble built on risky subprime mortgages collapsed, freezing credit and triggering the Great Recession (2008)—the worst downturn since the 1930s—prompting the emergency TARP bank bailout."
+              ],
+              "vocab": [
+                {
+                  "term": "USA PATRIOT Act",
+                  "definition": "2001 law expanding federal surveillance, wiretap, and records-collection powers to prevent terrorism."
+                },
+                {
+                  "term": "Department of Homeland Security (DHS)",
+                  "definition": "Cabinet department created in 2002 unifying border security, disaster response, and domestic counterterrorism."
+                },
+                {
+                  "term": "civil liberties vs. security",
+                  "definition": "Ongoing constitutional tension between expanding government surveillance powers and protecting privacy and due process."
+                },
+                {
+                  "term": "Hurricane Katrina (2005)",
+                  "definition": "Catastrophic August 2005 Gulf Coast hurricane and levee failure that flooded New Orleans and displaced over a million people."
+                },
+                {
+                  "term": "Great Recession (2008)",
+                  "definition": "Severe 2007–2009 global economic crisis triggered by the U.S. housing and banking collapse."
+                },
+                {
+                  "term": "subprime mortgages",
+                  "definition": "High-interest home loans issued to borrowers with weak credit, which defaulted in huge numbers when home prices fell."
+                },
+                {
+                  "term": "TARP bank bailout",
+                  "definition": "Troubled Asset Relief Program, a $700 billion 2008 emergency fund stabilizing major U.S. banks to prevent total financial collapse."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u14-security-liberties-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "USA PATRIOT Act Security Defense vs. ACLU Civil-Liberties Critique",
+                  "type": "Policy Defense & Civil Liberties Critique",
+                  "hook": "Supporters argue intelligence agencies need modern tools to stop terror plots, while the ACLU warns warrantless surveillance erodes Fourth Amendment privacy."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-15",
+      "unitNumber": 15,
+      "title": "Contemporary America",
+      "summary": "",
+      "chapters": [
+        {
+          "id": "ch-43",
+          "chapterNumber": 43,
+          "title": "The Obama Era, Recovery & Polarization (2008 – 2016)",
+          "pageRange": "508–523",
+          "essentialQuestion": "How did the Obama administration respond to the 2008 Great Recession—and how did social media and ideological shifts deepen political polarization?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Barack Obama",
+              "Affordable Care Act (ACA / Obamacare)",
+              "Tea Party movement",
+              "Obergefell v. Hodges (2015)",
+              "DACA",
+              "Black Lives Matter (origins)"
+            ],
+            "checkUnderstanding": [
+              "How did the 2009 stimulus package and the Dodd–Frank Act respond to the Great Recession and the 2008 financial crisis?",
+              "Why did the Affordable Care Act spark both praise from supporters and strong opposition from the Tea Party movement?",
+              "How did smartphones, social media, and landmark court rulings reshape American society and political debate between 2008 and 2016?"
+            ],
+            "discussion": [
+              "Why do some historians view the Obama era as a period of major social and economic recovery, while others emphasize the deepening of partisan gridlock?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-43-1",
+              "sectionNumber": "43.1",
+              "title": "The 2008 Election, Recession Recovery & the ACA",
+              "pages": "508–515",
+              "keyFacts": [
+                "In the Election of 2008, Democrat Barack Obama defeated Republican John McCain amid the worst economic downturn since the Great Depression, becoming the first African American president in U.S. history.",
+                "To stabilize the economy, Congress passed the American Recovery and Reinvestment Act (a roughly $787 billion stimulus of tax cuts, state aid, and infrastructure spending) and the Dodd–Frank Act (2010) to regulate major banks and protect consumers.",
+                "Obama's signature domestic law, the Affordable Care Act (ACA, or Obamacare, 2010), expanded health insurance to millions through state marketplaces, Medicaid expansion, and protections for preexisting conditions, while conservatives and the grassroots Tea Party movement criticized its individual mandate, federal spending, and regulatory reach.",
+                "In foreign policy, U.S. special forces killed al-Qaeda leader Osama bin Laden in Pakistan in May 2011, even as partisan divisions in Washington grew sharper after Republicans won control of the House in 2010."
+              ],
+              "vocab": [
+                {
+                  "term": "Barack Obama",
+                  "definition": "44th U.S. president (2009–2017) and first African American president, elected during the 2008 financial crisis."
+                },
+                {
+                  "term": "Election of 2008",
+                  "definition": "Presidential election in which Barack Obama defeated John McCain amid the Great Recession and war fatigue."
+                },
+                {
+                  "term": "American Recovery and Reinvestment Act (stimulus)",
+                  "definition": "2009 federal stimulus package designed to create jobs, support state budgets, and end the Great Recession."
+                },
+                {
+                  "term": "Affordable Care Act (ACA / Obamacare)",
+                  "definition": "2010 health care reform law that expanded insurance coverage and barred insurers from denying preexisting conditions."
+                },
+                {
+                  "term": "Tea Party movement",
+                  "definition": "Conservative grassroots movement formed in 2009 opposing federal stimulus spending, higher taxes, and the ACA."
+                },
+                {
+                  "term": "Dodd–Frank Act",
+                  "definition": "2010 financial reform law increasing oversight of banks and creating the Consumer Financial Protection Bureau."
+                },
+                {
+                  "term": "Osama bin Laden raid (2011)",
+                  "definition": "May 2011 U.S. Navy SEAL operation in Abbottabad, Pakistan, that killed the al-Qaeda leader responsible for 9/11."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u15-2008-recovery-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Barack Obama on the Affordable Care Act vs. Tea Party Critique (2010)",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare Obama's argument that health care reform secures economic stability with Tea Party warnings about federal overreach and rising national debt."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-43-2",
+              "sectionNumber": "43.2",
+              "title": "Social Media, Rights & Cultural Shifts",
+              "pages": "516–523",
+              "keyFacts": [
+                "The rapid spread of smartphones and social media platforms transformed how Americans communicated, consumed news, and organized political movements—accelerating grassroots activism while also sorting users into partisan echo chambers.",
+                "Following the 2013 acquittal in the killing of Trayvon Martin and the 2014 police killing of Michael Brown in Ferguson, Missouri, activists launched the Black Lives Matter movement to protest racial disparities in policing and criminal justice.",
+                "In 2015, the Supreme Court ruled in Obergefell v. Hodges that same-sex couples have a constitutional right to marry nationwide, marking a major milestone in the LGBTQ+ rights movement.",
+                "On immigration and climate, President Obama created DACA (Deferred Action for Childhood Arrivals, 2012) to shield undocumented youth from deportation and joined the 2015 Paris Climate Agreement—moves that supporters praised as humane and urgent, while critics argued they bypassed Congress or burdened U.S. energy industries."
+              ],
+              "vocab": [
+                {
+                  "term": "smartphones & social media",
+                  "definition": "Mobile internet and digital platforms that reshaped news, commerce, and political mobilization in the 2010s."
+                },
+                {
+                  "term": "Black Lives Matter (origins)",
+                  "definition": "Grassroots movement begun in 2013–2014 protesting police brutality and racial inequality in the justice system."
+                },
+                {
+                  "term": "Obergefell v. Hodges (2015)",
+                  "definition": "Supreme Court ruling that legalized same-sex marriage across all 50 states under the 14th Amendment."
+                },
+                {
+                  "term": "Paris Climate Agreement",
+                  "definition": "2015 international accord aimed at limiting global carbon emissions and slowing climate change."
+                },
+                {
+                  "term": "DACA",
+                  "definition": "2012 executive program granting temporary deportation relief and work permits to undocumented immigrants brought as children."
+                },
+                {
+                  "term": "rising political polarization",
+                  "definition": "Growing ideological and cultural divide between Republican and Democratic voters and media ecosystems."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u15-polarization-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Obergefell v. Hodges Majority Opinion vs. Dissent (2015)",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast Justice Anthony Kennedy's majority opinion grounding marriage equality in 14th Amendment liberty with dissents arguing the issue belonged to state voters and legislatures."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-44",
+          "chapterNumber": 44,
+          "title": "Populism, the MAGA Movement & COVID-19 (2016 – 2021)",
+          "pageRange": "524–539",
+          "essentialQuestion": "How did the MAGA movement and youth conservative organizing reshape the Republican Party—and how did the COVID-19 pandemic and 2020 election test U.S. institutions?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "MAGA (\"Make America Great Again\") movement",
+              "Turning Point USA (TPUSA)",
+              "Charlie Kirk",
+              "\"America First\"",
+              "COVID-19 pandemic",
+              "Operation Warp Speed (vaccines)",
+              "January 6, 2021 Capitol attack"
+            ],
+            "checkUnderstanding": [
+              "What economic and cultural concerns fueled the rise of Donald Trump and the MAGA movement in the 2016 election?",
+              "How did Turning Point USA and Charlie Kirk expand conservative organizing among younger voters and on college campuses?",
+              "How did the COVID-19 pandemic disrupt daily life, spark debate over lockdowns versus reopening, and intersect with the 2020 election?"
+            ],
+            "discussion": [
+              "Why did debates over tariffs, border security, and pandemic restrictions become central dividing lines in American politics between 2016 and 2021?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-44-1",
+              "sectionNumber": "44.1",
+              "title": "The MAGA Movement & Trump's First Term (2016–2020)",
+              "pages": "524–531",
+              "keyFacts": [
+                "In the Election of 2016, businessman Donald Trump won the presidency with his MAGA (\"Make America Great Again\") movement, appealing to voters frustrated by manufacturing job losses, immigration levels, and Washington political elites.",
+                "Within the broader MAGA coalition, youth-organizing groups such as Turning Point USA (TPUSA), founded by Charlie Kirk, mobilized conservative students on college campuses and through online media to challenge progressive campus culture and promote free-market and \"America First\" ideas.",
+                "Trump's first term featured the Tax Cuts and Jobs Act (2017), higher tariffs and trade disputes with China, tighter border enforcement, and the appointment of three conservative Supreme Court justices (Neil Gorsuch, Brett Kavanaugh, and Amy Coney Barrett).",
+                "Supporters praised deregulation, judicial appointments, and economic growth prior to 2020, while critics opposed his rhetoric, immigration policies, and challenges to institutional norms; the House impeached Trump twice (2019 and 2021), and the Senate acquitted him both times."
+              ],
+              "vocab": [
+                {
+                  "term": "Donald Trump",
+                  "definition": "45th (2017–2021) and 47th (2025–present) U.S. president whose populist campaign reshaped the Republican Party."
+                },
+                {
+                  "term": "Election of 2016",
+                  "definition": "Presidential race in which Donald Trump defeated Hillary Clinton by winning key Rust Belt battleground states."
+                },
+                {
+                  "term": "MAGA (\"Make America Great Again\") movement",
+                  "definition": "Populist conservative movement emphasizing economic nationalism, border security, and skepticism of political elites."
+                },
+                {
+                  "term": "Turning Point USA (TPUSA)",
+                  "definition": "Conservative student and youth-organizing group founded in 2012 that became a major mobilizing force in the MAGA movement."
+                },
+                {
+                  "term": "Charlie Kirk",
+                  "definition": "Founder of Turning Point USA and prominent conservative media figure known for campus debates and youth voter outreach."
+                },
+                {
+                  "term": "\"America First\"",
+                  "definition": "Foreign and trade policy approach prioritizing U.S. domestic manufacturing, bilateral deals, and reduced foreign commitments."
+                },
+                {
+                  "term": "Tax Cuts and Jobs Act (2017)",
+                  "definition": "Major federal tax overhaul that lowered corporate and individual tax rates."
+                },
+                {
+                  "term": "tariffs & trade wars",
+                  "definition": "Taxes on imported goods used by the Trump administration to pressure trading partners like China and protect U.S. industries."
+                },
+                {
+                  "term": "border & immigration debates",
+                  "definition": "Ongoing national disputes over border barriers, asylum rules, and pathways to legal status."
+                },
+                {
+                  "term": "Supreme Court shifts",
+                  "definition": "Appointment of three conservative justices during Trump's first term that created a 6–3 conservative Court majority."
+                },
+                {
+                  "term": "first & second impeachments",
+                  "definition": "House impeachments of Donald Trump over Ukraine pressure (2019) and the events of January 6 (2021), both ending in Senate acquittal."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "\"America First\" Trade & Border Policy vs. Institutionalist Critique (2017–2019)",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare supporters' case that tariffs and strict border rules protect American workers with critics' warnings about higher consumer prices and strained alliances."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-44-2",
+              "sectionNumber": "44.2",
+              "title": "The COVID-19 Pandemic, 2020 Election & January 6",
+              "pages": "532–539",
+              "keyFacts": [
+                "In early 2020, the COVID-19 pandemic triggered nationwide lockdowns, school closures, remote work, and over a million U.S. deaths over the following years, prompting the bipartisan CARES Act relief package and Operation Warp Speed, which funded rapid vaccine development.",
+                "Public debate split sharply between officials prioritizing mask mandates and closures to slow the virus and critics warning that prolonged restrictions harmed small businesses, students' learning, and individual liberties.",
+                "In summer 2020, the murder of George Floyd in Minneapolis sparked massive nationwide racial justice protests alongside localized unrest and intense debate over policing.",
+                "Democrat Joe Biden won the Election of 2020 amid expanded mail-in voting; after weeks of disputed fraud claims rejected by courts, a mob of Trump supporters attacked the U.S. Capitol on January 6, 2021, temporarily halting the certification of electoral votes before Congress reconvened to affirm Biden's victory."
+              ],
+              "vocab": [
+                {
+                  "term": "COVID-19 pandemic",
+                  "definition": "Global coronavirus outbreak beginning in 2020 that caused major loss of life, economic disruption, and social change."
+                },
+                {
+                  "term": "lockdowns & remote work/school",
+                  "definition": "2020 public health measures that closed workplaces and classrooms and accelerated digital work and learning."
+                },
+                {
+                  "term": "Operation Warp Speed (vaccines)",
+                  "definition": "Public-private federal initiative launched in 2020 that produced COVID-19 vaccines in record time."
+                },
+                {
+                  "term": "CARES Act",
+                  "definition": "2020 bipartisan $2.2 trillion relief law providing stimulus checks, small-business loans, and expanded unemployment aid."
+                },
+                {
+                  "term": "2020 racial justice protests",
+                  "definition": "Nationwide demonstrations following the murder of George Floyd calling for police accountability and civil rights reform."
+                },
+                {
+                  "term": "Election of 2020",
+                  "definition": "High-turnout presidential election won by Joe Biden over Donald Trump amid the COVID-19 pandemic."
+                },
+                {
+                  "term": "January 6, 2021 Capitol attack",
+                  "definition": "Violent breach of the U.S. Capitol by protesters seeking to stop congressional certification of the 2020 election results."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u15-contemporary-debates-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Pandemic Public Health Restrictions vs. Reopening Arguments (2020)",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Evaluate public health warnings about hospital capacity alongside small-business and parent arguments for keeping schools and economies open."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-45",
+          "chapterNumber": 45,
+          "title": "The Biden Era, the AI Age, Global Flashpoints & America at 250 (2021 – 2027)",
+          "pageRange": "540–555",
+          "essentialQuestion": "How have inflation, Supreme Court rulings, the generative AI boom, tech-sector governance, global conflicts, and the 2026 midterm elections shaped contemporary America entering 2027?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Joe Biden",
+              "Dobbs v. Jackson (2022)",
+              "generative AI boom",
+              "DOGE (Department of Government Efficiency)",
+              "2026 U.S.–Iran conflict",
+              "2026 Midterm \"Blue Wave\""
+            ],
+            "checkUnderstanding": [
+              "What major domestic laws did the Biden administration pass, and why did post-COVID inflation become a top concern for voters?",
+              "How did the generative AI boom, Elon Musk's role in DOGE, and the events of 2025–2026 reshape debates over technology and government?",
+              "What led to the November 2026 midterm shift, and how does divided government shape U.S. politics entering 2027?"
+            ],
+            "discussion": [
+              "As the United States marked its 250th anniversary in 2026, what do recent debates over AI, affordability, political violence, and foreign intervention reveal about the nation's future?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-45-1",
+              "sectionNumber": "45.1",
+              "title": "The Biden Administration, Inflation & Global Tensions",
+              "pages": "540–547",
+              "keyFacts": [
+                "Taking office in 2021, President Joe Biden signed the American Rescue Plan, the Bipartisan Infrastructure Law, and the CHIPS Act to rebuild roads, expand broadband, and bring semiconductor manufacturing back to the United States.",
+                "At the same time, supply-chain bottlenecks, energy shocks, and heavy federal spending contributed to the highest post-COVID inflation in four decades, squeezing household budgets even as unemployment stayed low.",
+                "Abroad, the chaotic August 2021 U.S. withdrawal from Afghanistan ended America's longest war, while Russia's 2022 invasion of Ukraine and widening Middle East conflict beginning in 2023 sparked fierce debates over U.S. military aid and global commitments.",
+                "At home, the Supreme Court's 2022 ruling in Dobbs v. Jackson Women's Health Organization overturned Roe v. Wade, ending the federal constitutional right to abortion and leaving abortion laws to individual states."
+              ],
+              "vocab": [
+                {
+                  "term": "Joe Biden",
+                  "definition": "46th U.S. president (2021–2025) who passed major infrastructure and clean-energy bills while confronting inflation and global crises."
+                },
+                {
+                  "term": "American Rescue Plan",
+                  "definition": "2021 $1.9 trillion COVID-19 relief package funding stimulus checks, vaccine distribution, and child tax credits."
+                },
+                {
+                  "term": "Bipartisan Infrastructure Law",
+                  "definition": "2021 federal investment in highways, bridges, rail, water systems, and high-speed internet."
+                },
+                {
+                  "term": "CHIPS Act",
+                  "definition": "2022 law providing federal incentives to expand U.S. domestic semiconductor and computer-chip manufacturing."
+                },
+                {
+                  "term": "post-COVID inflation",
+                  "definition": "Sharp rise in consumer prices for groceries, housing, and energy from 2021 to 2023 that weighed heavily on voters."
+                },
+                {
+                  "term": "Afghanistan withdrawal (2021)",
+                  "definition": "Final pullout of U.S. forces in August 2021 as the Taliban retook Kabul, ending a 20-year war."
+                },
+                {
+                  "term": "Dobbs v. Jackson (2022)",
+                  "definition": "Supreme Court decision overturning Roe v. Wade and returning authority over abortion regulation to the states."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Dobbs v. Jackson Majority Ruling vs. Dissenting Opinion (2022)",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare the majority's view that the Constitution leaves abortion law to elected state officials with the dissent's warning that overturning precedent strips away long-standing personal liberty."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-45-2",
+              "sectionNumber": "45.2",
+              "title": "The AI Boom, Tech Politics, Global Conflicts & America at 250 (2024–2027)",
+              "pages": "548–555",
+              "keyFacts": [
+                "Beginning in 2023–2024, the generative AI boom transformed schools, workplaces, and media—raising hopes for scientific breakthroughs alongside fears of job automation, energy strain, and social media disinformation.",
+                "In the Election of 2024, voters focused on inflation and border security returned Donald Trump to the White House as the 47th president; tech billionaire Elon Musk became a major campaign donor and led the Department of Government Efficiency (DOGE), where supporters praised efforts to cut bureaucracy while critics raised alarms over data security, oversight, and disputed savings.",
+                "Political violence and security failures shaped the 2024–2026 landscape: Donald Trump survived two 2024 assassination attempts—a July 13, 2024 rally shooting in Butler, Pennsylvania (which grazed his ear, killed one attendee, and injured two) and a September 15, 2024 thwarted attempt at Trump International Golf Club in West Palm Beach, Florida—prompting Secret Service Director Kimberly Cheatle's resignation and a bipartisan congressional review, before the September 10, 2025 assassination of TPUSA founder Charlie Kirk in Orem, Utah (which drew international condemnation and a massive Arizona memorial amid partisan debate). On April 25, 2026, the White House Correspondents' Dinner at the Washington Hilton—Trump's first attendance as president—was evacuated after an armed suspect opened fire in the lobby outside the ballroom before being arrested and charged with attempted assassination; rescheduled to July 24, 2026 at the Waldorf Astoria with tighter security, the incident underscored both rising political violence and debates over press freedom and media access alongside the July 2026 passing of South Carolina Senator Lindsey Graham at age 71.",
+                "At the same time, 2025–2026 brought sharp debates over free speech and press freedom: supporters praised President Trump's January 2025 Executive Order 14149 barring federal agencies from pressuring social media companies to censor protected speech, while First Amendment scholars and critics raised alarms over threats to revoke ABC and NBC broadcast licenses, FCC Chair Brendan Carr's inquiries into critical coverage, defamation lawsuits against news outlets, and a 2025 law rescinding $1.1 billion from the Corporation for Public Broadcasting (affecting NPR and PBS).",
+                "Overseas, U.S. forces captured Venezuelan leader Nicolás Maduro on January 3, 2026 (backing an interim government under Delcy Rodríguez alongside oil talks and protests for free elections while Cuba policy drew renewed attention), and U.S.–Israeli strikes against Iran in February 2026 escalated after a collapsed June ceasefire into a U.S. naval blockade and renewed strikes entering 2027.",
+                "Amid America's 250th anniversary in 2026, voter frustration over cost of living and governance fueled a November 2026 Midterm \"Blue Wave\" that gave Democrats majorities in both the House and Senate—including flips in Texas, Kansas, and South Carolina—creating divided government with President Trump entering 2027."
+              ],
+              "vocab": [
+                {
+                  "term": "generative AI boom",
+                  "definition": "Rapid rise of artificial intelligence tools capable of creating text, code, images, and video, reshaping work and education."
+                },
+                {
+                  "term": "automation & workforce shifts",
+                  "definition": "Ongoing replacement or restructuring of white-collar and service jobs by AI and robotics."
+                },
+                {
+                  "term": "social media & disinformation",
+                  "definition": "Spread of false or misleading claims—increasingly amplified by algorithms and AI—across digital platforms."
+                },
+                {
+                  "term": "Election of 2024",
+                  "definition": "Presidential election in which Donald Trump defeated Vice President Kamala Harris and Republicans won Congress."
+                },
+                {
+                  "term": "Trump's return (47th president)",
+                  "definition": "Donald Trump's second non-consecutive presidency beginning in January 2025."
+                },
+                {
+                  "term": "Elon Musk",
+                  "definition": "Tech entrepreneur and billionaire who heavily funded the 2024 campaign and led the DOGE cost-cutting effort."
+                },
+                {
+                  "term": "DOGE (Department of Government Efficiency)",
+                  "definition": "Advisory initiative aimed at cutting federal agencies, contracts, and spending, sparking debate over oversight and data access."
+                },
+                {
+                  "term": "2024 Trump assassination attempts (Butler, PA & West Palm Beach, FL)",
+                  "definition": "Two 2024 attempts on Donald Trump's life—a July 13 rally shooting in Butler, PA, and a Sept. 15 thwarted plot in West Palm Beach, FL—that prompted Secret Service leadership changes and bipartisan review."
+                },
+                {
+                  "term": "2026 White House Correspondents' Dinner shooting (April 2026)",
+                  "definition": "April 25, 2026 lobby shooting at the Washington Hilton during President Trump's first WHCD attendance; the suspect was arrested for attempted assassination and the dinner was rescheduled to July 24 with heightened security."
+                },
+                {
+                  "term": "Executive Order 14149 (anti-censorship order, 2025)",
+                  "definition": "January 2025 order barring federal agencies from pressuring social media platforms to suppress protected speech."
+                },
+                {
+                  "term": "FCC broadcast-license debates",
+                  "definition": "2025–2026 disputes over threats to revoke network broadcast licenses and FCC Chair Brendan Carr's inquiries into critical news coverage."
+                },
+                {
+                  "term": "public media defunding (CPB / NPR / PBS)",
+                  "definition": "2025 federal law rescinding $1.1 billion in funding for the Corporation for Public Broadcasting, impacting NPR and PBS stations."
+                },
+                {
+                  "term": "assassination of Charlie Kirk (Sept. 2025)",
+                  "definition": "Fatal shooting of TPUSA founder Charlie Kirk in Utah on Sept. 10, 2025, underscoring rising fears of political violence."
+                },
+                {
+                  "term": "passing of Sen. Lindsey Graham (July 2026)",
+                  "definition": "Death of longtime South Carolina Republican senator Lindsey Graham at age 71, symbolizing a generational shift in the GOP."
+                },
+                {
+                  "term": "2026 U.S.–Iran conflict",
+                  "definition": "Escalating military conflict beginning with Feb. 2026 U.S.–Israeli strikes on Iran, a collapsed June ceasefire, and a naval blockade."
+                },
+                {
+                  "term": "removal of Nicolás Maduro (Jan. 2026)",
+                  "definition": "Jan. 3, 2026 U.S. operation capturing Venezuelan President Nicolás Maduro and installing a U.S.-backed interim government."
+                },
+                {
+                  "term": "America's 250th anniversary (2026)",
+                  "definition": "Semiquincentennial celebration marking 250 years since the 1776 Declaration of Independence."
+                },
+                {
+                  "term": "2026 Midterm \"Blue Wave\"",
+                  "definition": "November 2026 elections in which Democrats won both the U.S. House and Senate, driven largely by affordability concerns."
+                },
+                {
+                  "term": "divided government (2027)",
+                  "definition": "Political balance entering 2027 with a Republican president facing a Democratic-controlled Congress."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u15-tech-shift-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "DOGE Efficiency & \"Peace Through Strength\" vs. Oversight & Diplomacy Critics (2025–2027)",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Weigh supporters' arguments for cutting federal bureaucracy and projecting military strength in Iran and Venezuela against critics' warnings about data privacy, war powers, and regional escalation."
                 }
               ],
               "workedExamples": [],
