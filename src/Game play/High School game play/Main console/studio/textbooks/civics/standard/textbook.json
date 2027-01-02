@@ -1,0 +1,2108 @@
+{
+  "id": "civics-standard",
+  "subject": "civics",
+  "title": "Civics, Government & Law",
+  "shortTitle": "CIVICS & LAW",
+  "tagline": "Grade 12 · Semester 1 · Standard Track",
+  "edition": "Retro Academy Civics · Grade 12",
+  "gradeBand": "High School · Grade 12 · Standard",
+  "track": "standard",
+  "units": [
+    {
+      "id": "unit-1",
+      "unitNumber": 1,
+      "title": "Unit 1: Foundations of Democracy & the U.S. Constitution",
+      "summary": "1776 – 1791. Ideals of Democracy & the Constitution · Ratification, Separation of Powers & Checks and Balances",
+      "chapters": [
+        {
+          "id": "ch-1",
+          "chapterNumber": 1,
+          "title": "Ideals of Democracy & the Constitution",
+          "pageRange": "4–19",
+          "essentialQuestion": "How did Enlightenment ideals shape American democracy—and what compromises allowed the Framers to replace the Articles of Confederation with the U.S. Constitution?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "natural rights",
+              "social contract",
+              "popular sovereignty",
+              "Articles of Confederation",
+              "Great Compromise",
+              "Three-Fifths Compromise"
+            ],
+            "checkUnderstanding": [
+              "How do natural rights, the social contract, and popular sovereignty limit the power of government?",
+              "Why did Shays's Rebellion convince many political leaders that the Articles of Confederation needed to be replaced?",
+              "How did the Great Compromise and the Three-Fifths Compromise resolve disputes over representation at the 1787 Constitutional Convention?"
+            ],
+            "discussion": [
+              "Why did the Framers create the Electoral College instead of choosing the president by a direct national popular vote?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-1-1",
+              "sectionNumber": "1.1",
+              "title": "Natural Rights, Social Contract & Types of Democracy",
+              "pages": "4–11",
+              "keyFacts": [
+                "Enlightenment thinkers argued that every person possesses natural rights—life, liberty, and property—that exist before government.",
+                "Under the social contract, citizens agree to obey laws only as long as the government protects those rights and rests on popular sovereignty.",
+                "The U.S. Constitution pairs limited government with representative democracy, in which voters elect officials to make laws on their behalf."
+              ],
+              "paragraphs": [
+                "## Enlightenment Roots of American Government",
+                "When American colonists broke from British rule in 1776, they drew heavily on European Enlightenment political philosophy, especially the writings of John Locke and Baron de Montesquieu. In the *Declaration of Independence*, Thomas Jefferson argued that all individuals possess **natural rights**, meaning basic liberties—life, liberty, and the pursuit of happiness—that exist by nature rather than by royal permission. Because no monarch or parliament creates those rights, legitimate governments exist solely to secure them and protect citizens from arbitrary power.",
+                "## Consent, Limits, and Representation",
+                "To explain how authority works, philosophers developed the **social contract**, an implicit agreement in which people consent to follow laws in exchange for protection of their lives and property. That idea anchored **popular sovereignty**, the principle that government power flows upward from the citizens rather than downward from a monarch. To prevent rulers from abusing authority, the Founders also insisted on **limited government**, binding officials to a written constitution, and chose **representative democracy**, in which voters elect lawmakers instead of voting directly on every national policy.",
+                "> **Competing Viewpoints.** Early modern thinkers disagreed sharply over how much authority a government needed. English philosopher John Locke argued in his *Second Treatise of Government* that people retain the right to alter or abolish any ruler who breaks the social contract. By contrast, Thomas Hobbes contended in *Leviathan* that life without strong central rule was \"solitary, poor, nasty, brutish, and short,\" leading him to favor an undivided sovereign with near-total power to maintain order.",
+                "## Enduring Democratic Balance",
+                "By weaving Locke's consent theory into the *Declaration of Independence* and later the *U.S. Constitution*, the Founders rejected absolute monarchy while still building a durable national state. Today, American politics continues to balance broad citizen participation in elections and civic life, competing interest groups lobbying lawmakers, and elected representatives deliberating on national policy."
+              ],
+              "vocab": [
+                {
+                  "term": "natural rights",
+                  "definition": "Fundamental rights—such as life, liberty, and property—that belong to all people by birth rather than government grant."
+                },
+                {
+                  "term": "social contract",
+                  "definition": "An agreement in which citizens consent to be governed in exchange for government protection of their rights."
+                },
+                {
+                  "term": "popular sovereignty",
+                  "definition": "The principle that ultimate political authority rests with the people."
+                },
+                {
+                  "term": "limited government",
+                  "definition": "A system in which government powers are restricted by law and a written constitution."
+                },
+                {
+                  "term": "representative democracy",
+                  "definition": "A form of government in which citizens elect officials to pass laws and govern on their behalf."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u1-democracy-models-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "John Locke's Second Treatise vs. Thomas Hobbes's Leviathan",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast Locke's argument that citizens may replace a government that violates natural rights with Hobbes's defense of an all-powerful sovereign to prevent chaos."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-1-2",
+              "sectionNumber": "1.2",
+              "title": "The Articles of Confederation & Constitutional Compromises",
+              "pages": "12–19",
+              "keyFacts": [
+                "The Articles of Confederation created a weak national Congress with no president, no national courts, and no power to tax or regulate trade.",
+                "Shays's Rebellion (1786–1787) exposed the national government's inability to maintain order or pay war debts, prompting the 1787 Constitutional Convention.",
+                "Delegates crafted the Great Compromise (a two-house Congress), the Three-Fifths Compromise on enslaved population counts, and the Electoral College to pick the president."
+              ],
+              "paragraphs": [
+                "## Crisis Under the First Constitution",
+                "Ratified in 1781, the **Articles of Confederation** served as the nation's first governing framework. Fearful of creating another king, the states designed a single-chamber Congress that lacked a president, federal courts, or the power to levy taxes and regulate interstate trade. Amendments required unanimous approval from all thirteen states, making reform nearly impossible. When **Shays's Rebellion**—an armed 1786–1787 uprising of indebted Massachusetts farmers protesting foreclosures—erupted, Congress could neither raise funds nor send troops to restore order, convincing leaders that the republic faced collapse.",
+                "## Compromises in Philadelphia",
+                "At the 1787 Constitutional Convention, delegates bridged deep divisions through three major bargains. The **Great Compromise** settled a clash between large and small states by creating a two-house Congress: population determines seats in the House of Representatives, while every state receives two senators. Over slavery, the **Three-Fifths Compromise** counted three-fifths of enslaved people toward both House apportionment and direct taxation, boosting Southern voting power without recognizing enslaved people as citizens. Finally, delegates created the **Electoral College**, an indirect system in which state-appointed electors choose the president.",
+                "> **Competing Viewpoints.** Once the draft Constitution was published, defenders and critics clashed over the size of the new republic. In *Federalist No. 10*, James Madison argued that a large nation would contain so many competing interests that no single faction could dominate. In *Brutus No. 1*, an Anti-Federalist writer countered that a vast central government would grow distant from ordinary voters and crush local self-rule.",
+                "## A Stronger Constitutional Framework",
+                "Together, these compromises replaced a fragile league of states with an energetic federal republic capable of taxing, defending borders, and regulating commerce. Yet leaving slavery intact and creating indirect presidential selection ensured that debates over representation and equality would echo for generations."
+              ],
+              "vocab": [
+                {
+                  "term": "Articles of Confederation",
+                  "definition": "America's first national constitution (1781–1789), which created a weak central government with most power held by the states."
+                },
+                {
+                  "term": "Shays's Rebellion",
+                  "definition": "A 1786–1787 uprising of indebted Massachusetts farmers that revealed the weakness of the Articles of Confederation."
+                },
+                {
+                  "term": "Great Compromise",
+                  "definition": "The 1787 agreement creating a bicameral Congress with population-based seats in the House and equal state representation in the Senate."
+                },
+                {
+                  "term": "Three-Fifths Compromise",
+                  "definition": "The Constitutional Convention bargain counting three-fifths of enslaved residents toward a state's population for representation and direct taxes."
+                },
+                {
+                  "term": "Electoral College",
+                  "definition": "The indirect system of state-chosen electors established by the Constitution to elect the president and vice president."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u1-articles-vs-constitution",
+                "civ-g12-u1-compromises-diagram"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Federalist No. 10 vs. Brutus No. 1 (1787–1788)",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare James Madison's claim that a large republic controls dangerous factions with the Anti-Federalist warning that a distant central government will swallow state autonomy."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-2",
+          "chapterNumber": 2,
+          "title": "Ratification, Separation of Powers & Checks and Balances",
+          "pageRange": "20–35",
+          "essentialQuestion": "How did Federalists and Anti-Federalists debate the balance between effective national power and individual liberty—and how do checks and balances shape American governance today?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Federalists",
+              "Anti-Federalists",
+              "Bill of Rights",
+              "separation of powers",
+              "checks and balances",
+              "impeachment"
+            ],
+            "checkUnderstanding": [
+              "Why did Anti-Federalists insist on adding a Bill of Rights before supporting ratification of the Constitution?",
+              "How does separation of powers divide federal authority among the legislative, executive, and judicial branches?",
+              "How do tools like the presidential veto, congressional overrides, and impeachment prevent any single branch from dominating?"
+            ],
+            "discussion": [
+              "Do checks and balances protect liberty by forcing compromise, or do they sometimes cause harmful gridlock?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-2-1",
+              "sectionNumber": "2.1",
+              "title": "Federalists vs. Anti-Federalists & the Bill of Rights",
+              "pages": "20–27",
+              "keyFacts": [
+                "Supporters of the new Constitution were called Federalists, while opponents who feared excessive central power were known as Anti-Federalists.",
+                "Ratification required approval by special conventions in nine of the thirteen states, sparking intense public debate in newspapers and pamphlets.",
+                "Federalists promised to add a Bill of Rights—the first ten amendments protecting speech, religion, and due process—to secure ratification."
+              ],
+              "paragraphs": [
+                "## The Battle for State Approval",
+                "Signing the Constitution in Philadelphia did not make it law; **ratification** required approval by special conventions in at least nine of the thirteen states. Supporters calling themselves **Federalists**—led by Alexander Hamilton, James Madison, and John Jay—argued that a stronger national government was essential to defend the country, pay debts, and regulate trade. Opponents known as **Anti-Federalists**, including Patrick Henry and George Mason, warned that the new charter gave the president and Congress sweeping powers at the expense of state legislatures.",
+                "## Securing Liberty Through Amendments",
+                "In key states such as Massachusetts, Virginia, and New York, ratification hung in the balance until Federalists agreed to amend the Constitution after approval. In 1791, the states ratified the **Bill of Rights**, the first ten amendments guaranteeing freedoms of speech, religion, and the press, protections against unreasonable searches and self-incrimination, the right to speedy jury trials, and powers reserved to the states and the people under the Ninth and Tenth Amendments.",
+                null,
+                "> **Competing Viewpoints.** During the ratification debates, Federalists initially argued that a bill of rights was unnecessary because the federal government held only the specific powers listed in the Constitution—and listing some rights might imply others were unprotected. Anti-Federalists rejected that logic, warning that broad phrases like the Necessary and Proper Clause and Supremacy Clause could expand federal power over speech, religion, and local courts unless explicit written limits shielded citizens from future abuses.",
+                null,
+                "## A Living Constitutional Bargain",
+                "Adding the Bill of Rights bridged the divide between national strength and personal freedom, calming fears of an unchecked central government while preserving a strong national union. Over the next two centuries, those ten amendments became the cornerstone of American civil liberties and judicial protections.",
+                null
+              ],
+              "vocab": [
+                {
+                  "term": "Federalists",
+                  "definition": "Supporters of the 1787 Constitution who favored a stronger national government to maintain order and economic stability."
+                },
+                {
+                  "term": "Anti-Federalists",
+                  "definition": "Opponents of the 1787 Constitution who feared centralized power and demanded explicit protections for states and individual rights."
+                },
+                {
+                  "term": "Bill of Rights",
+                  "definition": "The first ten amendments to the U.S. Constitution, ratified in 1791 to guarantee individual liberties and limit federal power."
+                },
+                {
+                  "term": "ratification",
+                  "definition": "The formal approval process by which state conventions adopted the U.S. Constitution."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Federalist Opposition to a Bill of Rights vs. Anti-Federalist Demands (1787–1788)",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare Alexander Hamilton's claim that listing rights was unnecessary—and even dangerous—with George Mason's insistence on written guarantees of liberty."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-2-2",
+              "sectionNumber": "2.2",
+              "title": "Separation of Powers & Checks and Balances",
+              "pages": "28–35",
+              "keyFacts": [
+                "The Constitution divides federal authority through separation of powers into legislative, executive, and judicial branches.",
+                "Checks and balances allow each branch to restrain the others, including the presidential veto, congressional overrides, and impeachment.",
+                "This intentional friction slows rapid lawmaking to protect liberty while sparking ongoing debate over legislative gridlock."
+              ],
+              "paragraphs": [
+                "## Dividing Federal Authority",
+                "To prevent any single ruler or faction from seizing total control, the Framers built the federal government around **separation of powers**, dividing authority among three distinct **legislative, executive, and judicial** branches. Under Articles I, II, and III of the *U.S. Constitution*, Congress writes federal statutes and controls federal spending, the president enforces laws and commands the armed forces, and the Supreme Court and lower federal courts interpret the Constitution and resolve legal disputes.",
+                null,
+                "## Mutual Restraints in Action",
+                "Merely drawing lines on paper was not enough, so the Framers paired separation with **checks and balances**, giving each branch tools to restrain the others. When Congress passes a bill, the president may issue a **veto** to block it, though a two-thirds vote in both chambers can override that rejection. Conversely, the Senate confirms or rejects presidential cabinet and judicial nominees as well as treaties, while Congress holds the power of **impeachment**—allowing the House to bring formal charges and the Senate to try and remove a president or federal judge for serious misconduct.",
+                null,
+                "> **Competing Viewpoints.** In *Federalist No. 51*, James Madison defended this rivalry among branches, writing that \"ambition must be made to counteract ambition\" so no single branch could abuse power and liberty would remain safe. Modern critics, however, argue that when rival parties control different branches, checks and balances can harden into partisan gridlock that delays federal budgets, judicial confirmations, and timely responses to national crises.",
+                null,
+                "## Stability Through Institutional Friction",
+                "By making cooperation necessary for major policy change, the Constitution trades speed for stability and broad consensus across regions and parties. Every modern clash between Congress, the White House, and the federal courts still operates inside the institutional framework designed in 1787.",
+                null
+              ],
+              "vocab": [
+                {
+                  "term": "separation of powers",
+                  "definition": "The constitutional division of government authority among legislative, executive, and judicial branches."
+                },
+                {
+                  "term": "checks and balances",
+                  "definition": "A system in which each branch of government has powers to limit or override the actions of the other branches."
+                },
+                {
+                  "term": "legislative / executive / judicial",
+                  "definition": "The three branches of federal government: Congress (makes laws), the President (enforces laws), and the Courts (interpret laws)."
+                },
+                {
+                  "term": "veto",
+                  "definition": "The president's constitutional power to reject a bill passed by Congress, subject to a two-thirds override vote."
+                },
+                {
+                  "term": "impeachment",
+                  "definition": "The constitutional process by which the House brings formal charges against a federal official and the Senate conducts a trial for removal."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u1-checks-balances-cycle"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "James Madison's *Federalist No. 51* vs. Modern Critiques of Gridlock",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Weigh Madison's view that institutional friction prevents tyranny against modern arguments that divided branches stall urgent problem-solving."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "unitNumber": 2,
+      "title": "Unit 2: Federalism & Intergovernmental Relations",
+      "summary": "1787 – Present. Dividing Power & Fiscal Federalism · Constitutional Interpretations & Federalism in Action",
+      "chapters": [
+        {
+          "id": "ch-3",
+          "chapterNumber": 3,
+          "title": "Dividing Power & Fiscal Federalism",
+          "pageRange": "36–51",
+          "essentialQuestion": "How does the U.S. Constitution divide authority between the federal government and the states, and how does federal funding shape what states do?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "federalism",
+              "exclusive powers",
+              "reserved powers",
+              "concurrent powers",
+              "Supremacy Clause",
+              "categorical grants"
+            ],
+            "checkUnderstanding": [
+              "How does the Constitution divide exclusive, reserved, and concurrent powers between the federal government and the states?",
+              "Why does the Supremacy Clause settle conflicts between valid federal statutes and state laws?",
+              "How do categorical grants, block grants, and federal mandates influence state policy choices?"
+            ],
+            "discussion": [
+              "Should national standards apply to areas like education and highways, or should states have wide freedom to experiment with their own policies?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-3-1",
+              "sectionNumber": "3.1",
+              "title": "Exclusive, Reserved & Concurrent Powers",
+              "pages": "36–43",
+              "keyFacts": [
+                "Federalism divides governing authority between one national government and fifty state governments.",
+                "The Constitution grants enumerated and exclusive powers to Congress while the Tenth Amendment protects reserved powers for the states.",
+                "Concurrent powers such as taxing and maintaining courts are shared by both federal and state governments, with the Supremacy Clause resolving conflicts."
+              ],
+              "paragraphs": [
+                "## Dividing Authority Across Two Levels",
+                "Unlike unitary nations where all power flows from one central capital, the United States practices **federalism**, dividing constitutional authority between the national government in Washington and fifty state governments. In Article I, Section 8, the Framers listed **enumerated powers**—explicitly written responsibilities such as regulating interstate trade, coining currency, maintaining a postal system, and raising armed forces—and made certain **exclusive powers**, including coining money, declaring war, and signing foreign treaties, off-limits to the states under Article I, Section 10.",
+                "## State Authority and Shared Responsibilities",
+                "To reassure Anti-Federalists that states would remain vital governing bodies rather than mere administrative districts, the **Tenth Amendment** confirmed that powers not delegated to the federal government are **reserved powers** kept by the states or the people, including running public schools, issuing driver's and professional licenses, conducting elections, and overseeing local policing. Meanwhile, both levels exercise **concurrent powers** simultaneously, such as levying income and sales taxes, borrowing money, building highways, and operating court systems. Whenever a valid federal statute clashes with a state law, Article VI's **Supremacy Clause** settles the dispute by making federal law supreme.",
+                "> **Competing Viewpoints.** Supporters of strong national authority argue that uniform federal rules prevent states from falling behind on civil rights, environmental protection, and economic stability. Defenders of state autonomy counter—in Supreme Court Justice Louis Brandeis's famous phrase—that states serve as \"laboratories of democracy,\" allowing local voters to test innovative policies before the entire nation adopts them.",
+                "## A Dynamic Constitutional Balance",
+                "Because the Constitution leaves room for overlapping duties across Congress, governors, and state courts, federal and state officials negotiate boundaries constantly. That shared framework preserves national unity while allowing regional diversity in laws, taxes, and public services. Over time, debates over education, public health, and policing continue to test how power should be shared between Washington and the states."
+              ],
+              "vocab": [
+                {
+                  "term": "federalism",
+                  "definition": "A constitutional system dividing political authority between a central national government and regional state governments."
+                },
+                {
+                  "term": "exclusive powers",
+                  "definition": "Powers granted solely to the national government, such as coining money, declaring war, and signing treaties."
+                },
+                {
+                  "term": "enumerated powers",
+                  "definition": "Authorities explicitly listed in Article I, Section 8 of the Constitution for Congress to exercise."
+                },
+                {
+                  "term": "reserved powers",
+                  "definition": "Powers not delegated to the federal government—such as policing, public schools, and local elections—kept by the states."
+                },
+                {
+                  "term": "concurrent powers",
+                  "definition": "Authorities shared simultaneously by both federal and state governments, including taxing, borrowing, and building courts."
+                },
+                {
+                  "term": "Tenth Amendment",
+                  "definition": "The final amendment of the Bill of Rights affirming that powers not given to the United States are reserved to the states or the people."
+                },
+                {
+                  "term": "Supremacy Clause",
+                  "definition": "Article VI provision establishing that the Constitution and valid federal laws are the supreme law of the land over conflicting state laws."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u2-powers-venn-diagram"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "National Uniformity & Efficiency vs. States as \"Laboratories of Democracy\"",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast arguments for uniform national rights and standards with Justice Louis Brandeis's view that individual states can test new policies safely."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-3-2",
+              "sectionNumber": "3.2",
+              "title": "Fiscal Federalism: Grants & Mandates",
+              "pages": "44–51",
+              "keyFacts": [
+                "Fiscal federalism uses federal tax dollars, grants-in-aid, and rules to influence state and local policies.",
+                "Categorical grants fund narrow projects with strict rules, whereas block grants give states broader discretion.",
+                "Federal mandates require states to meet national standards, sparking debate over federal leverage versus local autonomy."
+              ],
+              "paragraphs": [
+                "## Governing Through the Federal Budget",
+                "Even in policy areas reserved to the states—such as highways, public schools, and health care—Washington exerts major influence through **fiscal federalism**, the use of federal grants and spending rules to guide state and local action. Because the federal income tax raises far more revenue than state sales or property taxes alone, states rely heavily on federal aid to balance their annual budgets, fund social programs, and maintain public infrastructure.",
+                null,
+                "## Grants and Federal Requirements",
+                "Federal aid arrives primarily in two forms. **Categorical grants** provide money for narrow, specific purposes—such as school lunches, airport upgrades, highway construction, or Medicaid—and attach detailed federal conditions that states must obey to keep the funding. By contrast, **block grants** bundle money for broad areas like community development, welfare reform, or law enforcement, giving governors and state legislatures much greater freedom to decide how to spend it. Alongside grants, Congress sometimes issues **mandates**, binding rules requiring states to meet national standards such as clean-water benchmarks, special-education rules, or disability access in public buildings.",
+                "> **Competing Viewpoints.** Advocates of conditional grants and mandates argue that federal strings guarantee baseline fairness, ensuring that a student or patient in a poorer state receives protections comparable to those in wealthier states. State and local leaders reply that rigid federal rules and unpaid mandates strain local budgets and prevent communities from tailoring solutions to their own needs.",
+                "## Everyday Impact on Citizens",
+                "From speed limits and highway safety to school funding and public health, fiscal federalism quietly shapes daily life across every state. Debates over grant conditions, matching funds, and local control remain one of the most practical battlegrounds between Washington and state capitals, affecting how communities build roads, staff classrooms, and deliver healthcare."
+              ],
+              "vocab": [
+                {
+                  "term": "fiscal federalism",
+                  "definition": "The pattern of federal spending, taxing, and grants used to shape state and local government policies."
+                },
+                {
+                  "term": "categorical grants",
+                  "definition": "Federal funds awarded to states for specific, narrowly defined purposes with strict compliance rules."
+                },
+                {
+                  "term": "block grants",
+                  "definition": "Federal funds given to states for broad policy areas such as welfare or policing with fewer spending restrictions."
+                },
+                {
+                  "term": "mandates",
+                  "definition": "Federal rules or requirements that state and local governments must follow, sometimes without full federal funding."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u2-fiscal-federalism-scale"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Federal Leverage for Nationwide Standards vs. State Flexibility and Local Autonomy",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Weigh federal arguments that conditional grants ensure equal protections against governors' complaints that strict rules ignore local needs."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-4",
+          "chapterNumber": 4,
+          "title": "Constitutional Interpretations & Federalism in Action",
+          "pageRange": "52–59",
+          "essentialQuestion": "How have Supreme Court rulings shifted the balance between national and state power from the 1800s to today?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Commerce Clause",
+              "*McCulloch v. Maryland* (1819)",
+              "*United States v. Lopez* (1995)",
+              "multiple access points"
+            ],
+            "checkUnderstanding": [
+              "How did *McCulloch v. Maryland* (1819) strengthen federal authority over the states?",
+              "Why did the Supreme Court strike down a federal gun law in *United States v. Lopez* (1995)?",
+              "How do multiple access points in a federal system help citizens and interest groups influence public policy?"
+            ],
+            "discussion": [
+              "Should Congress be able to use the Commerce Clause to regulate social and safety issues like guns near schools, or should those remain state matters?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-4-1",
+              "sectionNumber": "4.1",
+              "title": "*McCulloch*, *Lopez* & Policy Today",
+              "pages": "52–59",
+              "keyFacts": [
+                "In *McCulloch v. Maryland* (1819), the Supreme Court upheld a national bank and barred states from taxing federal institutions.",
+                "Congress has long used the Commerce Clause to regulate economic activity, expanding national power during the twentieth century.",
+                "In *United States v. Lopez* (1995), the Court checked Congress by ruling that carrying guns near schools was not economic commerce, while federalism still gives citizens multiple access points."
+              ],
+              "paragraphs": [
+                "## Expanding National Authority in *McCulloch*",
+                "Because the Constitution does not list every detail of federal-state relations, the Supreme Court acts as the ultimate constitutional umpire. In ***McCulloch v. Maryland*** (1819), Maryland tried to tax a Baltimore branch of the Second Bank of the United States, arguing the Constitution never mentioned banks. Chief Justice John Marshall ruled for the federal government, holding that Congress holds implied powers under the Necessary and Proper Clause and that under the Supremacy Clause no state may tax—and potentially destroy—a valid federal institution.",
+                "## Reining In the Commerce Clause in *Lopez*",
+                "During the twentieth century, Congress increasingly relied on the **Commerce Clause**—its Article I authority over interstate trade—to pass New Deal economic programs, environmental regulations, and landmark civil rights laws. That expansion met a rare limit in ***United States v. Lopez*** (1995), when the Court struck down the Gun-Free School Zones Act of 1990. Chief Justice William Rehnquist explained that possessing a firearm near a school was not an economic activity affecting interstate commerce, reaffirming that criminal policing and public education remain primarily state responsibilities.",
+                "> **Competing Viewpoints.** Supporters of broad Commerce Clause authority argue that modern problems—from pollution to gun violence—cross state lines and require national solutions. Defenders of the *Lopez* limit counter that if Congress can regulate any activity remotely linked to the economy, nothing remains reserved to the states under the Tenth Amendment.",
+                "## Federalism and Citizen Participation",
+                "Today, this shifting balance creates **multiple access points** for civic action across the country: if voters or advocacy groups fail to pass a policy in Congress, they can still pursue reform through city councils, state legislatures, governors, or state courts, keeping American democracy responsive across all three levels of government and ensuring that regional voices continue to shape national debates."
+              ],
+              "vocab": [
+                {
+                  "term": "Commerce Clause",
+                  "definition": "Article I, Section 8 clause granting Congress power to regulate trade with foreign nations and among the states."
+                },
+                {
+                  "term": "*McCulloch v. Maryland* (1819)",
+                  "definition": "Landmark Supreme Court ruling affirming implied federal powers and barring states from taxing federal institutions."
+                },
+                {
+                  "term": "*United States v. Lopez* (1995)",
+                  "definition": "Supreme Court decision limiting Congress's Commerce Clause reach by striking down the Gun-Free School Zones Act."
+                },
+                {
+                  "term": "multiple access points",
+                  "definition": "Opportunities in a federal system for citizens and groups to influence policy at local, state, and national levels."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u2-scotus-balance-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "*McCulloch v. Maryland* (1819) vs. *United States v. Lopez* (1995)",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare Chief Justice Marshall's broad reading of implied federal power with Chief Justice Rehnquist's warning against turning the Commerce Clause into a general police power."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "unitNumber": 3,
+      "title": "Unit 3: The Three Branches & Bureaucracy",
+      "summary": "1787 – Present. Congress: The Legislative Branch · The Presidency: The Executive Branch · The Federal Judiciary & Judicial Review · The Federal Bureaucracy & Policy Implementation",
+      "chapters": [
+        {
+          "id": "ch-5",
+          "chapterNumber": 5,
+          "title": "Congress: The Legislative Branch",
+          "pageRange": "60–75",
+          "essentialQuestion": "How is Congress structured to represent the public, and how do committees, leadership, and rules shape which bills become law?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "bicameralism",
+              "apportionment",
+              "gerrymandering",
+              "standing committees",
+              "filibuster",
+              "cloture"
+            ],
+            "checkUnderstanding": [
+              "How do apportionment, redistricting, and gerrymandering affect representation in the House of Representatives?",
+              "Why do most proposed bills fail in standing committees before ever reaching a floor vote?",
+              "How do the Speaker of the House, the Senate Majority Leader, and the filibuster shape lawmaking?"
+            ],
+            "discussion": [
+              "Should members of Congress vote strictly according to what their local voters want, or should they rely on their own judgment?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-5-1",
+              "sectionNumber": "5.1",
+              "title": "Structure, Representation & Congressional Elections",
+              "pages": "60–67",
+              "keyFacts": [
+                "Congress uses bicameralism, dividing lawmaking between the population-based House of Representatives and the equal-state Senate.",
+                "Every ten years, census counts guide apportionment and state redistricting, which parties sometimes manipulate through gerrymandering.",
+                "Incumbency advantage gives sitting lawmakers high reelection rates through name recognition, fundraising, and constituent service."
+              ],
+              "paragraphs": [
+                "## A Two-Chamber Legislature",
+                "Article I of the Constitution creates **bicameralism**, splitting federal lawmaking between two distinct chambers with different terms and constituencies. The **House of Representatives** contains 435 members elected every two years from local districts, keeping lawmakers closely tied to shifting public opinion and giving the House power to originate revenue bills and bring impeachment charges. By contrast, the **Senate** seats 100 members—two per state—serving staggered six-year terms to encourage broader deliberation and oversee treaties and presidential nominations.",
+                "## Census Counts, District Maps, and Reelection",
+                "Every ten years, federal census counts trigger **apportionment**, redistributing the 435 House seats as state populations grow or shrink. State legislatures or commissions then handle **redistricting**, redrawing district maps so each district holds roughly equal population. When the party in power draws twisted boundaries to favor its own candidates, critics call the practice **gerrymandering**. Even in competitive maps, sitting members enjoy a strong **incumbency advantage**, winning reelection at high rates thanks to established campaign donors, franking mail privileges, committee seniority, and helping voters solve problems with federal agencies.",
+                "> **Competing Viewpoints.** Voters and political theorists debate how representatives should decide their votes. Supporters of the delegate model argue that lawmakers must mirror the majority wishes of their constituents on every major bill. Defenders of the trustee model counter that citizens elect representatives to study complex issues full-time and exercise independent judgment for the long-term national good.",
+                "## Representation in Practice",
+                "Together, staggered terms, district mapping, and high incumbent reelection rates shape who sits in Congress and how responsive lawmakers remain. Because House members face voters every two years while senators serve six-year terms representing entire states, the two chambers often react very differently to the same national debate. Understanding how those electoral rules operate helps voters evaluate both local representation and national legislative turnover across election cycles."
+              ],
+              "vocab": [
+                {
+                  "term": "bicameralism",
+                  "definition": "A two-house legislative structure, dividing Congress into the House of Representatives and the Senate."
+                },
+                {
+                  "term": "House of Representatives",
+                  "definition": "The 435-member lower chamber of Congress, apportioned by state population with two-year terms."
+                },
+                {
+                  "term": "Senate",
+                  "definition": "The 100-member upper chamber of Congress, giving every state two senators serving staggered six-year terms."
+                },
+                {
+                  "term": "apportionment",
+                  "definition": "The decennial reallocation of the 435 House seats among states based on U.S. Census population counts."
+                },
+                {
+                  "term": "redistricting",
+                  "definition": "The redrawing of congressional district boundaries within each state after census apportionment."
+                },
+                {
+                  "term": "gerrymandering",
+                  "definition": "Drawing district lines to give one political party or group an unfair electoral advantage."
+                },
+                {
+                  "term": "incumbency advantage",
+                  "definition": "The built-in electoral edge held by current officeholders due to name recognition, fundraising, and constituent casework."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u3-gerrymandering-grid"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Delegate Model vs. Trustee Model of Representation",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare the delegate view that lawmakers must mirror district opinion with Edmund Burke's trustee argument for independent judgment."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-5-2",
+              "sectionNumber": "5.2",
+              "title": "Committees, Lawmaking & the Federal Budget",
+              "pages": "68–75",
+              "keyFacts": [
+                "Moving a bill to law requires surviving standing committees, floor debate, and identical passage in both chambers.",
+                "The Speaker of the House and Senate Majority Leader control floor schedules and party priorities.",
+                "Senators can delay votes with a filibuster unless sixty senators invoke cloture, while a veto override requires two-thirds in both houses."
+              ],
+              "paragraphs": [
+                "## From Proposal to Committee Gatekeepers",
+                "Turning a **bill to law** is an intentionally difficult obstacle course in which most proposals fail. After a member introduces a bill, it is referred to specialized **standing committees**—permanent panels covering agriculture, defense, taxes, or justice—where subcommittees hold public hearings, gather expert testimony, and mark up text. Committees wield enormous gatekeeping power, quietly letting thousands of bills die without ever reaching a floor vote.",
+                "## Party Leaders, Floor Rules, and Vetoes",
+                "Bills that clear committee depend heavily on chamber leadership. In the lower chamber, the **Speaker of the House** steers the majority agenda, shapes committee rosters, and decides which bills reach the floor alongside the Rules Committee. In the upper chamber, the **Senate Majority Leader** schedules floor debate, yet individual senators enjoy far wider freedom to offer amendments or mount a **filibuster**, using unlimited debate to stall a vote. Ending a filibuster requires **cloture**, a supermajority vote of sixty senators. Once both chambers pass identical text—often after a conference committee—the president may sign or veto the measure, leaving Congress to attempt a two-thirds **veto override** in both houses.",
+                "> **Competing Viewpoints.** Defenders of the Senate filibuster argue that requiring sixty votes protects minority viewpoints and forces lawmakers to build durable bipartisan consensus before changing national law. Critics reply that the modern filibuster enables partisan obstruction, prevents elected majorities from governing, and leaves urgent budget and policy problems unresolved.",
+                "## Budgeting and Lawmaking Today",
+                "Because Congress also controls federal taxing and spending, committee negotiations and floor standoffs frequently converge around annual appropriations bills and debt-limit debates. Most federal spending goes automatically to mandatory programs such as Social Security and Medicare, leaving lawmakers to bargain intensely over discretionary funds for defense, education, and highways. Those procedural hurdles ensure that major federal laws usually reflect broad coalition bargaining."
+              ],
+              "vocab": [
+                {
+                  "term": "bill to law",
+                  "definition": "The multi-step legislative process requiring committee review, House and Senate passage, and presidential action."
+                },
+                {
+                  "term": "standing committees",
+                  "definition": "Permanent congressional committees—such as Judiciary or Appropriations—that review, amend, or table bills by topic."
+                },
+                {
+                  "term": "Speaker of the House",
+                  "definition": "The presiding officer and leader of the House majority party, controlling committee assignments and floor scheduling."
+                },
+                {
+                  "term": "Senate Majority Leader",
+                  "definition": "The chief spokesperson and floor scheduler for the majority party in the U.S. Senate."
+                },
+                {
+                  "term": "filibuster",
+                  "definition": "A Senate tactic of extended debate used by a minority of senators to delay or block a vote on a bill."
+                },
+                {
+                  "term": "cloture",
+                  "definition": "A Senate vote (requiring 60 of 100 senators) that ends a filibuster and limits further floor debate."
+                },
+                {
+                  "term": "veto override",
+                  "definition": "A two-thirds vote in both the House and the Senate that enacts a bill into law despite a presidential veto."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u3-bill-to-law-flowchart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Senate Filibuster Protecting Minority Rights vs. Gridlock Critiques",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Weigh arguments that the 60-vote threshold forces bipartisan compromise against critiques that it stalls majority-backed legislation."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-6",
+          "chapterNumber": 6,
+          "title": "The Presidency: The Executive Branch",
+          "pageRange": "76–91",
+          "essentialQuestion": "How has the American presidency expanded beyond its formal constitutional powers, and how do Congress and the courts check executive authority?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "formal (enumerated) powers",
+              "Commander in Chief",
+              "veto",
+              "impeachment",
+              "informal powers",
+              "executive orders",
+              "bully pulpit"
+            ],
+            "checkUnderstanding": [
+              "What are the president's main formal powers under Article II, and how do Congress and the Senate check them?",
+              "How do executive orders and the bully pulpit allow modern presidents to shape policy without new legislation?",
+              "Why do critics and defenders disagree over presidents using informal powers during periods of congressional gridlock?"
+            ],
+            "discussion": [
+              "When Congress is deadlocked, should a president use executive orders to solve pressing problems, or wait for lawmakers to pass legislation?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-6-1",
+              "sectionNumber": "6.1",
+              "title": "Constitutional Powers & Checks on the President",
+              "pages": "76–83",
+              "keyFacts": [
+                "Article II grants the president formal (enumerated) powers as chief executive, diplomat, and Commander in Chief.",
+                "Key unilateral and legislative tools include issuing pardons, vetoing bills, or using a pocket veto at session's end.",
+                "Congress checks executive appointments and treaties through Senate confirmation and can remove officials via impeachment."
+              ],
+              "paragraphs": [
+                "## Article II Responsibilities",
+                "Article II vests executive authority in a single president, granting **formal (enumerated) powers** designed to enforce federal laws, manage foreign relations, and represent the nation abroad. As **Commander in Chief**, the president directs the U.S. armed forces, while also holding power to grant federal **pardons**, negotiate treaties, and deliver legislative recommendations to Congress. In lawmaking, the president can block bills through a regular **veto**—sending legislation back for a possible two-thirds override—or let an end-of-session bill die via a **pocket veto** when Congress adjourns within ten days.",
+                "## Congressional Checks on Executive Reach",
+                "To prevent the presidency from turning into an elected monarchy, the Constitution ties key executive actions to legislative approval. The president makes high-level **appointments** to the cabinet, federal agencies, and the Supreme Court, yet nominees take office only after **Senate confirmation**, and treaties require a two-thirds Senate vote. In extreme cases of treason, bribery, or other high crimes and misdemeanors, Congress may pursue **impeachment**, with the House bringing charges and the Senate holding a removal trial.",
+                "> **Competing Viewpoints.** In *Federalist No. 70*, Alexander Hamilton argued that \"energy in the executive is a leading character in the definition of good government,\" insisting a single president provides speed, secrecy, and clear accountability. Critics of an \"imperial presidency\" warn that modern military deployments, broad pardons, and vast executive staffs have tilted power dangerously away from Congress.",
+                "## Balancing Energy and Accountability",
+                "From wartime decisions to Supreme Court nominations and federal pardons, Article II remains a constant tug-of-war between presidential initiative and legislative oversight. Even when presidents act quickly in foreign crises, Congress retains the power of the purse and the Senate confirmation process to restrain executive overreach. That ongoing friction defines the constitutional limits of executive power."
+              ],
+              "vocab": [
+                {
+                  "term": "formal (enumerated) powers",
+                  "definition": "Constitutional authorities explicitly granted to the president in Article II, such as vetoing bills and commanding the military."
+                },
+                {
+                  "term": "Commander in Chief",
+                  "definition": "The president's constitutional role as supreme civilian leader of the U.S. armed forces."
+                },
+                {
+                  "term": "veto",
+                  "definition": "Presidential rejection of a bill passed by Congress, returning it with objections."
+                },
+                {
+                  "term": "pocket veto",
+                  "definition": "An indirect veto occurring when Congress adjourns within ten days of passing a bill and the president takes no action."
+                },
+                {
+                  "term": "pardons",
+                  "definition": "Presidential authority to forgive federal crimes and cancel punishments, except in cases of impeachment."
+                },
+                {
+                  "term": "appointments",
+                  "definition": "Presidential power to nominate cabinet secretaries, ambassadors, and federal judges."
+                },
+                {
+                  "term": "Senate confirmation",
+                  "definition": "Majority vote in the U.S. Senate required to approve presidential nominations to executive and judicial posts."
+                },
+                {
+                  "term": "impeachment",
+                  "definition": "Constitutional process of House charges and Senate trial to remove a president or federal official for high crimes and misdemeanors."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u3-presidential-powers-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Energetic Executive (*Federalist No. 70*) vs. Fears of an \"Imperial Presidency\"",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast Alexander Hamilton's case for a single decisive president with modern warnings about unchecked executive war and policy power."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-6-2",
+              "sectionNumber": "6.2",
+              "title": "Modern Presidency, Executive Orders & the Bully Pulpit",
+              "pages": "84–91",
+              "keyFacts": [
+                "Modern presidents rely heavily on informal powers not spelled out in the Constitution to lead the nation and manage policy.",
+                "Executive orders direct federal agencies how to enforce laws, while the Executive Office of the President (EOP) coordinates White House operations.",
+                "Presidents use the State of the Union and the bully pulpit—speeches, press briefings, and social media—to rally public support."
+              ],
+              "paragraphs": [
+                "## Governing Beyond Explicit Text",
+                "Over the past century, economic crises, global leadership, and mass media dramatically expanded the presidency through **informal powers**—tools implied by the duty to \"take Care that the Laws be faithfully executed\" rather than listed word for word in Article II. To manage a vast modern government and coordinate federal agencies, presidents rely on the **Executive Office of the President (EOP)**, a network of policy experts including the Office of Management and Budget and the National Security Council.",
+                "## Directives and Public Persuasion",
+                "Two informal tools shape daily politics in Washington. First, presidents issue **executive orders**—written directives telling federal agencies how to enforce statutes, manage federal lands, or set civil-rights rules for federal contractors without waiting for new congressional bills. Second, presidents use the **bully pulpit**, leveraging unmatched media attention to speak directly to voters through press conferences, digital platforms, and the annual **State of the Union** address to rally public support and pressure reluctant lawmakers.",
+                "> **Competing Viewpoints.** Defenders of executive orders argue that when Congress is paralyzed by partisanship, presidents must use their administrative authority to protect national security, manage agencies, and respond to urgent crises. Critics counter that sweeping directives bypass elected lawmakers, upset constitutional separation of powers, and can be reversed immediately by the next president.",
+                "## The Modern Rhetorical Presidency",
+                "Because executive orders face judicial review by federal courts and funding limits from Congress, modern presidents combine legal directives with public persuasion. When lawmakers reject White House proposals, presidents often take their case directly to voters through televised speeches, town halls, and social media platforms. Mastering both inside-Washington negotiation and national media has become central to effective presidential leadership and public accountability across every modern administration and election cycle."
+              ],
+              "vocab": [
+                {
+                  "term": "informal powers",
+                  "definition": "Presidential authorities not explicitly written in Article II, such as executive orders, public persuasion, and executive agreements."
+                },
+                {
+                  "term": "executive orders",
+                  "definition": "Legally binding presidential directives instructing federal agencies on how to implement or enforce existing laws."
+                },
+                {
+                  "term": "State of the Union",
+                  "definition": "Annual presidential address to Congress outlining legislative priorities and the condition of the country."
+                },
+                {
+                  "term": "bully pulpit",
+                  "definition": "The president's unique national visibility used to shape public opinion and pressure Congress to act."
+                },
+                {
+                  "term": "Executive Office of the President (EOP)",
+                  "definition": "Cluster of White House agencies—including OMB and the National Security Council—that advise and support the president."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Executive Orders in Gridlock vs. Executive Overreach Bypassing Congress",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Evaluate arguments that executive orders keep government functioning during legislative deadlock against warnings that unilateral directives erode lawmaking."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-7",
+          "chapterNumber": 7,
+          "title": "The Federal Judiciary & Judicial Review",
+          "pageRange": "92–107",
+          "essentialQuestion": "How does the federal court system maintain independence while checking the elected branches through judicial review?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "federal court system",
+              "original vs. appellate jurisdiction",
+              "judicial review",
+              "*Marbury v. Madison* (1803)",
+              "precedent",
+              "*stare decisis*",
+              "judicial activism"
+            ],
+            "checkUnderstanding": [
+              "How do District Courts, Courts of Appeals, and the Supreme Court differ in original vs. appellate jurisdiction?",
+              "Why was *Marbury v. Madison* (1803) a turning point for judicial review and checks and balances?",
+              "How do *stare decisis*, judicial activism, and judicial restraint shape how judges decide constitutional cases?"
+            ],
+            "discussion": [
+              "Should federal judges serve for life to stay independent from politics, or should they face term limits to remain accountable to voters?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-7-1",
+              "sectionNumber": "7.1",
+              "title": "Court Structure, Jurisdiction & *Marbury v. Madison*",
+              "pages": "92–99",
+              "keyFacts": [
+                "Article III anchors the three-tier federal court system: District Courts, Courts of Appeals, and the Supreme Court.",
+                "Trial courts hold original jurisdiction, whereas appeals courts and most Supreme Court cases involve appellate jurisdiction.",
+                "In *Marbury v. Madison* (1803), Chief Justice John Marshall established judicial review, letting courts strike down unconstitutional laws."
+              ],
+              "paragraphs": [
+                "## Three Tiers of Federal Justice",
+                "Article III establishes one Supreme Court and empowers Congress to create lower federal courts, forming a three-tier **federal court system**. At the base sit 94 U.S. District Courts, which hold **original jurisdiction**—the authority to hear trials first, weigh evidence, and use juries. Losing parties can appeal legal errors to 13 U.S. Courts of Appeals, which exercise **appellate jurisdiction** through three-judge panels reviewing lower-court records without new juries. At the apex sits the nine-member Supreme Court, hearing mostly appeals alongside rare original cases involving states or ambassadors.",
+                "## *Marbury v. Madison* and Judicial Review",
+                "Although Article III did not spell out how courts should handle unconstitutional statutes, ***Marbury v. Madison*** (1803) settled the question. When William Marbury sued for a judicial commission withheld by President Thomas Jefferson's administration, Chief Justice John Marshall ruled that part of the Judiciary Act of 1789 violated Article III—establishing **judicial review**, the power of federal courts to invalidate laws and executive acts that conflict with the Constitution.",
+                "> **Competing Viewpoints.** In *Federalist No. 78*, Alexander Hamilton defended life tenure for federal judges, arguing that insulated courts—the \"least dangerous\" branch lacking both the sword and the purse—must protect the Constitution from temporary legislative majorities. Critics counter that allowing unelected, life-tenured justices to strike down laws passed by elected representatives raises serious democratic accountability concerns.",
+                "## Guardian of Constitutional Supremacy",
+                "By pairing tiered appellate review with *Marbury*'s power of judicial review, the federal judiciary became a co-equal check on Congress and the presidency. Because the Supreme Court hears only a small fraction of appeals each year, circuit courts of appeals decide the vast majority of federal cases. Together, these courts continuously shape civil rights, federalism, and the constitutional limits of government power across the United States."
+              ],
+              "vocab": [
+                {
+                  "term": "federal court system",
+                  "definition": "The three-level national judiciary: U.S. District Courts (trial), U.S. Courts of Appeals (circuit), and the U.S. Supreme Court."
+                },
+                {
+                  "term": "original vs. appellate jurisdiction",
+                  "definition": "Original jurisdiction is a court's authority to hear a case first; appellate jurisdiction is authority to review lower-court decisions."
+                },
+                {
+                  "term": "judicial review",
+                  "definition": "The power of courts to declare acts of Congress or the executive branch unconstitutional and void."
+                },
+                {
+                  "term": "*Marbury v. Madison* (1803)",
+                  "definition": "Landmark Supreme Court ruling establishing judicial review by striking down part of the Judiciary Act of 1789."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u3-federal-court-pyramid"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Judicial Independence via Life Tenure (*Federalist No. 78*) vs. Accountability Concerns",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast Alexander Hamilton's defense of insulated, life-tenured judges with critiques that unelected judges hold too much power in a democracy."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-7-2",
+              "sectionNumber": "7.2",
+              "title": "Precedent, Judicial Philosophy & Checks on Courts",
+              "pages": "100–107",
+              "keyFacts": [
+                "Courts rely on precedent and *stare decisis* (\"let the decision stand\") to keep constitutional law predictable.",
+                "Justices disagree over judicial restraint—deferring to elected branches—versus judicial activism, which strikes down laws more readily.",
+                "Congress and the president check courts through appointments, jurisdiction rules, and constitutional amendments."
+              ],
+              "paragraphs": [
+                "## Stability Through Precedent",
+                "Because federal courts decide concrete disputes rather than writing general codes, judges rely heavily on **precedent**—earlier rulings that guide how similar cases are resolved in the future. Following **stare decisis** (*\"let the decision stand\"*) keeps legal rules consistent across decades so citizens, businesses, and lower courts know what the Constitution requires. Even so, the Supreme Court occasionally overturns past decisions when it concludes an earlier ruling was deeply flawed or unworkable.",
+                "## Restraint, Activism, and Constitutional Checks",
+                "Judges also differ sharply over how assertively courts should police the elected branches. Advocates of **judicial restraint** argue that judges should defer to Congress and state legislatures whenever a law has a reasonable constitutional basis, leaving policy choices to voters. By contrast, **judicial activism** describes a willingness to strike down statutes or overturn precedent when courts judge that constitutional rights or structural limits are at stake. Meanwhile, the elected branches check the judiciary through presidential nominations, Senate confirmations, congressional control over lower-court budgets and structure, and Article V constitutional amendments.",
+                "> **Competing Viewpoints.** Proponents of *originalism* contend that judges must interpret constitutional text according to its fixed public meaning at the time it was ratified, preventing personal policy preferences from creeping into law. Defenders of a *living constitution* reply that broad phrases like \"equal protection\" and \"cruel and unusual punishments\" were written to adapt to modern society and changing understandings of justice.",
+                "## Legitimacy in a Divided Era",
+                "Because courts possess neither armies nor tax dollars, their authority rests heavily on public trust in impartial legal reasoning. Elected officials can also check the courts by nominating new justices, changing lower-court funding, or proposing constitutional amendments. Debates over precedent, judicial philosophy, and court checks remain central to every modern Supreme Court confirmation battle and landmark constitutional ruling."
+              ],
+              "vocab": [
+                {
+                  "term": "precedent",
+                  "definition": "A past judicial decision that serves as an authoritative rule or guide for deciding later similar cases."
+                },
+                {
+                  "term": "*stare decisis*",
+                  "definition": "Latin legal principle (\"let the decision stand\") directing courts to follow established precedents unless strong reasons justify reversal."
+                },
+                {
+                  "term": "judicial activism",
+                  "definition": "Judicial approach in which judges willingly strike down laws or overturn precedent to protect rights or correct perceived injustices."
+                },
+                {
+                  "term": "judicial restraint",
+                  "definition": "Judicial philosophy urging judges to defer to elected legislatures and avoid overturning laws unless clearly unconstitutional."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "*Originalism* vs. *Living Constitution* Interpretation",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare originalist arguments for anchoring rulings to the Constitution's original public meaning with living-constitution views emphasizing evolving principles."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-8",
+          "chapterNumber": 8,
+          "title": "The Federal Bureaucracy & Policy Implementation",
+          "pageRange": "108–123",
+          "essentialQuestion": "How do federal agencies turn broad laws into everyday regulations, and who holds unelected bureaucrats accountable?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "federal bureaucracy",
+              "Cabinet departments",
+              "independent regulatory agencies",
+              "merit system",
+              "iron triangles",
+              "congressional oversight",
+              "appropriations (power of the purse)"
+            ],
+            "checkUnderstanding": [
+              "How do Cabinet departments, independent regulatory agencies, and government corporations differ in structure and mission?",
+              "Why did the federal government replace the spoils system with a merit system for most civil servants?",
+              "How do iron triangles and congressional oversight tools such as appropriations and hearings shape agency behavior?"
+            ],
+            "discussion": [
+              "Do detailed agency regulations protect public safety and consumers, or do they give unelected officials too much power over the economy?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-8-1",
+              "sectionNumber": "8.1",
+              "title": "Cabinet Departments, Agencies & the Merit System",
+              "pages": "108–115",
+              "keyFacts": [
+                "The federal bureaucracy executes laws through fifteen Cabinet departments, independent regulatory agencies, and government corporations.",
+                "Replacing the nineteenth-century spoils system (patronage), the merit system hires career civil servants by exam and expertise.",
+                "Bureaucrats exercise discretion when translating broad statutes into detailed workplace, health, and environmental rules."
+              ],
+              "paragraphs": [
+                "## Turning Laws Into Everyday Action",
+                "Congress passes broad statutes, but the **federal bureaucracy**—roughly two million civilian employees—carries them out every day. At the top sit fifteen **Cabinet departments**, such as Defense, Justice, and Health and Human Services, led by secretaries nominated by the president and confirmed by the Senate. Alongside them, Congress created **independent regulatory agencies** like the Environmental Protection Agency (EPA) and Securities and Exchange Commission (SEC) to police specialized industries with staggered leadership terms, as well as **government corporations** such as the U.S. Postal Service and Amtrak that charge user fees for public services.",
+                "## From Patronage to Professional Civil Service",
+                "For much of the 1800s, presidents staffed agencies through the **spoils system (patronage)**, rewarding loyal campaign workers with federal jobs regardless of training. After a disappointed job-seeker assassinated President James Garfield in 1881, Congress shifted toward a **merit system**, requiring competitive exams and professional qualifications so career civil servants keep their jobs across changing presidential administrations.",
+                "> **Competing Viewpoints.** Defenders of a strong merit-based civil service argue that nonpartisan scientists, inspectors, and economists ensure food safety, aviation standards, and Social Security checks stay free from partisan meddling. Critics contend that insulated career bureaucrats can resist policies demanded by voters and argue presidents need broader authority to hire and fire officials who implement their agenda.",
+                "## Expertise and Democratic Control",
+                "Balancing technical competence with democratic accountability remains the core challenge of executive administration. Because agencies write binding rules affecting daily life, workplaces, and consumers, both Congress and the White House closely watch how federal agencies operate. Laws such as the Hatch Act also bar career civil servants from partisan campaigning on the job, reinforcing public confidence in fair, nonpartisan administration across changing presidential terms and congressional majorities."
+              ],
+              "vocab": [
+                {
+                  "term": "federal bureaucracy",
+                  "definition": "The network of federal executive departments, agencies, and commissions that administer laws and implement public policy."
+                },
+                {
+                  "term": "Cabinet departments",
+                  "definition": "The fifteen major executive departments—such as Defense, Treasury, and Education—headed by presidentially appointed secretaries."
+                },
+                {
+                  "term": "independent regulatory agencies",
+                  "definition": "Agencies such as the EPA, FCC, and SEC created by Congress to enforce rules in specialized sectors outside Cabinet control."
+                },
+                {
+                  "term": "government corporations",
+                  "definition": "Federally owned enterprises—like the U.S. Postal Service and Amtrak—that provide public services while charging fees."
+                },
+                {
+                  "term": "spoils system (patronage)",
+                  "definition": "Nineteenth-century practice of awarding government jobs to loyal political supporters of the winning party."
+                },
+                {
+                  "term": "merit system",
+                  "definition": "Civil-service hiring and promotion system based on competitive exams, qualifications, and job performance rather than party loyalty."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Nonpartisan Merit Experts vs. Political Responsiveness to Elected Presidents",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Weigh the benefits of nonpartisan technical expertise in agencies against arguments that elected presidents need control over federal staff."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-8-2",
+              "sectionNumber": "8.2",
+              "title": "Iron Triangles, Issue Networks & Congressional Oversight",
+              "pages": "116–123",
+              "keyFacts": [
+                "Iron triangles link bureaucratic agencies, congressional committees, and interest groups in mutually supportive policy relationships.",
+                "Congress checks agencies through congressional oversight, including appropriations (power of the purse) and subpoenas & hearings.",
+                "Public debate weighs expert consumer and environmental protections against concerns over excessive regulation."
+              ],
+              "paragraphs": [
+                "## Alliances Around Policy Implementation",
+                "Because agencies write detailed rules that carry the force of law, policymaking often centers on **iron triangles**—three-way relationships linking a federal agency, a specialized congressional committee, and an organized interest group. In agriculture, defense, or veterans' affairs, committees approve agency budgets, agencies issue favorable rules, and interest groups supply campaign contributions and technical data to lawmakers. In more contested areas like climate or healthcare, wider issue networks including journalists, think tanks, and state officials also join the debate.",
+                "## How Congress Holds Agencies Accountable",
+                "To keep unelected officials responsive to voters, lawmakers exercise **congressional oversight**. The most decisive tool is **appropriations (power of the purse)**, because Congress can cut an agency's budget, block specific rules, or fund new inspectors general to audit spending. Committees also rely on **subpoenas & hearings** to question cabinet secretaries, investigate waste or misconduct, and demand internal agency records in public view.",
+                "> **Competing Viewpoints.** Supporters of active agency rule-making argue that Congress lacks the time and scientific expertise to set every clean-air limit or drug safety test, making expert agencies essential for public protection. Critics warn that aggressive regulations raise costs for families and small businesses and give unelected bureaucrats lawmaking power that belongs to Congress.",
+                "## Oversight in Modern Governance",
+                "Alongside presidential directives, agency leadership appointments, and federal court review, congressional oversight keeps the bureaucracy anchored to constitutional checks. When whistleblowers expose waste or agencies face public criticism, committee hearings, subpoenas, and budget reviews force agencies to answer to elected lawmakers. Every debate over agency budgets, oversight hearings, or federal regulations reflects that ongoing three-branch balance in American government and keeps unelected officials accountable to citizens, taxpayers, voters, and their elected representatives in Washington, D.C. and across every state."
+              ],
+              "vocab": [
+                {
+                  "term": "iron triangles",
+                  "definition": "Tight, mutually beneficial policymaking alliances among a congressional committee, a bureaucratic agency, and an interest group."
+                },
+                {
+                  "term": "congressional oversight",
+                  "definition": "Congressional monitoring of executive agencies to ensure laws are faithfully implemented and funds are properly spent."
+                },
+                {
+                  "term": "appropriations (power of the purse)",
+                  "definition": "Congress's constitutional control over federal agency budgets, used to reward, restrict, or redirect executive programs."
+                },
+                {
+                  "term": "subpoenas & hearings",
+                  "definition": "Investigative tools allowing congressional committees to compel testimony and documents from agency officials."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u3-iron-triangle-diagram"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Expert Agency Rule-Making vs. Concerns Over Excessive Regulation",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare arguments that specialized agencies protect public health and markets against critiques of bureaucratic red tape and democratic accountability."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "unitNumber": 4,
+      "title": "Unit 4: Civil Liberties & Civil Rights",
+      "summary": "Bill of Rights → Equal Protection. The Bill of Rights & Selective Incorporation · Privacy, Due Process & Evolving Liberties · Civil Rights & Equal Protection Under the Law",
+      "chapters": [
+        {
+          "id": "ch-9",
+          "chapterNumber": 9,
+          "title": "The Bill of Rights & Selective Incorporation",
+          "pageRange": "124–139",
+          "essentialQuestion": "How did the Fourteenth Amendment apply the Bill of Rights to the states, and how do courts balance individual liberties with public safety and order?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "civil liberties",
+              "Bill of Rights",
+              "Establishment Clause",
+              "Free Exercise Clause",
+              "Second Amendment",
+              "Fourth Amendment",
+              "Fifth Amendment",
+              "Sixth Amendment"
+            ],
+            "checkUnderstanding": [
+              "How does the First Amendment protect both religious freedom and political expression while allowing narrow limits for public safety?",
+              "What protections do the Fourth, Fifth, Sixth, and Eighth Amendments guarantee to people accused of crimes?",
+              "Why do debates over the Second Amendment often focus on balancing individual gun rights with public safety?"
+            ],
+            "discussion": [
+              "Where should courts draw the line between protecting free expression and maintaining order in public schools or communities?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-9-1",
+              "sectionNumber": "9.1",
+              "title": "Selective Incorporation & First Amendment Freedoms",
+              "pages": "124–131",
+              "keyFacts": [
+                "Civil liberties under the Bill of Rights protect individuals from unfair government interference in speech, press, religion, and protest.",
+                "The First Amendment separates church and state via the Establishment Clause while protecting religious practice under the Free Exercise Clause.",
+                "Over time, Supreme Court rulings applied core First Amendment protections to state and local governments as well as Congress."
+              ],
+              "paragraphs": [
+                "When the **Bill of Rights** was ratified in 1791, its guarantees—known as **civil liberties**, or personal freedoms protected against government interference—originally restricted only the federal Congress. Over the twentieth century, however, the Supreme Court used the Fourteenth Amendment to apply most of these protections to state and local governments as well. At the center of those liberties stands the **First Amendment**, which safeguards conscience, belief, and public debate so citizens can challenge leaders and share ideas in a self-governing republic.",
+                "On religion, the First Amendment pairs two distinct protections. The **Establishment Clause** bars federal, state, and local governments from establishing an official religion or favoring one faith over another, such as by mandating official prayers in public schools. Alongside it, the **Free Exercise Clause** protects individuals' rights to worship, observe religious holidays, and live according to their beliefs unless the government demonstrates an urgent public reason to regulate specific conduct.",
+                "The First Amendment also protects **freedom of speech** and **freedom of the press**. These clauses shield political criticism, peaceful protest, and investigative journalism from government censorship. In competing viewpoints, civil-liberties advocates argue that broad speech protections allow citizens to expose corruption and dissent peacefully, whereas school officials and local authorities warn that unlimited expression can disrupt classrooms or threaten public safety. Courts therefore permit narrow, content-neutral rules on the time, place, and manner of demonstrations while blocking direct censorship.",
+                "Together, First Amendment protections form the foundation of democratic participation in everyday American life. Whether voters organize neighborhood petitions, journalists publish leaked government records, or students debate controversial issues, courts continuously weigh individual expression against community order to keep constitutional freedoms intact across changing eras, shifting technologies, and local communities nationwide."
+              ],
+              "vocab": [
+                {
+                  "term": "civil liberties",
+                  "definition": "Personal freedoms protected by the Constitution against unwarranted government interference."
+                },
+                {
+                  "term": "Bill of Rights",
+                  "definition": "The first ten amendments to the U.S. Constitution, ratified in 1791 to safeguard individual liberties."
+                },
+                {
+                  "term": "First Amendment",
+                  "definition": "Constitutional amendment protecting freedoms of religion, speech, the press, assembly, and petition."
+                },
+                {
+                  "term": "freedom of speech",
+                  "definition": "The right to express political, personal, and artistic ideas without government censorship."
+                },
+                {
+                  "term": "freedom of the press",
+                  "definition": "The right of journalists and publishers to report news and criticize officials without prior government restraint."
+                },
+                {
+                  "term": "Establishment Clause",
+                  "definition": "First Amendment rule barring the government from creating or endorsing an official religion."
+                },
+                {
+                  "term": "Free Exercise Clause",
+                  "definition": "First Amendment guarantee protecting citizens' rights to practice their faith freely."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u4-incorporation-bridge",
+                "civ-g12-u4-first-amendment-clauses"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Broad First Amendment Protection vs. Public Order Limits",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare arguments for wide protection of political dissent and student expression with arguments for maintaining order in schools and public spaces."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-9-2",
+              "sectionNumber": "9.2",
+              "title": "The Second Amendment & Rights of the Accused",
+              "pages": "132–139",
+              "keyFacts": [
+                "The Second Amendment protects the right to keep and bear arms, sparking ongoing debate over self-defense and gun regulation.",
+                "The Fourth, Fifth, Sixth, and Eighth Amendments establish fair criminal-justice procedures from police searches through sentencing.",
+                "Courts balance protecting accused individuals from police or prosecutorial abuse with giving law enforcement tools to protect public safety."
+              ],
+              "paragraphs": [
+                "Beyond expression and religion, the Bill of Rights protects personal security and fair treatment in the justice system. The **Second Amendment** recognizes the right to keep and bear arms, which the Supreme Court has interpreted as protecting an individual's ability to possess firearms for self-defense. In competing viewpoints, gun-rights supporters argue that broad constitutional protection prevents government overreach and lets law-abiding citizens defend their homes, whereas gun-safety advocates contend that states and cities need authority to pass background checks, waiting periods, and firearm restrictions to reduce gun violence.",
+                "When police investigate crimes, the **Fourth Amendment** protects individuals from unreasonable searches and seizures. Officers generally need a judge's warrant supported by good reason to search a private home or seize personal property, though courts allow narrow exceptions during emergencies or traffic stops. Once a suspect is questioned in custody, the **Fifth Amendment** protects against forced self-incrimination, meaning people cannot be compelled to testify against themselves and must be informed of their right to remain silent.",
+                "During prosecution and sentencing, two more amendments safeguard fairness. The **Sixth Amendment** guarantees a speedy, public trial before an impartial jury and ensures defendants have the right to a lawyer, even if they cannot afford one. Finally, the **Eighth Amendment** bars courts from setting excessive bail or fines and forbids cruel and unusual punishments, keeping penalties proportional to the offense.",
+                "Every stage of criminal justice—from a street stop to a courtroom verdict—reflects a careful constitutional balance. By enforcing procedural safeguards alongside police authority, the Fourth through Eighth Amendments help ensure that public safety does not come at the cost of arbitrary arrests, coerced confessions, unfair trials, excessive bail, or wrongful convictions in state and federal courts nationwide."
+              ],
+              "vocab": [
+                {
+                  "term": "Second Amendment",
+                  "definition": "Constitutional amendment protecting the right to keep and bear arms."
+                },
+                {
+                  "term": "Fourth Amendment",
+                  "definition": "Amendment protecting people against unreasonable police searches and seizures without a warrant or probable cause."
+                },
+                {
+                  "term": "Fifth Amendment",
+                  "definition": "Amendment protecting against forced self-incrimination, double jeopardy, and deprivation of liberty without due process."
+                },
+                {
+                  "term": "Sixth Amendment",
+                  "definition": "Amendment guaranteeing a speedy, public jury trial and the right to a defense attorney."
+                },
+                {
+                  "term": "Eighth Amendment",
+                  "definition": "Amendment banning excessive bail, excessive fines, and cruel and unusual punishments."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u4-accused-rights-timeline"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Individual Right to Bear Arms vs. Local Firearm Regulation",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast arguments defending individual firearm ownership for self-defense with arguments supporting state and local safety regulations."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-10",
+          "chapterNumber": 10,
+          "title": "Privacy, Due Process & Evolving Liberties",
+          "pageRange": "140–147",
+          "essentialQuestion": "How have Supreme Court interpretations of privacy and due process evolved over time—and why does overturning precedent spark constitutional debate?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "due process",
+              "right to privacy",
+              "Ninth Amendment",
+              "Fourteenth Amendment"
+            ],
+            "checkUnderstanding": [
+              "How did the Supreme Court connect the Ninth and Fourteenth Amendments to an implied right to privacy?",
+              "Why do legal scholars disagree over whether the Constitution protects unenumerated privacy rights?",
+              "How does returning an issue like abortion to state voters and legislatures change where policy decisions are made?"
+            ],
+            "discussion": [
+              "Should the Supreme Court recognize unenumerated rights under due process, or should new rights be decided by elected legislatures and constitutional amendments?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-10-1",
+              "sectionNumber": "10.1",
+              "title": "Substantive Due Process & Privacy Debates",
+              "pages": "140–147",
+              "keyFacts": [
+                "Due process requires the government to follow fair procedures and respect fundamental personal liberties.",
+                "Although the word \"privacy\" is not written in the Constitution, the Supreme Court linked the Ninth and Fourteenth Amendments to a right to privacy.",
+                "Recent rulings overturning abortion precedent highlight intense debate between protecting unenumerated liberties and sticking strictly to constitutional text."
+              ],
+              "paragraphs": [
+                "Not every liberty debated in modern American courts is spelled out word for word in the Constitution. For over a century, judges and citizens have debated the meaning of **due process**—the constitutional promise in both the Fifth and **Fourteenth Amendments** that no person may be deprived of life, liberty, or property without fair legal treatment. While procedural due process focuses on fair trials and notices, later Supreme Court rulings asked whether \"liberty\" also shields certain personal decisions from government control altogether.",
+                "During the 1960s and 1970s, the Court recognized an implied **right to privacy** covering intimate family and medical choices, such as married couples' access to contraception and, for nearly fifty years, abortion. Justices supporting that view pointed to several amendments together, including the **Ninth Amendment**, which clarifies that naming certain rights in the Constitution does not erase other rights retained by the people. Under this approach, the Fourteenth Amendment protects deeply personal autonomy against intrusive state laws.",
+                "In competing viewpoints, defenders of unenumerated privacy rights argue that constitutional liberty must protect bodily autonomy, marriage, and family life even when founders did not list every modern issue explicitly. Critics—often guided by originalism—counter that when the Constitution is silent, unelected judges should not invent nationwide rules; instead, voters and elected state legislatures should decide contested moral and policy questions. In 2022, a Supreme Court majority adopted that latter view and overturned *Roe v. Wade*, returning abortion regulation to individual states.",
+                "This ongoing clash illustrates how constitutional interpretation directly shapes everyday law. Across all fifty states, legislatures, courts, and ballot initiatives continue to define the boundaries between personal privacy, medical autonomy, family life, constitutional precedent, and state regulatory authority in a changing democratic republic."
+              ],
+              "vocab": [
+                {
+                  "term": "due process",
+                  "definition": "Constitutional requirement that government act fairly through established legal procedures and respect fundamental rights."
+                },
+                {
+                  "term": "right to privacy",
+                  "definition": "Implied constitutional protection shielding personal family, medical, and intimate decisions from unwarranted government intrusion."
+                },
+                {
+                  "term": "Ninth Amendment",
+                  "definition": "Amendment stating that listing specific rights in the Constitution does not deny other rights retained by the people."
+                },
+                {
+                  "term": "Fourteenth Amendment",
+                  "definition": "1868 amendment guaranteeing citizenship, due process, and equal protection against state action."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Unenumerated Privacy Rights vs. Originalist Text and History",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare arguments that due process protects evolving personal privacy with originalist arguments that unstated rights belong to voters and legislatures."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-11",
+          "chapterNumber": 11,
+          "title": "Civil Rights & Equal Protection Under the Law",
+          "pageRange": "148–163",
+          "essentialQuestion": "How did social movements and federal action transform the Fourteenth Amendment's Equal Protection Clause into a tool for civil rights?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "civil rights",
+              "Equal Protection Clause",
+              "Brown v. Board of Education",
+              "Civil Rights Act of 1964",
+              "Voting Rights Act of 1965",
+              "affirmative action",
+              "marriage equality"
+            ],
+            "checkUnderstanding": [
+              "How did Brown v. Board of Education, the Civil Rights Act of 1964, and the Voting Rights Act of 1965 dismantle legal segregation?",
+              "What is the difference between civil liberties and civil rights?",
+              "Why do Americans disagree over affirmative action and whether the Equal Protection Clause requires colorblind policies?"
+            ],
+            "discussion": [
+              "What role do grassroots protests and boycotts play alongside court rulings in expanding equal protection?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-11-1",
+              "sectionNumber": "11.1",
+              "title": "Equal Protection, Brown v. Board & Social Movements",
+              "pages": "148–155",
+              "keyFacts": [
+                "Civil rights require the government to treat people equally under the Fourteenth Amendment's Equal Protection Clause.",
+                "In Brown v. Board of Education (1954), the Supreme Court struck down school segregation as inherently unequal.",
+                "Grassroots civil-rights protests pressured Congress to pass the Civil Rights Act of 1964 and Voting Rights Act of 1965."
+              ],
+              "paragraphs": [
+                "While civil liberties protect individuals from government interference, **civil rights** guarantee equal treatment by the government and equal access to public life. After the Civil War, the Fourteenth Amendment's **Equal Protection Clause** promised that no state could deny any person equal protection of the laws. Yet for decades, Southern Jim Crow laws enforced racial segregation and blocked Black citizens from voting, prompting generations of legal challenges and community organizing.",
+                "A major breakthrough arrived in *Brown v. Board of Education* (1954), when the Supreme Court unanimously struck down racial segregation in public schools, ruling that separate educational facilities are inherently unequal. Even after *Brown*, however, many state officials resisted integration, showing that court rulings alone could not end entrenched discrimination without sustained public pressure and federal enforcement.",
+                "Mass grassroots movements—including bus boycotts, lunch-counter sit-ins, and marches led by figures like Dr. Martin Luther King Jr.—transformed national politics. In competing viewpoints, King argued in his *Letter from Birmingham Jail* that oppressed citizens could not wait indefinitely for justice and had a moral duty to challenge unjust laws peacefully, whereas some white clergy urged \"gradualism\" and patience through slower local negotiations. Public outrage over violent crackdowns on peaceful demonstrators helped persuade Congress to pass the **Civil Rights Act of 1964**, banning segregation in public accommodations and job discrimination, followed by the **Voting Rights Act of 1965**, which outlawed literacy tests and protected ballot access.",
+                "Together, judicial rulings, citizen activism, and landmark federal laws reshaped American democracy. Their success dismantled legal segregation, protected voting access across the South, ended workplace discrimination, and inspired women, people with disabilities, and other marginalized groups to demand equal protection under law in schools, workplaces, courtrooms, and public spaces nationwide."
+              ],
+              "vocab": [
+                {
+                  "term": "civil rights",
+                  "definition": "Protections guaranteeing equal treatment under the law and freedom from discrimination by government or public institutions."
+                },
+                {
+                  "term": "Equal Protection Clause",
+                  "definition": "Fourteenth Amendment rule forbidding states from denying any person equal protection of the laws."
+                },
+                {
+                  "term": "Brown v. Board of Education",
+                  "definition": "Landmark 1954 Supreme Court ruling declaring racial segregation in public schools unconstitutional."
+                },
+                {
+                  "term": "Civil Rights Act of 1964",
+                  "definition": "Federal law outlawing segregation in public accommodations and banning workplace discrimination based on race, color, religion, sex, or national origin."
+                },
+                {
+                  "term": "Voting Rights Act of 1965",
+                  "definition": "Landmark federal law banning literacy tests and empowering federal oversight to protect minority voting rights."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u4-liberties-vs-rights-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "MLK's Case for Direct Action vs. Calls for \"Gradualism\"",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare Dr. Martin Luther King Jr.'s argument for urgent nonviolent protest with calls from local critics to wait patiently for change."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-11-2",
+              "sectionNumber": "11.2",
+              "title": "Affirmative Action & Modern Civil Rights Debates",
+              "pages": "156–163",
+              "keyFacts": [
+                "Modern civil-rights debates ask how the Equal Protection Clause applies to college admissions, workplace policies, and marriage.",
+                "Supporters and critics of affirmative action clash over whether race-conscious policies remedy past inequality or cause reverse discrimination.",
+                "In 2015, the Supreme Court recognized nationwide marriage equality for same-sex couples under the Fourteenth Amendment."
+              ],
+              "paragraphs": [
+                "Once legal segregation ended, civil-rights debates shifted toward how to address lingering inequality and extend equal protection to new areas of American life. Universities and employers adopted **affirmative action** programs—considering race or background alongside grades and experience—to widen opportunity for groups historically excluded from higher education and leadership roles. Over time, these policies sparked fierce legal and political debate across the nation.",
+                "In competing viewpoints, supporters of affirmative action argue that targeted, race-conscious policies help overcome centuries of unequal schooling, housing, and wealth while enriching campus diversity for all students. Critics counter that considering race in admissions or hiring amounts to **reverse discrimination**, arguing that the Equal Protection Clause requires the government and universities to judge every applicant strictly as an individual under a \"colorblind\" standard. In 2023, the Supreme Court sharply curtailed race-conscious college admissions, prompting schools to focus on socioeconomic factors and personal essays instead.",
+                "Equal protection debates have also expanded **marriage equality** and LGBTQ+ rights. In 2015, the Supreme Court ruled in *Obergefell v. Hodges* that state bans on same-sex marriage violated both the Due Process and Equal Protection Clauses of the Fourteenth Amendment, guaranteeing same-sex couples the right to marry nationwide. While supporters celebrated the ruling as a fulfillment of equal dignity, critics argued that changing traditional marriage definitions should have been left to state voters and legislatures.",
+                "Today, courts, legislatures, and citizens continue to test how constitutional equality applies to voting rules, workplace fairness, college admissions, education, and family law. Across every generation, the meaning of equal protection remains one of the most dynamic and contested questions in American democracy, shaping both national policy and everyday civic life across all fifty states."
+              ],
+              "vocab": [
+                {
+                  "term": "affirmative action",
+                  "definition": "Policies that consider race, ethnicity, or gender in admissions or hiring to expand opportunity for underrepresented groups."
+                },
+                {
+                  "term": "reverse discrimination",
+                  "definition": "Critique arguing that race-conscious preferences unfairly disadvantage applicants from majority or non-preferred groups."
+                },
+                {
+                  "term": "marriage equality",
+                  "definition": "Legal recognition that same-sex couples have the same constitutional right to marry as opposite-sex couples."
+                },
+                {
+                  "term": "Obergefell v. Hodges (2015)",
+                  "definition": "Landmark Supreme Court ruling holding that state bans on same-sex marriage violate the Fourteenth Amendment."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Race-Conscious Remedies vs. \"Colorblind\" Equal Protection",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare arguments for considering race to build diverse institutions with arguments that the Constitution requires strict colorblindness."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "unitNumber": 5,
+      "title": "Unit 5: Political Parties, Elections, Media & Interest Groups",
+      "summary": "Voting → Parties → Campaigns & Media. Voting Rights, Behavior & Turnout · Linkage Institutions: Political Parties & Interest Groups · Elections, Campaign Finance & the Media",
+      "chapters": [
+        {
+          "id": "ch-12",
+          "chapterNumber": 12,
+          "title": "Voting Rights, Behavior & Turnout",
+          "pageRange": "164–179",
+          "essentialQuestion": "How has voting expanded across American history, and what laws, demographics, and decision models shape who actually casts a ballot?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "15th, 17th, 19th, 24th & 26th Amendments",
+              "Voting Rights Act of 1965",
+              "rational-choice voting",
+              "party-line voting",
+              "voter turnout",
+              "presidential vs. midterm elections",
+              "demographics"
+            ],
+            "checkUnderstanding": [
+              "How did constitutional amendments and the Voting Rights Act of 1965 expand the right to vote over time?",
+              "What is the difference between rational-choice voting and party-line voting?",
+              "Why is voter turnout consistently higher in presidential elections than in midterm elections?"
+            ],
+            "discussion": [
+              "How can states expand convenient access to the ballot while also maintaining strong confidence in election security?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-12-1",
+              "sectionNumber": "12.1",
+              "title": "Expanding Suffrage & Models of Voting Behavior",
+              "pages": "164–171",
+              "keyFacts": [
+                "Constitutional amendments and the Voting Rights Act of 1965 steadily expanded suffrage to Black Americans, women, and eighteen-year-olds.",
+                "Voters choose candidates using different decision models, including rational-choice voting and party-line voting.",
+                "Modern election debates balance expanding mail or early voting access with strict ballot-security rules such as voter ID."
+              ],
+              "paragraphs": [
+                "When the Constitution took effect in 1789, most states restricted voting to white, property-owning men. Over the next two centuries, reform movements transformed American democracy through the **15th, 17th, 19th, 24th & 26th Amendments**, which barred racial voting discrimination, created direct Senate elections, guaranteed women's suffrage, abolished poll taxes in federal races, and lowered the voting age to eighteen. Because many Southern states still used literacy tests and intimidation to block Black voters, Congress passed the **Voting Rights Act of 1965**, banning discriminatory tests and empowering federal oversight.",
+                "Once citizens enter the voting booth, political scientists identify distinct ways they decide whom to support. Under **rational-choice voting**, citizens weigh candidates' platforms and cast ballots for whichever policy outcomes best advance their personal, family, or economic interests. By contrast, **party-line voting** relies on long-term party identification as a shortcut, leading citizens to back their preferred party's candidates across federal, state, and local offices.",
+                "In competing viewpoints, modern lawmakers clash over how states should run elections. Voting-access advocates support automatic registration, expanded early voting, and no-excuse mail ballots so working families, students, and rural residents face fewer barriers. Election-security advocates counter that strict photo voter ID laws, regular voter-roll maintenance, and limits on mail ballots are necessary to prevent fraud and build public trust in close outcomes.",
+                "Together, the expansion of suffrage and ongoing debates over registration rules show that voting rights remain active rather than settled. Every state law on polling hours, mail ballots, early voting centers, and photo ID checks directly shapes who participates in choosing local, state, and national leaders. Understanding both the constitutional amendments that opened the ballot box and the decision models voters use helps explain why turnout and election results shift from one cycle to the next."
+              ],
+              "vocab": [
+                {
+                  "term": "15th, 17th, 19th, 24th & 26th Amendments",
+                  "definition": "Constitutional amendments expanding suffrage by race (15th), direct Senate elections (17th), sex (19th), banning poll taxes (24th), and lowering the voting age to 18 (26th)."
+                },
+                {
+                  "term": "Voting Rights Act of 1965",
+                  "definition": "Landmark federal law banning literacy tests and protecting minority voting access nationwide."
+                },
+                {
+                  "term": "rational-choice voting",
+                  "definition": "Casting a ballot based on what a voter believes best serves their personal or economic self-interest."
+                },
+                {
+                  "term": "party-line voting",
+                  "definition": "Supporting candidates from the same political party up and down the ballot based on party loyalty."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u5-voting-models-grid"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Expanding Voting Access vs. Strict Ballot Security",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare arguments for mail voting and automatic registration to boost access with arguments for strict voter ID laws to protect ballot integrity."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-12-2",
+              "sectionNumber": "12.2",
+              "title": "Voter Turnout & Political Efficacy",
+              "pages": "172–179",
+              "keyFacts": [
+                "Voter turnout measures the percentage of eligible citizens who cast ballots in an election.",
+                "Turnout is significantly higher in presidential vs. midterm elections due to media attention and perceived stakes.",
+                "Demographics such as age, education, and income strongly influence who votes and how confident citizens feel about their political efficacy."
+              ],
+              "paragraphs": [
+                "Having the legal right to vote does not guarantee that every citizen will cast a ballot. Across the United States, **voter turnout**—the share of eligible adults who actually vote—typically trails that of many European democracies. Turnout rises sharply during **presidential vs. midterm elections**: roughly 60 percent or more of eligible voters participate when the presidency is on the ballot, whereas off-year midterm races for Congress, governors, and state legislatures often draw far fewer voters despite deciding major local policies.",
+                "Several **demographics** strongly predict who shows up on Election Day. Older Americans, college graduates, and higher-income households consistently vote at higher rates than young adults, renters, and lower-income workers. One major factor behind these gaps is **political efficacy**—whether citizens believe government listens to ordinary people and that their individual ballot actually matters in a crowded election.",
+                "In competing viewpoints, some reformers propose automatic voter registration, making Election Day a national holiday, or even adopting compulsory voting like Australia to boost democratic legitimacy and ensure elected officials represent the entire public. Critics respond that forcing citizens to vote violates individual liberty—including the right to abstain as a form of political expression—and worry that unwilling voters may cast uninformed ballots.",
+                "Because elected officials pay close attention to reliable voters, differences in turnout directly shape public policy. Programs favored by reliable senior voters—such as Social Security and Medicare—enjoy strong bipartisan protection, whereas issues affecting younger or lower-income nonvoters, such as student debt, childcare, or affordable housing, often receive less attention in Congress and state capitals until grassroots campaigns mobilize new participants on Election Day. Increasing voter registration and civic education helps ensure that elected lawmakers hear from every generation and economic group across the community."
+              ],
+              "vocab": [
+                {
+                  "term": "voter turnout",
+                  "definition": "The percentage of eligible citizens who actually cast ballots in a given election."
+                },
+                {
+                  "term": "presidential vs. midterm elections",
+                  "definition": "National elections held every four years for president versus congressional and state elections held two years later with lower turnout."
+                },
+                {
+                  "term": "demographics",
+                  "definition": "Measurable population characteristics—such as age, education, income, and race—that correlate with voting rates."
+                },
+                {
+                  "term": "political efficacy",
+                  "definition": "A citizen's belief that their vote and political participation can meaningfully influence government decisions."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Mandatory or Automatic Voting vs. Freedom Not to Participate",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare arguments for compulsory or automatic voting to raise turnout with arguments defending a citizen's right to abstain."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-13",
+          "chapterNumber": 13,
+          "title": "Linkage Institutions: Political Parties & Interest Groups",
+          "pageRange": "180–195",
+          "essentialQuestion": "How do political parties, third parties, and interest groups connect citizens to government—and why do they sometimes struggle to represent everyone equally?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "linkage institutions",
+              "political parties",
+              "party platform",
+              "two-party system",
+              "third parties",
+              "interest groups",
+              "lobbying",
+              "PACs"
+            ],
+            "checkUnderstanding": [
+              "How do political parties and interest groups act as linkage institutions between citizens and government?",
+              "Why does the United States have a durable two-party system despite frequent frustration from voters?",
+              "How do lobbying, PACs, and social movements each try to influence lawmakers?"
+            ],
+            "discussion": [
+              "Do political parties and interest groups strengthen democracy by organizing voters, or weaken it by increasing polarization and insider influence?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-13-1",
+              "sectionNumber": "13.1",
+              "title": "Two-Party System, Platforms & Third Parties",
+              "pages": "180–187",
+              "keyFacts": [
+                "Linkage institutions such as political parties connect everyday citizens to government officials and policy debates.",
+                "Parties write a party platform, recruit candidates, and build broad coalitions inside a durable two-party system.",
+                "Third parties rarely win national office under single-member, winner-take-all rules, yet they frequently introduce new issues."
+              ],
+              "paragraphs": [
+                "In a nation of more than 330 million people, citizens rely on **linkage institutions**—such as elections, the media, interest groups, and parties—to communicate their priorities to lawmakers and hold officials accountable. **Political parties** play a central organizing role by recruiting candidates, mobilizing volunteers, raising campaign funds, and guiding voters with a shared **party platform** that outlines stances on taxes, healthcare, foreign policy, education, and civil rights.",
+                "Unlike many democracies with multi-party parliaments, the United States operates a **two-party system** dominated by Democrats and Republicans. Because most American elections award seats to the single candidate who wins the most votes in a district, voters often hesitate to back **third parties** such as the Libertarian or Green Parties out of fear of \"wasting\" their vote or helping their least-preferred major candidate win.",
+                "In competing viewpoints, defenders of the two-party system argue that forcing diverse coalitions to compromise before Election Day produces stable governing majorities and prevents fragile extremist coalitions. Critics and third-party advocates counter that two dominant parties limit genuine voter choice, ignore emerging issues, and lock out independent voices through steep ballot-access rules and debate thresholds.",
+                "Even without winning the presidency, third parties have repeatedly reshaped American politics by spotlighting causes—from women's suffrage and labor rights to balanced budgets and environmental protection—that major parties eventually adopt to win back restless voters and expand their governing coalitions. Moreover, party organizations inside Congress and state legislatures coordinate committee assignments, legislative calendars, and floor votes, helping voters hold an entire governing coalition accountable on Election Day rather than trying to track hundreds of disconnected individual officeholders across the ballot. Without party labels, voters would have to research every candidate's background independently before casting each vote."
+              ],
+              "vocab": [
+                {
+                  "term": "linkage institutions",
+                  "definition": "Channels—including political parties, interest groups, elections, and media—that connect citizens to government policymakers."
+                },
+                {
+                  "term": "political parties",
+                  "definition": "Organized groups that recruit candidates, run campaigns, and organize government to win elections and enact policies."
+                },
+                {
+                  "term": "party platform",
+                  "definition": "Formal statement of a political party's core principles, goals, and policy positions adopted at its national convention."
+                },
+                {
+                  "term": "two-party system",
+                  "definition": "Political system dominated by two major parties—currently the Democratic and Republican Parties—holding nearly all elected offices."
+                },
+                {
+                  "term": "third parties",
+                  "definition": "Minor political parties outside the two major parties that champion specific causes or ideological alternatives."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u5-linkage-institutions-hub"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Two-Party Stability vs. Third-Party Choice",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare arguments that a two-party system builds stable majorities with third-party critiques that two parties limit voter choice."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-13-2",
+              "sectionNumber": "13.2",
+              "title": "Interest Groups, Lobbying & Social Movements",
+              "pages": "188–195",
+              "keyFacts": [
+                "Interest groups unite citizens, businesses, or professions to influence government policy without running their own candidates.",
+                "Groups use lobbying, campaign contributions through PACs, and public campaigns to persuade lawmakers and agencies.",
+                "Grassroots social movements mobilize ordinary citizens through marches, boycotts, and protests to demand systemic change."
+              ],
+              "paragraphs": [
+                "While political parties seek to win elections, **interest groups** focus on shaping specific laws and government regulations. Environmental organizations, labor unions, business associations, and civil-rights groups gather members who share a common goal and hire specialists to practice **lobbying**—meeting with congressional staff, testifying at committee hearings, and providing technical research on complex bills.",
+                "Interest groups also participate in elections by forming **PACs** (political action committees), which collect voluntary donations from members and contribute limited funds directly to supportive candidates. Outside Washington, broader **social movements**—from the 1960s civil-rights marches to modern environmental and gun-policy campaigns—rely on grassroots rallies, petitions, and boycotts to pressure elected leaders when traditional lobbying falls short.",
+                "In competing viewpoints, defenders of pluralist democracy argue that interest groups protect First Amendment petition rights by helping everyday citizens pool resources and educate busy lawmakers on how bills affect real communities. Critics warn that well-funded corporate and trade groups enjoy disproportionate insider access, hiring former officials and drowning out lower-income residents who lack professional lobbyists.",
+                "Together, parties, interest groups, and social movements create constant competition over the national agenda. How effectively Congress regulates lobbying transparency, cooling-off periods, and campaign donations directly shapes whether public policy reflects broad citizen needs or narrow special interests across federal and state governments. When everyday citizens join neighborhood associations, write letters to representatives, or participate in peaceful demonstrations, they strengthen pluralist democracy and remind lawmakers that organized public pressure can balance well-funded corporate lobbying in both state capitals and Washington, ensuring that ordinary voices remain part of everyday policymaking. Public disclosure laws also help voters track which groups fund campaigns and meet with elected officials."
+              ],
+              "vocab": [
+                {
+                  "term": "interest groups",
+                  "definition": "Organizations of people sharing common policy goals who seek to influence government decisions without nominating candidates."
+                },
+                {
+                  "term": "lobbying",
+                  "definition": "Direct persuasion of lawmakers, staff, and agency officials by paid or volunteer advocates sharing data and policy arguments."
+                },
+                {
+                  "term": "PACs",
+                  "definition": "Political action committees formed by interest groups, unions, or corporations to raise and donate capped campaign funds to candidates."
+                },
+                {
+                  "term": "social movements",
+                  "definition": "Sustained grassroots efforts by citizens using protests, boycotts, and organizing to push for broad social or political change."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Vital Citizen Advocacy vs. Unequal Insider Influence",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast arguments that interest groups give citizens a collective voice with concerns that wealthy lobbyists exercise unequal influence."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-14",
+          "chapterNumber": 14,
+          "title": "Elections, Campaign Finance & the Media",
+          "pageRange": "196–211",
+          "essentialQuestion": "How do primaries, the Electoral College, campaign spending, and modern digital media shape who wins office and how the public perceives politics?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "open vs. closed primaries",
+              "caucus",
+              "Electoral College",
+              "incumbency advantage",
+              "super PACs",
+              "mass media",
+              "agenda setting",
+              "watchdog role"
+            ],
+            "checkUnderstanding": [
+              "How do primaries and caucuses narrow the field before the Electoral College decides the presidency?",
+              "Why do incumbents usually enjoy an advantage in congressional elections, and how do super PACs spend money?",
+              "What roles do agenda setting, horse-race coverage, and watchdog journalism play in shaping voter opinions?"
+            ],
+            "discussion": [
+              "Should the United States keep the Electoral College to preserve federalism, or replace it with a national popular vote?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-14-1",
+              "sectionNumber": "14.1",
+              "title": "Primaries, Electoral College & Campaign Finance",
+              "pages": "196–203",
+              "keyFacts": [
+                "States select party nominees through open vs. closed primaries or local party meetings called a caucus.",
+                "The 538-member Electoral College requires 270 electoral votes to win the presidency, concentrating campaigns in competitive states.",
+                "Supreme Court rulings allow super PACs to spend unlimited sums independently, sparking debate over free speech versus big-donor influence."
+              ],
+              "paragraphs": [
+                "Running for president or Congress begins long before November. State parties narrow the field through **open vs. closed primaries**—allowing either all voters or only registered party members to choose nominees—while a few states use a **caucus**, where neighbors gather to debate and select delegates. In congressional races, sitting lawmakers frequently benefit from **incumbency advantage**, leveraging name recognition and donor lists to win reelection.",
+                "In presidential elections, voters do not choose the president directly; instead, they select electors in the **Electoral College**. Out of 538 total electors—equal to each state's congressional delegation plus three for Washington, D.C.—a candidate must win at least 270 electoral votes. Because most states award all their electors to the statewide popular-vote winner, candidates focus heavily on competitive swing states.",
+                "Modern campaigns also cost billions of dollars, leading to intense debate over **super PACs**, which can raise and spend unlimited money on ads so long as they do not coordinate directly with candidates. In competing viewpoints, free-speech defenders argue that spending money to share political messages is protected by the First Amendment and lets groups counter incumbent advantages. Critics warn that unlimited spending lets wealthy donors and corporations drown out ordinary voters and pressure elected officials.",
+                "Together, primary rules, Electoral College math, and campaign finance laws determine who runs, where campaigns travel, which issues dominate national elections every two and four years, and how accountable elected leaders remain to everyday constituents. Because most states award all their electoral votes to the statewide winner, candidates often spend weeks campaigning in a handful of competitive swing states while largely skipping safely Democratic or Republican states, fueling ongoing debate over whether to keep the Electoral College or adopt a national popular vote."
+              ],
+              "vocab": [
+                {
+                  "term": "open vs. closed primaries",
+                  "definition": "Nominating elections where open primaries let any registered voter participate, while closed primaries restrict voting to registered party members."
+                },
+                {
+                  "term": "caucus",
+                  "definition": "Local party meeting where members gather in person to debate and choose delegates for a candidate."
+                },
+                {
+                  "term": "Electoral College",
+                  "definition": "Constitutional system of 538 state-appointed electors in which a candidate needs 270 electoral votes to win the presidency."
+                },
+                {
+                  "term": "incumbency advantage",
+                  "definition": "Electoral edge enjoyed by current officeholders due to name recognition, donor networks, and constituent service."
+                },
+                {
+                  "term": "super PACs",
+                  "definition": "Independent expenditure-only committees allowed to raise and spend unlimited funds on elections without coordinating with candidates."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u5-electoral-college-flow",
+                "civ-g12-u5-campaign-finance-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Free Speech in Campaigns vs. Limiting Big-Donor Influence",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare arguments that political spending is protected First Amendment speech with arguments for capping big-donor spending."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-14-2",
+              "sectionNumber": "14.2",
+              "title": "Mass Media, Watchdog Journalism & Digital Politics",
+              "pages": "204–211",
+              "keyFacts": [
+                "Mass media and social media serve as vital links between citizens and government through agenda setting and investigative reporting.",
+                "Journalists fulfill a watchdog role by exposing corruption, though critics note excessive horse-race coverage of polls.",
+                "Social media empowers grassroots voices while raising concerns about misinformation and online echo chambers."
+              ],
+              "paragraphs": [
+                "Most citizens experience national politics through **mass media** rather than in person. By deciding which stories lead the evening news or social feeds, journalists exercise **agenda setting**—shaping which problems voters and lawmakers treat as top priorities. At its best, journalism also performs a vital **watchdog role**, investigating official misconduct, tracking campaign promises, and holding leaders accountable to the public.",
+                "During campaigns, however, news outlets often rely heavily on **horse-race coverage**, emphasizing who is ahead in daily polls, who raised the most money, or which gaffe went viral rather than analyzing healthcare, tax, or foreign-policy details. Meanwhile, **social media** platforms have transformed political communication by letting candidates and grassroots activists bypass traditional editors and speak directly to millions of voters in real time.",
+                "In competing viewpoints, digital-democracy advocates argue that online platforms lower barriers for young organizers, independent candidates, and underrepresented communities to mobilize supporters quickly and affordably without needing expensive television commercials. Critics counter that profit-driven algorithms reward outrage over nuance, trapping users in partisan bubbles and accelerating the spread of false claims during high-stakes elections.",
+                "As news consumption shifts from print and broadcast networks to smartphones and short-form video, media literacy has become essential for democratic citizenship. Voters who compare multiple credible sources, check primary evidence, and separate policy facts from viral spin help keep public debate grounded and hold elected officials accountable. Understanding how journalists select headlines, why campaigns emphasize poll numbers, and how social-media feeds amplify emotional posts empowers citizens to make informed decisions rather than reacting passively to partisan slogans or misleading political advertisements. Supporting reliable local reporting also helps communities monitor school boards, city councils, and state lawmakers effectively."
+              ],
+              "vocab": [
+                {
+                  "term": "mass media",
+                  "definition": "Traditional and digital communication outlets—television, newspapers, radio, and online platforms—reaching broad public audiences."
+                },
+                {
+                  "term": "agenda setting",
+                  "definition": "Media power to influence which issues the public and lawmakers view as most urgent by choosing what to cover."
+                },
+                {
+                  "term": "watchdog role",
+                  "definition": "Investigative journalism function that monitors government officials and exposes corruption, waste, or abuse of power."
+                },
+                {
+                  "term": "horse-race coverage",
+                  "definition": "Election reporting that focuses on polls, fundraising, and strategy rather than candidates' substantive policy proposals."
+                },
+                {
+                  "term": "social media",
+                  "definition": "Interactive digital platforms enabling candidates, activists, and citizens to share political messages directly."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Digital Democratization vs. Misinformation & Polarization",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Contrast arguments that social media empowers everyday voices with concerns that algorithms spread misinformation and deepen polarization."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "unitNumber": 6,
+      "title": "Unit 6: State & Local Government, Foreign Policy & Civic Action",
+      "summary": "State & Local → Foreign Policy → Civic Action. State & Local Government in Everyday Life · Foreign Policy, Global Power & Civic Action",
+      "chapters": [
+        {
+          "id": "ch-15",
+          "chapterNumber": 15,
+          "title": "State & Local Government in Everyday Life",
+          "pageRange": "212–227",
+          "essentialQuestion": "How do state and local governments shape daily life—from schools and roads to taxes and voting—and how do citizens directly influence state law?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "state constitutions",
+              "governor",
+              "state legislatures",
+              "state supreme courts",
+              "municipal government",
+              "county government",
+              "school boards",
+              "property taxes"
+            ],
+            "checkUnderstanding": [
+              "How do governors, state legislatures, and state supreme courts mirror the federal separation of powers?",
+              "What is the difference between a mayor-council city government and a council-manager system?",
+              "Why do local school boards and property taxes play such a large role in funding public education?"
+            ],
+            "discussion": [
+              "Should decisions about local school funding and neighborhood housing zoning be made by local voters or by statewide standards?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-15-1",
+              "sectionNumber": "15.1",
+              "title": "State Constitutions, Governors & Legislatures",
+              "pages": "212–219",
+              "keyFacts": [
+                "Every U.S. state operates under its own state constitution, dividing authority among a governor, legislature, and state courts.",
+                "State legislatures pass budgets, criminal codes, and education laws, subject to the governor's veto power.",
+                "State supreme courts interpret state constitutions and can sometimes protect individual liberties even more broadly than federal courts."
+              ],
+              "paragraphs": [
+                "While national headlines focus on Washington, D.C., most laws governing driver's licenses, public schools, criminal justice, and state highways are written in state capitals. Each of the fifty states operates under its own **state constitutions**, which establish the framework of state government, list specific citizen rights, and are often much longer and more frequently amended than the U.S. Constitution. Like the federal government, states divide power across three separate branches so no single official holds unchecked authority.",
+                "At the head of the state executive branch stands the **governor**, who enforces state statutes, commands the state National Guard during emergencies, appoints agency leaders, and submits an annual budget. Alongside the governor, **state legislatures**—two-house bodies in forty-nine states and a single-house legislature in Nebraska—write state laws, set income and sales tax rates, and oversee state agencies. When lawmakers pass a bill, the governor may use **veto power** to block it unless the legislature gathers enough votes to override the veto.",
+                "State judicial branches end at **state supreme courts**, which resolve appeals and interpret state constitutional protections. In competing viewpoints, many states also allow voters to pass laws or amend state constitutions directly at the ballot box; supporters argue direct ballot measures empower citizens when legislatures stall on popular reforms, whereas critics warn that majority-vote campaigns can overlook complex budget trade-offs or weaken protections for minority groups that representative lawmakers filter carefully.",
+                "Together, state constitutions, governors, legislatures, and state courts shape everyday rights and public services across the country. Understanding how state institutions operate helps citizens see where most domestic policy decisions are actually made and how voters can hold state officials accountable through elections, petitions, and public hearings across all fifty states."
+              ],
+              "vocab": [
+                {
+                  "term": "state constitutions",
+                  "definition": "Written fundamental charters establishing each state's government structure, citizen rights, and limits on state power."
+                },
+                {
+                  "term": "governor",
+                  "definition": "Chief executive officer of a state, elected by voters to enforce state laws, lead agencies, and propose budgets."
+                },
+                {
+                  "term": "state legislatures",
+                  "definition": "Elected lawmaking bodies—bicameral in 49 states and unicameral in Nebraska—that pass state statutes and taxes."
+                },
+                {
+                  "term": "veto power",
+                  "definition": "Governor's authority to reject bills passed by the state legislature, subject to legislative override."
+                },
+                {
+                  "term": "state supreme courts",
+                  "definition": "Highest appellate courts in each state, serving as final interpreters of state laws and state constitutions."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u6-state-local-hierarchy",
+                "civ-g12-u6-direct-democracy-tools"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Direct Democracy vs. Representative Filtering",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare arguments that ballot measures empower everyday voters directly with arguments that representative legislatures protect minority rights."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-15-2",
+              "sectionNumber": "15.2",
+              "title": "Local Governments, School Boards & Services",
+              "pages": "220–227",
+              "keyFacts": [
+                "Local governments—including municipal and county governments—deliver essential daily services such as police, fire, water, and roads.",
+                "Cities commonly organize under either a mayor-council or a council-manager structure.",
+                "Elected school boards oversee public K–12 districts, relying heavily on local property taxes and state education aid."
+              ],
+              "paragraphs": [
+                "Closest to everyday residents are local governments, which manage the streets, parks, fire stations, water pipes, and classrooms families rely on every morning. A **municipal government**—such as a city, town, or village—holds a charter from the state to pass local ordinances and run municipal services. Surrounding or encompassing cities, a **county government** coordinates regional services including sheriff patrols, county courts, public health clinics, elections, and property-tax records, especially in suburban and rural communities.",
+                "Cities organize their leadership in different ways, most commonly choosing between **mayor-council vs. council-manager** systems. Under a mayor-council format, voters elect both a city council to pass local laws and a mayor to manage city departments, mirroring federal separation of powers. By contrast, a council-manager city elects a council that hires a professionally trained, nonpartisan city manager to oversee daily operations, sanitation, and budgeting efficiently.",
+                "Meanwhile, independent **school boards** oversee public K–12 education, hiring superintendents, approving curricula, and managing school facilities funded largely through local **property taxes** paired with state aid. In competing viewpoints, defenders of local control argue that neighborhood parents and local voters understand their community's schools and housing needs best, whereas critics warn that relying on local property taxes leaves lower-income districts underfunded and allows restrictive local rules to block affordable housing.",
+                "Because local elections often feature low voter turnout, attending a city council or school board meeting gives everyday citizens remarkable influence. Understanding how municipal, county, and school institutions operate empowers residents to shape the neighborhoods they live in, question local tax budgets, and advocate for safer streets, better parks, and stronger public schools for every family in the community, ensuring local tax dollars are spent fairly and transparently on neighborhood priorities."
+              ],
+              "vocab": [
+                {
+                  "term": "municipal government",
+                  "definition": "City, town, or village government created by state charter to provide local services and ordinances."
+                },
+                {
+                  "term": "county government",
+                  "definition": "Regional subdivision of a state that administers courts, sheriff policing, public health, and property records."
+                },
+                {
+                  "term": "mayor-council vs. council-manager",
+                  "definition": "Two common city models: mayor-council splits power between an elected mayor and council, while council-manager hires a professional city manager."
+                },
+                {
+                  "term": "school boards",
+                  "definition": "Elected local boards that set K–12 school district budgets, hire superintendents, and approve district policies."
+                },
+                {
+                  "term": "property taxes",
+                  "definition": "Local taxes levied on real estate values, serving as the main local funding source for public schools and municipal services."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Local Control vs. Statewide Equity Standards",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare arguments for keeping school and zoning decisions in local hands with arguments for statewide standards to promote equity and housing supply."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-16",
+          "chapterNumber": 16,
+          "title": "Foreign Policy, Global Power & Civic Action",
+          "pageRange": "228–243",
+          "essentialQuestion": "What tools does the United States use to pursue its interests abroad, and how do everyday citizens turn beliefs into public policy?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "foreign policy",
+              "diplomacy",
+              "treaties",
+              "economic sanctions",
+              "foreign aid",
+              "alliances (NATO)",
+              "civic duty",
+              "public policy cycle"
+            ],
+            "checkUnderstanding": [
+              "How do diplomacy, treaties, foreign aid, economic sanctions, and military alliances each advance U.S. foreign policy?",
+              "What roles do the Department of State and Department of Defense play in national security?",
+              "What is the difference between civic duty and civic responsibility, and how does the public policy cycle work?"
+            ],
+            "discussion": [
+              "When citizens want to change an unfair law, is working through elections and courts more effective than peaceful protest, or are both necessary?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-16-1",
+              "sectionNumber": "16.1",
+              "title": "U.S. Foreign Policy Tools & National Security",
+              "pages": "228–235",
+              "keyFacts": [
+                "U.S. foreign policy pursues national security, economic prosperity, and democratic values abroad.",
+                "Presidents and the Department of State use diplomacy, treaties, foreign aid, and economic sanctions before turning to military force.",
+                "Alliances such as NATO and the Department of Defense deter aggression through collective security."
+              ],
+              "paragraphs": [
+                "Beyond domestic laws, the federal government must protect national security, support global trade, and respond to crises overseas through **foreign policy**. While the president serves as Commander in Chief and chief diplomat, Congress shapes foreign affairs through funding, trade authority, and war powers. Inside the executive branch, the **Department of State & Defense** divide daily responsibilities: State Department ambassadors represent American interests at embassies worldwide, while the Defense Department oversees the armed forces from the Pentagon.",
+                "Rather than relying solely on military force, leaders deploy a wide toolkit. Through **diplomacy**, envoys negotiate peace talks and trade pacts, sometimes resulting in formal **treaties** requiring a two-thirds Senate vote. The government also uses **foreign aid**—providing disaster relief, medical supplies, and economic development—to build goodwill and stability, or imposes **economic sanctions** such as asset freezes and trade bans to pressure rival regimes peacefully.",
+                "To deter major conflicts, the United States maintains mutual **alliances (NATO)**, pledging collective defense with European and North American partners. In competing viewpoints, internationalists argue that strong alliances, foreign aid, and active diplomacy prevent wider wars and protect global shipping lanes that support American jobs. Restraint advocates counter that sweeping overseas commitments drain taxpayer dollars, entangle the nation in distant conflicts, and distract from pressing domestic needs at home.",
+                "Ultimately, every foreign-policy crisis tests how the president and Congress balance diplomacy, economic pressure, and military deterrence. Informed citizens who follow global affairs help hold elected leaders accountable for decisions affecting both national security and peace, while recognizing how international trade, treaties, and alliances directly influence jobs, energy prices, and safety at home for everyday American families across every state and community."
+              ],
+              "vocab": [
+                {
+                  "term": "foreign policy",
+                  "definition": "A nation's overall strategy and actions for interacting with other countries and international organizations."
+                },
+                {
+                  "term": "diplomacy",
+                  "definition": "Peaceful negotiation and communication between nations conducted by ambassadors and diplomats to resolve disputes and build agreements."
+                },
+                {
+                  "term": "treaties",
+                  "definition": "Formal, legally binding agreements between nations negotiated by the president and ratified by a two-thirds Senate vote."
+                },
+                {
+                  "term": "economic sanctions",
+                  "definition": "Trade restrictions, tariffs, or asset freezes used to pressure foreign governments without military combat."
+                },
+                {
+                  "term": "foreign aid",
+                  "definition": "Financial, humanitarian, food, or military assistance sent by the United States to support allies and stabilize developing nations."
+                },
+                {
+                  "term": "alliances (NATO)",
+                  "definition": "Mutual defense partnerships—led by the North Atlantic Treaty Organization—in which members pledge to defend one another against attack."
+                },
+                {
+                  "term": "Department of State & Defense",
+                  "definition": "Executive departments leading U.S. diplomacy abroad (State) and managing the armed forces for national defense (Defense)."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u6-foreign-policy-toolkit"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "International Engagement vs. Global Restraint",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare arguments for active U.S. alliances and global leadership with restraint arguments for limiting overseas commitments."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-16-2",
+              "sectionNumber": "16.2",
+              "title": "Citizenship, Civic Duty & Public Participation",
+              "pages": "236–243",
+              "keyFacts": [
+                "Democratic self-government relies on both legally required civic duty and voluntary civic responsibility.",
+                "Immigrants become U.S. citizens through naturalization after meeting residency, civics, and oath requirements.",
+                "Citizens and officials turn public concerns into laws through the five-stage public policy cycle."
+              ],
+              "paragraphs": [
+                "A constitutional republic cannot run on parchment rules alone; it depends on active, informed citizens. Citizenship brings both **civic duty**—legal obligations such as paying taxes, obeying the law, and serving on a jury when called—and **civic responsibility**, which includes voluntary habits like voting, attending community meetings, volunteering, and following public debates. Immigrants who move permanently to the United States can also earn full citizenship through **naturalization**, demonstrating English proficiency, passing a U.S. civics test, and taking an oath to uphold the Constitution.",
+                "When citizens want to solve a community problem—from unsafe intersections to clean-water standards—their efforts enter the **public policy cycle**. First, residents, journalists, or activists identify a problem and push lawmakers to place it on the public agenda. Next, legislatures or city councils formulate and adopt a statute or budget, executive agencies implement the rule, and voters, courts, and oversight committees evaluate whether the policy actually worked.",
+                "In competing viewpoints, Americans often debate the best strategy for driving change. Institutional reformers argue that voting, filing petitions, testifying at public hearings, and bringing lawsuits produce durable, legitimate laws respected by the whole community. Supporters of direct protest and civil disobedience counter that when entrenched officials ignore marginalized voices, peaceful marches, boycotts, and nonviolent resistance are needed to awaken public conscience and force urgent action.",
+                "Taken together, local engagement, national voting, and constitutional advocacy keep American democracy responsive across generations. Every student who learns how institutions work gains the tools to participate meaningfully in shaping their community and nation—whether by serving on a jury, attending town halls, volunteering locally, casting informed ballots, or organizing peaceful coalitions for reform to improve neighborhood schools, local infrastructure, and public policies across their state and nation."
+              ],
+              "vocab": [
+                {
+                  "term": "civic duty",
+                  "definition": "Legal obligations required of citizens by law, including paying taxes, obeying laws, and serving on juries when summoned."
+                },
+                {
+                  "term": "civic responsibility",
+                  "definition": "Voluntary actions that strengthen democratic communities, such as voting, volunteering, and staying informed on public issues."
+                },
+                {
+                  "term": "naturalization",
+                  "definition": "Legal process by which a lawful permanent resident meets residency and civics requirements to become a U.S. citizen."
+                },
+                {
+                  "term": "public policy cycle",
+                  "definition": "Five-step process—problem identification, agenda setting, policy adoption, implementation, and evaluation—through which public issues are addressed."
+                }
+              ],
+              "figureIds": [
+                "civ-g12-u6-public-policy-cycle"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Institutional Reform vs. Protest and Civil Disobedience",
+                  "type": "Comparing Viewpoints",
+                  "hook": "Compare working through voting, petitions, and courts with using peaceful protest and civil disobedience to spark urgent reform."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
