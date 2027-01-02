@@ -66,7 +66,7 @@
               ],
               "paragraphs": [
                 "## Enlightenment Foundations of Liberty",
-                "American constitutionalism grew directly out of the **Enlightenment**, led by thinkers such as John Locke and Baron de Montesquieu, who challenged the divine right of kings with reason and natural law. Locke argued in his *Second Treatise of Government* (1689) that individuals enter society with **natural rights**—life, liberty, and property—that no monarch or parliament can legitimately erase. Meanwhile, Montesquieu warned in *The Spirit of the Laws* (1748) that concentrated authority invites tyranny, urging societies to divide legislative, executive, and judicial power into separate institutions.",
+                "American constitutionalism grew directly out of the **Enlightenment**, led by thinkers such as John Locke and Baron de Montesquieu, who challenged the divine right of kings with reason and natural law. Locke argued in his *Second Treatise of Government* (1689) that individuals enter society with **natural rights**—life, liberty, and property—that no monarch or parliament can legitimately erase. Meanwhile, Montesquieu warned in *The Spirit of the Laws* (1748) that concentrated authority invites tyranny, urging societies to divide legislative, executive, and judicial power into separate institutions. Enlightenment thinkers also applied reason to markets and trade—pointing ahead to Adam Smith's *The Wealth of Nations* (1776) and the free-enterprise principles explored in Semester 2: Economics.",
                 "## Social Contract and Limited Authority",
                 "Drawing directly on Locke, Thomas Jefferson and the Second Continental Congress used the *Declaration of Independence* (1776) to affirm the **social contract**, holding that governments derive \"their just powers from the consent of the governed.\" When a ruler repeatedly violates citizens' rights—as the Declaration charged King George III had done—the people retain the authority to alter or abolish that government. This commitment established **popular sovereignty**, placing ultimate political authority in the citizenry rather than a hereditary crown. To safeguard that consent against future abuses, the Founders insisted on **limited government**, binding officials to a written charter, and chose a **representative democracy** in which elected lawmakers deliberate for the public good.",
                 "## Participatory Versus Elite Models",
@@ -921,7 +921,8 @@
                 "Because the Framers feared executive monarchy, Article II subjects key presidential actions to congressional checks. High-level **appointments** require **Senate confirmation**, and Congress can remove a president for treason, bribery, or high crimes and misdemeanors through **impeachment**. Foreign policy reflects similar tension over **treaties vs. executive agreements**: formal treaties demand a two-thirds Senate vote, leading modern presidents to rely heavily on executive agreements with foreign leaders that need no Senate ratification. Likewise, after undeclared conflicts in Korea and Vietnam, Congress enacted the **War Powers Resolution (1973)** over Richard Nixon's veto, requiring presidents to notify lawmakers within 48 hours of deploying troops and end unauthorized deployments after 60 to 90 days.",
                 "> **Competing Viewpoints.** In *Federalist No. 70*, Alexander Hamilton argued that \"energy in the executive is a leading character in the definition of good government,\" explaining that a single president acts with speed, secrecy, and clear public accountability. Critics warning of an \"imperial presidency\" counter that broad emergency statutes, executive agreements, and overseas military strikes have allowed presidents to sideline Congress's Article I war and treaty powers, concentrating excessive authority in the White House without adequate legislative debate.",
                 "## Shared Authority in Practice",
-                "Every major diplomatic pact, cabinet nomination, and military deployment tests the boundary between presidential initiative and legislative oversight. Constitutional amendments also shape the office: the Twelfth Amendment (1804) separated presidential and vice-presidential Electoral College ballots, while the Twenty-Second Amendment (1951) limited presidents to two elected terms after Franklin D. Roosevelt's four elections. Meanwhile, *United States v. Nixon* (1974) affirmed a limited executive privilege while ruling unanimously that no president may withhold criminal trial evidence. Together, those rules keep executive power anchored inside constitutional checks and balances across war, diplomacy, cabinet confirmations, judicial appointments, veto overrides, and domestic governance, ensuring no single leader governs unchecked without legislative, judicial, or electoral accountability across changing administrations and national crises."
+                "Every major diplomatic pact, cabinet nomination, and military deployment tests the boundary between presidential initiative and legislative oversight. Constitutional amendments also shape the office: the Twelfth Amendment (1804) separated presidential and vice-presidential Electoral College ballots, while the Twenty-Second Amendment (1951) limited presidents to two elected terms after Franklin D. Roosevelt's four elections. Meanwhile, *United States v. Nixon* (1974) affirmed a limited executive privilege while ruling unanimously that no president may withhold criminal trial evidence. Together, those rules keep executive power anchored inside constitutional checks and balances across war, diplomacy, cabinet confirmations, judicial appointments, veto overrides, and domestic governance, ensuring no single leader governs unchecked without legislative, judicial, or electoral accountability across changing administrations and national crises.",
+                "A landmark example of **Commander in Chief** power—and its constitutional limits—was Abraham Lincoln's ***Emancipation Proclamation*** (1863). Issued as a military necessity during the Civil War, it declared enslaved people in rebelling Confederate states free, yet left slavery untouched in loyal border states because Lincoln lacked peacetime authority to rewrite state property laws; permanently abolishing slavery nationwide required the Thirteenth Amendment (1865)."
               ],
               "vocab": [
                 {
@@ -967,6 +968,10 @@
                 {
                   "term": "Cabinet",
                   "definition": "Advisory council consisting of the heads of the fifteen executive departments."
+                },
+                {
+                  "term": "*Emancipation Proclamation*",
+                  "definition": "1863 wartime executive order by President Lincoln freeing enslaved people in rebelling Confederate states under Commander in Chief powers."
                 }
               ],
               "figureIds": [
@@ -1112,7 +1117,7 @@
                 "Out of roughly 7,000 petitions filed each year, the Supreme Court hears only about 60 to 80 cases. Under the **rule of four**, if at least four justices vote to hear a dispute—typically to resolve conflicting circuit rulings—the Court issues a **writ of certiorari** calling up the record. After oral arguments, the justices publish **majority / concurring / dissenting opinions**: the majority opinion establishes binding national law, concurring opinions offer alternative legal reasoning, and dissents lay intellectual groundwork for future challenges.",
                 "> **Competing Viewpoints.** In *Federalist No. 78*, Alexander Hamilton defended life tenure for the \"least dangerous\" branch, arguing that independent judges are vital to protect minority rights and enforce the Constitution against impulsive majorities. Critics counter that giving nine unelected, life-tenured justices the final say over national laws creates a \"counter-majoritarian difficulty\" in a self-governing democracy, prompting ongoing proposals for judicial term limits.",
                 "## Independent Arbiter of Constitutional Law",
-                "Through selective appellate review and *Marbury*'s power of judicial review, the federal judiciary exercises outsized influence over American life, from civil rights and federalism to agency regulation. Yet the elected branches still retain vital constitutional checks: presidents nominate justices, the Senate confirms or rejects them, Congress sets court budgets and appellate jurisdiction under Article III, and Article V amendments can overturn constitutional rulings (as the 16th Amendment did for federal income taxes). Ultimately, the Court's institutional legitimacy depends on principled, reasoned legal opinions rather than partisan power, electoral campaigns, or enforcement troops, reinforcing its unique constitutional role as a coequal branch of American government."
+                "Through selective appellate review and *Marbury*'s power of judicial review, the federal judiciary exercises outsized influence over American life, from civil rights and federalism to agency regulation. Yet the elected branches still retain vital constitutional checks: presidents nominate justices, the Senate confirms or rejects them, Congress sets court budgets and appellate jurisdiction under Article III, and Article V amendments can overturn constitutional rulings (as the 16th Amendment did for federal income taxes). Ultimately, the Court's institutional legitimacy depends on principled, reasoned legal opinions rather than partisan power, electoral campaigns, or enforcement troops, reinforcing its unique constitutional role as a coequal branch of American government. Across both federal and state dockets, courts also divide into **criminal law**—where government prosecutors charge defendants with offenses against public order and must prove guilt *beyond a reasonable doubt*—and **civil law**, which resolves noncriminal disputes between private parties over contracts, property, or injuries under the lower *preponderance of the evidence* standard."
               ],
               "vocab": [
                 {
@@ -1146,6 +1151,14 @@
                 {
                   "term": "majority / concurring / dissenting opinions",
                   "definition": "Majority sets binding precedent; concurring agrees with the outcome for different reasons; dissenting explains why justices disagreed."
+                },
+                {
+                  "term": "criminal law",
+                  "definition": "Body of law in which the government prosecutes crimes against society, requiring proof beyond a reasonable doubt."
+                },
+                {
+                  "term": "civil law",
+                  "definition": "Body of law resolving private disputes over contracts, property, or injuries under a preponderance of the evidence standard."
                 }
               ],
               "figureIds": [
@@ -1757,7 +1770,7 @@
               ],
               "paragraphs": [
                 "## Equal Protection and the End of \"Separate but Equal\"",
-                "Whereas civil liberties restrain government intrusion, **civil rights** compel the government to treat all groups equally under the Fourteenth Amendment's **Equal Protection Clause**. For nearly sixty years after *Plessy v. Ferguson* (1896), Southern states enforced racial segregation under the **separate but equal** doctrine, claiming segregated trains, schools, and public facilities satisfied constitutional equality. In reality, Black schools and public institutions were systematically underfunded, while Black citizens faced disenfranchisement through poll taxes, literacy tests, white primaries, and violent intimidation across state and local governments.",
+                "Whereas civil liberties restrain government intrusion, **civil rights** compel the government to treat all groups equally under the Fourteenth Amendment's **Equal Protection Clause**. Building on the *Emancipation Proclamation* (1863) as the historical bridge from wartime emancipation to permanent constitutional reform, the **Thirteenth, Fourteenth, and Fifteenth Amendments** abolished slavery, established birthright citizenship and equal protection, and barred racial voting discrimination. Yet for nearly sixty years after *Plessy v. Ferguson* (1896), Southern states enforced racial segregation under the **separate but equal** doctrine, claiming segregated trains, schools, and public facilities satisfied constitutional equality. In reality, Black schools and public institutions were systematically underfunded, while Black citizens faced disenfranchisement through poll taxes, literacy tests, white primaries, and violent intimidation across state and local governments.",
                 "## Brown v. Board and Grassroots Mobilization",
                 "In *Brown v. Board of Education* (1954), NAACP Legal Defense Fund attorneys led by Thurgood Marshall persuaded a unanimous Supreme Court that segregated public schools are \"inherently unequal\" and violate the Equal Protection Clause. Yet massive resistance across several Southern states—including closing public schools and defying federal court orders—slowed integration for over a decade. Grassroots activism, including the Montgomery Bus Boycott, student sit-ins, Freedom Rides, the 1963 March on Washington, and the 1965 Selma-to-Montgomery marches, proved essential to turning judicial principle into enforceable national law.",
                 "> **Competing Viewpoints.** In his *Letter from Birmingham Jail* (1963), Dr. Martin Luther King Jr. argued that nonviolent direct action was urgent because \"justice too long delayed is justice denied,\" insisting citizens have a moral duty to disobey unjust segregation laws peacefully and accept legal consequences. Conversely, eight white Alabama clergymen urged \"gradualism,\" arguing that street protests provoked disorder and that change should come slowly through local negotiations and courtrooms.",
@@ -2002,7 +2015,7 @@
                 "> **Competing Viewpoints.** Reformers who favor automatic registration, Election Day holidays, or compulsory voting like Australia argue that near-universal turnout strengthens democratic legitimacy and forces lawmakers to serve young and working-class voters rather than only high-turnout demographics. Opponents counter that choosing not to vote is a protected form of political expression and warn that mandatory voting forces disengaged citizens to cast arbitrary ballots without genuine civic interest or preparation.",
                 "## Policy Consequences of Unequal Turnout",
                 "Because campaign strategists and lawmakers closely track voter rolls, uneven turnout carries real policy consequences. Programs favored by reliable older voters—such as Social Security and Medicare—enjoy fierce bipartisan protection, whereas priorities important to younger or lower-income nonvoters, including student-loan policy, childcare, or affordable housing, frequently struggle for legislative urgency until new mobilization drives shift who shows up on Election Day and persuade candidates to broaden their coalitions across generations and income brackets.",
-                "At the same time, turnout varies sharply across regions and election types because local ballot measures, state constitutional amendments, and competitive congressional races can either energize infrequent voters or leave safe-district residents feeling ignored. Expanding civic education, simplifying registration transfers when citizens move, offering extended early-voting hours, and clarifying how local offices affect schools, policing, and taxes are among the most widely debated strategies for raising political efficacy without sacrificing voluntary choice. In states that have adopted automatic DMV registration or mail-in ballots, turnout among working adults has often risen modestly, though demographic gaps between older homeowners and younger renters remain a defining feature of American elections."
+                "At the same time, turnout varies sharply across regions and election types because local ballot measures, state constitutional amendments, and competitive congressional races can either energize infrequent voters or leave safe-district residents feeling ignored. Expanding civic education, simplifying registration transfers when citizens move, offering extended early-voting hours, and clarifying how local offices affect schools, policing, and taxes are among the most widely debated strategies for raising political efficacy without sacrificing voluntary choice. In states that have adopted automatic DMV registration or mail-in ballots, turnout among working adults has often risen modestly, though demographic gaps between older homeowners and younger renters remain a defining feature of American elections. Long before citizens reach the polls, **political socialization** through family, schools, peers, and media shapes their political identity. Voters commonly sort into **liberal** views (supporting active government programs and economic regulation), **conservative** views (favoring lower taxes, free enterprise, and traditional institutions), or a **libertarian** perspective that seeks minimal government in both economic markets and personal life. To measure how the broader electorate views these competing ideas between elections, campaigns and journalists rely on **public opinion polls** built on **random sampling**, ensuring every eligible resident has an equal chance of selection so a thousand respondents can accurately represent millions of voters."
               ],
               "vocab": [
                 {
@@ -2028,6 +2041,30 @@
                 {
                   "term": "swing states",
                   "definition": "Competitive battleground states where narrow polling margins give either major party a realistic chance to win electoral votes."
+                },
+                {
+                  "term": "political socialization",
+                  "definition": "Lifelong process by which family, schools, peers, and media shape a citizen's core political values and party attachments."
+                },
+                {
+                  "term": "liberal",
+                  "definition": "Ideology generally supporting government regulation, social safety nets, and civil-rights protections to promote equality and public welfare."
+                },
+                {
+                  "term": "conservative",
+                  "definition": "Ideology generally favoring free markets, limited federal regulation, traditional social institutions, and strong national defense."
+                },
+                {
+                  "term": "libertarian",
+                  "definition": "Ideology emphasizing maximum individual liberty and minimal government intervention in both economic markets and personal lifestyle choices."
+                },
+                {
+                  "term": "public opinion polls",
+                  "definition": "Scientific surveys measuring citizens' attitudes on candidates, policies, and government performance."
+                },
+                {
+                  "term": "random sampling",
+                  "definition": "Polling method ensuring every person in a target population has an equal chance of being selected so results reflect the broader public."
                 }
               ],
               "figureIds": [],
@@ -2654,7 +2691,7 @@
                 "## Constitutional Balance Abroad",
                 "Across every international crisis, Congress and the White House continually negotiate the boundary between rapid executive action and legislative oversight of war powers, defense budgets, and sanctions—demonstrating that foreign policy remains anchored inside constitutional checks and balances. Moreover, global challenges such as cybersecurity, supply-chain resilience, climate agreements, and humanitarian crises increasingly blur the line between domestic and foreign policy, requiring coordination across the State Department, Defense Department, Treasury, and intelligence community.",
                 "## Trade-Offs in Global Leadership",
-                "Whether the United States responds to a crisis with soft-power diplomacy and humanitarian aid or hard-power sanctions and NATO military deterrence carries lasting economic and human costs. Informed citizens who evaluate competing foreign-policy arguments help shape congressional oversight and presidential accountability in a complex world. Ultimately, balancing global engagement with domestic priorities requires lawmakers and voters to weigh alliances, trade stability, and military restraint against long-term national interests, ensuring that overseas commitments reflect democratic consent rather than executive momentum alone. When Congress exercises its constitutional powers of the purse, Senate treaty review, and War Powers oversight, foreign policy remains accountable to the American public across changing administrations. Ultimately, global security and economic stability depend on leaders combining credible deterrence with patient diplomatic engagement."
+                "Whether the United States responds to a crisis with soft-power diplomacy and humanitarian aid or hard-power sanctions and NATO military deterrence carries lasting economic and human costs. Informed citizens who evaluate competing foreign-policy arguments help shape congressional oversight and presidential accountability in a complex world. Ultimately, balancing global engagement with domestic priorities requires lawmakers and voters to weigh alliances, trade stability, and military restraint against long-term national interests, ensuring that overseas commitments reflect democratic consent rather than executive momentum alone. When Congress exercises its constitutional powers of the purse, Senate treaty review, and War Powers oversight, foreign policy remains accountable to the American public across changing administrations. Ultimately, global security and economic stability depend on leaders combining credible deterrence with patient diplomatic engagement. Understanding global affairs also illuminates how the U.S. **presidential system**—with independent executive and legislative elections—differs from a **parliamentary system**, in which a prime minister leads from inside the legislative majority, and from an **authoritarian regime**, where concentrated, unchecked power suppresses opposition and independent courts."
               ],
               "vocab": [
                 {
@@ -2696,6 +2733,14 @@
                 {
                   "term": "executive agreements",
                   "definition": "Binding international pacts made by the president with foreign leaders without requiring two-thirds Senate ratification."
+                },
+                {
+                  "term": "parliamentary system",
+                  "definition": "Democratic system in which the prime minister and cabinet are drawn from and accountable to the elected legislative majority."
+                },
+                {
+                  "term": "authoritarian regime",
+                  "definition": "System of concentrated, unchecked political power lacking free multiparty elections, independent courts, and protected dissent."
                 }
               ],
               "figureIds": [

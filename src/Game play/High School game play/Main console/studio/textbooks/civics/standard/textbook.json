@@ -720,7 +720,7 @@
                 "To prevent the presidency from turning into an elected monarchy, the Constitution ties key executive actions to legislative approval. The president makes high-level **appointments** to the cabinet, federal agencies, and the Supreme Court, yet nominees take office only after **Senate confirmation**, and treaties require a two-thirds Senate vote. In extreme cases of treason, bribery, or other high crimes and misdemeanors, Congress may pursue **impeachment**, with the House bringing charges and the Senate holding a removal trial.",
                 "> **Competing Viewpoints.** In *Federalist No. 70*, Alexander Hamilton argued that \"energy in the executive is a leading character in the definition of good government,\" insisting a single president provides speed, secrecy, and clear accountability. Critics of an \"imperial presidency\" warn that modern military deployments, broad pardons, and vast executive staffs have tilted power dangerously away from Congress.",
                 "## Balancing Energy and Accountability",
-                "From wartime decisions to Supreme Court nominations and federal pardons, Article II remains a constant tug-of-war between presidential initiative and legislative oversight. Even when presidents act quickly in foreign crises, Congress retains the power of the purse and the Senate confirmation process to restrain executive overreach. That ongoing friction defines the constitutional limits of executive power."
+                "From wartime decisions to Supreme Court nominations and federal pardons, Article II remains a constant tug-of-war between presidential initiative and legislative oversight. Even when presidents act quickly in foreign crises, Congress retains the power of the purse and the Senate confirmation process to restrain executive overreach. That ongoing friction defines the constitutional limits of executive power. A landmark test of **Commander in Chief** authority occurred during the Civil War when President Abraham Lincoln issued the *Emancipation Proclamation* (1863) as a wartime military measure freeing enslaved people in rebelling Confederate states. Because that executive order applied only to rebel territory under war powers, permanently abolishing slavery nationwide still required Congress and the states to ratify the Thirteenth Amendment (1865)."
               ],
               "vocab": [
                 {
@@ -868,7 +868,7 @@
                 "Although Article III did not spell out how courts should handle unconstitutional statutes, ***Marbury v. Madison*** (1803) settled the question. When William Marbury sued for a judicial commission withheld by President Thomas Jefferson's administration, Chief Justice John Marshall ruled that part of the Judiciary Act of 1789 violated Article III—establishing **judicial review**, the power of federal courts to invalidate laws and executive acts that conflict with the Constitution.",
                 "> **Competing Viewpoints.** In *Federalist No. 78*, Alexander Hamilton defended life tenure for federal judges, arguing that insulated courts—the \"least dangerous\" branch lacking both the sword and the purse—must protect the Constitution from temporary legislative majorities. Critics counter that allowing unelected, life-tenured justices to strike down laws passed by elected representatives raises serious democratic accountability concerns.",
                 "## Guardian of Constitutional Supremacy",
-                "By pairing tiered appellate review with *Marbury*'s power of judicial review, the federal judiciary became a co-equal check on Congress and the presidency. Because the Supreme Court hears only a small fraction of appeals each year, circuit courts of appeals decide the vast majority of federal cases. Together, these courts continuously shape civil rights, federalism, and the constitutional limits of government power across the United States."
+                "By pairing tiered appellate review with *Marbury*'s power of judicial review, the federal judiciary became a co-equal check on Congress and the presidency. Because the Supreme Court hears only a small fraction of appeals each year, circuit courts of appeals decide the vast majority of federal cases. Together, these courts continuously shape civil rights, federalism, and the constitutional limits of government power across the United States. Federal and state courts also handle two distinct types of cases: **criminal law**, in which government prosecutors charge individuals with offenses against society and must prove guilt *beyond a reasonable doubt*, and **civil law**, which settles private disputes over contracts, property, or personal injuries under a lower *preponderance of the evidence* standard."
               ],
               "vocab": [
                 {
@@ -886,6 +886,14 @@
                 {
                   "term": "*Marbury v. Madison* (1803)",
                   "definition": "Landmark Supreme Court ruling establishing judicial review by striking down part of the Judiciary Act of 1789."
+                },
+                {
+                  "term": "criminal law",
+                  "definition": "Body of law in which the government prosecutes offenses against public order and safety, requiring proof beyond a reasonable doubt."
+                },
+                {
+                  "term": "civil law",
+                  "definition": "Body of law resolving noncriminal disputes between private individuals or organizations—such as contracts or injuries—using a preponderance of the evidence standard."
                 }
               ],
               "figureIds": [
@@ -1347,7 +1355,7 @@
                 "Grassroots civil-rights protests pressured Congress to pass the Civil Rights Act of 1964 and Voting Rights Act of 1965."
               ],
               "paragraphs": [
-                "While civil liberties protect individuals from government interference, **civil rights** guarantee equal treatment by the government and equal access to public life. After the Civil War, the Fourteenth Amendment's **Equal Protection Clause** promised that no state could deny any person equal protection of the laws. Yet for decades, Southern Jim Crow laws enforced racial segregation and blocked Black citizens from voting, prompting generations of legal challenges and community organizing.",
+                "While civil liberties protect individuals from government interference, **civil rights** guarantee equal treatment by the government and equal access to public life. After the Civil War—building on Abraham Lincoln's *Emancipation Proclamation* (1863) as the wartime bridge to permanent freedom—the **Thirteenth, Fourteenth, and Fifteenth Amendments** abolished slavery, guaranteed citizenship, and protected voting rights, with the Fourteenth Amendment's **Equal Protection Clause** promising equal protection of the laws. Yet for decades, Southern Jim Crow laws enforced racial segregation and blocked Black citizens from voting, prompting generations of legal challenges and community organizing.",
                 "A major breakthrough arrived in *Brown v. Board of Education* (1954), when the Supreme Court unanimously struck down racial segregation in public schools, ruling that separate educational facilities are inherently unequal. Even after *Brown*, however, many state officials resisted integration, showing that court rulings alone could not end entrenched discrimination without sustained public pressure and federal enforcement.",
                 "Mass grassroots movements—including bus boycotts, lunch-counter sit-ins, and marches led by figures like Dr. Martin Luther King Jr.—transformed national politics. In competing viewpoints, King argued in his *Letter from Birmingham Jail* that oppressed citizens could not wait indefinitely for justice and had a moral duty to challenge unjust laws peacefully, whereas some white clergy urged \"gradualism\" and patience through slower local negotiations. Public outrage over violent crackdowns on peaceful demonstrators helped persuade Congress to pass the **Civil Rights Act of 1964**, banning segregation in public accommodations and job discrimination, followed by the **Voting Rights Act of 1965**, which outlawed literacy tests and protected ballot access.",
                 "Together, judicial rulings, citizen activism, and landmark federal laws reshaped American democracy. Their success dismantled legal segregation, protected voting access across the South, ended workplace discrimination, and inspired women, people with disabilities, and other marginalized groups to demand equal protection under law in schools, workplaces, courtrooms, and public spaces nationwide."
@@ -1532,7 +1540,7 @@
                 "Having the legal right to vote does not guarantee that every citizen will cast a ballot. Across the United States, **voter turnout**—the share of eligible adults who actually vote—typically trails that of many European democracies. Turnout rises sharply during **presidential vs. midterm elections**: roughly 60 percent or more of eligible voters participate when the presidency is on the ballot, whereas off-year midterm races for Congress, governors, and state legislatures often draw far fewer voters despite deciding major local policies.",
                 "Several **demographics** strongly predict who shows up on Election Day. Older Americans, college graduates, and higher-income households consistently vote at higher rates than young adults, renters, and lower-income workers. One major factor behind these gaps is **political efficacy**—whether citizens believe government listens to ordinary people and that their individual ballot actually matters in a crowded election.",
                 "In competing viewpoints, some reformers propose automatic voter registration, making Election Day a national holiday, or even adopting compulsory voting like Australia to boost democratic legitimacy and ensure elected officials represent the entire public. Critics respond that forcing citizens to vote violates individual liberty—including the right to abstain as a form of political expression—and worry that unwilling voters may cast uninformed ballots.",
-                "Because elected officials pay close attention to reliable voters, differences in turnout directly shape public policy. Programs favored by reliable senior voters—such as Social Security and Medicare—enjoy strong bipartisan protection, whereas issues affecting younger or lower-income nonvoters, such as student debt, childcare, or affordable housing, often receive less attention in Congress and state capitals until grassroots campaigns mobilize new participants on Election Day. Increasing voter registration and civic education helps ensure that elected lawmakers hear from every generation and economic group across the community."
+                "Because elected officials pay close attention to reliable voters, differences in turnout directly shape public policy. Programs favored by reliable senior voters—such as Social Security and Medicare—enjoy strong bipartisan protection, whereas issues affecting younger or lower-income nonvoters, such as student debt, childcare, or affordable housing, often receive less attention in Congress and state capitals until grassroots campaigns mobilize new participants on Election Day. Increasing voter registration and civic education helps ensure that elected lawmakers hear from every generation and economic group across the community. Before citizens ever cast a ballot, **political socialization**—the lifelong influence of family, schools, peers, and media—shapes their core beliefs about government. In American politics, many voters align along a spectrum between **liberal** views, which generally favor active federal programs to expand healthcare, regulate business, and promote social equality, and **conservative** views, which generally favor lower taxes, free markets, individual responsibility, and traditional institutions."
               ],
               "vocab": [
                 {
@@ -1550,6 +1558,18 @@
                 {
                   "term": "political efficacy",
                   "definition": "A citizen's belief that their vote and political participation can meaningfully influence government decisions."
+                },
+                {
+                  "term": "political socialization",
+                  "definition": "Lifelong process by which family, schools, peers, and media shape a citizen's core political values and beliefs."
+                },
+                {
+                  "term": "liberal",
+                  "definition": "Political ideology generally favoring active government action to address economic inequality, protect civil rights, and fund social programs."
+                },
+                {
+                  "term": "conservative",
+                  "definition": "Political ideology generally favoring limited government intervention in the economy, traditional institutions, and strong national defense."
                 }
               ],
               "figureIds": [],
@@ -2006,7 +2026,7 @@
                 "Beyond domestic laws, the federal government must protect national security, support global trade, and respond to crises overseas through **foreign policy**. While the president serves as Commander in Chief and chief diplomat, Congress shapes foreign affairs through funding, trade authority, and war powers. Inside the executive branch, the **Department of State & Defense** divide daily responsibilities: State Department ambassadors represent American interests at embassies worldwide, while the Defense Department oversees the armed forces from the Pentagon.",
                 "Rather than relying solely on military force, leaders deploy a wide toolkit. Through **diplomacy**, envoys negotiate peace talks and trade pacts, sometimes resulting in formal **treaties** requiring a two-thirds Senate vote. The government also uses **foreign aid**—providing disaster relief, medical supplies, and economic development—to build goodwill and stability, or imposes **economic sanctions** such as asset freezes and trade bans to pressure rival regimes peacefully.",
                 "To deter major conflicts, the United States maintains mutual **alliances (NATO)**, pledging collective defense with European and North American partners. In competing viewpoints, internationalists argue that strong alliances, foreign aid, and active diplomacy prevent wider wars and protect global shipping lanes that support American jobs. Restraint advocates counter that sweeping overseas commitments drain taxpayer dollars, entangle the nation in distant conflicts, and distract from pressing domestic needs at home.",
-                "Ultimately, every foreign-policy crisis tests how the president and Congress balance diplomacy, economic pressure, and military deterrence. Informed citizens who follow global affairs help hold elected leaders accountable for decisions affecting both national security and peace, while recognizing how international trade, treaties, and alliances directly influence jobs, energy prices, and safety at home for everyday American families across every state and community."
+                "Ultimately, every foreign-policy crisis tests how the president and Congress balance diplomacy, economic pressure, and military deterrence. Informed citizens who follow global affairs help hold elected leaders accountable for decisions affecting both national security and peace, while recognizing how international trade, treaties, and alliances directly influence jobs, energy prices, and safety at home for everyday American families across every state and community. Comparing political systems abroad also highlights how the U.S. **presidential system**—featuring separate elections for Congress and the president with strict checks and balances—differs from a **parliamentary system**, where the prime minister is chosen from the legislative majority, and from an **authoritarian regime**, where unchecked power is concentrated in a single ruler or party without free elections."
               ],
               "vocab": [
                 {
@@ -2036,6 +2056,14 @@
                 {
                   "term": "Department of State & Defense",
                   "definition": "Executive departments leading U.S. diplomacy abroad (State) and managing the armed forces for national defense (Defense)."
+                },
+                {
+                  "term": "parliamentary system",
+                  "definition": "Democratic system in which voters elect a legislature, and the majority party or coalition selects a prime minister from within parliament."
+                },
+                {
+                  "term": "authoritarian regime",
+                  "definition": "Political system in which power is concentrated in a single leader or ruling party without free elections or constitutional checks."
                 }
               ],
               "figureIds": [
