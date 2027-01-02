@@ -1901,6 +1901,1201 @@ function renderUnit4Timeline() {
 }
 
 // ---------------------------------------------------------------------------
+// 24. Unit 5 — 5 Military Reconstruction Districts Map (1867)
+// ---------------------------------------------------------------------------
+function renderReconDistrictsMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · CONSTITUTIONAL & READMISSION' : tier === 'standard' ? 'STANDARD · 5 MILITARY DISTRICTS' : 'HONORS · RECONSTRUCTION ACTS (1867)';
+
+  // Schematic former Confederacy states grouped by Military District (1867)
+  const states = [
+    { name: 'VA', d: 'D1', x: 320, y: 50, w: 66, h: 32, yr: '1870', color: CRT.cyan },
+    { name: 'NC', d: 'D2', x: 326, y: 84, w: 72, h: 28, yr: '1868', color: CRT.green },
+    { name: 'SC', d: 'D2', x: 334, y: 114, w: 54, h: 28, yr: '1868', color: CRT.green },
+    { name: 'GA', d: 'D3', x: 286, y: 114, w: 46, h: 48, yr: '1870', color: CRT.amber },
+    { name: 'FL', d: 'D3', x: 300, y: 164, w: 56, h: 34, yr: '1868', color: CRT.amber },
+    { name: 'AL', d: 'D3', x: 242, y: 114, w: 42, h: 48, yr: '1868', color: CRT.amber },
+    { name: 'MS', d: 'D4', x: 198, y: 114, w: 42, h: 48, yr: '1870', color: CRT.cyan },
+    { name: 'AR', d: 'D4', x: 152, y: 88, w: 44, h: 38, yr: '1868', color: CRT.cyan },
+    { name: 'LA', d: 'D5', x: 152, y: 128, w: 44, h: 40, yr: '1868', color: CRT.red },
+    { name: 'TX', d: 'D5', x: 46, y: 96, w: 102, h: 78, yr: '1870', color: CRT.red },
+    { name: 'TN', d: 'EX', x: 214, y: 74, w: 104, h: 26, yr: '1866', color: CRT.muted }
+  ];
+
+  const stateRects = states.map((s) => {
+    const isExempt = s.d === 'EX';
+    return [
+      `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="3" fill="${s.color}" fill-opacity="${isExempt ? '0.07' : '0.14'}" stroke="${s.color}" stroke-width="${isExempt ? '1' : '1.4'}"${isExempt ? ' stroke-dasharray="3 2"' : ''}/>`,
+      label(s.x + s.w / 2, s.y + s.h / 2 - 2, `${s.name}${isExempt ? '' : ' · ' + s.d}`, { fill: s.color, size: 5.5, anchor: 'middle' }),
+      label(s.x + s.w / 2, s.y + s.h / 2 + 8, isExempt ? 'READMIT 1866' : `READMIT ${s.yr}`, { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const legend = [
+    { code: 'DIST 1', desc: 'VA (Gen. Schofield) · 1870', color: CRT.cyan, y: 54 },
+    { code: 'DIST 2', desc: 'NC, SC (Gen. Sickles) · 1868', color: CRT.green, y: 72 },
+    { code: 'DIST 3', desc: 'GA, AL, FL (Gen. Pope) · 68/70', color: CRT.amber, y: 90 },
+    { code: 'DIST 4', desc: 'MS, AR (Gen. Ord) · 1868/70', color: CRT.cyan, y: 108 },
+    { code: 'DIST 5', desc: 'TX, LA (Gen. Sheridan) · 68/70', color: CRT.red, y: 126 },
+    { code: 'EXEMPT', desc: 'TN (Ratified 14th in 1866)', color: CRT.muted, y: 144 }
+  ].map((item) => [
+    `<rect x="16" y="${item.y - 7}" width="7" height="7" rx="1" fill="${item.color}" fill-opacity="0.35" stroke="${item.color}" stroke-width="1"/>`,
+    label(27, item.y - 1, item.code, { fill: item.color, size: 4.5 }),
+    label(60, item.y - 1, item.desc, { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'MILITARY RECONSTRUCTION DISTRICTS (RECONSTRUCTION ACTS, 1867)', { fill: CRT.green, size: 8.2 }),
+    label(14, 30, `${tierLabel} · READMISSION REQUIRED NEW CONSTITUTIONS, BLACK MALE SUFFRAGE & 14TH AMEND.`, { fill: CRT.muted, size: 5.0, weight: 'normal' }),
+    `<rect x="12" y="40" width="146" height="114" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    legend,
+    stateRects,
+    `<rect x="12" y="204" width="436" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(22, 218, 'CONGRESS DIVIDED 10 UNRECONSTRUCTED STATES INTO 5 MILITARY DISTRICTS; TENNESSEE WAS EXEMPT AFTER RATIFYING THE 14TH.', { fill: CRT.muted, size: 4.4, weight: 'normal' })
+  ].join('');
+
+  return frame('Map of the 5 Military Reconstruction Districts established by the Reconstruction Acts of 1867 showing state assignments, Tennessee exemption (1866), and state readmission dates (1868-1870)', body, '0 0 460 236');
+}
+
+// ---------------------------------------------------------------------------
+// 25. Unit 5 — Sharecropping Cycle of Debt Diagram
+// ---------------------------------------------------------------------------
+function renderSharecroppingDiagram(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · CROP-LIEN & PEONAGE' : tier === 'standard' ? 'STANDARD · CYCLE OF DEBT' : 'HONORS · SHARECROPPING SYSTEM';
+
+  const nodes = [
+    { x: 18, y: 46, w: 128, h: 48, step: '1. LAND & CABIN', sub: 'Landowner leases plot', sub2: 'for 1/3 to 1/2 of crop', color: CRT.cyan },
+    { x: 166, y: 46, w: 128, h: 48, step: '2. CROP-LIEN CREDIT', sub: 'Merchant/planter fronts', sub2: 'tools, seed & food at high %', color: CRT.amber },
+    { x: 314, y: 46, w: 128, h: 48, step: '3. HARVEST & SALE', sub: 'Cotton prices fall;', sub2: 'books kept by owner', color: CRT.green },
+    { x: 240, y: 126, w: 146, h: 48, step: '4. DEFICIT & DEBT', sub: 'Crop proceeds fail to', sub2: 'cover store & rent debt', color: CRT.red },
+    { x: 74, y: 126, w: 146, h: 48, step: '5. BOUND TO LAND', sub: 'Law bars leaving while', sub2: 'owing balance — repeat', color: CRT.red }
+  ];
+
+  const boxes = nodes.map((n) => [
+    `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4" fill="${CRT.panel}" stroke="${n.color}" stroke-width="1.3"/>`,
+    label(n.x + n.w / 2, n.y + 15, n.step, { fill: n.color, size: 5.5, anchor: 'middle' }),
+    label(n.x + n.w / 2, n.y + 28, n.sub, { fill: CRT.green, size: 4.5, anchor: 'middle', weight: 'normal' }),
+    label(n.x + n.w / 2, n.y + 39, n.sub2, { fill: CRT.muted, size: 4.2, anchor: 'middle', weight: 'normal' })
+  ].join('')).join('');
+
+  const arrows = [
+    arrow(148, 70, 164, 70, CRT.cyan, 1.8),
+    arrow(296, 70, 312, 70, CRT.amber, 1.8),
+    arrow(378, 96, 336, 124, CRT.red, 1.8),
+    arrow(238, 150, 222, 150, CRT.red, 1.8),
+    arrow(96, 124, 72, 96, CRT.red, 1.8, true)
+  ].join('');
+
+  const body = [
+    label(14, 18, 'THE CYCLE OF DEBT IN POSTBELLUM SHARECROPPING', { fill: CRT.green, size: 8.5 }),
+    label(14, 30, `${tierLabel} · ECONOMIC DEPENDENCY REPLACED PLANTATION SLAVERY WITHOUT LAND REFORM`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    boxes,
+    arrows,
+    `<rect x="14" y="188" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 202, 'WITHOUT "40 ACRES AND A MULE," FREEDPEOPLE & POOR WHITES WERE TRAPPED IN PERPETUAL CROP-LIEN DEBT.', { fill: CRT.muted, size: 4.5, weight: 'normal' })
+  ].join('');
+
+  return frame('Flow diagram illustrating the cycle of debt in post-Civil War sharecropping from land lease and crop-lien credit to falling cotton prices, deficit settlement, and legal debt bondage', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 26. Unit 5 — Thomas Nast, "The Union as It Was" (1874) Cartoon Analysis
+// ---------------------------------------------------------------------------
+function renderNastUnionCartoon(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · HARPER’S WEEKLY ICONOGRAPHY' : tier === 'standard' ? 'STANDARD · CARTOON ANALYSIS' : 'HONORS · RECONSTRUCTION BACKLASH';
+
+  const callouts = [
+    { x: 256, y: 48, title: '1. PARAMILITARY ALLIANCE', line1: 'KKK figure & White League', line2: 'shake hands over a shield', color: CRT.red },
+    { x: 256, y: 96, title: '2. "WORSE THAN SLAVERY"', line1: 'Black family beneath skull;', line2: 'schoolhouse burned behind', color: CRT.amber },
+    { x: 256, y: 144, title: '3. IRONIC TITLE', line1: '"The Union as It Was" mocks', line2: 'Redeemers’ return to terror', color: CRT.cyan }
+  ].map((c) => [
+    `<rect x="${c.x}" y="${c.y}" width="210" height="40" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.1"/>`,
+    label(c.x + 8, c.y + 13, c.title, { fill: c.color, size: 5.2 }),
+    label(c.x + 8, c.y + 24, c.line1, { fill: CRT.green, size: 4.5, weight: 'normal' }),
+    label(c.x + 8, c.y + 34, c.line2, { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'POLITICAL CARTOON ANALYSIS: THOMAS NAST, "THE UNION AS IT WAS" (1874)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · HARPER’S WEEKLY (OCT. 24, 1874)`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    // Left CRT frame representing the 1874 print composition
+    `<rect x="14" y="42" width="228" height="162" rx="4" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1.3"/>`,
+    label(128, 57, '"THE UNION AS IT WAS"', { fill: CRT.amber, size: 6.2, anchor: 'middle' }),
+    // Shield in center
+    `<path d="M98 70 L158 70 L158 122 L128 144 L98 122 Z" fill="${CRT.bg}" stroke="${CRT.red}" stroke-width="1.4"/>`,
+    label(128, 86, 'LOST CAUSE', { fill: CRT.red, size: 4.4, anchor: 'middle' }),
+    label(128, 96, 'WORSE THAN', { fill: CRT.amber, size: 4.8, anchor: 'middle' }),
+    label(128, 106, 'SLAVERY', { fill: CRT.amber, size: 4.8, anchor: 'middle' }),
+    // Left & right figures (KKK / White League handshake)
+    `<rect x="26" y="72" width="60" height="52" rx="3" fill="${CRT.bg}" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(56, 94, 'KKK', { fill: CRT.red, size: 6.5, anchor: 'middle' }),
+    label(56, 106, 'TERROR', { fill: CRT.muted, size: 4.3, anchor: 'middle', weight: 'normal' }),
+    `<rect x="170" y="72" width="60" height="52" rx="3" fill="${CRT.bg}" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(200, 94, 'WHITE', { fill: CRT.red, size: 5.5, anchor: 'middle' }),
+    label(200, 104, 'LEAGUE', { fill: CRT.red, size: 5.5, anchor: 'middle' }),
+    arrow(88, 82, 106, 82, CRT.red, 1.5),
+    arrow(168, 82, 150, 82, CRT.red, 1.5),
+    // Bottom vignette inside print: family + burned schoolhouse
+    `<rect x="26" y="152" width="204" height="42" rx="3" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="1"/>`,
+    label(128, 166, 'FREED FAMILY UNDER THREAT', { fill: CRT.amber, size: 4.8, anchor: 'middle' }),
+    label(128, 178, 'BURNED SCHOOLHOUSE · LYNCHING · VOTER SUPPRESSION', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(128, 189, '[1874 CONGRESSIONAL ELECTIONS]', { fill: CRT.cyan, size: 4.0, anchor: 'middle' }),
+    // Right callout cards
+    callouts,
+    arrow(242, 68, 254, 68, CRT.red, 1.3),
+    arrow(242, 116, 254, 116, CRT.amber, 1.3),
+    arrow(242, 164, 254, 164, CRT.cyan, 1.3),
+    `<rect x="14" y="212" width="452" height="20" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 225, 'NAST WARNED NORTHERNERS THAT RETREATING FROM RECONSTRUCTION MEANT ABANDONING BLACK CITIZENS TO PARAMILITARY RULE.', { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('');
+
+  return frame('Retro-OS CRT analysis of Thomas Nasts October 1874 Harpers Weekly political cartoon The Union as It Was depicting the KKK and White League shaking hands above a threatened freed family and burned schoolhouse', body, '0 0 480 242');
+}
+
+// ---------------------------------------------------------------------------
+// 27. Unit 5 — Mississippi Black Male Voter Registration Drop Chart
+// ---------------------------------------------------------------------------
+function renderVoterDropChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · MISSISSIPPI PLAN & WILLIAMS (1898)' : 'HONORS · DISENFRANCHISEMENT IMPACT';
+
+  const bars = [
+    { label: '1867–1875', sub: 'RECONSTRUCTION', pct: 90, note: '~90% REGISTERED', color: CRT.green, x: 54 },
+    { label: '1880s', sub: 'INTIMIDATION & FRAUD', pct: 45, note: 'SHARP DECLINE', color: CRT.amber, x: 186 },
+    { label: '1892', sub: 'POST-1890 CONST.', pct: 6, note: '~6% REGISTERED', color: CRT.red, x: 318 }
+  ];
+
+  const baseY = 166;
+  const maxH = 112;
+  const barEls = bars.map((b) => {
+    const h = Math.max(6, Math.round((b.pct / 100) * maxH));
+    const y = baseY - h;
+    return [
+      `<rect x="${b.x}" y="${y}" width="84" height="${h}" rx="2" fill="${b.color}" fill-opacity="0.28" stroke="${b.color}" stroke-width="1.5"/>`,
+      label(b.x + 42, y - 6, b.note, { fill: b.color, size: 5.4, anchor: 'middle' }),
+      label(b.x + 42, baseY + 13, b.label, { fill: CRT.green, size: 5.5, anchor: 'middle' }),
+      label(b.x + 42, baseY + 23, b.sub, { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'BLACK MALE VOTER REGISTRATION IN MISSISSIPPI (1867–1892)', { fill: CRT.green, size: 8.3 }),
+    label(14, 30, `${tierLabel} · POLL TAXES, LITERACY TESTS & UNDERSTANDING CLAUSES`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<line x1="36" y1="${baseY}" x2="438" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    `<line x1="36" y1="46" x2="36" y2="${baseY}" stroke="${CRT.greenDim}" stroke-width="1.1"/>`,
+    ...[0, 25, 50, 75, 100].map((tick) => {
+      const ty = baseY - Math.round((tick / 100) * maxH);
+      return [
+        `<line x1="36" y1="${ty}" x2="438" y2="${ty}" stroke="${CRT.green}" stroke-opacity="0.12" stroke-width="0.9"/>`,
+        label(32, ty + 3, `${tick}%`, { fill: CRT.muted, size: 4.5, anchor: 'end', weight: 'normal' })
+      ].join('');
+    }),
+    barEls,
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'MISSISSIPPI’S 1890 CONSTITUTION EVADED THE 15TH AMENDMENT VIA RACE-NEUTRAL TESTS — LATER UPHELD IN WILLIAMS (1898).', { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('');
+
+  return frame('Bar chart showing Black male voter registration in Mississippi dropping from roughly 90 percent during Reconstruction (1867-1875) to roughly 6 percent by 1892 following the Mississippi Plan of 1890', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 28. Unit 5 — Reconstruction Plans Comparison Matrix
+// ---------------------------------------------------------------------------
+function renderReconPlansMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · CONSTITUTIONAL & SUFFRAGE STAKES' : 'HONORS · THREE RECONSTRUCTION VISIONS';
+
+  const cols = [
+    {
+      title: 'LINCOLN (10% PLAN)',
+      color: CRT.cyan,
+      x: 14,
+      rows: [
+        '• 10% of 1860 voters swear',
+        '  loyalty + accept 13th Amend.',
+        '• Rapid pardon for most',
+        '  Confederates (not leaders)',
+        '• No broad Black suffrage',
+        '  mandated (limited to few)'
+      ]
+    },
+    {
+      title: 'JOHNSON (PRESIDENTIAL)',
+      color: CRT.amber,
+      x: 162,
+      rows: [
+        '• Pardoned planter elite',
+        '  personally by petition',
+        '• Required 13th Amend. &',
+        '  repudiation of CSA debt',
+        '• Permitted Black Codes;',
+        '  vetoed Freedmen’s Bureau'
+      ]
+    },
+    {
+      title: 'RADICAL REPUBLICANS',
+      color: CRT.green,
+      x: 310,
+      rows: [
+        '• 1867 Reconstruction Acts:',
+        '  5 military districts',
+        '• Required 14th & 15th',
+        '  Amendments + new state',
+        '  constitutions',
+        '• Impeached Johnson (1868)'
+      ]
+    }
+  ];
+
+  const colBlocks = cols.map((c) => [
+    `<rect x="${c.x}" y="42" width="136" height="142" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.3"/>`,
+    `<rect x="${c.x}" y="42" width="136" height="22" rx="4" fill="${c.color}" fill-opacity="0.16" stroke="${c.color}" stroke-width="1"/>`,
+    label(c.x + 68, 56, c.title, { fill: c.color, size: 5.2, anchor: 'middle' }),
+    ...c.rows.map((r, i) => label(c.x + 8, 80 + i * 16, r, { fill: i % 2 === 0 ? CRT.green : CRT.muted, size: 4.3, weight: 'normal' }))
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'COMPARING RECONSTRUCTION PLANS (1863–1868)', { fill: CRT.green, size: 8.5 }),
+    label(14, 30, `${tierLabel} · EXECUTIVE LENIENCY VS. CONGRESSIONAL TRANSFORMATION`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    colBlocks,
+    `<rect x="14" y="194" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, 'CONGRESS OVERRODE JOHNSON’S VETOES TO ENACT THE 14TH & 15TH AMENDMENTS AND ENFORCE MULTIRACIAL DEMOCRACY.', { fill: CRT.muted, size: 4.4, weight: 'normal' })
+  ].join('');
+
+  return frame('Comparison matrix of Lincolns 10 Percent Plan, Andrew Johnsons Presidential Reconstruction, and Radical Republicans Congressional Reconstruction Plan', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 29. Unit 5 — Horizontal Timeline (1865 → 1896)
+// ---------------------------------------------------------------------------
+function renderUnit5Timeline() {
+  const events = [
+    { x: 54, date: '1865', title: '13TH AMENDMENT', sub: 'SLAVERY ABOLISHED', color: CRT.green, up: true },
+    { x: 142, date: '1868', title: '14TH AMENDMENT', sub: 'BIRTHRIGHT CITIZENSHIP', color: CRT.cyan, up: false },
+    { x: 230, date: '1870', title: '15TH AMENDMENT', sub: 'BLACK MALE SUFFRAGE', color: CRT.cyan, up: true },
+    { x: 318, date: '1877', title: 'COMPROMISE 1877', sub: 'TROOPS WITHDRAWN', color: CRT.amber, up: false },
+    { x: 406, date: '1896', title: 'PLESSY V. FERGUSON', sub: '"SEPARATE BUT EQUAL"', color: CRT.red, up: true }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.5, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 4.5, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 3.8, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'UNIT 5 TIMELINE · RECONSTRUCTION & THE RISE OF JIM CROW (1865 → 1896)', { fill: CRT.green, size: 8.0 }),
+    `<line x1="16" y1="104" x2="438" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="448,104 437,99 437,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '1865–1870 RECONSTRUCTION AMENDMENTS EXPANDED CONSTITUTIONAL FREEDOM AND MULTIRACIAL VOTING.', { fill: CRT.muted, size: 4.3, weight: 'normal' }),
+    label(24, 204, '1877–1896 REDEMPTION, VIOLENCE & SUPREME COURT RULINGS ENTRENCHED DISENFRANCHISEMENT AND JIM CROW.', { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline of Unit 5 from the 1865 13th Amendment, 1868 14th Amendment, and 1870 15th Amendment through the 1877 Compromise of 1877 to 1896 Plessy v. Ferguson', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 30. Unit 6 — Joseph Keppler, "The Bosses of the Senate" (1889) Cartoon
+// ---------------------------------------------------------------------------
+function renderMonopolyCartoon(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · CORPORATE CONSOLIDATION & PUCK SATIRE' : tier === 'standard' ? 'STANDARD · MONOPOLIES & POLITICS' : 'HONORS · THE BOSSES OF THE SENATE (1889)';
+
+  const trusts = [
+    { x: 24, w: 38, title: 'STEEL', sub: 'TRUST', color: CRT.amber },
+    { x: 68, w: 42, title: 'OIL', sub: 'TRUST', color: CRT.red },
+    { x: 116, w: 40, title: 'SUGAR', sub: 'TRUST', color: CRT.amber },
+    { x: 162, w: 42, title: 'COAL', sub: 'TRUST', color: CRT.red },
+    { x: 210, w: 38, title: 'R.R.', sub: 'TRUST', color: CRT.amber }
+  ].map((t) => [
+    `<rect x="${t.x}" y="54" width="${t.w}" height="62" rx="8" fill="${t.color}" fill-opacity="0.18" stroke="${t.color}" stroke-width="1.4"/>`,
+    `<circle cx="${t.x + t.w / 2}" cy="64" r="7" fill="${CRT.bg}" stroke="${t.color}" stroke-width="1.2"/>`,
+    label(t.x + t.w / 2, 84, t.title, { fill: t.color, size: 5.5, anchor: 'middle' }),
+    label(t.x + t.w / 2, 95, t.sub, { fill: CRT.green, size: 4.5, anchor: 'middle' }),
+    label(t.x + t.w / 2, 108, '$$$', { fill: CRT.amber, size: 5.0, anchor: 'middle' })
+  ].join('')).join('');
+
+  const senators = [36, 72, 108, 144, 180, 216].map((sx) => [
+    `<rect x="${sx}" y="142" width="22" height="22" rx="2" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(sx + 11, 155, 'SEN', { fill: CRT.cyan, size: 4.1, anchor: 'middle' })
+  ].join('')).join('');
+
+  const callouts = [
+    { y: 46, title: '1. GIANT MONEYBAG TRUSTS', line1: 'Oversized monopolies loom', line2: 'over the Senate floor', color: CRT.red },
+    { y: 94, title: '2. TINY SENATORS', line1: 'Lawmakers look back toward', line2: 'the trusts for approval', color: CRT.cyan },
+    { y: 142, title: '3. CLOSED PEOPLE’S DOOR', line1: '"People’s Entrance" is', line2: 'bolted shut (vs. Monopolists)', color: CRT.amber }
+  ].map((c) => [
+    `<rect x="266" y="${c.y}" width="200" height="40" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.1"/>`,
+    label(274, c.y + 13, c.title, { fill: c.color, size: 5.1 }),
+    label(274, c.y + 24, c.line1, { fill: CRT.green, size: 4.4, weight: 'normal' }),
+    label(274, c.y + 34, c.line2, { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'POLITICAL CARTOON: JOSEPH KEPPLER, "THE BOSSES OF THE SENATE" (1889)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · PUCK MAGAZINE (JAN. 23, 1889)`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="242" height="162" rx="4" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1.3"/>`,
+    label(135, 50, 'ENTRANCE FOR MONOPOLISTS: OPEN', { fill: CRT.red, size: 4.2, anchor: 'middle' }),
+    trusts,
+    `<line x1="22" y1="126" x2="248" y2="126" stroke="${CRT.greenDim}" stroke-width="1" stroke-dasharray="3 2"/>`,
+    label(135, 136, 'U.S. SENATE CHAMBER', { fill: CRT.muted, size: 4.2, anchor: 'middle', weight: 'normal' }),
+    senators,
+    `<rect x="28" y="174" width="214" height="22" rx="3" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="1"/>`,
+    label(135, 188, 'PEOPLE’S ENTRANCE: CLOSED & LOCKED', { fill: CRT.amber, size: 4.6, anchor: 'middle' }),
+    callouts,
+    arrow(256, 68, 264, 68, CRT.red, 1.3),
+    arrow(256, 114, 264, 114, CRT.cyan, 1.3),
+    arrow(256, 162, 264, 162, CRT.amber, 1.3),
+    `<rect x="14" y="212" width="452" height="20" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 225, 'KEPPLER SATIRIZED HOW CORPORATE TRUSTS BOUGHT SENATE INFLUENCE, FUELING DEMANDS FOR THE SHERMAN ANTITRUST ACT (1890).', { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('');
+
+  return frame('Retro-OS CRT analysis of Joseph Kepplers 1889 Puck political cartoon The Bosses of the Senate showing oversized trust figures looming over tiny senators while the Peoples Entrance is closed', body, '0 0 480 242');
+}
+
+// ---------------------------------------------------------------------------
+// 31. Unit 6 — "Old" vs. "New" Immigration Waves Chart (1860–1900)
+// ---------------------------------------------------------------------------
+function renderImmigrationChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · PUSH-PULL FACTORS & EXCLUSION' : tier === 'standard' ? 'STANDARD · IMMIGRATION SHIFT' : 'HONORS · "OLD" VS. "NEW" IMMIGRATION';
+
+  const decades = [
+    { x: 58, yr: '1860s', oldPct: 92, newPct: 8 },
+    { x: 152, yr: '1870s', oldPct: 84, newPct: 16 },
+    { x: 246, yr: '1880s', oldPct: 72, newPct: 28 },
+    { x: 340, yr: '1890s', oldPct: 45, newPct: 55 }
+  ];
+
+  const baseY = 166;
+  const maxH = 108;
+  const bars = decades.map((d) => {
+    const hOld = Math.round((d.oldPct / 100) * maxH);
+    const hNew = Math.round((d.newPct / 100) * maxH);
+    return [
+      `<rect x="${d.x}" y="${baseY - hOld}" width="28" height="${hOld}" rx="2" fill="${CRT.cyan}" fill-opacity="0.28" stroke="${CRT.cyan}" stroke-width="1.3"/>`,
+      label(d.x + 14, baseY - hOld - 4, `${d.oldPct}%`, { fill: CRT.cyan, size: 4.5, anchor: 'middle' }),
+      `<rect x="${d.x + 32}" y="${baseY - hNew}" width="28" height="${hNew}" rx="2" fill="${CRT.amber}" fill-opacity="0.28" stroke="${CRT.amber}" stroke-width="1.3"/>`,
+      label(d.x + 46, baseY - hNew - 4, `${d.newPct}%`, { fill: CRT.amber, size: 4.5, anchor: 'middle' }),
+      label(d.x + 30, baseY + 13, d.yr, { fill: CRT.green, size: 5.5, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, '"OLD" VS. "NEW" IMMIGRATION WAVES TO THE UNITED STATES (1860–1900)', { fill: CRT.green, size: 8.1 }),
+    label(14, 30, `${tierLabel} · ELLIS ISLAND (1892) & ANGEL ISLAND · CHINESE EXCLUSION ACT (1882)`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    // Legend
+    `<rect x="196" y="40" width="8" height="8" rx="1" fill="${CRT.cyan}" fill-opacity="0.35" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(208, 47, '"OLD" (N. & W. EUROPE)', { fill: CRT.cyan, size: 4.6 }),
+    `<rect x="316" y="40" width="8" height="8" rx="1" fill="${CRT.amber}" fill-opacity="0.35" stroke="${CRT.amber}" stroke-width="1"/>`,
+    label(328, 47, '"NEW" (S. & E. EUROPE / ASIA)', { fill: CRT.amber, size: 4.6 }),
+    `<line x1="36" y1="${baseY}" x2="438" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    `<line x1="36" y1="54" x2="36" y2="${baseY}" stroke="${CRT.greenDim}" stroke-width="1.1"/>`,
+    ...[0, 25, 50, 75, 100].map((tick) => {
+      const ty = baseY - Math.round((tick / 100) * maxH);
+      return [
+        `<line x1="36" y1="${ty}" x2="438" y2="${ty}" stroke="${CRT.green}" stroke-opacity="0.12" stroke-width="0.9"/>`,
+        label(32, ty + 3, `${tick}%`, { fill: CRT.muted, size: 4.4, anchor: 'end', weight: 'normal' })
+      ].join('');
+    }),
+    bars,
+    `<rect x="14" y="192" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 207, 'BY THE 1890S, "NEW" IMMIGRANTS FROM SOUTHERN & EASTERN EUROPE SURPASSED "OLD" IMMIGRATION, FUELING NATIVISM & REFORM.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Grouped bar chart comparing Old Immigration from Northern and Western Europe with New Immigration from Southern and Eastern Europe and Asia from the 1860s through the 1890s', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 32. Unit 6 — The American West, Railroads & Indigenous Resistance Map
+// ---------------------------------------------------------------------------
+function renderWestReservationsMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · FRONTIER THESIS & RESERVATION SHRINKAGE' : tier === 'standard' ? 'STANDARD · RAILROADS & CONFLICTS' : 'HONORS · WESTWARD EXPANSION & RESISTANCE';
+
+  const body = [
+    label(14, 18, 'THE AMERICAN WEST: RAILROADS, RESERVATIONS & INDIGENOUS RESISTANCE', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · 1862–1890`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    // Schematic Western US frame
+    `<rect x="14" y="42" width="432" height="148" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // Transcontinental Railroads
+    `<path d="M28 118 Q130 112 214 114 T430 108" fill="none" stroke="${CRT.cyan}" stroke-width="2"/>`,
+    label(214, 108, 'PROMONTORY POINT (1869) · FIRST TRANSCONTINENTAL RR', { fill: CRT.cyan, size: 4.3, anchor: 'middle' }),
+    `<path d="M28 66 Q160 64 290 70 T430 74" fill="none" stroke="${CRT.cyan}" stroke-width="1.2" stroke-dasharray="4 3"/>`,
+    label(360, 64, 'NORTHERN PACIFIC RR', { fill: CRT.cyan, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    `<path d="M36 164 Q180 166 320 156 T430 148" fill="none" stroke="${CRT.cyan}" stroke-width="1.2" stroke-dasharray="4 3"/>`,
+    label(355, 168, 'SOUTHERN PACIFIC RR', { fill: CRT.cyan, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    // Reservation zones
+    `<rect x="186" y="76" width="76" height="24" rx="3" fill="${CRT.amber}" fill-opacity="0.14" stroke="${CRT.amber}" stroke-width="1.1"/>`,
+    label(224, 91, 'GREAT SIOUX RES.', { fill: CRT.amber, size: 4.2, anchor: 'middle' }),
+    `<rect x="276" y="128" width="76" height="24" rx="3" fill="${CRT.amber}" fill-opacity="0.14" stroke="${CRT.amber}" stroke-width="1.1"/>`,
+    label(314, 143, 'INDIAN TERRITORY', { fill: CRT.amber, size: 4.2, anchor: 'middle' }),
+    // Nez Perce route
+    arrow(62, 68, 164, 60, CRT.green, 1.5, true),
+    label(112, 56, 'NEZ PERCE FLIGHT (1877)', { fill: CRT.green, size: 4.1, anchor: 'middle' }),
+    // Major battle/massacre markers
+    `<circle cx="192" cy="70" r="4" fill="${CRT.red}" stroke="${CRT.bg}" stroke-width="1"/>`,
+    label(192, 62, 'LITTLE BIGHORN (1876)', { fill: CRT.red, size: 4.4, anchor: 'middle' }),
+    `<circle cx="268" cy="96" r="4" fill="${CRT.red}" stroke="${CRT.bg}" stroke-width="1"/>`,
+    label(320, 98, 'WOUNDED KNEE (1890)', { fill: CRT.red, size: 4.4, anchor: 'start' }),
+    `<circle cx="42" cy="118" r="3.5" fill="${CRT.cyan}"/>`,
+    label(44, 130, 'SACRAMENTO', { fill: CRT.muted, size: 4.0, weight: 'normal' }),
+    `<circle cx="422" cy="108" r="3.5" fill="${CRT.cyan}"/>`,
+    label(420, 120, 'OMAHA / EAST', { fill: CRT.muted, size: 4.0, anchor: 'end', weight: 'normal' }),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'RAILROADS, BISON DESTRUCTION, THE DAWES ACT (1887) & CARLISLE SCHOOLS DISPOSSESSED PLAINS & WESTERN NATIONS.', { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('');
+
+  return frame('Map of the American West showing transcontinental railroads, Native American reservations, the Nez Perce flight (1877), Battle of Little Bighorn (1876), and Wounded Knee Massacre (1890)', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 33. Unit 6 — Knights of Labor vs. AFL & Major Strikes Matrix
+// ---------------------------------------------------------------------------
+function renderUnionStrikesMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · CRAFT VS. INDUSTRIAL UNIONISM' : 'HONORS · LABOR UNIONS & MAJOR STRIKES';
+
+  const topCards = [
+    {
+      x: 14,
+      title: 'KNIGHTS OF LABOR (1869)',
+      color: CRT.amber,
+      lines: [
+        '• Leader: Terence Powderly',
+        '• All workers (skilled/unskilled, women, Black)',
+        '• Goal: 8-hr day, end child labor, cooperatives',
+        '• Declined after 1886 Haymarket backlash'
+      ]
+    },
+    {
+      x: 236,
+      title: 'AMERICAN FEDERATION OF LABOR (1886)',
+      color: CRT.green,
+      lines: [
+        '• Leader: Samuel Gompers',
+        '• Craft unionism (skilled trade workers only)',
+        '• "Bread-and-butter": wages, hours, conditions',
+        '• Survived via collective bargaining & strikes'
+      ]
+    }
+  ].map((c) => [
+    `<rect x="${c.x}" y="40" width="210" height="72" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.2"/>`,
+    label(c.x + 10, 54, c.title, { fill: c.color, size: 5.2 }),
+    ...c.lines.map((ln, idx) => label(c.x + 10, 68 + idx * 11, ln, { fill: idx % 2 === 0 ? CRT.green : CRT.muted, size: 4.2, weight: 'normal' }))
+  ].join('')).join('');
+
+  const strikes = [
+    { x: 14, yr: '1877', name: 'GREAT RR STRIKE', note: 'Federal troops sent', color: CRT.red },
+    { x: 124, yr: '1886', name: 'HAYMARKET AFFAIR', note: 'Bombing; anti-union wave', color: CRT.red },
+    { x: 234, yr: '1892', name: 'HOMESTEAD STRIKE', note: 'Carnegie Steel; Pinkertons', color: CRT.amber },
+    { x: 344, yr: '1894', name: 'PULLMAN STRIKE', note: 'Debs jailed; court injunction', color: CRT.red }
+  ].map((s) => [
+    `<rect x="${s.x}" y="124" width="102" height="58" rx="4" fill="${CRT.panel}" stroke="${s.color}" stroke-width="1.1"/>`,
+    label(s.x + 51, 138, s.yr, { fill: s.color, size: 5.8, anchor: 'middle' }),
+    label(s.x + 51, 152, s.name, { fill: CRT.green, size: 4.4, anchor: 'middle' }),
+    label(s.x + 51, 166, s.note, { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'GILDED AGE LABOR UNIONS & MAJOR STRIKES (1877–1894)', { fill: CRT.green, size: 8.3 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    topCards,
+    strikes,
+    `<rect x="14" y="192" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 206, 'FEDERAL TROOPS, PINKERTONS & COURT INJUNCTIONS REPEATEDLY SIDED WITH EMPLOYERS AGAINST STRIKING WORKERS.', { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('');
+
+  return frame('Comparison matrix of the Knights of Labor and American Federation of Labor alongside four major Gilded Age strikes: 1877 Great Railroad Strike, 1886 Haymarket Affair, 1892 Homestead Strike, and 1894 Pullman Strike', body, '0 0 460 224');
+}
+
+// ---------------------------------------------------------------------------
+// 34. Unit 6 — Election of 1896 Electoral Map
+// ---------------------------------------------------------------------------
+function render1896ElectionMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · REALIGNMENT & COALITIONS' : 'HONORS · INDUSTRIAL NORTH VS. AGRARIAN SOUTH/WEST';
+
+  const body = [
+    label(14, 18, 'PRESIDENTIAL ELECTION OF 1896: McKINLEY (271) VS. BRYAN (176)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · GOLD STANDARD VS. FREE SILVER`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    // Schematic US split into West, Plains/South, Midwest/Northeast
+    `<rect x="14" y="44" width="290" height="142" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // Bryan West + South
+    `<rect x="24" y="54" width="136" height="80" rx="3" fill="${CRT.amber}" fill-opacity="0.16" stroke="${CRT.amber}" stroke-width="1.2"/>`,
+    label(92, 86, 'WEST & ROCKIES', { fill: CRT.amber, size: 5.4, anchor: 'middle' }),
+    label(92, 98, 'SILVER MINERS + FARMERS', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(92, 110, 'BRYAN (DEM / POP)', { fill: CRT.amber, size: 4.5, anchor: 'middle' }),
+    `<rect x="166" y="122" width="128" height="54" rx="3" fill="${CRT.amber}" fill-opacity="0.16" stroke="${CRT.amber}" stroke-width="1.2"/>`,
+    label(230, 144, 'SOLID SOUTH', { fill: CRT.amber, size: 5.4, anchor: 'middle' }),
+    label(230, 156, 'AGRARIAN COTTON BELT', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(230, 168, 'BRYAN (DEM / POP)', { fill: CRT.amber, size: 4.5, anchor: 'middle' }),
+    // McKinley North & East + Pacific Coast
+    `<rect x="166" y="54" width="128" height="62" rx="3" fill="${CRT.cyan}" fill-opacity="0.18" stroke="${CRT.cyan}" stroke-width="1.4"/>`,
+    label(230, 78, 'MIDWEST & NORTHEAST', { fill: CRT.cyan, size: 5.3, anchor: 'middle' }),
+    label(230, 90, 'CITIES, FACTORIES & BANKS', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    label(230, 102, 'McKINLEY (REP · GOLD)', { fill: CRT.cyan, size: 4.5, anchor: 'middle' }),
+    `<rect x="24" y="140" width="136" height="36" rx="3" fill="${CRT.cyan}" fill-opacity="0.16" stroke="${CRT.cyan}" stroke-width="1.1"/>`,
+    label(92, 156, 'CA & OR · McKINLEY', { fill: CRT.cyan, size: 4.8, anchor: 'middle' }),
+    label(92, 168, 'PORT & RAIL HUBS', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    // Right tally panel
+    `<rect x="314" y="44" width="132" height="142" rx="4" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1.2"/>`,
+    label(380, 62, 'ELECTORAL TALLY', { fill: CRT.green, size: 5.6, anchor: 'middle' }),
+    label(324, 84, 'McKINLEY (R): 271 EV', { fill: CRT.cyan, size: 5.2 }),
+    label(324, 96, '51.0% Popular Vote', { fill: CRT.muted, size: 4.4, weight: 'normal' }),
+    label(324, 118, 'BRYAN (D/P): 176 EV', { fill: CRT.amber, size: 5.2 }),
+    label(324, 130, '46.7% Popular Vote', { fill: CRT.muted, size: 4.4, weight: 'normal' }),
+    label(324, 154, 'TURNOUT: ~79%', { fill: CRT.green, size: 4.8 }),
+    label(324, 166, 'Urban-Industrial GOP', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    label(324, 176, 'dominance until 1932', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    `<rect x="14" y="196" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 210, 'McKINLEY’S VICTORY LOCKED IN THE GOLD STANDARD AND REPUBLICAN REALIGNMENT; POPULISM FADED AS A THIRD PARTY.', { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('');
+
+  return frame('Schematic electoral map of the 1896 presidential election contrasting William McKinleys industrial North, Midwest, and Pacific Coast victory (271 electoral votes) with William Jennings Bryans agrarian South and Rockies coalition (176 electoral votes)', body, '0 0 460 228');
+}
+
+// ---------------------------------------------------------------------------
+// 35. Unit 6 — Horizontal Timeline (1869 → 1896)
+// ---------------------------------------------------------------------------
+function renderUnit6Timeline() {
+  const events = [
+    { x: 40, date: '1869', title: 'TRANSCONT. RR', sub: 'PROMONTORY PT.', color: CRT.cyan, up: true },
+    { x: 102, date: '1877', title: 'GREAT RR STRIKE', sub: 'LABOR CLASH', color: CRT.red, up: false },
+    { x: 164, date: '1882', title: 'CHINESE EXCL.', sub: 'IMMIGRATION BAN', color: CRT.amber, up: true },
+    { x: 226, date: '1886', title: 'HAYMARKET / AFL', sub: 'UNION SHIFT', color: CRT.red, up: false },
+    { x: 288, date: '1887', title: 'DAWES & ICA', sub: 'WEST & RAILWAYS', color: CRT.amber, up: true },
+    { x: 350, date: '1890', title: 'SHERMAN / KNEE', sub: 'TRUSTS & PLAINS', color: CRT.red, up: false },
+    { x: 414, date: '1896', title: 'CROSS OF GOLD', sub: '1896 ELECTION', color: CRT.green, up: true }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.3, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 4.2, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 3.6, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'UNIT 6 TIMELINE · THE GILDED AGE & INDUSTRIAL AMERICA (1869 → 1896)', { fill: CRT.green, size: 8.0 }),
+    `<line x1="16" y1="104" x2="438" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="448,104 437,99 437,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '1869–1890 RAPID INDUSTRIALIZATION & RAILROADS DROVE URBAN GROWTH, LABOR STRIKES & INDIGENOUS DISPOSSESSION.', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    label(24, 204, '1887–1896 EARLY FEDERAL REGULATION & THE POPULIST REVOLT TESTED CORPORATE POWER THROUGH THE 1896 REALIGNMENT.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline of Unit 6 from the 1869 Transcontinental Railroad through 1877 Great Railroad Strike, 1882 Chinese Exclusion Act, 1886 Haymarket Affair, 1887 Dawes Act and Interstate Commerce Act, and 1890 Sherman Antitrust Act and Wounded Knee to 1896 Cross of Gold', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 36. Unit 7 — U.S. Imperialism: Pacific & Caribbean Map (1898–1914)
+// ---------------------------------------------------------------------------
+function renderImperialismMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · INSULAR CASES & SEA POWER' : tier === 'standard' ? 'STANDARD · OVERSEAS EXPANSION' : 'HONORS · PACIFIC & CARIBBEAN EMPIRE';
+
+  const nodes = [
+    { x: 56, y: 84, w: 68, h: 34, title: 'CHINA', sub: 'OPEN DOOR (1899)', color: CRT.amber },
+    { x: 74, y: 136, w: 72, h: 34, title: 'PHILIPPINES', sub: '1898 · WAR 1899–02', color: CRT.red },
+    { x: 162, y: 122, w: 54, h: 30, title: 'GUAM', sub: '1898 CESSION', color: CRT.cyan },
+    { x: 224, y: 94, w: 64, h: 32, title: 'HAWAII', sub: 'ANNEXED 1898', color: CRT.cyan },
+    { x: 324, y: 112, w: 56, h: 30, title: 'CUBA', sub: 'PLATT AMEND.', color: CRT.amber },
+    { x: 388, y: 112, w: 56, h: 30, title: 'PUERTO RICO', sub: '1898 CESSION', color: CRT.cyan },
+    { x: 344, y: 156, w: 86, h: 30, title: 'PANAMA CANAL', sub: 'OPENED 1914', color: CRT.green }
+  ];
+
+  const boxes = nodes.map((n) => [
+    `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="3" fill="${CRT.bg}" stroke="${n.color}" stroke-width="1.2"/>`,
+    label(n.x + n.w / 2, n.y + 14, n.title, { fill: n.color, size: 5.0, anchor: 'middle' }),
+    label(n.x + n.w / 2, n.y + 25, n.sub, { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'U.S. IMPERIALISM: PACIFIC & CARIBBEAN EXPANSION (1898–1914)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · COALING STATIONS, TRADE & STRATEGIC CANALS`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="152" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // US Mainland anchor
+    `<rect x="304" y="54" width="128" height="38" rx="3" fill="${CRT.green}" fill-opacity="0.14" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    label(368, 70, 'UNITED STATES', { fill: CRT.green, size: 5.6, anchor: 'middle' }),
+    label(368, 82, 'MAHAN SEA POWER & TRADE', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    // Shipping / strategic arrows
+    arrow(304, 76, 290, 102, CRT.cyan, 1.4),
+    arrow(224, 110, 218, 130, CRT.cyan, 1.4),
+    arrow(162, 138, 148, 148, CRT.red, 1.4),
+    arrow(146, 136, 126, 102, CRT.amber, 1.4, true),
+    arrow(352, 94, 352, 110, CRT.amber, 1.4),
+    arrow(388, 94, 412, 110, CRT.cyan, 1.4),
+    arrow(388, 144, 388, 154, CRT.green, 1.4),
+    boxes,
+    label(134, 62, 'PACIFIC OCEAN', { fill: CRT.muted, size: 5.0, anchor: 'middle', opacity: 0.7 }),
+    label(416, 178, 'CARIBBEAN', { fill: CRT.muted, size: 4.4, anchor: 'middle', opacity: 0.7 }),
+    `<rect x="14" y="200" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 214, '1898–1914 TURNED THE U.S. INTO A TWO-OCEAN EMPIRE, SPARKING DEBATES OVER SOVEREIGNTY & SELF-DETERMINATION.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Map of U.S. overseas expansion in the Pacific and Caribbean from 1898 to 1914 showing Hawaii, Guam, the Philippines, Open Door spheres in China, Cuba under the Platt Amendment, Puerto Rico, and the Panama Canal', body, '0 0 460 232');
+}
+
+// ---------------------------------------------------------------------------
+// 37. Unit 7 — Progressive Era Amendments Matrix (16th–19th)
+// ---------------------------------------------------------------------------
+function renderProgressiveAmendmentsMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · CONSTITUTIONAL EXPANSION & LIMITS' : tier === 'standard' ? 'STANDARD · 4 PROGRESSIVE AMENDMENTS' : 'HONORS · 16TH–19TH AMENDMENTS';
+
+  const cards = [
+    {
+      x: 14, y: 42, num: '16TH (1913)', title: 'FEDERAL INCOME TAX', color: CRT.cyan,
+      lines: ['• Graduated tax on incomes', '• Offset lower Underwood Tariff', '• Expanded federal revenue']
+    },
+    {
+      x: 236, y: 42, num: '17TH (1913)', title: 'DIRECT SENATOR ELECTIONS', color: CRT.green,
+      lines: ['• Voters elect U.S. Senators', '• Replaced state legislatures', '• Curbed party boss/trust deals']
+    },
+    {
+      x: 14, y: 120, num: '18TH (1919)', title: 'PROHIBITION OF ALCOHOL', color: CRT.amber,
+      lines: ['• Banned manufacture & sale', '• Backed by WCTU & Anti-Saloon', '• Later repealed by 21st (1933)']
+    },
+    {
+      x: 236, y: 120, num: '19TH (1920)', title: 'WOMEN’S SUFFRAGE', color: CRT.green,
+      lines: ['• Barred sex-based vote denial', '• NAWSA + NWP Silent Sentinels', '• Black women still barred in South']
+    }
+  ];
+
+  const els = cards.map((c) => [
+    `<rect x="${c.x}" y="${c.y}" width="210" height="68" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.3"/>`,
+    label(c.x + 10, c.y + 15, `${c.num} · ${c.title}`, { fill: c.color, size: 5.0 }),
+    ...c.lines.map((ln, idx) => label(c.x + 10, c.y + 31 + idx * 12, ln, { fill: idx === 2 ? CRT.muted : CRT.green, size: 4.3, weight: 'normal' }))
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'PROGRESSIVE ERA CONSTITUTIONAL AMENDMENTS (1913–1920)', { fill: CRT.green, size: 8.2 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    els,
+    `<rect x="14" y="196" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 210, 'FOUR AMENDMENTS IN SEVEN YEARS EXPANDED TAXATION, DEMOCRACY & MORAL REFORM—YET JIM CROW DISENFRANCHISEMENT PERSISTED.', { fill: CRT.muted, size: 4.1, weight: 'normal' })
+  ].join('');
+
+  return frame('Four-quadrant matrix of the Progressive Era constitutional amendments: 16th Amendment (1913 income tax), 17th Amendment (1913 direct election of senators), 18th Amendment (1919 Prohibition), and 19th Amendment (1920 womens suffrage)', body, '0 0 460 228');
+}
+
+// ---------------------------------------------------------------------------
+// 38. Unit 7 — Big Stick Cartoon: "The World's Constable" (1905)
+// ---------------------------------------------------------------------------
+function renderBigStickCartoon(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · ROOSEVELT COROLLARY & GUNBOAT DIPLOMACY' : tier === 'standard' ? 'STANDARD · BIG STICK DIPLOMACY' : 'HONORS · "THE WORLD’S CONSTABLE" (1905)';
+
+  const callouts = [
+    { y: 46, title: '1. GIANT "BIG STICK"', line1: 'Roosevelt wields a club', line2: 'labeled "The New Diplomacy"', color: CRT.red },
+    { y: 94, title: '2. POLICEMAN UNIFORM', line1: 'U.S. acts as "international', line2: 'police power" in Caribbean', color: CRT.amber },
+    { y: 142, title: '3. SUPPLICANT NATIONS', line1: 'Latin American & European', line2: 'states crowd around him', color: CRT.cyan }
+  ].map((c) => [
+    `<rect x="266" y="${c.y}" width="200" height="40" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.1"/>`,
+    label(274, c.y + 13, c.title, { fill: c.color, size: 5.1 }),
+    label(274, c.y + 24, c.line1, { fill: CRT.green, size: 4.4, weight: 'normal' }),
+    label(274, c.y + 34, c.line2, { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'POLITICAL CARTOON: LOUIS DALRYMPLE, "THE WORLD’S CONSTABLE" (1905)', { fill: CRT.green, size: 7.9 }),
+    label(14, 30, `${tierLabel} · JUDGE MAGAZINE (JAN. 1905)`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="242" height="162" rx="4" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1.3"/>`,
+    label(135, 56, 'ROOSEVELT COROLLARY (1904)', { fill: CRT.amber, size: 5.3, anchor: 'middle' }),
+    // Central TR Constable figure
+    `<rect x="96" y="68" width="78" height="78" rx="4" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="1.4"/>`,
+    label(135, 90, 'TEDDY', { fill: CRT.amber, size: 6.2, anchor: 'middle' }),
+    label(135, 104, 'CONSTABLE', { fill: CRT.green, size: 5.0, anchor: 'middle' }),
+    label(135, 118, '"SPEAK SOFTLY"', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(135, 132, 'BIG STICK', { fill: CRT.red, size: 5.2, anchor: 'middle' }),
+    // Left & right regions
+    `<rect x="24" y="88" width="62" height="48" rx="3" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(55, 108, 'EUROPE', { fill: CRT.cyan, size: 4.6, anchor: 'middle' }),
+    label(55, 120, 'DEBT CLAIMS', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    `<rect x="184" y="88" width="62" height="48" rx="3" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="1"/>`,
+    label(215, 108, 'LATIN AM.', { fill: CRT.cyan, size: 4.6, anchor: 'middle' }),
+    label(215, 120, 'SOVEREIGNTY', { fill: CRT.muted, size: 3.9, anchor: 'middle', weight: 'normal' }),
+    `<rect x="28" y="158" width="214" height="36" rx="3" fill="${CRT.bg}" stroke="${CRT.red}" stroke-width="1"/>`,
+    label(135, 173, 'MONROE DOCTRINE EXTENDED:', { fill: CRT.red, size: 4.4, anchor: 'middle' }),
+    label(135, 185, 'U.S. INTERVENES TO KEEP EUROPE OUT', { fill: CRT.muted, size: 4.1, anchor: 'middle', weight: 'normal' }),
+    callouts,
+    arrow(256, 68, 264, 68, CRT.red, 1.3),
+    arrow(256, 114, 264, 114, CRT.amber, 1.3),
+    arrow(256, 162, 264, 162, CRT.cyan, 1.3),
+    `<rect x="14" y="212" width="452" height="20" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 225, 'THE ROOSEVELT COROLLARY JUSTIFIED REPEATED U.S. INTERVENTIONS IN CUBA, PANAMA, DOMINICAN REPUBLIC & HAITI.', { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('');
+
+  return frame('Retro-OS CRT analysis of Louis Dalrymples 1905 political cartoon The Worlds Constable depicting Theodore Roosevelt as an international policeman wielding a Big Stick between Europe and Latin America', body, '0 0 480 242');
+}
+
+// ---------------------------------------------------------------------------
+// 39. Unit 7 — Election of 1912 Four-Way Split Chart
+// ---------------------------------------------------------------------------
+function render1912ElectionChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · GOP SPLIT & PROGRESSIVE PEAK' : 'HONORS · FOUR-WAY ELECTION OF 1912';
+
+  const candidates = [
+    { x: 40, name: 'WILSON (D)', pop: 41.8, ev: 435, evPct: 81.9, color: CRT.cyan },
+    { x: 145, name: 'ROOSEVELT (P)', pop: 27.4, ev: 88, evPct: 16.6, color: CRT.green },
+    { x: 250, name: 'TAFT (R)', pop: 23.2, ev: 8, evPct: 1.5, color: CRT.amber },
+    { x: 355, name: 'DEBS (SOC)', pop: 6.0, ev: 0, evPct: 0, color: CRT.red }
+  ];
+
+  const baseY = 166;
+  const maxH = 108;
+  const bars = candidates.map((c) => {
+    const hPop = Math.max(6, Math.round((c.pop / 100) * maxH));
+    const hEv = c.evPct > 0 ? Math.max(4, Math.round((c.evPct / 100) * maxH)) : 2;
+    return [
+      `<rect x="${c.x}" y="${baseY - hPop}" width="26" height="${hPop}" rx="2" fill="${c.color}" fill-opacity="0.28" stroke="${c.color}" stroke-width="1.3"/>`,
+      label(c.x + 13, baseY - hPop - 5, `${c.pop}%`, { fill: c.color, size: 4.3, anchor: 'middle' }),
+      `<rect x="${c.x + 30}" y="${baseY - hEv}" width="26" height="${hEv}" rx="2" fill="${c.color}" fill-opacity="0.55" stroke="${c.color}" stroke-width="1.3"/>`,
+      label(c.x + 43, baseY - hEv - 5, `${c.ev} EV`, { fill: c.color, size: 4.3, anchor: 'middle' }),
+      label(c.x + 28, baseY + 13, c.name, { fill: CRT.green, size: 4.7, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'ELECTION OF 1912: POPULAR VOTE % VS. ELECTORAL VOTES (531 TOTAL)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · NEW FREEDOM VS. NEW NATIONALISM`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="196" y="40" width="8" height="8" rx="1" fill="${CRT.green}" fill-opacity="0.25" stroke="${CRT.green}" stroke-width="1"/>`,
+    label(208, 47, 'POPULAR VOTE %', { fill: CRT.green, size: 4.5 }),
+    `<rect x="298" y="40" width="8" height="8" rx="1" fill="${CRT.green}" fill-opacity="0.55" stroke="${CRT.green}" stroke-width="1"/>`,
+    label(310, 47, 'ELECTORAL VOTE (EV)', { fill: CRT.green, size: 4.5 }),
+    `<line x1="36" y1="${baseY}" x2="438" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    `<line x1="36" y1="54" x2="36" y2="${baseY}" stroke="${CRT.greenDim}" stroke-width="1.1"/>`,
+    ...[0, 25, 50, 75, 100].map((tick) => {
+      const ty = baseY - Math.round((tick / 100) * maxH);
+      return [
+        `<line x1="36" y1="${ty}" x2="438" y2="${ty}" stroke="${CRT.green}" stroke-opacity="0.12" stroke-width="0.9"/>`,
+        label(32, ty + 3, `${tick}%`, { fill: CRT.muted, size: 4.4, anchor: 'end', weight: 'normal' })
+      ].join('');
+    }),
+    bars,
+    `<rect x="14" y="192" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 207, 'TAFT–ROOSEVELT SPLIT GAVE WILSON AN ELECTORAL LANDSLIDE WITH 41.8% OF THE VOTE; DEBS WON NEARLY 1 MILLION VOTES.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Grouped bar chart of the four-way 1912 presidential election comparing popular vote percentages and electoral votes for Woodrow Wilson, Theodore Roosevelt, William Howard Taft, and Eugene V. Debs', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 40. Unit 7 — Progressive Presidents Comparison Matrix
+// ---------------------------------------------------------------------------
+function renderPresidentsMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · REGULATORY PHILOSOPHY & RACE LIMITS' : 'HONORS · ROOSEVELT, TAFT & WILSON';
+
+  const cols = [
+    {
+      title: 'ROOSEVELT (SQUARE DEAL)',
+      color: CRT.green,
+      x: 14,
+      rows: [
+        '• "Good" vs. "bad" trusts',
+        '  (Northern Securities)',
+        '• Mediated 1902 Coal Strike',
+        '• Meat Inspection & Pure Food',
+        '• Conservation & Natl. Parks',
+        '• Invited Booker T. Washington'
+      ]
+    },
+    {
+      title: 'TAFT (1909–1913)',
+      color: CRT.amber,
+      x: 162,
+      rows: [
+        '• Busted ~90 trusts (more',
+        '  than Roosevelt, incl. U.S. Steel)',
+        '• Payne-Aldrich Tariff split GOP',
+        '• Ballinger-Pinchot dispute',
+        '• Dollar Diplomacy abroad',
+        '• Backed 16th & 17th Amends.'
+      ]
+    },
+    {
+      title: 'WILSON (NEW FREEDOM)',
+      color: CRT.cyan,
+      x: 310,
+      rows: [
+        '• Attack all monopolies',
+        '• Clayton Antitrust & FTC',
+        '• Federal Reserve Act (1913)',
+        '• Underwood Tariff & 16th Tax',
+        '• Keating-Owen Child Labor',
+        '• Segregated federal offices'
+      ]
+    }
+  ];
+
+  const colBlocks = cols.map((c) => [
+    `<rect x="${c.x}" y="42" width="136" height="142" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.3"/>`,
+    `<rect x="${c.x}" y="42" width="136" height="22" rx="4" fill="${c.color}" fill-opacity="0.16" stroke="${c.color}" stroke-width="1"/>`,
+    label(c.x + 68, 56, c.title, { fill: c.color, size: 4.9, anchor: 'middle' }),
+    ...c.rows.map((r, i) => label(c.x + 8, 80 + i * 16, r, { fill: i % 2 === 0 ? CRT.green : CRT.muted, size: 4.2, weight: 'normal' }))
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'PROGRESSIVE PRESIDENTS COMPARISON MATRIX (1901–1917)', { fill: CRT.green, size: 8.3 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    colBlocks,
+    `<rect x="14" y="194" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, 'ALL THREE EXPANDED FEDERAL ECONOMIC REGULATION—YET PROGRESSIVE PRESIDENTS LARGELY IGNORED OR EXPANDED SEGREGATION.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Comparison matrix of Progressive Era presidents Theodore Roosevelt (Square Deal), William Howard Taft, and Woodrow Wilson (New Freedom) across trusts, tariffs, banking, conservation, and civil rights', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 41. Unit 7 — Horizontal Timeline (1898 → 1920)
+// ---------------------------------------------------------------------------
+function renderUnit7Timeline() {
+  const events = [
+    { x: 44, date: '1898', title: 'SPAN.-AM. WAR', sub: '& HAWAII ANNEX.', color: CRT.red, up: true },
+    { x: 116, date: '1906', title: 'MEAT INSP. ACT', sub: '& PURE FOOD ACT', color: CRT.cyan, up: false },
+    { x: 190, date: '1911', title: 'TRIANGLE FIRE', sub: 'LABOR SAFETY LAWS', color: CRT.amber, up: true },
+    { x: 264, date: '1913', title: 'FED / 16TH / 17TH', sub: 'TAX & BANKING', color: CRT.green, up: false },
+    { x: 338, date: '1914', title: 'PANAMA CANAL', sub: '& CLAYTON / FTC', color: CRT.cyan, up: true },
+    { x: 412, date: '1920', title: '19TH AMENDMENT', sub: 'WOMEN’S SUFFRAGE', color: CRT.green, up: false }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.4, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 4.3, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 3.7, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'UNIT 7 TIMELINE · PROGRESSIVE ERA & U.S. IMPERIALISM (1898 → 1920)', { fill: CRT.green, size: 8.0 }),
+    `<line x1="16" y1="104" x2="438" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="448,104 437,99 437,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '1898–1914 PROPELLED THE U.S. INTO OVERSEAS EMPIRE IN THE PACIFIC AND CARIBBEAN.', { fill: CRT.muted, size: 4.3, weight: 'normal' }),
+    label(24, 204, '1906–1920 EXPANDED FEDERAL REGULATION, TAXATION, BANKING, AND WOMEN’S VOTING RIGHTS AT HOME.', { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline of Unit 7 from 1898 Hawaii annexation and Spanish-American War through 1906 Meat Inspection Act, 1911 Triangle Shirtwaist Fire, 1913 Federal Reserve and 16th and 17th Amendments, and 1914 Panama Canal to 1920 19th Amendment', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
+// 42. Unit 8 — Western Front & AEF Offensives Map (1917–1918)
+// ---------------------------------------------------------------------------
+function renderWw1AefMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · AEF BREAKTHROUGH & STALEMATE' : tier === 'standard' ? 'STANDARD · WESTERN FRONT OFFENSIVES' : 'HONORS · AEF IN FRANCE (1917–1918)';
+
+  const battles = [
+    { x: 162, y: 112, name: 'CHÂTEAU-THIERRY', sub: 'BELLEAU WOOD (JUNE 1918)', color: CRT.cyan },
+    { x: 288, y: 124, name: 'ST. MIHIEL', sub: 'SEPT. 1918', color: CRT.amber },
+    { x: 242, y: 84, name: 'MEUSE–ARGONNE', sub: 'SEPT.–NOV. 1918', color: CRT.red }
+  ];
+
+  const battleMarkers = battles.map((b) => [
+    `<circle cx="${b.x}" cy="${b.y}" r="4.5" fill="${b.color}" stroke="${CRT.bg}" stroke-width="1"/>`,
+    label(b.x, b.y - 8, b.name, { fill: b.color, size: 4.5, anchor: 'middle' }),
+    label(b.x, b.y + 12, b.sub, { fill: CRT.muted, size: 3.7, anchor: 'middle', weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'WESTERN FRONT & AEF OFFENSIVES IN FRANCE (1917–1918)', { fill: CRT.green, size: 8.1 }),
+    label(14, 30, `${tierLabel} · GEN. JOHN J. PERSHING & HARLEM HELLFIGHTERS (369TH)`, { fill: CRT.muted, size: 4.8, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // Regions
+    label(46, 62, 'BELGIUM', { fill: CRT.muted, size: 4.8 }),
+    label(384, 64, 'GERMANY', { fill: CRT.red, size: 5.4 }),
+    label(68, 168, 'PARIS', { fill: CRT.green, size: 5.2 }),
+    `<circle cx="96" cy="164" r="4" fill="${CRT.green}"/>`,
+    // Trench stalemate line (1914-1918)
+    `<path d="M98 50 L118 76 L154 92 L220 96 L296 116 L326 156" fill="none" stroke="${CRT.amber}" stroke-width="2" stroke-dasharray="5 3"/>`,
+    label(122, 62, 'WESTERN FRONT TRENCH LINE', { fill: CRT.amber, size: 4.2 }),
+    // AEF advance arrows
+    arrow(104, 158, 156, 118, CRT.cyan, 1.6),
+    arrow(170, 112, 236, 90, CRT.red, 1.8),
+    arrow(288, 146, 288, 130, CRT.amber, 1.6),
+    battleMarkers,
+    // Armistice box
+    `<rect x="318" y="84" width="116" height="44" rx="3" fill="${CRT.bg}" stroke="${CRT.green}" stroke-width="1.1"/>`,
+    label(376, 100, 'ARMISTICE DAY', { fill: CRT.green, size: 4.9, anchor: 'middle' }),
+    label(376, 112, 'NOV. 11, 1918 (11:00 AM)', { fill: CRT.muted, size: 4.0, anchor: 'middle', weight: 'normal' }),
+    label(376, 122, '2M+ AEF IN FRANCE', { fill: CRT.cyan, size: 4.0, anchor: 'middle' }),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'FRESH U.S. TROOPS & CONVOY ESCORTS BROKE THE 4-YEAR STALEMATE, CULMINATING IN THE MEUSE–ARGONNE OFFENSIVE.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('War map of the Western Front in northeastern France showing the trench stalemate line, Paris, Belleau Wood and Chateau-Thierry, St. Mihiel, the Meuse-Argonne Offensive, and Armistice Day on November 11, 1918', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 43. Unit 8 — The Great Migration Map (1916–1930)
+// ---------------------------------------------------------------------------
+function renderGreatMigrationMap(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · PUSH-PULL FACTORS & RED SUMMER' : tier === 'standard' ? 'STANDARD · SOUTH TO NORTH & WEST' : 'HONORS · THE GREAT MIGRATION (1916–1930)';
+
+  const hubs = [
+    { x: 224, y: 68, name: 'CHICAGO', color: CRT.cyan },
+    { x: 274, y: 66, name: 'DETROIT', color: CRT.cyan },
+    { x: 316, y: 78, name: 'CLEVELAND', color: CRT.cyan },
+    { x: 374, y: 84, name: 'PHILADELPHIA', color: CRT.green },
+    { x: 392, y: 64, name: 'NEW YORK / HARLEM', color: CRT.green },
+    { x: 58, y: 122, name: 'LOS ANGELES / OAKLAND', color: CRT.amber }
+  ];
+
+  const hubEls = hubs.map((h) => [
+    `<circle cx="${h.x}" cy="${h.y}" r="4.2" fill="${h.color}" stroke="${CRT.bg}" stroke-width="1"/>`,
+    label(h.x, h.y - 8, h.name, { fill: h.color, size: 4.3, anchor: 'middle' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'THE GREAT MIGRATION: SOUTH-TO-NORTH & WEST ROUTES (1916–1930)', { fill: CRT.green, size: 8.0 }),
+    label(14, 30, `${tierLabel} · 1.5M+ BLACK SOUTHERNERS RELOCATED`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="432" height="150" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1.2"/>`,
+    // Southern origin zone
+    `<rect x="174" y="132" width="212" height="46" rx="4" fill="${CRT.amber}" fill-opacity="0.14" stroke="${CRT.amber}" stroke-width="1.2"/>`,
+    label(280, 152, 'SOUTHERN ORIGIN STATES (JIM CROW & SHARECROPPING)', { fill: CRT.amber, size: 4.7, anchor: 'middle' }),
+    label(280, 166, 'MS · AL · GA · SC · NC · VA · LA · TX', { fill: CRT.muted, size: 4.2, anchor: 'middle', weight: 'normal' }),
+    // Migration arrows
+    arrow(224, 132, 224, 74, CRT.cyan, 1.8),
+    arrow(258, 132, 274, 72, CRT.cyan, 1.6),
+    arrow(294, 132, 316, 84, CRT.cyan, 1.6),
+    arrow(342, 132, 372, 90, CRT.green, 1.8),
+    arrow(364, 132, 390, 70, CRT.green, 1.8),
+    arrow(174, 150, 66, 126, CRT.amber, 1.5, true),
+    hubEls,
+    // Callout box on push/pull
+    `<rect x="24" y="54" width="136" height="52" rx="3" fill="${CRT.bg}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(32, 68, 'PUSH: JIM CROW & BOLL WEEVIL', { fill: CRT.red, size: 4.1 }),
+    label(32, 81, 'PULL: WWI FACTORY JOBS & VOTE', { fill: CRT.green, size: 4.1 }),
+    label(32, 94, 'RESULT: HARLEM RENAISSANCE', { fill: CRT.cyan, size: 4.1 }),
+    `<rect x="14" y="198" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 212, 'MIGRATION BUILT VIBRANT URBAN COMMUNITIES YET MET RED SUMMER (1919) VIOLENCE & HOUSING SEGREGATION.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Map of the Great Migration (1916-1930) tracing routes from Southern states to Chicago, Detroit, Cleveland, Philadelphia, New York Harlem, and California cities alongside push and pull factors', body, '0 0 460 230');
+}
+
+// ---------------------------------------------------------------------------
+// 44. Unit 8 — 1920s Consumer Boom vs. Inequality Chart
+// ---------------------------------------------------------------------------
+function render1920sBoomChart(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · SPECULATION & FARM DEPRESSION' : tier === 'standard' ? 'STANDARD · 1920S CONSUMER BOOM' : 'HONORS · PROSPERITY VS. UNEVEN GROWTH';
+
+  const metrics = [
+    { x: 40, title: 'AUTO REG.', start: '8M (1920)', end: '23M (1929)', pct: 86, color: CRT.cyan },
+    { x: 145, title: 'RADIO HOMES', start: '0.1M (1922)', end: '10M+ (1929)', pct: 78, color: CRT.green },
+    { x: 250, title: 'DOW JONES', start: '72 (1921)', end: '381 (1929)', pct: 95, color: CRT.amber },
+    { x: 355, title: 'FARM INCOME', start: 'FLAT / FALLING', end: 'DEBT CRISIS', pct: 22, color: CRT.red }
+  ];
+
+  const baseY = 164;
+  const maxH = 104;
+  const bars = metrics.map((m) => {
+    const h = Math.round((m.pct / 100) * maxH);
+    const y = baseY - h;
+    return [
+      `<rect x="${m.x}" y="${y}" width="66" height="${h}" rx="2" fill="${m.color}" fill-opacity="0.28" stroke="${m.color}" stroke-width="1.4"/>`,
+      label(m.x + 33, y - 14, m.end, { fill: m.color, size: 4.5, anchor: 'middle' }),
+      label(m.x + 33, y - 5, m.start, { fill: CRT.muted, size: 3.8, anchor: 'middle', weight: 'normal' }),
+      label(m.x + 33, baseY + 13, m.title, { fill: CRT.green, size: 4.9, anchor: 'middle' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, '1920S CONSUMER BOOM VS. FARM STAGNATION (1920–1929)', { fill: CRT.green, size: 8.2 }),
+    label(14, 30, `${tierLabel} · INSTALLMENT CREDIT & MARGIN BUYING`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<line x1="32" y1="${baseY}" x2="438" y2="${baseY}" stroke="${CRT.green}" stroke-width="1.4"/>`,
+    ...[25, 50, 75, 100].map((t) => {
+      const ty = baseY - Math.round((t / 100) * maxH);
+      return `<line x1="32" y1="${ty}" x2="438" y2="${ty}" stroke="${CRT.green}" stroke-opacity="0.12" stroke-width="0.9"/>`;
+    }),
+    bars,
+    `<rect x="14" y="188" width="432" height="24" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 203, 'WHILE AUTOS, RADIOS & STOCKS SOARED ON CREDIT, FARMERS & TEXTILE WORKERS FACED DEPRESSION BEFORE 1929.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Bar chart comparing 1920s economic indicators showing surging automobile ownership, radio adoption, and Dow Jones stock prices contrasted with stagnant and falling farm income', body, '0 0 460 222');
+}
+
+// ---------------------------------------------------------------------------
+// 45. Unit 8 — Political Cartoon: "The Gap in the Bridge" (1919)
+// ---------------------------------------------------------------------------
+function renderRedScareLeagueCartoon(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · COLLECTIVE SECURITY VS. UNILATERALISM' : 'HONORS · "THE GAP IN THE BRIDGE" (PUNCH, 1919)';
+
+  const callouts = [
+    { y: 46, title: '1. LEAGUE OF NATIONS BRIDGE', line1: 'Britain, France & Italy form', line2: 'the stone arch of peace', color: CRT.cyan },
+    { y: 94, title: '2. MISSING KEYSTONE (U.S.A.)', line1: 'Gap in center weakens the', line2: 'entire postwar security arch', color: CRT.red },
+    { y: 142, title: '3. UNCLE SAM RECLINING', line1: 'Leaning on the U.S.A. block,', line2: 'refusing Senate ratification', color: CRT.amber }
+  ].map((c) => [
+    `<rect x="266" y="${c.y}" width="200" height="40" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.1"/>`,
+    label(274, c.y + 13, c.title, { fill: c.color, size: 5.1 }),
+    label(274, c.y + 24, c.line1, { fill: CRT.green, size: 4.4, weight: 'normal' }),
+    label(274, c.y + 34, c.line2, { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, 'POLITICAL CARTOON: LEONARD RAVEN-HILL, "THE GAP IN THE BRIDGE" (1919)', { fill: CRT.green, size: 7.7 }),
+    label(14, 30, `${tierLabel} · PUNCH MAGAZINE (DEC. 10, 1919)`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    `<rect x="14" y="42" width="242" height="162" rx="4" fill="${CRT.panel}" stroke="${CRT.green}" stroke-width="1.3"/>`,
+    label(135, 56, 'LEAGUE OF NATIONS ARCH', { fill: CRT.cyan, size: 5.2, anchor: 'middle' }),
+    // Left and right bridge stones
+    `<rect x="24" y="72" width="44" height="32" rx="2" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(46, 91, 'BELGIUM', { fill: CRT.cyan, size: 4.1, anchor: 'middle' }),
+    `<rect x="72" y="66" width="44" height="32" rx="2" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(94, 85, 'FRANCE', { fill: CRT.cyan, size: 4.2, anchor: 'middle' }),
+    // Missing keystone gap
+    `<rect x="120" y="62" width="32" height="32" rx="2" fill="${CRT.red}" fill-opacity="0.16" stroke="${CRT.red}" stroke-width="1.4" stroke-dasharray="3 2"/>`,
+    label(136, 81, 'GAP', { fill: CRT.red, size: 5.2, anchor: 'middle' }),
+    `<rect x="156" y="66" width="44" height="32" rx="2" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(178, 85, 'ENGLAND', { fill: CRT.cyan, size: 4.1, anchor: 'middle' }),
+    `<rect x="204" y="72" width="42" height="32" rx="2" fill="${CRT.bg}" stroke="${CRT.cyan}" stroke-width="1.2"/>`,
+    label(225, 91, 'ITALY', { fill: CRT.cyan, size: 4.2, anchor: 'middle' }),
+    // Uncle Sam + unused keystone below
+    `<rect x="64" y="138" width="142" height="52" rx="3" fill="${CRT.bg}" stroke="${CRT.amber}" stroke-width="1.2"/>`,
+    label(135, 156, 'KEYSTONE: "U.S.A."', { fill: CRT.amber, size: 5.4, anchor: 'middle' }),
+    label(135, 170, 'UNCLE SAM REFUSES TO PLACE IT', { fill: CRT.muted, size: 4.2, anchor: 'middle', weight: 'normal' }),
+    label(135, 182, '(SENATE REJECTION · ARTICLE X)', { fill: CRT.red, size: 4.0, anchor: 'middle' }),
+    callouts,
+    arrow(256, 68, 264, 68, CRT.cyan, 1.3),
+    arrow(256, 114, 264, 114, CRT.red, 1.3),
+    arrow(256, 162, 264, 162, CRT.amber, 1.3),
+    `<rect x="14" y="212" width="452" height="20" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 225, 'WITHOUT U.S. MEMBERSHIP, THE LEAGUE OF NATIONS LACKED CREDIBLE DETERRENCE AGAINST AGGRESSION IN THE 1930S.', { fill: CRT.muted, size: 4.3, weight: 'normal' })
+  ].join('');
+
+  return frame('Retro-OS CRT analysis of Leonard Raven-Hills December 1919 Punch cartoon The Gap in the Bridge showing the League of Nations arch missing its central U.S.A. keystone', body, '0 0 480 242');
+}
+
+// ---------------------------------------------------------------------------
+// 46. Unit 8 — 1920s Modernism vs. Traditionalism Matrix
+// ---------------------------------------------------------------------------
+function renderCultureClashesMatrix(track = 'honors') {
+  const tier = String(track || 'honors').toLowerCase();
+  const tierLabel = tier === 'advanced' ? 'ADVANCED · URBAN-RURAL DIVIDE & EUGENICS' : 'HONORS · 1920S CULTURE CLASHES';
+
+  const cols = [
+    {
+      title: 'URBAN MODERNISM & RENAISSANCE',
+      color: CRT.cyan,
+      x: 14,
+      rows: [
+        '• Harlem Renaissance (Hughes, Hurston)',
+        '• Jazz Age (Ellington, Armstrong)',
+        '• Flappers & women’s 19th Amend. vote',
+        '• Scopes Trial: Clarence Darrow',
+        '• Speakeasies & urban bootlegging',
+        '• Lost Generation (Fitzgerald/Hemingway)'
+      ]
+    },
+    {
+      title: 'TRADITIONALISM & BACKLASH',
+      color: CRT.amber,
+      x: 236,
+      rows: [
+        '• Second KKK (anti-Black, Catholic, Jewish)',
+        '• Immigration Act of 1924 (National Origins)',
+        '• Sacco & Vanzetti trial (nativist fear)',
+        '• Scopes Trial: William Jennings Bryan',
+        '• Prohibition (18th Amend. / Volstead Act)',
+        '• Eugenics & fundamentalist revival'
+      ]
+    }
+  ];
+
+  const blocks = cols.map((c) => [
+    `<rect x="${c.x}" y="42" width="210" height="142" rx="4" fill="${CRT.panel}" stroke="${c.color}" stroke-width="1.3"/>`,
+    `<rect x="${c.x}" y="42" width="210" height="22" rx="4" fill="${c.color}" fill-opacity="0.16" stroke="${c.color}" stroke-width="1"/>`,
+    label(c.x + 105, 56, c.title, { fill: c.color, size: 5.0, anchor: 'middle' }),
+    ...c.rows.map((r, i) => label(c.x + 10, 80 + i * 17, r, { fill: i % 2 === 0 ? CRT.green : CRT.muted, size: 4.3, weight: 'normal' }))
+  ].join('')).join('');
+
+  const body = [
+    label(14, 18, '1920S CULTURE WARS: MODERNISM VS. TRADITIONALISM', { fill: CRT.green, size: 8.3 }),
+    label(14, 30, `${tierLabel}`, { fill: CRT.muted, size: 4.9, weight: 'normal' }),
+    blocks,
+    `<rect x="14" y="194" width="432" height="22" rx="3" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 208, 'THE 1920 CENSUS MARKED THE FIRST URBAN MAJORITY—IGNITING CLASHES OVER RACE, RELIGION, GENDER & IMMIGRATION.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Two-column comparison matrix contrasting 1920s urban modernism (Harlem Renaissance, Jazz Age, flappers, Clarence Darrow) with traditionalist backlash (Second KKK, 1924 Immigration Act, Sacco and Vanzetti, William Jennings Bryan, Prohibition)', body, '0 0 460 226');
+}
+
+// ---------------------------------------------------------------------------
+// 47. Unit 8 — Horizontal Timeline (1915 → 1929)
+// ---------------------------------------------------------------------------
+function renderUnit8Timeline() {
+  const events = [
+    { x: 40, date: '1915', title: 'LUSITANIA SUNK', sub: 'SUBMARINE CRISIS', color: CRT.red, up: true },
+    { x: 102, date: '1917', title: 'U.S. ENTRY / ESP.', sub: 'MOBILIZATION', color: CRT.amber, up: false },
+    { x: 164, date: '1919', title: 'VERSAILLES / RED', sub: 'SCHENCK & SCARE', color: CRT.red, up: true },
+    { x: 226, date: '1920', title: '19TH AMENDMENT', sub: 'WOMEN’S VOTE', color: CRT.green, up: false },
+    { x: 288, date: '1924', title: 'QUOTA ACT', sub: 'NATIVIST LIMITS', color: CRT.amber, up: true },
+    { x: 350, date: '1925', title: 'SCOPES TRIAL', sub: 'CULTURE CLASH', color: CRT.cyan, up: false },
+    { x: 414, date: '1929', title: 'BOOM PEAK', sub: 'CRASH EVE', color: CRT.green, up: true }
+  ];
+
+  const marks = events.map((e) => {
+    const stemY = e.up ? 72 : 136;
+    const dateY = e.up ? 51 : 150;
+    const titleY = e.up ? 60 : 159;
+    const subY = e.up ? 68 : 167;
+    return [
+      `<line x1="${e.x}" y1="104" x2="${e.x}" y2="${stemY}" stroke="${e.color}" stroke-width="1.3"/>`,
+      `<circle cx="${e.x}" cy="104" r="3.4" fill="${e.color}" stroke="${CRT.bg}" stroke-width="0.9"/>`,
+      label(e.x, dateY, e.date, { fill: e.color, size: 5.3, anchor: 'middle' }),
+      label(e.x, titleY, e.title, { fill: CRT.green, size: 4.2, anchor: 'middle' }),
+      label(e.x, subY, e.sub, { fill: CRT.muted, size: 3.6, anchor: 'middle', weight: 'normal' })
+    ].join('');
+  }).join('');
+
+  const body = [
+    label(14, 18, 'UNIT 8 TIMELINE · WORLD WAR I & THE ROARING TWENTIES (1915 → 1929)', { fill: CRT.green, size: 8.0 }),
+    `<line x1="16" y1="104" x2="438" y2="104" stroke="${CRT.green}" stroke-width="2.2"/>`,
+    `<polygon points="448,104 437,99 437,109" fill="${CRT.green}"/>`,
+    marks,
+    `<rect x="14" y="182" width="432" height="28" rx="4" fill="${CRT.panel}" stroke="${CRT.greenDim}" stroke-width="1"/>`,
+    label(24, 194, '1915–1919 WWI MOBILIZATION EXPANDED FEDERAL POWER, CURBED SPEECH & TRIGGERED POSTWAR RED SCARE.', { fill: CRT.muted, size: 4.2, weight: 'normal' }),
+    label(24, 204, '1920–1929 CONSUMER BOOM & HARLEM RENAISSANCE COEXISTED WITH NATIVISM, KLAN REVIVAL & FARM DEBT.', { fill: CRT.muted, size: 4.2, weight: 'normal' })
+  ].join('');
+
+  return frame('Horizontal timeline of Unit 8 from 1915 Lusitania sinking through 1917 U.S. WWI entry and Espionage Act, 1919 Versailles Treaty and Red Scare, 1920 19th Amendment, 1924 Immigration Act, and 1925 Scopes Trial to 1929 crash eve', body, '0 0 460 220');
+}
+
+// ---------------------------------------------------------------------------
 // Registry & Export API
 // ---------------------------------------------------------------------------
 export const FIGURES = {
@@ -2041,6 +3236,150 @@ export const FIGURES = {
     title: 'Unit 4 Timeline: Sectional Crisis, Civil War & Emancipation (1848–1865)',
     caption: 'Horizontal timeline from the 1848 Treaty of Guadalupe Hidalgo through the 1854 Kansas–Nebraska Act, 1857 Dred Scott ruling, 1860 Election of Lincoln & Secession, and 1863 Emancipation / Gettysburg & Vicksburg to 1865 Appomattox & the 13th Amendment.',
     render: renderUnit4Timeline
+  },
+  'hist-g11-u5-recon-districts-map': {
+    id: 'hist-g11-u5-recon-districts-map',
+    title: 'The Five Military Reconstruction Districts (1867)',
+    caption: 'Map of the five Military Reconstruction Districts created by the Reconstruction Acts of 1867, showing state assignments, Tennessee’s 1866 exemption, and readmission dates (1868–1870).',
+    render: renderReconDistrictsMap
+  },
+  'hist-g11-u5-sharecropping-diagram': {
+    id: 'hist-g11-u5-sharecropping-diagram',
+    title: 'The Cycle of Debt in Sharecropping',
+    caption: 'Flow diagram tracing how land leasing, high-interest crop-lien credit, falling cotton prices, and landlord-kept accounts trapped freedpeople and poor whites in perpetual debt.',
+    render: renderSharecroppingDiagram
+  },
+  'hist-g11-u5-nast-cartoon': {
+    id: 'hist-g11-u5-nast-cartoon',
+    title: 'Political Cartoon Analysis: Thomas Nast, "The Union as It Was" (1874)',
+    caption: 'Retro-OS CRT analysis of Thomas Nast’s October 1874 Harper’s Weekly cartoon depicting the KKK and White League uniting above a threatened freed family and burned schoolhouse.',
+    render: renderNastUnionCartoon
+  },
+  'hist-g11-u5-voter-drop-chart': {
+    id: 'hist-g11-u5-voter-drop-chart',
+    title: 'Black Male Voter Registration in Mississippi (1867–1892)',
+    caption: 'Bar chart contrasting roughly 90% Black male voter registration in Mississippi during Reconstruction (1867–1875) with its collapse to roughly 6% by 1892 after the 1890 Mississippi Plan.',
+    render: renderVoterDropChart
+  },
+  'hist-g11-u5-plans-matrix': {
+    id: 'hist-g11-u5-plans-matrix',
+    title: 'Reconstruction Plans Comparison Matrix (1863–1868)',
+    caption: 'Comparison matrix of Lincoln’s 10% Plan, Andrew Johnson’s Presidential Reconstruction, and Radical Republicans’ Congressional Reconstruction.',
+    render: renderReconPlansMatrix
+  },
+  'hist-g11-u5-timeline': {
+    id: 'hist-g11-u5-timeline',
+    title: 'Unit 5 Timeline: Reconstruction & the Rise of Jim Crow (1865–1896)',
+    caption: 'Horizontal timeline from the 1865 13th Amendment, 1868 14th Amendment, and 1870 15th Amendment through the 1877 Compromise of 1877 to 1896 Plessy v. Ferguson.',
+    render: renderUnit5Timeline
+  },
+  'hist-g11-u6-monopoly-cartoon': {
+    id: 'hist-g11-u6-monopoly-cartoon',
+    title: 'Political Cartoon Analysis: Joseph Keppler, "The Bosses of the Senate" (1889)',
+    caption: 'Retro-OS CRT analysis of Joseph Keppler’s 1889 Puck cartoon showing oversized corporate trusts looming over tiny senators while the People’s Entrance remains bolted shut.',
+    render: renderMonopolyCartoon
+  },
+  'hist-g11-u6-immigration-chart': {
+    id: 'hist-g11-u6-immigration-chart',
+    title: '"Old" vs. "New" Immigration Waves (1860–1900)',
+    caption: 'Grouped bar chart comparing Northern/Western European ("Old") immigration against Southern/Eastern European and Asian ("New") immigration from the 1860s through the 1890s.',
+    render: renderImmigrationChart
+  },
+  'hist-g11-u6-west-reservations-map': {
+    id: 'hist-g11-u6-west-reservations-map',
+    title: 'The American West: Railroads, Reservations & Resistance (1862–1890)',
+    caption: 'Map of transcontinental railroads, Native reservations, the 1877 Nez Perce route, the Battle of Little Bighorn (1876), and the Wounded Knee Massacre (1890).',
+    render: renderWestReservationsMap
+  },
+  'hist-g11-u6-union-strikes-matrix': {
+    id: 'hist-g11-u6-union-strikes-matrix',
+    title: 'Gilded Age Labor Unions & Major Strikes (1877–1894)',
+    caption: 'Comparison matrix of the Knights of Labor and the American Federation of Labor alongside the 1877 Railroad Strike, 1886 Haymarket Affair, 1892 Homestead Strike, and 1894 Pullman Strike.',
+    render: renderUnionStrikesMatrix
+  },
+  'hist-g11-u6-1896-election-map': {
+    id: 'hist-g11-u6-1896-election-map',
+    title: 'Presidential Election of 1896: McKinley vs. Bryan',
+    caption: 'Electoral map contrasting William McKinley’s industrial North, Midwest, and Pacific Coast coalition (271 EV) with William Jennings Bryan’s agrarian South and Rockies coalition (176 EV).',
+    render: render1896ElectionMap
+  },
+  'hist-g11-u6-timeline': {
+    id: 'hist-g11-u6-timeline',
+    title: 'Unit 6 Timeline: The Gilded Age & Industrial America (1869–1896)',
+    caption: 'Horizontal timeline from the 1869 Transcontinental Railroad through 1877 Great Railroad Strike, 1882 Chinese Exclusion Act, 1886 Haymarket Affair, 1887 Dawes Act / ICA, and 1890 Sherman Antitrust / Wounded Knee to 1896 Cross of Gold.',
+    render: renderUnit6Timeline
+  },
+  'hist-g11-u7-imperialism-map': {
+    id: 'hist-g11-u7-imperialism-map',
+    title: 'U.S. Imperialism: Pacific & Caribbean Expansion (1898–1914)',
+    caption: 'Map of U.S. overseas expansion showing Hawaii, Guam, the Philippines, Open Door spheres in China, Cuba (Platt Amendment), Puerto Rico, and the Panama Canal.',
+    render: renderImperialismMap
+  },
+  'hist-g11-u7-progressive-amendments-matrix': {
+    id: 'hist-g11-u7-progressive-amendments-matrix',
+    title: 'Progressive Era Constitutional Amendments (1913–1920)',
+    caption: 'Four-part matrix detailing the 16th Amendment (Income Tax), 17th Amendment (Direct Senators), 18th Amendment (Prohibition), and 19th Amendment (Women’s Suffrage).',
+    render: renderProgressiveAmendmentsMatrix
+  },
+  'hist-g11-u7-big-stick-cartoon': {
+    id: 'hist-g11-u7-big-stick-cartoon',
+    title: 'Political Cartoon Analysis: "The World’s Constable" (1905)',
+    caption: 'Retro-OS CRT analysis of Louis Dalrymple’s 1905 Judge cartoon depicting Theodore Roosevelt wielding a "Big Stick" as international policeman under the Roosevelt Corollary.',
+    render: renderBigStickCartoon
+  },
+  'hist-g11-u7-1912-election-chart': {
+    id: 'hist-g11-u7-1912-election-chart',
+    title: 'Election of 1912: Four-Way Popular vs. Electoral Vote',
+    caption: 'Grouped bar chart comparing popular vote share and electoral votes for Woodrow Wilson, Theodore Roosevelt, William Howard Taft, and Eugene V. Debs.',
+    render: render1912ElectionChart
+  },
+  'hist-g11-u7-presidents-matrix': {
+    id: 'hist-g11-u7-presidents-matrix',
+    title: 'Progressive Presidents Comparison Matrix (1901–1917)',
+    caption: 'Comparison matrix of Theodore Roosevelt (Square Deal), William Howard Taft, and Woodrow Wilson (New Freedom) across trusts, tariffs, banking, conservation, and race.',
+    render: renderPresidentsMatrix
+  },
+  'hist-g11-u7-timeline': {
+    id: 'hist-g11-u7-timeline',
+    title: 'Unit 7 Timeline: Progressive Era & U.S. Imperialism (1898–1920)',
+    caption: 'Horizontal timeline from 1898 Hawaii/Spanish-American War through 1906 Meat Inspection, 1911 Triangle Fire, 1913 Fed/16th/17th Amendments, and 1914 Panama Canal to 1920 19th Amendment.',
+    render: renderUnit7Timeline
+  },
+  'hist-g11-u8-ww1-aef-map': {
+    id: 'hist-g11-u8-ww1-aef-map',
+    title: 'Western Front & AEF Offensives in France (1917–1918)',
+    caption: 'War map of the Western Front showing the trench line, Belleau Wood / Château-Thierry, St. Mihiel, the Meuse–Argonne Offensive, and Armistice Day (Nov. 11, 1918).',
+    render: renderWw1AefMap
+  },
+  'hist-g11-u8-great-migration-map': {
+    id: 'hist-g11-u8-great-migration-map',
+    title: 'The Great Migration: South-to-North & West Routes (1916–1930)',
+    caption: 'Migration map tracing routes from the Jim Crow South to Chicago, Detroit, Cleveland, Philadelphia, New York/Harlem, and California cities.',
+    render: renderGreatMigrationMap
+  },
+  'hist-g11-u8-1920s-boom-chart': {
+    id: 'hist-g11-u8-1920s-boom-chart',
+    title: '1920s Consumer Boom vs. Farm Stagnation (1920–1929)',
+    caption: 'Bar chart contrasting surging automobile ownership, radio adoption, and Dow Jones stock prices with stagnant and falling farm income.',
+    render: render1920sBoomChart
+  },
+  'hist-g11-u8-red-scare-league-cartoon': {
+    id: 'hist-g11-u8-red-scare-league-cartoon',
+    title: 'Political Cartoon Analysis: "The Gap in the Bridge" (1919)',
+    caption: 'Retro-OS CRT analysis of Punch’s December 1919 cartoon depicting the League of Nations arch missing its central U.S.A. keystone.',
+    render: renderRedScareLeagueCartoon
+  },
+  'hist-g11-u8-culture-clashes-matrix': {
+    id: 'hist-g11-u8-culture-clashes-matrix',
+    title: '1920s Culture Wars: Modernism vs. Traditionalism',
+    caption: 'Comparison matrix contrasting Harlem Renaissance, Jazz Age, flappers, and Scopes defense with the Second KKK, 1924 Quota Act, Sacco & Vanzetti, and Prohibition.',
+    render: renderCultureClashesMatrix
+  },
+  'hist-g11-u8-timeline': {
+    id: 'hist-g11-u8-timeline',
+    title: 'Unit 8 Timeline: World War I & the Roaring Twenties (1915–1929)',
+    caption: 'Horizontal timeline from 1915 Lusitania through 1917 U.S. entry, 1919 Versailles/Red Scare, 1920 19th Amendment, 1924 Quota Act, and 1925 Scopes Trial to 1929 crash eve.',
+    render: renderUnit8Timeline
   }
 };
 

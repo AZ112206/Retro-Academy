@@ -1,0 +1,1971 @@
+{
+  "id": "us_history-standard",
+  "subject": "us_history",
+  "title": "U.S. History: Civil War to Present",
+  "shortTitle": "U.S. HISTORY",
+  "tagline": "Grade 11 · Units 4–15 · Starts at 1861 Civil War",
+  "edition": "Retro Academy History · Grade 11",
+  "gradeBand": "High School · Grade 11 · Standard",
+  "track": "standard",
+  "units": [
+    {
+      "id": "unit-4",
+      "unitNumber": 4,
+      "title": "Unit 4: Sectional Crisis & the Civil War",
+      "summary": "Picking up in 1861 after decades of sectional conflict over westward expansion and slavery, this unit traces how the Union and Confederacy mobilized armies, industries, and home fronts across four years of devastating war—transforming a struggle to preserve the United States into a revolution that abolished slavery and reshaped the nation.",
+      "chapters": [
+        {
+          "id": "ch-11",
+          "chapterNumber": 11,
+          "title": "Outbreak, Strategy & the Eastern/Western Theaters (1861 – 1863)",
+          "pageRange": "4–19",
+          "essentialQuestion": "How did the Union and Confederacy mobilize different resources and strategies—and why did early battles prove the war would be long and devastating?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Contrast the main advantages and war goals in the conflict between the Union vs. Confederacy in 1861.",
+              "Compare the leadership challenges faced by President Abraham Lincoln and Confederate President Jefferson Davis at the start of the war.",
+              "Explain why the Confederate attack on Fort Sumter (1861) triggered full-scale war and why keeping the border states in the Union was vital to Lincoln.",
+              "Describe the three main parts of the Union’s Anaconda Plan and why the Battle of Bull Run shattered hopes for a quick victory.",
+              "Contrast the military roles of Robert E. Lee in the Eastern Theater and Ulysses S. Grant in the Western Theater between 1861 and 1863.",
+              "Explain how the Battle of Antietam (1862), the Battle of Gettysburg (1863), and the Battle of Vicksburg (1863) together turned the tide of the Civil War."
+            ],
+            "checkUnderstanding": [
+              "Before Fort Sumter, how did disputes over slavery in western territories and Abraham Lincoln’s 1860 election lead Southern states to secede and form the Confederacy?",
+              "Why was the Confederacy able to win major early battles in Virginia despite the Union’s huge advantages in population, factories, and railroads?",
+              "How did Lincoln’s Gettysburg Address connect the sacrifices of Union soldiers to a broader vision of equality and democratic government?"
+            ],
+            "discussion": [
+              "Which theater of war—the Eastern campaigns culminating at Gettysburg or the Western river campaigns culminating at Vicksburg—played the larger strategic role in weakening the Confederacy by July 1863? Defend your claim with specific evidence."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-11-1",
+              "sectionNumber": "11.1",
+              "title": "Resources, Strategies & Early Battles",
+              "pages": "4–11",
+              "keyFacts": [
+                "ROAD TO 1861 RECAP: Decades of bitter conflict over whether slavery would expand into new western territories—intensified by failed compromises, violence in Kansas, the Supreme Court’s pro-slavery Dred Scott ruling, and Republican Abraham Lincoln’s election in November 1860 on a platform halting slavery’s expansion—prompted seven Deep South states to secede and form the Confederate States of America under Jefferson Davis before Lincoln even took office.",
+                "When Confederate artillery bombarded federal troops at Fort Sumter (1861) in Charleston Harbor on April 12, 1861, Lincoln called for 75,000 volunteers to put down the rebellion; four Upper South states then joined the Confederacy, while Lincoln used careful diplomacy and strategic military force to keep the slaveholding border states (Delaware, Maryland, Kentucky, and Missouri) inside the Union.",
+                "In the clash of Union vs. Confederacy, the North held massive advantages in population (22 million to 9 million, of whom nearly 4 million were enslaved), factories, railroads, farmland, and naval power, adopting Winfield Scott’s Anaconda Plan to blockade Southern ports and split the Confederacy along the Mississippi River, whereas the South fought a mostly defensive war on familiar terrain hoping to outlast Northern willpower and win British or French recognition through cotton diplomacy.",
+                "Confederate victory at the first Battle of Bull Run (July 1861) shattered illusions of a short, bloodless war; over the next year, General Robert E. Lee thwarted Union drives toward Richmond in the East, while Union General Ulysses S. Grant captured key forts and riverways in Tennessee along the path toward controlling the Mississippi Valley."
+              ],
+              "vocab": [
+                {
+                  "term": "Union vs. Confederacy",
+                  "definition": "The two warring sides of the American Civil War (1861–1865): the United States (the Union) fighting to preserve national unity, and the eleven seceded Southern slave states that formed the Confederate States of America (the Confederacy)."
+                },
+                {
+                  "term": "Abraham Lincoln",
+                  "definition": "The sixteenth President of the United States (1861–1865), whose 1860 election triggered Southern secession and who led the Union through the Civil War while transforming the conflict into a fight to end slavery."
+                },
+                {
+                  "term": "Jefferson Davis",
+                  "definition": "Former U.S. senator and secretary of war from Mississippi who served as the only president of the Confederate States of America from 1861 to 1865, struggling to centralize war efforts among states’ rights governors."
+                },
+                {
+                  "term": "Fort Sumter (1861)",
+                  "definition": "A federal island fortress in Charleston Harbor, South Carolina, whose bombardment and capture by Confederate forces on April 12–14, 1861, marked the opening shots of the Civil War."
+                },
+                {
+                  "term": "border states",
+                  "definition": "The four slaveholding states—Delaware, Maryland, Kentucky, and Missouri—that remained loyal to the Union, giving the North vital rivers, rail lines, manpower, and protection around Washington, D.C."
+                },
+                {
+                  "term": "Anaconda Plan",
+                  "definition": "Union General Winfield Scott’s long-term grand strategy to suffocate the Confederate economy through a naval blockade of Southern ports and a military drive down the Mississippi River to cut the South in two."
+                },
+                {
+                  "term": "Battle of Bull Run",
+                  "definition": "The first major land battle of the Civil War (July 21, 1861, also called First Manassas) in Virginia, where a Confederate counterattack routed Union troops and proved the war would be long and costly."
+                },
+                {
+                  "term": "Robert E. Lee",
+                  "definition": "Commander of the Confederate Army of Northern Virginia from 1862 to 1865, renowned for bold battlefield tactics that repeatedly defeated larger Union armies in the Eastern Theater before setbacks at Antietam and Gettysburg."
+                },
+                {
+                  "term": "Ulysses S. Grant",
+                  "definition": "Hard-fighting Union general who won decisive Western victories along the Tennessee, Cumberland, and Mississippi rivers before becoming commander of all Union armies in 1864 and accepting Lee’s surrender."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u4-resources-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Abraham Lincoln, First Inaugural Address (March 4, 1861)",
+                  "type": "Presidential Address · Comparing Viewpoints",
+                  "hook": "Speaking weeks before Fort Sumter, Lincoln pledges not to interfere with slavery where it already exists while insisting that the Union is perpetual and secession is legally impossible. How does Lincoln try to reassure the South without surrendering federal authority?"
+                },
+                {
+                  "title": "Alexander H. Stephens, \"Cornerstone Speech\" (March 21, 1861)",
+                  "type": "Political Speech · Comparing Viewpoints",
+                  "hook": "Confederate Vice President Alexander Stephens declares that the Confederacy’s \"cornerstone\" rests upon racial inequality and African slavery. How does Stephens’s explanation of secession contrast with later claims that the war was unrelated to slavery?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-11-2",
+              "sectionNumber": "11.2",
+              "title": "Antietam, Vicksburg & Gettysburg",
+              "pages": "12–19",
+              "keyFacts": [
+                "Hoping a victory on Northern soil would convince Britain and France to recognize the Confederacy, Robert E. Lee invaded Maryland in September 1862, where cautious Union General George McClellan intercepted him at the Battle of Antietam (1862)—the single bloodiest day in U.S. history, with nearly 23,000 casualties—halting Lee’s advance and giving Lincoln the military momentum to announce the preliminary Emancipation Proclamation.",
+                "In the summer of 1863, Lee marched north into Pennsylvania seeking supplies and a decisive blow against Northern morale, but Union forces under General George Meade held the high ground during the three-day Battle of Gettysburg (1863) (July 1–3) and shattered Pickett’s Charge, inflicting losses from which Lee’s army never fully recovered.",
+                "Just one day after Gettysburg ended, on July 4, 1863, Ulysses S. Grant completed a six-week siege to win the Battle of Vicksburg (1863) in Mississippi, giving the Union total control of the Mississippi River, splitting Texas, Arkansas, and Louisiana off from the rest of the Confederacy, and fulfilling a key goal of the Anaconda Plan.",
+                "Four months later, dedicating a national cemetery on the Pennsylvania battlefield, Lincoln delivered his two-minute Gettysburg Address (November 1863), framing the war not merely as a legal struggle to save the prewar Union, but as \"a new birth of freedom\" testing whether democratic government anchored in human equality could endure."
+              ],
+              "vocab": [
+                {
+                  "term": "Battle of Antietam (1862)",
+                  "definition": "Fought in Maryland on September 17, 1862, the bloodiest single day in American military history; Union forces turned back Lee’s first Northern invasion, discouraging European intervention and enabling Lincoln to issue the preliminary Emancipation Proclamation."
+                },
+                {
+                  "term": "Battle of Vicksburg (1863)",
+                  "definition": "Ulysses S. Grant’s May–July 1863 campaign and siege of a Confederate fortress city overlooking the Mississippi River, whose surrender on July 4, 1863, gave the Union full control of the river and cut the Confederacy in half."
+                },
+                {
+                  "term": "Battle of Gettysburg (1863)",
+                  "definition": "A pivotal three-day battle in Pennsylvania (July 1–3, 1863) in which Union troops turned back Lee’s second invasion of the North, marking the deadliest battle of the Civil War and ending major Confederate offensives."
+                },
+                {
+                  "term": "Gettysburg Address",
+                  "definition": "President Lincoln’s brief, landmark speech on November 19, 1863, dedicating the Soldiers’ National Cemetery at Gettysburg and redefining the Civil War as a test of democracy and \"a new birth of freedom.\""
+                },
+                {
+                  "term": "George McClellan",
+                  "definition": "Union commander who skillfully trained the Army of the Potomac and checked Lee at Antietam in 1862, but whose repeated hesitation to pursue retreating Confederates led Lincoln to remove him and later face him in the 1864 election."
+                },
+                {
+                  "term": "George Meade",
+                  "definition": "Union general appointed to lead the Army of the Potomac just days before the Battle of Gettysburg, where his strong defensive positioning along Cemetery Ridge defeated Lee’s offensive."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u4-civil-war-east-west-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Abraham Lincoln, The Gettysburg Address (November 19, 1863)",
+                  "type": "Presidential Oration · Battlefield & Memory",
+                  "hook": "In 272 words, Lincoln links the Civil War back to the 1776 Declaration of Independence’s promise that \"all men are created equal.\" Why did Lincoln reach back to 1776 rather than 1787 to explain what Union soldiers were dying for?"
+                },
+                {
+                  "title": "Soldiers’ Letters from Antietam and Gettysburg (1862–1863)",
+                  "type": "Personal Correspondence · Battlefield & Memory",
+                  "hook": "Rank-and-file Union and Confederate soldiers write home describing rifled musket fire, artillery barrages, and fields covered with wounded comrades. How do soldiers’ firsthand descriptions of combat compare with idealized home-front images of military glory?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-12",
+          "chapterNumber": 12,
+          "title": "Emancipation & the Wartime Home Front (1861 – 1865)",
+          "pageRange": "20–35",
+          "essentialQuestion": "How did the Civil War transform from a fight to preserve the Union into a revolutionary struggle for emancipation—and how did civilians reshape the home front?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Explain how enslaved people escaping to Union lines as contrabands pressured the federal government to confront slavery early in the war.",
+              "Identify exactly which areas were covered by the Emancipation Proclamation (1863) and why the 13th Amendment (1865) was still required to abolish slavery nationwide.",
+              "Describe the contributions and sacrifices of Black soldiers in the U.S. Colored Troops (USCT), including the 54th Massachusetts Regiment.",
+              "Explain why both sides enacted conscription (draft) laws and what grievances sparked the violent NYC Draft Riots (1863).",
+              "Compare how Union greenbacks and wartime taxes funded the Northern war effort with the inflation and shortages that triggered Southern bread riots.",
+              "Describe how Clara Barton (Red Cross) transformed battlefield nursing while Northern copperheads challenged Lincoln’s wartime policies."
+            ],
+            "checkUnderstanding": [
+              "Why did President Lincoln frame the Emancipation Proclamation as a military necessity, and how did it change both foreign diplomacy and Union war aims?",
+              "In what ways did Black soldiers in the U.S. Colored Troops help win the war while fighting unequal pay and prejudice inside the Union military?",
+              "How did wartime mobilization, inflation, and military drafts test civilian unity and women’s roles on both the Northern and Southern home fronts?"
+            ],
+            "discussion": [
+              "Was emancipation driven more from the top down by President Lincoln and Congress, or from the bottom up by enslaved people who escaped to Union lines and Black soldiers who fought in uniform? Support your position with evidence from the chapter."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-12-1",
+              "sectionNumber": "12.1",
+              "title": "The Emancipation Proclamation & Black Soldiers",
+              "pages": "20–27",
+              "keyFacts": [
+                "From the war’s opening months, thousands of enslaved men, women, and children forced the issue of freedom by escaping to Union army camps, where commanders and Congress classified them as contrabands of war so they would not be returned to Confederate enslavers.",
+                "Taking effect on January 1, 1863, Lincoln’s Emancipation Proclamation (1863) declared enslaved people free ONLY in states and regions still in rebellion against the United States—exempting the loyal slaveholding border states and areas already under Union occupation—yet it transformed every Union advance into a march of liberation and dashed Confederate hopes of anti-slavery Britain or France intervening on the South’s behalf.",
+                "The proclamation also authorized the recruitment of African American men into the armed forces; roughly 180,000 Black soldiers and 20,000 sailors served in the U.S. Colored Troops (USCT)—nearly ten percent of the Union Army—proving their valor in assaults such as the 54th Massachusetts Regiment’s heroic attack on Fort Wagner while protesting unequal pay and facing execution or re-enslavement if captured.",
+                "Because the Emancipation Proclamation rested on the president’s wartime powers and left slavery legal in border states, permanent nationwide abolition required a constitutional change: Congress passed and the states ratified the 13th Amendment (1865), abolishing slavery and involuntary servitude throughout the entire United States."
+              ],
+              "vocab": [
+                {
+                  "term": "Emancipation Proclamation (1863)",
+                  "definition": "President Lincoln’s executive war order, effective January 1, 1863, declaring enslaved people free in Confederate-held territory still in rebellion and authorizing the enlistment of Black men into the Union armed forces."
+                },
+                {
+                  "term": "54th Massachusetts Regiment",
+                  "definition": "One of the first official African American volunteer infantry regiments in the North, famous for its courageous July 1863 assault on Confederate-held Fort Wagner in South Carolina and its protest against unequal military pay."
+                },
+                {
+                  "term": "contrabands",
+                  "definition": "Enslaved people who escaped to Union military lines during the Civil War and were declared \"contraband of war\" by Union commanders and Congress, refusing to return them to Confederate slaveholders."
+                },
+                {
+                  "term": "U.S. Colored Troops (USCT)",
+                  "definition": "Federal Army regiments composed of African American soldiers—both free Black Northerners and formerly enslaved Southerners—whose roughly 180,000 troops provided decisive manpower for Union victory."
+                },
+                {
+                  "term": "13th Amendment (1865)",
+                  "definition": "The constitutional amendment ratified in December 1865 that permanently abolished slavery and involuntary servitude everywhere in the United States, completing what the Emancipation Proclamation began."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Abraham Lincoln, The Emancipation Proclamation (January 1, 1863)",
+                  "type": "Executive War Order · Freedom & Service",
+                  "hook": "Lincoln invokes his authority as Commander-in-Chief to free enslaved people in rebelling areas as \"a fit and necessary war measure\" and invites freed people into armed service. Why was carefully grounding this order in military authority essential under the Constitution?"
+                },
+                {
+                  "title": "Frederick Douglass, \"Men of Color, to Arms!\" Broadside (March 1863)",
+                  "type": "Recruitment Appeal · Freedom & Service",
+                  "hook": "Abolitionist Frederick Douglass urges Black men to enlist in the Union Army, arguing that wearing the federal uniform and fighting for liberation will build an undeniable claim to full equal citizenship. What arguments does Douglass use to rally recruits?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-12-2",
+              "sectionNumber": "12.2",
+              "title": "Home Fronts, Draft Riots & Wartime Politics",
+              "pages": "28–35",
+              "keyFacts": [
+                "As casualties mounted and volunteer enlistments slowed, both governments resorted to conscription (draft) laws—first the Confederacy in 1862 and then the Union in 1863—sparking bitter resentment over rules that let wealthy men hire substitutes, pay $300 commutation fees in the North, or claim exemption for owning twenty or more enslaved people in the South (\"a rich man’s war and a poor man’s fight\").",
+                "Anger over the draft, wartime inflation, and racial competition for jobs exploded in the four-day NYC Draft Riots (1863) in July 1863, when predominantly working-class mobs burned draft offices, attacked Black residents, and torched the Colored Orphan Asylum before Union regiments fresh from Gettysburg restored order.",
+                "To pay for the war, Congress raised tariffs, created an income tax, sold bonds, and printed paper currency known as greenbacks, keeping Northern inflation manageable while industrial output boomed; by contrast, the Union naval blockade, unbacked Confederate paper money, and disrupted rail lines caused runaway Southern inflation and severe food shortages, driving desperate women to stage Southern bread riots in Richmond and other cities in 1863.",
+                "Women on both home fronts ran farms, plantations, offices, and supply drives while thousands served as nurses—most famously Clara Barton (Red Cross), the \"Angel of the Battlefield,\" who tended wounded troops under fire and later founded the American Red Cross—even as Lincoln faced fierce political opposition from Peace Democrats known as copperheads and controversy over suspending habeas corpus to arrest suspected Confederate sympathizers."
+              ],
+              "vocab": [
+                {
+                  "term": "conscription (draft)",
+                  "definition": "Mandatory military service enacted by the Confederacy in 1862 and the Union in 1863 to replenish armies, provoking class resentment because wealthy citizens could buy exemptions or hire substitutes."
+                },
+                {
+                  "term": "NYC Draft Riots (1863)",
+                  "definition": "Four days of violent uprising in New York City in July 1863 sparked by federal draft drawings, in which mobs attacked draft officials, wealthy Republicans, and African American neighborhoods and institutions, killing over 100 people."
+                },
+                {
+                  "term": "Clara Barton (Red Cross)",
+                  "definition": "Pioneering Union battlefield nurse and relief organizer who delivered medical supplies and cared for wounded soldiers at Antietam and Fredericksburg before later founding the American Red Cross in 1881."
+                },
+                {
+                  "term": "greenbacks",
+                  "definition": "Paper currency issued by the U.S. government starting in 1862—printed with green ink and backed by public credit rather than gold—to help finance the Union war effort."
+                },
+                {
+                  "term": "copperheads",
+                  "definition": "Northern Peace Democrats who opposed Lincoln’s war policies, emancipation, and the draft, demanding an immediate negotiated truce with the Confederacy."
+                },
+                {
+                  "term": "Southern bread riots",
+                  "definition": "Food protests led largely by working-class Confederate women in spring 1863—most notably in Richmond, Virginia—driven by the Union blockade, hoarding, and hyperinflation that made basic groceries unaffordable."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Eyewitness Account of the Richmond Bread Riot (April 2, 1863)",
+                  "type": "Home-Front Chronicle · Comparing Home Fronts",
+                  "hook": "Hundreds of armed wives and mothers march on merchants’ shops in the Confederate capital demanding bread at affordable prices until Jefferson Davis confronts the crowd. What does this protest reveal about class strain inside the Confederacy?"
+                },
+                {
+                  "title": "Northern Home-Front Woman’s Wartime Diary (1863–1864)",
+                  "type": "Personal Diary · Comparing Home Fronts",
+                  "hook": "A Northern woman records managing family finances with greenbacks, rolling bandages for the U.S. Sanitary Commission, and waiting anxiously for casualty lists after each battle. How did the war expand Northern women’s civic and economic responsibilities?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-13",
+          "chapterNumber": 13,
+          "title": "Total War, Surrender & Legacy (1864 – 1865)",
+          "pageRange": "36–43",
+          "essentialQuestion": "How did Grant and Sherman's strategy of total war break Confederate resistance, and what unanswered questions did the war leave for Reconstruction?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Define total war and explain why Union commanders adopted it in 1864–1865 to hasten the end of the conflict.",
+              "Describe how Sherman’s March to the Sea crippled Confederate supplies, transportation, and civilian morale across Georgia.",
+              "Explain how Ulysses S. Grant’s grinding Siege of Petersburg pinned down and wore out Robert E. Lee’s army.",
+              "Summarize the terms of surrender at Appomattox Court House (1865) and why Grant offered generous conditions to Lee’s troops.",
+              "Describe how John Wilkes Booth assassinated President Lincoln just days after Appomattox and why the timing shocked the nation.",
+              "Explain the human and national impact of the Civil War’s staggering casualty toll."
+            ],
+            "checkUnderstanding": [
+              "How did William Tecumseh Sherman’s capture of Atlanta and March to the Sea help secure Abraham Lincoln’s reelection in November 1864?",
+              "Why did Grant allow Confederate soldiers at Appomattox Court House to return home unhindered with their horses and sidearms rather than imprisoning them for treason?",
+              "What major political, economic, and civil rights questions remained unresolved when the shooting stopped in April 1865?"
+            ],
+            "discussion": [
+              "In his Second Inaugural Address, Lincoln urged Americans to rebuild \"with malice toward none; with charity for all.\" How did Lincoln’s assassination five weeks later complicate the challenge of reuniting the nation while protecting the rights of four million newly freed African Americans?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-13-1",
+              "sectionNumber": "13.1",
+              "title": "Sherman's March, Appomattox & Lincoln's Assassination",
+              "pages": "36–43",
+              "keyFacts": [
+                "Promoted to command all Union armies in 1864, Ulysses S. Grant coordinated a relentless two-front campaign of total war aimed at destroying both Confederate armies and the economic infrastructure supporting them: while Grant locked Robert E. Lee’s outnumbered forces into the nine-month trench-warfare Siege of Petersburg in Virginia, General William Tecumseh Sherman captured Atlanta—boosting Lincoln to reelection in November 1864.",
+                "Leading 60,000 troops on Sherman’s March to the Sea from Atlanta to Savannah (November–December 1864) and then north into the Carolinas, Sherman tore up railroads, burned military depots and plantations, and liberated tens of thousands of enslaved people, shattering the Confederacy’s remaining ability and will to wage war.",
+                "After Union troops broke through Petersburg and captured the Confederate capital of Richmond in early April 1865, Grant cut off Lee’s retreating, starving army and accepted Lee’s surrender at Appomattox Court House (1865) on April 9, 1865, offering generous terms that paroled Confederate soldiers and let them keep horses for spring planting so reconciliation could begin.",
+                "Just five days after Appomattox, on April 14, 1865, pro-Confederate actor John Wilkes Booth fatally shot President Lincoln at Ford’s Theatre in Washington, D.C.; the war ended having preserved the Union, affirmed federal supremacy, and freed four million enslaved people, but at a devastating casualty toll of roughly 620,000 to 750,000 dead—leaving deep divisions over how to rebuild the South and secure equal citizenship during Reconstruction."
+              ],
+              "vocab": [
+                {
+                  "term": "total war",
+                  "definition": "A military strategy targeting not only an enemy’s armed forces on the battlefield, but also the railroads, factories, crops, and economic resources that sustain its capacity and civilian will to keep fighting."
+                },
+                {
+                  "term": "Sherman's March to the Sea",
+                  "definition": "Union General William Tecumseh Sherman’s late-1864 campaign across a 60-mile-wide path from Atlanta to Savannah, Georgia, destroying Confederate rail lines, supplies, and plantation property to break Southern resistance."
+                },
+                {
+                  "term": "Siege of Petersburg",
+                  "definition": "A grueling nine-month campaign of trench warfare (June 1864 – April 1865) south of Richmond, Virginia, where Grant cut Confederate supply lines until Lee’s exhausted army was forced to abandon the Confederate capital."
+                },
+                {
+                  "term": "Appomattox Court House (1865)",
+                  "definition": "The Virginia village where Confederate General Robert E. Lee surrendered the Army of Northern Virginia to Union General Ulysses S. Grant on April 9, 1865, effectively bringing the Civil War to a close."
+                },
+                {
+                  "term": "John Wilkes Booth",
+                  "definition": "A prominent stage actor and Confederate sympathizer who assassinated President Abraham Lincoln at Ford’s Theatre on April 14, 1865, as part of a conspiracy to decapitate the Union leadership."
+                },
+                {
+                  "term": "casualty toll",
+                  "definition": "The immense human cost of the Civil War—estimated at 620,000 to 750,000 Union and Confederate soldiers dead from combat and disease, alongside hundreds of thousands wounded and vast destruction across the South."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u4-casualties-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Abraham Lincoln, Second Inaugural Address (March 4, 1865)",
+                  "type": "Presidential Address · Reckoning & Peace",
+                  "hook": "With Union victory in sight, Lincoln reflects on slavery as the shared offense that brought a terrible war upon both North and South, closing with \"with malice toward none; with charity for all.\" How does Lincoln balance moral judgment against slavery with a call for healing?"
+                },
+                {
+                  "title": "Ulysses S. Grant, Personal Memoirs Account of Appomattox (1865 / pub. 1885)",
+                  "type": "Military Memoir · Reckoning & Peace",
+                  "hook": "Grant recalls feeling \"sad and depressed\" rather than triumphant upon meeting Lee at Appomattox and silencing Union celebratory cannon salutes after the surrender. Why did Grant believe dignified, magnanimous terms were crucial at that moment?"
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "unitNumber": 5,
+      "title": "Unit 5: Reconstruction & the Rise of Jim Crow",
+      "summary": "How competing plans between Presidents Lincoln and Johnson and Radical Republicans reshaped citizenship and voting rights through the 13th, 14th, and 15th Amendments; how sharecropping, white supremacist violence, and Northern retreat ended Reconstruction in 1877; and how Jim Crow laws, disenfranchisement, and Plessy v. Ferguson prompted Black resistance, institution-building, and early civil rights leadership.",
+      "chapters": [
+        {
+          "id": "ch-14",
+          "chapterNumber": 14,
+          "title": "Presidential & Radical Reconstruction (1865 – 1877)",
+          "pageRange": "44–59",
+          "essentialQuestion": "How did competing visions of Reconstruction—between presidents, Congress, and formerly enslaved Americans—reshape citizenship and voting rights after the Civil War?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Reconstruction",
+              "Black Codes",
+              "Freedmen's Bureau",
+              "14th Amendment",
+              "15th Amendment",
+              "sharecropping",
+              "Compromise of 1877"
+            ],
+            "checkUnderstanding": [
+              "Why did Radical Republicans clash with President Andrew Johnson over the Black Codes and the Freedmen's Bureau?",
+              "How did the 13th, 14th, and 15th Amendments each expand freedom, citizenship, and voting rights?",
+              "How did sharecropping and Ku Klux Klan violence limit the gains of Reconstruction before federal troops were withdrawn in 1877?"
+            ],
+            "discussion": [
+              "If you were a formerly enslaved person in 1865, what would matter most to your family's freedom—land ownership, legal citizenship, voting rights, or schools—and why?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-14-1",
+              "sectionNumber": "14.1",
+              "title": "Competing Plans & the Reconstruction Amendments",
+              "pages": "44–51",
+              "keyFacts": [
+                "Reconstruction (1865–1877) was the effort to rebuild the Union, define the legal status of four million formerly enslaved people, and decide how former Confederate states would re-enter Congress.",
+                "President Andrew Johnson favored quick readmission with minimal federal protection, allowing Southern legislatures to pass Black Codes that restricted Black movement, labor, and legal rights.",
+                "Outraged by the Black Codes, Radical Republicans in Congress took charge, strengthened the Freedmen's Bureau to provide schools, legal aid, and relief, and divided the South into five military districts.",
+                "Congress passed three Reconstruction Amendments: the 13th Amendment abolished slavery nationwide, the 14th Amendment guaranteed birthright citizenship and equal protection, and the 15th Amendment barred states from denying the vote based on race."
+              ],
+              "vocab": [
+                {
+                  "term": "Reconstruction",
+                  "definition": "The period from 1865 to 1877 when the federal government worked to readmit former Confederate states and define the civil and political rights of formerly enslaved people."
+                },
+                {
+                  "term": "Andrew Johnson",
+                  "definition": "Vice President who became president after Lincoln's assassination in 1865; favored lenient terms for former Confederates and clashed repeatedly with Congress."
+                },
+                {
+                  "term": "Black Codes",
+                  "definition": "State laws passed across the South in 1865–1866 that restricted the freedom, movement, and labor contracts of formerly enslaved people."
+                },
+                {
+                  "term": "Freedmen's Bureau",
+                  "definition": "Federal agency created in 1865 to provide food, medical care, schools, and legal help to formerly enslaved people and displaced Southerners."
+                },
+                {
+                  "term": "13th Amendment",
+                  "definition": "Constitutional amendment ratified in December 1865 that abolished slavery and involuntary servitude throughout the entire United States."
+                },
+                {
+                  "term": "14th Amendment",
+                  "definition": "Constitutional amendment ratified in 1868 that granted citizenship to all persons born or naturalized in the U.S. and guaranteed equal protection of the laws."
+                },
+                {
+                  "term": "15th Amendment",
+                  "definition": "Constitutional amendment ratified in 1870 that prohibited denying citizens the right to vote based on race, color, or previous condition of servitude."
+                },
+                {
+                  "term": "Radical Republicans",
+                  "definition": "Faction of the Republican Party in Congress that pushed for full civil rights, Black male voting, and strict conditions on former Confederate states."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u5-recon-districts-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The 14th Amendment (1868) vs. Mississippi Black Codes (1865) & Charles Sumner's Equality Speech",
+                  "type": "Constitutional Text & Legislative Debate",
+                  "hook": "Compare the 14th Amendment's promise of equal protection with Mississippi laws barring Black people from owning land or testifying against whites, alongside Senator Charles Sumner's call for full civic equality."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-14-2",
+              "sectionNumber": "14.2",
+              "title": "Black Freedom, Backlash & the Compromise of 1877",
+              "pages": "52–59",
+              "keyFacts": [
+                "During Reconstruction, Black Americans built independent churches, schools, and political organizations, electing Black legislators and working alongside Southern white Republicans (scalawags) and Northern newcomers (carpetbaggers).",
+                "Because the federal government did not redistribute plantation land, most freedpeople and many poor white farmers entered sharecropping—working a landlord's plot in exchange for a share of the crop while falling into recurring debt for supplies.",
+                "White supremacist groups led by the Ku Klux Klan (KKK) used night-riding terror, arson, and assassination to suppress Black voters and Republican officials until President Ulysses S. Grant deployed federal force to break the Klan.",
+                "Economic panic and growing Northern weariness ended federal intervention: in the Compromise of 1877, disputed 1876 presidential election returns were settled by awarding Rutherford B. Hayes the presidency in exchange for having federal troops withdrawn from the last Southern statehouses."
+              ],
+              "vocab": [
+                {
+                  "term": "sharecropping",
+                  "definition": "Agricultural system in which a landowner provided land, seed, and tools to a farmer in exchange for a large share of the harvest, often trapping families in debt."
+                },
+                {
+                  "term": "Ku Klux Klan (KKK)",
+                  "definition": "White supremacist terrorist organization founded in Tennessee in 1865 that used violence and intimidation to destroy Black political power and restore white rule."
+                },
+                {
+                  "term": "carpetbaggers",
+                  "definition": "Derogatory term used by white Southerners for Northerners who moved South during Reconstruction as teachers, businesspeople, or officials."
+                },
+                {
+                  "term": "scalawags",
+                  "definition": "Derogatory term used by white Southerners for white Southerners who joined the Republican Party and supported Reconstruction."
+                },
+                {
+                  "term": "Ulysses S. Grant",
+                  "definition": "Union general and 18th U.S. President (1869–1877) who signed enforcement laws and used federal troops to crush the first Ku Klux Klan."
+                },
+                {
+                  "term": "Compromise of 1877",
+                  "definition": "Informal political deal that resolved the disputed 1876 presidential election by giving Rutherford B. Hayes the White House in return for ending federal Reconstruction in the South."
+                },
+                {
+                  "term": "federal troops withdrawn",
+                  "definition": "The removal of the last remaining U.S. Army garrisons from Southern state capitals in 1877, leaving Black citizens without federal protection."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u5-sharecropping-diagram",
+                "hist-g11-u5-nast-cartoon"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Thomas Nast, \"The Union as It Was\" (1874) & Freedmen's Accounts of Sharecropping",
+                  "type": "Political Cartoon & Oral History",
+                  "hook": "Nast's Harper's Weekly cartoon warns that KKK and White League terror made life \"worse than slavery,\" while freedpeople's accounts describe how rigged store ledgers kept sharecroppers indebted."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-15",
+          "chapterNumber": 15,
+          "title": "The \"New South\" & the Rise of Jim Crow (1877 – 1898)",
+          "pageRange": "60–75",
+          "essentialQuestion": "How did Southern states legally and violently dismantle Reconstruction's gains—and how did Black Americans resist disenfranchisement and segregation?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Jim Crow laws",
+              "poll taxes",
+              "literacy tests",
+              "Plessy v. Ferguson (1896)",
+              "Ida B. Wells",
+              "Booker T. Washington",
+              "W.E.B. Du Bois"
+            ],
+            "checkUnderstanding": [
+              "How did poll taxes, literacy tests, and the grandfather clause take away Black men's votes without directly mentioning race?",
+              "Why is it inaccurate to say Plessy v. Ferguson created segregation, and how did the ruling affect the \"equal\" part of \"separate but equal\"?",
+              "How did Ida B. Wells, Booker T. Washington, and W.E.B. Du Bois offer different strategies for resisting Jim Crow and advancing Black Americans?"
+            ],
+            "discussion": [
+              "Compare Booker T. Washington's focus on vocational training and economic self-help with W.E.B. Du Bois's demand for immediate civil rights and higher education—which approach made more sense under Jim Crow?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-15-1",
+              "sectionNumber": "15.1",
+              "title": "Jim Crow Laws, Disenfranchisement & Plessy v. Ferguson",
+              "pages": "60–67",
+              "keyFacts": [
+                "After 1877, Southern white Democrats passed Jim Crow laws requiring racial segregation in trains, schools, parks, and public buildings while using poll taxes, biased literacy tests, and the grandfather clause to strip Black men of the vote.",
+                "Importantly, Plessy v. Ferguson (1896) did not create segregation—it upheld existing Southern Jim Crow laws in a 7–1 Supreme Court ruling after Homer Plessy and New Orleans's Citizens' Committee staged a test case against Louisiana's Separate Car Act.",
+                "The Court's \"separate but equal\" doctrine legalized nationwide segregation, yet the \"equal\" half of \"separate but equal\" went unenforced for nearly 60 years until Brown v. Board of Education (1954)."
+              ],
+              "vocab": [
+                {
+                  "term": "Jim Crow laws",
+                  "definition": "State and local statutes enacted across the South from the 1870s onward that mandated racial segregation in public facilities, schools, and transportation."
+                },
+                {
+                  "term": "segregation",
+                  "definition": "The enforced separation of racial groups in schools, housing, transportation, and public spaces."
+                },
+                {
+                  "term": "poll taxes",
+                  "definition": "Fees charged to citizens before they could vote, designed to prevent poor Black and white Southerners from casting ballots."
+                },
+                {
+                  "term": "literacy tests",
+                  "definition": "Difficult reading and constitutional interpretation exams administered unfairly by registrars to disqualify Black voters."
+                },
+                {
+                  "term": "grandfather clause",
+                  "definition": "Rule allowing men to vote even if they failed literacy or property tests if their grandfathers had been eligible to vote before 1867—exempting poor whites while excluding Black citizens."
+                },
+                {
+                  "term": "Plessy v. Ferguson (1896)",
+                  "definition": "Landmark 7–1 Supreme Court decision upholding Louisiana's segregated railcars and establishing the \"separate but equal\" doctrine."
+                },
+                {
+                  "term": "\"separate but equal\"",
+                  "definition": "Legal doctrine from Plessy v. Ferguson claiming racial segregation was constitutional as long as facilities were supposedly equal—though Black facilities were routinely underfunded."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Plessy v. Ferguson Majority Opinion (1896) vs. Justice John Marshall Harlan's Dissent",
+                  "type": "Supreme Court Opinions",
+                  "hook": "Justice Henry Billings Brown argues that separate railcars do not stamp Black citizens with inferiority, while Justice Harlan's lone dissent warns that \"our Constitution is color-blind\" and predicts lasting racial conflict."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-15-2",
+              "sectionNumber": "15.2",
+              "title": "Black Resistance, Education & Early Leadership",
+              "pages": "68–75",
+              "keyFacts": [
+                "Even under Jim Crow terror, Black Americans built resilient communities around HBCUs, churches, newspapers, and mutual aid societies.",
+                "Journalist Ida B. Wells risked her life documenting lynchings across the South in an international anti-lynching campaign that exposed mob violence as an attack on Black economic and political success.",
+                "Educator Booker T. Washington built the Tuskegee Institute and urged Black Southerners to focus first on vocational skills and economic independence, while scholar W.E.B. Du Bois insisted on full political rights, higher education, and relentless protest against inequality."
+              ],
+              "vocab": [
+                {
+                  "term": "Ida B. Wells",
+                  "definition": "Investigative journalist and activist who led a courageous national and international anti-lynching campaign in the 1890s."
+                },
+                {
+                  "term": "Booker T. Washington",
+                  "definition": "Founder of Tuskegee Institute who promoted vocational education, land ownership, and gradual economic progress over immediate political confrontation."
+                },
+                {
+                  "term": "W.E.B. Du Bois",
+                  "definition": "Harvard-trained historian and sociologist who demanded immediate civil rights, voting equality, and liberal arts education for Black leaders."
+                },
+                {
+                  "term": "Tuskegee Institute",
+                  "definition": "Vocational and teacher-training school in Alabama founded in 1881 and led by Booker T. Washington."
+                },
+                {
+                  "term": "HBCUs",
+                  "definition": "Historically Black Colleges and Universities—such as Howard, Fisk, and Atlanta University—established during and after Reconstruction to train Black teachers, doctors, and leaders."
+                },
+                {
+                  "term": "anti-lynching campaign",
+                  "definition": "Organized journalism, boycotts, and speaking tours led by Ida B. Wells to expose and end extrajudicial racial killings."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Booker T. Washington's Atlanta Compromise (1895) vs. W.E.B. Du Bois & Ida B. Wells",
+                  "type": "Speeches & Investigative Journalism",
+                  "hook": "Washington urges Black Southerners to \"cast down your bucket\" in agriculture and trades, whereas Du Bois calls for fearless agitation for the ballot and Wells exposes the economic motives behind lynching."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "unitNumber": 6,
+      "title": "Unit 6: The Gilded Age & Industrial America",
+      "summary": "How the Second Industrial Revolution, railroads, and corporate trusts built a modern industrial economy alongside bitter labor strikes; how mass immigration, crowded tenements, and western settlement reshaped cities and displaced Indigenous nations; and how urban political machines, early federal regulation, and the Populist revolt contested corporate and currency power through 1900.",
+      "chapters": [
+        {
+          "id": "ch-16",
+          "chapterNumber": 16,
+          "title": "Industrial Capitalism & Labor Conflict (1865 – 1900)",
+          "pageRange": "76–91",
+          "essentialQuestion": "How did big business leaders build national monopolies during the Second Industrial Revolution, and why did industrial workers organize unions and strike?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Second Industrial Revolution",
+              "Bessemer process",
+              "Andrew Carnegie",
+              "John D. Rockefeller",
+              "monopoly",
+              "Knights of Labor",
+              "American Federation of Labor (AFL)",
+              "Haymarket Affair (1886)"
+            ],
+            "checkUnderstanding": [
+              "How did steel, oil, electricity, and the transcontinental railroad transform the U.S. economy during the Second Industrial Revolution?",
+              "Why were industrialists like Andrew Carnegie and John D. Rockefeller praised by some as captains of industry and criticized by others as robber barons?",
+              "What conditions pushed workers into labor unions, and how did the Knights of Labor differ from the American Federation of Labor (AFL)?"
+            ],
+            "discussion": [
+              "Were Gilded Age tycoons primarily \"captains of industry\" who modernized America or \"robber barons\" who exploited workers and crushed competition? Defend your view with examples."
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-16-1",
+              "sectionNumber": "16.1",
+              "title": "Big Business, Monopolies & Laissez-Faire",
+              "pages": "76–83",
+              "keyFacts": [
+                "After the Civil War, the Second Industrial Revolution transformed the United States into the world's leading manufacturing power through the Bessemer process for cheap steel, Thomas Edison's electrical systems, and the transcontinental railroad linking national markets.",
+                "Business titans like Andrew Carnegie in steel and John D. Rockefeller in oil used trusts and corporate consolidation to build near-total monopoly control over entire industries, lowering prices for consumers while driving smaller rivals out of business.",
+                "Americans debated whether these magnates were \"robber barons vs. captains of industry\"—admiring their philanthropy and efficiency while criticizing their ruthless tactics, low wages, and influence over lawmakers."
+              ],
+              "vocab": [
+                {
+                  "term": "Second Industrial Revolution",
+                  "definition": "Late-19th-century surge in steel, oil, electricity, and rail networks that turned the U.S. into an industrial giant."
+                },
+                {
+                  "term": "Bessemer process",
+                  "definition": "Cheap, fast method of blasting air through molten iron to mass-produce strong steel for rails, bridges, and skyscrapers."
+                },
+                {
+                  "term": "Thomas Edison",
+                  "definition": "Inventor and laboratory entrepreneur whose Menlo Park workshop developed the practical incandescent light bulb and electrical power grid."
+                },
+                {
+                  "term": "transcontinental railroad",
+                  "definition": "First coast-to-coast rail line completed in 1869 at Promontory Point, Utah, connecting Eastern factories with Western resources."
+                },
+                {
+                  "term": "Andrew Carnegie",
+                  "definition": "Scottish-born steel magnate who built Carnegie Steel into a dominant empire and later funded thousands of public libraries."
+                },
+                {
+                  "term": "John D. Rockefeller",
+                  "definition": "Founder of Standard Oil who controlled roughly 90 percent of U.S. oil refining through ruthless pricing and trust agreements."
+                },
+                {
+                  "term": "monopoly",
+                  "definition": "Complete or near-complete control of an entire industry by a single company, eliminating competition."
+                },
+                {
+                  "term": "trusts",
+                  "definition": "Legal arrangements allowing a small board of trustees to manage multiple competing corporations as one giant business."
+                },
+                {
+                  "term": "robber barons vs. captains of industry",
+                  "definition": "Competing labels for Gilded Age tycoons—viewed either as ruthless exploiters of workers and consumers or as visionary builders of the modern economy."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u6-monopoly-cartoon"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Andrew Carnegie, \"The Gospel of Wealth\" (1889) vs. Joseph Keppler, \"The Bosses of the Senate\" (1889)",
+                  "type": "Essay & Political Cartoon",
+                  "hook": "Carnegie argues that wealthy industrialists should administer surplus riches as trustees for public libraries and schools, while Keppler's cartoon warns that giant trusts control the U.S. Senate."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-16-2",
+              "sectionNumber": "16.2",
+              "title": "Industrial Labor, Unions & Major Strikes",
+              "pages": "84–91",
+              "keyFacts": [
+                "Rapid factory growth relied on long hours, dangerous machinery, crowded sweatshops, and widespread child labor, with little safety regulation or job security.",
+                "Workers formed labor unions to demand safer conditions and an eight-hour day: the Knights of Labor welcomed both skilled and unskilled workers, while Samuel Gompers's American Federation of Labor (AFL) focused on skilled craft workers and practical wage gains.",
+                "Major walkouts—including the Great Railroad Strike (1877) and the Haymarket Affair (1886) in Chicago—often ended in violence and police or federal intervention that turned public opinion against radical labor."
+              ],
+              "vocab": [
+                {
+                  "term": "child labor",
+                  "definition": "Employment of children in mines, textile mills, and factories for pennies a day, often costing them schooling and health."
+                },
+                {
+                  "term": "sweatshops",
+                  "definition": "Crowded, poorly ventilated garment and manufacturing workshops where workers labored long hours for meager piece-rate pay."
+                },
+                {
+                  "term": "labor unions",
+                  "definition": "Organizations of workers formed to bargain collectively with employers over wages, hours, and workplace safety."
+                },
+                {
+                  "term": "Knights of Labor",
+                  "definition": "Inclusive national labor union founded in 1869 that welcomed skilled and unskilled workers, women, and Black laborers before declining after 1886."
+                },
+                {
+                  "term": "American Federation of Labor (AFL)",
+                  "definition": "Federation of skilled craft unions founded in 1886 that focused on higher wages, shorter hours, and collective bargaining."
+                },
+                {
+                  "term": "Samuel Gompers",
+                  "definition": "Cigar maker and longtime president of the AFL who championed practical \"bread-and-butter\" unionism."
+                },
+                {
+                  "term": "Great Railroad Strike (1877)",
+                  "definition": "Nationwide rail walkout sparked by wage cuts; federal troops crushed the strike after deadly clashes in several cities."
+                },
+                {
+                  "term": "Haymarket Affair (1886)",
+                  "definition": "Chicago labor rally for an eight-hour day where a bomb blast killed police officers, triggering a crackdown that crippled the Knights of Labor."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Factory Owner Defense of Free-Market Wages vs. Pullman Striker Testimony (1894)",
+                  "type": "Business Statement & Worker Testimony",
+                  "hook": "Employers argue wages must follow market supply and demand, while striking workers describe slashed paychecks paired with unchanged company-town rents."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-17",
+          "chapterNumber": 17,
+          "title": "Immigration, Urbanization & the Closing Frontier (1865 – 1900)",
+          "pageRange": "92–107",
+          "essentialQuestion": "How did mass immigration and westward expansion reshape American cities, regional identities, and the lives of Indigenous peoples?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "\"Old\" vs. \"New\" Immigrants",
+              "Ellis Island",
+              "tenements",
+              "Jane Addams",
+              "Chinese Exclusion Act (1882)",
+              "Dawes Act (1887)",
+              "Battle of Little Bighorn (1876)",
+              "Wounded Knee Massacre (1890)"
+            ],
+            "checkUnderstanding": [
+              "How did \"New\" immigrants entering through Ellis Island and Angel Island differ from earlier \"Old\" immigrants, and why did Congress pass the Chinese Exclusion Act (1882)?",
+              "How did Jane Addams and Hull House help immigrant families living in crowded urban tenements?",
+              "How did the Homestead Act (1862), the reservation system, and the Dawes Act (1887) reshape life on the Great Plains for settlers and Indigenous nations?"
+            ],
+            "discussion": [
+              "Why did the United States welcome millions of European factory workers at Ellis Island while banning Chinese laborers in 1882?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-17-1",
+              "sectionNumber": "17.1",
+              "title": "New Immigrants, Tenements & Reform",
+              "pages": "92–99",
+              "keyFacts": [
+                "Between 1870 and 1900, immigration shifted in the pattern of \"Old\" vs. \"New\" Immigrants: earlier arrivals came mostly from Northern and Western Europe, whereas newer waves came from Southern and Eastern Europe through Ellis Island and from Asia through Angel Island on the West Coast.",
+                "Newcomers settled in urban ethnic enclaves and crowded, poorly lit tenements, facing anti-immigrant hostility that culminated in the Chinese Exclusion Act (1882)—the first major federal law banning a specific nationality from immigrating.",
+                "Urban reformers like Jane Addams founded Hull House in Chicago, offering childcare, English classes, healthcare, and legal aid to working-class immigrant families."
+              ],
+              "vocab": [
+                {
+                  "term": "\"Old\" vs. \"New\" Immigrants",
+                  "definition": "Shift from earlier Northern and Western European immigrants (Britain, Ireland, Germany) to 1880s–1900s arrivals from Southern and Eastern Europe and Asia."
+                },
+                {
+                  "term": "Ellis Island",
+                  "definition": "Federal immigration inspection station in New York Harbor that processed millions of European arrivals starting in 1892."
+                },
+                {
+                  "term": "Angel Island",
+                  "definition": "Immigration detention and processing station in San Francisco Bay where Asian—especially Chinese—arrivals faced strict interrogations."
+                },
+                {
+                  "term": "tenements",
+                  "definition": "Multi-family urban apartment buildings, often cramped, dark, and lacking indoor plumbing or fire escapes."
+                },
+                {
+                  "term": "ethnic enclaves",
+                  "definition": "City neighborhoods—such as Little Italy or Chinatown—where immigrants preserved familiar languages, foods, and mutual support."
+                },
+                {
+                  "term": "Jane Addams",
+                  "definition": "Progressive social reformer who co-founded Hull House in 1889 and later won the Nobel Peace Prize."
+                },
+                {
+                  "term": "Hull House",
+                  "definition": "Famous Chicago settlement house providing classes, childcare, healthcare, and advocacy for immigrant neighbors."
+                },
+                {
+                  "term": "Chinese Exclusion Act (1882)",
+                  "definition": "Federal law suspending Chinese labor immigration for ten years (later extended) and barring Chinese immigrants from U.S. citizenship."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u6-immigration-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Jacob Riis, *How the Other Half Lives* (1890) & Chinese American Protest Against Exclusion (1882)",
+                  "type": "Photojournalism Exposé & Community Petition",
+                  "hook": "Riis documents airless tenement rooms to shock middle-class readers into reform, while Chinese American merchants protest that the Exclusion Act violates treaty promises and singles out Asian workers."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-17-2",
+              "sectionNumber": "17.2",
+              "title": "The American West, Railroads & Indigenous Resistance",
+              "pages": "100–107",
+              "keyFacts": [
+                "Encouraged by the Homestead Act (1862) and expanding railroads, hundreds of thousands of farmers, ranchers, and miners settled the Great Plains, transforming western grasslands into wheat farms and cattle ranches.",
+                "Federal policy forced Native nations onto the reservation system, sparking fierce resistance including the Lakota and Cheyenne victory at the Battle of Little Bighorn (1876) before U.S. Army campaigns and the 1890 Wounded Knee Massacre crushed armed Plains resistance.",
+                "Congress then passed the Dawes Act (1887), breaking up communal tribal lands into individual family plots to pressure Indigenous people into assimilation while opening millions of remaining acres to white settlers."
+              ],
+              "vocab": [
+                {
+                  "term": "Homestead Act (1862)",
+                  "definition": "Federal law granting 160 acres of public western land to settlers who lived on and farmed it for five years."
+                },
+                {
+                  "term": "Great Plains",
+                  "definition": "Vast, semi-arid grassland stretching from Texas to Canada, home to Plains Indigenous nations and bison herds before rapid settlement."
+                },
+                {
+                  "term": "reservation system",
+                  "definition": "Federal policy confining Native American nations to designated territories under government supervision."
+                },
+                {
+                  "term": "Dawes Act (1887)",
+                  "definition": "Federal law dividing communal reservation land into individual 160-acre allotments to promote assimilation and sell \"surplus\" land to settlers."
+                },
+                {
+                  "term": "Battle of Little Bighorn (1876)",
+                  "definition": "Decisive 1876 victory in Montana by Lakota, Northern Cheyenne, and Arapaho warriors over Lt. Col. George Custer's 7th Cavalry."
+                },
+                {
+                  "term": "Wounded Knee Massacre (1890)",
+                  "definition": "December 1890 killing of more than 250 Lakota men, women, and children by U.S. soldiers at Wounded Knee Creek, South Dakota."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u6-west-reservations-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Dawes Act Supporter Argument (1887) vs. Chief Joseph's Surrender & Resistance Speech",
+                  "type": "Legislative Argument & Indigenous Address",
+                  "hook": "Reformers claim private farm plots will make Native Americans \"independent farmers,\" while Chief Joseph mourns the loss of homeland and broken federal promises."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-18",
+          "chapterNumber": 18,
+          "title": "Gilded Age Politics & the Populist Revolt (1870 – 1900)",
+          "pageRange": "108–123",
+          "essentialQuestion": "Why did urban political machines thrive while farmers launched the Populist Party to challenge monopolies and currency policy?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "political machines",
+              "Boss Tweed",
+              "Pendleton Civil Service Act (1883)",
+              "Sherman Antitrust Act (1890)",
+              "Populist (People's) Party",
+              "gold standard vs. free silver",
+              "William Jennings Bryan"
+            ],
+            "checkUnderstanding": [
+              "How did urban political machines like Tammany Hall win immigrant loyalty while profiting from corruption?",
+              "What did the Pendleton Civil Service Act (1883), Interstate Commerce Act (1887), and Sherman Antitrust Act (1890) try to reform?",
+              "Why did struggling farmers join The Grange and the Populist Party to demand free silver in the Election of 1896?"
+            ],
+            "discussion": [
+              "Why did William Jennings Bryan's \"Cross of Gold\" speech inspire farmers in the South and West yet fail to win industrial workers in Northern cities?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-18-1",
+              "sectionNumber": "18.1",
+              "title": "Political Machines, Patronage & Early Regulation",
+              "pages": "108–115",
+              "keyFacts": [
+                "In rapidly growing cities, political machines such as New York's Tammany Hall—led by Boss Tweed—traded jobs, coal, and legal help for immigrant votes while stealing millions in city construction contracts.",
+                "At the national level, reformers attacked the spoils system (patronage) after President James Garfield's assassination, passing the Pendleton Civil Service Act (1883) to require merit exams for many federal jobs.",
+                "Responding to public anger over railroad pricing and monopolies, Congress passed the Interstate Commerce Act (1887) and the Sherman Antitrust Act (1890), though weak enforcement initially limited their impact."
+              ],
+              "vocab": [
+                {
+                  "term": "political machines",
+                  "definition": "Tightly organized party networks that controlled city governments by trading jobs and favors for votes."
+                },
+                {
+                  "term": "Tammany Hall",
+                  "definition": "Powerful Democratic political machine in New York City that dominated municipal politics throughout the Gilded Age."
+                },
+                {
+                  "term": "Boss Tweed",
+                  "definition": "William M. Tweed, leader of Tammany Hall convicted in the 1870s for embezzling tens of millions of taxpayer dollars."
+                },
+                {
+                  "term": "spoils system (patronage)",
+                  "definition": "Practice of awarding government jobs to loyal party supporters rather than qualified applicants."
+                },
+                {
+                  "term": "Pendleton Civil Service Act (1883)",
+                  "definition": "Federal law establishing competitive merit exams for a growing share of federal government jobs."
+                },
+                {
+                  "term": "Interstate Commerce Act (1887)",
+                  "definition": "First federal law regulating railroads, requiring \"reasonable and just\" rates and creating the Interstate Commerce Commission."
+                },
+                {
+                  "term": "Sherman Antitrust Act (1890)",
+                  "definition": "First federal law outlawing monopolies and trusts that restrained interstate trade, though rarely enforced against corporations in the 1890s."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Thomas Nast's Boss Tweed Cartoons vs. George Washington Plunkitt's Defense of \"Honest Graft\"",
+                  "type": "Political Cartoons & Machine Memoir",
+                  "hook": "Nast's drawings expose Tweed's treasury theft to New York voters, while Tammany leader Plunkitt defends using inside political knowledge to buy and resell city land."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-18-2",
+              "sectionNumber": "18.2",
+              "title": "Farmers, the Populist Party & the Election of 1896",
+              "pages": "116–123",
+              "keyFacts": [
+                "Falling crop prices, high railroad shipping fees, and mounting bank debts pushed farmers into The Grange and the Farmers' Alliance before forming the Populist (People's) Party.",
+                "In the Omaha Platform (1892), Populists demanded government ownership of railroads, an eight-hour workday, a graduated income tax, and a debate over the gold standard vs. free silver to put more money into circulation.",
+                "In 1896, Democratic nominee William Jennings Bryan electrified the convention with his \"Cross of Gold\" speech backing free silver, but Republican William McKinley won the presidency with strong backing from Eastern banks and industrial cities."
+              ],
+              "vocab": [
+                {
+                  "term": "The Grange",
+                  "definition": "Farmers' organization founded in 1867 that pushed for state laws regulating railroad and grain-elevator rates."
+                },
+                {
+                  "term": "Farmers' Alliance",
+                  "definition": "Mass agrarian movement of the 1880s advocating cooperative crop storage, easier credit, and political reform."
+                },
+                {
+                  "term": "Populist (People's) Party",
+                  "definition": "Third party formed in 1892 uniting Western and Southern farmers with labor allies against banks and railroads."
+                },
+                {
+                  "term": "Omaha Platform (1892)",
+                  "definition": "Founding program of the Populist Party calling for free silver, a graduated income tax, direct election of senators, and public ownership of railroads."
+                },
+                {
+                  "term": "gold standard vs. free silver",
+                  "definition": "Central 1890s monetary debate over backing U.S. currency strictly with gold (keeping prices low for lenders) or coining silver freely to ease farm debts."
+                },
+                {
+                  "term": "William Jennings Bryan",
+                  "definition": "Nebraska congressman and 1896 Democratic-Populist presidential nominee famed for his populist oratory."
+                },
+                {
+                  "term": "\"Cross of Gold\" speech",
+                  "definition": "Bryan's famous 1896 convention speech declaring farmers and workers would not be \"crucified upon a cross of gold.\""
+                },
+                {
+                  "term": "William McKinley",
+                  "definition": "Republican presidential winner in 1896 who campaigned on high tariffs, industrial growth, and the gold standard."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "William Jennings Bryan's \"Cross of Gold\" Speech (1896) vs. William McKinley's Sound-Money Campaign",
+                  "type": "Convention Oration & Campaign Address",
+                  "hook": "Bryan champions farms as the lifeblood of cities and demands silver coinage, while McKinley warns that abandoning gold will wreck credit and factory payrolls."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-7",
+      "unitNumber": 7,
+      "title": "Unit 7: The Progressive Era & U.S. Imperialism",
+      "summary": "How grassroots reformers, muckrakers, and Progressive presidents expanded federal regulation, conservation, and voting rights—alongside areas where reforms excluded Black Americans and immigrants—and how the United States built an overseas empire in the Pacific and Caribbean between 1890 and 1920.",
+      "chapters": [
+        {
+          "id": "ch-19",
+          "chapterNumber": 19,
+          "title": "Progressive Reformers, Suffrage & Civil Rights (1890 – 1920)",
+          "pageRange": "124–139",
+          "essentialQuestion": "How did grassroots reformers and muckrakers pressure local, state, and federal governments to address industrial problems—and who was left out of Progressive reform?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Progressive Era",
+              "muckrakers",
+              "Upton Sinclair (The Jungle)",
+              "Triangle Shirtwaist Fire (1911)",
+              "17th Amendment",
+              "19th Amendment (1920)",
+              "NAACP (1909)"
+            ],
+            "checkUnderstanding": [
+              "How did the Progressive Era build on earlier Gilded Age efforts by workers, farmers, and settlement-house reformers?",
+              "How did muckrakers like Upton Sinclair and Ida Tarbell and tragedies like the Triangle Shirtwaist Fire (1911) push governments to pass new safety and political reforms?",
+              "How did women win the 19th Amendment (1920), and why did Black Americans form the NAACP (1909) when many Progressive reforms excluded them?"
+            ],
+            "discussion": [
+              "Why did the 19th Amendment (1920) represent a major democratic victory while still leaving millions of Black, Indigenous, and Asian women barred from voting in practice?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-19-1",
+              "sectionNumber": "19.1",
+              "title": "Muckrakers, Labor Safety & Political Reform",
+              "pages": "124–131",
+              "keyFacts": [
+                "The Progressive Era (1890–1920) did not appear out of nowhere—Progressivism built directly on Gilded Age efforts by labor unions, Populist farmers, and settlement-house reformers to curb corporate abuse and urban poverty.",
+                "Investigative journalists called muckrakers exposed industrial wrongdoing: Ida Tarbell uncovered Standard Oil's ruthless monopoly tactics, while Upton Sinclair (The Jungle) shocked readers with filthy meatpacking conditions, leading Congress to pass the Meat Inspection Act (1906).",
+                "After the deadly Triangle Shirtwaist Fire (1911) killed 146 mostly young immigrant garment workers behind locked factory doors, states enacted stricter fire codes and workplace safety laws.",
+                "To give citizens more control over corrupt legislatures, reformers won the initiative, referendum & recall in many states and ratified the 17th Amendment (1913) for direct popular election of U.S. senators."
+              ],
+              "vocab": [
+                {
+                  "term": "Progressive Era",
+                  "definition": "Reform period from roughly 1890 to 1920 when citizens and officials used government action to regulate industry, expand democracy, and improve urban life."
+                },
+                {
+                  "term": "muckrakers",
+                  "definition": "Investigative journalists who exposed corporate corruption, unsafe food, and urban poverty to inspire public reform."
+                },
+                {
+                  "term": "Upton Sinclair (The Jungle)",
+                  "definition": "1906 novel exposing brutal labor and unsanitary conditions in Chicago meatpacking plants, prompting federal food safety laws."
+                },
+                {
+                  "term": "Ida Tarbell",
+                  "definition": "Pioneering investigative reporter whose 1904 history exposed John D. Rockefeller's Standard Oil monopoly practices."
+                },
+                {
+                  "term": "Triangle Shirtwaist Fire (1911)",
+                  "definition": "Deadly New York City garment factory fire that killed 146 workers and spurred state workplace safety and fire-code laws."
+                },
+                {
+                  "term": "Meat Inspection Act",
+                  "definition": "1906 federal law requiring sanitary standards and government inspection of meat sold across state lines."
+                },
+                {
+                  "term": "initiative, referendum & recall",
+                  "definition": "State-level democratic reforms allowing voters to propose laws (initiative), vote directly on laws (referendum), and remove officials (recall)."
+                },
+                {
+                  "term": "17th Amendment",
+                  "definition": "1913 constitutional amendment requiring U.S. senators to be elected directly by voters rather than state legislatures."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u7-progressive-amendments-matrix"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Upton Sinclair's *The Jungle* (1906) & Rose Schneiderman's Triangle Fire Speech (1911)",
+                  "type": "Novel Excerpt & Labor Address",
+                  "hook": "Sinclair describes spoiled meat and injured workers in Chicago packinghouses, while garment organizer Rose Schneiderman challenges citizens to demand real workplace safety rather than empty sympathy."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-19-2",
+              "sectionNumber": "19.2",
+              "title": "Women's Suffrage, Temperance & Civil Rights",
+              "pages": "132–139",
+              "keyFacts": [
+                "Women's suffrage leaders combined state-by-state persuasion under Carrie Chapman Catt and NAWSA with bold White House pickets and hunger strikes led by Alice Paul, winning ratification of the 19th Amendment (1920).",
+                "Alongside suffrage, temperance advocates won the 18th Amendment (Prohibition) banning alcohol nationwide—though enforcement proved difficult and divisive.",
+                "Because many white Progressive reformers ignored racial violence or excluded Black Americans and immigrants, Black leaders including W.E.B. Du Bois and Ida B. Wells founded the NAACP (1909) to fight segregation, lynching, and disenfranchisement through the courts and press."
+              ],
+              "vocab": [
+                {
+                  "term": "19th Amendment (1920)",
+                  "definition": "Constitutional amendment prohibiting federal or state governments from denying the right to vote on account of sex."
+                },
+                {
+                  "term": "Alice Paul",
+                  "definition": "Militant suffragist leader who organized White House pickets and pushed for a federal constitutional amendment."
+                },
+                {
+                  "term": "Carrie Chapman Catt",
+                  "definition": "President of NAWSA whose \"Winning Plan\" combined state suffrage campaigns with lobbying Congress."
+                },
+                {
+                  "term": "NAWSA",
+                  "definition": "National American Woman Suffrage Association, the largest mainstream organization campaigning for women's voting rights."
+                },
+                {
+                  "term": "18th Amendment (Prohibition)",
+                  "definition": "Constitutional amendment ratified in 1919 banning the manufacture, sale, and transportation of intoxicating liquors."
+                },
+                {
+                  "term": "NAACP (1909)",
+                  "definition": "National Association for the Advancement of Colored People, interracial civil rights organization founded in 1909 to challenge racial discrimination."
+                },
+                {
+                  "term": "W.E.B. Du Bois",
+                  "definition": "Co-founder of the NAACP and editor of The Crisis who campaigned relentlessly against lynching and Jim Crow."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Alice Paul / National Woman's Party Picket Slogans vs. Anti-Suffrage Pamphlet",
+                  "type": "Protest Banners & Political Pamphlet",
+                  "hook": "NWP pickets ask President Wilson how the U.S. can fight for democracy abroad while denying women the vote at home, while anti-suffrage writers warn voting will disrupt family life."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-20",
+          "chapterNumber": 20,
+          "title": "Progressive Presidents: Roosevelt, Taft & Wilson (1901 – 1917)",
+          "pageRange": "140–155",
+          "essentialQuestion": "How did Presidents Theodore Roosevelt, William Howard Taft, and Woodrow Wilson expand the role of the federal government to regulate big business and protect natural resources?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Theodore Roosevelt",
+              "Square Deal",
+              "\"trust-buster\"",
+              "conservation",
+              "William Howard Taft",
+              "Woodrow Wilson",
+              "Federal Reserve Act (1913)",
+              "Clayton Antitrust Act (1914)"
+            ],
+            "checkUnderstanding": [
+              "How did Theodore Roosevelt's Square Deal use antitrust lawsuits and arbitration in the Anthracite Coal Strike (1902) to balance business and public interests?",
+              "Why did conservation and the National Park System become major priorities under Roosevelt and William Howard Taft?",
+              "How did Woodrow Wilson's New Freedom reshape banking, tariffs, and antitrust law—and where did Wilson exclude Black Americans from Progressive reform?"
+            ],
+            "discussion": [
+              "Compare Theodore Roosevelt's Square Deal with Woodrow Wilson's New Freedom: Which president made the biggest lasting change in how the federal government regulates the economy?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-20-1",
+              "sectionNumber": "20.1",
+              "title": "Theodore Roosevelt, Conservation & Taft",
+              "pages": "140–147",
+              "keyFacts": [
+                "President Theodore Roosevelt promised Americans a Square Deal—protecting consumers, regulating railroads, and acting as a \"trust-buster\" by breaking up monopolies like the Northern Securities Co.",
+                "During the 1902 Anthracite Coal Strike, Roosevelt broke with Gilded Age precedent by threatening federal intervention unless mine owners negotiated fairly with workers.",
+                "Roosevelt championed conservation, setting aside millions of acres of public forests and expanding the National Park System, while his successor William Howard Taft busted even more trusts before policy clashes split the Republican Party."
+              ],
+              "vocab": [
+                {
+                  "term": "Theodore Roosevelt",
+                  "definition": "26th U.S. President (1901–1909) who energized the Progressive movement with active federal regulation and conservation."
+                },
+                {
+                  "term": "Square Deal",
+                  "definition": "Roosevelt's domestic program promising fair treatment for consumers, workers, and honest businesses through regulation and conservation."
+                },
+                {
+                  "term": "\"trust-buster\"",
+                  "definition": "Nickname for Roosevelt (and Taft) for filing federal antitrust lawsuits to break up harmful corporate monopolies."
+                },
+                {
+                  "term": "Northern Securities Co.",
+                  "definition": "Giant railroad holding company broken up by the Supreme Court in 1904 after a Roosevelt administration antitrust suit."
+                },
+                {
+                  "term": "Anthracite Coal Strike (1902)",
+                  "definition": "Pennsylvania coal strike where Roosevelt pressured owners into arbitration, marking a shift away from automatic support for employers."
+                },
+                {
+                  "term": "conservation",
+                  "definition": "Planned, scientific management and sustainable use of forests, water, and mineral resources."
+                },
+                {
+                  "term": "National Park System",
+                  "definition": "Protected federal parks and monuments preserving scenic wonders and wildlife for the public."
+                },
+                {
+                  "term": "William Howard Taft",
+                  "definition": "27th U.S. President (1909–1913) who prosecuted ~90 trusts but alienated Progressive Republicans over tariffs and conservation disputes."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "John Muir's Plea for Hetch Hetchy Preservation vs. Gifford Pinchot's Conservation Defense",
+                  "type": "Nature Essay & Policy Testimony",
+                  "hook": "Muir argues Yosemite's Hetch Hetchy Valley is sacred wilderness that must stay untouched, while Pinchot argues building a dam serves the greatest good for San Francisco's citizens."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-20-2",
+              "sectionNumber": "20.2",
+              "title": "Woodrow Wilson's New Freedom",
+              "pages": "148–155",
+              "keyFacts": [
+                "Winning the 1912 election, Democrat Woodrow Wilson launched his New Freedom agenda to lower tariffs, overhaul banking, and attack monopolies.",
+                "In 1913, the 16th Amendment enabled a graduated federal income tax, and the Federal Reserve Act (1913) created a central banking system to stabilize currency and credit.",
+                "Congress followed with the Clayton Antitrust Act (1914)—protecting labor unions from antitrust lawsuits—and the Federal Trade Commission (FTC) to police unfair business practices, even as Wilson disappointed civil rights leaders by segregating federal government offices."
+              ],
+              "vocab": [
+                {
+                  "term": "Woodrow Wilson",
+                  "definition": "28th U.S. President (1913–1921) whose New Freedom program reshaped banking, taxation, and antitrust enforcement."
+                },
+                {
+                  "term": "New Freedom",
+                  "definition": "Wilson's Progressive platform calling for lower tariffs, banking reform, and dismantling monopolies to restore small-business competition."
+                },
+                {
+                  "term": "16th Amendment (income tax)",
+                  "definition": "1913 constitutional amendment authorizing Congress to collect a federal tax on individual and corporate incomes."
+                },
+                {
+                  "term": "Federal Reserve Act (1913)",
+                  "definition": "Law establishing twelve regional Federal Reserve banks to regulate the nation's money supply and prevent banking panics."
+                },
+                {
+                  "term": "Clayton Antitrust Act (1914)",
+                  "definition": "Stronger antitrust law banning price discrimination and explicitly exempting labor unions from being treated as illegal trusts."
+                },
+                {
+                  "term": "Federal Trade Commission (FTC)",
+                  "definition": "Federal agency created in 1914 to investigate corporations and stop unfair business competition."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Theodore Roosevelt's *New Nationalism* (1910) vs. Woodrow Wilson's *New Freedom* (1912)",
+                  "type": "Campaign Speeches",
+                  "hook": "Roosevelt argues big corporations are permanent and must be strongly regulated by Washington, while Wilson argues monopolies should be broken up to restore open competition."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-21",
+          "chapterNumber": 21,
+          "title": "U.S. Imperialism & Global Expansion (1890 – 1920)",
+          "pageRange": "156–171",
+          "essentialQuestion": "Why did the United States abandon isolationism to acquire overseas territories—and how did Americans and colonized peoples debate imperialism?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "imperialism",
+              "yellow journalism",
+              "Spanish–American War",
+              "Philippines",
+              "Hawaii annexation (1898)",
+              "Open Door Policy (China)",
+              "Panama Canal",
+              "Big Stick Diplomacy"
+            ],
+            "checkUnderstanding": [
+              "How did yellow journalism, the explosion of the USS Maine (1898), and economic/strategic goals lead to the Spanish–American War and Hawaii annexation (1898)?",
+              "What arguments divided imperialists and anti-imperialists over acquiring Puerto Rico, Guam, and the Philippines?",
+              "How did the Open Door Policy (China), the Panama Canal, Big Stick Diplomacy, Dollar Diplomacy, and Moral Diplomacy expand U.S. influence abroad?"
+            ],
+            "discussion": [
+              "Should the United States have granted immediate independence to the Philippines in 1898 instead of governing it as an overseas territory? Why or why not?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-21-1",
+              "sectionNumber": "21.1",
+              "title": "The Spanish–American War & Overseas Empire",
+              "pages": "156–163",
+              "keyFacts": [
+                "By the 1890s, business leaders, naval strategists, and politicians embraced imperialism—seeking overseas markets, coaling stations, and global prestige—which led to the overthrow of Queen Liliʻuokalani and Hawaii annexation (1898).",
+                "Sensationalist yellow journalism over Cuba and the sinking of the USS Maine (1898) ignited the Spanish–American War, where Theodore Roosevelt's Rough Riders and Black regular regiments helped defeat Spain in months.",
+                "The treaty gave the United States Puerto Rico, Guam, and the Philippines, sparking fierce national debate: both imperialists and some anti-imperialists used racial theories alongside economic, strategic, and self-determination arguments."
+              ],
+              "vocab": [
+                {
+                  "term": "imperialism",
+                  "definition": "Policy of extending a nation's power and influence over other lands through diplomacy, economic control, or military force."
+                },
+                {
+                  "term": "yellow journalism",
+                  "definition": "Sensationalized, exaggerated newspaper reporting used by publishers like Hearst and Pulitzer to boost sales and stir war fever in 1898."
+                },
+                {
+                  "term": "USS Maine (1898)",
+                  "definition": "U.S. battleship that exploded in Havana Harbor in February 1898, killing 266 sailors and rallying Americans for war with Spain."
+                },
+                {
+                  "term": "Spanish–American War",
+                  "definition": "Brief 1898 conflict in which the United States defeated Spain and acquired an overseas empire in the Caribbean and Pacific."
+                },
+                {
+                  "term": "Rough Riders",
+                  "definition": "Volunteer cavalry regiment led by Theodore Roosevelt famous for charging San Juan Hill in Cuba."
+                },
+                {
+                  "term": "Puerto Rico",
+                  "definition": "Caribbean island ceded by Spain to the United States in 1898; remains a U.S. territory today."
+                },
+                {
+                  "term": "Guam",
+                  "definition": "Western Pacific island ceded by Spain in 1898 that became a key U.S. naval station."
+                },
+                {
+                  "term": "Philippines",
+                  "definition": "Pacific archipelago ceded by Spain for $20 million in 1898, triggering a bloody three-year war with Filipino independence fighters."
+                },
+                {
+                  "term": "Hawaii annexation (1898)",
+                  "definition": "1898 U.S. takeover of the Hawaiian Islands following the 1893 overthrow of the Hawaiian monarchy by American sugar planters."
+                },
+                {
+                  "term": "Queen Liliʻuokalani",
+                  "definition": "Last reigning monarch of the Kingdom of Hawaii, deposed in 1893 after defending Hawaiian sovereignty against foreign planters."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u7-imperialism-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Senator Albert Beveridge's Pro-Imperialist Speech (1900) vs. Anti-Imperialist League & Queen Liliʻuokalani",
+                  "type": "Senate Speech, Platform & Royal Protest",
+                  "hook": "Beveridge argues American trade and power demand holding the Philippines, while the Anti-Imperialist League and Queen Liliʻuokalani condemn colonial rule as a betrayal of self-government."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-21-2",
+              "sectionNumber": "21.2",
+              "title": "Latin America, China & Big Stick Diplomacy",
+              "pages": "164–171",
+              "keyFacts": [
+                "To protect U.S. access to Asian markets without colonizing China, Secretary of State John Hay issued the Open Door Policy (China) and U.S. troops joined an international force suppressing the Boxer Rebellion.",
+                "In Latin America, Roosevelt backed Panamanian rebels to build the Panama Canal and issued the Roosevelt Corollary, using Big Stick Diplomacy (\"speak softly and carry a big stick\") to police Caribbean nations.",
+                "Later presidents adapted U.S. intervention: Taft promoted Dollar Diplomacy using bank loans and investments, while Wilson's Moral Diplomacy still sent U.S. troops into Haiti, the Dominican Republic, and Mexico."
+              ],
+              "vocab": [
+                {
+                  "term": "Open Door Policy (China)",
+                  "definition": "1899 U.S. diplomatic policy calling for equal trading rights for all foreign nations in China while preserving Chinese territorial integrity."
+                },
+                {
+                  "term": "Boxer Rebellion",
+                  "definition": "1900 uprising by Chinese nationalists opposing foreign spheres of influence and Christian missionaries, crushed by a multinational army."
+                },
+                {
+                  "term": "Panama Canal",
+                  "definition": "Massive 50-mile waterway across Panama opened in 1914, linking the Atlantic and Pacific oceans for U.S. trade and warships."
+                },
+                {
+                  "term": "Roosevelt Corollary",
+                  "definition": "1904 addition to the Monroe Doctrine declaring the United States would act as an \"international police power\" in the Western Hemisphere."
+                },
+                {
+                  "term": "Big Stick Diplomacy",
+                  "definition": "Theodore Roosevelt's foreign policy of backing calm diplomacy with the visible threat of U.S. military power."
+                },
+                {
+                  "term": "Dollar Diplomacy (Taft)",
+                  "definition": "President Taft's policy of substituting U.S. bank loans and business investments for military force in Latin America and Asia."
+                },
+                {
+                  "term": "Moral Diplomacy (Wilson)",
+                  "definition": "President Wilson's pledge to support democratic governments abroad—though he still ordered military interventions in Latin America."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u7-big-stick-cartoon"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "The Roosevelt Corollary (1904) vs. Latin American Sovereignty Critique",
+                  "type": "Presidential Message & Diplomatic Critique",
+                  "hook": "Roosevelt claims U.S. intervention prevents European debt-collection invasions, while Latin American critics condemn Washington's unilateral policing as a violation of national sovereignty."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-8",
+      "unitNumber": 8,
+      "title": "Unit 8: World War I & the Roaring Twenties",
+      "summary": "How the United States moved from neutrality to decisive combat in World War I before the Senate rejected the League of Nations; how wartime mobilization reshaped work, the Great Migration, civil liberties, and the First Red Scare; and how the 1920s combined a consumer and Harlem Renaissance boom with Prohibition, nativism, and uneven economic growth.",
+      "chapters": [
+        {
+          "id": "ch-22",
+          "chapterNumber": 22,
+          "title": "World War I — Neutrality, Entry & Diplomacy (1914 – 1919)",
+          "pageRange": "172–187",
+          "essentialQuestion": "Why did the United States abandon neutrality to enter World War I, and how did competing visions of peace shape the Treaty of Versailles and postwar foreign policy?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "World War I (1914–1918)",
+              "unrestricted submarine warfare",
+              "RMS Lusitania (1915)",
+              "Zimmermann Telegram",
+              "American Expeditionary Forces (AEF)",
+              "Fourteen Points",
+              "League of Nations",
+              "Treaty of Versailles (1919)"
+            ],
+            "checkUnderstanding": [
+              "Why did unrestricted submarine warfare, the sinking of the RMS Lusitania (1915), and the Zimmermann Telegram push the United States to end neutrality in 1917?",
+              "How did John J. Pershing's American Expeditionary Forces (AEF) help break the Western Front stalemate by Armistice Day (Nov. 11, 1918)?",
+              "Why did Henry Cabot Lodge and the U.S. Senate reject the Treaty of Versailles (1919) and the League of Nations?"
+            ],
+            "discussion": [
+              "Should the United States have joined the League of Nations in 1919 to help prevent future wars, or was the Senate right to protect American independence?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-22-1",
+              "sectionNumber": "22.1",
+              "title": "From Neutrality to the Western Front",
+              "pages": "172–179",
+              "keyFacts": [
+                "When World War I (1914–1918) erupted in Europe, President Woodrow Wilson declared U.S. neutrality, though American banks and factories traded heavily with Britain and France.",
+                "German unrestricted submarine warfare—highlighted by the 1915 sinking of the passenger liner RMS Lusitania (1915)—and the intercepted Zimmermann Telegram urging Mexico to attack the United States led Congress to declare war in April 1917.",
+                "Commanded by General John J. Pershing, the American Expeditionary Forces (AEF) brought fresh troops to France's brutal trench warfare, helping tip the balance toward Allied victory on Armistice Day (Nov. 11, 1918)."
+              ],
+              "vocab": [
+                {
+                  "term": "World War I (1914–1918)",
+                  "definition": "Global conflict pitting the Allies (Britain, France, Russia, later U.S.) against the Central Powers (Germany, Austria-Hungary, Ottoman Empire)."
+                },
+                {
+                  "term": "neutrality",
+                  "definition": "U.S. policy from 1914 to early 1917 of staying out of European alliances and fighting."
+                },
+                {
+                  "term": "unrestricted submarine warfare",
+                  "definition": "German policy of sinking merchant and passenger ships headed for Allied ports without warning."
+                },
+                {
+                  "term": "RMS Lusitania (1915)",
+                  "definition": "British passenger liner torpedoed by a German U-boat in 1915, killing 1,198 people including 128 Americans."
+                },
+                {
+                  "term": "Zimmermann Telegram",
+                  "definition": "1917 secret German message proposing a military alliance with Mexico against the United States if the U.S. entered the war."
+                },
+                {
+                  "term": "trench warfare",
+                  "definition": "Grueling, static combat along fortified ditches stretching across France and Belgium with machine guns, poison gas, and artillery."
+                },
+                {
+                  "term": "American Expeditionary Forces (AEF)",
+                  "definition": "The two-million-strong U.S. army sent to fight in Europe under General Pershing in 1917–1918."
+                },
+                {
+                  "term": "John J. Pershing",
+                  "definition": "Commander of the AEF who insisted U.S. troops fight as an independent American army rather than replacements in European units."
+                },
+                {
+                  "term": "Armistice Day (Nov. 11, 1918)",
+                  "definition": "The truce at 11:00 a.m. on November 11, 1918, ending World War I fighting (today observed as Veterans Day)."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u8-ww1-aef-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Woodrow Wilson's War Message (April 1917) vs. Senator George Norris's Anti-War Speech",
+                  "type": "Presidential Address & Senate Speech",
+                  "hook": "Wilson asks Congress to fight to make the world safe for democracy, while Senator George Norris warns that U.S. entry serves Wall Street bankers and munitions profits."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-22-2",
+              "sectionNumber": "22.2",
+              "title": "The Fourteen Points & the Treaty of Versailles",
+              "pages": "180–187",
+              "keyFacts": [
+                "Before the war ended, Wilson outlined his Fourteen Points peace plan calling for free trade, arms reductions, national self-determination, and an international League of Nations to settle disputes peacefully.",
+                "At Paris, European Allies insisted on harsh punishment for Germany in the Treaty of Versailles (1919), imposing heavy reparations and territory losses while keeping Wilson's League of Nations.",
+                "Back home, Republican Senator Henry Cabot Lodge and critics feared the League would drag the United States into foreign wars without congressional approval, leading to Senate rejection of the treaty."
+              ],
+              "vocab": [
+                {
+                  "term": "Fourteen Points",
+                  "definition": "Wilson's 1918 blueprint for postwar peace emphasizing open diplomacy, free seas, self-determination, and a League of Nations."
+                },
+                {
+                  "term": "self-determination",
+                  "definition": "Principle that peoples and nationalities should choose their own governments rather than be ruled by empires."
+                },
+                {
+                  "term": "League of Nations",
+                  "definition": "International peacekeeping organization created in 1919 to resolve disputes through collective diplomacy—though the U.S. never joined."
+                },
+                {
+                  "term": "Treaty of Versailles (1919)",
+                  "definition": "1919 peace treaty ending World War I that punished Germany with territorial losses, disarmament, and massive reparations."
+                },
+                {
+                  "term": "reparations",
+                  "definition": "Huge war-damage payments forced on Germany by the Treaty of Versailles."
+                },
+                {
+                  "term": "Henry Cabot Lodge",
+                  "definition": "Powerful Republican Senate Foreign Relations chairman who led opposition to unconditional U.S. entry into the League of Nations."
+                },
+                {
+                  "term": "Senate rejection",
+                  "definition": "The U.S. Senate's 1919 and 1920 votes refusing to ratify the Treaty of Versailles, keeping the U.S. out of the League of Nations."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Wilson's Defense of the League of Nations vs. Henry Cabot Lodge's Senate Objections",
+                  "type": "Speeches & League Cartoon",
+                  "hook": "Wilson argues the League is humanity's best hope against future world wars, while Lodge warns it compromises Congress's constitutional power to declare war."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-23",
+          "chapterNumber": 23,
+          "title": "The WWI Home Front & Postwar Backlash (1917 – 1920)",
+          "pageRange": "188–203",
+          "essentialQuestion": "How did wartime mobilization expand federal power, transform the lives of women and Black Americans, and trigger sharp conflicts over free speech and radicalism?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Selective Service Act (draft)",
+              "War Industries Board",
+              "Espionage Act (1917)",
+              "Schenck v. United States (1919)",
+              "Great Migration",
+              "First Red Scare (1919–1920)",
+              "Palmer Raids",
+              "Red Summer (1919)"
+            ],
+            "checkUnderstanding": [
+              "How did the Selective Service Act (draft), War Industries Board, Victory Gardens, Liberty Bonds, and Committee on Public Information (CPI) mobilize the nation?",
+              "Why did the Espionage Act (1917), Sedition Act (1918), and Schenck v. United States (1919) spark debate over free speech during wartime?",
+              "How did the Great Migration and women's war work reshape American society—and why did 1919 erupt in the First Red Scare, Palmer Raids, and Red Summer (1919)?"
+            ],
+            "discussion": [
+              "When a nation is at war, where should the line be drawn between protecting national security and protecting freedom of speech?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-23-1",
+              "sectionNumber": "23.1",
+              "title": "Mobilization, Propaganda & Civil Liberties",
+              "pages": "188–195",
+              "keyFacts": [
+                "To fight a total war, Congress passed the Selective Service Act (draft) registering millions of men, created the War Industries Board to coordinate factories, and rallied civilians to plant Victory Gardens and buy Liberty Bonds.",
+                "The government's Committee on Public Information (CPI) produced posters, films, and speeches promoting patriotism while fueling anti-German suspicion.",
+                "Congress also passed the Espionage Act (1917) and Sedition Act (1918) criminalizing anti-war speech; in Schenck v. United States (1919), the Supreme Court upheld limits on speech posing a \"clear and present danger.\""
+              ],
+              "vocab": [
+                {
+                  "term": "Selective Service Act (draft)",
+                  "definition": "1917 law requiring young men to register for military conscription, raising nearly three million soldiers."
+                },
+                {
+                  "term": "War Industries Board",
+                  "definition": "Federal agency led by Bernard Baruch that directed factory production, raw materials, and prices for the war effort."
+                },
+                {
+                  "term": "Victory Gardens",
+                  "definition": "Home and community vegetable gardens planted by civilians to free up farm food for Allied troops."
+                },
+                {
+                  "term": "Liberty Bonds",
+                  "definition": "Government war bonds bought by millions of Americans to finance World War I."
+                },
+                {
+                  "term": "Committee on Public Information (CPI)",
+                  "definition": "Wartime federal propaganda agency that used posters, pamphlets, and \"Four-Minute Men\" speakers to build war support."
+                },
+                {
+                  "term": "Espionage Act (1917)",
+                  "definition": "Federal law punishing interference with military recruitment or the war effort, used to silence anti-war critics."
+                },
+                {
+                  "term": "Sedition Act (1918)",
+                  "definition": "1918 amendment banning \"disloyal\" or abusive speech against the U.S. government, flag, or military."
+                },
+                {
+                  "term": "Schenck v. United States (1919)",
+                  "definition": "Supreme Court ruling upholding the Espionage Act and establishing the \"clear and present danger\" limit on free speech."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Justice Oliver Wendell Holmes's *Schenck* Opinion (1919) vs. Eugene V. Debs's Canton Speech (1918)",
+                  "type": "Supreme Court Ruling & Anti-War Speech",
+                  "hook": "Holmes compares anti-draft leaflets during wartime to falsely shouting fire in a crowded theater, while Debs defends the right of working people to criticize war."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-23-2",
+              "sectionNumber": "23.2",
+              "title": "The Great Migration, Women & the First Red Scare",
+              "pages": "196–203",
+              "keyFacts": [
+                "With Northern factories booming and European immigration halted, hundreds of thousands of Black Southerners moved north and west in the Great Migration, while women's war work in factories and offices helped build momentum for the 19th Amendment (link).",
+                "Postwar peace brought inflation, strikes, and racial backlash: during the Red Summer (1919), white mobs attacked Black neighborhoods in dozens of cities, including Chicago.",
+                "Fear of communism after Russia's revolution sparked the First Red Scare (1919–1920), during which federal agents carried out the Palmer Raids—arresting thousands of suspected radicals and deporting hundreds of immigrants without fair trials."
+              ],
+              "vocab": [
+                {
+                  "term": "Great Migration",
+                  "definition": "Mass movement of over a million Black Americans from the rural South to Northern, Midwestern, and Western cities during and after World War I."
+                },
+                {
+                  "term": "women's war work",
+                  "definition": "Roles filled by women in munitions plants, streetcars, offices, and Red Cross nursing during WWI."
+                },
+                {
+                  "term": "19th Amendment (link)",
+                  "definition": "1920 constitutional guarantee of women's suffrage, aided by women's visible wartime service."
+                },
+                {
+                  "term": "First Red Scare (1919–1920)",
+                  "definition": "Post-WWI wave of anti-communist panic, strikes, and suspicion of immigrants and labor unions."
+                },
+                {
+                  "term": "Palmer Raids",
+                  "definition": "1919–1920 Justice Department raids that arrested thousands of suspected anarchists and communists, often without warrants."
+                },
+                {
+                  "term": "Red Summer (1919)",
+                  "definition": "Wave of deadly anti-Black racial violence across more than two dozen U.S. cities in the summer and fall of 1919."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u8-great-migration-map"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Black Migrant Letters & Jacob Lawrence's *Migration Series* vs. A. Mitchell Palmer's *\"The Case Against the Reds\"* (1920)",
+                  "type": "Migrant Letters & Attorney General Essay",
+                  "hook": "Black migrants describe leaving Jim Crow for dignity and factory wages, while Attorney General Palmer portrays immigrant radicals as an existential threat to American homes."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        },
+        {
+          "id": "ch-24",
+          "chapterNumber": 24,
+          "title": "The Roaring Twenties — Boom, Culture & Conflict (1920 – 1929)",
+          "pageRange": "204–219",
+          "essentialQuestion": "Why did the 1920s produce both an unprecedented consumer and cultural boom and fierce political, racial, and religious backlash?",
+          "reviewQuestions": {
+            "vocabCheck": [
+              "Warren G. Harding (\"return to normalcy\")",
+              "Henry Ford",
+              "installment buying (credit)",
+              "Teapot Dome scandal",
+              "Harlem Renaissance",
+              "Langston Hughes",
+              "Prohibition (18th Amend.)",
+              "Scopes Trial (1925)",
+              "Immigration Act of 1924"
+            ],
+            "checkUnderstanding": [
+              "How did Henry Ford's assembly line, installment buying (credit), radio, and Republican pro-business policies fuel the 1920s consumer boom—and who was left out?",
+              "How did the Harlem Renaissance, Langston Hughes, Zora Neale Hurston, and the Jazz Age reshape American arts and Black cultural pride?",
+              "Why did the 1920s see sharp clashes over Prohibition (18th Amend.), the Scopes Trial (1925), the Second KKK, Sacco & Vanzetti, and the Immigration Act of 1924?"
+            ],
+            "discussion": [
+              "Why do historians describe the 1920s as both an age of liberation (flappers, jazz, Harlem Renaissance) and an age of anxiety (Second KKK, Prohibition, 1924 quota laws)?"
+            ]
+          },
+          "sections": [
+            {
+              "id": "sec-24-1",
+              "sectionNumber": "24.1",
+              "title": "Republican Politics, Consumer Boom & Mass Media",
+              "pages": "204–211",
+              "keyFacts": [
+                "Winning in 1920, Warren G. Harding (\"return to normalcy\") was followed by Calvin Coolidge and Herbert Hoover, who favored tax cuts, pro-business policies, and high tariffs—though Harding's presidency was marred by the Teapot Dome scandal.",
+                "Henry Ford's moving assembly line made automobiles affordable, while installment buying (credit) put refrigerators, vacuum cleaners, and the radio into millions of homes as flyers like Charles Lindbergh became mass-media heroes.",
+                "Prosperity was uneven: while stock prices climbed, American farmers suffered falling crop prices and heavy debt throughout the 1920s."
+              ],
+              "vocab": [
+                {
+                  "term": "Warren G. Harding (\"return to normalcy\")",
+                  "definition": "Republican president (1921–1923) who promised a retreat from Wilsonian reform and foreign entanglements."
+                },
+                {
+                  "term": "Calvin Coolidge",
+                  "definition": "President (1923–1929) famed for pro-business policies and his remark that \"the chief business of the American people is business.\""
+                },
+                {
+                  "term": "Herbert Hoover",
+                  "definition": "Commerce Secretary and 1928 presidential winner who championed business efficiency and voluntary cooperation before the Great Depression."
+                },
+                {
+                  "term": "Henry Ford",
+                  "definition": "Automaker whose Model T and assembly line revolutionized manufacturing and suburban life."
+                },
+                {
+                  "term": "assembly line",
+                  "definition": "Manufacturing system where workers perform repetitive tasks on a moving belt, slashing production time and cost."
+                },
+                {
+                  "term": "installment buying (credit)",
+                  "definition": "Buying goods with a small down payment and monthly payments plus interest—fueling 1920s consumer spending."
+                },
+                {
+                  "term": "radio",
+                  "definition": "Mass-broadcast medium that united the nation with shared music, sports, news, and advertising in the 1920s."
+                },
+                {
+                  "term": "Charles Lindbergh",
+                  "definition": "Aviator who completed the first solo nonstop transatlantic flight in 1927, becoming an international media icon."
+                },
+                {
+                  "term": "Teapot Dome scandal",
+                  "definition": "Major Harding-era bribery scandal in which Interior Secretary Albert Fall secretly leased Navy oil reserves to private companies."
+                }
+              ],
+              "figureIds": [
+                "hist-g11-u8-1920s-boom-chart"
+              ],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Calvin Coolidge's *\"Business of America\"* Speech (1925) vs. Agricultural Economist Warning on Farm Debt",
+                  "type": "Presidential Address & Economic Report",
+                  "hook": "Coolidge celebrates industrial growth and commercial prosperity, while rural economists warn that collapsing crop prices and mortgages are squeezing millions of farm families."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            },
+            {
+              "id": "sec-24-2",
+              "sectionNumber": "24.2",
+              "title": "The Harlem Renaissance & Culture Wars",
+              "pages": "212–219",
+              "keyFacts": [
+                "In New York City, the Harlem Renaissance blossomed as writers Langston Hughes and Zora Neale Hurston and Jazz Age musicians celebrated Black heritage and resilience.",
+                "Young women known as flappers challenged traditional dress and social rules, while Prohibition (18th Amend.) drove drinking underground into illegal speakeasies and enriched gangsters like Al Capone.",
+                "Traditionalists pushed back: the Scopes Trial (1925) pitted evolution against biblical literalism, the Second KKK grew to millions targeting Black people, Catholics, Jews, and immigrants, the Sacco & Vanzetti case divided the nation, and the Immigration Act of 1924 sharply capped immigration from Southern and Eastern Europe and barred Asian arrivals."
+              ],
+              "vocab": [
+                {
+                  "term": "Harlem Renaissance",
+                  "definition": "1920s flowering of African American literature, music, theater, and visual art centered in Harlem, New York."
+                },
+                {
+                  "term": "Langston Hughes",
+                  "definition": "Leading poet of the Harlem Renaissance whose verse captured Black working-class life, jazz rhythms, and pride."
+                },
+                {
+                  "term": "Zora Neale Hurston",
+                  "definition": "Harlem Renaissance novelist and anthropologist who preserved Black Southern folklore in works like Their Eyes Were Watching God."
+                },
+                {
+                  "term": "Jazz Age",
+                  "definition": "1920s cultural era defined by Black-created jazz music, dance halls, and youthful rebellion."
+                },
+                {
+                  "term": "flappers",
+                  "definition": "1920s young women who wore short skirts, bobbed hair, and embraced greater social independence."
+                },
+                {
+                  "term": "Prohibition (18th Amend.)",
+                  "definition": "Nationwide ban on alcohol (1920–1933) that reduced some drinking but fueled organized crime and illegal bars."
+                },
+                {
+                  "term": "speakeasies",
+                  "definition": "Secret, unlicensed bars and nightclubs that sold illegal alcohol during Prohibition."
+                },
+                {
+                  "term": "Al Capone",
+                  "definition": "Notorious Chicago gangster who built a violent bootlegging empire during Prohibition."
+                },
+                {
+                  "term": "Scopes Trial (1925)",
+                  "definition": "Famous Tennessee courtroom clash over teaching evolution in public schools."
+                },
+                {
+                  "term": "Second KKK",
+                  "definition": "1920s revival of the Ku Klux Klan that expanded nationwide against Black Americans, immigrants, Catholics, and Jews."
+                },
+                {
+                  "term": "Sacco & Vanzetti",
+                  "definition": "Two Italian-born anarchists convicted and executed for a 1920 Massachusetts robbery-murder amid intense anti-immigrant bias."
+                },
+                {
+                  "term": "Immigration Act of 1924",
+                  "definition": "Federal law establishing strict national-origin quotas favoring Northern and Western Europeans while banning Asian immigration."
+                }
+              ],
+              "figureIds": [],
+              "formulas": [],
+              "primarySources": [
+                {
+                  "title": "Langston Hughes, *\"The Negro Artist and the Racial Mountain\"* (1926) & Scopes Trial Transcript (1925)",
+                  "type": "Literary Manifesto & Courtroom Transcript",
+                  "hook": "Hughes urges Black writers to embrace their own culture without fear or apology, while Clarence Darrow questions William Jennings Bryan on science and scripture in Dayton, Tennessee."
+                }
+              ],
+              "workedExamples": [],
+              "practiceProblems": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
